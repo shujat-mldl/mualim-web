@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { findForbiddenTerms } from '../schema.ts';
 import type {
+  IeltsAuthoredEnduranceModuleFile,
   IeltsAuthoredLessonEntry,
   IeltsAuthoredSkillModuleFile,
   IeltsAuthoredThemeModuleFile,
@@ -989,15 +990,79 @@ export const ieltsEli5StageSchema = z
     }
   });
 
+export const ieltsClauseTapItemSchema = z.object({
+  id: z.string().trim().min(1),
+  text: z.string().trim().min(4),
+  isCeilingSlip: z.boolean(),
+  diagnosticFeedback: z.string().trim().min(12),
+});
+
+export const ieltsClauseTapNoticingSchema = z
+  .object({
+    instruction: z.string().trim().min(12),
+    violatedCriterion: ieltsBandCriterionSchema,
+    clauses: z.array(ieltsClauseTapItemSchema).min(3).max(5),
+  })
+  .superRefine((noticing, ctx) => {
+    const ids = noticing.clauses.map((c) => c.id);
+    if (new Set(ids).size !== ids.length) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['clauses'],
+        message: 'clauseTapNoticing.clauses must have unique IDs',
+      });
+    }
+    const slipCount = noticing.clauses.filter((c) => c.isCeilingSlip).length;
+    if (slipCount !== 1) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['clauses'],
+        message: `clauseTapNoticing.clauses must mark strictly 1 clause with isCeilingSlip=true, found ${slipCount}`,
+      });
+    }
+  });
+
+export const ieltsBand7CeilingSpecimenSchema = z.object({
+  label: z.string().trim().min(4),
+  excerpt: z.string().trim().min(15),
+  plateauNote: z.string().trim().min(12),
+});
+
+export const ieltsSpokenBand8ModelSchema = z
+  .object({
+    stressMarkedTranscript: z.string().trim().min(20),
+    cleanSpokenText: z.string().trim().min(20),
+  })
+  .superRefine((model, ctx) => {
+    if (!model.stressMarkedTranscript.includes('|')) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['stressMarkedTranscript'],
+        message:
+          'band8SpokenModel.stressMarkedTranscript must contain at least one "|" thought-group pause marker',
+      });
+    }
+    if (/[|*]/.test(model.cleanSpokenText)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['cleanSpokenText'],
+        message:
+          'band8SpokenModel.cleanSpokenText must not contain "|" or "*" markup characters',
+      });
+    }
+  });
+
 export const ieltsCoreConceptStageSchema = z
   .object({
     principleTitle: z.string().trim().min(4),
     explanation: z.string().trim().min(20),
+    clauseTapNoticing: ieltsClauseTapNoticingSchema.optional(),
     band6Specimen: z.object({
       label: z.string().trim().min(4),
       excerpt: z.string().trim().min(15),
       weaknessSummary: z.string().trim().min(12),
     }),
+    band7CeilingSpecimen: ieltsBand7CeilingSpecimenSchema.optional(),
     band8Specimen: z.object({
       label: z.string().trim().min(4),
       excerpt: z.string().trim().min(15),
@@ -1562,6 +1627,7 @@ export const ieltsSpeakingMasteryStageSchema = z
     kind: z.literal('speaking'),
     partFocus: ieltsSpeakingPartFocusSchema,
     part1Questions: z.array(z.string().trim().min(8)).optional(),
+    part1ModelResponses: z.array(ieltsSpokenBand8ModelSchema).optional(),
     cueCard: z
       .object({
         topicPrompt: z.string().trim().min(12),
@@ -1574,6 +1640,7 @@ export const ieltsSpeakingMasteryStageSchema = z
         prepSeconds: z.literal(60),
         speakSeconds: z.literal(120),
         modelTemporalSpineNotes: z.array(z.string().trim().min(6)).min(3),
+        band8SpokenModel: ieltsSpokenBand8ModelSchema.optional(),
       })
       .optional(),
     part3FollowUps: z
@@ -1582,6 +1649,7 @@ export const ieltsSpeakingMasteryStageSchema = z
           question: z.string().trim().min(10),
           examinerPushbackProbe: z.string().trim().min(10),
           band8SampleAngle: z.string().trim().min(12),
+          band8SpokenModel: ieltsSpokenBand8ModelSchema.optional(),
         })
       )
       .optional(),
@@ -1608,6 +1676,17 @@ export const ieltsSpeakingMasteryStageSchema = z
         code: 'custom',
         path: ['part1Questions'],
         message: `Speaking partFocus="${stage.partFocus}" requires at least 4 part1Questions`,
+      });
+    }
+    if (
+      stage.part1Questions &&
+      stage.part1ModelResponses &&
+      stage.part1ModelResponses.length !== stage.part1Questions.length
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['part1ModelResponses'],
+        message: `part1ModelResponses length (${stage.part1ModelResponses.length}) must equal part1Questions length (${stage.part1Questions.length})`,
       });
     }
     if (needsPart2 && !stage.cueCard) {
@@ -1930,6 +2009,183 @@ export type ValidatedIeltsAuthoredThemeModuleFile = z.infer<
   typeof ieltsAuthoredThemeModuleFileSchema
 >;
 
+export const ieltsEnduranceListeningSectionEntrySchema = z
+  .object({
+    id: z.string().trim().min(4),
+    title: z.string().trim().min(6),
+    spiralBridges: z.array(ieltsSpiralBridgeRefSchema).min(1).max(3),
+    mastery: ieltsListeningMasteryStageSchema,
+  })
+  .superRefine((entry, ctx) => {
+    const qs = entry.mastery.questions;
+    const turns = entry.mastery.scriptTurns;
+    if (qs.length !== 10) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['mastery', 'questions'],
+        message: `M8 endurance Listening section ${entry.id} must have strictly 10 questions, found ${qs.length}`,
+      });
+    }
+    const distractorCount = turns.filter((t) => t.isDistractorTurn === true).length;
+    if (distractorCount < 2) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['mastery', 'scriptTurns'],
+        message: `M8 endurance Listening section ${entry.id} requires >= 2 isDistractorTurn buffer turns, found ${distractorCount}`,
+      });
+    }
+    for (let i = 0; i < qs.length; i += 1) {
+      const q = qs[i]!;
+      if (q.evidenceTurnIndex === undefined) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mastery', 'questions', i, 'evidenceTurnIndex'],
+          message: `M8 endurance Listening question ${q.id} must define evidenceTurnIndex`,
+        });
+      } else if (i > 0) {
+        const prev = qs[i - 1]?.evidenceTurnIndex;
+        if (prev !== undefined && prev > q.evidenceTurnIndex) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['mastery', 'questions', i, 'evidenceTurnIndex'],
+            message: `M8 endurance Listening chronology inversion in ${entry.id}: ${qs[i - 1]!.id} (turn ${prev}) precedes ${q.id} (turn ${q.evidenceTurnIndex})`,
+          });
+        }
+      }
+    }
+  });
+
+export const ieltsEnduranceReadingPassageEntrySchema = z.object({
+  id: z.string().trim().min(4),
+  title: z.string().trim().min(6),
+  track: z.enum(['academic', 'general_training']),
+  spiralBridges: z.array(ieltsSpiralBridgeRefSchema).min(1).max(3),
+  mastery: ieltsReadingMasteryStageSchema,
+});
+
+export const ieltsAuthoredEnduranceModuleFileSchema = z
+  .object({
+    id: z.literal('m8'),
+    orderIndex: z.literal(8),
+    code: z.literal('M8'),
+    title: z.string().trim().min(6),
+    listeningSections: z.array(ieltsEnduranceListeningSectionEntrySchema).length(4),
+    academicReadingPassages: z
+      .array(ieltsEnduranceReadingPassageEntrySchema)
+      .length(3),
+    generalTrainingReadingPassages: z
+      .array(ieltsEnduranceReadingPassageEntrySchema)
+      .length(3),
+  })
+  .superRefine((pack, ctx) => {
+    // Listening Sections 1..4 in order + Section 2 north_up mapPlanSpec
+    pack.listeningSections.forEach((sec, idx) => {
+      const expectedSec = idx + 1;
+      if (sec.mastery.section !== expectedSec) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['listeningSections', idx, 'mastery', 'section'],
+          message: `M8 listeningSections[${idx}] must be Section ${expectedSec}, found ${sec.mastery.section}`,
+        });
+      }
+      if (expectedSec === 2 && sec.mastery.mapPlanSpec?.compassOrientation !== 'north_up') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['listeningSections', idx, 'mastery', 'mapPlanSpec'],
+          message: 'M8 Listening Section 2 must provide a north_up mapPlanSpec',
+        });
+      }
+    });
+
+    // Academic Reading 3 passages = 13 + 13 + 14 = 40
+    const expectedAcadCounts = [13, 13, 14] as const;
+    let acadTotal = 0;
+    pack.academicReadingPassages.forEach((p, idx) => {
+      if (p.track !== 'academic') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['academicReadingPassages', idx, 'track'],
+          message: `academicReadingPassages[${idx}] must have track="academic"`,
+        });
+      }
+      const qCount = p.mastery.questions.length;
+      acadTotal += qCount;
+      if (qCount !== expectedAcadCounts[idx]) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['academicReadingPassages', idx, 'mastery', 'questions'],
+          message: `academicReadingPassages[${idx}] (${p.id}) must have ${expectedAcadCounts[idx]} questions, found ${qCount}`,
+        });
+      }
+    });
+    if (acadTotal !== 40) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['academicReadingPassages'],
+        message: `M8 Academic Reading pack must total 40 questions, found ${acadTotal}`,
+      });
+    }
+
+    // General Training Reading 3 sections = 14 + 13 + 13 = 40 + subTextTitle on Sections 1 & 2
+    const expectedGtCounts = [14, 13, 13] as const;
+    let gtTotal = 0;
+    pack.generalTrainingReadingPassages.forEach((p, idx) => {
+      if (p.track !== 'general_training') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['generalTrainingReadingPassages', idx, 'track'],
+          message: `generalTrainingReadingPassages[${idx}] must have track="general_training"`,
+        });
+      }
+      const qCount = p.mastery.questions.length;
+      gtTotal += qCount;
+      if (qCount !== expectedGtCounts[idx]) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['generalTrainingReadingPassages', idx, 'mastery', 'questions'],
+          message: `generalTrainingReadingPassages[${idx}] (${p.id}) must have ${expectedGtCounts[idx]} questions, found ${qCount}`,
+        });
+      }
+      if (idx === 0 || idx === 1) {
+        p.mastery.paragraphs.forEach((para, pIdx) => {
+          if (!para.subTextTitle || para.subTextTitle.trim().length < 3) {
+            ctx.addIssue({
+              code: 'custom',
+              path: [
+                'generalTrainingReadingPassages',
+                idx,
+                'mastery',
+                'paragraphs',
+                pIdx,
+                'subTextTitle',
+              ],
+              message: `GT Reading Section ${idx + 1} paragraph "${para.label}" must define subTextTitle`,
+            });
+          }
+        });
+      }
+    });
+    if (gtTotal !== 40) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['generalTrainingReadingPassages'],
+        message: `M8 General Training Reading pack must total 40 questions, found ${gtTotal}`,
+      });
+    }
+
+    const forbidden = findIeltsForbiddenTerms(pack);
+    if (forbidden.length > 0) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `Forbidden terms in authored M8 endurance pack: ${forbidden.join(', ')}`,
+      });
+    }
+  });
+
+export type ValidatedIeltsAuthoredEnduranceModuleFile = z.infer<
+  typeof ieltsAuthoredEnduranceModuleFileSchema
+>;
+
 // Compile-time type compatibility checks between Zod outputs and src/types/ielts.ts
 export type _AssertBlueprintCatalogMatch =
   ValidatedIeltsBlueprintCatalog extends IeltsBlueprintCatalog ? true : never;
@@ -1949,5 +2205,9 @@ export type _AssertAuthoredSkillModuleMatch =
     : never;
 export type _AssertAuthoredThemeModuleMatch =
   ValidatedIeltsAuthoredThemeModuleFile extends IeltsAuthoredThemeModuleFile
+    ? true
+    : never;
+export type _AssertEnduranceModuleMatch =
+  ValidatedIeltsAuthoredEnduranceModuleFile extends IeltsAuthoredEnduranceModuleFile
     ? true
     : never;

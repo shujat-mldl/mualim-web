@@ -123,6 +123,35 @@
             "awkwardBand6Sentence": "In a nutshell, every coin has two sides, so I like both home and library because studying is very important in this modern era.",
             "naturalBand8Sentence": "Mostly in a shared library, actually, because seeing other people focused keeps me off my phone. Whenever I study alone in my bedroom, I tend to take too many unplanned breaks—for instance, yesterday a ten-minute tea break turned into forty minutes.",
             "why": "The Band 8.0 response uses a direct anchor, a clear personal mechanism, natural everyday collocations ('unplanned breaks'), and a concrete micro-example with zero memorized clichés."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Speaking Part 1 response segment that caps Lexical Resource & Fluency at Band 6.0.",
+            "violatedCriterion": "LR",
+            "clauses": [
+              {
+                "id": "m6-l1-c1",
+                "text": "Honestly, I prefer tackling demanding assignments early in the morning,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Natural, relaxed Part 1 Direct Anchor without stiff essay phrasing."
+              },
+              {
+                "id": "m6-l1-c2",
+                "text": "because nowadays in this modern era every coin has two sides and students burn the midnight oil,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Stacking memorized coaching clichés (\"nowadays in this modern era\", \"every coin has two sides\", \"burn the midnight oil\") sounds rehearsed and caps LR at Band 6.0."
+              },
+              {
+                "id": "m6-l1-c3",
+                "text": "so last Tuesday I finished my entire lab draft before nine in one quiet stretch.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Crisp, natural personal micro-example grounding the answer authentically."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I definitely prefer studying in the morning because my mind feels fresh and there are fewer distractions. In the evening I usually feel quite tired after classes, so I get much more work done before lunchtime.",
+            "plateauNote": "Natural, cliché-free, and smoothly extended to two clear sentences (solid Band 7.0), yet lacks a vivid concrete personal micro-example and richer natural collocations (\"uninterrupted stretch\", \"mentally drained\")."
           }
         },
         "mastery": {
@@ -139,7 +168,25 @@
             "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
             "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent and avoiding stative progressives ('I am agreeing' -> 'I agree') or durational 'since ten years' ('for ten years').",
             "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
-          }
+          },
+          "part1ModelResponses": [
+            {
+              "stressMarkedTranscript": "Honestly, | I tend to tackle my TOUGHEST work first thing in the morning. | My concentration stays much SHARPER before messages start piling up, | whereas by late evening | I usually feel mentally DRAINED. | Last Tuesday, for instance, | I drafted an entire analytical report before NINE | in one quiet, uninterrupted stretch.",
+              "cleanSpokenText": "Honestly, I tend to tackle my toughest work first thing in the morning. My concentration stays much sharper before messages start piling up, whereas by late evening I usually feel mentally drained. Last Tuesday, for instance, I drafted an entire analytical report before nine in one quiet, uninterrupted stretch."
+            },
+            {
+              "stressMarkedTranscript": "Mostly in a SHARED library, actually, | because seeing other people quietly focused | keeps me off my PHONE. | Whenever I revise alone in my bedroom, | a ten-minute tea break easily stretches into FORTY minutes, | so changing physical spaces helps me switch into work mode immediately.",
+              "cleanSpokenText": "Mostly in a shared library, actually, because seeing other people quietly focused keeps me off my phone. Whenever I revise alone in my bedroom, a ten-minute tea break easily stretches into forty minutes, so changing physical spaces helps me switch into work mode immediately."
+            },
+            {
+              "stressMarkedTranscript": "I usually map everything onto a single WEEKLY grid on Sunday evening | and rank tasks by deadline WEIGHT rather than ease. | Tackling the heaviest research section FIRST | stops minor errands from swallowing the whole afternoon, | and ticking off small daily milestones keeps stress manageable.",
+              "cleanSpokenText": "I usually map everything onto a single weekly grid on Sunday evening and rank tasks by deadline weight rather than ease. Tackling the heaviest research section first stops minor errands from swallowing the whole afternoon, and ticking off small daily milestones keeps stress manageable."
+            },
+            {
+              "stressMarkedTranscript": "After an exhausting day, | I try to step away from SCREENS completely | and take a brisk twenty-minute walk around our neighbourhood park. | Listening to a light history podcast while walking | acts as a mental RESET, | so I return home far calmer than if I had scrolled through social feeds.",
+              "cleanSpokenText": "After an exhausting day, I try to step away from screens completely and take a brisk twenty-minute walk around our neighbourhood park. Listening to a light history podcast while walking acts as a mental reset, so I return home far calmer than if I had scrolled through social feeds."
+            }
+          ]
         },
         "recall": {
           "sprintTitle": "Closed-Book 180-Second Part 1 Fluency & Anti-Cliché Sprint",
@@ -306,6 +353,35 @@
             "awkwardBand6Sentence": "So yeah, like I said before, the town was really historic and the food was also very delicious, and I think everybody should travel there someday.",
             "naturalBand8Sentence": "Ever since that visit, I have been much more mindful about choosing locally owned stays rather than package tours, and if I ever travel with my younger sister next year, I would love to introduce her to that same workshop.",
             "why": "Transitioning into present-perfect reflection and a future conditional unlocks fresh meaning and high-band GRA instead of repeating earlier adjectives."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Part 2 Cue Card delivery habit that traps candidates at Band 6.0 in FC and GRA.",
+            "violatedCriterion": "FC",
+            "clauses": [
+              {
+                "id": "m6-l2-c1",
+                "text": "During the 60-second prep window, I jot 6–8 rapid trigger keywords across Past, Turning Point, Present, and Future,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean temporal-spine note-taking prevents reading from a script."
+              },
+              {
+                "id": "m6-l2-c2",
+                "text": "then rattle through all four bullets in repetitive past simple (\"I went, we saw, it was nice\") and stop at 55 seconds,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Treating the Cue Card like a 55-second checklist stalls Fluency & Coherence at Band 5.5–6.0 and restricts GRA to flat past-simple narration."
+              },
+              {
+                "id": "m6-l2-c3",
+                "text": "before closing with how the trip changed my habits ever since and what I would plan next time.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Present-perfect and conditional reflection naturally elevates GRA and sustains 100–120s length."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Two years ago I visited Hunza with my university friends during summer break. We explored old wooden houses and met a local carpenter who explained his family’s carving tradition. It made me appreciate local culture much more, and now I always look for authentic experiences when travelling.",
+            "plateauNote": "Clear narrative arc sustaining solid length with accurate grammar, yet stays mostly in simple past and general phrasing (\"appreciate local culture\") without vivid sensory detail or past-perfect/conditional depth."
           }
         },
         "mastery": {
@@ -326,7 +402,11 @@
               "Q2 Turning Point (30–70s): Unexpected rainstorm led to a candid tea conversation with a third-generation ceramic artisan about preserving local heritage.",
               "Q3 Present Impact (70–100s): Ever since returning, have prioritized community-run guesthouses and slower cultural immersion over checklist sightseeing.",
               "Q4 Future Reflection (100–120s): If given the chance to visit another historic region, would plan fewer stops and spend time learning a local craft."
-            ]
+            ],
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "One cross-cultural journey | that genuinely reshaped how I think about TRAVEL | took place two autumns ago | in a centuries-old hillside town in HUNZA. | Prior to that trip, | I had always treated holidays as a RACE to tick off famous viewpoints, | so I arrived with two university classmates | carrying a tightly packed itinerary. | Everything shifted on our SECOND evening, | when a sudden mountain downpour pushed us under the awning | of a small family woodcarving workshop. | Rather than trying to sell SOUVENIRS, | the elder artisan invited us inside for green tea | and demonstrated how three generations of carvers | season local walnut timber slowly | and adapt classical geometric motifs for modern timber homes. | Watching that patient craftsmanship | completely slowed down my PACE of travel. | Ever since returning home, | I have consciously chosen locally owned guesthouses | over standardized chain hotels, | and if I ever organize an educational exchange abroad, | I would build an entire week | around hands-on community apprenticeships rather than rushed bus tours.",
+              "cleanSpokenText": "One cross-cultural journey that genuinely reshaped how I think about travel took place two autumns ago in a centuries-old hillside town in Hunza. Prior to that trip, I had always treated holidays as a race to tick off famous viewpoints, so I arrived with two university classmates carrying a tightly packed itinerary. Everything shifted on our second evening, when a sudden mountain downpour pushed us under the awning of a small family woodcarving workshop. Rather than trying to sell souvenirs, the elder artisan invited us inside for green tea and demonstrated how three generations of carvers season local walnut timber slowly and adapt classical geometric motifs for modern timber homes. Watching that patient craftsmanship completely slowed down my pace of travel. Ever since returning home, I have consciously chosen locally owned guesthouses over standardized chain hotels, and if I ever organize an educational exchange abroad, I would build an entire week around hands-on community apprenticeships rather than rushed bus tours."
+            }
           },
           "rubricFocusNotes": {
             "FC": "Sustain an uninterrupted, cohesive narrative for 100–120 seconds (roughly 170–240 words) using clear temporal signposts ('Prior to...', 'What shifted everything was...', 'Ever since...').",
@@ -506,6 +586,35 @@
             "awkwardBand6Sentence": "On the ceiling there was a... uhh... sorry, I do not remember the English name for that painting thing, anyway it was very nice.",
             "naturalBand8Sentence": "Across the vaulted ceiling there was an intricate hand-painted mural—essentially botanical scenes brushed directly onto wet plaster—that immediately drew everyone's gaze upward.",
             "why": "Skillful circumlocution ('essentially botanical scenes brushed directly onto wet plaster') keeps speech rhythm unbroken and showcases rich lexical flexibility."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Part 2 speaking moment that breaks Fluency & Coherence through language-search dead air.",
+            "violatedCriterion": "FC",
+            "clauses": [
+              {
+                "id": "m6-l3-c1",
+                "text": "What struck me immediately inside the Wazir Khan courtyard was the intricate glazed tilework glowing in late sun,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Vivid Band 8.0 sensory collocation (\"intricate glazed tilework\") avoiding \"very nice\"."
+              },
+              {
+                "id": "m6-l3-c2",
+                "text": "and above the hall there was a... uhh... sorry, I forgot the English word for that very big round roof thing,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Stopping dead to apologize for a missing noun signals language-related hesitation—Band 8.0 speakers paraphrase smoothly by appearance/function (\"a vaulted dome lined with floral mosaics\")."
+              },
+              {
+                "id": "m6-l3-c3",
+                "text": "which anchors collective memory far better than standardized commercial malls.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong closing contrast lifting lexical precision."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I visited the historic Wazir Khan Mosque in Lahore last winter, and I was impressed by the colorful painted walls and traditional artwork inside. A guide showed us how experts repair damaged plaster carefully so future generations can still admire the heritage.",
+            "plateauNote": "Maintains smooth flow with zero dead-air apologies (Band 7.0), yet leans on familiar adjectives (\"colorful\", \"traditional\") rather than domain-specific collocations (\"mineral pigments\", \"painstaking craft\")."
           }
         },
         "mastery": {
@@ -526,7 +635,11 @@
               "Q2 Vivid Craft Detail (30–70s): Meticulously restored cedar screens, hand-ground mineral inks, live master calligrapher demonstrating reed-pen strokes.",
               "Q3 Smooth Paraphrase & Reflection (70–100s): Unlike disposable digital trends, functions as a living archive linking craftspeople across generations.",
               "Q4 Preservation Argument (100–120s): If public councils sustain modest conservation grants and school visits, younger citizens will inherit tangible cultural identity."
-            ]
+            ],
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "A historic space | that I firmly believe deserves long-term public PRESERVATION | is the restored Wazir Khan courtyard and heritage gallery | inside Lahore’s Walled City. | I visited last DECEMBER | during a university architectural walk | led by a local conservation specialist. | What immediately catches your eye | the moment you step beneath the entrance arch | is the intricate glazed TILEWORK | —essentially hand-cut mosaic panels arranged in delicate floral geometry | that still glow in late-afternoon sunlight. | Even more memorable than the facade | was watching restoration artisans grind natural mineral pigments by hand | to repair weather-damaged lime plaster | without erasing the original seventeenth-century brushstrokes. | Seeing that painstaking craft up close | turned textbook history into a LIVING archive. | Unlike modern glass shopping complexes | that look virtually identical in every metropolis, | spaces like this anchor collective memory | and remind younger citizens | that sustainable, climate-adapted architecture has deep local roots worth protecting for future generations.",
+              "cleanSpokenText": "A historic space that I firmly believe deserves long-term public preservation is the restored Wazir Khan courtyard and heritage gallery inside Lahore’s Walled City. I visited last December during a university architectural walk led by a local conservation specialist. What immediately catches your eye the moment you step beneath the entrance arch is the intricate glazed tilework, essentially hand-cut mosaic panels arranged in delicate floral geometry that still glow in late-afternoon sunlight. Even more memorable than the facade was watching restoration artisans grind natural mineral pigments by hand to repair weather-damaged lime plaster without erasing the original seventeenth-century brushstrokes. Seeing that painstaking craft up close turned textbook history into a living archive. Unlike modern glass shopping complexes that look virtually identical in every metropolis, spaces like this anchor collective memory and remind younger citizens that sustainable, climate-adapted architecture has deep local roots worth protecting for future generations."
+            }
           },
           "rubricFocusNotes": {
             "FC": "Maintain steady 110–120 second momentum; handle any brief lexical refinement with smooth transitions ('or rather...', 'to put it more precisely...') rather than dead pauses.",
@@ -706,6 +819,35 @@
             "awkwardBand6Sentence": "Yes, definitely, because my little brother spends too much time on his phone every night and teenagers never know what is right or wrong.",
             "naturalBand8Sentence": "To a large extent, yes, because adolescents now encounter complex digital risks—such as online fraud and copyright misuse—long before they enter adulthood. Embedding practical case studies into secondary curricula helps students grasp real legal consequences early on, which is far more preventative than penalizing ignorance later.",
             "why": "The Band 8.0 response stays at the societal level ('adolescents', 'secondary curricula'), traces a clear preventative causal mechanism, and avoids personal family digressions."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Part 3 response segment that drops analytical register back to Band 6.0 personal anecdote.",
+            "violatedCriterion": "FC",
+            "clauses": [
+              {
+                "id": "m6-l4-c1",
+                "text": "Broadly speaking, short custodial terms rarely resolve the underlying economic drivers of minor non-violent offenses,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong societal zoom-out with hedged analytical framing (\"Broadly speaking\", \"rarely\")."
+              },
+              {
+                "id": "m6-l4-c2",
+                "text": "but in my street someone stole a motorbike once, so every single criminal everywhere must get long prison sentences forever,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Collapsing an abstract Part 3 policy question into a single street anecdote plus unhedged absolutes (\"every single criminal\", \"forever\") stalls FC and TR/LR nuance."
+              },
+              {
+                "id": "m6-l4-c3",
+                "text": "whereas accredited trade apprenticeships give first-time offenders a viable lawful livelihood.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Crisp contrastive cause-effect mechanism illustrating Band 8.0 Part 3 reasoning."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Generally, I think community rehabilitation works well for minor offenses because short prison stays often make it harder for people to find jobs afterward. However, serious crimes still require strict prison sentences to keep the public safe.",
+            "plateauNote": "Zooms out appropriately to society and distinguishes minor vs. serious crime (Band 7.0), yet lacks a concrete institutional mechanism explaining how accountability and vocational credentials curb reoffending."
           }
         },
         "mastery": {
@@ -715,22 +857,38 @@
             {
               "question": "Why do you think some justice systems are shifting away from short prison sentences toward community-based rehabilitation for non-violent offenses?",
               "examinerPushbackProbe": "Critics argue that community service feels too lenient to victims of crime. How would you respond to that concern?",
-              "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment."
+              "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Broadly speaking, | brief custodial sentences rarely address the economic DRIVERS of minor non-violent offending. | While victims clearly deserve visible ACCOUNTABILITY, | locking up first-time offenders for a few months often severs lawful employment | and deepens social isolation. | Pairing community restitution with accredited vocational TRAINING | gives people a realistic stake in lawful work, | which tends to curb repeat offending over time.",
+                "cleanSpokenText": "Broadly speaking, brief custodial sentences rarely address the economic drivers of minor non-violent offending. While victims clearly deserve visible accountability, locking up first-time offenders for a few months often severs lawful employment and deepens social isolation. Pairing community restitution with accredited vocational training gives people a realistic stake in lawful work, which tends to curb repeat offending over time."
+              }
             },
             {
               "question": "To what extent can early education and youth community programs prevent crime more effectively than stricter policing alone?",
               "examinerPushbackProbe": "Even well-funded cities with strong schools still experience crime—doesn't that prove policing matters more?",
-              "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses."
+              "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "I see prevention and policing | as COMPLEMENTARY layers rather than rivals. | Visible policing manages IMMEDIATE public safety once trouble breaks out, | whereas after-school mentoring, community sports access, | and clear technical job pathways | narrow the pipeline of future offenses years earlier. | Relying on enforcement ALONE | treats symptoms while leaving neighbourhood opportunity gaps untouched.",
+                "cleanSpokenText": "I see prevention and policing as complementary layers rather than rivals. Visible policing manages immediate public safety once trouble breaks out, whereas after-school mentoring, community sports access, and clear technical job pathways narrow the pipeline of future offenses years earlier. Relying on enforcement alone treats symptoms while leaving neighbourhood opportunity gaps untouched."
+              }
             },
             {
               "question": "How has the growth of digital commerce and social platforms changed the kinds of laws governments need to enforce today?",
               "examinerPushbackProbe": "Since online fraud often crosses national borders, can national legal systems ever keep pace with technology?",
-              "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms."
+              "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Digital commerce has dramatically widened the GAP | between how quickly financial scams evolve | and how slowly traditional statutes are drafted. | Because fraudulent networks operate across national BORDERS, | domestic police forces cannot tackle them in isolation. | Governments increasingly need cross-border data-sharing treaties | alongside mandatory platform-level seller verification | so deceptive accounts are blocked before consumers lose savings.",
+                "cleanSpokenText": "Digital commerce has dramatically widened the gap between how quickly financial scams evolve and how slowly traditional statutes are drafted. Because fraudulent networks operate across national borders, domestic police forces cannot tackle them in isolation. Governments increasingly need cross-border data-sharing treaties alongside mandatory platform-level seller verification so deceptive accounts are blocked before consumers lose savings."
+              }
             },
             {
               "question": "Should major corporations face steeper financial penalties or mandatory public oversight when they breach environmental or consumer-protection laws?",
               "examinerPushbackProbe": "What if harsh penalties discourage businesses from investing and creating local jobs?",
-              "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors."
+              "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Transparent, predictable compliance STANDARDS | matter even more than dramatic one-off fines. | When large firms treat modest penalties as a routine operating expense, | mandatory public safety audits and binding remediation timelines | prove far more effective. | Interestingly, consistent enforcement also protects ETHICAL companies | from being undercut by reckless competitors who cut environmental corners.",
+                "cleanSpokenText": "Transparent, predictable compliance standards matter even more than dramatic one-off fines. When large firms treat modest penalties as a routine operating expense, mandatory public safety audits and binding remediation timelines prove far more effective. Interestingly, consistent enforcement also protects ethical companies from being undercut by reckless competitors who cut environmental corners."
+              }
             }
           ],
           "rubricFocusNotes": {
@@ -911,6 +1069,35 @@
             "awkwardBand6Sentence": "Oh, yes, sorry, that is a very interesting question. Maybe you are right and labels will destroy small businesses completely.",
             "naturalBand8Sentence": "That is a realistic worry in the short term, since some viewers do scroll past overt ads. However, hidden endorsements tend to backfire far worse once audiences feel misled, so transparent partnerships with genuinely relevant products are likely to convert better over time.",
             "why": "It acknowledges the short-term commercial friction calmly, pivots to a stronger trust mechanism, and finishes with hedged probabilistic reasoning."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Part 3 pushback reaction that signals collapse under examiner challenge.",
+            "violatedCriterion": "FC",
+            "clauses": [
+              {
+                "id": "m6-l5-c1",
+                "text": "That is a realistic concern, since independent creators genuinely rely on sponsorships to sustain free tutorials.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Poised, genuine concession acknowledging the examiner’s probe calmly."
+              },
+              {
+                "id": "m6-l5-c2",
+                "text": "Uhh, that is a very interesting question... maybe you are right, so we should cancel all rules and social media will completely kill journalism.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Opening with a stock stalling filler, abandoning your stance instantly under light pushback, and making an unhedged \"will completely kill\" claim caps FC and GRA."
+              },
+              {
+                "id": "m6-l5-c3",
+                "text": "Looking ahead a decade, audiences are likely to reward creators who label paid endorsements transparently.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Controlled Band 8.0 epistemic hedging (\"are likely to\") paired with a clear market mechanism."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I understand why small creators worry about losing sponsorships, yet labelling advertisements clearly does not ban sponsorships—it simply lets viewers decide for themselves. Over time, honest creators will probably keep more followers.",
+            "plateauNote": "Holds stance calmly under examiner pushback with polite concession (Band 7.0), yet relies on basic hedging (\"probably\") and general phrasing rather than richer conditional speculation (\"provided they establish transparent standards\")."
           }
         },
         "mastery": {
@@ -920,22 +1107,38 @@
             {
               "question": "Why do many audiences today say they trust traditional news outlets less than previous generations did?",
               "examinerPushbackProbe": "Yet people still share headlines on social media without checking the source—does that mean audiences care more about speed than accuracy?",
-              "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust."
+              "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Part of the erosion stems from shrinking newsroom VERIFICATION budgets | as advertising revenue migrated to digital platforms. | When traditional outlets chase viral clicks | and blur factual reporting with heated commentary, | audiences understandably grow sceptical. | Rebuilding baseline public trust | requires separating straight news clearly from opinion | and publishing transparent corrections whenever errors slip through.",
+                "cleanSpokenText": "Part of the erosion stems from shrinking newsroom verification budgets as advertising revenue migrated to digital platforms. When traditional outlets chase viral clicks and blur factual reporting with heated commentary, audiences understandably grow sceptical. Rebuilding baseline public trust requires separating straight news clearly from opinion and publishing transparent corrections whenever errors slip through."
+              }
             },
             {
               "question": "Should governments restrict algorithmically targeted advertising aimed at children and teenagers?",
               "examinerPushbackProbe": "Parents already have device controls—why should regulators step in instead of leaving it to families?",
-              "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards."
+              "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Admittedly, attentive PARENTAL guidance remains an essential first safeguard. | Still, opaque behavioural profiling algorithms | operate invisibly behind the screen, | making it virtually impossible for busy parents to audit every feed manually. | Enforcing platform-level age defaults | that disable behavioural tracking for minors | offers a far fairer structural boundary.",
+                "cleanSpokenText": "Admittedly, attentive parental guidance remains an essential first safeguard. Still, opaque behavioural profiling algorithms operate invisibly behind the screen, making it virtually impossible for busy parents to audit every feed manually. Enforcing platform-level age defaults that disable behavioural tracking for minors offers a far fairer structural boundary."
+              }
             },
             {
               "question": "How might generative media and synthetic video reshape the way citizens verify news over the next ten years?",
               "examinerPushbackProbe": "Could synthetic media become so realistic that verification tools stop working altogether?",
-              "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism."
+              "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Over the next decade, | synthetic video is LIKELY to raise everyday audience scepticism | toward unverified viral clips. | Provided newsrooms and camera makers adopt open cryptographic PROVENANCE standards, | reputable outlets could actually see renewed demand | for accountable, source-checked journalism | precisely because unverified feeds become harder to trust at face value.",
+                "cleanSpokenText": "Over the next decade, synthetic video is likely to raise everyday audience scepticism toward unverified viral clips. Provided newsrooms and camera makers adopt open cryptographic provenance standards, reputable outlets could actually see renewed demand for accountable, source-checked journalism precisely because unverified feeds become harder to trust at face value."
+              }
             },
             {
               "question": "Do influencers have the same ethical responsibility as trained journalists when recommending health or financial products?",
               "examinerPushbackProbe": "Audiences know influencers are entertainers, not doctors or bankers—isn't the responsibility ultimately on the buyer?",
-              "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified."
+              "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "While adult viewers certainly bear some critical responsibility, | influencers with millions of followers wield massive ASYMMETRIC reach. | Because followers build warm personal trust in a creator’s daily lifestyle, | unverified health or investment promotions can inflict real financial and medical harm. | Requiring clear sponsorship disclosure | and basic factual substantiation | is a proportionate ethical baseline.",
+                "cleanSpokenText": "While adult viewers certainly bear some critical responsibility, influencers with millions of followers wield massive asymmetric reach. Because followers build warm personal trust in a creator’s daily lifestyle, unverified health or investment promotions can inflict real financial and medical harm. Requiring clear sponsorship disclosure and basic factual substantiation is a proportionate ethical baseline."
+              }
             }
           ],
           "rubricFocusNotes": {
@@ -1122,6 +1325,35 @@
             "awkwardBand6Sentence": "Trying to imitate an exaggerated foreign accent while speaking as rapidly as possible without pausing.",
             "naturalBand8Sentence": "Speaking at a steady conversational pace with clear thought-group pauses, relaxed function words, and clear pitch stress on key meaning contrasts.",
             "why": "Speeding up or faking an accent often degrades clarity; rhythmic chunking and nuclear stress immediately make any natural accent effortless to understand."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the spoken-delivery pattern that flattens Pronunciation (P) at Band 6.0.",
+            "violatedCriterion": "P",
+            "clauses": [
+              {
+                "id": "m6-l6-c1",
+                "text": "Grouping phrases into calm thought chunks with brief breath pauses at natural clause boundaries,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Core hallmark of Band 7.5–8.5 stress-timed English prosody."
+              },
+              {
+                "id": "m6-l6-c2",
+                "text": "hitting every function word (\"in\", \"the\", \"that\", \"to\", \"of\") with equal heavy volume and zero pitch contrast,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Syllable-timed monotone stress forces the examiner to work harder to locate contrasting meaning—keep grammar glue words light and stress key content words."
+              },
+              {
+                "id": "m6-l6-c3",
+                "text": "and highlighting contrasting meaning anchors (\"SHORT-term cost\" versus \"LONG-term value\") with natural pitch movement.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Exemplary contrastive nuclear stress supporting effortless Band 8.0+ intelligibility."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Looking ahead, phased retirement is likely to become more common because older staff can shift into part-time mentoring roles, which helps pension budgets and keeps experienced professionals active.",
+            "plateauNote": "Clear individual sounds and intelligible rhythm (Band 7.0 Pronunciation), yet delivered with even intonation across clauses instead of deliberate thought-group pausing and nuclear pitch contrast on key distinctions."
           }
         },
         "mastery": {
@@ -1148,23 +1380,39 @@
               "Q2 Demonstration Scene (30–70s): Never rushed; walked step-by-step through diagnosing the root problem instead of replacing parts impulsively.",
               "Q3 Present Value (70–100s): Ever since, have applied that calm troubleshooting mindset to academic projects and stressful deadlines.",
               "Q4 Future Legacy (100–120s): Hope to pass on both the practical craft and that patient mentorship style to younger siblings or trainees."
-            ]
+            ],
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "A practical skill that has stayed with me for YEARS | is basic household electrical troubleshooting and safe tool repair, | which my maternal UNCLE taught me when I was sixteen. | He had worked as a substation technician for three decades, | and before that summer I used to throw away any desk lamp or fan | the moment a switch stopped clicking. | One Saturday afternoon, | rather than fixing my broken study lamp HIMSELF, | he laid out a voltage tester, wire strippers, and a simple circuit diagram on the courtyard table. | First, he walked me through non-negotiable SAFETY checks | —disconnecting power and testing continuity before touching a single terminal. | Then he guided my hands step by step | while I replaced the frayed cord and tightened the brass contacts. | Hearing that lamp switch back on | gave me an unexpected surge of self-reliance. | Ever since that afternoon, | I inspect everyday appliances with calm curiosity instead of panic, | and if I ever mentor younger students, | I will copy his exact patience: explaining the underlying principle before handing over the tools.",
+              "cleanSpokenText": "A practical skill that has stayed with me for years is basic household electrical troubleshooting and safe tool repair, which my maternal uncle taught me when I was sixteen. He had worked as a substation technician for three decades, and before that summer I used to throw away any desk lamp or fan the moment a switch stopped clicking. One Saturday afternoon, rather than fixing my broken study lamp himself, he laid out a voltage tester, wire strippers, and a simple circuit diagram on the courtyard table. First, he walked me through non-negotiable safety checks, disconnecting power and testing continuity before touching a single terminal. Then he guided my hands step by step while I replaced the frayed cord and tightened the brass contacts. Hearing that lamp switch back on gave me an unexpected surge of self-reliance. Ever since that afternoon, I inspect everyday appliances with calm curiosity instead of panic, and if I ever mentor younger students, I will copy his exact patience: explaining the underlying principle before handing over the tools."
+            }
           },
           "part3FollowUps": [
             {
               "question": "As life expectancy rises in many societies, how should workplaces adapt to support experienced older employees who wish to remain active?",
               "examinerPushbackProbe": "Some employers worry that keeping older staff longer blocks promotion opportunities for younger graduates—is that a fair objection?",
-              "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts."
+              "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Admittedly, rigid corporate HIERARCHIES | can bottleneck promotions if senior posts never rotate. | However, shifting experienced employees into PHASED part-time mentoring or advisory tracks | solves both challenges simultaneously: | younger cohorts move into operational leadership | while organizations retain decades of institutional judgement and lower pension strain.",
+                "cleanSpokenText": "Admittedly, rigid corporate hierarchies can bottleneck promotions if senior posts never rotate. However, shifting experienced employees into phased part-time mentoring or advisory tracks solves both challenges simultaneously: younger cohorts move into operational leadership while organizations retain decades of institutional judgement and lower pension strain."
+              }
             },
             {
               "question": "How has urban migration changed the way families care for aging parents compared with fifty years ago?",
               "examinerPushbackProbe": "Should elder care be primarily a family obligation, or should municipal governments fund professional community care centers?",
-              "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout."
+              "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Rapid urban migration has made multi-generational living far LESS automatic | than it was fifty years ago, | when extended families shared a single compound. | Rather than viewing elder care as an either-or choice | between family devotion and public services, | cities need a shared PARTNERSHIP | pairing regular family visits with subsidized daytime community hubs and accessible clinics.",
+                "cleanSpokenText": "Rapid urban migration has made multi-generational living far less automatic than it was fifty years ago, when extended families shared a single compound. Rather than viewing elder care as an either-or choice between family devotion and public services, cities need a shared partnership pairing regular family visits with subsidized daytime community hubs and accessible clinics."
+              }
             },
             {
               "question": "In what ways can cities redesign housing and public transport so they serve both young families and older residents equally well?",
               "examinerPushbackProbe": "Accessible redesigns cost substantial public money—how would you persuade taxpayers to prioritize them over faster highways?",
-              "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs."
+              "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs.",
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "Universal DESIGN is the smartest municipal investment | because features built for older residents benefit everyone at once. | Step-free bus boarding, shaded public benches, | and mixed-generation neighbourhood plazas | simultaneously help parents pushing strollers, daily commuters, and seniors | —while keeping older citizens socially connected and reducing avoidable healthcare costs.",
+                "cleanSpokenText": "Universal design is the smartest municipal investment because features built for older residents benefit everyone at once. Step-free bus boarding, shaded public benches, and mixed-generation neighbourhood plazas simultaneously help parents pushing strollers, daily commuters, and seniors, while keeping older citizens socially connected and reducing avoidable healthcare costs."
+              }
             }
           ],
           "rubricFocusNotes": {
@@ -1172,7 +1420,25 @@
             "LR": "Sustain natural intergenerational and urban-policy collocations ('phased retirement', 'institutional knowledge', 'caregiver burnout', 'universal design') without memorized clichés.",
             "GRA": "Maintain high accuracy and range from minute 1 to minute 14, blending narrative tenses in Part 2 with concessive and speculative clauses in Part 3.",
             "P": "Use live microphone recording to demonstrate clear thought-group chunking, contrastive nuclear stress, and confident intonation contours across every stage."
-          }
+          },
+          "part1ModelResponses": [
+            {
+              "stressMarkedTranscript": "Most of my immediate family still lives within TWENTY minutes of one another | in the same city, | although two of my cousins recently relocated abroad for engineering work. | Having grandparents just down the road | makes casual weekend drop-ins effortless | rather than turning every visit into a formal trip.",
+              "cleanSpokenText": "Most of my immediate family still lives within twenty minutes of one another in the same city, although two of my cousins recently relocated abroad for engineering work. Having grandparents just down the road makes casual weekend drop-ins effortless rather than turning every visit into a formal trip."
+            },
+            {
+              "stressMarkedTranscript": "At least TWICE a week, usually on Friday evenings | and Sunday afternoons after lunch. | Sitting over tea with my grandfather | slows down the pace of a busy academic week, | and his stories about how our neighbourhood evolved over fifty years | always give me fresh perspective.",
+              "cleanSpokenText": "At least twice a week, usually on Friday evenings and Sunday afternoons after lunch. Sitting over tea with my grandfather slows down the pace of a busy academic week, and his stories about how our neighbourhood evolved over fifty years always give me fresh perspective."
+            },
+            {
+              "stressMarkedTranscript": "Only PARTIALLY, to be honest. | Our local parks have lovely shaded benches where older residents chat every morning, | whereas cracked pavements and fast motorbike traffic | make crossing main avenues unnecessarily stressful. | Adding continuous level footpaths | would make daily walks far more welcoming for seniors.",
+              "cleanSpokenText": "Only partially, to be honest. Our local parks have lovely shaded benches where older residents chat every morning, whereas cracked pavements and fast motorbike traffic make crossing main avenues unnecessarily stressful. Adding continuous level footpaths would make daily walks far more welcoming for seniors."
+            },
+            {
+              "stressMarkedTranscript": "My grandmother taught me never to send an ANGRY reply on the same evening | —instead, sleep on it and re-read it calmly at breakfast. | That simple twenty-four-hour rule | has saved me from countless avoidable misunderstandings | both in group projects and with close friends.",
+              "cleanSpokenText": "My grandmother taught me never to send an angry reply on the same evening; instead, sleep on it and re-read it calmly at breakfast. That simple twenty-four-hour rule has saved me from countless avoidable misunderstandings both in group projects and with close friends."
+            }
+          ]
         },
         "recall": {
           "sprintTitle": "Closed-Book 180-Second Pronunciation & Full 3-Part Exam Mastery Sprint",

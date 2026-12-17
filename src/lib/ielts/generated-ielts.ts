@@ -3,6 +3,7 @@
 import type {
   CoreSpiralBridgeTarget,
   IeltsAdvisoryPrerequisiteConfig,
+  IeltsAuthoredEnduranceModuleFile,
   IeltsAuthoredLessonEntry,
   IeltsCompiledModule,
   IeltsMacroThemeBlueprint,
@@ -169,10 +170,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Official 9-Band Arithmetic, Task-2 Double Weighting & Track Asymmetry",
             "explanation": "IELTS awards a 0.0 to 9.0 score across four equal papers (Listening, Reading, Writing, Speaking). Your Overall Band is the arithmetic mean of those four scores rounded to the nearest 0.5: any mean ending in .25 rounds up to .5 (for example, 7.25 becomes Band 7.5), any mean ending in .75 rounds up to the next whole band (6.75 becomes Band 7.0), while .125 and .625 round down. Inside the 60-minute Writing paper, Task 2 carries twice the weight of Task 1: Writing Band = (Task 1 + 2 × Task 2) ÷ 3. Finally, Academic and General Training share identical Listening, Speaking, and Task 2 papers, but differ sharply in Reading raw-score thresholds: Band 7.0 typically requires roughly 30/40 on Academic passages versus roughly 34/40 on General Training workplace and survival texts.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause in this candidate’s test-day plan that creates the steepest Band-score risk under official IELTS mechanics.",
+              "violatedCriterion": "TIME_PACING",
+              "clauses": [
+                {
+                  "id": "m1-l1-c1",
+                  "text": "I will treat Listening recordings as single-play audio and preview each section during pauses,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Solid exam habit: IELTS Listening plays once, so active previewing protects accuracy. Keep inspecting the remaining clauses."
+                },
+                {
+                  "id": "m1-l1-c2",
+                  "text": "spend 32 minutes polishing Task 1 before rushing Task 2 in 28 minutes without editing,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Writing Task 2 carries double (2/3) weight—starving it to 28 minutes while over-investing in the 1/3 Task 1 report depresses your overall Writing band."
+                },
+                {
+                  "id": "m1-l1-c3",
+                  "text": "and enter every Reading answer directly onto the sheet as soon as I verify its proof span.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong habit: Reading grants zero extra transfer minutes, so live answer entry prevents blank fields at minute 60."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Exam Gameplan (Hidden Structural Trap)",
               "excerpt": "I will spend 32 minutes making my Task 1 chart report spotless, rush Task 2 in 28 minutes without checking my conclusion, circle Reading answers on the question sheet to copy at minute 55, and memorize full Speaking Part 2 scripts.",
               "weaknessSummary": "Over-invests in the 1/3 Writing component, starves the 2/3 essay, risks blank Reading fields because Reading has zero extra transfer minutes, and triggers examiner interruption on memorized speech."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I try to finish Writing Task 1 in about 25 minutes so Task 2 still gets 35 minutes, copy my Reading answers at minute 57 once I finish Passage 3, and prepare rough Speaking ideas rather than reading full memorized speeches.",
+              "plateauNote": "Clears the worst Band 6.0 blunders, yet still leaks 5 critical editing minutes from double-weighted Task 2 and risks a last-minute Reading transfer panic if Passage 3 runs tight."
             },
             "band8Specimen": {
               "label": "Band 8.0 Exam Gameplan (Psychometric Control)",
@@ -435,10 +465,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Decoding the Four Band 6.0 Negative Descriptors Across TR, CC, LR, and GRA",
             "explanation": "In IELTS Writing and Speaking, the jump from Band 6.0 to Band 7.5+ is governed by eliminating specific negative descriptors written directly into the official public rubrics. Under Task Response (TR), Band 6.0 occurs when conclusions are repetitive, one side of a two-part prompt is glossed over, or ideas are stated as bare headlines without mechanism and consequence. Under Coherence and Cohesion (CC), Band 6.0 is triggered by mechanical or overused front-loaded linkers ('First and foremost', 'Last but not least') and weak pronoun/noun referencing across sentences. Under Lexical Resource (LR), risky thesaurus substitutions ('make a colossal increment in joblessness') violate natural collocation and lower the score compared with accurate mid-register academic collocations ('accelerate structural job displacement'). Under Grammatical Range and Accuracy (GRA), Band 7.0+ explicitly requires 'frequent error-free sentences': forcing convoluted multi-clause sentences full of tense, article, or subject-verb slips actually traps the writer at Band 6.0, whereas controlled relative clauses, concessions, and participles delivered cleanly lift GRA to Band 7.5–8.0.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause that directly triggers a Band 6.0 Lexical Resource & Cohesion ceiling under official examiner descriptors.",
+              "violatedCriterion": "LR",
+              "clauses": [
+                {
+                  "id": "m1-l2-c1",
+                  "text": "Automated inspection equipment can lower unit manufacturing costs across regional factories,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean academic collocation (\"unit manufacturing costs\") and accurate clause grammar. Look for forced clichés or broken register."
+                },
+                {
+                  "id": "m1-l2-c2",
+                  "text": "First and foremost, artificial intelligence is a double-edged sword causing humongous job abolition,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Front-loading a mechanical starter (\"First and foremost\"), a memorized cliché (\"double-edged sword\"), and unnatural collocation (\"humongous job abolition\") caps both CC and LR at Band 6.0."
+                },
+                {
+                  "id": "m1-l2-c3",
+                  "text": "so employers should co-fund practical mid-career reskilling for displaced technicians.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Concrete, natural policy wording (\"co-fund practical mid-career reskilling\") without vague slogans. Inspect the earlier clause."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Writing Excerpt (All Four Negative Ceilings Active)",
               "excerpt": "First and foremost, artificial intelligence is a double-edged sword that brings humongous job abolition in contemporary society. Moreover, factories use smart machines, which causes workers losing their livelihood and creating economic catastrophe. Furthermore, governments must do something about this burning issue immediately.",
               "weaknessSummary": "Cliches ('double-edged sword', 'burning issue'), mechanical linkers ('First and foremost', 'Moreover', 'Furthermore'), unnatural collocations ('humongous job abolition'), vague policy slogan ('do something'), and a broken participle/verb clause ('causes workers losing... and creating')."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Automation raises factory efficiency, and although some workers lose routine jobs, companies can train them for newer roles. Therefore, governments should support training programs so that unemployment does not rise sharply.",
+              "plateauNote": "Grammatically clean and free of Band 6.0 clichés, yet relies on generic verbs (\"train them\", \"support\") and broad claims rather than precise domain collocations and concrete policy mechanisms."
             },
             "band8Specimen": {
               "label": "Band 8.0 Writing Excerpt (All Four Ceilings Cleared)",
@@ -705,10 +764,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Progressive Section Budgeting, Track Asymmetry & Listening Pre-Read Triage",
             "explanation": "IELTS passages and audio recordings escalate systematically in conceptual density from Section 1 to the final section, yet every correct question earns strictly 1 raw mark. Splitting Reading 17 minutes (Section 1), 20 minutes (Section 2), and 23 minutes (Section 3) aligns your clock with rising difficulty while leaving zero unattempted items—because IELTS has no negative marking and zero extra transfer time. On General Training, Section 1 contains short everyday notices and Section 2 contains workplace handbooks; because those texts are more transparent than Academic essays, the raw-score curve tightens sharply (Band 7.0 requires roughly 34–35/40 on GT versus roughly 30/40 on Academic), making 1-letter spelling and word-limit slips doubly costly. In Writing, Academic Task 1 asks for a 150-word objective data/process/map summary while GT Task 1 asks for a 150-word formal, semi-formal, or personal letter—yet BOTH tracks share the exact same 20m / 40m cutoff and the exact same double-weighted Task 2 essay. In Listening, every 30- to 45-second preview window before a recording starts is pure gold: underline the word-limit cap ('ONE WORD AND/OR A NUMBER'), predict the missing grammatical slot (noun, price, date, postcode), and prepare for speaker self-correction.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the pacing decision that destroys Reading Passage 3 accuracy on the 60-minute clock.",
+              "violatedCriterion": "TIME_PACING",
+              "clauses": [
+                {
+                  "id": "m1-l3-c1",
+                  "text": "I scan the word-limit cap before every Listening section and underline stem anchor nouns,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "High-value Listening triage behavior. Check the Reading clock allocation clause instead."
+                },
+                {
+                  "id": "m1-l3-c2",
+                  "text": "keep my eyes moving forward once a passage proof span confirms my answer,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Disciplined forward momentum. Look for where a single uncertain question steals minutes from an entire passage."
+                },
+                {
+                  "id": "m1-l3-c3",
+                  "text": "and spend 24 minutes perfecting Passage 1 so I never move past Q11 until 100% certain.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Every Reading item is worth strictly 1 mark—spending 24 minutes on Passage 1 starves Passage 3 and forfeits 5–6 easier marks later."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Pacing Log (Sunk-Cost Stalling & Unprepped Listening)",
               "excerpt": "I spent 24 minutes perfecting Reading Passage 1 because I refused to leave Q11 blank, took 22 minutes on Passage 2, and had only 14 minutes left for Passage 3—so I left 6 questions empty. During Listening pauses, I sat quietly waiting for the audio to start and missed the word-limit change from TWO WORDS to ONE WORD ONLY.",
               "weaknessSummary": "Violates the 90-second single-item cap, sacrifices six Passage 3 items to chase one uncertain Passage 1 point, leaves blank guesses despite zero penalty, and wastes Listening preview windows."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I split Reading into three flat 20-minute blocks and move on after two minutes if an item feels stuck, which lets me finish almost all questions though Passage 3 still feels rushed.",
+              "plateauNote": "Prevents catastrophic Passage 3 abandonment, yet flat 20/20/20 pacing ignores rising passage density—shifting to progressive 17/20/23 pacing unlocks calm Passage 3 verification."
             },
             "band8Specimen": {
               "label": "Band 8.0 Pacing Log (Progressive Splits & Active Preview Triage)",
@@ -971,10 +1059,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Highest-ROI Band Leverage & the 4-Week Diagnostic Study Loop",
             "explanation": "Improving an Overall Band score is an exercise in marginal return. Moving a paper from Band 8.0 to Band 8.5 often demands 40+ hours of refinement, whereas lifting a lagging paper from Band 6.0 to Band 7.0 through targeted trap elimination frequently takes 10–15 disciplined hours—and adds a full +0.25 to the four-paper average, enough to cross a .25 or .75 rounding threshold (for example, turning 7.0 + 7.0 + 6.0 + 7.0 = 6.75 -> 7.0 into 7.0 + 7.0 + 7.0 + 7.5 = 7.125, and with one more +0.5 lift to 7.25 -> Band 7.5). Effective readiness triage splits errors into two families: (1) Receptive Precision Leaks in Reading and Listening (`RAW_ACCURACY` and `SPELLING_WORD_LIMIT`: T/F/NG polarity slips, single-play distractor traps, plural/spelling mortality), and (2) Productive Rubric Ceilings in Writing and Speaking (`TA/TR/CC` missing overviews or uneven prompt coverage; `FC/LR/GRA/P` language-search hesitation, collocation slips, or clause errors). Once diagnosed, a 4-week loop maximizes retention: Week 1–2 attack your two weakest papers via M2–M6 timed mastery studios; daily 10-minute sessions harvest natural collocations and balanced debate mechanisms from M7 Theme Dossiers; and every missed error tag returns inside M8 Spaced Recall at Days 1, 3, 7, and 14 before a full timed mock.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the study-plan habit that keeps a candidate’s four-paper IELTS Overall Band stalled.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m1-l4-c1",
+                  "text": "I review my baseline band across all four papers to see which mean crosses the .25 threshold,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Smart ROI calculation—knowing how close you are to a .25/.75 rounding boundary guides weekly effort."
+                },
+                {
+                  "id": "m1-l4-c2",
+                  "text": "keep taking extra full Listening tests where I already score 7.5 while deferring Writing 6.0 until the final week,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Over-practicing an already-strong receptive paper while neglecting lagging productive rubrics (Writing 6.0) yields minimal Overall Band lift."
+                },
+                {
+                  "id": "m1-l4-c3",
+                  "text": "and pull natural topic collocations from Theme Dossiers to enrich my Speaking answers.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong lexical preparation habit. Inspect where weekly study hours are misallocated."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Study Schedule (Unfocused Mock Repetition)",
               "excerpt": "Every evening I complete another full Listening and Reading paper because I enjoy scoring 7.5 on them, skim past my wrong answers without recording why I missed them, and leave Writing and Speaking practice until the final weekend before test day.",
               "weaknessSummary": "Spends energy on already-strong papers, skips root-cause error logging, ignores productive rubric weaknesses until too late, and never schedules spaced retrieval."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I study all four papers equally for one hour each day and check the answer key at the end of every session, though I rarely categorize my recurring error patterns or revisit missed items a week later.",
+              "plateauNote": "Balanced effort lifts general familiarity to Band 7.0, yet equal-time practice without error-genome logging and Day 1/3/7/14 retrieval lets the same subtle traps recur on test day."
             },
             "band8Specimen": {
               "label": "Band 8.0 Study Schedule (Weakest-Criterion ROI Loop)",
@@ -1260,10 +1377,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The 4 High-Mortality T/F/NG Modifier Traps & Hyphen-Aware Short-Answer Extraction",
             "explanation": "IELTS Academic Reading items follow chronological order within each question group and rarely fail candidates on overall topic comprehension—they fail candidates on precision modifiers. Four modifier traps cause the majority of Band 6.0 drops: (1) Quantifier inflation, where 'some', 'certain', or 'a subset of' in the passage is inflated to 'all', 'every', or 'the majority' in the prompt (creating a direct FALSE contradiction); (2) Unstated comparisons, where the passage describes Phenomenon A accurately but never compares its cost, speed, or scale against Phenomenon B (producing NOT GIVEN); (3) Causal leaps, where the passage notes that two trends coincided or reversed direction while the statement asserts direct causation or the opposite effect; and (4) Temporal or modal shifts, where a proposed voluntary trial or pilot project is reframed as a mandatory national policy. On Short-Answer questions, copy exact wording directly from the proof span: official IELTS marking counts hyphenated compounds such as 'salt-tolerant' as one single word, so 'salt-tolerant shoots' cleanly fits 'NO MORE THAN TWO WORDS', whereas adding an unnecessary article ('the salt-tolerant shoots') pushes the count to three words and scores zero.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the reasoning step that converts a NOT GIVEN item into a preventable Band 6.0 mark loss.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l1-c1",
+                  "text": "I verify the exact plural form \"sediment cores\" from Paragraph D while obeying the TWO WORDS cap,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Exact verbatim plural extraction obeying maxWords. Look for imported world knowledge."
+                },
+                {
+                  "id": "m2-l1-c2",
+                  "text": "mark TRUE because mangroves absorb storm waves well and are obviously cheaper than concrete seawalls in real life,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Importing outside real-world assumptions when the passage never compares mangrove cost against seawalls breaks the NOT GIVEN rule."
+                },
+                {
+                  "id": "m2-l1-c3",
+                  "text": "and reject \"every coastal site\" as FALSE after underlining \"only a subset of intertidal plots\" in Paragraph B.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Textbook FALSE proof-span verification where an extreme quantifier directly contradicts a hedged sentence."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Verification Trace (Inference & Word-Limit Leak)",
               "excerpt": "The passage explains that mangroves absorb storm waves effectively, so they are obviously cheaper than concrete seawalls—I will mark that TRUE. For Q6 ('NO MORE THAN TWO WORDS'), I wrote 'the salt-tolerant shoots' to be grammatically complete, and for Q7 I wrote 'sediment core' without the final 's'.",
               "weaknessSummary": "Imports outside world knowledge instead of confirming a textual comparison (missing NOT GIVEN), exceeds the two-word limit by adding 'the' (0 marks), and drops a plural inflection ('sediment core' instead of 'sediment cores', 0 marks)."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I check the passage for keywords before answering T/F/NG and usually catch obvious FALSE opposites, though when two concepts appear in the same paragraph I sometimes infer an unstated comparison as TRUE.",
+              "plateauNote": "Accurate on clear factual matches, yet inferring implicit comparisons between co-occurring nouns caps Reading around 29–31/40 instead of Band 8.0+ precision."
             },
             "band8Specimen": {
               "label": "Band 8.0 Verification Trace (Proof-Span Polarity & Exact Extraction)",
@@ -1584,10 +1730,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Attribution Filtering, Evaluative Hedging & 4-Option Distractor Anatomy",
             "explanation": "Whereas True/False/Not Given checks objective factual claims, Yes/No/Not Given tests whether a statement agrees with the views or claims of the writer. Academic IELTS writers rarely shout opinions; they signal attitude through reporting verbs ('assert', 'overstate', 'demonstrate'), evaluative adjectives ('premature', 'indispensable', 'misplaced'), and concessive pivots ('While automated screening accelerates initial sorting, it frequently entrenches historical hiring bias'). Four distractor blueprints dominate Single-Choice Multiple Choice in Section 3: (1) The Reversed Concession, which lifts the first half of a 'While X, Y' sentence as if it were the main point; (2) The Extreme Qualifier, which turns 'can assist' into 'eliminates the need for'; (3) The Unmentioned Comparison, which introduces a ranking the writer never argues; and (4) The Lexical Echo, which repeats three nouns from the paragraph while reversing the logical relationship.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause where the reader confuses a cited third-party claim with the writer’s own view.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l2-c1",
+                  "text": "I read the MCQ stem first and summarize the paragraph’s logic mentally before scanning Options A–D,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong anti-echo discipline. Look for an attribution misread on Yes/No/Not Given."
+                },
+                {
+                  "id": "m2-l2-c2",
+                  "text": "mark YES because Paragraph A says software vendors promise bias-free recruitment,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! \"Vendors promise\" attributes the claim to an outside party—when the writer undercuts it with independent audit evidence, the writer’s own view is NO."
+                },
+                {
+                  "id": "m2-l2-c3",
+                  "text": "and eliminate any option whose causal explanation contradicts the closing evidence in Paragraph F.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate logic-and-scope elimination. Re-check how attribution verbs signal speaker ownership."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Stance Analysis (Attribution Confusion & Lexical Echo)",
               "excerpt": "Paragraph A says software vendors promise bias-free recruitment, so the writer agrees automated hiring removes human prejudice—I will pick YES. On the MCQ, Option B repeats the exact phrase 'productivity paradox' from Paragraph F, so B must be the writer's conclusion.",
               "weaknessSummary": "Mistakes a cited vendor promise for the writer's opinion and selects an MCQ distractor purely because it echoes a memorable phrase from the text."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I look for opinion adjectives like \"promising\" or \"flawed\" to identify the writer’s attitude, and I generally spot clear disagreements, though subtle concessive pivots (\"while advocates claim...\") occasionally mislead me.",
+              "plateauNote": "Handles direct opinion statements well, yet Band 8.0 Section 3 passages systematically embed concessive attribution pivots where the writer’s actual verdict lands only after \"yet/however\"."
             },
             "band8Specimen": {
               "label": "Band 8.0 Stance Analysis (Pivot Tracking & Distractor Elimination)",
@@ -1886,10 +2061,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Macro-Function Synthesis for Headings vs. Targeted Paraphrase Scanning for Paragraph Info",
             "explanation": "IELTS intentionally places extra distractor headings (typically 7–9 headings for 5–6 paragraphs) that accurately describe ONE supporting sentence inside a paragraph while missing the paragraph's overarching argument. To beat the Single-Sentence Detail Trap in Matching Headings, read the opening frame, check for a mid-paragraph 'however/yet' pivot (when a paragraph pivots, the true main idea sits AFTER the contrast), and write a 4-word purpose label in your own words before scanning the Roman numerals. Notice that Matching Headings never appear in question order relative to the headings list, though each target paragraph is tested cleanly. Matching Paragraph Information ('Which paragraph contains the following information?') works differently: items are deliberately scrambled out of passage order, the same paragraph may occasionally be used twice (when stated), and the answer frequently rests inside sentence 3 or 4 rather than sentence 1. Watch for abstract category nouns in prompts—words like 'a financial obstacle', 'an unexpected environmental benefit', or 'a comparison with an earlier standard'—and translate each abstract noun into concrete examples you expect to spot in the text.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the reading shortcut that causes the Single-Sentence Detail Trap on Matching Headings.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l3-c1",
+                  "text": "I complete Matching Headings first so I build a clear structural map of every paragraph,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Optimal ordering: mapping paragraphs first makes subsequent out-of-order Paragraph Info lookups much faster."
+                },
+                {
+                  "id": "m2-l3-c2",
+                  "text": "select Heading vii (\"Advances in elevator engineering\") simply because sentence 3 mentions a steel elevator shaft,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Matching a heading to one concrete example noun ignores Paragraph D’s governing claim about office-to-housing conversion constraints."
+                },
+                {
+                  "id": "m2-l3-c3",
+                  "text": "and verify whether a mid-paragraph \"however\" reverses the opening traditional assumption.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Essential Band 8.0 skill: main ideas frequently sit after a mid-paragraph contrast pivot."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Matching Strategy (Keyword Hook & First-Sentence Tunnel Vision)",
               "excerpt": "Paragraph D mentions a steel elevator shaft in sentence 3, and Heading vii says 'Advances in elevator engineering', so I match Paragraph D to vii. Then for Paragraph Information ('a reason investors hesitate'), I only skim the first sentence of each paragraph and guess Paragraph A.",
               "weaknessSummary": "Falls for a single-detail distractor heading instead of reading Paragraph D's structural focus (adaptive office-to-housing conversion limits), and misses a mid-paragraph detail by skimming only topic sentences."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I read the opening and closing sentences of each paragraph to pick Matching Headings quickly, which works on straightforward paragraphs though I miss shifted main ideas hidden in sentence 3.",
+              "plateauNote": "First-and-last-sentence skimming succeeds roughly 70% of the time (Band 7.0), yet IELTS deliberately plants concessive topic reversals mid-paragraph to separate Band 7.0 from Band 8.0+."
             },
             "band8Specimen": {
               "label": "Band 8.0 Matching Strategy (Dual-Lens Precision)",
@@ -2207,10 +2411,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Exhaustive Name-Scanning & the Grammar-Plus-Proof Filter for Sentence Endings",
             "explanation": "Matching Features questions are NOT ordered sequentially by question number, and named scholars or institutions frequently appear in two separate paragraphs (for example, introducing a study in Paragraph B and criticizing a policy in Paragraph E). The fastest Band 8.0 workflow reverses normal reading order: scan the passage for the capitalized names first, mark every occurrence of each person, and check each statement against the complete bundle of claims tied to that name—paying careful attention to pronouns ('she cautions', 'his team found') and counter-citations (when Researcher X summarizes Researcher Y's view only to disagree with it). By contrast, Matching Sentence Endings stems DO follow chronological passage order, and the examiner supplies 2–3 extra distractor endings. Apply a Two-Key Filter: first check syntactic compatibility (singular/plural verb agreement, infinitive vs. 'that'-clause fit, tense consistency) to prune impossible endings instantly; second, locate the stem's proof span in the passage and verify that the surviving ending preserves exact polarity and cause-effect logic rather than merely echoing topical nouns.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the mistake that causes missed researcher ownership on Matching Features.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l4-c1",
+                  "text": "On Sentence Endings, I check grammatical syntax with the stem before verifying factual meaning,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Correct Two-Key Check sequence. Inspect the researcher scanning strategy next."
+                },
+                {
+                  "id": "m2-l4-c2",
+                  "text": "check Dr. Elena Vance’s first appearance in Paragraph B and rule her out immediately without scanning Paragraphs C–F,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Named researchers frequently reappear in later paragraphs with a second distinct finding that answers a different Matching Features question."
+                },
+                {
+                  "id": "m2-l4-c3",
+                  "text": "and reject any grammatically smooth ending whose causal claim is absent from the passage.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Smart verification against passage evidence. Re-examine the single-mention scan assumption."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Matching Error (First-Mention Bias & Plausible-Grammar Guessing)",
               "excerpt": "Dr. Elena Vance appears in Paragraph B, and that paragraph does not mention employer recognition, so I rule her out—even though she reappears in Paragraph E. On Sentence Endings, Ending D completes the sentence smoothly in English, so I pick D without checking whether the passage blames tuition or living costs.",
               "weaknessSummary": "Misses a researcher's second appearance later in the passage and trusts grammatical smoothness without confirming factual alignment against the passage."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I scan for each researcher’s surname as each question arises and match the closest quote nearby, though when two scholars are contrasted inside one concessive sentence I sometimes swap their claims.",
+              "plateauNote": "Locates researcher names accurately, yet scanning piecemeal without circling every occurrence across the whole text leaves multi-mention attribution swaps exposed."
             },
             "band8Specimen": {
               "label": "Band 8.0 Matching Trace (Complete Name Map & Two-Key Ending Check)",
@@ -2521,10 +2754,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Grammatical Slot Prediction & Verbatim vs. Synonym Summary Mapping",
             "explanation": "IELTS tests two distinct forms of Summary Completion. In Summary Completion (Passage Words), you must extract verbatim words from the passage without changing word form—so if the summary reads 'reduces evening production of ___', and the passage says 'suppresses nocturnal secretion of melatonin', the exact verbatim noun 'melatonin' fits cleanly without repeating words already printed before or after the blank (never write 'of melatonin'). In Summary Completion (Word Box), you are handed a bank of 6–9 lettered nouns, adjectives, or verbs where the correct answer is usually a precise synonym or abstract paraphrase of the passage phrase rather than the literal passage word (for example, 'chronic sleep irregularity' in the text mapped to 'inconsistency' in the box). In both formats, start by locating the summary's anchor paragraph (summaries typically condense 2–4 contiguous paragraphs rather than the whole text), diagnose the grammatical slot (singular vs. plural noun, adjective, or uncountable noun), and verify collocation fit by re-reading the completed sentence aloud mentally.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the summary-completion error that loses a guaranteed mark despite finding the right fact.",
+              "violatedCriterion": "SPELLING_WORD_LIMIT",
+              "clauses": [
+                {
+                  "id": "m2-l5-c1",
+                  "text": "Before scanning the passage, I inspect the words around the gap to predict whether a noun or adjective fits,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Excellent grammatical slot prediction. Check how boundary prepositions are handled next."
+                },
+                {
+                  "id": "m2-l5-c2",
+                  "text": "copy \"in blood glucose\" into the frame \"a sharp rise in evening ___\" (NO MORE THAN TWO WORDS),",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Copying the boundary preposition \"in\" both duplicates a printed word and pushes the entry to 3 words, scoring 0 under maxWords=2."
+                },
+                {
+                  "id": "m2-l5-c3",
+                  "text": "and on Word-Box summaries, eliminate wrong word classes before matching contextual synonym polarity.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Textbook Word-Box elimination strategy. Check the verbatim gap entry above."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Summary Trace (Word-Repetition & Surface-Association Error)",
               "excerpt": "For the blank 'a sharp rise in evening ___', I wrote 'in blood glucose' (3 words, repeating 'in' and breaking the 2-word limit). For the Word-Box blank about why mobile clinics worked, I picked 'costly' just because the paragraph mentioned budgets.",
               "weaknessSummary": "Duplicates the preposition already printed before the gap, violates the word limit, and picks a Word-Box distractor with opposite polarity because it shares a loose financial association."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I find the matching summary paragraph quickly and copy the right noun phrase within the word limit, though on Word-Box summaries I occasionally choose a synonym with slightly mismatched positive/negative polarity.",
+              "plateauNote": "Eliminates mechanical word-limit violations, yet Band 8.0 Word-Box items test exact contextual polarity (e.g., \"detection\" vs. \"prevention\") in addition to word class."
             },
             "band8Specimen": {
               "label": "Band 8.0 Summary Trace (Slot Diagnosis & Synonym Verification)",
@@ -2824,10 +3086,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Landmark Anchoring, Process Sequencing & Hyphenated Technical Labels",
             "explanation": "Note, Table, Flowchart, and Technical Diagram questions almost always draw from one concentrated technical section of the passage (typically 2 to 4 paragraphs), though individual labels inside a diagram can occasionally step one sentence backward or forward within that process zone. Four precision habits guarantee 100% accuracy: (1) Anchor on fixed labels already printed in the table header, flowchart box, or diagram callout (for example, 'traction motors', 'upper shaft', 'peak demand'); (2) Decode directional and causal verbs linking each box ('pumped up into', 'stepped down by', 'triggered whenever') to pinpoint the exact sentence describing that mechanism; (3) Match the grammatical form of sibling entries in the same column or stage (noun phrase vs. singular component vs. plural device); and (4) Obey official IELTS word-count rules strictly—hyphenated technical modifiers such as 'solid-state' or 'bi-directional' count as ONE single word, whereas adding an unneeded article ('a', 'the') or extra adjective past the word limit immediately disqualifies the answer.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the technical-diagram slip that forfeits a mark even after locating the right mechanism.",
+              "violatedCriterion": "SPELLING_WORD_LIMIT",
+              "clauses": [
+                {
+                  "id": "m2-l6-c1",
+                  "text": "I trace directional verbs (\"lifted up\" vs. \"released down\") so I never confuse charging and discharging stages,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong spatial-process orientation. Check word-limit and plural agreement compliance next."
+                },
+                {
+                  "id": "m2-l6-c2",
+                  "text": "verify that hyphenated compounds like \"bi-directional\" count as strictly one word,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate official IELTS word-counting rule. Look at the remaining diagram entry."
+                },
+                {
+                  "id": "m2-l6-c3",
+                  "text": "and write \"modern solid-state inverters\" (3 words) for a NO MORE THAN TWO WORDS label.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Keeping the unnecessary modifier \"modern\" pushes \"solid-state inverters\" from 2 legal words to 3 words, forfeiting the entire mark."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Diagram Trace (Adjective Overload & Missing Plural)",
               "excerpt": "Step 2 asks for 'NO MORE THAN TWO WORDS' for what reverses AC and DC current. I copied 'modern solid-state inverters' (3 words — over limit!) and for Step 5 I wrote 'steel valve' instead of 'steel valves' even though the diagram note says 'opens twin ___'.",
               "weaknessSummary": "Exceeds the two-word limit by keeping 'modern' alongside 'solid-state inverters', and ignores the plural grammar clue 'twin' on the diagram note."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I obey the two-word limit on technical diagrams and trace process arrows in order, though I sometimes drop plural -s endings when a diagram note uses quiet cues like \"twin\" or \"paired\".",
+              "plateauNote": "Follows process flow and word caps cleanly, yet overlooking subtle grammatical number cues on schematic notes costs 1–2 marks per technical passage."
             },
             "band8Specimen": {
               "label": "Band 8.0 Diagram Trace (Landmark Lock & Exact Component Lift)",
@@ -3100,10 +3391,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Dissecting Half-True Distractors, Extreme Qualifiers & Multi-Select Verification",
             "explanation": "On 'Choose TWO letters, A–E' Reading items, examiners construct three distractors using predictable engineering templates: (1) The Half-True Tail, where the opening phrase accurately paraphrases the passage ('Watermarks strip out during file compression') but the tail invents an unstated consequence ('...which forced newsrooms to abandon digital photography'); (2) The Qualifier Shift, where hedged language ('can erode trust among skeptical viewers') is hardened into an absolute ('universally destroys brand loyalty across every age group'); and (3) The Wrong-Target Match, where a genuine fact from Paragraph D is offered under a question asking strictly about limitations discussed in Paragraph B. To solve Multi-Select reliably at Band 8.0 speed, first bracket the exact scope stated in the prompt ('Which TWO limitations of invisible provenance watermarks are mentioned in Paragraph B?'), then score all five options A–E with explicit check/cross evidence marks rather than stopping as soon as two options merely look familiar. Apply the exact same modifier microscope to high-difficulty T/F/NG items by isolating exclusivity words ('solely', 'exclusively', 'only'), frequency words ('always', 'rarely'), and comparative claims.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the distractor-checking shortcut that triggers Band 6.0 misses on Multi-Select (Choose TWO from A–E).",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l7-c1",
+                  "text": "I bracket the exact prompt scope (such as Paragraph B vulnerabilities only) before evaluating choices,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Disciplined scope bracketing prevents selecting facts from the wrong paragraph."
+                },
+                {
+                  "id": "m2-l7-c2",
+                  "text": "lock Option A as soon as its opening four words match Paragraph B without verifying its closing causal tail,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Section 3 Half-True Distractors pair an accurate opening clause with an unsupported causal consequence or extreme qualifier in the second half."
+                },
+                {
+                  "id": "m2-l7-c3",
+                  "text": "and treat absolute words like \"always\" or \"universally\" as immediate FALSE warning lights against hedged texts.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Sharp qualifier sensitivity. Inspect the multi-select verification shortcut above."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Multi-Select Trace (Familiarity Scanning & Qualifier Blindness)",
               "excerpt": "Option A mentions social media compression—I saw that word in Paragraph B, so I click A without reading the second half of Option A. Then on the T/F/NG statement saying disclosure badges 'always increase purchase intent', I mark TRUE because Paragraph D says transparency helps trust.",
               "weaknessSummary": "Stops verifying halfway through Option A (missing its false causal tail) and overlooks the extreme qualifier 'always' in T/F/NG when the passage actually describes mixed audience reactions."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I read all five A–E options carefully and spot obvious contradictions, though when an option paraphrases a valid fact and subtly upgrades \"often\" to \"exclusively\" at the end I sometimes accept it.",
+              "plateauNote": "Avoids hasty Option A/B bias, yet closing the gap to Band 8.0 requires auditing every quantifier and causal verb in the final half of each candidate option."
             },
             "band8Specimen": {
               "label": "Band 8.0 Multi-Select Trace (Full-Clause Audit & Scope Brackets)",
@@ -3407,10 +3727,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Multi-Notice Title Indexing, Condition-Exception Traps & GT 34/40 Precision",
             "explanation": "General Training Reading Section 1 tests functional real-world scanning across 4 to 6 short independent notices (transport bulletins, community center flyers, library rules, or travel advisories). Because Section 3 of General Training resembles an Academic essay in difficulty, top scorers treat Section 1 as their high-certainty score bank—targeting 13/14 or 14/14 in under 16 minutes to secure the steeper 34–35/40 GT Band 7.0 cutoff. Three specific traps dominate GT Section 1: (1) The Exception Footnote, where the headline promises 'free travel' or 'automatic refunds' while sentence 3 restricts eligibility by time window ('off-peak only'), ticket type ('paper single tickets excluded'), or deadline ('within ten working days'); (2) The Near-Duplicate Notice Trap, where two notices mention a similar object (for instance, smartcards in Notice A and parking permits linked to smartcards in Notice D), requiring you to verify which notice states the specific action asked in Matching Paragraph Info; and (3) Short-Answer Modifier Drift, where candidates write a rough paraphrase or exceed 'NO MORE THAN TWO WORDS' instead of copying the exact phrase from the notice.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the General Training Section 1 scanning error that erodes the 34–35/40 Band 7.0 cushion.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l8-c1",
+                  "text": "I index all five bold notice titles in ten seconds so I can jump straight to the matching notice,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Fast, accurate multi-notice indexing saves precious minutes for Section 3."
+                },
+                {
+                  "id": "m2-l8-c2",
+                  "text": "mark \"Full-sized bicycles are welcome on morning express trains\" TRUE after seeing \"bicycles\" in Notice B’s title,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! General Training Section 1 hides FALSE verdicts inside fine-print exception clauses (peak-hour bans on non-folding frames) beneath a broad notice heading."
+                },
+                {
+                  "id": "m2-l8-c3",
+                  "text": "and strip leading articles on Short-Answer boxes so \"protective sleeve\" obeys the TWO WORDS limit.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean verbatim extraction obeying maxWords. Look at the exception-clause skip above."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 GT Scanning Trace (Headline-Only Reading & Missed Exception)",
               "excerpt": "Notice B's title mentions folding bicycles, so I mark 'Full-sized bicycles are welcome on morning express trains' as TRUE after glancing at the word 'bicycles'. Then for Short-Answer ('NO MORE THAN TWO WORDS'), I write 'a padded zip bag' (4 words — over limit!).",
               "weaknessSummary": "Misses the sharp distinction between folding bicycles and full-sized frames during peak commuter hours, and ignores the TWO WORDS cap on a straightforward extraction."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I locate the right public notice swiftly and catch bold fee exclusions, yet I lose 2–3 marks on Section 1 when time windows or weekend exceptions appear in a closing footnote sentence.",
+              "plateauNote": "Because General Training Band 7.0 requires ~34–35/40, losing even 3 marks to fine-print notice exceptions forces near-perfection on the far harder Section 3 passage."
             },
             "band8Specimen": {
               "label": "Band 8.0 GT Scanning Trace (Directory Lookup & Fine-Print Verification)",
@@ -3711,10 +4060,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Operational Anchor Scanning Across Workplace Policies, Eligibility Gates & Approval Flows",
             "explanation": "General Training Section 2 always presents two work-related texts—typically employee handbooks, safety procedures, training-leave policies, pay-and-reimbursement guidelines, or contractor onboarding manuals. Unlike Academic essays driven by theory or debate, GT Section 2 tests procedural precision: whether a candidate can locate the exact clause governing an employee obligation, follow a multi-step administrative workflow in Note/Flowchart Completion, and extract exact noun phrases in Short-Answer items. Pay close attention to three recurring HR phrasing distinctions: (1) Staff Category Splits—rules that apply strictly to permanent salaried employees versus hourly shift staff or external contractors; (2) Sequential Approval Gates—for instance, securing pre-purchase approval BEFORE ordering safety footwear, followed by uploading an itemized receipt AFTER delivery; and (3) Repayment or Clawback Clauses—such as study-leave funding or equipment stipends that must be repaid if an employee resigns within a specified retention window. As with every completion task, copy exact verbatim vocabulary from the handbook and double-check singular/plural endings and maxWords caps.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the workplace-policy extraction error that costs marks on General Training Section 2.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m2-l9-c1",
+                  "text": "I anchor every workplace handbook scan around Eligibility, Required Proof, Approving Authority, and Deadlines,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Systematic four-anchor policy scanning speeds up Section 2 lookups dramatically."
+                },
+                {
+                  "id": "m2-l9-c2",
+                  "text": "paraphrase the handbook term \"signed timesheet\" as \"approved hours log\" on a completion question,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Short-answer and flowchart completion tasks demand exact verbatim wording lifted from the text—inventing a synonym paraphrase scores 0."
+                },
+                {
+                  "id": "m2-l9-c3",
+                  "text": "and distinguish the initial pre-approving manager from the downstream payroll archive office.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Prevents classic Section 2 approver-role swaps. Check the verbatim extraction rule above."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Handbook Extraction (Role Swap & Loose Paraphrase)",
               "excerpt": "For the study-leave workflow blank ('must obtain written sign-off from ___'), I wrote 'human resources' even though Section C specifies the 'department head'. On the Short-Answer item asking what document contractors attach, I paraphrased 'itemized timesheet' as 'work hours log' instead of copying the exact handbook words.",
               "weaknessSummary": "Swaps two distinct workplace authorities and invents a synonym paraphrase on a verbatim Short-Answer extraction, losing both marks."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I lift exact verbatim nouns from employee handbooks without paraphrasing, though when a policy separates probationary staff from permanent staff in two adjacent clauses I occasionally apply the wrong eligibility window.",
+              "plateauNote": "Respects verbatim word caps cleanly, yet Band 8.0 GT Section 2 mastery requires double-checking conditional eligibility brackets (\"after 12 months\", \"contractors only\") before writing."
             },
             "band8Specimen": {
               "label": "Band 8.0 Handbook Extraction (Anchor Verification & Exact Copy)",
@@ -4021,10 +4399,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The 4-Paragraph Academic Visual Blueprint & Trend Collocation Precision",
             "explanation": "High-scoring Academic Task 1 responses follow a disciplined four-paragraph architecture: (1) Paraphrased Introduction (1 sentence restating chart type, metric unit, categories, and time span in fresh syntax); (2) Macro Overview (2 sentences starting with 'Overall,', synthesizing overarching upward/downward trajectories, highest/lowest leaders, and major rank crossovers without listing raw numbers); (3) Analytical Body Paragraph 1 (grouping rising or dominant trajectories with start, peak, crossover, and final figures); and (4) Analytical Body Paragraph 2 (grouping declining or stable trajectories with explicit comparative language). Lexical Resource (LR) rises from Band 6.0 to Band 8.0 when you vary verb-adverb structures ('rose steeply', 'declined steadily', 'overtook coal') alongside adjective-noun structures ('experienced a pronounced decline', 'recorded a sixfold expansion') while matching verb tense strictly to the horizontal time axis.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the sentence in this Academic Task 1 report that breaches Task Achievement rules.",
+              "violatedCriterion": "TA",
+              "clauses": [
+                {
+                  "id": "m3-l1-c1",
+                  "text": "Overall, renewable generation surged to overtake coal as the primary electricity source by 2025,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong zero-number Macro Overview synthesizing the headline crossover trend."
+                },
+                {
+                  "id": "m3-l1-c2",
+                  "text": "whereas hydroelectric output remained remarkably steady near one-fifth throughout the twenty-year period.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Crisp contrastive subordination (\"whereas\") grouping the stable category cleanly."
+                },
+                {
+                  "id": "m3-l1-c3",
+                  "text": "Coal fell steeply because pollution damages public health and voters demand cleaner energy policies today.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Academic Task 1 forbids speculative outside causes or personal opinions—report only relationships visibly substantiated in the chart."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Report Excerpt (Missing Overview, Mechanical List & Speculation)",
               "excerpt": "In 2005 coal was 46%, in 2010 it was 39%, in 2015 it was 31%, in 2020 it was 21%, and in 2025 it was 14%. Solar and wind was 7%, then 12%, then 17%, then 30%, then 42%. I think coal fell because pollution is bad for the environment and people prefer cleaner electricity today.",
               "weaknessSummary": "Lacks a dedicated Macro Overview (caps TA at Band 5.0), reads like a repetitive year-by-year list rather than grouped comparisons (stalls CC), repeats 'was' mechanically (limits LR/GRA), and injects speculative external causes ('because pollution is bad')."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Overall, solar and wind power increased greatly while coal decreased over the period, and hydro stayed almost the same. In 2005 coal was 46% and fell to 14% in 2025, while renewables grew from 7% to 42%.",
+              "plateauNote": "Includes a valid Overview and accurate boundary figures (clearing Band 6.0), yet repeats basic verbs (\"increased\", \"fell\") and lacks comparative ratios, mid-period turning points, and crisp nominalization."
             },
             "band8Specimen": {
               "label": "Band 8.0 Report Excerpt (Zero-Number Macro Overview & Comparative Synthesis)",
@@ -4276,10 +4683,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Proportion Lexis, Fractional Equivalence & Rank-Based Grouping",
             "explanation": "Static pie charts and multi-column demographic tables lack a continuous trend line, which tempts candidates into monotonous 'X was 34%, Y was 26%' listing. Band 8.0 writers reorganize visual data by magnitude rather than clockwise layout: Paragraph 2 delivers a zero-number Macro Overview naming the top spending categories, the smallest allocation, and the sharpest demographic shift across the table; Paragraph 3 analyzes the two or three heavyweight categories that absorb the majority of total expenditure; and Paragraph 4 contrasts the smaller slices and secondary demographic indicators. Upgrade Lexical Resource (LR) by alternating exact percentages with calibrated proportional expressions ('slightly over one-third' for 34%, 'just over a quarter' for 26%, 'roughly one-fifth' for 19%, 'a mere twentieth' for 5%) and comparative multiples ('more than triple', 'outweighed by a factor of five').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause that drags this pie-chart and table summary down into mechanical Band 6.0 listing.",
+              "violatedCriterion": "TA",
+              "clauses": [
+                {
+                  "id": "m3-l2-c1",
+                  "text": "Overall, housing and elder care absorbed three-fifths of household expenditure combined in 2025,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean proportional grouping (\"three-fifths combined\") inside a zero-number Overview."
+                },
+                {
+                  "id": "m3-l2-c2",
+                  "text": "Housing is 34%, healthcare is 26%, food is 19%, transport is 16%, and leisure is 5% because seniors visit doctors more,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Listing every slice robotically with \"is\" without comparative multiples AND injecting an unstated outside cause (\"because seniors visit doctors more\") caps TA and LR."
+                },
+                {
+                  "id": "m3-l2-c3",
+                  "text": "while leisure accounted for a mere twentieth—nearly seven times smaller than housing.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "High-band fraction lexis (\"a mere twentieth\") paired with an accurate comparative multiple."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Clockwise Mechanical Listing & Repetitive Verbs)",
               "excerpt": "In the pie chart, housing and utilities is 34%. Healthcare and elder care is 26%. Food and groceries is 19%. Transport is 16%. Leisure is 5%. In the table, 2005 had less healthcare and more food, because older people need more doctors now.",
               "weaknessSummary": "Lists slices robotically with repetitive 'is' verbs, lacks comparative multiples or grouping, and injects an unstated external cause ('because older people need more doctors')."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Overall, housing took the largest proportion of household spending and leisure took the smallest, while healthcare rose noticeably in the table. Housing stood at 34%, followed by healthcare at 26% and food at 19%.",
+              "plateauNote": "Covers both visuals accurately with a clear Overview, yet relies on descending list order (\"followed by\") instead of multi-slice grouping, proportional fractions, and explicit multiples."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Magnitude Grouping & Proportional Ratios)",
@@ -4533,10 +4969,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Cross-Visual Alignment, Selective Anchoring & Objective Correlation Syntax",
             "explanation": "Mixed charts deliberately overload the page with 16–20 numbers across two different units (such as completion percentages in a grouped bar chart plus weekly paid work hours and grant coverage in a companion table). Examiners test selection, not transcription. Structure your report into four disciplined paragraphs: (1) One-sentence introduction naming both visual types and their distinct units cleanly; (2) Two-sentence Macro Overview identifying the universal direction in Visual 1 AND the matching structural pattern across Visual 2; (3) Body Paragraph 1 detailing the bar chart's widest and narrowest gaps across fields; and (4) Body Paragraph 2 tying the companion table's financial/work metrics back to those exact fields using neutral alignment verbs ('corresponded to', 'was accompanied by', 'mirrored') rather than unverified causal claims ('proved that working causes dropouts').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause that introduces an invalid causal overclaim on an Academic Mixed Charts task.",
+              "violatedCriterion": "TA",
+              "clauses": [
+                {
+                  "id": "m3-l3-c1",
+                  "text": "Overall, continuing-generation students achieved higher completion rates across all four faculties,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate macro synthesis of the bar chart without dumping raw numbers."
+                },
+                {
+                  "id": "m3-l3-c2",
+                  "text": "with the widest 15-percentage-point gap appearing in Humanities alongside 22 weekly paid work hours.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Precise unit handling (percentage-point gap vs. hours/week) linking both visuals objectively."
+                },
+                {
+                  "id": "m3-l3-c3",
+                  "text": "This proves conclusively that part-time jobs force poorer Humanities students to fail their final exams.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Charts show co-occurrence (\"aligned with\", \"coincided with\"), never causal proof of family poverty or exam failure."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Disconnected Listing + Unverified Causation)",
               "excerpt": "In the bar chart, Healthcare has 86% and 82%, Engineering has 81% and 70%, Business has 78% and 66%, Humanities has 74% and 59%. In the table, Humanities students work 22 hours because their families are poor so they fail more exams.",
               "weaknessSummary": "Dumps every bar mechanically without comparative grouping, separates the two visuals completely, and invents unstated claims about family income and exam failure."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Overall, continuing-generation students graduated at higher rates than first-generation peers, and Humanities students worked the longest hours. In the bar chart, Healthcare reached 86% versus 82%, whereas in the table grant coverage was 68%.",
+              "plateauNote": "Accurately covers both visuals without speculation, yet treats the bar chart and table in separate silos rather than synthesizing cross-visual patterns within unified comparative sentences."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Cross-Visual Synthesis & Neutral Alignment)",
@@ -4791,10 +5256,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Process Overview Architecture, Present-Simple Passive & Non-Mechanical Transitions",
             "explanation": "A Band 8.0 Process Diagram report still requires a strict four-paragraph layout: (1) Paraphrased Introduction defining what the diagram illustrates; (2) Macro Overview summarizing the total number of stages (7 stages), the initial raw input (retired electric-bus lithium-ion battery packs), the final output (remanufactured cathode material for new transit cells), and the two overarching operational phases (mechanical preparation vs. hydrometallurgical recovery); (3) Body Paragraph 1 narrating Stages 1–3; and (4) Body Paragraph 2 narrating Stages 4–7 seamlessly back into the closed loop. Because industrial processes describe permanent routine procedures where the material—not human operators—is central, use present-simple passive ('are discharged', 'is pulverized', 'are precipitated') paired with varied transitions ('Once safely depleted,', 'Before entering the leaching tanks,', 'At the penultimate purification step,') instead of monotonous 'Firstly, Secondly, Next, Then' chains.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the process-diagram clause that triggers mechanical linker and active-voice Band 6.0 ceilings.",
+              "violatedCriterion": "CC",
+              "clauses": [
+                {
+                  "id": "m3-l4-c1",
+                  "text": "Overall, the closed-loop recycling workflow comprises seven stages spanning mechanical dismantling and chemical purification.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Textbook process Macro Overview stating stage count, phase grouping, and closed-loop structure."
+                },
+                {
+                  "id": "m3-l4-c2",
+                  "text": "Firstly, workers collect old packs. Secondly, they discharge electricity. Thirdly, they shred the modules and put acid on powder.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Front-loading mechanical signposts (\"Firstly, Secondly, Thirdly\") with repetitive active \"workers/they\" and informal verbs (\"put acid on\") stalls CC, LR, and GRA at Band 6.0."
+                },
+                {
+                  "id": "m3-l4-c3",
+                  "text": "Once purified cathode salts are precipitated, they are routed back into fresh transit battery assembly.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Smooth subordinate time clause (\"Once...\") paired with crisp present-simple passive voice."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Missing Overview + Active Repetition + Mechanical Linkers)",
               "excerpt": "Firstly, technicians collect old bus batteries. Secondly, they discharge the electricity. Next, they shred the modules. Then they sieve the powder. Moreover, they put acid on the powder to take out metals. Finally, factories make new batteries.",
               "weaknessSummary": "Omits a Macro Overview, overuses active 'they' and mechanical starters ('Firstly, Secondly, Next, Then, Moreover'), and skips crucial separation and purification details."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Overall, spent transit batteries undergo seven recycling stages before becoming new battery cells. First, depleted modules are collected and safely discharged. After that, they are shredded and separated into metal casings and black mass powder.",
+              "plateauNote": "Applies present-simple passive cleanly and includes a clear Overview, yet relies on linear \"First / After that / Next\" transitions rather than phase grouping and participle/subordinate linking."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Closed-Loop Overview + Passive Participle Cohesion)",
@@ -5003,10 +5497,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Cardinal Quadrant Grouping, Redevelopment Lexis & Tense Calibration",
             "explanation": "IELTS Map Transformations test three high-value features: (1) Macro Land-Use Verdict in your Overview (for example, shifting from heavy industrial freight handling toward pedestrianized civic, residential, and ecological space while retaining select heritage anchors); (2) Compass-Driven Spatial Organization dividing the map cleanly into two coherent zones (e.g., Northern & Eastern Waterfront in Body 1 vs. Southern & Western Inland Corridor in Body 2) so the examiner can reconstruct the blueprint mentally without looking back at the prompt; and (3) Exact Redevelopment Lexis & Tense Matching. For Past-to-Present maps (1995 to Present), use Past Simple ('stood', 'occupied') for disappeared 1995 features and Present Perfect Passive ('has been cleared to make way for', 'has been repurposed into', 'has been extended eastward') for completed upgrades still visible today, reserving Present Simple ('remains intact') for preserved landmarks.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the map-description clause that suffers from vague spatial phrasing and tense/lexis errors.",
+              "violatedCriterion": "GRA",
+              "clauses": [
+                {
+                  "id": "m3-l5-c1",
+                  "text": "Overall, the harbour has transitioned since 1995 from an industrial freight dock into a pedestrianized civic quarter,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate Present Perfect Overview capturing the overarching land-use transformation."
+                },
+                {
+                  "id": "m3-l5-c2",
+                  "text": "while the western stone lighthouse remains intact as a preserved coastal landmark.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong spatial anchoring using an unchanged feature to orient the reader."
+                },
+                {
+                  "id": "m3-l5-c3",
+                  "text": "At the top right, the old grain silos were completely destroyed and changed to a tram stop yesterday.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Vague relative terms (\"top right\"), repetitive \"changed to\", factual misreading of retained silos, and past-simple tense instead of Present Perfect Passive weaken TA and GRA."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Vague Directions + Repetitive 'Changed To')",
               "excerpt": "At the top of the map, the old cargo sheds were changed to apartments. On the right side, the car park was changed to a tram stop. On the bottom left, the road is now for walking only.",
               "weaknessSummary": "Relies on vague relative phrasing ('top', 'right side'), repeats 'was changed to' mechanically, uses simple past rather than present perfect passive for past-to-present changes, and omits unchanged features."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Overall, the waterfront has changed from a cargo port into a residential and cultural district since 1995. In the north, old cargo sheds have been replaced by apartments, and in the east a tram station has been built.",
+              "plateauNote": "Uses compass bearings and Present Perfect Passive accurately, yet relies on repetitive transformation verbs (\"replaced by\", \"built\") and omits preserved features as relational landmarks."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Compass Precision + Present Perfect Passive Variety)",
@@ -5222,10 +5745,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Salutation-Signoff Pairing, Contraction-Free Register & 3-Bullet Expansion",
             "explanation": "General Training Task 1 examiners grade Task Achievement (TA) on three pillars: crystal-clear opening purpose, consistent formal tone from first line to sign-off, and full extension of all 3 prompt bullets. In Formal letters (addressed to an unnamed official, director, or board), follow these non-negotiable conventions: (1) Open with 'Dear Sir or Madam,' and close strictly with 'Yours faithfully,' (reserve 'Yours sincerely,' only when a surname is known, e.g., 'Dear Ms. Malik,'); (2) State your purpose and reference detail in Sentence 1 without small talk ('I am writing with reference to Candidate Registration 4820 to request...'); (3) Dedicate one focused paragraph (~45–55 words) to each bullet point with concrete, realistic details rather than vague placeholders; and (4) Use zero contractions ('cannot', 'would appreciate', 'I am') and polite conditional diplomacy ('I would be grateful if the Board could consider...') instead of blunt imperatives ('Please fix this ASAP').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause in this General Training Formal Letter that immediately triggers a register & sign-off penalty.",
+              "violatedCriterion": "TA",
+              "clauses": [
+                {
+                  "id": "m3-l6-c1",
+                  "text": "Dear Sir or Madam, I am writing regarding my Professional Certification examination (Reference 4820) scheduled for 18 November,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Appropriate formal salutation, clear purpose statement, and concrete reference details."
+                },
+                {
+                  "id": "m3-l6-c2",
+                  "text": "because I can't attend in person due to a client audit, so please give me an online test soon. Yours sincerely,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Contractions (\"can’t\"), blunt imperative demands (\"please give me\"), and mismatching \"Dear Sir or Madam\" with \"Yours sincerely\" (instead of \"Yours faithfully\") break formal GT conventions."
+                },
+                {
+                  "id": "m3-l6-c3",
+                  "text": "I have attached a confirmation letter from my audit director verifying the compulsory travel dates.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Polite, concrete extension of Bullet 2 matching formal correspondence tone."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Formal Letter Excerpt (Contractions, Blunt Demand & Rushed Bullet 3)",
               "excerpt": "Dear Sir or Madam, I'm writing because I can't come to the exam center on 18 November due to my client audit. Please give me an online test instead. Also let me know soon. Yours sincerely, Kamran",
               "weaknessSummary": "Breaks formal register with contractions ('I'm', 'can't'), uses blunt imperative phrasing ('Please give me'), barely touches Bullet 3, and mismatches 'Dear Sir or Madam' with 'Yours sincerely'."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Dear Sir or Madam, I am writing to inform you that I am unable to attend my exam on 18 November due to an urgent workplace audit. I would like to ask if I could sit the test online instead. Yours faithfully, Kamran",
+              "plateauNote": "Maintains formal register with zero contractions and correct \"Yours faithfully,\" sign-off, yet leaves the supporting documentation and alternative scheduling details underdeveloped."
             },
             "band8Specimen": {
               "label": "Band 8.0 Formal Letter Excerpt (Diplomatic Modals & Exact Pairing)",
@@ -5424,10 +5976,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The 3-Band Tone Spectrum: Formal vs. Semi-Formal vs. Personal Letters",
             "explanation": "IELTS General Training Task 1 tests social register accuracy across three distinct bands of warmth: (1) Formal (unnamed official/board: 'Dear Sir or Madam,' / 'Yours faithfully,', zero contractions, institutional tone); (2) Semi-Formal (named host coordinator, landlord, club secretary, or colleague: 'Dear Mr. Alvarez,' / 'Kind regards,' or 'Yours sincerely,', warm polite phrasing such as 'Thank you again for coordinating...' and 'I would really appreciate any advice on...', avoiding stiff legalisms like 'hereby' as well as overly casual slang); and (3) Personal/Informal (close friend or relative: 'Dear Samira,' / 'Warm wishes,' or 'Take care,', natural everyday idioms like 'catch up over tea', 'count me in', and conversational contractions). Across all three types, every single one of the 3 mandatory bullets must still receive full, balanced paragraph development.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause whose tone clashes sharply with a Semi-Formal letter to a named exchange host (Mr. Alvarez).",
+              "violatedCriterion": "TA",
+              "clauses": [
+                {
+                  "id": "m3-l7-c1",
+                  "text": "Dear Mr. Alvarez, thank you once again for coordinating our upcoming cultural exchange week in Valencia.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Warm, polite semi-formal opening matched cleanly to a named host coordinator."
+                },
+                {
+                  "id": "m3-l7-c2",
+                  "text": "I hereby formally notify your office pursuant to Clause 2 that halal meals shall be provisioned immediately.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Stiff bureaucratic legalese (\"hereby\", \"pursuant to\", \"shall be provisioned\") creates a jarring register mismatch in a polite semi-formal letter to a host."
+                },
+                {
+                  "id": "m3-l7-c3",
+                  "text": "I would also be delighted to lead a short hands-on embroidery workshop for visiting students.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Natural, courteous semi-formal phrasing (\"would be delighted to\") extending the second bullet smoothly."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Semi-Formal Excerpt (Stiff Bureaucratic Over-Correction)",
               "excerpt": "Dear Sir or Madam, I hereby formally notify your office that my flight arrives on 12 June. Pursuant to the cultural workshop, I shall present embroidery. Please ensure halal meals are provided immediately. Yours faithfully, Sana",
               "weaknessSummary": "Uses stiff legal jargon ('hereby', 'pursuant to') and an unnamed formal salutation for a named exchange host coordinator, turning a warm cultural exchange email into a cold bureaucratic demand."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Dear Mr. Alvarez, I am writing to tell you my flight arrives at 14:30 on 12 June. I want to run a craft workshop during the exchange week, and I also eat halal food. Kind regards, Sana",
+              "plateauNote": "Correct semi-formal salutation and sign-off covering all three bullets, yet direct declarative verbs (\"I want to\", \"I also eat\") miss the courteous indirect phrasing that lifts Tone/LR to Band 8.0."
             },
             "band8Specimen": {
               "label": "Band 8.0 Semi-Formal Excerpt (Warm, Courteous & Specific)",
@@ -5639,10 +6220,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Syntactic Paraphrasing, Qualified Thesis Framing & Referential Cohesion",
             "explanation": "Examiners subtract long verbatim phrases lifted from the prompt before assessing word length and lexical range. Many Band 6.0 candidates try to avoid copying by swapping single words with awkward thesaurus substitutes (writing 'tertiary youngsters' instead of 'university students'), which damages Lexical Resource (LR) through unnatural collocation. Band 8.0 writers use Syntactic Paraphrasing: shifting active to passive, converting verbs into noun phrases ('should be funded by the government' -> 'public financing of higher education'), and keeping domain nouns natural. Immediately after that 1-sentence reframe, Sentence 2 must commit to a clear, qualified thesis naming the core mechanisms your two body paragraphs will defend—replacing empty announcements ('I will discuss this issue below'). Inside each body paragraph, use PEEL architecture (Point -> Explanation of causal mechanism -> Specific Example -> Link back to thesis) and cohesive referencing ('this arrangement', 'such fiscal pressure', 'rather than') instead of overused mechanical starters ('Firstly', 'Moreover', 'In a nutshell').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Task 2 introduction sentence that both loses net word count and caps Task Response near Band 6.0.",
+              "violatedCriterion": "TR",
+              "clauses": [
+                {
+                  "id": "m4-l1-c1",
+                  "text": "Debates over financing tertiary study increasingly weigh universal public subsidies against shared graduate contributions.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean structural paraphrase using natural academic collocations with zero verbatim prompt copying."
+                },
+                {
+                  "id": "m4-l1-c2",
+                  "text": "Nowadays, every coin has two sides, so in this essay I will discuss both views and give my opinion in the conclusion.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Opening with a memorized cliché (\"every coin has two sides\") and a hollow thesis announcement that hides your real stance caps TR and LR at Band 6.0."
+                },
+                {
+                  "id": "m4-l1-c3",
+                  "text": "An income-contingent repayment framework paired with low-income grants balances access with fiscal sustainability.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Crisp, defensible thesis naming an exact policy balance upfront."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Introduction (Copied Prompt String + Hollow Announcement)",
               "excerpt": "Nowadays, every coin has two sides. Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs. In this essay, I will discuss both views and give my own opinion in the conclusion.",
               "weaknessSummary": "Opens with a memorized cliché ('every coin has two sides'), copies 26+ words verbatim from the prompt (discounted from net length), and withholds the writer's actual thesis position until the final paragraph (caps TR around Band 6.0)."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Whether governments should pay full university fees or ask graduates to repay part of the cost is widely debated. I believe a shared funding model is fairer because it supports needy students while reducing taxpayer pressure.",
+              "plateauNote": "Avoids copied prompt strings and declares a clear upfront thesis, yet relies on broad phrasing (\"needy students\", \"fairer\") instead of precise fiscal concepts like income-contingent repayment."
             },
             "band8Specimen": {
               "label": "Band 8.0 Introduction (Syntactic Paraphrase + Qualified Position Thesis)",
@@ -5849,10 +6459,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Extent Calibration, Concession-Plus-Rebuttal & Non-Contradictory Progression",
             "explanation": "When a Task 2 prompt asks 'To what extent do you agree or disagree?', examiners check two things under Task Response (TR): clarity of extent and logical consistency from introduction to conclusion. Sweeping claims ('vocational courses always eliminate reoffending') lose credibility immediately because easy counter-examples disprove them, while unguided '50/50 agree-and-disagree' essays often sound confused. Band 8.0 essays deploy Qualified Commitment: state 'I strongly agree' or 'I largely agree' with an explicit scope qualifier (distinguishing non-violent first-time offenders from violent recidivists). Inside Body Paragraph 1, prove your primary mechanism (breaking the economic cycle of reoffending through employable credentials). Inside Body Paragraph 2, open with a brief concession to the opposing view ('Admittedly, public confidence demands proportional accountability...') and immediately pivot via rebuttal ('Yet restorative restitution paired with supervised apprenticeships delivers far more tangible accountability than idle detention').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the sentence that creates a fatal mid-essay stance contradiction on an Opinion prompt.",
+              "violatedCriterion": "TR",
+              "clauses": [
+                {
+                  "id": "m4-l2-c1",
+                  "text": "Although secure custody remains necessary for serious violent offenses, I largely support vocational rehabilitation for minor first-time offenders.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Well-calibrated qualified thesis that avoids easy counter-examples while declaring a clear stance."
+                },
+                {
+                  "id": "m4-l2-c2",
+                  "text": "In Body 1, longer prison terms always fail every offender completely; in Body 2, longer sentences are actually essential for all crimes.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Combining sweeping absolutism (\"always fail every offender\") with a direct stance reversal in Body 2 leaves the examiner unable to identify a consistent position (TR capped at 6.0)."
+                },
+                {
+                  "id": "m4-l2-c3",
+                  "text": "Admittedly, critics question upfront training budgets, yet lower repeat-offending rates reduce long-term detention spending.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean concession-and-rebuttal structure that strengthens rather than contradicts the thesis."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Sweeping Absolutism + Contradictory Flip)",
               "excerpt": "Firstly, longer prison sentences always fail and never stop any crime, so jails should never be used. Secondly, however, prison is actually necessary to punish criminals and keep society safe, so governments must give longer sentences.",
               "weaknessSummary": "Uses absolutist claims ('always fail', 'never stop') in Paragraph 1, then flatly contradicts its own thesis in Paragraph 2—leaving the examiner unable to discern a consistent position (TR capped at Band 6.0)."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I mostly agree that vocational training works better than longer prison sentences for minor offenders. Although some people think strict punishment deters crime, teaching practical job skills helps former prisoners find stable work after release.",
+              "plateauNote": "Maintains a steady, logical position across paragraphs, yet stays at Band 7.0 because the rebuttal lacks institutional specificity (such as accredited apprenticeships or restorative accountability)."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Qualified Scope + Seamless Concession-Rebuttal)",
@@ -6058,10 +6697,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Third-Person Steelmanning, Explicit Authorial Voice & Asymmetric Synthesis",
             "explanation": "Every 'Discuss both views and give your own opinion' prompt carries three distinct Task Response obligations: View A, View B, AND your own clear stance throughout. Never confuse 'balanced discussion' with 'fence-sitting': Band 7.0+ TR explicitly requires a clear position visible from the introduction onward. Use clean four-paragraph architecture: (1) Paraphrase the debate and declare your stance in Sentence 2 ('While algorithmic activity tracking offers rapid operational visibility, I side firmly with outcome-centered evaluation...'); (2) Body Paragraph 1 presents the strongest rational case for the opposing view using clear distancing attribution ('Advocates of automated telemetry argue...', 'From an operational standpoint, managers value...') and ends with a crisp 1-sentence evaluative limit showing where that logic breaks down; (3) Body Paragraph 2 presents your endorsed position with rich causal mechanisms and a concrete workplace example; and (4) Conclusion synthesizes why View B's long-term advantages decisively prevail.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause that fails the Discussion + Own View requirement by caricaturing View A and hiding the writer’s voice.",
+              "violatedCriterion": "TR",
+              "clauses": [
+                {
+                  "id": "m4-l3-c1",
+                  "text": "Proponents of activity-monitoring tools argue that transparent workflow logs help distributed teams balance heavy workloads fairly.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Fair third-person steelmanning of the opposing operational rationale."
+                },
+                {
+                  "id": "m4-l3-c2",
+                  "text": "Managers use tracking software simply because they are greedy and lazy, and I will reveal which side I prefer only in the conclusion.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Strawmanning View A (\"greedy and lazy\") while withholding your own view until the conclusion breaks both balanced discussion and consistent-position TR criteria."
+                },
+                {
+                  "id": "m4-l3-c3",
+                  "text": "Nevertheless, equating keystroke frequency with analytical quality erodes psychological trust and encourages shallow busywork.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Nuanced structural critique transitioning clearly into the writer’s endorsed evaluation."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Delayed Opinion + Unattributed Confusion)",
               "excerpt": "Some managers use tracking software because they are greedy and lazy. On the other hand, some workers want freedom so they can work better. Both sides have advantages and disadvantages, and in my conclusion I will say which view I prefer.",
               "weaknessSummary": "Caricatures View A ('greedy and lazy') instead of steelmanning its operational rationale, withholds the writer's own opinion in the introduction, and slips into vague fence-sitting."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Supporters of monitoring software believe it keeps remote staff accountable, whereas others argue it creates unnecessary stress. In my view, judging employees by finished deliverables is more effective than tracking screen hours.",
+              "plateauNote": "Presents both views fairly and states a clear early opinion, yet explains the opposing rationale only at surface level rather than unpacking how metric-gaming distorts knowledge work."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Fair Attribution + Unmistakable Authorial Voice)",
@@ -6267,10 +6935,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Depth Over Laundry Lists & 1-to-1 Cause-to-Policy Alignment",
             "explanation": "Examiners explicitly distinguish 'undeveloped lists of ideas' (Band 6.0) from 'extended and well-supported main ideas' (Band 7.5–8.0). On any Causes & Solutions prompt, discipline yourself to the Two-by-Two Causal Mirror: (1) Introduction paraphrases the public-health trend and previews both root drivers and targeted institutional remedies; (2) Body Paragraph 1 unpacks strictly TWO structural causes (e.g., always-on digital work culture eroding restorative sleep + car-centric urban sprawl pairing long commutes with ultra-processed convenience meals) using multi-step causal chains ('A triggers B, which in turn elevates C'); (3) Body Paragraph 2 mirrors those exact two drivers 1-to-1 with concrete policy levers specifying WHO acts (labor regulators, municipal transit authorities, urban planners), WHAT instrument they deploy (statutory after-hours communication limits, subsidized transit corridors and fresh-food zoning), and HOW it neutralizes the root mechanism; and (4) Conclusion ties both remedies back to sustainable population longevity.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the policy-solution clause that stalls at Band 6.0 due to vague \"raise awareness\" slogans.",
+              "violatedCriterion": "TR",
+              "clauses": [
+                {
+                  "id": "m4-l4-c1",
+                  "text": "Lengthy cross-city commutes erode evening cooking time and push tired households toward ultra-processed convenience meals.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clear multi-step causal mechanism linking urban infrastructure to dietary decline."
+                },
+                {
+                  "id": "m4-l4-c2",
+                  "text": "To fix all of these urban health issues, governments should run TV campaigns to raise awareness so citizens simply live healthier.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Generic \"raise awareness\" advice ignores the structural cause (commute time & after-hours messaging) and fails to name an enforceable policy lever."
+                },
+                {
+                  "id": "m4-l4-c3",
+                  "text": "Enacting statutory right-to-disconnect rules curbs after-hours managerial messaging and restores predictable sleep recovery.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Concrete regulatory lever paired 1-to-1 with a stated root cause."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Laundry List + Vague 'Raise Awareness' Remedy)",
               "excerpt": "There are many causes of poor sleep and bad health, such as phones, busy jobs, traffic jams, stress, and junk food. To solve this, governments should run TV campaigns to raise awareness and individuals must simply manage their time better.",
               "weaknessSummary": "Lists five unexplained nouns instead of unpacking causal mechanisms, then falls back on the generic 'raise awareness' cliché without explaining how any structural barrier changes."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Long working hours and slow commuting leave city residents little time to cook nutritious meals or exercise. Governments can address this by improving public transport and encouraging healthier food options near offices.",
+              "plateauNote": "Identifies genuine causes and relevant remedies, yet relies on broad verbs (\"improving\", \"encouraging\") rather than specifying enforceable zoning, transit-frequency, or statutory mechanisms."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Multi-Step Mechanism + Targeted Structural Lever)",
@@ -6476,10 +7173,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Asymmetric Weighing Criteria, Value Comparison Syntax & Irreversibility Framing",
             "explanation": "Notice the critical verb in every 'Do the advantages outweigh the disadvantages?' prompt: OUTWEIGH demands a value judgment comparing relative significance, NOT merely counting items (having three tiny pros does not outweigh one irreversible catastrophe). Structure a Band 8.0 Outweigh essay cleanly: (1) Introduction paraphrases the phenomenon and commits immediately to which side outweighs the other plus the weighing yardstick ('Although low-cost tourism injects welcome seasonal income, I argue that its structural drawbacks decisively outweigh these gains because housing displacement and ecosystem degradation prove far harder to reverse'); (2) Body Paragraph 1 acknowledges the lighter side's real merit honestly, then exposes why those gains remain fragile or narrowly captured ('revenue leakage'); (3) Body Paragraph 2 establishes the heavier side's deeper, systemic, long-term weight using explicit comparative markers ('far more consequential', 'dwarfs these seasonal gains', 'irreversibly erodes'); and (4) Conclusion synthesizes the net trade-off cleanly without hedging back to 50/50.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the concluding clause that leaves an \"Advantages Outweigh Disadvantages\" prompt unanswered.",
+              "violatedCriterion": "TR",
+              "clauses": [
+                {
+                  "id": "m4-l5-c1",
+                  "text": "Seasonal budget flights undoubtedly lift short-term turnover for historic-quarter cafes and independent tour operators.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Realistic, well-scoped acknowledgement of the lighter side of the trade-off."
+                },
+                {
+                  "id": "m4-l5-c2",
+                  "text": "However, permanent conversion of family apartments into short-stay lets displaces year-round residents and strains heritage masonry.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong structural cost framing comparing permanence against seasonality."
+                },
+                {
+                  "id": "m4-l5-c3",
+                  "text": "Overall, mass tourism clearly brings both positive economic benefits and negative social drawbacks for historic cities.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Fence-sitting (\"brings both benefits and drawbacks\") refuses to issue an explicit comparative verdict on which side outweighs the other (TR <= 6.0)."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Unweighed Pros/Cons Lists)",
               "excerpt": "On one hand, cheap flights bring money to local shops and create jobs for guides. On the other hand, tourists create trash and make rents expensive. Overall, tourism has both advantages and disadvantages for historic cities.",
               "weaknessSummary": "Lists surface-level pros and cons equally without ever arguing why one side outweighs the other, leaving the core prompt question unanswered (TR <= 6.0)."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Although low-cost tourism creates seasonal jobs and extra retail spending, I believe the disadvantages outweigh the advantages because rising rents and crowded streets harm local communities throughout the year.",
+              "plateauNote": "Delivers a clear explicit outweigh verdict (clearing Band 6.0), yet lacks an articulated analytical yardstick comparing narrow short-term inflows against irreversible housing and ecological costs."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Explicit Weighing Yardstick & Comparative Verdict)",
@@ -6685,10 +7411,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "50/50 Structural Symmetry, Dual-Thesis Framing & Cross-Question Linkage",
             "explanation": "Two-Part Direct Question prompts combine two distinct cognitive demands—often an explanatory diagnosis ('Why are traditional museums and concert halls struggling to draw younger visitors?') paired with a policy verdict ('Should municipal tax revenues subsidize free admission for everyone?'). Examiners grade whether BOTH parts receive full, clear, well-supported answers. Follow the Twin-Pillar Blueprint: (1) Introduction: Sentence 1 paraphrases the cultural trend without copying prompt strings; Sentence 2 answers BOTH Question 1 (stating the core reasons for low youth attendance) AND Question 2 (declaring your explicit stance on tax-funded free entry); (2) Body Paragraph 1 (~100 words): develops Question 1 cleanly with two concrete explanatory mechanisms (static display formats competing against interactive digital leisure + steep ticket pricing and rigid daytime hours); (3) Body Paragraph 2 (~100 words): pivots smoothly from those exact barriers into Question 2, defending a targeted public-funding verdict (free permanent-collection entry funded through civic budgets, paired with paid special exhibitions and interactive curation); and (4) Conclusion: ties both answers into one unified final statement.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the structural mistake that caps Task Response on a Two-Part Direct Question essay.",
+              "violatedCriterion": "TR",
+              "clauses": [
+                {
+                  "id": "m4-l6-c1",
+                  "text": "Body Paragraph 1 unpacks how passive glass-case curation and high admission charges deter younger museum visitors.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Well-developed coverage of Question 1 anchored on two concrete causal drivers."
+                },
+                {
+                  "id": "m4-l6-c2",
+                  "text": "I omit Question 2 from my introduction thesis and answer whether taxes should fund museums in one closing sentence at the end.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Compressing Question 2 into a single closing remark creates lopsided Task Response and caps TR at Band 6.0."
+                },
+                {
+                  "id": "m4-l6-c3",
+                  "text": "Body Paragraph 2 opens by linking ticket barriers directly to targeted municipal funding paired with interactive digital curation.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong cross-paragraph callback connecting Body 1’s diagnosis directly into Body 2’s funding verdict."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Thesis Answers Only Q1 + Rushed Q2)",
               "excerpt": "Young people do not visit museums because smartphones are more fun and tickets cost money. In my essay I will explain why this happens. ... Finally, I also think governments should make museums free because culture is good for society.",
               "weaknessSummary": "Omits an explicit answer to Question 2 in the introduction and compresses the entire public-funding debate into a single undeveloped closing remark (TR capped at Band 6.0)."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Young people visit museums less often because exhibits feel outdated and tickets are pricey. Therefore, governments should fund free public entry while museums modernize their displays.",
+              "plateauNote": "Answers both sub-questions evenly upfront (clearing Band 6.0), yet treats public funding as an unqualified blanket rule rather than weighing permanent-collection access against commercial revenue."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Dual-Answer Thesis Previewing Both Sub-Prompts)",
@@ -6893,10 +7648,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Shell-Noun Referencing, Academic Nominalization & Zero-Cliché Lexical Chaining",
             "explanation": "In the official IELTS Band 8.0 Coherence & Cohesion rubric, cohesion is managed 'so that it attracts no attention.' Three techniques deliver invisible Band 8.0 flow: (1) Shell-Noun Referencing (This/Such + Abstract Summary Noun): encapsulate the entire previous sentence in a 2-to-3-word academic noun phrase ('platforms log every scroll pause and search query' -> 'This granular data harvesting enables...'). (2) Academic Nominalization: compress wordy verb clauses ('when companies advertise impulsively to teenagers, teenagers lose trust') into dense, formal subjects ('Persistent algorithmic targeting erodes adolescent consumer trust'). (3) Lexical Chaining: avoid repeating one bare word ('advertising' ten times) by weaving accurate contextual equivalents across paragraphs ('commercial messaging', 'personalized promotions', 'behavioral profiling', 'sponsored endorsements', 'regulatory safeguards').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the cohesion pattern that triggers a Band 6.0 mechanical-linker ceiling.",
+              "violatedCriterion": "CC",
+              "clauses": [
+                {
+                  "id": "m4-l7-c1",
+                  "text": "Commercial algorithms track scroll pauses and late-night searches to assemble granular adolescent profiles.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Crisp, high-precision academic prose with zero filler starters."
+                },
+                {
+                  "id": "m4-l7-c2",
+                  "text": "Such behavioral targeting blurs genuine peer advice with paid endorsements, nudging teens toward impulse spending.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Textbook shell-noun referencing (\"Such behavioral targeting\") chaining effortlessly back to Sentence 1."
+                },
+                {
+                  "id": "m4-l7-c3",
+                  "text": "Firstly, companies advertise too much. Secondly, teens buy things. Moreover, ads look fake. Furthermore, governments must ban them. In a nutshell, ads are bad.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Stacking five front-loaded mechanical linkers (\"Firstly, Secondly, Moreover, Furthermore, In a nutshell\") signals memorized templates and caps CC at Band 6.0."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Mechanical Linkers + Verb-Heavy Repetition)",
               "excerpt": "Firstly, online companies advertise too much to teenagers on apps. Secondly, teenagers buy things they do not need. Moreover, they do not know when an ad is fake. Furthermore, governments should stop ads for kids. In a nutshell, advertising is bad.",
               "weaknessSummary": "Front-loads five mechanical signposts ('Firstly, Secondly, Moreover, Furthermore, In a nutshell'), repeats 'teenagers' and 'ads' monotonously, and uses zero nominalized noun phrases or shell-noun callbacks."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Online platforms collect browsing data from young users to personalize advertisements. As a result, teenagers frequently click on sponsored posts without realizing they are paid promotions, which leads to unnecessary spending.",
+              "plateauNote": "Avoids mechanical linker overload and progresses logically, yet relies on spoken verb-heavy clauses (\"without realizing they are...\") rather than compact academic nominalization and shell-noun cohesion."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Invisible Shell-Noun Flow + Nominalized Precision)",
@@ -7099,10 +7883,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
             "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (', however,'), Paired Correlative Double Conjunctions ('Although public transit subsidies widen access, but they strain municipal budgets' — drop 'but'!), Verb-Preposition Valency Slips ('planners discuss about fares and emphasize on road widening' -> 'discuss fares and emphasize road widening'), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the clause containing paired correlative double conjunctions and redundant verb-preposition calques.",
+              "violatedCriterion": "GRA",
+              "clauses": [
+                {
+                  "id": "m4-l8-c1",
+                  "text": "Confronted with lengthening lifespans and narrowing taxpayer bases, aging economies must adapt pension rules carefully.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean participle framing with zero agreement or article errors."
+                },
+                {
+                  "id": "m4-l8-c2",
+                  "text": "Although public transit subsidies widen access, but they strain municipal budgets while planners discuss about fares and emphasize on road widening.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Pairing \"Although ..., but\" creates a double-conjunction error, while \"discuss about\" and \"emphasize on\" insert redundant prepositions after transitive verbs—capping GRA and LR."
+                },
+                {
+                  "id": "m4-l8-c3",
+                  "text": "Were policymakers to introduce phased exemptions for physically strenuous trades, pension reform would remain equitable.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate Band 8.0 inverted conditional with controlled modal tense."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
               "excerpt": "Although public transit subsidies widen access, but they strain municipal budgets, planners discuss about fares and emphasize on road widening. Life expectancy are rising in many countries, however old construction workers cannot do heavy job.",
               "weaknessSummary": "Contains a paired correlative double conjunction ('Although ..., but'), redundant verb-preposition valency calques ('discuss about', 'emphasize on'), a comma splice (', however'), subject-verb disagreement ('expectancy are'), and a missing countable article ('heavy job')."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Although raising the retirement age helps national pension budgets, it can create hardship for older manual workers. Therefore, governments should introduce flexible retirement options so physically demanding trades receive earlier support.",
+              "plateauNote": "Completely free of comma splices, double conjunctions, and valency slips (solid Band 7.0), yet stays within repetitive Subject-Verb-Object openings rather than blending participle clauses and inverted conditionals."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
@@ -7323,10 +8136,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Self-Correction Pivots, Alphanumeric Acoustics & Hyphen Word-Count Rules",
             "explanation": "Section 1 is an everyday two-speaker transactional dialogue (such as housing registration, clinic booking, or library membership) worth 10 of your 40 Listening marks—meaning dropping 3 careless Section 1 marks can push a Band 7.5 candidate down to Band 6.5. Examiners engineer three recurring traps: (1) Mid-Sentence Self-Corrections signaled by pivot markers ('actually', 'wait, no', 'sorry, make that', 'my mistake') followed by partner confirmation read-backs; (2) UK and Commonwealth Alphanumeric Conventions where zero is spoken as 'oh', repeated digits as 'double seven', and acoustically close consonants ('B' vs 'P', 'M' vs 'N', '15' vs '50') test careful ear-tracking; and (3) Strict Spelling & Word-Limit Mortality, where 'accomodation' or 'maintanance' scores zero marks and exceeding 'ONE WORD ONLY' scores zero even if the target noun is present. Crucially, under official IELTS Listening rules, hyphenated compounds such as 'check-in' or 'ground-floor' count as ONE single word.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Section 1 Listening sheet entry that forfeits marks due to early distractor commitment and word-cap slips.",
+              "violatedCriterion": "SPELLING_WORD_LIMIT",
+              "clauses": [
+                {
+                  "id": "m5-l1-c1",
+                  "text": "I hold a two-second mental buffer after hearing the first booking date so I catch \"sorry—make that 14 October\",",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Smart self-correction defense. Check the remaining sheet entries for spelling or word-limit mortality."
+                },
+                {
+                  "id": "m5-l1-c2",
+                  "text": "copy the echoed postcode GH4 8PN cleanly once the officer reads the corrected letters back,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate read-back verification. Inspect the final form entry below."
+                },
+                {
+                  "id": "m5-l1-c3",
+                  "text": "and write \"accomodation\" (one m) for Q3 plus \"the check-in\" on a ONE WORD ONLY blank.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Dropping one \"m\" in \"accommodation\" scores 0 under strict IELTS spelling, and adding \"the\" turns 1-word hyphenated \"check-in\" into 2 words (exceeding maxWords=1)."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Answer Sheet (Instant Bait Commit + Spelling & Limit Slips)",
               "excerpt": "Q1: 12 October | Q2: GH4 8BM | Q3: accomodation | Q6: the check-in",
               "weaknessSummary": "Locked onto the unrevised distractor date and postcode, dropped one 'm' in 'accommodation', and added an unnecessary article ('the check-in' = 2 words) on a ONE WORD ONLY prompt—losing 4 full marks from preventable habits."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I wait past obvious \"sorry—actually\" corrections on dates and postcodes, yet on fast dictation I occasionally drop a double letter in words like \"accommodation\" or carry an article onto a ONE WORD ONLY blank.",
+              "plateauNote": "Eliminates raw distractor traps (scoring ~30/40 = Band 7.0), yet forfeiting 2–3 marks to preventable spelling/article slips blocks Band 8.0–8.5 Listening."
             },
             "band8Specimen": {
               "label": "Band 8.0 Answer Sheet (Buffered Confirmation + Exact Spelling & Limit Audit)",
@@ -7663,10 +8505,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "North-Up Anchor Tracking, Spatial Prepositions & Former-Location Distractors",
             "explanation": "Section 2 features a single main speaker (often introduced by a brief host) giving a public orientation tour of a gallery, campus, park, or festival ground. Questions appear in strict spoken order! During the 35-second preview window, orient yourself in three seconds: (1) Find the Entrance arrow (bottom center = South); (2) Read every fixed printed landmark ('Reception Desk', 'Central Rotunda', 'Main Staircase', 'East Courtyard Garden') so they act as instant spoken signposts; and (3) Note which candidate letters (A–G) lie in corners versus inner alcoves. While listening, watch for two classic Section 2 traps: Former-Location Distractors ('We originally planned to place it in the southwest, but damp walls forced us to move it...') and MCQ Keyword Echoes (where a wrong option repeats a spoken noun while reversing the qualifier like 'free only for students' vs. 'all visitors').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the spatial-listening slip that mislabels a Section 2 North-Up Floor Plan.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m5-l2-c1",
+                  "text": "During the 35-second preview, I locate the South Courtyard Main Doors, North compass arrow, and fixed landmarks,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Essential pre-audio spatial orientation before the briefing starts."
+                },
+                {
+                  "id": "m5-l2-c2",
+                  "text": "lock Zone D immediately upon hearing \"used to occupy the southwest bay\" before listening to the relocation clause,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Past-tense \"used to occupy\" is a classic former-location trap—the present-state location (\"center of the northern wall\", Zone B) lands in the second clause."
+                },
+                {
+                  "id": "m5-l2-c3",
+                  "text": "and if I ever miss one room, I release it instantly and re-anchor my eyes on the next fixed landmark.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Prevents domino cursor loss across remaining map items."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Listening Habit (Late Map Orientation + Former-Site Trap)",
               "excerpt": "Audio: 'The Ceramic Archive used to sit just west of Reception, but after renovation we moved it directly opposite the Main Entrance along the northern wall.' Band 6 Pick: Zone D (Southwest).",
               "weaknessSummary": "Committed to the first spoken spatial cue ('west of Reception') without filtering out the past-tense distractor verb 'used to sit' and the relocation cue 'moved it along the northern wall'."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I orient from the main entrance and catch most relocated rooms, though when a guide switches rapidly from left/right body directions to northeast/southwest compass terms I hesitate and risk missing the next label.",
+              "plateauNote": "Handles standard floor-plan directions accurately, yet hesitating between ego-centric (\"to your left\") and compass (\"northeastern corner\") shifts breaks single-play cursor flow."
             },
             "band8Specimen": {
               "label": "Band 8.0 Listening Habit (Live Landmark Cursor + Current-State Lock)",
@@ -8090,10 +8961,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Polite-Cushion Decoding, Paraphrase Mapping & Final Consensus Attribution",
             "explanation": "Section 3 places 2 to 4 speakers (typically two undergraduates and a faculty supervisor) inside an academic tutorial debating research design, case studies, or presentation sections. Two mechanisms separate Band 8.0 listeners from Band 6.0 candidates: (1) Paraphrase Decoding in Matching Boxes—if Option C reads 'needs a larger rural sample', the audio will NEVER say those exact words; instead, Dr. Farah will remark, 'Twelve interviews from one town will not capture regional diversity, so broaden your outreach across remote districts'; and (2) Consensus Tracking—when Liam proposes Option A, Mei counters with a polite cushion ('Fair point, except...'), and both settle on Option D, only Option D reflects their joint agreement.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Section 3 tutorial listening error caused by misreading a polite academic disagreement cushion.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m5-l3-c1",
+                  "text": "I wait until all tutorial speakers finish negotiating a section before matching it to Options A–E,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Disciplined consensus tracking prevents premature proposal commits."
+                },
+                {
+                  "id": "m5-l3-c2",
+                  "text": "match \"Keep the section untouched\" because Dr. Farah opened with \"your draft struck me as lively\",",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Academic tutors routinely soften rejections with praise (\"lively, yet six profiles push us past the word cap\")—always wait for the pivot after \"yet/though\"."
+                },
+                {
+                  "id": "m5-l3-c3",
+                  "text": "and match the agreed decision to concise academic paraphrases rather than exact surface words.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "High-band paraphrase matching. Re-examine the polite cushion trap above."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Listening Trap (Surface Word Match on Rejected Proposal)",
               "excerpt": "Liam: 'Should we cut the tuition table?' Mei: 'Hmm, I thought about dropping it, though Dr. Farah noted it is our clearest evidence—let us keep it and simplify the headings.' Band 6 Pick: 'Remove entirely'.",
               "weaknessSummary": "Locked onto the surface phrase 'cut / dropping it' without tracking Mei's pivot ('though... let us keep it and simplify')."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I follow multi-speaker disagreements when a student says \"actually, let us drop that\", though subtle tutor hedges (\"fair point, although...\") still cause me to pick the student’s initial suggestion.",
+              "plateauNote": "Catches overt reversals cleanly, yet Section 3 Band 8.0 mastery demands recognizing understated academic cushions where praise precedes revision."
             },
             "band8Specimen": {
               "label": "Band 8.0 Listening Strategy (Paraphrased Final Decision Lock)",
@@ -8453,10 +9353,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Row-Header Anchoring, Experimental Adjustment Traps & Academic Spelling Audit",
             "explanation": "Section 3 research tables and flow-charts test how accurately you capture exact nouns, instruments, and revised procedures when students troubleshoot an experiment with their supervisor. Notice two patterns: (1) Experimental Revision Distractors—Student A reports what the team tried in Week 1 ('We used plastic mesh cages'), and the Supervisor or Student B adjusts the protocol ('Plastic tore in high tide, so switch to stainless steel frames'); and (2) High-Mortality Scientific Spelling—words like 'laboratory' (l-a-b-o-r-a-t-o-r-y, NOT 'labratory') and 'thermometer' (t-h-e-r-m-o-m-e-t-e-r) routinely appear in Section 3 and score zero if even one vowel is dropped. Always check that the exact word you write fits the table phrase grammatically without duplicating a word already printed next to the blank.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Section 3 research-table listening slip that loses marks on both distractors and spelling.",
+              "violatedCriterion": "SPELLING_WORD_LIMIT",
+              "clauses": [
+                {
+                  "id": "m5-l4-c1",
+                  "text": "I track row-header anchor words (Step 1, Step 2, Step 3) so my eyes stay synced with the protocol table,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong structural anchoring across multi-column research tables."
+                },
+                {
+                  "id": "m5-l4-c2",
+                  "text": "write \"nylon cords\" from the discarded pilot test and spell \"laboratory\" as \"labratory\" in Step 3,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Locking pilot-trial bait (\"nylon cords\" -> revised to \"hemp rope\") and dropping the unstressed \"o\" in \"laboratory\" forfeit two fully understood marks."
+                },
+                {
+                  "id": "m5-l4-c3",
+                  "text": "and convert \"every two weeks\" cleanly when the speaker confirms \"every fortnight\" as one word.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Accurate lexical recognition of high-frequency Commonwealth time vocabulary."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Table Entry (Week-1 Bait + Dropped Vowel Spelling)",
               "excerpt": "Row 2 Material: 'plastic mesh' (withdrawn) | Row 3 Facility: 'labratory' (missing 'o') | Row 4 Instrument: 'thermomiter' ('i' instead of 'e').",
               "weaknessSummary": "Recorded the discarded Week-1 material and forfeited two fully understood marks to classic vowel-drop spelling slips."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I filter out discarded pilot equipment and catch final method revisions reliably, yet fast academic dictation still causes occasional vowel-drop slips on words like \"thermometer\" or \"laboratory\".",
+              "plateauNote": "Strong conceptual comprehension in Section 3, yet unverified spelling on high-mortality scientific nouns separates Band 7.0 from Band 8.5."
             },
             "band8Specimen": {
               "label": "Band 8.0 Table Entry (Revised Protocol + Exact Scientific Spelling)",
@@ -8790,10 +9719,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Zero-Break Signpost Tracking, Paraphrase Stems & Grammatical-Fit Prediction",
             "explanation": "Section 4 is an uninterrupted academic lecture where the printed summary paraphrases the lecturer's surrounding sentence while requiring the EXACT spoken word(s) inside the blank. Three habits drive 9–10/10 Section 4 accuracy: (1) Word-Class & Inflection Prediction—inspect the word immediately before and after every blank ('improves overnight ___' -> uncountable/plural noun; 'reduces ___ stress' -> adjective/noun modifier; 'two main ___' -> plural noun ending in -s); (2) Signpost Radar—lecturers explicitly announce transitions ('Moving from causes to clinical outcomes...', 'Surprisingly, early assumptions proved mistaken...'); and (3) Dual-Line Eye Tracking—keep one eye on the current blank AND the next heading so if the lecturer speaks past Q2 unexpectedly, you snap immediately to Q3 without losing the rest of the lecture.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Section 4 continuous-lecture listening habit that causes missed gaps despite clear comprehension.",
+              "violatedCriterion": "RAW_ACCURACY",
+              "clauses": [
+                {
+                  "id": "m5-l5-c1",
+                  "text": "During the initial pre-read window, I tag each blank with its required word class and singular/plural cue,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "High-value grammatical prediction before uninterrupted Section 4 audio starts."
+                },
+                {
+                  "id": "m5-l5-c2",
+                  "text": "wait to hear the printed sentence wording \"dark roofs radiate stored\" verbatim before tuning in for the noun,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Section 4 lecturers paraphrase surrounding stems (\"absorb solar radiation... slowly release trapped heat\") while speaking the exact target word aloud."
+                },
+                {
+                  "id": "m5-l5-c3",
+                  "text": "and listen for structural signposts (\"turning now to\", \"first\", \"second\") to track lecture transitions without a break.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Essential continuous-lecture navigation. Re-check the verbatim-stem habit above."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Lecture Habit (Waiting for Verbatim Stem + Singular/Plural Slip)",
               "excerpt": "Printed: 'Asphalt streets release stored ___ after sunset.' Audio: 'Dark paving radiates accumulated heat back into bedrooms overnight.' Band 6 Result: Misses 'heat' while waiting to hear 'asphalt streets release'.",
               "weaknessSummary": "Listened for exact printed words ('asphalt streets release') instead of recognizing the paraphrase ('dark paving radiates accumulated') and locking the predicted uncountable noun ('heat')."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I track lecture signposts well and catch paraphrased stems on Questions 31–36, though fatigue during long un-tested explanation paragraphs near Questions 38–40 causes me to drop soft plural -s endings.",
+              "plateauNote": "Sustains comprehension through most of Section 4, yet Band 8.0+ endurance requires maintaining grammatical plural vigilance through 40-second un-tested lecture stretches."
             },
             "band8Specimen": {
               "label": "Band 8.0 Lecture Habit (Paraphrase Recognition + Exact Spoken Word)",
@@ -9118,10 +10076,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Drop-and-Snap Focus Recovery & The 3-Pass Band-8.0 Transfer Audit",
             "explanation": "On the official IELTS Listening curve, moving from 29/40 (Band 6.5) to 35/40 (Band 8.0) requires recovering just 6 preventable marks across 40 items! Master two capstone disciplines: (1) Drop-and-Snap Stamina—if you miss Q24, freeze zero seconds mourning it; snap your eyes directly onto Q25's anchor keyword so a 1-mark slip never turns into a 4-mark collapse; and (2) The 3-Pass Post-Audio Audit—Pass 1 checks every word limit (verifying hyphenated compounds like 'cross-platform' = 1 word and stripping accidental 'a/the'); Pass 2 reads each completed sentence silently to catch missing plural `-s` endings ('synchronized bus ___ allow...' -> plural 'schedules', 'daily ___ save...' -> plural 'commuters'); Pass 3 inspects high-mortality IELTS spelling traps letter-by-letter ('infrastructure', 'schedules', 'accommodation', 'maintenance', 'laboratory').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the post-audio habit that forfeits nearly an entire Band across a 40-item Listening paper.",
+              "violatedCriterion": "SPELLING_WORD_LIMIT",
+              "clauses": [
+                {
+                  "id": "m5-l6-c1",
+                  "text": "I scan every completion entry against printed word limits and verify hyphenated compounds count as 1 word,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Pass 1 word-cap sweep protects against instant zero-mark limit breaches."
+                },
+                {
+                  "id": "m5-l6-c2",
+                  "text": "check surrounding verb agreement (\"40,000 daily ___ rely\") to confirm plural -s on \"commuters\",",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Pass 2 grammatical fit audit catches soft spoken plurals reliably."
+                },
+                {
+                  "id": "m5-l6-c3",
+                  "text": "and submit immediately without inspecting high-mortality spelling on \"scedules\" and \"infastructure\".",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Skipping Pass 3 letter-by-letter spelling checks forfeits 3–4 completely understood answers (\"schedules\", \"infrastructure\") in the final two minutes."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.5 Transfer Sheet (Understanding Correct, 4 Preventable Audit Losses)",
               "excerpt": "Q1: scedule (dropped 'h' & plural 's') | Q2: infastructure (dropped first 'r') | Q5: a cross-platform (2 words on 1-word limit) | Q6: commuter (missing plural '-s' before 'rely').",
               "weaknessSummary": "The listener understood every spoken concept accurately yet forfeited 4 straight marks—nearly an entire IELTS Band—because they skipped a structured post-audio grammar and spelling sweep."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I check word limits after the recording finishes and fix obvious typos, though I rarely re-read full sentence frames to verify whether a plural verb mandates a final \"-s\" on an already-written noun.",
+              "plateauNote": "Catches gross word-count mistakes, yet skipping grammatical frame verification leaves subtle singular/plural losses uncorrected across Sections 3 and 4."
             },
             "band8Specimen": {
               "label": "Band 8.0 Audited Answer Sheet (Zero Preventable Losses)",
@@ -9487,10 +10474,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The 3-Sentence Part 1 Expansion Formula, Natural Collocations & Thought-Group Chunking",
             "explanation": "In IELTS Speaking Part 1, examiners evaluate how effortlessly you develop everyday answers without unnatural hesitation or scripted templates. Target roughly 25–45 words (12–20 seconds) per question using the 3-Sentence Arc: (1) Direct Conversational Anchor—answer straight away using natural conversational framing ('Actually, I tend to...', 'Mostly at home, although...'); (2) Specific Mechanism or Contrast—explain why with organic connectors ('because', 'whereas', 'especially when') rather than essay linkers like 'Furthermore'; and (3) Concrete Personal Micro-Snapshot—ground the claim in one brief real habit ('For instance, last week when I had two project deadlines...'). For Lexical Resource (LR), examiners reward idiomatic collocations that genuinely fit spoken English ('uninterrupted stretch', 'mental reset', 'juggling deadlines') and penalize forced, over-rehearsed clichés ('burn the midnight oil', 'every coin has two sides'). For Pronunciation (P), group words into meaningful thought-group chunks separated by brief natural pauses instead of pausing after every single word.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Speaking Part 1 response segment that caps Lexical Resource & Fluency at Band 6.0.",
+              "violatedCriterion": "LR",
+              "clauses": [
+                {
+                  "id": "m6-l1-c1",
+                  "text": "Honestly, I prefer tackling demanding assignments early in the morning,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Natural, relaxed Part 1 Direct Anchor without stiff essay phrasing."
+                },
+                {
+                  "id": "m6-l1-c2",
+                  "text": "because nowadays in this modern era every coin has two sides and students burn the midnight oil,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Stacking memorized coaching clichés (\"nowadays in this modern era\", \"every coin has two sides\", \"burn the midnight oil\") sounds rehearsed and caps LR at Band 6.0."
+                },
+                {
+                  "id": "m6-l1-c3",
+                  "text": "so last Tuesday I finished my entire lab draft before nine in one quiet stretch.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Crisp, natural personal micro-example grounding the answer authentically."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Part 1 Response (Clipped / Memorized Cliché)",
               "excerpt": "Yes, I prefer morning. Nowadays in this modern era, every coin has two sides and students burn the midnight oil, so morning is good for study.",
               "weaknessSummary": "Mixes a clipped opener with two heavily memorized essay clichés ('nowadays in this modern era', 'every coin has two sides', 'burn the midnight oil'), lacks a specific personal example, and sounds rehearsed rather than conversational."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I definitely prefer studying in the morning because my mind feels fresh and there are fewer distractions. In the evening I usually feel quite tired after classes, so I get much more work done before lunchtime.",
+              "plateauNote": "Natural, cliché-free, and smoothly extended to two clear sentences (solid Band 7.0), yet lacks a vivid concrete personal micro-example and richer natural collocations (\"uninterrupted stretch\", \"mentally drained\")."
             },
             "band8Specimen": {
               "label": "Band 8.0 Part 1 Response (Natural 3-Sentence Arc + Thought-Group Flow)",
@@ -9532,6 +10548,24 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               "When you need deep focus, do you get more done at home or in a shared study space or workplace?",
               "How do you usually organize your schedule when several deadlines land in the same week?",
               "What do you like to do to unwind after a particularly exhausting day of classes or work?"
+            ],
+            "part1ModelResponses": [
+              {
+                "stressMarkedTranscript": "Honestly, | I tend to tackle my TOUGHEST work first thing in the morning. | My concentration stays much SHARPER before messages start piling up, | whereas by late evening | I usually feel mentally DRAINED. | Last Tuesday, for instance, | I drafted an entire analytical report before NINE | in one quiet, uninterrupted stretch.",
+                "cleanSpokenText": "Honestly, I tend to tackle my toughest work first thing in the morning. My concentration stays much sharper before messages start piling up, whereas by late evening I usually feel mentally drained. Last Tuesday, for instance, I drafted an entire analytical report before nine in one quiet, uninterrupted stretch."
+              },
+              {
+                "stressMarkedTranscript": "Mostly in a SHARED library, actually, | because seeing other people quietly focused | keeps me off my PHONE. | Whenever I revise alone in my bedroom, | a ten-minute tea break easily stretches into FORTY minutes, | so changing physical spaces helps me switch into work mode immediately.",
+                "cleanSpokenText": "Mostly in a shared library, actually, because seeing other people quietly focused keeps me off my phone. Whenever I revise alone in my bedroom, a ten-minute tea break easily stretches into forty minutes, so changing physical spaces helps me switch into work mode immediately."
+              },
+              {
+                "stressMarkedTranscript": "I usually map everything onto a single WEEKLY grid on Sunday evening | and rank tasks by deadline WEIGHT rather than ease. | Tackling the heaviest research section FIRST | stops minor errands from swallowing the whole afternoon, | and ticking off small daily milestones keeps stress manageable.",
+                "cleanSpokenText": "I usually map everything onto a single weekly grid on Sunday evening and rank tasks by deadline weight rather than ease. Tackling the heaviest research section first stops minor errands from swallowing the whole afternoon, and ticking off small daily milestones keeps stress manageable."
+              },
+              {
+                "stressMarkedTranscript": "After an exhausting day, | I try to step away from SCREENS completely | and take a brisk twenty-minute walk around our neighbourhood park. | Listening to a light history podcast while walking | acts as a mental RESET, | so I return home far calmer than if I had scrolled through social feeds.",
+                "cleanSpokenText": "After an exhausting day, I try to step away from screens completely and take a brisk twenty-minute walk around our neighbourhood park. Listening to a light history podcast while walking acts as a mental reset, so I return home far calmer than if I had scrolled through social feeds."
+              }
             ],
             "rubricFocusNotes": {
               "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
@@ -9675,10 +10709,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The 60-Second 4-Quadrant Keyword Notepad & Temporal Narrative Spine",
             "explanation": "Examiners do not grade you on reading the four cue-card bullets in rigid order—they treat the bullets as scaffolding to help you speak coherently for 1.5 to 2 full minutes. A Band 7.5+ speaker converts the 60-second preparation time into a Temporal Narrative Spine: Quadrant 1 (0–30s: Past Context & Expectation—past continuous + past perfect: 'Before I arrived, I had assumed...'); Quadrant 2 (30–70s: Vivid Turning-Point Episode—past simple + concrete sensory detail); Quadrant 3 (70–100s: Lasting Impact on Present Perspective—present perfect + present simple: 'Ever since that evening, I have paid closer attention to...'); and Quadrant 4 (100–120s: Future Spillover or Hypothetical Reflection—second conditional / future forms: 'If I ever get the chance to return, I would...'). This single architectural habit simultaneously cures early drying-up (FC) and forces wide, natural tense flexibility across four verb systems (GRA) without sounding rehearsed.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Part 2 Cue Card delivery habit that traps candidates at Band 6.0 in FC and GRA.",
+              "violatedCriterion": "FC",
+              "clauses": [
+                {
+                  "id": "m6-l2-c1",
+                  "text": "During the 60-second prep window, I jot 6–8 rapid trigger keywords across Past, Turning Point, Present, and Future,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Clean temporal-spine note-taking prevents reading from a script."
+                },
+                {
+                  "id": "m6-l2-c2",
+                  "text": "then rattle through all four bullets in repetitive past simple (\"I went, we saw, it was nice\") and stop at 55 seconds,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Treating the Cue Card like a 55-second checklist stalls Fluency & Coherence at Band 5.5–6.0 and restricts GRA to flat past-simple narration."
+                },
+                {
+                  "id": "m6-l2-c3",
+                  "text": "before closing with how the trip changed my habits ever since and what I would plan next time.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Present-perfect and conditional reflection naturally elevates GRA and sustains 100–120s length."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Part 2 Delivery (Checklist Rush + Early Stall)",
               "excerpt": "I want to talk about a trip to a historic town. It was in northern Pakistan two years ago. I went with my university friends in summer. We saw old houses and ate traditional food. It changed my perspective because local people were very hospitable and kind. Also the mountains were very nice. Yes, that is why I liked it very much.",
               "weaknessSummary": "Treats the prompt like a rapid factual checklist using repetitive simple past sentences ('was', 'went', 'saw', 'were'), stalls well before the 90-second mark, and misses the opportunity to show past-perfect, present-perfect, or conditional grammar."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Two years ago I visited Hunza with my university friends during summer break. We explored old wooden houses and met a local carpenter who explained his family’s carving tradition. It made me appreciate local culture much more, and now I always look for authentic experiences when travelling.",
+              "plateauNote": "Clear narrative arc sustaining solid length with accurate grammar, yet stays mostly in simple past and general phrasing (\"appreciate local culture\") without vivid sensory detail or past-perfect/conditional depth."
             },
             "band8Specimen": {
               "label": "Band 8.0 Part 2 Delivery (Temporal Spine + Multi-Tense Architecture)",
@@ -9726,7 +10789,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "Q2 Turning Point (30–70s): Unexpected rainstorm led to a candid tea conversation with a third-generation ceramic artisan about preserving local heritage.",
                 "Q3 Present Impact (70–100s): Ever since returning, have prioritized community-run guesthouses and slower cultural immersion over checklist sightseeing.",
                 "Q4 Future Reflection (100–120s): If given the chance to visit another historic region, would plan fewer stops and spend time learning a local craft."
-              ]
+              ],
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "One cross-cultural journey | that genuinely reshaped how I think about TRAVEL | took place two autumns ago | in a centuries-old hillside town in HUNZA. | Prior to that trip, | I had always treated holidays as a RACE to tick off famous viewpoints, | so I arrived with two university classmates | carrying a tightly packed itinerary. | Everything shifted on our SECOND evening, | when a sudden mountain downpour pushed us under the awning | of a small family woodcarving workshop. | Rather than trying to sell SOUVENIRS, | the elder artisan invited us inside for green tea | and demonstrated how three generations of carvers | season local walnut timber slowly | and adapt classical geometric motifs for modern timber homes. | Watching that patient craftsmanship | completely slowed down my PACE of travel. | Ever since returning home, | I have consciously chosen locally owned guesthouses | over standardized chain hotels, | and if I ever organize an educational exchange abroad, | I would build an entire week | around hands-on community apprenticeships rather than rushed bus tours.",
+                "cleanSpokenText": "One cross-cultural journey that genuinely reshaped how I think about travel took place two autumns ago in a centuries-old hillside town in Hunza. Prior to that trip, I had always treated holidays as a race to tick off famous viewpoints, so I arrived with two university classmates carrying a tightly packed itinerary. Everything shifted on our second evening, when a sudden mountain downpour pushed us under the awning of a small family woodcarving workshop. Rather than trying to sell souvenirs, the elder artisan invited us inside for green tea and demonstrated how three generations of carvers season local walnut timber slowly and adapt classical geometric motifs for modern timber homes. Watching that patient craftsmanship completely slowed down my pace of travel. Ever since returning home, I have consciously chosen locally owned guesthouses over standardized chain hotels, and if I ever organize an educational exchange abroad, I would build an entire week around hands-on community apprenticeships rather than rushed bus tours."
+              }
             },
             "rubricFocusNotes": {
               "FC": "Sustain an uninterrupted, cohesive narrative for 100–120 seconds (roughly 170–240 words) using clear temporal signposts ('Prior to...', 'What shifted everything was...', 'Ever since...').",
@@ -9872,10 +10939,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Precision Descriptive Collocations, Paraphrase Agility & Invisible Self-Repair",
             "explanation": "Official IELTS Band 7.0–8.0 descriptors explicitly distinguish between content-related pausing (brief natural thinking pauses) and language-related hesitation (stopping dead while hunting for grammar or vocabulary). In Part 2 topics about arts, exhibitions, or heritage landmarks, upgrading three layers elevates both LR and FC simultaneously: (1) Replace blanket intensifiers ('very old', 'very nice', 'very big') with exact adjective-noun collocations ('centuries-old courtyard', 'meticulously restored woodwork', 'soaring vaulted ceiling', 'tangible link to the past'); (2) Describe ONE visual or auditory micro-detail deeply instead of rattling off vague praise; and (3) Master graceful self-repair frames ('or rather...', 'well, more accurately...', 'I am searching for the exact architectural term, essentially a shaded inner colonnade')—notice how the Band 8.0 rubric explicitly rewards skillful circumlocution when a specialized noun escapes you!",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Part 2 speaking moment that breaks Fluency & Coherence through language-search dead air.",
+              "violatedCriterion": "FC",
+              "clauses": [
+                {
+                  "id": "m6-l3-c1",
+                  "text": "What struck me immediately inside the Wazir Khan courtyard was the intricate glazed tilework glowing in late sun,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Vivid Band 8.0 sensory collocation (\"intricate glazed tilework\") avoiding \"very nice\"."
+                },
+                {
+                  "id": "m6-l3-c2",
+                  "text": "and above the hall there was a... uhh... sorry, I forgot the English word for that very big round roof thing,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Stopping dead to apologize for a missing noun signals language-related hesitation—Band 8.0 speakers paraphrase smoothly by appearance/function (\"a vaulted dome lined with floral mosaics\")."
+                },
+                {
+                  "id": "m6-l3-c3",
+                  "text": "which anchors collective memory far better than standardized commercial malls.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong closing contrast lifting lexical precision."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Delivery (Generic Adjectives + Disrupted Hesitation)",
               "excerpt": "I visited a very old museum in Lahore. It has very nice paintings and very old statues. In the middle there was a—uhh, sorry, I forgot the English word—big round thing on top of the roof. It was very famous and very interesting for visitors, so I think the government should give it more money.",
               "weaknessSummary": "Overuses 'very + basic adjective' five times, breaks fluency with an apologetic dead stop ('uhh, sorry, I forgot the English word'), and leaves the listener with zero concrete mental imagery."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I visited the historic Wazir Khan Mosque in Lahore last winter, and I was impressed by the colorful painted walls and traditional artwork inside. A guide showed us how experts repair damaged plaster carefully so future generations can still admire the heritage.",
+              "plateauNote": "Maintains smooth flow with zero dead-air apologies (Band 7.0), yet leans on familiar adjectives (\"colorful\", \"traditional\") rather than domain-specific collocations (\"mineral pigments\", \"painstaking craft\")."
             },
             "band8Specimen": {
               "label": "Band 8.0 Delivery (Vivid Collocations + Seamless Circumlocution)",
@@ -9927,7 +11023,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "Q2 Vivid Craft Detail (30–70s): Meticulously restored cedar screens, hand-ground mineral inks, live master calligrapher demonstrating reed-pen strokes.",
                 "Q3 Smooth Paraphrase & Reflection (70–100s): Unlike disposable digital trends, functions as a living archive linking craftspeople across generations.",
                 "Q4 Preservation Argument (100–120s): If public councils sustain modest conservation grants and school visits, younger citizens will inherit tangible cultural identity."
-              ]
+              ],
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "A historic space | that I firmly believe deserves long-term public PRESERVATION | is the restored Wazir Khan courtyard and heritage gallery | inside Lahore’s Walled City. | I visited last DECEMBER | during a university architectural walk | led by a local conservation specialist. | What immediately catches your eye | the moment you step beneath the entrance arch | is the intricate glazed TILEWORK | —essentially hand-cut mosaic panels arranged in delicate floral geometry | that still glow in late-afternoon sunlight. | Even more memorable than the facade | was watching restoration artisans grind natural mineral pigments by hand | to repair weather-damaged lime plaster | without erasing the original seventeenth-century brushstrokes. | Seeing that painstaking craft up close | turned textbook history into a LIVING archive. | Unlike modern glass shopping complexes | that look virtually identical in every metropolis, | spaces like this anchor collective memory | and remind younger citizens | that sustainable, climate-adapted architecture has deep local roots worth protecting for future generations.",
+                "cleanSpokenText": "A historic space that I firmly believe deserves long-term public preservation is the restored Wazir Khan courtyard and heritage gallery inside Lahore’s Walled City. I visited last December during a university architectural walk led by a local conservation specialist. What immediately catches your eye the moment you step beneath the entrance arch is the intricate glazed tilework, essentially hand-cut mosaic panels arranged in delicate floral geometry that still glow in late-afternoon sunlight. Even more memorable than the facade was watching restoration artisans grind natural mineral pigments by hand to repair weather-damaged lime plaster without erasing the original seventeenth-century brushstrokes. Seeing that painstaking craft up close turned textbook history into a living archive. Unlike modern glass shopping complexes that look virtually identical in every metropolis, spaces like this anchor collective memory and remind younger citizens that sustainable, climate-adapted architecture has deep local roots worth protecting for future generations."
+              }
             },
             "rubricFocusNotes": {
               "FC": "Maintain steady 110–120 second momentum; handle any brief lexical refinement with smooth transitions ('or rather...', 'to put it more precisely...') rather than dead pauses.",
@@ -10073,10 +11173,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "The Part 3 Societal Zoom-Out, Hedged Causality & Public Evidence Chain",
             "explanation": "Part 3 is where IELTS examiners test whether you can sustain abstract, analytical discussion across unfamiliar policy domains such as justice, rehabilitation, youth civic education, and digital regulation. Three linguistic shifts separate Band 7.5–8.5 from Band 6.0: (1) Impersonal & Institutional Framing—replace 'I think people should...' with 'Broadly speaking, justice systems tend to be more effective when...', 'From a preventative standpoint...'; (2) Causal-Mechanism Chains—go one layer deeper than a bare opinion by spelling out WHY an outcome happens ('When non-violent young offenders receive accredited trade training rather than isolated detention, they exit with employable skills, which markedly lowers recidivism rates'); and (3) Public Micro-Illustration—ground abstract reasoning in a concrete societal phenomenon ('For instance, restorative community-service boards in several cities require offenders to repair public spaces while completing mentorship'). Target roughly 45–75 words per Part 3 turn so every answer feels substantial, reasoned, and unhurried.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Part 3 response segment that drops analytical register back to Band 6.0 personal anecdote.",
+              "violatedCriterion": "FC",
+              "clauses": [
+                {
+                  "id": "m6-l4-c1",
+                  "text": "Broadly speaking, short custodial terms rarely resolve the underlying economic drivers of minor non-violent offenses,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Strong societal zoom-out with hedged analytical framing (\"Broadly speaking\", \"rarely\")."
+                },
+                {
+                  "id": "m6-l4-c2",
+                  "text": "but in my street someone stole a motorbike once, so every single criminal everywhere must get long prison sentences forever,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Collapsing an abstract Part 3 policy question into a single street anecdote plus unhedged absolutes (\"every single criminal\", \"forever\") stalls FC and TR/LR nuance."
+                },
+                {
+                  "id": "m6-l4-c3",
+                  "text": "whereas accredited trade apprenticeships give first-time offenders a viable lawful livelihood.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Crisp contrastive cause-effect mechanism illustrating Band 8.0 Part 3 reasoning."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Part 3 Answer (Personal Anecdote + Sweeping Absolute)",
               "excerpt": "I think prison is always the best punishment for every crime because people are scared of jail. In my street someone stole a motorbike once and police caught him, so everyone must get very long sentences to stop crime completely.",
               "weaknessSummary": "Falls back on a single street anecdote instead of societal analysis, uses unhedged absolutes ('always', 'every crime', 'stop crime completely'), and ignores causal distinctions between minor first-time offenses and serious violent crime."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Generally, I think community rehabilitation works well for minor offenses because short prison stays often make it harder for people to find jobs afterward. However, serious crimes still require strict prison sentences to keep the public safe.",
+              "plateauNote": "Zooms out appropriately to society and distinguishes minor vs. serious crime (Band 7.0), yet lacks a concrete institutional mechanism explaining how accountability and vocational credentials curb reoffending."
             },
             "band8Specimen": {
               "label": "Band 8.0 Part 3 Answer (Societal Zoom-Out + Causal Chain + Public Example)",
@@ -10117,22 +11246,38 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "question": "Why do you think some justice systems are shifting away from short prison sentences toward community-based rehabilitation for non-violent offenses?",
                 "examinerPushbackProbe": "Critics argue that community service feels too lenient to victims of crime. How would you respond to that concern?",
-                "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment."
+                "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Broadly speaking, | brief custodial sentences rarely address the economic DRIVERS of minor non-violent offending. | While victims clearly deserve visible ACCOUNTABILITY, | locking up first-time offenders for a few months often severs lawful employment | and deepens social isolation. | Pairing community restitution with accredited vocational TRAINING | gives people a realistic stake in lawful work, | which tends to curb repeat offending over time.",
+                  "cleanSpokenText": "Broadly speaking, brief custodial sentences rarely address the economic drivers of minor non-violent offending. While victims clearly deserve visible accountability, locking up first-time offenders for a few months often severs lawful employment and deepens social isolation. Pairing community restitution with accredited vocational training gives people a realistic stake in lawful work, which tends to curb repeat offending over time."
+                }
               },
               {
                 "question": "To what extent can early education and youth community programs prevent crime more effectively than stricter policing alone?",
                 "examinerPushbackProbe": "Even well-funded cities with strong schools still experience crime—doesn't that prove policing matters more?",
-                "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses."
+                "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "I see prevention and policing | as COMPLEMENTARY layers rather than rivals. | Visible policing manages IMMEDIATE public safety once trouble breaks out, | whereas after-school mentoring, community sports access, | and clear technical job pathways | narrow the pipeline of future offenses years earlier. | Relying on enforcement ALONE | treats symptoms while leaving neighbourhood opportunity gaps untouched.",
+                  "cleanSpokenText": "I see prevention and policing as complementary layers rather than rivals. Visible policing manages immediate public safety once trouble breaks out, whereas after-school mentoring, community sports access, and clear technical job pathways narrow the pipeline of future offenses years earlier. Relying on enforcement alone treats symptoms while leaving neighbourhood opportunity gaps untouched."
+                }
               },
               {
                 "question": "How has the growth of digital commerce and social platforms changed the kinds of laws governments need to enforce today?",
                 "examinerPushbackProbe": "Since online fraud often crosses national borders, can national legal systems ever keep pace with technology?",
-                "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms."
+                "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Digital commerce has dramatically widened the GAP | between how quickly financial scams evolve | and how slowly traditional statutes are drafted. | Because fraudulent networks operate across national BORDERS, | domestic police forces cannot tackle them in isolation. | Governments increasingly need cross-border data-sharing treaties | alongside mandatory platform-level seller verification | so deceptive accounts are blocked before consumers lose savings.",
+                  "cleanSpokenText": "Digital commerce has dramatically widened the gap between how quickly financial scams evolve and how slowly traditional statutes are drafted. Because fraudulent networks operate across national borders, domestic police forces cannot tackle them in isolation. Governments increasingly need cross-border data-sharing treaties alongside mandatory platform-level seller verification so deceptive accounts are blocked before consumers lose savings."
+                }
               },
               {
                 "question": "Should major corporations face steeper financial penalties or mandatory public oversight when they breach environmental or consumer-protection laws?",
                 "examinerPushbackProbe": "What if harsh penalties discourage businesses from investing and creating local jobs?",
-                "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors."
+                "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Transparent, predictable compliance STANDARDS | matter even more than dramatic one-off fines. | When large firms treat modest penalties as a routine operating expense, | mandatory public safety audits and binding remediation timelines | prove far more effective. | Interestingly, consistent enforcement also protects ETHICAL companies | from being undercut by reckless competitors who cut environmental corners.",
+                  "cleanSpokenText": "Transparent, predictable compliance standards matter even more than dramatic one-off fines. When large firms treat modest penalties as a routine operating expense, mandatory public safety audits and binding remediation timelines prove far more effective. Interestingly, consistent enforcement also protects ethical companies from being undercut by reckless competitors who cut environmental corners."
+                }
               }
             ],
             "rubricFocusNotes": {
@@ -10279,10 +11424,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Concede-and-Pivot Pushback Mastery, Natural Time-Buyers & Speculative Hedging",
             "explanation": "High-scoring Part 3 candidates handle tough devil's-advocate questions and future predictions using three crisp conversational tools: (1) Authentic Time-Buyers (NEVER repeat 'That is a very interesting question' on every turn—rotate natural frames like 'Off the top of my head, I would say...', 'Looking at it from a consumer angle...', 'That is a fair objection, actually...'); (2) The Concede-and-Pivot Structure—validate the examiner's angle in one concise clause before re-anchoring your reasoning ('Admittedly, independent creators rely heavily on brand sponsorships to stay afloat; however, transparent disclosure labels protect audience trust without shutting down that revenue stream'); and (3) Graded Future Speculation—replace flat 'In the future, newspapers will disappear' with layered probability and conditional grammar ('Over the next decade, print circulation is likely to contract further, whereas subscription-funded investigative outlets could actually carve out a resilient niche, provided they maintain editorial independence').",
+            "clauseTapNoticing": {
+              "instruction": "Tap the Part 3 pushback reaction that signals collapse under examiner challenge.",
+              "violatedCriterion": "FC",
+              "clauses": [
+                {
+                  "id": "m6-l5-c1",
+                  "text": "That is a realistic concern, since independent creators genuinely rely on sponsorships to sustain free tutorials.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Poised, genuine concession acknowledging the examiner’s probe calmly."
+                },
+                {
+                  "id": "m6-l5-c2",
+                  "text": "Uhh, that is a very interesting question... maybe you are right, so we should cancel all rules and social media will completely kill journalism.",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Opening with a stock stalling filler, abandoning your stance instantly under light pushback, and making an unhedged \"will completely kill\" claim caps FC and GRA."
+                },
+                {
+                  "id": "m6-l5-c3",
+                  "text": "Looking ahead a decade, audiences are likely to reward creators who label paid endorsements transparently.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Controlled Band 8.0 epistemic hedging (\"are likely to\") paired with a clear market mechanism."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Pushback Response (Abrupt Collapse + Flat Prediction)",
               "excerpt": "Uhh, that is a very interesting question... yes, maybe small creators will lose money, so maybe we should not regulate advertising. In the future, social media will completely replace all journalism and nobody will read news.",
               "weaknessSummary": "Uses a stock filler opener, abandons the previous stance immediately under light pushback, and relies on blunt, unhedged 'will' predictions with zero conditional nuance."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "I understand why small creators worry about losing sponsorships, yet labelling advertisements clearly does not ban sponsorships—it simply lets viewers decide for themselves. Over time, honest creators will probably keep more followers.",
+              "plateauNote": "Holds stance calmly under examiner pushback with polite concession (Band 7.0), yet relies on basic hedging (\"probably\") and general phrasing rather than richer conditional speculation (\"provided they establish transparent standards\")."
             },
             "band8Specimen": {
               "label": "Band 8.0 Pushback Response (Calm Concede-and-Pivot + Graded Speculation)",
@@ -10323,22 +11497,38 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "question": "Why do many audiences today say they trust traditional news outlets less than previous generations did?",
                 "examinerPushbackProbe": "Yet people still share headlines on social media without checking the source—does that mean audiences care more about speed than accuracy?",
-                "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust."
+                "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Part of the erosion stems from shrinking newsroom VERIFICATION budgets | as advertising revenue migrated to digital platforms. | When traditional outlets chase viral clicks | and blur factual reporting with heated commentary, | audiences understandably grow sceptical. | Rebuilding baseline public trust | requires separating straight news clearly from opinion | and publishing transparent corrections whenever errors slip through.",
+                  "cleanSpokenText": "Part of the erosion stems from shrinking newsroom verification budgets as advertising revenue migrated to digital platforms. When traditional outlets chase viral clicks and blur factual reporting with heated commentary, audiences understandably grow sceptical. Rebuilding baseline public trust requires separating straight news clearly from opinion and publishing transparent corrections whenever errors slip through."
+                }
               },
               {
                 "question": "Should governments restrict algorithmically targeted advertising aimed at children and teenagers?",
                 "examinerPushbackProbe": "Parents already have device controls—why should regulators step in instead of leaving it to families?",
-                "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards."
+                "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Admittedly, attentive PARENTAL guidance remains an essential first safeguard. | Still, opaque behavioural profiling algorithms | operate invisibly behind the screen, | making it virtually impossible for busy parents to audit every feed manually. | Enforcing platform-level age defaults | that disable behavioural tracking for minors | offers a far fairer structural boundary.",
+                  "cleanSpokenText": "Admittedly, attentive parental guidance remains an essential first safeguard. Still, opaque behavioural profiling algorithms operate invisibly behind the screen, making it virtually impossible for busy parents to audit every feed manually. Enforcing platform-level age defaults that disable behavioural tracking for minors offers a far fairer structural boundary."
+                }
               },
               {
                 "question": "How might generative media and synthetic video reshape the way citizens verify news over the next ten years?",
                 "examinerPushbackProbe": "Could synthetic media become so realistic that verification tools stop working altogether?",
-                "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism."
+                "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Over the next decade, | synthetic video is LIKELY to raise everyday audience scepticism | toward unverified viral clips. | Provided newsrooms and camera makers adopt open cryptographic PROVENANCE standards, | reputable outlets could actually see renewed demand | for accountable, source-checked journalism | precisely because unverified feeds become harder to trust at face value.",
+                  "cleanSpokenText": "Over the next decade, synthetic video is likely to raise everyday audience scepticism toward unverified viral clips. Provided newsrooms and camera makers adopt open cryptographic provenance standards, reputable outlets could actually see renewed demand for accountable, source-checked journalism precisely because unverified feeds become harder to trust at face value."
+                }
               },
               {
                 "question": "Do influencers have the same ethical responsibility as trained journalists when recommending health or financial products?",
                 "examinerPushbackProbe": "Audiences know influencers are entertainers, not doctors or bankers—isn't the responsibility ultimately on the buyer?",
-                "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified."
+                "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "While adult viewers certainly bear some critical responsibility, | influencers with millions of followers wield massive ASYMMETRIC reach. | Because followers build warm personal trust in a creator’s daily lifestyle, | unverified health or investment promotions can inflict real financial and medical harm. | Requiring clear sponsorship disclosure | and basic factual substantiation | is a proportionate ethical baseline.",
+                  "cleanSpokenText": "While adult viewers certainly bear some critical responsibility, influencers with millions of followers wield massive asymmetric reach. Because followers build warm personal trust in a creator’s daily lifestyle, unverified health or investment promotions can inflict real financial and medical harm. Requiring clear sponsorship disclosure and basic factual substantiation is a proportionate ethical baseline."
+                }
               }
             ],
             "rubricFocusNotes": {
@@ -10487,10 +11677,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "coreConcept": {
             "principleTitle": "Thought-Group Chunking, Nuclear Stress, Intonation Contour & 3-Part Stamina",
             "explanation": "Pronunciation (P) accounts for a full 25% of your IELTS Speaking score, yet many Band 6.5 candidates ignore it because they mistakenly equate pronunciation with regional accent. Official Band 8.0 Pronunciation rewards four concrete features you can train immediately: (1) Thought-Group Chunking—pause briefly ONLY between complete meaning units ('In multi-generational households / older relatives often anchor childcare / while younger adults handle daily logistics'); (2) Nuclear & Contrastive Stress—lift pitch and duration slightly on the key contrast word ('It is not just LONGEVITY that matters, / it is HEALTHY independence'); (3) Natural Connected Speech & Weak Forms—allow function words ('can', 'to', 'and', 'for') to flow smoothly between stressed beats rather than chopping every word apart; and (4) Register Transition Stamina—shift smoothly from relaxed 3-sentence Part 1 warmth -> vivid 120-second Part 2 narrative -> analytical, hedged Part 3 pushback across the full 11–14 minute session.",
+            "clauseTapNoticing": {
+              "instruction": "Tap the spoken-delivery pattern that flattens Pronunciation (P) at Band 6.0.",
+              "violatedCriterion": "P",
+              "clauses": [
+                {
+                  "id": "m6-l6-c1",
+                  "text": "Grouping phrases into calm thought chunks with brief breath pauses at natural clause boundaries,",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Core hallmark of Band 7.5–8.5 stress-timed English prosody."
+                },
+                {
+                  "id": "m6-l6-c2",
+                  "text": "hitting every function word (\"in\", \"the\", \"that\", \"to\", \"of\") with equal heavy volume and zero pitch contrast,",
+                  "isCeilingSlip": true,
+                  "diagnosticFeedback": "Exact ceiling slip! Syllable-timed monotone stress forces the examiner to work harder to locate contrasting meaning—keep grammar glue words light and stress key content words."
+                },
+                {
+                  "id": "m6-l6-c3",
+                  "text": "and highlighting contrasting meaning anchors (\"SHORT-term cost\" versus \"LONG-term value\") with natural pitch movement.",
+                  "isCeilingSlip": false,
+                  "diagnosticFeedback": "Exemplary contrastive nuclear stress supporting effortless Band 8.0+ intelligibility."
+                }
+              ]
+            },
             "band6Specimen": {
               "label": "Band 6.0 Rhythm & Delivery (Choppy Word-by-Word Monotone)",
               "excerpt": "I / think / that / in / the / fu-ture / old / peo-ple / will / work / long-er / be-cause / life / is / ver-y / ex-pen-sive / and / gov-ern-ments / do / not / have / e-nough / mon-ey.",
               "weaknessSummary": "Gives equal heavy weight to every syllable and function word, lacks thought-group phrasing or pitch contrast, and flattens analytical emphasis so the listener must work harder to track key ideas."
+            },
+            "band7CeilingSpecimen": {
+              "label": "Band 7.0 Plateau Specimen",
+              "excerpt": "Looking ahead, phased retirement is likely to become more common because older staff can shift into part-time mentoring roles, which helps pension budgets and keeps experienced professionals active.",
+              "plateauNote": "Clear individual sounds and intelligible rhythm (Band 7.0 Pronunciation), yet delivered with even intonation across clauses instead of deliberate thought-group pausing and nuclear pitch contrast on key distinctions."
             },
             "band8Specimen": {
               "label": "Band 8.0 Rhythm & Delivery (Chunked Thought Groups + Contrastive Nuclear Stress)",
@@ -10537,6 +11756,24 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               "Do you think neighborhoods in your hometown are welcoming places for older residents to walk and socialize?",
               "What is one everyday habit or piece of advice you picked up from an older family member?"
             ],
+            "part1ModelResponses": [
+              {
+                "stressMarkedTranscript": "Most of my immediate family still lives within TWENTY minutes of one another | in the same city, | although two of my cousins recently relocated abroad for engineering work. | Having grandparents just down the road | makes casual weekend drop-ins effortless | rather than turning every visit into a formal trip.",
+                "cleanSpokenText": "Most of my immediate family still lives within twenty minutes of one another in the same city, although two of my cousins recently relocated abroad for engineering work. Having grandparents just down the road makes casual weekend drop-ins effortless rather than turning every visit into a formal trip."
+              },
+              {
+                "stressMarkedTranscript": "At least TWICE a week, usually on Friday evenings | and Sunday afternoons after lunch. | Sitting over tea with my grandfather | slows down the pace of a busy academic week, | and his stories about how our neighbourhood evolved over fifty years | always give me fresh perspective.",
+                "cleanSpokenText": "At least twice a week, usually on Friday evenings and Sunday afternoons after lunch. Sitting over tea with my grandfather slows down the pace of a busy academic week, and his stories about how our neighbourhood evolved over fifty years always give me fresh perspective."
+              },
+              {
+                "stressMarkedTranscript": "Only PARTIALLY, to be honest. | Our local parks have lovely shaded benches where older residents chat every morning, | whereas cracked pavements and fast motorbike traffic | make crossing main avenues unnecessarily stressful. | Adding continuous level footpaths | would make daily walks far more welcoming for seniors.",
+                "cleanSpokenText": "Only partially, to be honest. Our local parks have lovely shaded benches where older residents chat every morning, whereas cracked pavements and fast motorbike traffic make crossing main avenues unnecessarily stressful. Adding continuous level footpaths would make daily walks far more welcoming for seniors."
+              },
+              {
+                "stressMarkedTranscript": "My grandmother taught me never to send an ANGRY reply on the same evening | —instead, sleep on it and re-read it calmly at breakfast. | That simple twenty-four-hour rule | has saved me from countless avoidable misunderstandings | both in group projects and with close friends.",
+                "cleanSpokenText": "My grandmother taught me never to send an angry reply on the same evening; instead, sleep on it and re-read it calmly at breakfast. That simple twenty-four-hour rule has saved me from countless avoidable misunderstandings both in group projects and with close friends."
+              }
+            ],
             "cueCard": {
               "topicPrompt": "Describe a practical skill, craft, or life lesson you learned from an older relative, teacher, or community mentor.",
               "bulletPrompts": [
@@ -10552,23 +11789,39 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "Q2 Demonstration Scene (30–70s): Never rushed; walked step-by-step through diagnosing the root problem instead of replacing parts impulsively.",
                 "Q3 Present Value (70–100s): Ever since, have applied that calm troubleshooting mindset to academic projects and stressful deadlines.",
                 "Q4 Future Legacy (100–120s): Hope to pass on both the practical craft and that patient mentorship style to younger siblings or trainees."
-              ]
+              ],
+              "band8SpokenModel": {
+                "stressMarkedTranscript": "A practical skill that has stayed with me for YEARS | is basic household electrical troubleshooting and safe tool repair, | which my maternal UNCLE taught me when I was sixteen. | He had worked as a substation technician for three decades, | and before that summer I used to throw away any desk lamp or fan | the moment a switch stopped clicking. | One Saturday afternoon, | rather than fixing my broken study lamp HIMSELF, | he laid out a voltage tester, wire strippers, and a simple circuit diagram on the courtyard table. | First, he walked me through non-negotiable SAFETY checks | —disconnecting power and testing continuity before touching a single terminal. | Then he guided my hands step by step | while I replaced the frayed cord and tightened the brass contacts. | Hearing that lamp switch back on | gave me an unexpected surge of self-reliance. | Ever since that afternoon, | I inspect everyday appliances with calm curiosity instead of panic, | and if I ever mentor younger students, | I will copy his exact patience: explaining the underlying principle before handing over the tools.",
+                "cleanSpokenText": "A practical skill that has stayed with me for years is basic household electrical troubleshooting and safe tool repair, which my maternal uncle taught me when I was sixteen. He had worked as a substation technician for three decades, and before that summer I used to throw away any desk lamp or fan the moment a switch stopped clicking. One Saturday afternoon, rather than fixing my broken study lamp himself, he laid out a voltage tester, wire strippers, and a simple circuit diagram on the courtyard table. First, he walked me through non-negotiable safety checks, disconnecting power and testing continuity before touching a single terminal. Then he guided my hands step by step while I replaced the frayed cord and tightened the brass contacts. Hearing that lamp switch back on gave me an unexpected surge of self-reliance. Ever since that afternoon, I inspect everyday appliances with calm curiosity instead of panic, and if I ever mentor younger students, I will copy his exact patience: explaining the underlying principle before handing over the tools."
+              }
             },
             "part3FollowUps": [
               {
                 "question": "As life expectancy rises in many societies, how should workplaces adapt to support experienced older employees who wish to remain active?",
                 "examinerPushbackProbe": "Some employers worry that keeping older staff longer blocks promotion opportunities for younger graduates—is that a fair objection?",
-                "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts."
+                "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Admittedly, rigid corporate HIERARCHIES | can bottleneck promotions if senior posts never rotate. | However, shifting experienced employees into PHASED part-time mentoring or advisory tracks | solves both challenges simultaneously: | younger cohorts move into operational leadership | while organizations retain decades of institutional judgement and lower pension strain.",
+                  "cleanSpokenText": "Admittedly, rigid corporate hierarchies can bottleneck promotions if senior posts never rotate. However, shifting experienced employees into phased part-time mentoring or advisory tracks solves both challenges simultaneously: younger cohorts move into operational leadership while organizations retain decades of institutional judgement and lower pension strain."
+                }
               },
               {
                 "question": "How has urban migration changed the way families care for aging parents compared with fifty years ago?",
                 "examinerPushbackProbe": "Should elder care be primarily a family obligation, or should municipal governments fund professional community care centers?",
-                "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout."
+                "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Rapid urban migration has made multi-generational living far LESS automatic | than it was fifty years ago, | when extended families shared a single compound. | Rather than viewing elder care as an either-or choice | between family devotion and public services, | cities need a shared PARTNERSHIP | pairing regular family visits with subsidized daytime community hubs and accessible clinics.",
+                  "cleanSpokenText": "Rapid urban migration has made multi-generational living far less automatic than it was fifty years ago, when extended families shared a single compound. Rather than viewing elder care as an either-or choice between family devotion and public services, cities need a shared partnership pairing regular family visits with subsidized daytime community hubs and accessible clinics."
+                }
               },
               {
                 "question": "In what ways can cities redesign housing and public transport so they serve both young families and older residents equally well?",
                 "examinerPushbackProbe": "Accessible redesigns cost substantial public money—how would you persuade taxpayers to prioritize them over faster highways?",
-                "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs."
+                "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs.",
+                "band8SpokenModel": {
+                  "stressMarkedTranscript": "Universal DESIGN is the smartest municipal investment | because features built for older residents benefit everyone at once. | Step-free bus boarding, shaded public benches, | and mixed-generation neighbourhood plazas | simultaneously help parents pushing strollers, daily commuters, and seniors | —while keeping older citizens socially connected and reducing avoidable healthcare costs.",
+                  "cleanSpokenText": "Universal design is the smartest municipal investment because features built for older residents benefit everyone at once. Step-free bus boarding, shaded public benches, and mixed-generation neighbourhood plazas simultaneously help parents pushing strollers, daily commuters, and seniors, while keeping older citizens socially connected and reducing avoidable healthcare costs."
+                }
               }
             ],
             "rubricFocusNotes": {
@@ -12029,7 +13282,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "contentStatus": "empty_skeleton"
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 7,
     "totalSlotCount": 7
   }
 ];
@@ -12103,10 +13356,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Official 9-Band Arithmetic, Task-2 Double Weighting & Track Asymmetry",
         "explanation": "IELTS awards a 0.0 to 9.0 score across four equal papers (Listening, Reading, Writing, Speaking). Your Overall Band is the arithmetic mean of those four scores rounded to the nearest 0.5: any mean ending in .25 rounds up to .5 (for example, 7.25 becomes Band 7.5), any mean ending in .75 rounds up to the next whole band (6.75 becomes Band 7.0), while .125 and .625 round down. Inside the 60-minute Writing paper, Task 2 carries twice the weight of Task 1: Writing Band = (Task 1 + 2 × Task 2) ÷ 3. Finally, Academic and General Training share identical Listening, Speaking, and Task 2 papers, but differ sharply in Reading raw-score thresholds: Band 7.0 typically requires roughly 30/40 on Academic passages versus roughly 34/40 on General Training workplace and survival texts.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause in this candidate’s test-day plan that creates the steepest Band-score risk under official IELTS mechanics.",
+          "violatedCriterion": "TIME_PACING",
+          "clauses": [
+            {
+              "id": "m1-l1-c1",
+              "text": "I will treat Listening recordings as single-play audio and preview each section during pauses,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Solid exam habit: IELTS Listening plays once, so active previewing protects accuracy. Keep inspecting the remaining clauses."
+            },
+            {
+              "id": "m1-l1-c2",
+              "text": "spend 32 minutes polishing Task 1 before rushing Task 2 in 28 minutes without editing,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Writing Task 2 carries double (2/3) weight—starving it to 28 minutes while over-investing in the 1/3 Task 1 report depresses your overall Writing band."
+            },
+            {
+              "id": "m1-l1-c3",
+              "text": "and enter every Reading answer directly onto the sheet as soon as I verify its proof span.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong habit: Reading grants zero extra transfer minutes, so live answer entry prevents blank fields at minute 60."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Exam Gameplan (Hidden Structural Trap)",
           "excerpt": "I will spend 32 minutes making my Task 1 chart report spotless, rush Task 2 in 28 minutes without checking my conclusion, circle Reading answers on the question sheet to copy at minute 55, and memorize full Speaking Part 2 scripts.",
           "weaknessSummary": "Over-invests in the 1/3 Writing component, starves the 2/3 essay, risks blank Reading fields because Reading has zero extra transfer minutes, and triggers examiner interruption on memorized speech."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I try to finish Writing Task 1 in about 25 minutes so Task 2 still gets 35 minutes, copy my Reading answers at minute 57 once I finish Passage 3, and prepare rough Speaking ideas rather than reading full memorized speeches.",
+          "plateauNote": "Clears the worst Band 6.0 blunders, yet still leaks 5 critical editing minutes from double-weighted Task 2 and risks a last-minute Reading transfer panic if Passage 3 runs tight."
         },
         "band8Specimen": {
           "label": "Band 8.0 Exam Gameplan (Psychometric Control)",
@@ -12368,10 +13650,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Decoding the Four Band 6.0 Negative Descriptors Across TR, CC, LR, and GRA",
         "explanation": "In IELTS Writing and Speaking, the jump from Band 6.0 to Band 7.5+ is governed by eliminating specific negative descriptors written directly into the official public rubrics. Under Task Response (TR), Band 6.0 occurs when conclusions are repetitive, one side of a two-part prompt is glossed over, or ideas are stated as bare headlines without mechanism and consequence. Under Coherence and Cohesion (CC), Band 6.0 is triggered by mechanical or overused front-loaded linkers ('First and foremost', 'Last but not least') and weak pronoun/noun referencing across sentences. Under Lexical Resource (LR), risky thesaurus substitutions ('make a colossal increment in joblessness') violate natural collocation and lower the score compared with accurate mid-register academic collocations ('accelerate structural job displacement'). Under Grammatical Range and Accuracy (GRA), Band 7.0+ explicitly requires 'frequent error-free sentences': forcing convoluted multi-clause sentences full of tense, article, or subject-verb slips actually traps the writer at Band 6.0, whereas controlled relative clauses, concessions, and participles delivered cleanly lift GRA to Band 7.5–8.0.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause that directly triggers a Band 6.0 Lexical Resource & Cohesion ceiling under official examiner descriptors.",
+          "violatedCriterion": "LR",
+          "clauses": [
+            {
+              "id": "m1-l2-c1",
+              "text": "Automated inspection equipment can lower unit manufacturing costs across regional factories,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean academic collocation (\"unit manufacturing costs\") and accurate clause grammar. Look for forced clichés or broken register."
+            },
+            {
+              "id": "m1-l2-c2",
+              "text": "First and foremost, artificial intelligence is a double-edged sword causing humongous job abolition,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Front-loading a mechanical starter (\"First and foremost\"), a memorized cliché (\"double-edged sword\"), and unnatural collocation (\"humongous job abolition\") caps both CC and LR at Band 6.0."
+            },
+            {
+              "id": "m1-l2-c3",
+              "text": "so employers should co-fund practical mid-career reskilling for displaced technicians.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Concrete, natural policy wording (\"co-fund practical mid-career reskilling\") without vague slogans. Inspect the earlier clause."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Writing Excerpt (All Four Negative Ceilings Active)",
           "excerpt": "First and foremost, artificial intelligence is a double-edged sword that brings humongous job abolition in contemporary society. Moreover, factories use smart machines, which causes workers losing their livelihood and creating economic catastrophe. Furthermore, governments must do something about this burning issue immediately.",
           "weaknessSummary": "Cliches ('double-edged sword', 'burning issue'), mechanical linkers ('First and foremost', 'Moreover', 'Furthermore'), unnatural collocations ('humongous job abolition'), vague policy slogan ('do something'), and a broken participle/verb clause ('causes workers losing... and creating')."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Automation raises factory efficiency, and although some workers lose routine jobs, companies can train them for newer roles. Therefore, governments should support training programs so that unemployment does not rise sharply.",
+          "plateauNote": "Grammatically clean and free of Band 6.0 clichés, yet relies on generic verbs (\"train them\", \"support\") and broad claims rather than precise domain collocations and concrete policy mechanisms."
         },
         "band8Specimen": {
           "label": "Band 8.0 Writing Excerpt (All Four Ceilings Cleared)",
@@ -12637,10 +13948,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Progressive Section Budgeting, Track Asymmetry & Listening Pre-Read Triage",
         "explanation": "IELTS passages and audio recordings escalate systematically in conceptual density from Section 1 to the final section, yet every correct question earns strictly 1 raw mark. Splitting Reading 17 minutes (Section 1), 20 minutes (Section 2), and 23 minutes (Section 3) aligns your clock with rising difficulty while leaving zero unattempted items—because IELTS has no negative marking and zero extra transfer time. On General Training, Section 1 contains short everyday notices and Section 2 contains workplace handbooks; because those texts are more transparent than Academic essays, the raw-score curve tightens sharply (Band 7.0 requires roughly 34–35/40 on GT versus roughly 30/40 on Academic), making 1-letter spelling and word-limit slips doubly costly. In Writing, Academic Task 1 asks for a 150-word objective data/process/map summary while GT Task 1 asks for a 150-word formal, semi-formal, or personal letter—yet BOTH tracks share the exact same 20m / 40m cutoff and the exact same double-weighted Task 2 essay. In Listening, every 30- to 45-second preview window before a recording starts is pure gold: underline the word-limit cap ('ONE WORD AND/OR A NUMBER'), predict the missing grammatical slot (noun, price, date, postcode), and prepare for speaker self-correction.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the pacing decision that destroys Reading Passage 3 accuracy on the 60-minute clock.",
+          "violatedCriterion": "TIME_PACING",
+          "clauses": [
+            {
+              "id": "m1-l3-c1",
+              "text": "I scan the word-limit cap before every Listening section and underline stem anchor nouns,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "High-value Listening triage behavior. Check the Reading clock allocation clause instead."
+            },
+            {
+              "id": "m1-l3-c2",
+              "text": "keep my eyes moving forward once a passage proof span confirms my answer,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Disciplined forward momentum. Look for where a single uncertain question steals minutes from an entire passage."
+            },
+            {
+              "id": "m1-l3-c3",
+              "text": "and spend 24 minutes perfecting Passage 1 so I never move past Q11 until 100% certain.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Every Reading item is worth strictly 1 mark—spending 24 minutes on Passage 1 starves Passage 3 and forfeits 5–6 easier marks later."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Pacing Log (Sunk-Cost Stalling & Unprepped Listening)",
           "excerpt": "I spent 24 minutes perfecting Reading Passage 1 because I refused to leave Q11 blank, took 22 minutes on Passage 2, and had only 14 minutes left for Passage 3—so I left 6 questions empty. During Listening pauses, I sat quietly waiting for the audio to start and missed the word-limit change from TWO WORDS to ONE WORD ONLY.",
           "weaknessSummary": "Violates the 90-second single-item cap, sacrifices six Passage 3 items to chase one uncertain Passage 1 point, leaves blank guesses despite zero penalty, and wastes Listening preview windows."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I split Reading into three flat 20-minute blocks and move on after two minutes if an item feels stuck, which lets me finish almost all questions though Passage 3 still feels rushed.",
+          "plateauNote": "Prevents catastrophic Passage 3 abandonment, yet flat 20/20/20 pacing ignores rising passage density—shifting to progressive 17/20/23 pacing unlocks calm Passage 3 verification."
         },
         "band8Specimen": {
           "label": "Band 8.0 Pacing Log (Progressive Splits & Active Preview Triage)",
@@ -12902,10 +14242,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Highest-ROI Band Leverage & the 4-Week Diagnostic Study Loop",
         "explanation": "Improving an Overall Band score is an exercise in marginal return. Moving a paper from Band 8.0 to Band 8.5 often demands 40+ hours of refinement, whereas lifting a lagging paper from Band 6.0 to Band 7.0 through targeted trap elimination frequently takes 10–15 disciplined hours—and adds a full +0.25 to the four-paper average, enough to cross a .25 or .75 rounding threshold (for example, turning 7.0 + 7.0 + 6.0 + 7.0 = 6.75 -> 7.0 into 7.0 + 7.0 + 7.0 + 7.5 = 7.125, and with one more +0.5 lift to 7.25 -> Band 7.5). Effective readiness triage splits errors into two families: (1) Receptive Precision Leaks in Reading and Listening (`RAW_ACCURACY` and `SPELLING_WORD_LIMIT`: T/F/NG polarity slips, single-play distractor traps, plural/spelling mortality), and (2) Productive Rubric Ceilings in Writing and Speaking (`TA/TR/CC` missing overviews or uneven prompt coverage; `FC/LR/GRA/P` language-search hesitation, collocation slips, or clause errors). Once diagnosed, a 4-week loop maximizes retention: Week 1–2 attack your two weakest papers via M2–M6 timed mastery studios; daily 10-minute sessions harvest natural collocations and balanced debate mechanisms from M7 Theme Dossiers; and every missed error tag returns inside M8 Spaced Recall at Days 1, 3, 7, and 14 before a full timed mock.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the study-plan habit that keeps a candidate’s four-paper IELTS Overall Band stalled.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m1-l4-c1",
+              "text": "I review my baseline band across all four papers to see which mean crosses the .25 threshold,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Smart ROI calculation—knowing how close you are to a .25/.75 rounding boundary guides weekly effort."
+            },
+            {
+              "id": "m1-l4-c2",
+              "text": "keep taking extra full Listening tests where I already score 7.5 while deferring Writing 6.0 until the final week,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Over-practicing an already-strong receptive paper while neglecting lagging productive rubrics (Writing 6.0) yields minimal Overall Band lift."
+            },
+            {
+              "id": "m1-l4-c3",
+              "text": "and pull natural topic collocations from Theme Dossiers to enrich my Speaking answers.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong lexical preparation habit. Inspect where weekly study hours are misallocated."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Study Schedule (Unfocused Mock Repetition)",
           "excerpt": "Every evening I complete another full Listening and Reading paper because I enjoy scoring 7.5 on them, skim past my wrong answers without recording why I missed them, and leave Writing and Speaking practice until the final weekend before test day.",
           "weaknessSummary": "Spends energy on already-strong papers, skips root-cause error logging, ignores productive rubric weaknesses until too late, and never schedules spaced retrieval."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I study all four papers equally for one hour each day and check the answer key at the end of every session, though I rarely categorize my recurring error patterns or revisit missed items a week later.",
+          "plateauNote": "Balanced effort lifts general familiarity to Band 7.0, yet equal-time practice without error-genome logging and Day 1/3/7/14 retrieval lets the same subtle traps recur on test day."
         },
         "band8Specimen": {
           "label": "Band 8.0 Study Schedule (Weakest-Criterion ROI Loop)",
@@ -13177,10 +14546,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The 4 High-Mortality T/F/NG Modifier Traps & Hyphen-Aware Short-Answer Extraction",
         "explanation": "IELTS Academic Reading items follow chronological order within each question group and rarely fail candidates on overall topic comprehension—they fail candidates on precision modifiers. Four modifier traps cause the majority of Band 6.0 drops: (1) Quantifier inflation, where 'some', 'certain', or 'a subset of' in the passage is inflated to 'all', 'every', or 'the majority' in the prompt (creating a direct FALSE contradiction); (2) Unstated comparisons, where the passage describes Phenomenon A accurately but never compares its cost, speed, or scale against Phenomenon B (producing NOT GIVEN); (3) Causal leaps, where the passage notes that two trends coincided or reversed direction while the statement asserts direct causation or the opposite effect; and (4) Temporal or modal shifts, where a proposed voluntary trial or pilot project is reframed as a mandatory national policy. On Short-Answer questions, copy exact wording directly from the proof span: official IELTS marking counts hyphenated compounds such as 'salt-tolerant' as one single word, so 'salt-tolerant shoots' cleanly fits 'NO MORE THAN TWO WORDS', whereas adding an unnecessary article ('the salt-tolerant shoots') pushes the count to three words and scores zero.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the reasoning step that converts a NOT GIVEN item into a preventable Band 6.0 mark loss.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l1-c1",
+              "text": "I verify the exact plural form \"sediment cores\" from Paragraph D while obeying the TWO WORDS cap,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Exact verbatim plural extraction obeying maxWords. Look for imported world knowledge."
+            },
+            {
+              "id": "m2-l1-c2",
+              "text": "mark TRUE because mangroves absorb storm waves well and are obviously cheaper than concrete seawalls in real life,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Importing outside real-world assumptions when the passage never compares mangrove cost against seawalls breaks the NOT GIVEN rule."
+            },
+            {
+              "id": "m2-l1-c3",
+              "text": "and reject \"every coastal site\" as FALSE after underlining \"only a subset of intertidal plots\" in Paragraph B.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Textbook FALSE proof-span verification where an extreme quantifier directly contradicts a hedged sentence."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Verification Trace (Inference & Word-Limit Leak)",
           "excerpt": "The passage explains that mangroves absorb storm waves effectively, so they are obviously cheaper than concrete seawalls—I will mark that TRUE. For Q6 ('NO MORE THAN TWO WORDS'), I wrote 'the salt-tolerant shoots' to be grammatically complete, and for Q7 I wrote 'sediment core' without the final 's'.",
           "weaknessSummary": "Imports outside world knowledge instead of confirming a textual comparison (missing NOT GIVEN), exceeds the two-word limit by adding 'the' (0 marks), and drops a plural inflection ('sediment core' instead of 'sediment cores', 0 marks)."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I check the passage for keywords before answering T/F/NG and usually catch obvious FALSE opposites, though when two concepts appear in the same paragraph I sometimes infer an unstated comparison as TRUE.",
+          "plateauNote": "Accurate on clear factual matches, yet inferring implicit comparisons between co-occurring nouns caps Reading around 29–31/40 instead of Band 8.0+ precision."
         },
         "band8Specimen": {
           "label": "Band 8.0 Verification Trace (Proof-Span Polarity & Exact Extraction)",
@@ -13500,10 +14898,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Attribution Filtering, Evaluative Hedging & 4-Option Distractor Anatomy",
         "explanation": "Whereas True/False/Not Given checks objective factual claims, Yes/No/Not Given tests whether a statement agrees with the views or claims of the writer. Academic IELTS writers rarely shout opinions; they signal attitude through reporting verbs ('assert', 'overstate', 'demonstrate'), evaluative adjectives ('premature', 'indispensable', 'misplaced'), and concessive pivots ('While automated screening accelerates initial sorting, it frequently entrenches historical hiring bias'). Four distractor blueprints dominate Single-Choice Multiple Choice in Section 3: (1) The Reversed Concession, which lifts the first half of a 'While X, Y' sentence as if it were the main point; (2) The Extreme Qualifier, which turns 'can assist' into 'eliminates the need for'; (3) The Unmentioned Comparison, which introduces a ranking the writer never argues; and (4) The Lexical Echo, which repeats three nouns from the paragraph while reversing the logical relationship.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause where the reader confuses a cited third-party claim with the writer’s own view.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l2-c1",
+              "text": "I read the MCQ stem first and summarize the paragraph’s logic mentally before scanning Options A–D,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong anti-echo discipline. Look for an attribution misread on Yes/No/Not Given."
+            },
+            {
+              "id": "m2-l2-c2",
+              "text": "mark YES because Paragraph A says software vendors promise bias-free recruitment,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! \"Vendors promise\" attributes the claim to an outside party—when the writer undercuts it with independent audit evidence, the writer’s own view is NO."
+            },
+            {
+              "id": "m2-l2-c3",
+              "text": "and eliminate any option whose causal explanation contradicts the closing evidence in Paragraph F.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate logic-and-scope elimination. Re-check how attribution verbs signal speaker ownership."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Stance Analysis (Attribution Confusion & Lexical Echo)",
           "excerpt": "Paragraph A says software vendors promise bias-free recruitment, so the writer agrees automated hiring removes human prejudice—I will pick YES. On the MCQ, Option B repeats the exact phrase 'productivity paradox' from Paragraph F, so B must be the writer's conclusion.",
           "weaknessSummary": "Mistakes a cited vendor promise for the writer's opinion and selects an MCQ distractor purely because it echoes a memorable phrase from the text."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I look for opinion adjectives like \"promising\" or \"flawed\" to identify the writer’s attitude, and I generally spot clear disagreements, though subtle concessive pivots (\"while advocates claim...\") occasionally mislead me.",
+          "plateauNote": "Handles direct opinion statements well, yet Band 8.0 Section 3 passages systematically embed concessive attribution pivots where the writer’s actual verdict lands only after \"yet/however\"."
         },
         "band8Specimen": {
           "label": "Band 8.0 Stance Analysis (Pivot Tracking & Distractor Elimination)",
@@ -13801,10 +15228,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Macro-Function Synthesis for Headings vs. Targeted Paraphrase Scanning for Paragraph Info",
         "explanation": "IELTS intentionally places extra distractor headings (typically 7–9 headings for 5–6 paragraphs) that accurately describe ONE supporting sentence inside a paragraph while missing the paragraph's overarching argument. To beat the Single-Sentence Detail Trap in Matching Headings, read the opening frame, check for a mid-paragraph 'however/yet' pivot (when a paragraph pivots, the true main idea sits AFTER the contrast), and write a 4-word purpose label in your own words before scanning the Roman numerals. Notice that Matching Headings never appear in question order relative to the headings list, though each target paragraph is tested cleanly. Matching Paragraph Information ('Which paragraph contains the following information?') works differently: items are deliberately scrambled out of passage order, the same paragraph may occasionally be used twice (when stated), and the answer frequently rests inside sentence 3 or 4 rather than sentence 1. Watch for abstract category nouns in prompts—words like 'a financial obstacle', 'an unexpected environmental benefit', or 'a comparison with an earlier standard'—and translate each abstract noun into concrete examples you expect to spot in the text.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the reading shortcut that causes the Single-Sentence Detail Trap on Matching Headings.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l3-c1",
+              "text": "I complete Matching Headings first so I build a clear structural map of every paragraph,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Optimal ordering: mapping paragraphs first makes subsequent out-of-order Paragraph Info lookups much faster."
+            },
+            {
+              "id": "m2-l3-c2",
+              "text": "select Heading vii (\"Advances in elevator engineering\") simply because sentence 3 mentions a steel elevator shaft,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Matching a heading to one concrete example noun ignores Paragraph D’s governing claim about office-to-housing conversion constraints."
+            },
+            {
+              "id": "m2-l3-c3",
+              "text": "and verify whether a mid-paragraph \"however\" reverses the opening traditional assumption.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Essential Band 8.0 skill: main ideas frequently sit after a mid-paragraph contrast pivot."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Matching Strategy (Keyword Hook & First-Sentence Tunnel Vision)",
           "excerpt": "Paragraph D mentions a steel elevator shaft in sentence 3, and Heading vii says 'Advances in elevator engineering', so I match Paragraph D to vii. Then for Paragraph Information ('a reason investors hesitate'), I only skim the first sentence of each paragraph and guess Paragraph A.",
           "weaknessSummary": "Falls for a single-detail distractor heading instead of reading Paragraph D's structural focus (adaptive office-to-housing conversion limits), and misses a mid-paragraph detail by skimming only topic sentences."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I read the opening and closing sentences of each paragraph to pick Matching Headings quickly, which works on straightforward paragraphs though I miss shifted main ideas hidden in sentence 3.",
+          "plateauNote": "First-and-last-sentence skimming succeeds roughly 70% of the time (Band 7.0), yet IELTS deliberately plants concessive topic reversals mid-paragraph to separate Band 7.0 from Band 8.0+."
         },
         "band8Specimen": {
           "label": "Band 8.0 Matching Strategy (Dual-Lens Precision)",
@@ -14121,10 +15577,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Exhaustive Name-Scanning & the Grammar-Plus-Proof Filter for Sentence Endings",
         "explanation": "Matching Features questions are NOT ordered sequentially by question number, and named scholars or institutions frequently appear in two separate paragraphs (for example, introducing a study in Paragraph B and criticizing a policy in Paragraph E). The fastest Band 8.0 workflow reverses normal reading order: scan the passage for the capitalized names first, mark every occurrence of each person, and check each statement against the complete bundle of claims tied to that name—paying careful attention to pronouns ('she cautions', 'his team found') and counter-citations (when Researcher X summarizes Researcher Y's view only to disagree with it). By contrast, Matching Sentence Endings stems DO follow chronological passage order, and the examiner supplies 2–3 extra distractor endings. Apply a Two-Key Filter: first check syntactic compatibility (singular/plural verb agreement, infinitive vs. 'that'-clause fit, tense consistency) to prune impossible endings instantly; second, locate the stem's proof span in the passage and verify that the surviving ending preserves exact polarity and cause-effect logic rather than merely echoing topical nouns.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the mistake that causes missed researcher ownership on Matching Features.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l4-c1",
+              "text": "On Sentence Endings, I check grammatical syntax with the stem before verifying factual meaning,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Correct Two-Key Check sequence. Inspect the researcher scanning strategy next."
+            },
+            {
+              "id": "m2-l4-c2",
+              "text": "check Dr. Elena Vance’s first appearance in Paragraph B and rule her out immediately without scanning Paragraphs C–F,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Named researchers frequently reappear in later paragraphs with a second distinct finding that answers a different Matching Features question."
+            },
+            {
+              "id": "m2-l4-c3",
+              "text": "and reject any grammatically smooth ending whose causal claim is absent from the passage.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Smart verification against passage evidence. Re-examine the single-mention scan assumption."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Matching Error (First-Mention Bias & Plausible-Grammar Guessing)",
           "excerpt": "Dr. Elena Vance appears in Paragraph B, and that paragraph does not mention employer recognition, so I rule her out—even though she reappears in Paragraph E. On Sentence Endings, Ending D completes the sentence smoothly in English, so I pick D without checking whether the passage blames tuition or living costs.",
           "weaknessSummary": "Misses a researcher's second appearance later in the passage and trusts grammatical smoothness without confirming factual alignment against the passage."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I scan for each researcher’s surname as each question arises and match the closest quote nearby, though when two scholars are contrasted inside one concessive sentence I sometimes swap their claims.",
+          "plateauNote": "Locates researcher names accurately, yet scanning piecemeal without circling every occurrence across the whole text leaves multi-mention attribution swaps exposed."
         },
         "band8Specimen": {
           "label": "Band 8.0 Matching Trace (Complete Name Map & Two-Key Ending Check)",
@@ -14434,10 +15919,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Grammatical Slot Prediction & Verbatim vs. Synonym Summary Mapping",
         "explanation": "IELTS tests two distinct forms of Summary Completion. In Summary Completion (Passage Words), you must extract verbatim words from the passage without changing word form—so if the summary reads 'reduces evening production of ___', and the passage says 'suppresses nocturnal secretion of melatonin', the exact verbatim noun 'melatonin' fits cleanly without repeating words already printed before or after the blank (never write 'of melatonin'). In Summary Completion (Word Box), you are handed a bank of 6–9 lettered nouns, adjectives, or verbs where the correct answer is usually a precise synonym or abstract paraphrase of the passage phrase rather than the literal passage word (for example, 'chronic sleep irregularity' in the text mapped to 'inconsistency' in the box). In both formats, start by locating the summary's anchor paragraph (summaries typically condense 2–4 contiguous paragraphs rather than the whole text), diagnose the grammatical slot (singular vs. plural noun, adjective, or uncountable noun), and verify collocation fit by re-reading the completed sentence aloud mentally.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the summary-completion error that loses a guaranteed mark despite finding the right fact.",
+          "violatedCriterion": "SPELLING_WORD_LIMIT",
+          "clauses": [
+            {
+              "id": "m2-l5-c1",
+              "text": "Before scanning the passage, I inspect the words around the gap to predict whether a noun or adjective fits,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Excellent grammatical slot prediction. Check how boundary prepositions are handled next."
+            },
+            {
+              "id": "m2-l5-c2",
+              "text": "copy \"in blood glucose\" into the frame \"a sharp rise in evening ___\" (NO MORE THAN TWO WORDS),",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Copying the boundary preposition \"in\" both duplicates a printed word and pushes the entry to 3 words, scoring 0 under maxWords=2."
+            },
+            {
+              "id": "m2-l5-c3",
+              "text": "and on Word-Box summaries, eliminate wrong word classes before matching contextual synonym polarity.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Textbook Word-Box elimination strategy. Check the verbatim gap entry above."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Summary Trace (Word-Repetition & Surface-Association Error)",
           "excerpt": "For the blank 'a sharp rise in evening ___', I wrote 'in blood glucose' (3 words, repeating 'in' and breaking the 2-word limit). For the Word-Box blank about why mobile clinics worked, I picked 'costly' just because the paragraph mentioned budgets.",
           "weaknessSummary": "Duplicates the preposition already printed before the gap, violates the word limit, and picks a Word-Box distractor with opposite polarity because it shares a loose financial association."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I find the matching summary paragraph quickly and copy the right noun phrase within the word limit, though on Word-Box summaries I occasionally choose a synonym with slightly mismatched positive/negative polarity.",
+          "plateauNote": "Eliminates mechanical word-limit violations, yet Band 8.0 Word-Box items test exact contextual polarity (e.g., \"detection\" vs. \"prevention\") in addition to word class."
         },
         "band8Specimen": {
           "label": "Band 8.0 Summary Trace (Slot Diagnosis & Synonym Verification)",
@@ -14736,10 +16250,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Landmark Anchoring, Process Sequencing & Hyphenated Technical Labels",
         "explanation": "Note, Table, Flowchart, and Technical Diagram questions almost always draw from one concentrated technical section of the passage (typically 2 to 4 paragraphs), though individual labels inside a diagram can occasionally step one sentence backward or forward within that process zone. Four precision habits guarantee 100% accuracy: (1) Anchor on fixed labels already printed in the table header, flowchart box, or diagram callout (for example, 'traction motors', 'upper shaft', 'peak demand'); (2) Decode directional and causal verbs linking each box ('pumped up into', 'stepped down by', 'triggered whenever') to pinpoint the exact sentence describing that mechanism; (3) Match the grammatical form of sibling entries in the same column or stage (noun phrase vs. singular component vs. plural device); and (4) Obey official IELTS word-count rules strictly—hyphenated technical modifiers such as 'solid-state' or 'bi-directional' count as ONE single word, whereas adding an unneeded article ('a', 'the') or extra adjective past the word limit immediately disqualifies the answer.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the technical-diagram slip that forfeits a mark even after locating the right mechanism.",
+          "violatedCriterion": "SPELLING_WORD_LIMIT",
+          "clauses": [
+            {
+              "id": "m2-l6-c1",
+              "text": "I trace directional verbs (\"lifted up\" vs. \"released down\") so I never confuse charging and discharging stages,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong spatial-process orientation. Check word-limit and plural agreement compliance next."
+            },
+            {
+              "id": "m2-l6-c2",
+              "text": "verify that hyphenated compounds like \"bi-directional\" count as strictly one word,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate official IELTS word-counting rule. Look at the remaining diagram entry."
+            },
+            {
+              "id": "m2-l6-c3",
+              "text": "and write \"modern solid-state inverters\" (3 words) for a NO MORE THAN TWO WORDS label.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Keeping the unnecessary modifier \"modern\" pushes \"solid-state inverters\" from 2 legal words to 3 words, forfeiting the entire mark."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Diagram Trace (Adjective Overload & Missing Plural)",
           "excerpt": "Step 2 asks for 'NO MORE THAN TWO WORDS' for what reverses AC and DC current. I copied 'modern solid-state inverters' (3 words — over limit!) and for Step 5 I wrote 'steel valve' instead of 'steel valves' even though the diagram note says 'opens twin ___'.",
           "weaknessSummary": "Exceeds the two-word limit by keeping 'modern' alongside 'solid-state inverters', and ignores the plural grammar clue 'twin' on the diagram note."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I obey the two-word limit on technical diagrams and trace process arrows in order, though I sometimes drop plural -s endings when a diagram note uses quiet cues like \"twin\" or \"paired\".",
+          "plateauNote": "Follows process flow and word caps cleanly, yet overlooking subtle grammatical number cues on schematic notes costs 1–2 marks per technical passage."
         },
         "band8Specimen": {
           "label": "Band 8.0 Diagram Trace (Landmark Lock & Exact Component Lift)",
@@ -15011,10 +16554,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Dissecting Half-True Distractors, Extreme Qualifiers & Multi-Select Verification",
         "explanation": "On 'Choose TWO letters, A–E' Reading items, examiners construct three distractors using predictable engineering templates: (1) The Half-True Tail, where the opening phrase accurately paraphrases the passage ('Watermarks strip out during file compression') but the tail invents an unstated consequence ('...which forced newsrooms to abandon digital photography'); (2) The Qualifier Shift, where hedged language ('can erode trust among skeptical viewers') is hardened into an absolute ('universally destroys brand loyalty across every age group'); and (3) The Wrong-Target Match, where a genuine fact from Paragraph D is offered under a question asking strictly about limitations discussed in Paragraph B. To solve Multi-Select reliably at Band 8.0 speed, first bracket the exact scope stated in the prompt ('Which TWO limitations of invisible provenance watermarks are mentioned in Paragraph B?'), then score all five options A–E with explicit check/cross evidence marks rather than stopping as soon as two options merely look familiar. Apply the exact same modifier microscope to high-difficulty T/F/NG items by isolating exclusivity words ('solely', 'exclusively', 'only'), frequency words ('always', 'rarely'), and comparative claims.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the distractor-checking shortcut that triggers Band 6.0 misses on Multi-Select (Choose TWO from A–E).",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l7-c1",
+              "text": "I bracket the exact prompt scope (such as Paragraph B vulnerabilities only) before evaluating choices,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Disciplined scope bracketing prevents selecting facts from the wrong paragraph."
+            },
+            {
+              "id": "m2-l7-c2",
+              "text": "lock Option A as soon as its opening four words match Paragraph B without verifying its closing causal tail,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Section 3 Half-True Distractors pair an accurate opening clause with an unsupported causal consequence or extreme qualifier in the second half."
+            },
+            {
+              "id": "m2-l7-c3",
+              "text": "and treat absolute words like \"always\" or \"universally\" as immediate FALSE warning lights against hedged texts.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Sharp qualifier sensitivity. Inspect the multi-select verification shortcut above."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Multi-Select Trace (Familiarity Scanning & Qualifier Blindness)",
           "excerpt": "Option A mentions social media compression—I saw that word in Paragraph B, so I click A without reading the second half of Option A. Then on the T/F/NG statement saying disclosure badges 'always increase purchase intent', I mark TRUE because Paragraph D says transparency helps trust.",
           "weaknessSummary": "Stops verifying halfway through Option A (missing its false causal tail) and overlooks the extreme qualifier 'always' in T/F/NG when the passage actually describes mixed audience reactions."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I read all five A–E options carefully and spot obvious contradictions, though when an option paraphrases a valid fact and subtly upgrades \"often\" to \"exclusively\" at the end I sometimes accept it.",
+          "plateauNote": "Avoids hasty Option A/B bias, yet closing the gap to Band 8.0 requires auditing every quantifier and causal verb in the final half of each candidate option."
         },
         "band8Specimen": {
           "label": "Band 8.0 Multi-Select Trace (Full-Clause Audit & Scope Brackets)",
@@ -15317,10 +16889,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Multi-Notice Title Indexing, Condition-Exception Traps & GT 34/40 Precision",
         "explanation": "General Training Reading Section 1 tests functional real-world scanning across 4 to 6 short independent notices (transport bulletins, community center flyers, library rules, or travel advisories). Because Section 3 of General Training resembles an Academic essay in difficulty, top scorers treat Section 1 as their high-certainty score bank—targeting 13/14 or 14/14 in under 16 minutes to secure the steeper 34–35/40 GT Band 7.0 cutoff. Three specific traps dominate GT Section 1: (1) The Exception Footnote, where the headline promises 'free travel' or 'automatic refunds' while sentence 3 restricts eligibility by time window ('off-peak only'), ticket type ('paper single tickets excluded'), or deadline ('within ten working days'); (2) The Near-Duplicate Notice Trap, where two notices mention a similar object (for instance, smartcards in Notice A and parking permits linked to smartcards in Notice D), requiring you to verify which notice states the specific action asked in Matching Paragraph Info; and (3) Short-Answer Modifier Drift, where candidates write a rough paraphrase or exceed 'NO MORE THAN TWO WORDS' instead of copying the exact phrase from the notice.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the General Training Section 1 scanning error that erodes the 34–35/40 Band 7.0 cushion.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l8-c1",
+              "text": "I index all five bold notice titles in ten seconds so I can jump straight to the matching notice,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Fast, accurate multi-notice indexing saves precious minutes for Section 3."
+            },
+            {
+              "id": "m2-l8-c2",
+              "text": "mark \"Full-sized bicycles are welcome on morning express trains\" TRUE after seeing \"bicycles\" in Notice B’s title,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! General Training Section 1 hides FALSE verdicts inside fine-print exception clauses (peak-hour bans on non-folding frames) beneath a broad notice heading."
+            },
+            {
+              "id": "m2-l8-c3",
+              "text": "and strip leading articles on Short-Answer boxes so \"protective sleeve\" obeys the TWO WORDS limit.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean verbatim extraction obeying maxWords. Look at the exception-clause skip above."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 GT Scanning Trace (Headline-Only Reading & Missed Exception)",
           "excerpt": "Notice B's title mentions folding bicycles, so I mark 'Full-sized bicycles are welcome on morning express trains' as TRUE after glancing at the word 'bicycles'. Then for Short-Answer ('NO MORE THAN TWO WORDS'), I write 'a padded zip bag' (4 words — over limit!).",
           "weaknessSummary": "Misses the sharp distinction between folding bicycles and full-sized frames during peak commuter hours, and ignores the TWO WORDS cap on a straightforward extraction."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I locate the right public notice swiftly and catch bold fee exclusions, yet I lose 2–3 marks on Section 1 when time windows or weekend exceptions appear in a closing footnote sentence.",
+          "plateauNote": "Because General Training Band 7.0 requires ~34–35/40, losing even 3 marks to fine-print notice exceptions forces near-perfection on the far harder Section 3 passage."
         },
         "band8Specimen": {
           "label": "Band 8.0 GT Scanning Trace (Directory Lookup & Fine-Print Verification)",
@@ -15620,10 +17221,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Operational Anchor Scanning Across Workplace Policies, Eligibility Gates & Approval Flows",
         "explanation": "General Training Section 2 always presents two work-related texts—typically employee handbooks, safety procedures, training-leave policies, pay-and-reimbursement guidelines, or contractor onboarding manuals. Unlike Academic essays driven by theory or debate, GT Section 2 tests procedural precision: whether a candidate can locate the exact clause governing an employee obligation, follow a multi-step administrative workflow in Note/Flowchart Completion, and extract exact noun phrases in Short-Answer items. Pay close attention to three recurring HR phrasing distinctions: (1) Staff Category Splits—rules that apply strictly to permanent salaried employees versus hourly shift staff or external contractors; (2) Sequential Approval Gates—for instance, securing pre-purchase approval BEFORE ordering safety footwear, followed by uploading an itemized receipt AFTER delivery; and (3) Repayment or Clawback Clauses—such as study-leave funding or equipment stipends that must be repaid if an employee resigns within a specified retention window. As with every completion task, copy exact verbatim vocabulary from the handbook and double-check singular/plural endings and maxWords caps.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the workplace-policy extraction error that costs marks on General Training Section 2.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m2-l9-c1",
+              "text": "I anchor every workplace handbook scan around Eligibility, Required Proof, Approving Authority, and Deadlines,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Systematic four-anchor policy scanning speeds up Section 2 lookups dramatically."
+            },
+            {
+              "id": "m2-l9-c2",
+              "text": "paraphrase the handbook term \"signed timesheet\" as \"approved hours log\" on a completion question,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Short-answer and flowchart completion tasks demand exact verbatim wording lifted from the text—inventing a synonym paraphrase scores 0."
+            },
+            {
+              "id": "m2-l9-c3",
+              "text": "and distinguish the initial pre-approving manager from the downstream payroll archive office.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Prevents classic Section 2 approver-role swaps. Check the verbatim extraction rule above."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Handbook Extraction (Role Swap & Loose Paraphrase)",
           "excerpt": "For the study-leave workflow blank ('must obtain written sign-off from ___'), I wrote 'human resources' even though Section C specifies the 'department head'. On the Short-Answer item asking what document contractors attach, I paraphrased 'itemized timesheet' as 'work hours log' instead of copying the exact handbook words.",
           "weaknessSummary": "Swaps two distinct workplace authorities and invents a synonym paraphrase on a verbatim Short-Answer extraction, losing both marks."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I lift exact verbatim nouns from employee handbooks without paraphrasing, though when a policy separates probationary staff from permanent staff in two adjacent clauses I occasionally apply the wrong eligibility window.",
+          "plateauNote": "Respects verbatim word caps cleanly, yet Band 8.0 GT Section 2 mastery requires double-checking conditional eligibility brackets (\"after 12 months\", \"contractors only\") before writing."
         },
         "band8Specimen": {
           "label": "Band 8.0 Handbook Extraction (Anchor Verification & Exact Copy)",
@@ -15916,10 +17546,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The 4-Paragraph Academic Visual Blueprint & Trend Collocation Precision",
         "explanation": "High-scoring Academic Task 1 responses follow a disciplined four-paragraph architecture: (1) Paraphrased Introduction (1 sentence restating chart type, metric unit, categories, and time span in fresh syntax); (2) Macro Overview (2 sentences starting with 'Overall,', synthesizing overarching upward/downward trajectories, highest/lowest leaders, and major rank crossovers without listing raw numbers); (3) Analytical Body Paragraph 1 (grouping rising or dominant trajectories with start, peak, crossover, and final figures); and (4) Analytical Body Paragraph 2 (grouping declining or stable trajectories with explicit comparative language). Lexical Resource (LR) rises from Band 6.0 to Band 8.0 when you vary verb-adverb structures ('rose steeply', 'declined steadily', 'overtook coal') alongside adjective-noun structures ('experienced a pronounced decline', 'recorded a sixfold expansion') while matching verb tense strictly to the horizontal time axis.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the sentence in this Academic Task 1 report that breaches Task Achievement rules.",
+          "violatedCriterion": "TA",
+          "clauses": [
+            {
+              "id": "m3-l1-c1",
+              "text": "Overall, renewable generation surged to overtake coal as the primary electricity source by 2025,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong zero-number Macro Overview synthesizing the headline crossover trend."
+            },
+            {
+              "id": "m3-l1-c2",
+              "text": "whereas hydroelectric output remained remarkably steady near one-fifth throughout the twenty-year period.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Crisp contrastive subordination (\"whereas\") grouping the stable category cleanly."
+            },
+            {
+              "id": "m3-l1-c3",
+              "text": "Coal fell steeply because pollution damages public health and voters demand cleaner energy policies today.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Academic Task 1 forbids speculative outside causes or personal opinions—report only relationships visibly substantiated in the chart."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Report Excerpt (Missing Overview, Mechanical List & Speculation)",
           "excerpt": "In 2005 coal was 46%, in 2010 it was 39%, in 2015 it was 31%, in 2020 it was 21%, and in 2025 it was 14%. Solar and wind was 7%, then 12%, then 17%, then 30%, then 42%. I think coal fell because pollution is bad for the environment and people prefer cleaner electricity today.",
           "weaknessSummary": "Lacks a dedicated Macro Overview (caps TA at Band 5.0), reads like a repetitive year-by-year list rather than grouped comparisons (stalls CC), repeats 'was' mechanically (limits LR/GRA), and injects speculative external causes ('because pollution is bad')."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Overall, solar and wind power increased greatly while coal decreased over the period, and hydro stayed almost the same. In 2005 coal was 46% and fell to 14% in 2025, while renewables grew from 7% to 42%.",
+          "plateauNote": "Includes a valid Overview and accurate boundary figures (clearing Band 6.0), yet repeats basic verbs (\"increased\", \"fell\") and lacks comparative ratios, mid-period turning points, and crisp nominalization."
         },
         "band8Specimen": {
           "label": "Band 8.0 Report Excerpt (Zero-Number Macro Overview & Comparative Synthesis)",
@@ -16170,10 +17829,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Proportion Lexis, Fractional Equivalence & Rank-Based Grouping",
         "explanation": "Static pie charts and multi-column demographic tables lack a continuous trend line, which tempts candidates into monotonous 'X was 34%, Y was 26%' listing. Band 8.0 writers reorganize visual data by magnitude rather than clockwise layout: Paragraph 2 delivers a zero-number Macro Overview naming the top spending categories, the smallest allocation, and the sharpest demographic shift across the table; Paragraph 3 analyzes the two or three heavyweight categories that absorb the majority of total expenditure; and Paragraph 4 contrasts the smaller slices and secondary demographic indicators. Upgrade Lexical Resource (LR) by alternating exact percentages with calibrated proportional expressions ('slightly over one-third' for 34%, 'just over a quarter' for 26%, 'roughly one-fifth' for 19%, 'a mere twentieth' for 5%) and comparative multiples ('more than triple', 'outweighed by a factor of five').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause that drags this pie-chart and table summary down into mechanical Band 6.0 listing.",
+          "violatedCriterion": "TA",
+          "clauses": [
+            {
+              "id": "m3-l2-c1",
+              "text": "Overall, housing and elder care absorbed three-fifths of household expenditure combined in 2025,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean proportional grouping (\"three-fifths combined\") inside a zero-number Overview."
+            },
+            {
+              "id": "m3-l2-c2",
+              "text": "Housing is 34%, healthcare is 26%, food is 19%, transport is 16%, and leisure is 5% because seniors visit doctors more,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Listing every slice robotically with \"is\" without comparative multiples AND injecting an unstated outside cause (\"because seniors visit doctors more\") caps TA and LR."
+            },
+            {
+              "id": "m3-l2-c3",
+              "text": "while leisure accounted for a mere twentieth—nearly seven times smaller than housing.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "High-band fraction lexis (\"a mere twentieth\") paired with an accurate comparative multiple."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Clockwise Mechanical Listing & Repetitive Verbs)",
           "excerpt": "In the pie chart, housing and utilities is 34%. Healthcare and elder care is 26%. Food and groceries is 19%. Transport is 16%. Leisure is 5%. In the table, 2005 had less healthcare and more food, because older people need more doctors now.",
           "weaknessSummary": "Lists slices robotically with repetitive 'is' verbs, lacks comparative multiples or grouping, and injects an unstated external cause ('because older people need more doctors')."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Overall, housing took the largest proportion of household spending and leisure took the smallest, while healthcare rose noticeably in the table. Housing stood at 34%, followed by healthcare at 26% and food at 19%.",
+          "plateauNote": "Covers both visuals accurately with a clear Overview, yet relies on descending list order (\"followed by\") instead of multi-slice grouping, proportional fractions, and explicit multiples."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Magnitude Grouping & Proportional Ratios)",
@@ -16426,10 +18114,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Cross-Visual Alignment, Selective Anchoring & Objective Correlation Syntax",
         "explanation": "Mixed charts deliberately overload the page with 16–20 numbers across two different units (such as completion percentages in a grouped bar chart plus weekly paid work hours and grant coverage in a companion table). Examiners test selection, not transcription. Structure your report into four disciplined paragraphs: (1) One-sentence introduction naming both visual types and their distinct units cleanly; (2) Two-sentence Macro Overview identifying the universal direction in Visual 1 AND the matching structural pattern across Visual 2; (3) Body Paragraph 1 detailing the bar chart's widest and narrowest gaps across fields; and (4) Body Paragraph 2 tying the companion table's financial/work metrics back to those exact fields using neutral alignment verbs ('corresponded to', 'was accompanied by', 'mirrored') rather than unverified causal claims ('proved that working causes dropouts').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause that introduces an invalid causal overclaim on an Academic Mixed Charts task.",
+          "violatedCriterion": "TA",
+          "clauses": [
+            {
+              "id": "m3-l3-c1",
+              "text": "Overall, continuing-generation students achieved higher completion rates across all four faculties,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate macro synthesis of the bar chart without dumping raw numbers."
+            },
+            {
+              "id": "m3-l3-c2",
+              "text": "with the widest 15-percentage-point gap appearing in Humanities alongside 22 weekly paid work hours.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Precise unit handling (percentage-point gap vs. hours/week) linking both visuals objectively."
+            },
+            {
+              "id": "m3-l3-c3",
+              "text": "This proves conclusively that part-time jobs force poorer Humanities students to fail their final exams.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Charts show co-occurrence (\"aligned with\", \"coincided with\"), never causal proof of family poverty or exam failure."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Disconnected Listing + Unverified Causation)",
           "excerpt": "In the bar chart, Healthcare has 86% and 82%, Engineering has 81% and 70%, Business has 78% and 66%, Humanities has 74% and 59%. In the table, Humanities students work 22 hours because their families are poor so they fail more exams.",
           "weaknessSummary": "Dumps every bar mechanically without comparative grouping, separates the two visuals completely, and invents unstated claims about family income and exam failure."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Overall, continuing-generation students graduated at higher rates than first-generation peers, and Humanities students worked the longest hours. In the bar chart, Healthcare reached 86% versus 82%, whereas in the table grant coverage was 68%.",
+          "plateauNote": "Accurately covers both visuals without speculation, yet treats the bar chart and table in separate silos rather than synthesizing cross-visual patterns within unified comparative sentences."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Cross-Visual Synthesis & Neutral Alignment)",
@@ -16683,10 +18400,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Process Overview Architecture, Present-Simple Passive & Non-Mechanical Transitions",
         "explanation": "A Band 8.0 Process Diagram report still requires a strict four-paragraph layout: (1) Paraphrased Introduction defining what the diagram illustrates; (2) Macro Overview summarizing the total number of stages (7 stages), the initial raw input (retired electric-bus lithium-ion battery packs), the final output (remanufactured cathode material for new transit cells), and the two overarching operational phases (mechanical preparation vs. hydrometallurgical recovery); (3) Body Paragraph 1 narrating Stages 1–3; and (4) Body Paragraph 2 narrating Stages 4–7 seamlessly back into the closed loop. Because industrial processes describe permanent routine procedures where the material—not human operators—is central, use present-simple passive ('are discharged', 'is pulverized', 'are precipitated') paired with varied transitions ('Once safely depleted,', 'Before entering the leaching tanks,', 'At the penultimate purification step,') instead of monotonous 'Firstly, Secondly, Next, Then' chains.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the process-diagram clause that triggers mechanical linker and active-voice Band 6.0 ceilings.",
+          "violatedCriterion": "CC",
+          "clauses": [
+            {
+              "id": "m3-l4-c1",
+              "text": "Overall, the closed-loop recycling workflow comprises seven stages spanning mechanical dismantling and chemical purification.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Textbook process Macro Overview stating stage count, phase grouping, and closed-loop structure."
+            },
+            {
+              "id": "m3-l4-c2",
+              "text": "Firstly, workers collect old packs. Secondly, they discharge electricity. Thirdly, they shred the modules and put acid on powder.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Front-loading mechanical signposts (\"Firstly, Secondly, Thirdly\") with repetitive active \"workers/they\" and informal verbs (\"put acid on\") stalls CC, LR, and GRA at Band 6.0."
+            },
+            {
+              "id": "m3-l4-c3",
+              "text": "Once purified cathode salts are precipitated, they are routed back into fresh transit battery assembly.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Smooth subordinate time clause (\"Once...\") paired with crisp present-simple passive voice."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Missing Overview + Active Repetition + Mechanical Linkers)",
           "excerpt": "Firstly, technicians collect old bus batteries. Secondly, they discharge the electricity. Next, they shred the modules. Then they sieve the powder. Moreover, they put acid on the powder to take out metals. Finally, factories make new batteries.",
           "weaknessSummary": "Omits a Macro Overview, overuses active 'they' and mechanical starters ('Firstly, Secondly, Next, Then, Moreover'), and skips crucial separation and purification details."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Overall, spent transit batteries undergo seven recycling stages before becoming new battery cells. First, depleted modules are collected and safely discharged. After that, they are shredded and separated into metal casings and black mass powder.",
+          "plateauNote": "Applies present-simple passive cleanly and includes a clear Overview, yet relies on linear \"First / After that / Next\" transitions rather than phase grouping and participle/subordinate linking."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Closed-Loop Overview + Passive Participle Cohesion)",
@@ -16894,10 +18640,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Cardinal Quadrant Grouping, Redevelopment Lexis & Tense Calibration",
         "explanation": "IELTS Map Transformations test three high-value features: (1) Macro Land-Use Verdict in your Overview (for example, shifting from heavy industrial freight handling toward pedestrianized civic, residential, and ecological space while retaining select heritage anchors); (2) Compass-Driven Spatial Organization dividing the map cleanly into two coherent zones (e.g., Northern & Eastern Waterfront in Body 1 vs. Southern & Western Inland Corridor in Body 2) so the examiner can reconstruct the blueprint mentally without looking back at the prompt; and (3) Exact Redevelopment Lexis & Tense Matching. For Past-to-Present maps (1995 to Present), use Past Simple ('stood', 'occupied') for disappeared 1995 features and Present Perfect Passive ('has been cleared to make way for', 'has been repurposed into', 'has been extended eastward') for completed upgrades still visible today, reserving Present Simple ('remains intact') for preserved landmarks.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the map-description clause that suffers from vague spatial phrasing and tense/lexis errors.",
+          "violatedCriterion": "GRA",
+          "clauses": [
+            {
+              "id": "m3-l5-c1",
+              "text": "Overall, the harbour has transitioned since 1995 from an industrial freight dock into a pedestrianized civic quarter,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate Present Perfect Overview capturing the overarching land-use transformation."
+            },
+            {
+              "id": "m3-l5-c2",
+              "text": "while the western stone lighthouse remains intact as a preserved coastal landmark.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong spatial anchoring using an unchanged feature to orient the reader."
+            },
+            {
+              "id": "m3-l5-c3",
+              "text": "At the top right, the old grain silos were completely destroyed and changed to a tram stop yesterday.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Vague relative terms (\"top right\"), repetitive \"changed to\", factual misreading of retained silos, and past-simple tense instead of Present Perfect Passive weaken TA and GRA."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Vague Directions + Repetitive 'Changed To')",
           "excerpt": "At the top of the map, the old cargo sheds were changed to apartments. On the right side, the car park was changed to a tram stop. On the bottom left, the road is now for walking only.",
           "weaknessSummary": "Relies on vague relative phrasing ('top', 'right side'), repeats 'was changed to' mechanically, uses simple past rather than present perfect passive for past-to-present changes, and omits unchanged features."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Overall, the waterfront has changed from a cargo port into a residential and cultural district since 1995. In the north, old cargo sheds have been replaced by apartments, and in the east a tram station has been built.",
+          "plateauNote": "Uses compass bearings and Present Perfect Passive accurately, yet relies on repetitive transformation verbs (\"replaced by\", \"built\") and omits preserved features as relational landmarks."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Compass Precision + Present Perfect Passive Variety)",
@@ -17112,10 +18887,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Salutation-Signoff Pairing, Contraction-Free Register & 3-Bullet Expansion",
         "explanation": "General Training Task 1 examiners grade Task Achievement (TA) on three pillars: crystal-clear opening purpose, consistent formal tone from first line to sign-off, and full extension of all 3 prompt bullets. In Formal letters (addressed to an unnamed official, director, or board), follow these non-negotiable conventions: (1) Open with 'Dear Sir or Madam,' and close strictly with 'Yours faithfully,' (reserve 'Yours sincerely,' only when a surname is known, e.g., 'Dear Ms. Malik,'); (2) State your purpose and reference detail in Sentence 1 without small talk ('I am writing with reference to Candidate Registration 4820 to request...'); (3) Dedicate one focused paragraph (~45–55 words) to each bullet point with concrete, realistic details rather than vague placeholders; and (4) Use zero contractions ('cannot', 'would appreciate', 'I am') and polite conditional diplomacy ('I would be grateful if the Board could consider...') instead of blunt imperatives ('Please fix this ASAP').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause in this General Training Formal Letter that immediately triggers a register & sign-off penalty.",
+          "violatedCriterion": "TA",
+          "clauses": [
+            {
+              "id": "m3-l6-c1",
+              "text": "Dear Sir or Madam, I am writing regarding my Professional Certification examination (Reference 4820) scheduled for 18 November,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Appropriate formal salutation, clear purpose statement, and concrete reference details."
+            },
+            {
+              "id": "m3-l6-c2",
+              "text": "because I can't attend in person due to a client audit, so please give me an online test soon. Yours sincerely,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Contractions (\"can’t\"), blunt imperative demands (\"please give me\"), and mismatching \"Dear Sir or Madam\" with \"Yours sincerely\" (instead of \"Yours faithfully\") break formal GT conventions."
+            },
+            {
+              "id": "m3-l6-c3",
+              "text": "I have attached a confirmation letter from my audit director verifying the compulsory travel dates.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Polite, concrete extension of Bullet 2 matching formal correspondence tone."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Formal Letter Excerpt (Contractions, Blunt Demand & Rushed Bullet 3)",
           "excerpt": "Dear Sir or Madam, I'm writing because I can't come to the exam center on 18 November due to my client audit. Please give me an online test instead. Also let me know soon. Yours sincerely, Kamran",
           "weaknessSummary": "Breaks formal register with contractions ('I'm', 'can't'), uses blunt imperative phrasing ('Please give me'), barely touches Bullet 3, and mismatches 'Dear Sir or Madam' with 'Yours sincerely'."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Dear Sir or Madam, I am writing to inform you that I am unable to attend my exam on 18 November due to an urgent workplace audit. I would like to ask if I could sit the test online instead. Yours faithfully, Kamran",
+          "plateauNote": "Maintains formal register with zero contractions and correct \"Yours faithfully,\" sign-off, yet leaves the supporting documentation and alternative scheduling details underdeveloped."
         },
         "band8Specimen": {
           "label": "Band 8.0 Formal Letter Excerpt (Diplomatic Modals & Exact Pairing)",
@@ -17313,10 +19117,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The 3-Band Tone Spectrum: Formal vs. Semi-Formal vs. Personal Letters",
         "explanation": "IELTS General Training Task 1 tests social register accuracy across three distinct bands of warmth: (1) Formal (unnamed official/board: 'Dear Sir or Madam,' / 'Yours faithfully,', zero contractions, institutional tone); (2) Semi-Formal (named host coordinator, landlord, club secretary, or colleague: 'Dear Mr. Alvarez,' / 'Kind regards,' or 'Yours sincerely,', warm polite phrasing such as 'Thank you again for coordinating...' and 'I would really appreciate any advice on...', avoiding stiff legalisms like 'hereby' as well as overly casual slang); and (3) Personal/Informal (close friend or relative: 'Dear Samira,' / 'Warm wishes,' or 'Take care,', natural everyday idioms like 'catch up over tea', 'count me in', and conversational contractions). Across all three types, every single one of the 3 mandatory bullets must still receive full, balanced paragraph development.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause whose tone clashes sharply with a Semi-Formal letter to a named exchange host (Mr. Alvarez).",
+          "violatedCriterion": "TA",
+          "clauses": [
+            {
+              "id": "m3-l7-c1",
+              "text": "Dear Mr. Alvarez, thank you once again for coordinating our upcoming cultural exchange week in Valencia.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Warm, polite semi-formal opening matched cleanly to a named host coordinator."
+            },
+            {
+              "id": "m3-l7-c2",
+              "text": "I hereby formally notify your office pursuant to Clause 2 that halal meals shall be provisioned immediately.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Stiff bureaucratic legalese (\"hereby\", \"pursuant to\", \"shall be provisioned\") creates a jarring register mismatch in a polite semi-formal letter to a host."
+            },
+            {
+              "id": "m3-l7-c3",
+              "text": "I would also be delighted to lead a short hands-on embroidery workshop for visiting students.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Natural, courteous semi-formal phrasing (\"would be delighted to\") extending the second bullet smoothly."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Semi-Formal Excerpt (Stiff Bureaucratic Over-Correction)",
           "excerpt": "Dear Sir or Madam, I hereby formally notify your office that my flight arrives on 12 June. Pursuant to the cultural workshop, I shall present embroidery. Please ensure halal meals are provided immediately. Yours faithfully, Sana",
           "weaknessSummary": "Uses stiff legal jargon ('hereby', 'pursuant to') and an unnamed formal salutation for a named exchange host coordinator, turning a warm cultural exchange email into a cold bureaucratic demand."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Dear Mr. Alvarez, I am writing to tell you my flight arrives at 14:30 on 12 June. I want to run a craft workshop during the exchange week, and I also eat halal food. Kind regards, Sana",
+          "plateauNote": "Correct semi-formal salutation and sign-off covering all three bullets, yet direct declarative verbs (\"I want to\", \"I also eat\") miss the courteous indirect phrasing that lifts Tone/LR to Band 8.0."
         },
         "band8Specimen": {
           "label": "Band 8.0 Semi-Formal Excerpt (Warm, Courteous & Specific)",
@@ -17514,10 +19347,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Syntactic Paraphrasing, Qualified Thesis Framing & Referential Cohesion",
         "explanation": "Examiners subtract long verbatim phrases lifted from the prompt before assessing word length and lexical range. Many Band 6.0 candidates try to avoid copying by swapping single words with awkward thesaurus substitutes (writing 'tertiary youngsters' instead of 'university students'), which damages Lexical Resource (LR) through unnatural collocation. Band 8.0 writers use Syntactic Paraphrasing: shifting active to passive, converting verbs into noun phrases ('should be funded by the government' -> 'public financing of higher education'), and keeping domain nouns natural. Immediately after that 1-sentence reframe, Sentence 2 must commit to a clear, qualified thesis naming the core mechanisms your two body paragraphs will defend—replacing empty announcements ('I will discuss this issue below'). Inside each body paragraph, use PEEL architecture (Point -> Explanation of causal mechanism -> Specific Example -> Link back to thesis) and cohesive referencing ('this arrangement', 'such fiscal pressure', 'rather than') instead of overused mechanical starters ('Firstly', 'Moreover', 'In a nutshell').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Task 2 introduction sentence that both loses net word count and caps Task Response near Band 6.0.",
+          "violatedCriterion": "TR",
+          "clauses": [
+            {
+              "id": "m4-l1-c1",
+              "text": "Debates over financing tertiary study increasingly weigh universal public subsidies against shared graduate contributions.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean structural paraphrase using natural academic collocations with zero verbatim prompt copying."
+            },
+            {
+              "id": "m4-l1-c2",
+              "text": "Nowadays, every coin has two sides, so in this essay I will discuss both views and give my opinion in the conclusion.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Opening with a memorized cliché (\"every coin has two sides\") and a hollow thesis announcement that hides your real stance caps TR and LR at Band 6.0."
+            },
+            {
+              "id": "m4-l1-c3",
+              "text": "An income-contingent repayment framework paired with low-income grants balances access with fiscal sustainability.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Crisp, defensible thesis naming an exact policy balance upfront."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Introduction (Copied Prompt String + Hollow Announcement)",
           "excerpt": "Nowadays, every coin has two sides. Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs. In this essay, I will discuss both views and give my own opinion in the conclusion.",
           "weaknessSummary": "Opens with a memorized cliché ('every coin has two sides'), copies 26+ words verbatim from the prompt (discounted from net length), and withholds the writer's actual thesis position until the final paragraph (caps TR around Band 6.0)."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Whether governments should pay full university fees or ask graduates to repay part of the cost is widely debated. I believe a shared funding model is fairer because it supports needy students while reducing taxpayer pressure.",
+          "plateauNote": "Avoids copied prompt strings and declares a clear upfront thesis, yet relies on broad phrasing (\"needy students\", \"fairer\") instead of precise fiscal concepts like income-contingent repayment."
         },
         "band8Specimen": {
           "label": "Band 8.0 Introduction (Syntactic Paraphrase + Qualified Position Thesis)",
@@ -17723,10 +19585,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Extent Calibration, Concession-Plus-Rebuttal & Non-Contradictory Progression",
         "explanation": "When a Task 2 prompt asks 'To what extent do you agree or disagree?', examiners check two things under Task Response (TR): clarity of extent and logical consistency from introduction to conclusion. Sweeping claims ('vocational courses always eliminate reoffending') lose credibility immediately because easy counter-examples disprove them, while unguided '50/50 agree-and-disagree' essays often sound confused. Band 8.0 essays deploy Qualified Commitment: state 'I strongly agree' or 'I largely agree' with an explicit scope qualifier (distinguishing non-violent first-time offenders from violent recidivists). Inside Body Paragraph 1, prove your primary mechanism (breaking the economic cycle of reoffending through employable credentials). Inside Body Paragraph 2, open with a brief concession to the opposing view ('Admittedly, public confidence demands proportional accountability...') and immediately pivot via rebuttal ('Yet restorative restitution paired with supervised apprenticeships delivers far more tangible accountability than idle detention').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the sentence that creates a fatal mid-essay stance contradiction on an Opinion prompt.",
+          "violatedCriterion": "TR",
+          "clauses": [
+            {
+              "id": "m4-l2-c1",
+              "text": "Although secure custody remains necessary for serious violent offenses, I largely support vocational rehabilitation for minor first-time offenders.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Well-calibrated qualified thesis that avoids easy counter-examples while declaring a clear stance."
+            },
+            {
+              "id": "m4-l2-c2",
+              "text": "In Body 1, longer prison terms always fail every offender completely; in Body 2, longer sentences are actually essential for all crimes.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Combining sweeping absolutism (\"always fail every offender\") with a direct stance reversal in Body 2 leaves the examiner unable to identify a consistent position (TR capped at 6.0)."
+            },
+            {
+              "id": "m4-l2-c3",
+              "text": "Admittedly, critics question upfront training budgets, yet lower repeat-offending rates reduce long-term detention spending.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean concession-and-rebuttal structure that strengthens rather than contradicts the thesis."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Sweeping Absolutism + Contradictory Flip)",
           "excerpt": "Firstly, longer prison sentences always fail and never stop any crime, so jails should never be used. Secondly, however, prison is actually necessary to punish criminals and keep society safe, so governments must give longer sentences.",
           "weaknessSummary": "Uses absolutist claims ('always fail', 'never stop') in Paragraph 1, then flatly contradicts its own thesis in Paragraph 2—leaving the examiner unable to discern a consistent position (TR capped at Band 6.0)."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I mostly agree that vocational training works better than longer prison sentences for minor offenders. Although some people think strict punishment deters crime, teaching practical job skills helps former prisoners find stable work after release.",
+          "plateauNote": "Maintains a steady, logical position across paragraphs, yet stays at Band 7.0 because the rebuttal lacks institutional specificity (such as accredited apprenticeships or restorative accountability)."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Qualified Scope + Seamless Concession-Rebuttal)",
@@ -17931,10 +19822,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Third-Person Steelmanning, Explicit Authorial Voice & Asymmetric Synthesis",
         "explanation": "Every 'Discuss both views and give your own opinion' prompt carries three distinct Task Response obligations: View A, View B, AND your own clear stance throughout. Never confuse 'balanced discussion' with 'fence-sitting': Band 7.0+ TR explicitly requires a clear position visible from the introduction onward. Use clean four-paragraph architecture: (1) Paraphrase the debate and declare your stance in Sentence 2 ('While algorithmic activity tracking offers rapid operational visibility, I side firmly with outcome-centered evaluation...'); (2) Body Paragraph 1 presents the strongest rational case for the opposing view using clear distancing attribution ('Advocates of automated telemetry argue...', 'From an operational standpoint, managers value...') and ends with a crisp 1-sentence evaluative limit showing where that logic breaks down; (3) Body Paragraph 2 presents your endorsed position with rich causal mechanisms and a concrete workplace example; and (4) Conclusion synthesizes why View B's long-term advantages decisively prevail.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause that fails the Discussion + Own View requirement by caricaturing View A and hiding the writer’s voice.",
+          "violatedCriterion": "TR",
+          "clauses": [
+            {
+              "id": "m4-l3-c1",
+              "text": "Proponents of activity-monitoring tools argue that transparent workflow logs help distributed teams balance heavy workloads fairly.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Fair third-person steelmanning of the opposing operational rationale."
+            },
+            {
+              "id": "m4-l3-c2",
+              "text": "Managers use tracking software simply because they are greedy and lazy, and I will reveal which side I prefer only in the conclusion.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Strawmanning View A (\"greedy and lazy\") while withholding your own view until the conclusion breaks both balanced discussion and consistent-position TR criteria."
+            },
+            {
+              "id": "m4-l3-c3",
+              "text": "Nevertheless, equating keystroke frequency with analytical quality erodes psychological trust and encourages shallow busywork.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Nuanced structural critique transitioning clearly into the writer’s endorsed evaluation."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Delayed Opinion + Unattributed Confusion)",
           "excerpt": "Some managers use tracking software because they are greedy and lazy. On the other hand, some workers want freedom so they can work better. Both sides have advantages and disadvantages, and in my conclusion I will say which view I prefer.",
           "weaknessSummary": "Caricatures View A ('greedy and lazy') instead of steelmanning its operational rationale, withholds the writer's own opinion in the introduction, and slips into vague fence-sitting."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Supporters of monitoring software believe it keeps remote staff accountable, whereas others argue it creates unnecessary stress. In my view, judging employees by finished deliverables is more effective than tracking screen hours.",
+          "plateauNote": "Presents both views fairly and states a clear early opinion, yet explains the opposing rationale only at surface level rather than unpacking how metric-gaming distorts knowledge work."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Fair Attribution + Unmistakable Authorial Voice)",
@@ -18139,10 +20059,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Depth Over Laundry Lists & 1-to-1 Cause-to-Policy Alignment",
         "explanation": "Examiners explicitly distinguish 'undeveloped lists of ideas' (Band 6.0) from 'extended and well-supported main ideas' (Band 7.5–8.0). On any Causes & Solutions prompt, discipline yourself to the Two-by-Two Causal Mirror: (1) Introduction paraphrases the public-health trend and previews both root drivers and targeted institutional remedies; (2) Body Paragraph 1 unpacks strictly TWO structural causes (e.g., always-on digital work culture eroding restorative sleep + car-centric urban sprawl pairing long commutes with ultra-processed convenience meals) using multi-step causal chains ('A triggers B, which in turn elevates C'); (3) Body Paragraph 2 mirrors those exact two drivers 1-to-1 with concrete policy levers specifying WHO acts (labor regulators, municipal transit authorities, urban planners), WHAT instrument they deploy (statutory after-hours communication limits, subsidized transit corridors and fresh-food zoning), and HOW it neutralizes the root mechanism; and (4) Conclusion ties both remedies back to sustainable population longevity.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the policy-solution clause that stalls at Band 6.0 due to vague \"raise awareness\" slogans.",
+          "violatedCriterion": "TR",
+          "clauses": [
+            {
+              "id": "m4-l4-c1",
+              "text": "Lengthy cross-city commutes erode evening cooking time and push tired households toward ultra-processed convenience meals.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clear multi-step causal mechanism linking urban infrastructure to dietary decline."
+            },
+            {
+              "id": "m4-l4-c2",
+              "text": "To fix all of these urban health issues, governments should run TV campaigns to raise awareness so citizens simply live healthier.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Generic \"raise awareness\" advice ignores the structural cause (commute time & after-hours messaging) and fails to name an enforceable policy lever."
+            },
+            {
+              "id": "m4-l4-c3",
+              "text": "Enacting statutory right-to-disconnect rules curbs after-hours managerial messaging and restores predictable sleep recovery.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Concrete regulatory lever paired 1-to-1 with a stated root cause."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Laundry List + Vague 'Raise Awareness' Remedy)",
           "excerpt": "There are many causes of poor sleep and bad health, such as phones, busy jobs, traffic jams, stress, and junk food. To solve this, governments should run TV campaigns to raise awareness and individuals must simply manage their time better.",
           "weaknessSummary": "Lists five unexplained nouns instead of unpacking causal mechanisms, then falls back on the generic 'raise awareness' cliché without explaining how any structural barrier changes."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Long working hours and slow commuting leave city residents little time to cook nutritious meals or exercise. Governments can address this by improving public transport and encouraging healthier food options near offices.",
+          "plateauNote": "Identifies genuine causes and relevant remedies, yet relies on broad verbs (\"improving\", \"encouraging\") rather than specifying enforceable zoning, transit-frequency, or statutory mechanisms."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Multi-Step Mechanism + Targeted Structural Lever)",
@@ -18347,10 +20296,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Asymmetric Weighing Criteria, Value Comparison Syntax & Irreversibility Framing",
         "explanation": "Notice the critical verb in every 'Do the advantages outweigh the disadvantages?' prompt: OUTWEIGH demands a value judgment comparing relative significance, NOT merely counting items (having three tiny pros does not outweigh one irreversible catastrophe). Structure a Band 8.0 Outweigh essay cleanly: (1) Introduction paraphrases the phenomenon and commits immediately to which side outweighs the other plus the weighing yardstick ('Although low-cost tourism injects welcome seasonal income, I argue that its structural drawbacks decisively outweigh these gains because housing displacement and ecosystem degradation prove far harder to reverse'); (2) Body Paragraph 1 acknowledges the lighter side's real merit honestly, then exposes why those gains remain fragile or narrowly captured ('revenue leakage'); (3) Body Paragraph 2 establishes the heavier side's deeper, systemic, long-term weight using explicit comparative markers ('far more consequential', 'dwarfs these seasonal gains', 'irreversibly erodes'); and (4) Conclusion synthesizes the net trade-off cleanly without hedging back to 50/50.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the concluding clause that leaves an \"Advantages Outweigh Disadvantages\" prompt unanswered.",
+          "violatedCriterion": "TR",
+          "clauses": [
+            {
+              "id": "m4-l5-c1",
+              "text": "Seasonal budget flights undoubtedly lift short-term turnover for historic-quarter cafes and independent tour operators.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Realistic, well-scoped acknowledgement of the lighter side of the trade-off."
+            },
+            {
+              "id": "m4-l5-c2",
+              "text": "However, permanent conversion of family apartments into short-stay lets displaces year-round residents and strains heritage masonry.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong structural cost framing comparing permanence against seasonality."
+            },
+            {
+              "id": "m4-l5-c3",
+              "text": "Overall, mass tourism clearly brings both positive economic benefits and negative social drawbacks for historic cities.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Fence-sitting (\"brings both benefits and drawbacks\") refuses to issue an explicit comparative verdict on which side outweighs the other (TR <= 6.0)."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Unweighed Pros/Cons Lists)",
           "excerpt": "On one hand, cheap flights bring money to local shops and create jobs for guides. On the other hand, tourists create trash and make rents expensive. Overall, tourism has both advantages and disadvantages for historic cities.",
           "weaknessSummary": "Lists surface-level pros and cons equally without ever arguing why one side outweighs the other, leaving the core prompt question unanswered (TR <= 6.0)."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Although low-cost tourism creates seasonal jobs and extra retail spending, I believe the disadvantages outweigh the advantages because rising rents and crowded streets harm local communities throughout the year.",
+          "plateauNote": "Delivers a clear explicit outweigh verdict (clearing Band 6.0), yet lacks an articulated analytical yardstick comparing narrow short-term inflows against irreversible housing and ecological costs."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Explicit Weighing Yardstick & Comparative Verdict)",
@@ -18555,10 +20533,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "50/50 Structural Symmetry, Dual-Thesis Framing & Cross-Question Linkage",
         "explanation": "Two-Part Direct Question prompts combine two distinct cognitive demands—often an explanatory diagnosis ('Why are traditional museums and concert halls struggling to draw younger visitors?') paired with a policy verdict ('Should municipal tax revenues subsidize free admission for everyone?'). Examiners grade whether BOTH parts receive full, clear, well-supported answers. Follow the Twin-Pillar Blueprint: (1) Introduction: Sentence 1 paraphrases the cultural trend without copying prompt strings; Sentence 2 answers BOTH Question 1 (stating the core reasons for low youth attendance) AND Question 2 (declaring your explicit stance on tax-funded free entry); (2) Body Paragraph 1 (~100 words): develops Question 1 cleanly with two concrete explanatory mechanisms (static display formats competing against interactive digital leisure + steep ticket pricing and rigid daytime hours); (3) Body Paragraph 2 (~100 words): pivots smoothly from those exact barriers into Question 2, defending a targeted public-funding verdict (free permanent-collection entry funded through civic budgets, paired with paid special exhibitions and interactive curation); and (4) Conclusion: ties both answers into one unified final statement.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the structural mistake that caps Task Response on a Two-Part Direct Question essay.",
+          "violatedCriterion": "TR",
+          "clauses": [
+            {
+              "id": "m4-l6-c1",
+              "text": "Body Paragraph 1 unpacks how passive glass-case curation and high admission charges deter younger museum visitors.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Well-developed coverage of Question 1 anchored on two concrete causal drivers."
+            },
+            {
+              "id": "m4-l6-c2",
+              "text": "I omit Question 2 from my introduction thesis and answer whether taxes should fund museums in one closing sentence at the end.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Compressing Question 2 into a single closing remark creates lopsided Task Response and caps TR at Band 6.0."
+            },
+            {
+              "id": "m4-l6-c3",
+              "text": "Body Paragraph 2 opens by linking ticket barriers directly to targeted municipal funding paired with interactive digital curation.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong cross-paragraph callback connecting Body 1’s diagnosis directly into Body 2’s funding verdict."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Thesis Answers Only Q1 + Rushed Q2)",
           "excerpt": "Young people do not visit museums because smartphones are more fun and tickets cost money. In my essay I will explain why this happens. ... Finally, I also think governments should make museums free because culture is good for society.",
           "weaknessSummary": "Omits an explicit answer to Question 2 in the introduction and compresses the entire public-funding debate into a single undeveloped closing remark (TR capped at Band 6.0)."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Young people visit museums less often because exhibits feel outdated and tickets are pricey. Therefore, governments should fund free public entry while museums modernize their displays.",
+          "plateauNote": "Answers both sub-questions evenly upfront (clearing Band 6.0), yet treats public funding as an unqualified blanket rule rather than weighing permanent-collection access against commercial revenue."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Dual-Answer Thesis Previewing Both Sub-Prompts)",
@@ -18762,10 +20769,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Shell-Noun Referencing, Academic Nominalization & Zero-Cliché Lexical Chaining",
         "explanation": "In the official IELTS Band 8.0 Coherence & Cohesion rubric, cohesion is managed 'so that it attracts no attention.' Three techniques deliver invisible Band 8.0 flow: (1) Shell-Noun Referencing (This/Such + Abstract Summary Noun): encapsulate the entire previous sentence in a 2-to-3-word academic noun phrase ('platforms log every scroll pause and search query' -> 'This granular data harvesting enables...'). (2) Academic Nominalization: compress wordy verb clauses ('when companies advertise impulsively to teenagers, teenagers lose trust') into dense, formal subjects ('Persistent algorithmic targeting erodes adolescent consumer trust'). (3) Lexical Chaining: avoid repeating one bare word ('advertising' ten times) by weaving accurate contextual equivalents across paragraphs ('commercial messaging', 'personalized promotions', 'behavioral profiling', 'sponsored endorsements', 'regulatory safeguards').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the cohesion pattern that triggers a Band 6.0 mechanical-linker ceiling.",
+          "violatedCriterion": "CC",
+          "clauses": [
+            {
+              "id": "m4-l7-c1",
+              "text": "Commercial algorithms track scroll pauses and late-night searches to assemble granular adolescent profiles.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Crisp, high-precision academic prose with zero filler starters."
+            },
+            {
+              "id": "m4-l7-c2",
+              "text": "Such behavioral targeting blurs genuine peer advice with paid endorsements, nudging teens toward impulse spending.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Textbook shell-noun referencing (\"Such behavioral targeting\") chaining effortlessly back to Sentence 1."
+            },
+            {
+              "id": "m4-l7-c3",
+              "text": "Firstly, companies advertise too much. Secondly, teens buy things. Moreover, ads look fake. Furthermore, governments must ban them. In a nutshell, ads are bad.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Stacking five front-loaded mechanical linkers (\"Firstly, Secondly, Moreover, Furthermore, In a nutshell\") signals memorized templates and caps CC at Band 6.0."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Mechanical Linkers + Verb-Heavy Repetition)",
           "excerpt": "Firstly, online companies advertise too much to teenagers on apps. Secondly, teenagers buy things they do not need. Moreover, they do not know when an ad is fake. Furthermore, governments should stop ads for kids. In a nutshell, advertising is bad.",
           "weaknessSummary": "Front-loads five mechanical signposts ('Firstly, Secondly, Moreover, Furthermore, In a nutshell'), repeats 'teenagers' and 'ads' monotonously, and uses zero nominalized noun phrases or shell-noun callbacks."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Online platforms collect browsing data from young users to personalize advertisements. As a result, teenagers frequently click on sponsored posts without realizing they are paid promotions, which leads to unnecessary spending.",
+          "plateauNote": "Avoids mechanical linker overload and progresses logically, yet relies on spoken verb-heavy clauses (\"without realizing they are...\") rather than compact academic nominalization and shell-noun cohesion."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Invisible Shell-Noun Flow + Nominalized Precision)",
@@ -18967,10 +21003,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
         "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (', however,'), Paired Correlative Double Conjunctions ('Although public transit subsidies widen access, but they strain municipal budgets' — drop 'but'!), Verb-Preposition Valency Slips ('planners discuss about fares and emphasize on road widening' -> 'discuss fares and emphasize road widening'), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the clause containing paired correlative double conjunctions and redundant verb-preposition calques.",
+          "violatedCriterion": "GRA",
+          "clauses": [
+            {
+              "id": "m4-l8-c1",
+              "text": "Confronted with lengthening lifespans and narrowing taxpayer bases, aging economies must adapt pension rules carefully.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean participle framing with zero agreement or article errors."
+            },
+            {
+              "id": "m4-l8-c2",
+              "text": "Although public transit subsidies widen access, but they strain municipal budgets while planners discuss about fares and emphasize on road widening.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Pairing \"Although ..., but\" creates a double-conjunction error, while \"discuss about\" and \"emphasize on\" insert redundant prepositions after transitive verbs—capping GRA and LR."
+            },
+            {
+              "id": "m4-l8-c3",
+              "text": "Were policymakers to introduce phased exemptions for physically strenuous trades, pension reform would remain equitable.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate Band 8.0 inverted conditional with controlled modal tense."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
           "excerpt": "Although public transit subsidies widen access, but they strain municipal budgets, planners discuss about fares and emphasize on road widening. Life expectancy are rising in many countries, however old construction workers cannot do heavy job.",
           "weaknessSummary": "Contains a paired correlative double conjunction ('Although ..., but'), redundant verb-preposition valency calques ('discuss about', 'emphasize on'), a comma splice (', however'), subject-verb disagreement ('expectancy are'), and a missing countable article ('heavy job')."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Although raising the retirement age helps national pension budgets, it can create hardship for older manual workers. Therefore, governments should introduce flexible retirement options so physically demanding trades receive earlier support.",
+          "plateauNote": "Completely free of comma splices, double conjunctions, and valency slips (solid Band 7.0), yet stays within repetitive Subject-Verb-Object openings rather than blending participle clauses and inverted conditionals."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
@@ -19177,10 +21242,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Self-Correction Pivots, Alphanumeric Acoustics & Hyphen Word-Count Rules",
         "explanation": "Section 1 is an everyday two-speaker transactional dialogue (such as housing registration, clinic booking, or library membership) worth 10 of your 40 Listening marks—meaning dropping 3 careless Section 1 marks can push a Band 7.5 candidate down to Band 6.5. Examiners engineer three recurring traps: (1) Mid-Sentence Self-Corrections signaled by pivot markers ('actually', 'wait, no', 'sorry, make that', 'my mistake') followed by partner confirmation read-backs; (2) UK and Commonwealth Alphanumeric Conventions where zero is spoken as 'oh', repeated digits as 'double seven', and acoustically close consonants ('B' vs 'P', 'M' vs 'N', '15' vs '50') test careful ear-tracking; and (3) Strict Spelling & Word-Limit Mortality, where 'accomodation' or 'maintanance' scores zero marks and exceeding 'ONE WORD ONLY' scores zero even if the target noun is present. Crucially, under official IELTS Listening rules, hyphenated compounds such as 'check-in' or 'ground-floor' count as ONE single word.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Section 1 Listening sheet entry that forfeits marks due to early distractor commitment and word-cap slips.",
+          "violatedCriterion": "SPELLING_WORD_LIMIT",
+          "clauses": [
+            {
+              "id": "m5-l1-c1",
+              "text": "I hold a two-second mental buffer after hearing the first booking date so I catch \"sorry—make that 14 October\",",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Smart self-correction defense. Check the remaining sheet entries for spelling or word-limit mortality."
+            },
+            {
+              "id": "m5-l1-c2",
+              "text": "copy the echoed postcode GH4 8PN cleanly once the officer reads the corrected letters back,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate read-back verification. Inspect the final form entry below."
+            },
+            {
+              "id": "m5-l1-c3",
+              "text": "and write \"accomodation\" (one m) for Q3 plus \"the check-in\" on a ONE WORD ONLY blank.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Dropping one \"m\" in \"accommodation\" scores 0 under strict IELTS spelling, and adding \"the\" turns 1-word hyphenated \"check-in\" into 2 words (exceeding maxWords=1)."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Answer Sheet (Instant Bait Commit + Spelling & Limit Slips)",
           "excerpt": "Q1: 12 October | Q2: GH4 8BM | Q3: accomodation | Q6: the check-in",
           "weaknessSummary": "Locked onto the unrevised distractor date and postcode, dropped one 'm' in 'accommodation', and added an unnecessary article ('the check-in' = 2 words) on a ONE WORD ONLY prompt—losing 4 full marks from preventable habits."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I wait past obvious \"sorry—actually\" corrections on dates and postcodes, yet on fast dictation I occasionally drop a double letter in words like \"accommodation\" or carry an article onto a ONE WORD ONLY blank.",
+          "plateauNote": "Eliminates raw distractor traps (scoring ~30/40 = Band 7.0), yet forfeiting 2–3 marks to preventable spelling/article slips blocks Band 8.0–8.5 Listening."
         },
         "band8Specimen": {
           "label": "Band 8.0 Answer Sheet (Buffered Confirmation + Exact Spelling & Limit Audit)",
@@ -19516,10 +21610,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "North-Up Anchor Tracking, Spatial Prepositions & Former-Location Distractors",
         "explanation": "Section 2 features a single main speaker (often introduced by a brief host) giving a public orientation tour of a gallery, campus, park, or festival ground. Questions appear in strict spoken order! During the 35-second preview window, orient yourself in three seconds: (1) Find the Entrance arrow (bottom center = South); (2) Read every fixed printed landmark ('Reception Desk', 'Central Rotunda', 'Main Staircase', 'East Courtyard Garden') so they act as instant spoken signposts; and (3) Note which candidate letters (A–G) lie in corners versus inner alcoves. While listening, watch for two classic Section 2 traps: Former-Location Distractors ('We originally planned to place it in the southwest, but damp walls forced us to move it...') and MCQ Keyword Echoes (where a wrong option repeats a spoken noun while reversing the qualifier like 'free only for students' vs. 'all visitors').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the spatial-listening slip that mislabels a Section 2 North-Up Floor Plan.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m5-l2-c1",
+              "text": "During the 35-second preview, I locate the South Courtyard Main Doors, North compass arrow, and fixed landmarks,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Essential pre-audio spatial orientation before the briefing starts."
+            },
+            {
+              "id": "m5-l2-c2",
+              "text": "lock Zone D immediately upon hearing \"used to occupy the southwest bay\" before listening to the relocation clause,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Past-tense \"used to occupy\" is a classic former-location trap—the present-state location (\"center of the northern wall\", Zone B) lands in the second clause."
+            },
+            {
+              "id": "m5-l2-c3",
+              "text": "and if I ever miss one room, I release it instantly and re-anchor my eyes on the next fixed landmark.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Prevents domino cursor loss across remaining map items."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Listening Habit (Late Map Orientation + Former-Site Trap)",
           "excerpt": "Audio: 'The Ceramic Archive used to sit just west of Reception, but after renovation we moved it directly opposite the Main Entrance along the northern wall.' Band 6 Pick: Zone D (Southwest).",
           "weaknessSummary": "Committed to the first spoken spatial cue ('west of Reception') without filtering out the past-tense distractor verb 'used to sit' and the relocation cue 'moved it along the northern wall'."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I orient from the main entrance and catch most relocated rooms, though when a guide switches rapidly from left/right body directions to northeast/southwest compass terms I hesitate and risk missing the next label.",
+          "plateauNote": "Handles standard floor-plan directions accurately, yet hesitating between ego-centric (\"to your left\") and compass (\"northeastern corner\") shifts breaks single-play cursor flow."
         },
         "band8Specimen": {
           "label": "Band 8.0 Listening Habit (Live Landmark Cursor + Current-State Lock)",
@@ -19942,10 +22065,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Polite-Cushion Decoding, Paraphrase Mapping & Final Consensus Attribution",
         "explanation": "Section 3 places 2 to 4 speakers (typically two undergraduates and a faculty supervisor) inside an academic tutorial debating research design, case studies, or presentation sections. Two mechanisms separate Band 8.0 listeners from Band 6.0 candidates: (1) Paraphrase Decoding in Matching Boxes—if Option C reads 'needs a larger rural sample', the audio will NEVER say those exact words; instead, Dr. Farah will remark, 'Twelve interviews from one town will not capture regional diversity, so broaden your outreach across remote districts'; and (2) Consensus Tracking—when Liam proposes Option A, Mei counters with a polite cushion ('Fair point, except...'), and both settle on Option D, only Option D reflects their joint agreement.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Section 3 tutorial listening error caused by misreading a polite academic disagreement cushion.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m5-l3-c1",
+              "text": "I wait until all tutorial speakers finish negotiating a section before matching it to Options A–E,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Disciplined consensus tracking prevents premature proposal commits."
+            },
+            {
+              "id": "m5-l3-c2",
+              "text": "match \"Keep the section untouched\" because Dr. Farah opened with \"your draft struck me as lively\",",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Academic tutors routinely soften rejections with praise (\"lively, yet six profiles push us past the word cap\")—always wait for the pivot after \"yet/though\"."
+            },
+            {
+              "id": "m5-l3-c3",
+              "text": "and match the agreed decision to concise academic paraphrases rather than exact surface words.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "High-band paraphrase matching. Re-examine the polite cushion trap above."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Listening Trap (Surface Word Match on Rejected Proposal)",
           "excerpt": "Liam: 'Should we cut the tuition table?' Mei: 'Hmm, I thought about dropping it, though Dr. Farah noted it is our clearest evidence—let us keep it and simplify the headings.' Band 6 Pick: 'Remove entirely'.",
           "weaknessSummary": "Locked onto the surface phrase 'cut / dropping it' without tracking Mei's pivot ('though... let us keep it and simplify')."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I follow multi-speaker disagreements when a student says \"actually, let us drop that\", though subtle tutor hedges (\"fair point, although...\") still cause me to pick the student’s initial suggestion.",
+          "plateauNote": "Catches overt reversals cleanly, yet Section 3 Band 8.0 mastery demands recognizing understated academic cushions where praise precedes revision."
         },
         "band8Specimen": {
           "label": "Band 8.0 Listening Strategy (Paraphrased Final Decision Lock)",
@@ -20304,10 +22456,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Row-Header Anchoring, Experimental Adjustment Traps & Academic Spelling Audit",
         "explanation": "Section 3 research tables and flow-charts test how accurately you capture exact nouns, instruments, and revised procedures when students troubleshoot an experiment with their supervisor. Notice two patterns: (1) Experimental Revision Distractors—Student A reports what the team tried in Week 1 ('We used plastic mesh cages'), and the Supervisor or Student B adjusts the protocol ('Plastic tore in high tide, so switch to stainless steel frames'); and (2) High-Mortality Scientific Spelling—words like 'laboratory' (l-a-b-o-r-a-t-o-r-y, NOT 'labratory') and 'thermometer' (t-h-e-r-m-o-m-e-t-e-r) routinely appear in Section 3 and score zero if even one vowel is dropped. Always check that the exact word you write fits the table phrase grammatically without duplicating a word already printed next to the blank.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Section 3 research-table listening slip that loses marks on both distractors and spelling.",
+          "violatedCriterion": "SPELLING_WORD_LIMIT",
+          "clauses": [
+            {
+              "id": "m5-l4-c1",
+              "text": "I track row-header anchor words (Step 1, Step 2, Step 3) so my eyes stay synced with the protocol table,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong structural anchoring across multi-column research tables."
+            },
+            {
+              "id": "m5-l4-c2",
+              "text": "write \"nylon cords\" from the discarded pilot test and spell \"laboratory\" as \"labratory\" in Step 3,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Locking pilot-trial bait (\"nylon cords\" -> revised to \"hemp rope\") and dropping the unstressed \"o\" in \"laboratory\" forfeit two fully understood marks."
+            },
+            {
+              "id": "m5-l4-c3",
+              "text": "and convert \"every two weeks\" cleanly when the speaker confirms \"every fortnight\" as one word.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Accurate lexical recognition of high-frequency Commonwealth time vocabulary."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Table Entry (Week-1 Bait + Dropped Vowel Spelling)",
           "excerpt": "Row 2 Material: 'plastic mesh' (withdrawn) | Row 3 Facility: 'labratory' (missing 'o') | Row 4 Instrument: 'thermomiter' ('i' instead of 'e').",
           "weaknessSummary": "Recorded the discarded Week-1 material and forfeited two fully understood marks to classic vowel-drop spelling slips."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I filter out discarded pilot equipment and catch final method revisions reliably, yet fast academic dictation still causes occasional vowel-drop slips on words like \"thermometer\" or \"laboratory\".",
+          "plateauNote": "Strong conceptual comprehension in Section 3, yet unverified spelling on high-mortality scientific nouns separates Band 7.0 from Band 8.5."
         },
         "band8Specimen": {
           "label": "Band 8.0 Table Entry (Revised Protocol + Exact Scientific Spelling)",
@@ -20640,10 +22821,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Zero-Break Signpost Tracking, Paraphrase Stems & Grammatical-Fit Prediction",
         "explanation": "Section 4 is an uninterrupted academic lecture where the printed summary paraphrases the lecturer's surrounding sentence while requiring the EXACT spoken word(s) inside the blank. Three habits drive 9–10/10 Section 4 accuracy: (1) Word-Class & Inflection Prediction—inspect the word immediately before and after every blank ('improves overnight ___' -> uncountable/plural noun; 'reduces ___ stress' -> adjective/noun modifier; 'two main ___' -> plural noun ending in -s); (2) Signpost Radar—lecturers explicitly announce transitions ('Moving from causes to clinical outcomes...', 'Surprisingly, early assumptions proved mistaken...'); and (3) Dual-Line Eye Tracking—keep one eye on the current blank AND the next heading so if the lecturer speaks past Q2 unexpectedly, you snap immediately to Q3 without losing the rest of the lecture.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Section 4 continuous-lecture listening habit that causes missed gaps despite clear comprehension.",
+          "violatedCriterion": "RAW_ACCURACY",
+          "clauses": [
+            {
+              "id": "m5-l5-c1",
+              "text": "During the initial pre-read window, I tag each blank with its required word class and singular/plural cue,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "High-value grammatical prediction before uninterrupted Section 4 audio starts."
+            },
+            {
+              "id": "m5-l5-c2",
+              "text": "wait to hear the printed sentence wording \"dark roofs radiate stored\" verbatim before tuning in for the noun,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Section 4 lecturers paraphrase surrounding stems (\"absorb solar radiation... slowly release trapped heat\") while speaking the exact target word aloud."
+            },
+            {
+              "id": "m5-l5-c3",
+              "text": "and listen for structural signposts (\"turning now to\", \"first\", \"second\") to track lecture transitions without a break.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Essential continuous-lecture navigation. Re-check the verbatim-stem habit above."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Lecture Habit (Waiting for Verbatim Stem + Singular/Plural Slip)",
           "excerpt": "Printed: 'Asphalt streets release stored ___ after sunset.' Audio: 'Dark paving radiates accumulated heat back into bedrooms overnight.' Band 6 Result: Misses 'heat' while waiting to hear 'asphalt streets release'.",
           "weaknessSummary": "Listened for exact printed words ('asphalt streets release') instead of recognizing the paraphrase ('dark paving radiates accumulated') and locking the predicted uncountable noun ('heat')."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I track lecture signposts well and catch paraphrased stems on Questions 31–36, though fatigue during long un-tested explanation paragraphs near Questions 38–40 causes me to drop soft plural -s endings.",
+          "plateauNote": "Sustains comprehension through most of Section 4, yet Band 8.0+ endurance requires maintaining grammatical plural vigilance through 40-second un-tested lecture stretches."
         },
         "band8Specimen": {
           "label": "Band 8.0 Lecture Habit (Paraphrase Recognition + Exact Spoken Word)",
@@ -20967,10 +23177,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Drop-and-Snap Focus Recovery & The 3-Pass Band-8.0 Transfer Audit",
         "explanation": "On the official IELTS Listening curve, moving from 29/40 (Band 6.5) to 35/40 (Band 8.0) requires recovering just 6 preventable marks across 40 items! Master two capstone disciplines: (1) Drop-and-Snap Stamina—if you miss Q24, freeze zero seconds mourning it; snap your eyes directly onto Q25's anchor keyword so a 1-mark slip never turns into a 4-mark collapse; and (2) The 3-Pass Post-Audio Audit—Pass 1 checks every word limit (verifying hyphenated compounds like 'cross-platform' = 1 word and stripping accidental 'a/the'); Pass 2 reads each completed sentence silently to catch missing plural `-s` endings ('synchronized bus ___ allow...' -> plural 'schedules', 'daily ___ save...' -> plural 'commuters'); Pass 3 inspects high-mortality IELTS spelling traps letter-by-letter ('infrastructure', 'schedules', 'accommodation', 'maintenance', 'laboratory').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the post-audio habit that forfeits nearly an entire Band across a 40-item Listening paper.",
+          "violatedCriterion": "SPELLING_WORD_LIMIT",
+          "clauses": [
+            {
+              "id": "m5-l6-c1",
+              "text": "I scan every completion entry against printed word limits and verify hyphenated compounds count as 1 word,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Pass 1 word-cap sweep protects against instant zero-mark limit breaches."
+            },
+            {
+              "id": "m5-l6-c2",
+              "text": "check surrounding verb agreement (\"40,000 daily ___ rely\") to confirm plural -s on \"commuters\",",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Pass 2 grammatical fit audit catches soft spoken plurals reliably."
+            },
+            {
+              "id": "m5-l6-c3",
+              "text": "and submit immediately without inspecting high-mortality spelling on \"scedules\" and \"infastructure\".",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Skipping Pass 3 letter-by-letter spelling checks forfeits 3–4 completely understood answers (\"schedules\", \"infrastructure\") in the final two minutes."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.5 Transfer Sheet (Understanding Correct, 4 Preventable Audit Losses)",
           "excerpt": "Q1: scedule (dropped 'h' & plural 's') | Q2: infastructure (dropped first 'r') | Q5: a cross-platform (2 words on 1-word limit) | Q6: commuter (missing plural '-s' before 'rely').",
           "weaknessSummary": "The listener understood every spoken concept accurately yet forfeited 4 straight marks—nearly an entire IELTS Band—because they skipped a structured post-audio grammar and spelling sweep."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I check word limits after the recording finishes and fix obvious typos, though I rarely re-read full sentence frames to verify whether a plural verb mandates a final \"-s\" on an already-written noun.",
+          "plateauNote": "Catches gross word-count mistakes, yet skipping grammatical frame verification leaves subtle singular/plural losses uncorrected across Sections 3 and 4."
         },
         "band8Specimen": {
           "label": "Band 8.0 Audited Answer Sheet (Zero Preventable Losses)",
@@ -21322,10 +23561,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The 3-Sentence Part 1 Expansion Formula, Natural Collocations & Thought-Group Chunking",
         "explanation": "In IELTS Speaking Part 1, examiners evaluate how effortlessly you develop everyday answers without unnatural hesitation or scripted templates. Target roughly 25–45 words (12–20 seconds) per question using the 3-Sentence Arc: (1) Direct Conversational Anchor—answer straight away using natural conversational framing ('Actually, I tend to...', 'Mostly at home, although...'); (2) Specific Mechanism or Contrast—explain why with organic connectors ('because', 'whereas', 'especially when') rather than essay linkers like 'Furthermore'; and (3) Concrete Personal Micro-Snapshot—ground the claim in one brief real habit ('For instance, last week when I had two project deadlines...'). For Lexical Resource (LR), examiners reward idiomatic collocations that genuinely fit spoken English ('uninterrupted stretch', 'mental reset', 'juggling deadlines') and penalize forced, over-rehearsed clichés ('burn the midnight oil', 'every coin has two sides'). For Pronunciation (P), group words into meaningful thought-group chunks separated by brief natural pauses instead of pausing after every single word.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Speaking Part 1 response segment that caps Lexical Resource & Fluency at Band 6.0.",
+          "violatedCriterion": "LR",
+          "clauses": [
+            {
+              "id": "m6-l1-c1",
+              "text": "Honestly, I prefer tackling demanding assignments early in the morning,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Natural, relaxed Part 1 Direct Anchor without stiff essay phrasing."
+            },
+            {
+              "id": "m6-l1-c2",
+              "text": "because nowadays in this modern era every coin has two sides and students burn the midnight oil,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Stacking memorized coaching clichés (\"nowadays in this modern era\", \"every coin has two sides\", \"burn the midnight oil\") sounds rehearsed and caps LR at Band 6.0."
+            },
+            {
+              "id": "m6-l1-c3",
+              "text": "so last Tuesday I finished my entire lab draft before nine in one quiet stretch.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Crisp, natural personal micro-example grounding the answer authentically."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Part 1 Response (Clipped / Memorized Cliché)",
           "excerpt": "Yes, I prefer morning. Nowadays in this modern era, every coin has two sides and students burn the midnight oil, so morning is good for study.",
           "weaknessSummary": "Mixes a clipped opener with two heavily memorized essay clichés ('nowadays in this modern era', 'every coin has two sides', 'burn the midnight oil'), lacks a specific personal example, and sounds rehearsed rather than conversational."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I definitely prefer studying in the morning because my mind feels fresh and there are fewer distractions. In the evening I usually feel quite tired after classes, so I get much more work done before lunchtime.",
+          "plateauNote": "Natural, cliché-free, and smoothly extended to two clear sentences (solid Band 7.0), yet lacks a vivid concrete personal micro-example and richer natural collocations (\"uninterrupted stretch\", \"mentally drained\")."
         },
         "band8Specimen": {
           "label": "Band 8.0 Part 1 Response (Natural 3-Sentence Arc + Thought-Group Flow)",
@@ -21367,6 +23635,24 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "When you need deep focus, do you get more done at home or in a shared study space or workplace?",
           "How do you usually organize your schedule when several deadlines land in the same week?",
           "What do you like to do to unwind after a particularly exhausting day of classes or work?"
+        ],
+        "part1ModelResponses": [
+          {
+            "stressMarkedTranscript": "Honestly, | I tend to tackle my TOUGHEST work first thing in the morning. | My concentration stays much SHARPER before messages start piling up, | whereas by late evening | I usually feel mentally DRAINED. | Last Tuesday, for instance, | I drafted an entire analytical report before NINE | in one quiet, uninterrupted stretch.",
+            "cleanSpokenText": "Honestly, I tend to tackle my toughest work first thing in the morning. My concentration stays much sharper before messages start piling up, whereas by late evening I usually feel mentally drained. Last Tuesday, for instance, I drafted an entire analytical report before nine in one quiet, uninterrupted stretch."
+          },
+          {
+            "stressMarkedTranscript": "Mostly in a SHARED library, actually, | because seeing other people quietly focused | keeps me off my PHONE. | Whenever I revise alone in my bedroom, | a ten-minute tea break easily stretches into FORTY minutes, | so changing physical spaces helps me switch into work mode immediately.",
+            "cleanSpokenText": "Mostly in a shared library, actually, because seeing other people quietly focused keeps me off my phone. Whenever I revise alone in my bedroom, a ten-minute tea break easily stretches into forty minutes, so changing physical spaces helps me switch into work mode immediately."
+          },
+          {
+            "stressMarkedTranscript": "I usually map everything onto a single WEEKLY grid on Sunday evening | and rank tasks by deadline WEIGHT rather than ease. | Tackling the heaviest research section FIRST | stops minor errands from swallowing the whole afternoon, | and ticking off small daily milestones keeps stress manageable.",
+            "cleanSpokenText": "I usually map everything onto a single weekly grid on Sunday evening and rank tasks by deadline weight rather than ease. Tackling the heaviest research section first stops minor errands from swallowing the whole afternoon, and ticking off small daily milestones keeps stress manageable."
+          },
+          {
+            "stressMarkedTranscript": "After an exhausting day, | I try to step away from SCREENS completely | and take a brisk twenty-minute walk around our neighbourhood park. | Listening to a light history podcast while walking | acts as a mental RESET, | so I return home far calmer than if I had scrolled through social feeds.",
+            "cleanSpokenText": "After an exhausting day, I try to step away from screens completely and take a brisk twenty-minute walk around our neighbourhood park. Listening to a light history podcast while walking acts as a mental reset, so I return home far calmer than if I had scrolled through social feeds."
+          }
         ],
         "rubricFocusNotes": {
           "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
@@ -21509,10 +23795,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The 60-Second 4-Quadrant Keyword Notepad & Temporal Narrative Spine",
         "explanation": "Examiners do not grade you on reading the four cue-card bullets in rigid order—they treat the bullets as scaffolding to help you speak coherently for 1.5 to 2 full minutes. A Band 7.5+ speaker converts the 60-second preparation time into a Temporal Narrative Spine: Quadrant 1 (0–30s: Past Context & Expectation—past continuous + past perfect: 'Before I arrived, I had assumed...'); Quadrant 2 (30–70s: Vivid Turning-Point Episode—past simple + concrete sensory detail); Quadrant 3 (70–100s: Lasting Impact on Present Perspective—present perfect + present simple: 'Ever since that evening, I have paid closer attention to...'); and Quadrant 4 (100–120s: Future Spillover or Hypothetical Reflection—second conditional / future forms: 'If I ever get the chance to return, I would...'). This single architectural habit simultaneously cures early drying-up (FC) and forces wide, natural tense flexibility across four verb systems (GRA) without sounding rehearsed.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Part 2 Cue Card delivery habit that traps candidates at Band 6.0 in FC and GRA.",
+          "violatedCriterion": "FC",
+          "clauses": [
+            {
+              "id": "m6-l2-c1",
+              "text": "During the 60-second prep window, I jot 6–8 rapid trigger keywords across Past, Turning Point, Present, and Future,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Clean temporal-spine note-taking prevents reading from a script."
+            },
+            {
+              "id": "m6-l2-c2",
+              "text": "then rattle through all four bullets in repetitive past simple (\"I went, we saw, it was nice\") and stop at 55 seconds,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Treating the Cue Card like a 55-second checklist stalls Fluency & Coherence at Band 5.5–6.0 and restricts GRA to flat past-simple narration."
+            },
+            {
+              "id": "m6-l2-c3",
+              "text": "before closing with how the trip changed my habits ever since and what I would plan next time.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Present-perfect and conditional reflection naturally elevates GRA and sustains 100–120s length."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Part 2 Delivery (Checklist Rush + Early Stall)",
           "excerpt": "I want to talk about a trip to a historic town. It was in northern Pakistan two years ago. I went with my university friends in summer. We saw old houses and ate traditional food. It changed my perspective because local people were very hospitable and kind. Also the mountains were very nice. Yes, that is why I liked it very much.",
           "weaknessSummary": "Treats the prompt like a rapid factual checklist using repetitive simple past sentences ('was', 'went', 'saw', 'were'), stalls well before the 90-second mark, and misses the opportunity to show past-perfect, present-perfect, or conditional grammar."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Two years ago I visited Hunza with my university friends during summer break. We explored old wooden houses and met a local carpenter who explained his family’s carving tradition. It made me appreciate local culture much more, and now I always look for authentic experiences when travelling.",
+          "plateauNote": "Clear narrative arc sustaining solid length with accurate grammar, yet stays mostly in simple past and general phrasing (\"appreciate local culture\") without vivid sensory detail or past-perfect/conditional depth."
         },
         "band8Specimen": {
           "label": "Band 8.0 Part 2 Delivery (Temporal Spine + Multi-Tense Architecture)",
@@ -21560,7 +23875,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "Q2 Turning Point (30–70s): Unexpected rainstorm led to a candid tea conversation with a third-generation ceramic artisan about preserving local heritage.",
             "Q3 Present Impact (70–100s): Ever since returning, have prioritized community-run guesthouses and slower cultural immersion over checklist sightseeing.",
             "Q4 Future Reflection (100–120s): If given the chance to visit another historic region, would plan fewer stops and spend time learning a local craft."
-          ]
+          ],
+          "band8SpokenModel": {
+            "stressMarkedTranscript": "One cross-cultural journey | that genuinely reshaped how I think about TRAVEL | took place two autumns ago | in a centuries-old hillside town in HUNZA. | Prior to that trip, | I had always treated holidays as a RACE to tick off famous viewpoints, | so I arrived with two university classmates | carrying a tightly packed itinerary. | Everything shifted on our SECOND evening, | when a sudden mountain downpour pushed us under the awning | of a small family woodcarving workshop. | Rather than trying to sell SOUVENIRS, | the elder artisan invited us inside for green tea | and demonstrated how three generations of carvers | season local walnut timber slowly | and adapt classical geometric motifs for modern timber homes. | Watching that patient craftsmanship | completely slowed down my PACE of travel. | Ever since returning home, | I have consciously chosen locally owned guesthouses | over standardized chain hotels, | and if I ever organize an educational exchange abroad, | I would build an entire week | around hands-on community apprenticeships rather than rushed bus tours.",
+            "cleanSpokenText": "One cross-cultural journey that genuinely reshaped how I think about travel took place two autumns ago in a centuries-old hillside town in Hunza. Prior to that trip, I had always treated holidays as a race to tick off famous viewpoints, so I arrived with two university classmates carrying a tightly packed itinerary. Everything shifted on our second evening, when a sudden mountain downpour pushed us under the awning of a small family woodcarving workshop. Rather than trying to sell souvenirs, the elder artisan invited us inside for green tea and demonstrated how three generations of carvers season local walnut timber slowly and adapt classical geometric motifs for modern timber homes. Watching that patient craftsmanship completely slowed down my pace of travel. Ever since returning home, I have consciously chosen locally owned guesthouses over standardized chain hotels, and if I ever organize an educational exchange abroad, I would build an entire week around hands-on community apprenticeships rather than rushed bus tours."
+          }
         },
         "rubricFocusNotes": {
           "FC": "Sustain an uninterrupted, cohesive narrative for 100–120 seconds (roughly 170–240 words) using clear temporal signposts ('Prior to...', 'What shifted everything was...', 'Ever since...').",
@@ -21705,10 +24024,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Precision Descriptive Collocations, Paraphrase Agility & Invisible Self-Repair",
         "explanation": "Official IELTS Band 7.0–8.0 descriptors explicitly distinguish between content-related pausing (brief natural thinking pauses) and language-related hesitation (stopping dead while hunting for grammar or vocabulary). In Part 2 topics about arts, exhibitions, or heritage landmarks, upgrading three layers elevates both LR and FC simultaneously: (1) Replace blanket intensifiers ('very old', 'very nice', 'very big') with exact adjective-noun collocations ('centuries-old courtyard', 'meticulously restored woodwork', 'soaring vaulted ceiling', 'tangible link to the past'); (2) Describe ONE visual or auditory micro-detail deeply instead of rattling off vague praise; and (3) Master graceful self-repair frames ('or rather...', 'well, more accurately...', 'I am searching for the exact architectural term, essentially a shaded inner colonnade')—notice how the Band 8.0 rubric explicitly rewards skillful circumlocution when a specialized noun escapes you!",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Part 2 speaking moment that breaks Fluency & Coherence through language-search dead air.",
+          "violatedCriterion": "FC",
+          "clauses": [
+            {
+              "id": "m6-l3-c1",
+              "text": "What struck me immediately inside the Wazir Khan courtyard was the intricate glazed tilework glowing in late sun,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Vivid Band 8.0 sensory collocation (\"intricate glazed tilework\") avoiding \"very nice\"."
+            },
+            {
+              "id": "m6-l3-c2",
+              "text": "and above the hall there was a... uhh... sorry, I forgot the English word for that very big round roof thing,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Stopping dead to apologize for a missing noun signals language-related hesitation—Band 8.0 speakers paraphrase smoothly by appearance/function (\"a vaulted dome lined with floral mosaics\")."
+            },
+            {
+              "id": "m6-l3-c3",
+              "text": "which anchors collective memory far better than standardized commercial malls.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong closing contrast lifting lexical precision."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Delivery (Generic Adjectives + Disrupted Hesitation)",
           "excerpt": "I visited a very old museum in Lahore. It has very nice paintings and very old statues. In the middle there was a—uhh, sorry, I forgot the English word—big round thing on top of the roof. It was very famous and very interesting for visitors, so I think the government should give it more money.",
           "weaknessSummary": "Overuses 'very + basic adjective' five times, breaks fluency with an apologetic dead stop ('uhh, sorry, I forgot the English word'), and leaves the listener with zero concrete mental imagery."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I visited the historic Wazir Khan Mosque in Lahore last winter, and I was impressed by the colorful painted walls and traditional artwork inside. A guide showed us how experts repair damaged plaster carefully so future generations can still admire the heritage.",
+          "plateauNote": "Maintains smooth flow with zero dead-air apologies (Band 7.0), yet leans on familiar adjectives (\"colorful\", \"traditional\") rather than domain-specific collocations (\"mineral pigments\", \"painstaking craft\")."
         },
         "band8Specimen": {
           "label": "Band 8.0 Delivery (Vivid Collocations + Seamless Circumlocution)",
@@ -21760,7 +24108,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "Q2 Vivid Craft Detail (30–70s): Meticulously restored cedar screens, hand-ground mineral inks, live master calligrapher demonstrating reed-pen strokes.",
             "Q3 Smooth Paraphrase & Reflection (70–100s): Unlike disposable digital trends, functions as a living archive linking craftspeople across generations.",
             "Q4 Preservation Argument (100–120s): If public councils sustain modest conservation grants and school visits, younger citizens will inherit tangible cultural identity."
-          ]
+          ],
+          "band8SpokenModel": {
+            "stressMarkedTranscript": "A historic space | that I firmly believe deserves long-term public PRESERVATION | is the restored Wazir Khan courtyard and heritage gallery | inside Lahore’s Walled City. | I visited last DECEMBER | during a university architectural walk | led by a local conservation specialist. | What immediately catches your eye | the moment you step beneath the entrance arch | is the intricate glazed TILEWORK | —essentially hand-cut mosaic panels arranged in delicate floral geometry | that still glow in late-afternoon sunlight. | Even more memorable than the facade | was watching restoration artisans grind natural mineral pigments by hand | to repair weather-damaged lime plaster | without erasing the original seventeenth-century brushstrokes. | Seeing that painstaking craft up close | turned textbook history into a LIVING archive. | Unlike modern glass shopping complexes | that look virtually identical in every metropolis, | spaces like this anchor collective memory | and remind younger citizens | that sustainable, climate-adapted architecture has deep local roots worth protecting for future generations.",
+            "cleanSpokenText": "A historic space that I firmly believe deserves long-term public preservation is the restored Wazir Khan courtyard and heritage gallery inside Lahore’s Walled City. I visited last December during a university architectural walk led by a local conservation specialist. What immediately catches your eye the moment you step beneath the entrance arch is the intricate glazed tilework, essentially hand-cut mosaic panels arranged in delicate floral geometry that still glow in late-afternoon sunlight. Even more memorable than the facade was watching restoration artisans grind natural mineral pigments by hand to repair weather-damaged lime plaster without erasing the original seventeenth-century brushstrokes. Seeing that painstaking craft up close turned textbook history into a living archive. Unlike modern glass shopping complexes that look virtually identical in every metropolis, spaces like this anchor collective memory and remind younger citizens that sustainable, climate-adapted architecture has deep local roots worth protecting for future generations."
+          }
         },
         "rubricFocusNotes": {
           "FC": "Maintain steady 110–120 second momentum; handle any brief lexical refinement with smooth transitions ('or rather...', 'to put it more precisely...') rather than dead pauses.",
@@ -21905,10 +24257,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "The Part 3 Societal Zoom-Out, Hedged Causality & Public Evidence Chain",
         "explanation": "Part 3 is where IELTS examiners test whether you can sustain abstract, analytical discussion across unfamiliar policy domains such as justice, rehabilitation, youth civic education, and digital regulation. Three linguistic shifts separate Band 7.5–8.5 from Band 6.0: (1) Impersonal & Institutional Framing—replace 'I think people should...' with 'Broadly speaking, justice systems tend to be more effective when...', 'From a preventative standpoint...'; (2) Causal-Mechanism Chains—go one layer deeper than a bare opinion by spelling out WHY an outcome happens ('When non-violent young offenders receive accredited trade training rather than isolated detention, they exit with employable skills, which markedly lowers recidivism rates'); and (3) Public Micro-Illustration—ground abstract reasoning in a concrete societal phenomenon ('For instance, restorative community-service boards in several cities require offenders to repair public spaces while completing mentorship'). Target roughly 45–75 words per Part 3 turn so every answer feels substantial, reasoned, and unhurried.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Part 3 response segment that drops analytical register back to Band 6.0 personal anecdote.",
+          "violatedCriterion": "FC",
+          "clauses": [
+            {
+              "id": "m6-l4-c1",
+              "text": "Broadly speaking, short custodial terms rarely resolve the underlying economic drivers of minor non-violent offenses,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Strong societal zoom-out with hedged analytical framing (\"Broadly speaking\", \"rarely\")."
+            },
+            {
+              "id": "m6-l4-c2",
+              "text": "but in my street someone stole a motorbike once, so every single criminal everywhere must get long prison sentences forever,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Collapsing an abstract Part 3 policy question into a single street anecdote plus unhedged absolutes (\"every single criminal\", \"forever\") stalls FC and TR/LR nuance."
+            },
+            {
+              "id": "m6-l4-c3",
+              "text": "whereas accredited trade apprenticeships give first-time offenders a viable lawful livelihood.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Crisp contrastive cause-effect mechanism illustrating Band 8.0 Part 3 reasoning."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Part 3 Answer (Personal Anecdote + Sweeping Absolute)",
           "excerpt": "I think prison is always the best punishment for every crime because people are scared of jail. In my street someone stole a motorbike once and police caught him, so everyone must get very long sentences to stop crime completely.",
           "weaknessSummary": "Falls back on a single street anecdote instead of societal analysis, uses unhedged absolutes ('always', 'every crime', 'stop crime completely'), and ignores causal distinctions between minor first-time offenses and serious violent crime."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Generally, I think community rehabilitation works well for minor offenses because short prison stays often make it harder for people to find jobs afterward. However, serious crimes still require strict prison sentences to keep the public safe.",
+          "plateauNote": "Zooms out appropriately to society and distinguishes minor vs. serious crime (Band 7.0), yet lacks a concrete institutional mechanism explaining how accountability and vocational credentials curb reoffending."
         },
         "band8Specimen": {
           "label": "Band 8.0 Part 3 Answer (Societal Zoom-Out + Causal Chain + Public Example)",
@@ -21949,22 +24330,38 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "question": "Why do you think some justice systems are shifting away from short prison sentences toward community-based rehabilitation for non-violent offenses?",
             "examinerPushbackProbe": "Critics argue that community service feels too lenient to victims of crime. How would you respond to that concern?",
-            "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment."
+            "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Broadly speaking, | brief custodial sentences rarely address the economic DRIVERS of minor non-violent offending. | While victims clearly deserve visible ACCOUNTABILITY, | locking up first-time offenders for a few months often severs lawful employment | and deepens social isolation. | Pairing community restitution with accredited vocational TRAINING | gives people a realistic stake in lawful work, | which tends to curb repeat offending over time.",
+              "cleanSpokenText": "Broadly speaking, brief custodial sentences rarely address the economic drivers of minor non-violent offending. While victims clearly deserve visible accountability, locking up first-time offenders for a few months often severs lawful employment and deepens social isolation. Pairing community restitution with accredited vocational training gives people a realistic stake in lawful work, which tends to curb repeat offending over time."
+            }
           },
           {
             "question": "To what extent can early education and youth community programs prevent crime more effectively than stricter policing alone?",
             "examinerPushbackProbe": "Even well-funded cities with strong schools still experience crime—doesn't that prove policing matters more?",
-            "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses."
+            "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "I see prevention and policing | as COMPLEMENTARY layers rather than rivals. | Visible policing manages IMMEDIATE public safety once trouble breaks out, | whereas after-school mentoring, community sports access, | and clear technical job pathways | narrow the pipeline of future offenses years earlier. | Relying on enforcement ALONE | treats symptoms while leaving neighbourhood opportunity gaps untouched.",
+              "cleanSpokenText": "I see prevention and policing as complementary layers rather than rivals. Visible policing manages immediate public safety once trouble breaks out, whereas after-school mentoring, community sports access, and clear technical job pathways narrow the pipeline of future offenses years earlier. Relying on enforcement alone treats symptoms while leaving neighbourhood opportunity gaps untouched."
+            }
           },
           {
             "question": "How has the growth of digital commerce and social platforms changed the kinds of laws governments need to enforce today?",
             "examinerPushbackProbe": "Since online fraud often crosses national borders, can national legal systems ever keep pace with technology?",
-            "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms."
+            "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Digital commerce has dramatically widened the GAP | between how quickly financial scams evolve | and how slowly traditional statutes are drafted. | Because fraudulent networks operate across national BORDERS, | domestic police forces cannot tackle them in isolation. | Governments increasingly need cross-border data-sharing treaties | alongside mandatory platform-level seller verification | so deceptive accounts are blocked before consumers lose savings.",
+              "cleanSpokenText": "Digital commerce has dramatically widened the gap between how quickly financial scams evolve and how slowly traditional statutes are drafted. Because fraudulent networks operate across national borders, domestic police forces cannot tackle them in isolation. Governments increasingly need cross-border data-sharing treaties alongside mandatory platform-level seller verification so deceptive accounts are blocked before consumers lose savings."
+            }
           },
           {
             "question": "Should major corporations face steeper financial penalties or mandatory public oversight when they breach environmental or consumer-protection laws?",
             "examinerPushbackProbe": "What if harsh penalties discourage businesses from investing and creating local jobs?",
-            "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors."
+            "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Transparent, predictable compliance STANDARDS | matter even more than dramatic one-off fines. | When large firms treat modest penalties as a routine operating expense, | mandatory public safety audits and binding remediation timelines | prove far more effective. | Interestingly, consistent enforcement also protects ETHICAL companies | from being undercut by reckless competitors who cut environmental corners.",
+              "cleanSpokenText": "Transparent, predictable compliance standards matter even more than dramatic one-off fines. When large firms treat modest penalties as a routine operating expense, mandatory public safety audits and binding remediation timelines prove far more effective. Interestingly, consistent enforcement also protects ethical companies from being undercut by reckless competitors who cut environmental corners."
+            }
           }
         ],
         "rubricFocusNotes": {
@@ -22110,10 +24507,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Concede-and-Pivot Pushback Mastery, Natural Time-Buyers & Speculative Hedging",
         "explanation": "High-scoring Part 3 candidates handle tough devil's-advocate questions and future predictions using three crisp conversational tools: (1) Authentic Time-Buyers (NEVER repeat 'That is a very interesting question' on every turn—rotate natural frames like 'Off the top of my head, I would say...', 'Looking at it from a consumer angle...', 'That is a fair objection, actually...'); (2) The Concede-and-Pivot Structure—validate the examiner's angle in one concise clause before re-anchoring your reasoning ('Admittedly, independent creators rely heavily on brand sponsorships to stay afloat; however, transparent disclosure labels protect audience trust without shutting down that revenue stream'); and (3) Graded Future Speculation—replace flat 'In the future, newspapers will disappear' with layered probability and conditional grammar ('Over the next decade, print circulation is likely to contract further, whereas subscription-funded investigative outlets could actually carve out a resilient niche, provided they maintain editorial independence').",
+        "clauseTapNoticing": {
+          "instruction": "Tap the Part 3 pushback reaction that signals collapse under examiner challenge.",
+          "violatedCriterion": "FC",
+          "clauses": [
+            {
+              "id": "m6-l5-c1",
+              "text": "That is a realistic concern, since independent creators genuinely rely on sponsorships to sustain free tutorials.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Poised, genuine concession acknowledging the examiner’s probe calmly."
+            },
+            {
+              "id": "m6-l5-c2",
+              "text": "Uhh, that is a very interesting question... maybe you are right, so we should cancel all rules and social media will completely kill journalism.",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Opening with a stock stalling filler, abandoning your stance instantly under light pushback, and making an unhedged \"will completely kill\" claim caps FC and GRA."
+            },
+            {
+              "id": "m6-l5-c3",
+              "text": "Looking ahead a decade, audiences are likely to reward creators who label paid endorsements transparently.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Controlled Band 8.0 epistemic hedging (\"are likely to\") paired with a clear market mechanism."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Pushback Response (Abrupt Collapse + Flat Prediction)",
           "excerpt": "Uhh, that is a very interesting question... yes, maybe small creators will lose money, so maybe we should not regulate advertising. In the future, social media will completely replace all journalism and nobody will read news.",
           "weaknessSummary": "Uses a stock filler opener, abandons the previous stance immediately under light pushback, and relies on blunt, unhedged 'will' predictions with zero conditional nuance."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "I understand why small creators worry about losing sponsorships, yet labelling advertisements clearly does not ban sponsorships—it simply lets viewers decide for themselves. Over time, honest creators will probably keep more followers.",
+          "plateauNote": "Holds stance calmly under examiner pushback with polite concession (Band 7.0), yet relies on basic hedging (\"probably\") and general phrasing rather than richer conditional speculation (\"provided they establish transparent standards\")."
         },
         "band8Specimen": {
           "label": "Band 8.0 Pushback Response (Calm Concede-and-Pivot + Graded Speculation)",
@@ -22154,22 +24580,38 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "question": "Why do many audiences today say they trust traditional news outlets less than previous generations did?",
             "examinerPushbackProbe": "Yet people still share headlines on social media without checking the source—does that mean audiences care more about speed than accuracy?",
-            "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust."
+            "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Part of the erosion stems from shrinking newsroom VERIFICATION budgets | as advertising revenue migrated to digital platforms. | When traditional outlets chase viral clicks | and blur factual reporting with heated commentary, | audiences understandably grow sceptical. | Rebuilding baseline public trust | requires separating straight news clearly from opinion | and publishing transparent corrections whenever errors slip through.",
+              "cleanSpokenText": "Part of the erosion stems from shrinking newsroom verification budgets as advertising revenue migrated to digital platforms. When traditional outlets chase viral clicks and blur factual reporting with heated commentary, audiences understandably grow sceptical. Rebuilding baseline public trust requires separating straight news clearly from opinion and publishing transparent corrections whenever errors slip through."
+            }
           },
           {
             "question": "Should governments restrict algorithmically targeted advertising aimed at children and teenagers?",
             "examinerPushbackProbe": "Parents already have device controls—why should regulators step in instead of leaving it to families?",
-            "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards."
+            "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Admittedly, attentive PARENTAL guidance remains an essential first safeguard. | Still, opaque behavioural profiling algorithms | operate invisibly behind the screen, | making it virtually impossible for busy parents to audit every feed manually. | Enforcing platform-level age defaults | that disable behavioural tracking for minors | offers a far fairer structural boundary.",
+              "cleanSpokenText": "Admittedly, attentive parental guidance remains an essential first safeguard. Still, opaque behavioural profiling algorithms operate invisibly behind the screen, making it virtually impossible for busy parents to audit every feed manually. Enforcing platform-level age defaults that disable behavioural tracking for minors offers a far fairer structural boundary."
+            }
           },
           {
             "question": "How might generative media and synthetic video reshape the way citizens verify news over the next ten years?",
             "examinerPushbackProbe": "Could synthetic media become so realistic that verification tools stop working altogether?",
-            "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism."
+            "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Over the next decade, | synthetic video is LIKELY to raise everyday audience scepticism | toward unverified viral clips. | Provided newsrooms and camera makers adopt open cryptographic PROVENANCE standards, | reputable outlets could actually see renewed demand | for accountable, source-checked journalism | precisely because unverified feeds become harder to trust at face value.",
+              "cleanSpokenText": "Over the next decade, synthetic video is likely to raise everyday audience scepticism toward unverified viral clips. Provided newsrooms and camera makers adopt open cryptographic provenance standards, reputable outlets could actually see renewed demand for accountable, source-checked journalism precisely because unverified feeds become harder to trust at face value."
+            }
           },
           {
             "question": "Do influencers have the same ethical responsibility as trained journalists when recommending health or financial products?",
             "examinerPushbackProbe": "Audiences know influencers are entertainers, not doctors or bankers—isn't the responsibility ultimately on the buyer?",
-            "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified."
+            "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "While adult viewers certainly bear some critical responsibility, | influencers with millions of followers wield massive ASYMMETRIC reach. | Because followers build warm personal trust in a creator’s daily lifestyle, | unverified health or investment promotions can inflict real financial and medical harm. | Requiring clear sponsorship disclosure | and basic factual substantiation | is a proportionate ethical baseline.",
+              "cleanSpokenText": "While adult viewers certainly bear some critical responsibility, influencers with millions of followers wield massive asymmetric reach. Because followers build warm personal trust in a creator’s daily lifestyle, unverified health or investment promotions can inflict real financial and medical harm. Requiring clear sponsorship disclosure and basic factual substantiation is a proportionate ethical baseline."
+            }
           }
         ],
         "rubricFocusNotes": {
@@ -22317,10 +24759,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       "coreConcept": {
         "principleTitle": "Thought-Group Chunking, Nuclear Stress, Intonation Contour & 3-Part Stamina",
         "explanation": "Pronunciation (P) accounts for a full 25% of your IELTS Speaking score, yet many Band 6.5 candidates ignore it because they mistakenly equate pronunciation with regional accent. Official Band 8.0 Pronunciation rewards four concrete features you can train immediately: (1) Thought-Group Chunking—pause briefly ONLY between complete meaning units ('In multi-generational households / older relatives often anchor childcare / while younger adults handle daily logistics'); (2) Nuclear & Contrastive Stress—lift pitch and duration slightly on the key contrast word ('It is not just LONGEVITY that matters, / it is HEALTHY independence'); (3) Natural Connected Speech & Weak Forms—allow function words ('can', 'to', 'and', 'for') to flow smoothly between stressed beats rather than chopping every word apart; and (4) Register Transition Stamina—shift smoothly from relaxed 3-sentence Part 1 warmth -> vivid 120-second Part 2 narrative -> analytical, hedged Part 3 pushback across the full 11–14 minute session.",
+        "clauseTapNoticing": {
+          "instruction": "Tap the spoken-delivery pattern that flattens Pronunciation (P) at Band 6.0.",
+          "violatedCriterion": "P",
+          "clauses": [
+            {
+              "id": "m6-l6-c1",
+              "text": "Grouping phrases into calm thought chunks with brief breath pauses at natural clause boundaries,",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Core hallmark of Band 7.5–8.5 stress-timed English prosody."
+            },
+            {
+              "id": "m6-l6-c2",
+              "text": "hitting every function word (\"in\", \"the\", \"that\", \"to\", \"of\") with equal heavy volume and zero pitch contrast,",
+              "isCeilingSlip": true,
+              "diagnosticFeedback": "Exact ceiling slip! Syllable-timed monotone stress forces the examiner to work harder to locate contrasting meaning—keep grammar glue words light and stress key content words."
+            },
+            {
+              "id": "m6-l6-c3",
+              "text": "and highlighting contrasting meaning anchors (\"SHORT-term cost\" versus \"LONG-term value\") with natural pitch movement.",
+              "isCeilingSlip": false,
+              "diagnosticFeedback": "Exemplary contrastive nuclear stress supporting effortless Band 8.0+ intelligibility."
+            }
+          ]
+        },
         "band6Specimen": {
           "label": "Band 6.0 Rhythm & Delivery (Choppy Word-by-Word Monotone)",
           "excerpt": "I / think / that / in / the / fu-ture / old / peo-ple / will / work / long-er / be-cause / life / is / ver-y / ex-pen-sive / and / gov-ern-ments / do / not / have / e-nough / mon-ey.",
           "weaknessSummary": "Gives equal heavy weight to every syllable and function word, lacks thought-group phrasing or pitch contrast, and flattens analytical emphasis so the listener must work harder to track key ideas."
+        },
+        "band7CeilingSpecimen": {
+          "label": "Band 7.0 Plateau Specimen",
+          "excerpt": "Looking ahead, phased retirement is likely to become more common because older staff can shift into part-time mentoring roles, which helps pension budgets and keeps experienced professionals active.",
+          "plateauNote": "Clear individual sounds and intelligible rhythm (Band 7.0 Pronunciation), yet delivered with even intonation across clauses instead of deliberate thought-group pausing and nuclear pitch contrast on key distinctions."
         },
         "band8Specimen": {
           "label": "Band 8.0 Rhythm & Delivery (Chunked Thought Groups + Contrastive Nuclear Stress)",
@@ -22367,6 +24838,24 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "Do you think neighborhoods in your hometown are welcoming places for older residents to walk and socialize?",
           "What is one everyday habit or piece of advice you picked up from an older family member?"
         ],
+        "part1ModelResponses": [
+          {
+            "stressMarkedTranscript": "Most of my immediate family still lives within TWENTY minutes of one another | in the same city, | although two of my cousins recently relocated abroad for engineering work. | Having grandparents just down the road | makes casual weekend drop-ins effortless | rather than turning every visit into a formal trip.",
+            "cleanSpokenText": "Most of my immediate family still lives within twenty minutes of one another in the same city, although two of my cousins recently relocated abroad for engineering work. Having grandparents just down the road makes casual weekend drop-ins effortless rather than turning every visit into a formal trip."
+          },
+          {
+            "stressMarkedTranscript": "At least TWICE a week, usually on Friday evenings | and Sunday afternoons after lunch. | Sitting over tea with my grandfather | slows down the pace of a busy academic week, | and his stories about how our neighbourhood evolved over fifty years | always give me fresh perspective.",
+            "cleanSpokenText": "At least twice a week, usually on Friday evenings and Sunday afternoons after lunch. Sitting over tea with my grandfather slows down the pace of a busy academic week, and his stories about how our neighbourhood evolved over fifty years always give me fresh perspective."
+          },
+          {
+            "stressMarkedTranscript": "Only PARTIALLY, to be honest. | Our local parks have lovely shaded benches where older residents chat every morning, | whereas cracked pavements and fast motorbike traffic | make crossing main avenues unnecessarily stressful. | Adding continuous level footpaths | would make daily walks far more welcoming for seniors.",
+            "cleanSpokenText": "Only partially, to be honest. Our local parks have lovely shaded benches where older residents chat every morning, whereas cracked pavements and fast motorbike traffic make crossing main avenues unnecessarily stressful. Adding continuous level footpaths would make daily walks far more welcoming for seniors."
+          },
+          {
+            "stressMarkedTranscript": "My grandmother taught me never to send an ANGRY reply on the same evening | —instead, sleep on it and re-read it calmly at breakfast. | That simple twenty-four-hour rule | has saved me from countless avoidable misunderstandings | both in group projects and with close friends.",
+            "cleanSpokenText": "My grandmother taught me never to send an angry reply on the same evening; instead, sleep on it and re-read it calmly at breakfast. That simple twenty-four-hour rule has saved me from countless avoidable misunderstandings both in group projects and with close friends."
+          }
+        ],
         "cueCard": {
           "topicPrompt": "Describe a practical skill, craft, or life lesson you learned from an older relative, teacher, or community mentor.",
           "bulletPrompts": [
@@ -22382,23 +24871,39 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "Q2 Demonstration Scene (30–70s): Never rushed; walked step-by-step through diagnosing the root problem instead of replacing parts impulsively.",
             "Q3 Present Value (70–100s): Ever since, have applied that calm troubleshooting mindset to academic projects and stressful deadlines.",
             "Q4 Future Legacy (100–120s): Hope to pass on both the practical craft and that patient mentorship style to younger siblings or trainees."
-          ]
+          ],
+          "band8SpokenModel": {
+            "stressMarkedTranscript": "A practical skill that has stayed with me for YEARS | is basic household electrical troubleshooting and safe tool repair, | which my maternal UNCLE taught me when I was sixteen. | He had worked as a substation technician for three decades, | and before that summer I used to throw away any desk lamp or fan | the moment a switch stopped clicking. | One Saturday afternoon, | rather than fixing my broken study lamp HIMSELF, | he laid out a voltage tester, wire strippers, and a simple circuit diagram on the courtyard table. | First, he walked me through non-negotiable SAFETY checks | —disconnecting power and testing continuity before touching a single terminal. | Then he guided my hands step by step | while I replaced the frayed cord and tightened the brass contacts. | Hearing that lamp switch back on | gave me an unexpected surge of self-reliance. | Ever since that afternoon, | I inspect everyday appliances with calm curiosity instead of panic, | and if I ever mentor younger students, | I will copy his exact patience: explaining the underlying principle before handing over the tools.",
+            "cleanSpokenText": "A practical skill that has stayed with me for years is basic household electrical troubleshooting and safe tool repair, which my maternal uncle taught me when I was sixteen. He had worked as a substation technician for three decades, and before that summer I used to throw away any desk lamp or fan the moment a switch stopped clicking. One Saturday afternoon, rather than fixing my broken study lamp himself, he laid out a voltage tester, wire strippers, and a simple circuit diagram on the courtyard table. First, he walked me through non-negotiable safety checks, disconnecting power and testing continuity before touching a single terminal. Then he guided my hands step by step while I replaced the frayed cord and tightened the brass contacts. Hearing that lamp switch back on gave me an unexpected surge of self-reliance. Ever since that afternoon, I inspect everyday appliances with calm curiosity instead of panic, and if I ever mentor younger students, I will copy his exact patience: explaining the underlying principle before handing over the tools."
+          }
         },
         "part3FollowUps": [
           {
             "question": "As life expectancy rises in many societies, how should workplaces adapt to support experienced older employees who wish to remain active?",
             "examinerPushbackProbe": "Some employers worry that keeping older staff longer blocks promotion opportunities for younger graduates—is that a fair objection?",
-            "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts."
+            "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Admittedly, rigid corporate HIERARCHIES | can bottleneck promotions if senior posts never rotate. | However, shifting experienced employees into PHASED part-time mentoring or advisory tracks | solves both challenges simultaneously: | younger cohorts move into operational leadership | while organizations retain decades of institutional judgement and lower pension strain.",
+              "cleanSpokenText": "Admittedly, rigid corporate hierarchies can bottleneck promotions if senior posts never rotate. However, shifting experienced employees into phased part-time mentoring or advisory tracks solves both challenges simultaneously: younger cohorts move into operational leadership while organizations retain decades of institutional judgement and lower pension strain."
+            }
           },
           {
             "question": "How has urban migration changed the way families care for aging parents compared with fifty years ago?",
             "examinerPushbackProbe": "Should elder care be primarily a family obligation, or should municipal governments fund professional community care centers?",
-            "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout."
+            "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Rapid urban migration has made multi-generational living far LESS automatic | than it was fifty years ago, | when extended families shared a single compound. | Rather than viewing elder care as an either-or choice | between family devotion and public services, | cities need a shared PARTNERSHIP | pairing regular family visits with subsidized daytime community hubs and accessible clinics.",
+              "cleanSpokenText": "Rapid urban migration has made multi-generational living far less automatic than it was fifty years ago, when extended families shared a single compound. Rather than viewing elder care as an either-or choice between family devotion and public services, cities need a shared partnership pairing regular family visits with subsidized daytime community hubs and accessible clinics."
+            }
           },
           {
             "question": "In what ways can cities redesign housing and public transport so they serve both young families and older residents equally well?",
             "examinerPushbackProbe": "Accessible redesigns cost substantial public money—how would you persuade taxpayers to prioritize them over faster highways?",
-            "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs."
+            "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs.",
+            "band8SpokenModel": {
+              "stressMarkedTranscript": "Universal DESIGN is the smartest municipal investment | because features built for older residents benefit everyone at once. | Step-free bus boarding, shaded public benches, | and mixed-generation neighbourhood plazas | simultaneously help parents pushing strollers, daily commuters, and seniors | —while keeping older citizens socially connected and reducing avoidable healthcare costs.",
+              "cleanSpokenText": "Universal design is the smartest municipal investment because features built for older residents benefit everyone at once. Step-free bus boarding, shaded public benches, and mixed-generation neighbourhood plazas simultaneously help parents pushing strollers, daily commuters, and seniors, while keeping older citizens socially connected and reducing avoidable healthcare costs."
+            }
           }
         ],
         "rubricFocusNotes": {
@@ -22996,4 +25501,2670 @@ export const GENERATED_IELTS_SPIRAL_BRIDGE_LOOKUP: Record<string, CoreSpiralBrid
     "coreLessonId": "u9-l5",
     "coreLessonTitle": "Polite Tone & Register: Peers, Teachers & Elders"
   }
+};
+
+export const GENERATED_IELTS_M8_ENDURANCE: IeltsAuthoredEnduranceModuleFile | null = {
+  "id": "m8",
+  "orderIndex": 8,
+  "code": "M8",
+  "title": "Full-Endurance 40-Item IELTS Simulation Pack (Listening · Academic Reading · General Training Reading)",
+  "listeningSections": [
+    {
+      "id": "m8-lst-sec1",
+      "title": "Section 1 — Municipal Sports & Library Membership Registration (UK Postcode & Date Conventions)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u22",
+          "coreLessonId": "u22-l5",
+          "prerequisiteSkillLabel": "Confirming booking codes, dates, and spoken revisions accurately"
+        },
+        {
+          "coreUnitId": "u21",
+          "coreLessonId": "u21-l5",
+          "prerequisiteSkillLabel": "Capturing appointment times and rescheduled details on first listen"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 1,
+        "contextSummary": "A new postgraduate resident phones a municipal civic centre to open a combined library and sports membership, confirming UK postcode, date, fee, and evening class details.",
+        "scriptTurns": [
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Good morning, Bedford Civic Leisure and Library Services, Claire speaking. How can I assist you with your neighbourhood registration today?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Hello Claire, I moved into Bedford last week and would like to register for the combined swimming pool and reference library card before autumn term starts."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Lovely, we can set that up in just a few minutes. First, could you confirm your surname and residential street address for our borough database?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Certainly. My name is Hamza Qureshi, and I live at 28 Sycamore Terrace—oh, sorry, that was my temporary hostel. My new flat is 42 Birchwood Avenue.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Got it, 42 Birchwood Avenue. And what is the residential postcode there so our system verifies your borough resident discount?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "The postcode is M-K-4-2, 8-J-P. Let me double-check the lease letter—yes, definitely MK42 8JP."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Thank you, MK42 8JP pulls up the Bedford resident tier right away. We also log an emergency contact telephone number ending with your mobile digits; whenever there are repeated zeroes, feel free to say double zero or double O.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Sure, my mobile is zero-seven-seven, double-O-four, nine-six-two-one-eight. That is 07700 496218."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Perfect, I have 07700 496218 recorded. Now, when would you like your induction and photo card pick-up scheduled? We had a slot on the 12th of October, though our pool filter check closed that morning.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "So our earliest open induction is Tuesday, 14th October at quarter past six in the evening. Does 14th October suit your timetable?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Tuesday, 14th October works smoothly for me. Could you also clarify the monthly resident fee? The online leaflet mentioned thirty-eight pounds."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Thirty-eight pounds is the peak unrestricted rate, yet because you are enrolled full-time at the college, the concession tariff brings it down to £26 per month with no joining surcharge."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Twenty-six pounds a month is very reasonable. Do I need to bring my original tenancy contract and a utility invoice on induction evening?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "You do not need paper utility bills anymore—just bring your official student identity card plus a passport photograph, and our front counter will laminate your access pass."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Great, I will bring my student identity card and photograph. I noticed you run beginner badminton sessions on Wednesdays—are those included in the £26 pass?"
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Wednesday badminton is full until November, so we opened an extra social squash ladder on Thursdays instead—actually, pardon me, Thursday is adult swimming coaching, while our recreational badminton court block moved to Friday evenings."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Friday evenings actually suit me even better. What about reserving quiet study booths inside the reference library annex?"
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Each cardholder can reserve a study booth for up to three hours daily using our online portal, and overdue books accrue no fines provided you renew online before midnight. Your temporary locker key requires a refundable five-pound deposit—no, sorry, we switched to digital wristbands, so lockers simply take a refundable £2 coin.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "To sum up your booking: bring your student card on 14th October, keep a £2 coin handy for poolside lockers, and enjoy free access to the bicycle shelter right beside the west gate—spelled S-H-E-L-T-E-R. One last detail: our quiet reading room stays open until 9:30 p.m. on weekdays, and you can borrow up to 12 reference or fiction volumes at once."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Twelve volumes at once and open until 9:30 p.m.—thank you so much, Claire. And I will use the secure bicycle shelter on Tuesday evening. Have a great afternoon!"
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l1-q1",
+            "archetype": "form_note_table_completion",
+            "prompt": "Confirmed street address for borough resident database: 42 ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "Birchwood Avenue"
+            ],
+            "distractorTrapNote": "Hamza initially mentions his old temporary hostel (28 Sycamore Terrace) before correcting to 42 Birchwood Avenue.",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l1-q2",
+            "archetype": "form_note_table_completion",
+            "prompt": "Residential UK postcode for resident verification (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "MK42 8JP",
+              "MK428JP"
+            ],
+            "distractorTrapNote": "UK postcodes pair two letters, two digits, a space, one digit, and two letters—verify each spoken letter cleanly.",
+            "evidenceTurnIndex": 5
+          },
+          {
+            "id": "m8-l1-q3",
+            "archetype": "form_note_table_completion",
+            "prompt": "Applicant mobile telephone number including \"double O\" digits (ONE NUMBER / TWO GROUPS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "07700 496218",
+              "07700496218"
+            ],
+            "distractorTrapNote": "Commonwealth telephone dictation reads \"00\" as \"double O\"—do not write the letter O instead of zeroes.",
+            "evidenceTurnIndex": 7
+          },
+          {
+            "id": "m8-l1-q4",
+            "archetype": "form_note_table_completion",
+            "prompt": "Confirmed evening induction date (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "14th October",
+              "14 October",
+              "October 14"
+            ],
+            "distractorTrapNote": "12th October is withdrawn because of a pool filter check; 14th October is the confirmed booking.",
+            "evidenceTurnIndex": 9
+          },
+          {
+            "id": "m8-l1-q5",
+            "archetype": "form_note_table_completion",
+            "prompt": "Monthly full-time student concession tariff in pounds (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "£26",
+              "26",
+              "26 pounds"
+            ],
+            "distractorTrapNote": "£38 is the peak unrestricted rate; full-time college students pay the £26 concession tariff.",
+            "evidenceTurnIndex": 11
+          },
+          {
+            "id": "m8-l1-q6",
+            "archetype": "form_note_table_completion",
+            "prompt": "Required item besides student identity card to issue the laminated pass: a ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "passport photograph",
+              "photograph"
+            ],
+            "distractorTrapNote": "Paper utility bills and tenancy contracts are ruled out; bring student ID plus a passport photograph.",
+            "evidenceTurnIndex": 13
+          },
+          {
+            "id": "m8-l1-q7",
+            "archetype": "short_answer",
+            "prompt": "On which evening of the week does the recreational badminton court block now run? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "Friday",
+              "Fridays"
+            ],
+            "distractorTrapNote": "Wednesday is full and Thursday is corrected to adult swimming coaching; recreational badminton moved to Friday.",
+            "evidenceTurnIndex": 15
+          },
+          {
+            "id": "m8-l1-q8",
+            "archetype": "form_note_table_completion",
+            "prompt": "Refundable coin required for poolside lockers: £___ (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "2",
+              "£2",
+              "2 coin"
+            ],
+            "distractorTrapNote": "The receptionist self-corrects from an old £5 key deposit to a refundable £2 coin.",
+            "evidenceTurnIndex": 18
+          },
+          {
+            "id": "m8-l1-q9",
+            "archetype": "short_answer",
+            "prompt": "How many library volumes may a cardholder borrow at the same time? (ONE NUMBER ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "12",
+              "twelve"
+            ],
+            "distractorTrapNote": "Do not confuse the 3-hour study booth limit with the 12-volume borrowing limit.",
+            "evidenceTurnIndex": 18
+          },
+          {
+            "id": "m8-l1-q10",
+            "archetype": "form_note_table_completion",
+            "prompt": "Free commuter facility located right beside the west gate: bicycle ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "shelter"
+            ],
+            "distractorTrapNote": "The word \"bicycle\" is already printed before the gap—write only \"shelter\" to obey ONE WORD ONLY.",
+            "highMortalitySpellingWord": "shelter",
+            "evidenceTurnIndex": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-lst-sec2",
+      "title": "Section 2 — Science & Heritage Innovation Campus Briefing (North-Up Floor Plan & Policy MCQs)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u11",
+          "coreLessonId": "u11-l2",
+          "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+        },
+        {
+          "coreUnitId": "u4",
+          "coreLessonId": "u4-l1",
+          "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 2,
+        "contextSummary": "A campus coordinator briefs new apprentices and visitors on the renovated North-Up ground floor plan of the Rivergate Science & Heritage Campus, plus workshop safety and commuter rules.",
+        "mapPlanSpec": {
+          "title": "Rivergate Science & Heritage Campus — Ground Floor (North-Up)",
+          "entranceLabel": "South Riverfront Gate",
+          "compassOrientation": "north_up",
+          "fixedLandmarks": [
+            {
+              "label": "South Riverfront Gate",
+              "xPct": 50,
+              "yPct": 92
+            },
+            {
+              "label": "Central Glass Atrium",
+              "xPct": 50,
+              "yPct": 52
+            },
+            {
+              "label": "West Botanical Walkway",
+              "xPct": 14,
+              "yPct": 52
+            },
+            {
+              "label": "East Canal Footbridge",
+              "xPct": 86,
+              "yPct": 52
+            }
+          ],
+          "candidateZones": [
+            {
+              "letter": "A",
+              "xPct": 18,
+              "yPct": 18
+            },
+            {
+              "letter": "B",
+              "xPct": 50,
+              "yPct": 16
+            },
+            {
+              "letter": "C",
+              "xPct": 82,
+              "yPct": 18
+            },
+            {
+              "letter": "D",
+              "xPct": 20,
+              "yPct": 78
+            },
+            {
+              "letter": "E",
+              "xPct": 80,
+              "yPct": 78
+            },
+            {
+              "letter": "F",
+              "xPct": 33,
+              "yPct": 34
+            },
+            {
+              "letter": "G",
+              "xPct": 68,
+              "yPct": 34
+            }
+          ]
+        },
+        "scriptTurns": [
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Welcome everyone to the newly reopened Rivergate Science and Heritage Campus. Before we distribute visitor lanyards, let me spend a few minutes walking you through our renovated ground floor and explaining how the public workshops operate this year."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Just a brief bit of background while you unfold your floor plans: this entire brickwork complex originally operated as a nineteenth-century woollen mill until flood-control gates reshaped the canal bank in 1984. Rather than demolishing the historic timber trusses, borough engineers retrofitted solar skylight panels overhead so every hall enjoys natural daylight without glare.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Right, orient your printed map from the South Riverfront Gate at the very bottom, facing straight north toward the Central Glass Atrium. First up is the Optics Demonstration Theatre. Old guidebooks still show it in the far northwest corner, yet acoustic leaks pushed us to rebuild it elsewhere.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "So if you walk straight north past the Central Glass Atrium, the Optics Demonstration Theatre now sits directly ahead along the centre of the northern wall."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Next, look toward the top-right corner of your map. Our Robotics Prototyping Bay was originally sketched near the south entrance, yet heavy power cabling led engineers to install the Robotics Prototyping Bay in the far northeastern corner, right above the East Canal Footbridge."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Now swing your eyes back down to the South Riverfront Gate. As you walk inside, immediately to your left in the southwestern corner beside the lower end of the West Botanical Walkway is our Visitor Accessibility Desk, where mobility scooters and hearing loops are loaned free."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Opposite that, across the foyer in the southeastern corner below the East Canal Footbridge, you will find our new Community Seed Exchange, replacing the old souvenir kiosk that closed last autumn."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Our final map landmark is the Acoustic Recording Booth. We briefly trialled a portable booth northeast of the Atrium, yet canal barge horns carried straight through the glass.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Consequently, we moved the Acoustic Recording Booth to the sheltered inner bay just northwest of the Central Glass Atrium, tucked quietly away from the canal side."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Let me pause for a moment on our broader autumn outreach calendar before turning to practical workshop rules. Every second Saturday, retired railway machinists volunteer to demonstrate brass lathe work beside the canal basin, and local secondary schools have already booked out most morning demonstrations through early December.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Turning to workshop booking fees: general daytime entry to all permanent exhibits stays completely free thanks to the regional trust, whereas weekend hands-on electronics workshops carry a modest twelve-pound material fee strictly to restock solder, circuit boards, and replacement sensors."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Regarding visitor parking, please note that our compact gravel forecourt beside the north lane is reserved solely for wheelchair badge holders and delivery vans—we urge all other visitors to ride the electric river shuttle, which departs from Central Station every ten minutes."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Inside the Robotics Prototyping Bay, safety rules are non-negotiable: open sandals are banned, and anyone operating a bench drill or soldering iron must sign the digital induction register and wear shatterproof protective goggles supplied at the bench."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "If you bring packed lunches, kindly eat inside the covered courtyard terrace rather than inside exhibit halls, since crumbs attract pests that threaten our archival paper models. Hot drinks with sealed lids remain welcome inside the Central Glass Atrium."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Finally, for anyone interested in joining our quarterly community repair evenings, volunteers mend household kettles, sewing machines, and bicycles free of charge—simply register your broken item online at least 48 hours beforehand so we assign a qualified technician with the right spare parts."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "That wraps up your orientation—feel free to grab a complimentary audio headset at the southwestern desk and explore the Atrium at your own pace."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l2-q1",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 1 — Optics Demonstration Theatre (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "distractorTrapNote": "Old guidebooks list the northwest corner (A), yet it was rebuilt at top centre along the northern wall (B).",
+            "evidenceTurnIndex": 3
+          },
+          {
+            "id": "m8-l2-q2",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 2 — Robotics Prototyping Bay (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "C"
+            ],
+            "distractorTrapNote": "Originally sketched near the south entrance, now installed in the far northeastern corner above East Canal Footbridge (C).",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l2-q3",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 3 — Visitor Accessibility Desk (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "distractorTrapNote": "Immediately left upon entering South Riverfront Gate in the southwestern corner (D).",
+            "evidenceTurnIndex": 5
+          },
+          {
+            "id": "m8-l2-q4",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 4 — Community Seed Exchange (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "E"
+            ],
+            "distractorTrapNote": "Replaced the former souvenir kiosk in the southeastern corner below East Canal Footbridge (E).",
+            "evidenceTurnIndex": 6
+          },
+          {
+            "id": "m8-l2-q5",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 5 — Acoustic Recording Booth (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "F"
+            ],
+            "distractorTrapNote": "Northeast of the Atrium (G) was abandoned due to canal horns; permanently moved to the inner bay northwest of the Atrium (F).",
+            "evidenceTurnIndex": 8
+          },
+          {
+            "id": "m8-l2-q6",
+            "archetype": "multiple_choice",
+            "prompt": "Why does the campus charge a £12 fee for weekend hands-on electronics workshops?",
+            "options": [
+              "A — To replace consumable circuit boards, solder, and sensors",
+              "B — Because the regional heritage trust withdrew all daytime exhibition grant funding last winter",
+              "C — To restrict weekend bench access exclusively to accredited engineering lecturers and supervisors"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — To replace consumable circuit boards, solder, and sensors"
+            ],
+            "distractorTrapNote": "Permanent exhibits remain free via trust grants; the £12 fee strictly restocks workshop consumables.",
+            "evidenceTurnIndex": 10
+          },
+          {
+            "id": "m8-l2-q7",
+            "archetype": "multiple_choice",
+            "prompt": "How are general visitors without disability badges advised to reach the campus?",
+            "options": [
+              "A — Reserve a paid space inside the north gravel forecourt twenty-four hours in advance",
+              "B — Park along the narrow canal towpath beside the historic brass lathe demonstration yard",
+              "C — Take the electric river shuttle departing every ten minutes from Central Station"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Take the electric river shuttle departing every ten minutes from Central Station"
+            ],
+            "distractorTrapNote": "The north forecourt is restricted strictly to wheelchair badge holders and delivery vans.",
+            "evidenceTurnIndex": 11
+          },
+          {
+            "id": "m8-l2-q8",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Anyone using a bench drill or soldering iron must sign the induction register and wear protective ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "goggles"
+            ],
+            "distractorTrapNote": "The word \"protective\" sits before the blank—write only the plural noun \"goggles\".",
+            "highMortalitySpellingWord": "goggles",
+            "evidenceTurnIndex": 12
+          },
+          {
+            "id": "m8-l2-q9",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Visitors eating packed lunches must use the covered courtyard ___ to protect archival paper models (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "terrace"
+            ],
+            "distractorTrapNote": "Hot drinks with sealed lids are allowed in the Atrium, while packed lunches belong on the courtyard terrace.",
+            "evidenceTurnIndex": 13
+          },
+          {
+            "id": "m8-l2-q10",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Items for quarterly community repair evenings must be registered online at least ___ hours ahead (ONE NUMBER ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "48"
+            ],
+            "distractorTrapNote": "Register at least 48 hours ahead so volunteers prepare matching spare parts.",
+            "evidenceTurnIndex": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-lst-sec3",
+      "title": "Section 3 — Agrivoltaic Crop-Shading & Irrigation Research Tutorial (Consensus & Method Critique)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u1",
+          "coreLessonId": "u1-l5",
+          "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+        },
+        {
+          "coreUnitId": "u19",
+          "coreLessonId": "u19-l3",
+          "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 3,
+        "contextSummary": "Two agricultural engineering postgraduates (Aisha and Ben) review their agrivoltaic solar-shading field-trial draft with their supervisor Dr. Karim, negotiating section revisions, methodology fixes, and presentation focus.",
+        "scriptTurns": [
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Come in, Aisha and Ben. I read your agrivoltaic draft carefully last night—mounting elevated solar panels above vegetable beds in semi-arid districts is a timely topic, so let us refine your four manuscript sections and field protocol before submission."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Thanks, Dr. Karim. Before diving into edits, our partner growers in Multan asked whether we will share a short farmer leaflet in Urdu once the peer-reviewed paper is accepted, because smallholders mainly care about afternoon heat stress and pump diesel savings.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "A farmer summary afterward is a great idea, though let us nail down the journal manuscript first. Starting with Section 1, your European Literature Survey: Ben, you worked hard gathering twelve German greenhouse citations.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "I thought those twelve German citations showed strong global context, though Aisha pointed out northern European solar angles barely resemble our 44-degree summer plains."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Aisha is right—keep two landmark papers for comparison, and replace the remaining temperate citations with arid Mediterranean and South Asian trials so the literature matches your climate zone."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Agreed, we will swap in arid-zone trials. Next is Section 2, the Soil Moisture Chart. I was tempted to delete the sub-surface graph completely because the lines looked slightly tangled.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "No, do not cut it—that moisture retention curve under panel shade is our strongest discovery! We just need to split the chart into two cleaner panels—morning versus peak afternoon—so readers grasp the drop immediately."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Exactly—retain the soil moisture data and split it into clearer morning and afternoon panels. Now, Section 3, your Farmer Interview Quotes: you pasted nine full interview transcripts verbatim."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Nine verbatim transcripts definitely bloat our word limit. Let us condense them into a tight thematic matrix comparing labour ease, irrigation savings, and shade tolerance across three representative farms."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Much sharper. Lastly, Section 4, your Equipment Cost Appendix: honestly, those 2021 imported inverter quotes are completely obsolete after domestic assembly scaled up, so drop that entire appendix."
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "Will do—outdated 2021 hardware prices go straight out. Moving to our Phase 2 field trials next month, we also noticed that dust storms coated our fixed glass modules within ten days, cutting afternoon power output by nearly a fifth.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "That dust fouling figure is crucial. Are you still planning to rinse panels manually with canal water every Friday?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Canal water left mineral scale across the glass during our pilot, so for the main trial we switched to tilting panels steeply at dusk paired with dry microfibre brushes to avoid wasting scarce irrigation water."
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "And for measuring crop yield accurately, Dr. Karim, should we weigh total green foliage including stems or only marketable harvest?"
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Record marketable harvest weight separately—shaded spinach grows taller stems, yet growers only earn income on crisp, undamaged leaves, so lumping stems in would artificially inflate your profitability metric."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Good catch on separating leaf weight from stems. We also tracked soil temperature at ten-centimetre depth using buried wireless probes—each probe logs readings every thirty minutes onto a central solar datalogger."
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "One surprise from our shaded tomato rows: evapotranspiration fell by twenty-eight percent, meaning farmers skipped two full irrigation cycles per month without reducing fruit sweetness."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Before you leave, let us check your symposium talk next Thursday. Remember that half the room consists of municipal water planners rather than electrical engineers, so keep circuit diagrams minimal and open with the groundwater conservation case."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Got it—lead with groundwater savings and cut dense electrical schematics. Should we bring a scale timber model of the elevated racking frame?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Skip physical props that waste setup minutes—one crisp cross-section diagram showing tractor clearance height beneath the panels communicates the engineering far faster."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l3-q1",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 1 (European Literature Survey) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — Replace most temperate citations with arid-zone studies"
+            ],
+            "distractorTrapNote": "Dr. Karim praises Ben’s effort politely before instructing them to swap most temperate citations for arid-zone trials.",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l3-q2",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 2 (Soil Moisture Chart) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Retain the findings but split the graphic into two clearer panels"
+            ],
+            "distractorTrapNote": "Aisha considers deleting the chart, yet Ben and Dr. Karim agree to keep it and split morning vs. afternoon panels.",
+            "evidenceTurnIndex": 7
+          },
+          {
+            "id": "m8-l3-q3",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 3 (Farmer Interview Quotes) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix"
+            ],
+            "distractorTrapNote": "Nine full transcripts bloat the paper; they agree to summarize them in a three-farm thematic matrix.",
+            "evidenceTurnIndex": 8
+          },
+          {
+            "id": "m8-l3-q4",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 4 (Equipment Cost Appendix) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "D",
+              "D — Remove the section entirely because the figures are obsolete"
+            ],
+            "distractorTrapNote": "2021 imported inverter quotes are outdated after domestic assembly scaled up, so the appendix is cut completely.",
+            "evidenceTurnIndex": 9
+          },
+          {
+            "id": "m8-l3-q5",
+            "archetype": "multiple_choice",
+            "prompt": "Why did the researchers stop rinsing dusty solar panels with canal water?",
+            "options": [
+              "A — Local borough regulations barred drawing canal water during summer evenings",
+              "B — Canal water left mineral scale and wasted scarce irrigation supplies",
+              "C — Pressurized hoses cracked the elevated steel racking supports during pilot storms"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Canal water left mineral scale and wasted scarce irrigation supplies"
+            ],
+            "distractorTrapNote": "Aisha explains canal water deposited mineral scale during the pilot and wasted scarce irrigation water.",
+            "evidenceTurnIndex": 12
+          },
+          {
+            "id": "m8-l3-q6",
+            "archetype": "multiple_choice",
+            "prompt": "Why does Dr. Karim advise weighing marketable leaves separately from stems on shaded spinach plots?",
+            "options": [
+              "A — Including taller stems would artificially inflate farm profitability metrics",
+              "B — Digital field scales cannot weigh fibrous spinach stems accurately outdoors",
+              "C — Journal editors forbid reporting total biomass figures in agrivoltaic papers"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — Including taller stems would artificially inflate farm profitability metrics"
+            ],
+            "distractorTrapNote": "Growers only earn revenue on undamaged leaves, so lumping taller stems in skews profitability.",
+            "evidenceTurnIndex": 14
+          },
+          {
+            "id": "m8-l3-q7",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Buried wireless probes log soil temperature every thirty minutes onto a central solar ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "datalogger"
+            ],
+            "distractorTrapNote": "Wait past \"ten-centimetre depth\" and \"thirty minutes\" to capture the compound noun \"datalogger\".",
+            "evidenceTurnIndex": 15
+          },
+          {
+            "id": "m8-l3-q8",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Lower evapotranspiration let tomato growers skip two monthly ___ cycles without losing sweetness (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "irrigation"
+            ],
+            "distractorTrapNote": "\"cycles\" already follows the blank—write only the single noun modifier \"irrigation\".",
+            "highMortalitySpellingWord": "irrigation",
+            "evidenceTurnIndex": 16
+          },
+          {
+            "id": "m8-l3-q9",
+            "archetype": "multiple_choice",
+            "prompt": "Which opening theme does Dr. Karim recommend for Thursday’s symposium audience?",
+            "options": [
+              "A — Detailed inverter circuit schematics comparing single-phase and three-phase grids",
+              "B — Historical European greenhouse subsidy budgets from the early 2000s",
+              "C — Groundwater conservation gains relevant to municipal water planners"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Groundwater conservation gains relevant to municipal water planners"
+            ],
+            "distractorTrapNote": "Half the audience are municipal water planners, so open with groundwater conservation rather than circuit diagrams.",
+            "evidenceTurnIndex": 17
+          },
+          {
+            "id": "m8-l3-q10",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Instead of a physical timber model, one cross-section diagram should illustrate tractor ___ height (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "clearance"
+            ],
+            "distractorTrapNote": "Dr. Karim rejects the timber prop and specifies one diagram showing tractor clearance height.",
+            "highMortalitySpellingWord": "clearance",
+            "evidenceTurnIndex": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-lst-sec4",
+      "title": "Section 4 — Coastal Mangrove Bio-Engineering & Wave Attenuation Lecture (Continuous Audio Endurance)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u3",
+          "coreLessonId": "u3-l3",
+          "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+        },
+        {
+          "coreUnitId": "u14",
+          "coreLessonId": "u14-l2",
+          "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 4,
+        "contextSummary": "An uninterrupted university coastal engineering lecture examining how mangrove root architecture dampens storm surge energy, traps silt, fails in monoculture plantations, and integrates with hybrid earthen dykes.",
+        "scriptTurns": [
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Good afternoon everyone. In today’s coastal engineering lecture we examine bio-engineered shoreline defence—specifically why intact mangrove belts frequently outperform isolated concrete seawalls along tropical deltas, and why poorly sited restoration plantations often fail within two monsoon seasons."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "First, let us understand the physical hydrodynamics. Unlike rigid masonry walls that reflect incoming waves abruptly and scour sand from their own foundations, dense tangles of mangrove aerial prop roots introduce hydraulic friction across hundreds of metres of shallow water, steadily dissipating storm energy before it reaches coastal villages."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "To put that friction into historical perspective, colonial harbour surveyors in the late nineteenth century routinely cleared estuarine marshes under the mistaken assumption that mudflats bred stagnant drainage problems. Only after severe cyclone surges in the 1970s and 1990s did coastal ministries begin comparing damage maps side by side between cleared shorelines and forested estuaries.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Field wave-gauge arrays deployed across the Sundarbans and Indus delta show that a healthy belt roughly one hundred metres wide can slash surface wave height by up to sixty percent, turning destructive breaking crests into gentle tidal swells."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Equally vital is vertical land building. As slowed tidal water filters through fibrous root networks, suspended river silt settles onto the forest floor—a gradual elevation process coastal geologists call sediment accretion."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Remarkably, organic peat accumulation beneath mature stands also locks away carbon at rates several times denser per hectare than upland rainforests, because waterlogged, low-oxygen mud slows bacterial decay of fallen leaves."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Now let us turn to a sobering reality in global conservation finance. Over the past two decades, well-meaning charities and corporate sponsors have funded the hand-planting of hundreds of millions of seedlings along exposed beaches, yet independent satellite audits reveal survival rates below twenty percent across numerous high-profile sites.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Why do so many well-funded plantations perish? The primary mistake is planting a single fast-growing species along mudflats that lie too low in the tidal frame, leaving young saplings submerged far longer than their oxygen-breathing roots can tolerate."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "A second overlooked culprit is local hydrological blockage. When abandoned shrimp ponds are ringed by compacted clay bunds, stagnant water cannot drain cleanly at low tide, raising pore-water salinity to toxic levels that kill emerging seedlings."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Instead of blind mass planting, modern ecological mangrove restoration follows a hydrological-first sequence: engineers excavate strategic breaches in disused pond walls so natural tidal channels reopen, allowing floating wild propagules carried by incoming tides to colonize the exact elevation bands suited to each species."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Before discussing hybrid urban designs, notice how governance shapes physical survival just as decisively as tide tables. Where fishing households hold secure community stewardship rights—gaining honey harvest, mud-crab nursery zones, and ecotourism guiding fees—illegal firewood felling drops sharply without requiring expensive coastal patrols.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "On rapidly eroding shorelines where fierce surf prevents seedlings from rooting initially, coastal engineers erect permeable bamboo fences parallel to the coast; these slatted screens trap drifting mud behind them until the seabed rises high enough for mangroves to establish naturally."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "In densely populated port zones where space cannot accommodate a kilometre-wide forest, planners increasingly pair a narrower foreshore mangrove buffer with a compacted earthen dyke behind it, cutting concrete maintenance bills dramatically."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Looking ahead to mid-century sea-level rise, a crucial constraint is urban squeeze: if coastal highways and industrial parks sit immediately behind a marsh, the forest cannot migrate landward as tides climb—a phenomenon ecologists term coastal squeeze."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Therefore, resilient delta planning now combines satellite elevation mapping with setback corridors, reserving low-lying agricultural buffer strips inland so estuarine ecosystems can retreat gradually over decades."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "To summarize, living coastal infrastructure succeeds when engineering respects natural tidal elevation, sediment supply, and local community livelihoods rather than treating trees like static concrete blocks."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l4-q1",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Dense tangles of mangrove aerial prop roots generate hydraulic ___ that dissipates storm energy (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "friction"
+            ],
+            "distractorTrapNote": "Do not write \"scour\" (which applies to rigid masonry walls); prop roots introduce hydraulic friction.",
+            "evidenceTurnIndex": 1
+          },
+          {
+            "id": "m8-l4-q2",
+            "archetype": "sentence_summary_completion",
+            "prompt": "A healthy 100-metre-wide mangrove belt can cut surface wave height by up to ___ percent (ONE NUMBER ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "60",
+              "sixty"
+            ],
+            "distractorTrapNote": "Wait past the historical 1970s/1990s buffer turn; the wave-gauge figure is sixty percent.",
+            "evidenceTurnIndex": 3
+          },
+          {
+            "id": "m8-l4-q3",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Suspended river silt settling across root networks drives vertical land building called sediment ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "accretion"
+            ],
+            "distractorTrapNote": "Listen for the technical noun immediately following \"sediment\" — double \"c\" in \"accretion\".",
+            "highMortalitySpellingWord": "accretion",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l4-q4",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Waterlogged, low-oxygen mud beneath mature mangrove stands slows bacterial ___ of fallen leaves (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "decay"
+            ],
+            "distractorTrapNote": "\"bacterial\" is already printed before the gap—write only the uncountable noun \"decay\".",
+            "evidenceTurnIndex": 5
+          },
+          {
+            "id": "m8-l4-q5",
+            "archetype": "short_answer",
+            "prompt": "What happens to young saplings planted too low in the tidal frame? They remain ___ too long (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "submerged"
+            ],
+            "distractorTrapNote": "Listen past the 20% satellite survival buffer turn to capture the exact participle \"submerged\".",
+            "evidenceTurnIndex": 7
+          },
+          {
+            "id": "m8-l4-q6",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Compacted clay walls around disused shrimp ponds trap stagnant water and elevate pore-water ___ to toxic levels (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "salinity"
+            ],
+            "distractorTrapNote": "Predict an uncountable chemical property noun after \"pore-water\" (\"salinity\").",
+            "highMortalitySpellingWord": "salinity",
+            "evidenceTurnIndex": 8
+          },
+          {
+            "id": "m8-l4-q7",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Breaching abandoned pond bunds lets floating wild ___ settle naturally at suitable elevations (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "propagules"
+            ],
+            "distractorTrapNote": "Watch the plural \"-s\" on \"propagules\" matching \"floating wild ___\".",
+            "highMortalitySpellingWord": "propagules",
+            "evidenceTurnIndex": 9
+          },
+          {
+            "id": "m8-l4-q8",
+            "archetype": "short_answer",
+            "prompt": "Which permeable structures trap drifting mud along fiercely eroding coasts so seedlings can root? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "bamboo fences"
+            ],
+            "distractorTrapNote": "Wait past the governance/firewood buffer turn; \"permeable\" is already in the prompt, so write \"bamboo fences\" (plural!).",
+            "evidenceTurnIndex": 11
+          },
+          {
+            "id": "m8-l4-q9",
+            "archetype": "sentence_summary_completion",
+            "prompt": "In crowded port zones, a foreshore mangrove buffer is paired with a compacted earthen ___ behind it (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "dyke",
+              "dike"
+            ],
+            "distractorTrapNote": "Both UK \"dyke\" and US \"dike\" are accepted; do not repeat \"earthen\" to obey ONE WORD ONLY.",
+            "evidenceTurnIndex": 12
+          },
+          {
+            "id": "m8-l4-q10",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Inland agricultural buffer strips reserved as ___ corridors let marshes retreat as sea levels climb (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "setback"
+            ],
+            "distractorTrapNote": "\"corridors\" already follows the gap—write only \"setback\" (1 word).",
+            "evidenceTurnIndex": 14
+          }
+        ]
+      }
+    }
+  ],
+  "academicReadingPassages": [
+    {
+      "id": "m8-acad-r1",
+      "title": "Passage 1 — Subsurface Desalination & Brackish Aquifer Recharge",
+      "track": "academic",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l1",
+          "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l1",
+          "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Subsurface Desalination and Brackish Aquifer Recharge",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Coastal cities across arid belts have long turned to reverse-osmosis desalination plants to offset erratic river flows and shrinking mountain snowpacks. Conventional facilities draw seawater through open surface pipes extending several hundred metres offshore before forcing it across semi-permeable polymer membranes under pressures exceeding sixty atmospheres. While this open-intake architecture supplies dependable municipal water during multi-year droughts, it carries two persistent environmental and operational liabilities. Open suction pipes routinely entrain microscopic plankton, fish larvae, and suspended silt, forcing plant operators to dose incoming seawater with heavy coagulants and biocides before filtration can begin. At the opposite end of the cycle, concentrated brine—often twice as salty as ambient ocean water—settles onto seabed meadows if outfall diffusers fail to disperse the plume rapidly. Engineers therefore face relentless trade-offs between pumping reliability, marine habitat stewardship, and escalating energy tariffs across sprawling coastal metropolitan grids. Even where modern energy-recovery turbines reclaim a share of hydraulic pressure from rejected brine streams, raw intake fouling remains the single sharpest driver of unplanned chemical cleaning cycles."
+          },
+          {
+            "label": "B",
+            "text": "Over the past decade, hydrogeologists in Spain, Oman, and coastal California have pioneered an alternative intake architecture known as subsurface gallery abstraction. Rather than pulling water directly from the open surf zone, engineers bury perforated horizontal collection screens beneath several metres of natural beach sand and seabed gravel. As seawater percolates slowly downward through these layered sediments, resident biofilms and mineral grains strip away over ninety percent of algae, organic debris, and larval organisms before a single drop enters the desalination building. Because the feedwater arrives pre-clarified at a steadier seasonal temperature, operators cut chemical pre-treatment outlays sharply and extend expensive membrane replacement cycles by up to eighteen months. Monitoring stations along these subterranean galleries also record markedly calmer water quality during violent coastal winter storms, avoiding emergency shutdowns that routinely interrupt surface-pipe plants when offshore turbidity spikes overnight. Independent marine biologists surveying restored beaches above buried screens likewise report minimal disturbance to nearshore seagrass nurseries once initial trench construction concludes."
+          },
+          {
+            "label": "C",
+            "text": "Despite these operational gains, subsurface intakes are not universally deployable along every coastline. Sites underlain by fractured basalt rock or thick clay lenses lack the hydraulic permeability required to sustain industrial municipal flow rates, restricting buried galleries primarily to sandy coastal shelves with reliable littoral sediment transport. Moreover, upfront civil excavation beneath active surf zones typically raises initial capital expenditure by twelve to twenty percent compared with conventional open offshore pipelines. Municipal water boards therefore weigh higher construction loans against lower twenty-year chemical and membrane-cleaning bills, recognizing that payback horizons lengthen whenever regional electricity tariffs remain heavily subsidized. Careful geological core drilling and tidal-current modelling over at least four seasons are thus indispensable before committing public infrastructure bonds to buried intake works. Where coastal erosion threatens shallow beach shelves, hybrid slant-well bores angled diagonally beneath stable dunes offer a viable compromise between ecological protection and steady pumping yields."
+          },
+          {
+            "label": "D",
+            "text": "Parallel innovation has targeted inland brackish aquifers—vast subterranean reservoirs whose dissolved salt content sits roughly one-fifth as high as open seawater, too saline for drinking or orchard irrigation yet far cheaper to purify. Because osmotic pressure scales directly with salinity, desalinating inland brackish groundwater consumes roughly one-third the electrical energy required for coastal seawater plants. In several semi-arid valleys, water utilities pair solar-powered brackish reverse-osmosis units with managed aquifer recharge: surplus winter river runoff is routed into spreading basins so fresh water infiltrates porous gravel beds, pushing back encroaching saline fronts while creating underground drought reserves immune to open-reservoir evaporation losses. Agricultural cooperatives participating in metered recharge compacts report steadier borewell depths during peak summer heatwaves, allowing growers to transition from thirsty flood channels toward precision drip-irrigated horticulture. Real-time conductivity sensors installed along monitoring wells alert hydrologists promptly if heavy pumping begins drawing deeper mineral strata upward toward municipal extraction zones."
+          },
+          {
+            "label": "E",
+            "text": "Handling leftover inland brine nevertheless poses a tougher disposal puzzle than coastal discharge, since landlocked basins lack an ocean outfall. Early inland plants relied on wide lined evaporation ponds, yet sprawling lagoons tie up costly farmland and risk wildlife exposure when trace metals concentrate in shallow crust. Newer zero-liquid-discharge pilots pass concentrated brine through electrodialysis stacks and thermal crystallisers to recover industrial gypsum, magnesium hydroxide, and road salt. Although mineral harvesting rarely offsets total purification costs on its own today, chemical engineers expect stricter groundwater disposal regulations to make commercial brine valorisation financially attractive within the coming decade. Regional industrial parks located beside brackish treatment stations are already testing closed-loop pipelines that feed recovered calcium salts directly into local plasterboard and cement manufacturing kilns. Standardizing purity benchmarks for reclaimed industrial minerals will further shorten permitting reviews and encourage private chemical buyers to sign multi-year offtake agreements."
+          },
+          {
+            "label": "F",
+            "text": "Hydrologists emphasize that engineered water supply cannot succeed if municipal distribution pipes continue leaking thirty to forty percent of treated output beneath aging city streets. In pilot audits across three Mediterranean port municipalities, acoustic leak sensors and night-time pressure-reducing valves saved as much potable water over three years as constructing a mid-sized coastal desalination train, at less than a quarter of the lifecycle carbon footprint. Consequently, leading arid-region water strategies now treat subsurface desalination, brackish aquifer banking, and aggressive network leak repair as interlocking pillars rather than competing alternatives. Planners who sequence demand management ahead of mega-plant expansion protect ratepayers from oversized debt while keeping strategic desalination capacity ready for multi-season rainfall deficits. Transparent public dashboards publishing monthly non-revenue water losses alongside reservoir storage help sustain civic support for gradual tariff reforms across drought-prone metropolitan districts."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-ar1-q1",
+            "archetype": "true_false_not_given",
+            "prompt": "Conventional seawater reverse-osmosis facilities force feedwater through semi-permeable membranes at pressures above sixty atmospheres.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "forcing it across semi-permeable polymer membranes under pressures exceeding sixty atmospheres",
+            "explanation": "Paragraph A explicitly confirms pressures exceeding sixty atmospheres across semi-permeable polymer membranes."
+          },
+          {
+            "id": "m8-ar1-q2",
+            "archetype": "true_false_not_given",
+            "prompt": "Open offshore intake pipes prevent microscopic fish larvae from reaching desalination pre-treatment tanks.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Open suction pipes routinely entrain microscopic plankton, fish larvae, and suspended silt",
+            "explanation": "Paragraph A directly contradicts the statement: open suction pipes routinely pull in plankton and fish larvae."
+          },
+          {
+            "id": "m8-ar1-q3",
+            "archetype": "true_false_not_given",
+            "prompt": "Spain currently operates more subsurface gallery desalination plants than Oman and California combined.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph B names Spain, Oman, and coastal California as pioneers, yet provides no comparative count of facilities across those regions."
+          },
+          {
+            "id": "m8-ar1-q4",
+            "archetype": "true_false_not_given",
+            "prompt": "Subsurface intake galleries can be installed cost-effectively along coastlines composed mostly of thick clay lenses.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Sites underlain by fractured basalt rock or thick clay lenses lack the hydraulic permeability required to sustain industrial municipal flow rates",
+            "explanation": "Paragraph C explicitly states thick clay lenses lack sufficient permeability for municipal flow rates."
+          },
+          {
+            "id": "m8-ar1-q5",
+            "archetype": "true_false_not_given",
+            "prompt": "Purifying inland brackish groundwater uses approximately one-third as much electrical power as coastal seawater desalination.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "desalinating inland brackish groundwater consumes roughly one-third the electrical energy required for coastal seawater plants",
+            "explanation": "Paragraph D directly confirms the one-third electrical energy comparison."
+          },
+          {
+            "id": "m8-ar1-q6",
+            "archetype": "true_false_not_given",
+            "prompt": "Revenue from selling recovered gypsum and magnesium hydroxide already covers 100% of inland desalination operating costs.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Although mineral harvesting rarely offsets total purification costs on its own today",
+            "explanation": "Paragraph E explicitly contradicts full cost recovery today (\"rarely offsets total purification costs on its own today\")."
+          },
+          {
+            "id": "m8-ar1-q7",
+            "archetype": "true_false_not_given",
+            "prompt": "Most Mediterranean port municipalities have already mandated acoustic leak sensors by national law.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph F describes pilot audits across three municipalities without mentioning any national legal mandate."
+          },
+          {
+            "id": "m8-ar1-q8",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Subsurface Gallery Note — Perforated screens are buried beneath natural beach sand and seabed ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "gravel"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "bury perforated horizontal collection screens beneath several metres of natural beach sand and seabed gravel",
+            "explanation": "Paragraph B states the screens sit beneath beach sand and seabed gravel."
+          },
+          {
+            "id": "m8-ar1-q9",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Subsurface Gallery Note — Pre-clarified feedwater extends polymer membrane replacement cycles by up to ___ (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "eighteen months",
+              "18 months"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "extend expensive membrane replacement cycles by up to eighteen months",
+            "explanation": "Paragraph B specifies up to eighteen months of extended membrane life."
+          },
+          {
+            "id": "m8-ar1-q10",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Managed Aquifer Recharge Note — Surplus winter river runoff enters ___ basins to infiltrate porous beds (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "spreading"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "surplus winter river runoff is routed into spreading basins so fresh water infiltrates porous gravel beds",
+            "explanation": "Paragraph D names \"spreading basins\"; \"basins\" is already printed after the blank."
+          },
+          {
+            "id": "m8-ar1-q11",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Brine Recovery Note — Zero-liquid-discharge pilots use electrodialysis stacks and thermal ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "crystallisers",
+              "crystallizers"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "pass concentrated brine through electrodialysis stacks and thermal crystallisers to recover industrial gypsum",
+            "explanation": "Paragraph E specifies thermal crystallisers (both UK \"crystallisers\" and US \"crystallizers\" accepted)."
+          },
+          {
+            "id": "m8-ar1-q12",
+            "archetype": "short_answer",
+            "prompt": "What natural loss affecting open surface reservoirs do underground drought reserves avoid? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "evaporation"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "creating underground drought reserves immune to open-reservoir evaporation losses",
+            "explanation": "Paragraph D states underground reserves are immune to open-reservoir evaporation losses."
+          },
+          {
+            "id": "m8-ar1-q13",
+            "archetype": "short_answer",
+            "prompt": "Which device was paired with acoustic leak sensors in three Mediterranean port audits to save potable water? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "pressure-reducing valves"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "acoustic leak sensors and night-time pressure-reducing valves saved as much potable water",
+            "explanation": "\"pressure-reducing\" counts as 1 hyphenated word, making \"pressure-reducing valves\" strictly 2 words."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-acad-r2",
+      "title": "Passage 2 — Algorithmic Freight Routing & Port Decarbonisation",
+      "track": "academic",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l4",
+          "prerequisiteSkillLabel": "Distilling whole-paragraph central claims into concise summaries"
+        },
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l2",
+          "prerequisiteSkillLabel": "Tracking neutral attribution and which source holds each view"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Algorithmic Freight Routing and Port Decarbonisation",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Maritime shipping carries roughly four-fifths of global merchandise by volume yet operates under an archaic queuing norm inherited from the era of sail: first come, first served. Under standard charter contracts, container vessels steam at brisk cruising speeds across open oceans solely to secure an early spot on a congested terminal’s arrival roster, only to drop anchor outside the harbour breakwater for two or three days burning auxiliary diesel while waiting for a crane berth. Maritime economist Dr. Henrik Lindqvist estimates that this \"hurry up and wait\" incentive wastes between eight and fourteen percent of bunker fuel on major trans-oceanic corridors without delivering cargo a single hour sooner to inland warehouses. Anchored fleets also emit concentrated sulphur particulates directly upwind of dense port neighbourhoods, compounding coastal public-health burdens alongside avoidable carbon emissions and wasted crew overtime. Every extra day spent drifting at anchorage similarly disrupts downstream rail timetables and stretches container turnaround cycles across regional distribution centres."
+          },
+          {
+            "label": "B",
+            "text": "In response, major hubs from Rotterdam to Singapore have trialled just-in-time arrival algorithms that synchronize vessel cruising speeds with real-time berth availability twenty-four to seventy-two hours before landfall. Because hydrodynamic drag rises roughly with the cube of a ship’s velocity, trimming cruising speed by just ten percent can cut main-engine fuel burn by nearly a quarter. Dr. Mei-Ling Tan, who led a multi-port telemetry audit across East Asia, found that algorithmic speed advisories lowered coastal nitrogen-oxide emissions sharply near residential dockyards while giving tugboat pilots steadier, safer scheduling windows. By absorbing terminal delays smoothly across hundreds of nautical miles of open sea instead of crowded outer anchorages, dispatchers also reduce anchor-dragging incidents over subsea fibre-optic cables and sensitive benthic habitats. Automated satellite transponders now update arrival forecasts hourly as tidal currents or crane maintenance shifts alter anticipated berth clearance times."
+          },
+          {
+            "label": "C",
+            "text": "Yet technical software accuracy has rarely been the main bottleneck stalling global adoption. Maritime lawyer Prof. Omar Al-Mansoor points out that standard voyage-charter agreements still award financial bonuses—known as demurrage—to shipowners whose vessels arrive early and sit waiting at anchorage, while penalizing captains who slow down voluntarily without written charterer consent. Unless commercial contracts split fuel savings transparently between cargo owners and vessel operators, Al-Mansoor warns, sophisticated scheduling dashboards will remain ignored on ship bridges whenever spot freight rates spike. Recent model clauses drafted by international shipping councils attempt to replace \"utmost despatch\" boilerplate with virtual arrival timestamps, enabling masters to slow steam legally while preserving their contractual queue position at congested container terminals. Cargo insurers and trade-finance banks are gradually aligning letter-of-credit expiry rules so compliant slow-steaming voyages no longer trigger automated documentary penalties."
+          },
+          {
+            "label": "D",
+            "text": "Once vessels tie up alongside the quay, port decarbonisation shifts to shore-power connections and automated yard cranes. Plugging berthed ships into high-voltage municipal electricity grids allows crews to shut down noisy onboard diesel generators during forty-hour unloading cycles. However, electrical engineer Dr. Priya Nair cautions that cold-ironing installations only deliver genuine net climate reductions when local utility grids supply low-carbon power; plugging ships into coal-heavy regional substations merely shifts exhaust smoke inland without cutting overall greenhouse emissions, and retrofitting older vessels with standardized voltage converters remains costly for smaller regional feeders. Port authorities must therefore coordinate substation upgrades with utility solar and offshore wind procurement so quayside electrification matches clean generation peaks rather than straining fossil-fuelled backup turbines. Shared battery storage banks positioned behind deep-water berths further smooth abrupt megawatt demand spikes whenever multiple mega-carriers connect simultaneously during winter evenings."
+          },
+          {
+            "label": "E",
+            "text": "Landside congestion outside port gates often erodes gains achieved at sea. Thousands of short-haul drayage lorries still queue with idling engines outside security checkpoints during morning rush windows because warehouse dispatchers lack shared visibility into container customs release times. Port systems planner Dr. Henrik Lindqvist notes that dynamic appointment-slot software linked to automated licence-plate scanners halved average gate turnaround times at two northern European terminals, allowing electric short-haul lorries with smaller battery packs to complete predictable shuttle loops between rail depots and quaysides. Smoother gate throughput also discourages haulage firms from double-booking spare chassis, freeing scarce metropolitan road capacity during weekday commuter peaks and cutting brake-dust pollution around adjacent housing estates. Where inland dry ports pre-clear customs paperwork by rail, coastal terminals reclaim valuable stacking space without expanding waterfront concrete footprints."
+          },
+          {
+            "label": "F",
+            "text": "Longer-term zero-emission maritime corridors will eventually depend on green methanol and green ammonia propulsion alongside digital coordination. Dr. Mei-Ling Tan stresses that operational optimisation and clean fuels are sequential complements rather than rivals: green synthetic fuels will remain two to three times costlier per tonne than conventional marine gas oil for at least a decade, meaning every ten percent saved through just-in-time routing directly lowers the fuel bill required to make zero-carbon shipping commercially viable. Without shared data governance across customs agencies, rail operators, and charterers, however, ports risk digitizing isolated silos instead of whole supply chains. Transparent electronic bills of lading and open berth-schedule APIs are thus becoming as pivotal to maritime climate targets as new engine rooms. Coordinated green corridor accords between paired export and import harbours now link bunkering investments directly to verified voyage-efficiency benchmarks."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-ar2-q1",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph explains the physical relationship between vessel speed reduction and fuel consumption savings? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Because hydrodynamic drag rises roughly with the cube of a ship’s velocity, trimming cruising speed by just ten percent can cut main-engine fuel burn by nearly a quarter.",
+            "explanation": "Paragraph B details the cubic hydrodynamic drag relationship driving fuel savings."
+          },
+          {
+            "id": "m8-ar2-q2",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph describes a legal fee mechanism inside shipping contracts that rewards waiting at anchor? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "C"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "standard voyage-charter agreements still award financial bonuses—known as demurrage—to shipowners whose vessels arrive early and sit waiting at anchorage",
+            "explanation": "Paragraph C explains how demurrage clauses incentivize early arrival and anchorage waiting."
+          },
+          {
+            "id": "m8-ar2-q3",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph warns that plugging docked ships into municipal power can fail to reduce net greenhouse emissions? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "plugging ships into coal-heavy regional substations merely shifts exhaust smoke inland without cutting overall greenhouse emissions",
+            "explanation": "Paragraph D highlights that shore power needs clean grids to yield net climate reductions."
+          },
+          {
+            "id": "m8-ar2-q4",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph explains how digital gate booking helps battery-electric lorries operate shorter freight loops? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "E"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "allowing electric short-haul lorries with smaller battery packs to complete predictable shuttle loops between rail depots and quaysides",
+            "explanation": "Paragraph E links appointment-slot software to shorter turnarounds for battery-electric drayage lorries."
+          },
+          {
+            "id": "m8-ar2-q5",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph argues that digital routing efficiency helps offset the high projected cost of synthetic marine fuels? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "F"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "every ten percent saved through just-in-time routing directly lowers the fuel bill required to make zero-carbon shipping commercially viable",
+            "explanation": "Paragraph F links operational fuel savings directly to the affordability of green methanol and ammonia."
+          },
+          {
+            "id": "m8-ar2-q6",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Quantifies bunker fuel wasted by the \"hurry up and wait\" anchorage pattern and tracks northern European gate turnarounds:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "A — Dr. Henrik Lindqvist"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Maritime economist Dr. Henrik Lindqvist estimates that this \"hurry up and wait\" incentive wastes between eight and fourteen percent of bunker fuel",
+            "explanation": "Dr. Henrik Lindqvist appears in both Paragraph A (fuel waste) and Paragraph E (gate turnarounds)."
+          },
+          {
+            "id": "m8-ar2-q7",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Argues that charterers and vessel operators must share fuel savings legally before scheduling software gains wide use:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "C — Prof. Omar Al-Mansoor"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Unless commercial contracts split fuel savings transparently between cargo owners and vessel operators, Al-Mansoor warns, sophisticated scheduling dashboards will remain ignored",
+            "explanation": "Paragraph C attributes the contract-reform warning to Prof. Omar Al-Mansoor."
+          },
+          {
+            "id": "m8-ar2-q8",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Points out that retrofitting older regional feeder ships with shore-power voltage converters is expensive:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "D — Dr. Priya Nair"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "retrofitting older vessels with standardized voltage converters remains costly for smaller regional feeders",
+            "explanation": "Paragraph D attributes this shore-power grid and retrofit critique to Dr. Priya Nair."
+          },
+          {
+            "id": "m8-ar2-q9",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Audited East Asian speed advisories and views operational efficiency as complementary to synthetic zero-carbon fuels:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "B — Dr. Mei-Ling Tan"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Dr. Mei-Ling Tan stresses that operational optimisation and clean fuels are sequential complements rather than rivals",
+            "explanation": "Dr. Mei-Ling Tan appears in Paragraph B (East Asian audit) and Paragraph F (clean fuel synergy)."
+          },
+          {
+            "id": "m8-ar2-q10",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 1 — Under traditional queues, ships rush across oceans only to sit outside the harbour ___ burning auxiliary fuel (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "breakwater"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "only to drop anchor outside the harbour breakwater for two or three days burning auxiliary diesel",
+            "explanation": "Paragraph A states vessels drop anchor outside the harbour breakwater."
+          },
+          {
+            "id": "m8-ar2-q11",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 2 — Algorithmic speed reductions also provided harbour tugboat ___ with steadier scheduling windows (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "pilots"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "while giving tugboat pilots steadier, safer scheduling windows",
+            "explanation": "Paragraph B explicitly names \"tugboat pilots\" (plural)."
+          },
+          {
+            "id": "m8-ar2-q12",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 3 — Connecting berthed ships to municipal electricity grids lets crews turn off noisy onboard diesel ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "generators"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "allows crews to shut down noisy onboard diesel generators during forty-hour unloading cycles",
+            "explanation": "Paragraph D specifies \"onboard diesel generators\" (plural)."
+          },
+          {
+            "id": "m8-ar2-q13",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 4 — Without shared data ___ across agencies and charterers, ports risk digitizing isolated silos (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "governance"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Without shared data governance across customs agencies, rail operators, and charterers, however, ports risk digitizing isolated silos",
+            "explanation": "Paragraph F names \"shared data governance\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-acad-r3",
+      "title": "Passage 3 — Epistemic Humility, Replication Incentives & Peer Review Architecture",
+      "track": "academic",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l5",
+          "prerequisiteSkillLabel": "Detecting author stance, hedging qualifiers, and subtle bias"
+        },
+        {
+          "coreUnitId": "u2",
+          "coreLessonId": "u2-l1",
+          "prerequisiteSkillLabel": "Distinguishing stated opinions from verifiable facts"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Epistemic Humility, Replication Incentives, and Peer Review Architecture",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "For much of the twentieth century, scientific self-correction was portrayed to the public as an effortless mechanical filter: flawed hypotheses would surface in print, independent laboratories would test them, and mistaken claims would quietly vanish from textbooks. Yet large-scale replication initiatives across psychology, preclinical medicine, and empirical economics over the past fifteen years have exposed a far messier institutional reality. When collaborative consortia repeated landmark experiments using transparent protocols and larger participant cohorts, between a third and half of original headline effects either shrank substantially or failed to materialize at all. Critics who equate such shortfalls with widespread deliberate fraud miss the subtler structural mechanism at work: ordinary career incentives quietly reward dramatic novelty over patient verification. Understanding this systemic architecture requires looking past individual misconduct toward the everyday metrics governing journal prestige, academic hiring, and grant renewals. Without reshaping those structural rewards, even conscientious laboratories struggle to justify allocating expensive personnel hours solely to auditing published claims."
+          },
+          {
+            "label": "B",
+            "text": "At the centre of this distortion sits publication bias—commonly nicknamed the file-drawer effect. Prestigious journals compete fiercely for citation impact, which leans heavily toward counter-intuitive, statistically striking discoveries rather than sober null results showing that an intervention produced no measurable change. Consequently, early-career researchers who run rigorous experiments yielding null findings often conclude that drafting a manuscript is a waste of precious grant months, leaving crucial negative evidence unpublished. When subsequent meta-analyses pool only the published positive slices of a research field, the literature projects an illusory certainty that misleads both policymakers and clinical practitioners. Whole graduate cohorts may then spend years building elaborate follow-up models atop fragile empirical foundations that quietly failed inside three unseen laboratory notebooks elsewhere. Public science journalism often magnifies this imbalance further by spotlighting sensational single-study breakthroughs while ignoring quieter methodological corrections published years later."
+          },
+          {
+            "label": "C",
+            "text": "Compounding publication bias is the quiet flexibility embedded inside routine statistical analysis. Faced with dozens of potential outcome variables, outlier thresholds, and subgroup comparisons, well-intentioned investigators can unknowingly explore pathways until a conventional significance threshold appears—a practice methodologists term researcher degrees of freedom. Once a surprising pattern emerges post hoc, human hindsight makes it deceptively easy to craft a plausible theoretical narrative as though the exact finding had been predicted from day one. Crucially, such hindsight storytelling rarely stems from malice; rather, it reflects normal cognitive vulnerability operating inside an academic system that penalizes ambiguity. Without a time-stamped analytical ledger, even conscientious scientists struggle to recall which exclusion rule they chose before glancing at the summary tables. Teaching transparent sensitivity analyses alongside classical hypothesis tests helps graduate trainees expose how fragile certain headline p-values become under minor modelling changes."
+          },
+          {
+            "label": "D",
+            "text": "One of the most promising institutional remedies to emerge over the last decade is the Registered Reports publishing format. Under this two-stage model, editorial peer review occurs before a single participant is recruited or a drop of reagent is measured. Reviewers evaluate solely the importance of the research question, the statistical power of the sampling plan, and the precision of pre-specified analysis code. If the design passes scrutiny, the journal grants an in-principle acceptance guaranteeing publication regardless of whether the eventual outcome turns out positive, mixed, or null—provided authors adhere faithfully to their registered protocol and clearly label any subsequent exploratory analyses. Shifting referee feedback upstream also saves scarce research money by catching under-powered control groups while experimental procedures can still be strengthened rather than merely criticized after completion. Over three hundred international journals across disciplines now host Registered Reports tracks alongside traditional submission pathways."
+          },
+          {
+            "label": "E",
+            "text": "Sceptics initially objected that pre-registration would suffocate serendipitous discovery, arguing that landmark breakthroughs from penicillin to cosmic background radiation grew out of unexpected anomalies rather than rigid checklists. Yet proponents of Registered Reports reply that pre-specification never bans exploratory curiosity; it merely draws an honest boundary between planned confirmatory tests and unplanned hypotheses generated while inspecting data. Early empirical audits across participating neuroscience and behavioural journals support that distinction: Registered Reports publish null findings at roughly five times the rate of traditional articles while earning citation counts comparable to conventional peers, refuting fears that sober verification bores the scientific community. Readers benefit from knowing immediately whether an eye-catching subgroup effect represents a rigorous confirmatory test or a fresh clue awaiting independent replication. In practice, disciplined documentation sharpens creative hypothesis generation by distinguishing solid baseline mechanisms from noisy sampling flukes."
+          },
+          {
+            "label": "F",
+            "text": "Still, reforming journal formats alone cannot sustain epistemic humility unless university hiring committees and funding councils rewrite how they evaluate scholarly portfolios. Today, a junior scientist who spends a full year conducting a meticulous multi-site replication of an influential policy trial often receives less promotion credit than a colleague who publishes a splashy, under-powered pilot study. Until grant agencies reserve dedicated funding lines for independent verification—and tenure boards reward open datasets, documented code, and transparent null reports alongside novel discoveries—peer review will remain an overburdened gatekeeper trying to police incentives set elsewhere. Embedding methodological openness into doctoral curricula and institutional promotion rubrics offers the surest path toward a slower, more durable body of public knowledge. Ultimately, genuine scientific credibility rests less on never erring than on maintaining visible, well-funded pathways to recognize and correct error swiftly."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-ar3-q1",
+            "archetype": "yes_no_not_given",
+            "prompt": "The writer believes that deliberate fraud is the primary cause behind most failed replication attempts in recent consortia.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Critics who equate such shortfalls with widespread deliberate fraud miss the subtler structural mechanism at work: ordinary career incentives quietly reward dramatic novelty over patient verification.",
+            "explanation": "Paragraph A explicitly rejects deliberate fraud as the main explanation, pointing instead to career incentives."
+          },
+          {
+            "id": "m8-ar3-q2",
+            "archetype": "yes_no_not_given",
+            "prompt": "When meta-analyses combine only published positive findings, they can create a misleading impression of certainty for decision-makers.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "When subsequent meta-analyses pool only the published positive slices of a research field, the literature projects an illusory certainty that misleads both policymakers and clinical practitioners.",
+            "explanation": "Paragraph B directly supports this view."
+          },
+          {
+            "id": "m8-ar3-q3",
+            "archetype": "yes_no_not_given",
+            "prompt": "Preclinical medicine has experienced lower replication rates than empirical economics over the last fifteen years.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph A mentions psychology, preclinical medicine, and empirical economics together without comparing their individual failure rates."
+          },
+          {
+            "id": "m8-ar3-q4",
+            "archetype": "yes_no_not_given",
+            "prompt": "Post-hoc theoretical storytelling usually arises from conscious dishonesty among junior researchers.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Crucially, such hindsight storytelling rarely stems from malice; rather, it reflects normal cognitive vulnerability operating inside an academic system that penalizes ambiguity.",
+            "explanation": "Paragraph C explicitly contradicts conscious malice, attributing hindsight narratives to normal cognitive vulnerability."
+          },
+          {
+            "id": "m8-ar3-q5",
+            "archetype": "yes_no_not_given",
+            "prompt": "Registered Reports prevent scientists from investigating unexpected patterns discovered during data inspection.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "proponents of Registered Reports reply that pre-specification never bans exploratory curiosity; it merely draws an honest boundary between planned confirmatory tests and unplanned hypotheses",
+            "explanation": "Paragraph E states pre-specification never bans exploratory curiosity, only separates planned from unplanned tests."
+          },
+          {
+            "id": "m8-ar3-q6",
+            "archetype": "yes_no_not_given",
+            "prompt": "Journal format reform by itself is insufficient without parallel changes in university promotion and grant criteria.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Still, reforming journal formats alone cannot sustain epistemic humility unless university hiring committees and funding councils rewrite how they evaluate scholarly portfolios.",
+            "explanation": "Paragraph F directly states journal reform alone cannot sustain epistemic humility without hiring and grant reform."
+          },
+          {
+            "id": "m8-ar3-q7",
+            "archetype": "multiple_choice_single",
+            "prompt": "According to Paragraph B, why do many early-career researchers leave null findings unpublished?",
+            "options": [
+              "A — Journal competition for striking results makes submitting null outcomes appear unrewarding.",
+              "B — University ethics panels routinely prohibit releasing participant datasets when trials fail.",
+              "C — Funding agencies cancel remaining research grants whenever an intervention shows zero effect.",
+              "D — Statistical software packages cannot archive negative outcomes inside standardized meta-analyses."
+            ],
+            "acceptedAnswers": [
+              "A — Journal competition for striking results makes submitting null outcomes appear unrewarding."
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "early-career researchers who run rigorous experiments yielding null findings often conclude that drafting a manuscript is a waste of precious grant months",
+            "explanation": "Paragraph B links journal preference for striking discoveries directly to researchers abandoning null manuscripts."
+          },
+          {
+            "id": "m8-ar3-q8",
+            "archetype": "multiple_choice_single",
+            "prompt": "What happens under Stage 1 of the Registered Reports workflow described in Paragraph D?",
+            "options": [
+              "A — Editors collect raw participant responses independently before inviting external referees.",
+              "B — Peer reviewers judge the research question, sampling power, and analysis plan before data collection.",
+              "C — Authors publish preliminary positive trends while withholding exploratory subgroup comparisons.",
+              "D — Journals guarantee financial grants for multi-site replications after final outcomes are submitted."
+            ],
+            "acceptedAnswers": [
+              "B — Peer reviewers judge the research question, sampling power, and analysis plan before data collection."
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "editorial peer review occurs before a single participant is recruited or a drop of reagent is measured. Reviewers evaluate solely the importance of the research question, the statistical power of the sampling plan, and the precision of pre-specified analysis code.",
+            "explanation": "Paragraph D explains that Stage 1 review evaluates design quality before recruitment or measurement begins."
+          },
+          {
+            "id": "m8-ar3-q9",
+            "archetype": "multiple_choice_single",
+            "prompt": "What did empirical audits of participating neuroscience and behavioural journals reveal in Paragraph E?",
+            "options": [
+              "A — Registered Reports attracted significantly fewer scholarly citations than traditional journal articles.",
+              "B — Registered Reports eliminated all exploratory subgroup discoveries across clinical laboratories.",
+              "C — Registered Reports published null findings far more often while achieving comparable citation rates.",
+              "D — Sceptical editors withdrew from Registered Reports trials after two publication cycles."
+            ],
+            "acceptedAnswers": [
+              "C — Registered Reports published null findings far more often while achieving comparable citation rates."
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Registered Reports publish null findings at roughly five times the rate of traditional articles while earning citation counts comparable to conventional peers",
+            "explanation": "Paragraph E directly confirms ~5x null-finding publication alongside comparable citation counts."
+          },
+          {
+            "id": "m8-ar3-q10",
+            "archetype": "multiple_choice_multi",
+            "prompt": "Choose TWO letters, A–E: Which TWO reforms does the writer call for in Paragraph F to support long-term epistemic humility?",
+            "options": [
+              "A — Closing traditional journals that decline to adopt anonymous open peer review.",
+              "B — Dedicated grant agency funding streams reserved specifically for independent replication work.",
+              "C — Replacing quantitative statistics with qualitative historical narratives in economics.",
+              "D — Tenure boards crediting open datasets, documented code, and transparent null reports.",
+              "E — Banning junior scientists from launching small-scale exploratory pilot experiments."
+            ],
+            "acceptedAnswers": [
+              "B — Dedicated grant agency funding streams reserved specifically for independent replication work.|D — Tenure boards crediting open datasets, documented code, and transparent null reports."
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Until grant agencies reserve dedicated funding lines for independent verification—and tenure boards reward open datasets, documented code, and transparent null reports alongside novel discoveries",
+            "explanation": "Paragraph F explicitly identifies both dedicated verification funding lines (B) and tenure recognition for open datasets, code, and null reports (D)."
+          },
+          {
+            "id": "m8-ar3-q11",
+            "archetype": "matching_sentence_endings",
+            "prompt": "Complete the sentence: When analysts test numerous outlier rules and subgroup splits until a threshold appears, they exercise ...",
+            "options": [
+              "A — researcher degrees of freedom that inflate post-hoc findings.",
+              "B — dedicated municipal funding lines for independent verification.",
+              "C — in-principle acceptance prior to recruiting any study participants.",
+              "D — mandatory withdrawal of all exploratory subgroup discoveries.",
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "acceptedAnswers": [
+              "A — researcher degrees of freedom that inflate post-hoc findings."
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "well-intentioned investigators can unknowingly explore pathways until a conventional significance threshold appears—a practice methodologists term researcher degrees of freedom",
+            "explanation": "Paragraph C defines exploring analytic paths until significance appears as researcher degrees of freedom."
+          },
+          {
+            "id": "m8-ar3-q12",
+            "archetype": "matching_sentence_endings",
+            "prompt": "Complete the sentence: Once a Stage 1 Registered Report passes design scrutiny, the journal issues ...",
+            "options": [
+              "A — researcher degrees of freedom that inflate post-hoc findings.",
+              "B — dedicated municipal funding lines for independent verification.",
+              "C — in-principle acceptance prior to recruiting any study participants.",
+              "D — mandatory withdrawal of all exploratory subgroup discoveries.",
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "acceptedAnswers": [
+              "C — in-principle acceptance prior to recruiting any study participants."
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "the journal grants an in-principle acceptance guaranteeing publication regardless of whether the eventual outcome turns out positive, mixed, or null",
+            "explanation": "Paragraph D explains journals grant in-principle acceptance before data collection begins."
+          },
+          {
+            "id": "m8-ar3-q13",
+            "archetype": "matching_sentence_endings",
+            "prompt": "Complete the sentence: Critics who worried pre-registration might stifle serendipity pointed to ...",
+            "options": [
+              "A — researcher degrees of freedom that inflate post-hoc findings.",
+              "B — dedicated municipal funding lines for independent verification.",
+              "C — in-principle acceptance prior to recruiting any study participants.",
+              "D — mandatory withdrawal of all exploratory subgroup discoveries.",
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "acceptedAnswers": [
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "landmark breakthroughs from penicillin to cosmic background radiation grew out of unexpected anomalies rather than rigid checklists",
+            "explanation": "Paragraph E cites penicillin and cosmic background radiation as sceptics’ examples of unexpected anomalies."
+          },
+          {
+            "id": "m8-ar3-q14",
+            "archetype": "short_answer",
+            "prompt": "What informal nickname does Paragraph B give to publication bias when negative studies remain unprinted? (NO MORE THAN THREE WORDS):",
+            "maxWords": 3,
+            "acceptedAnswers": [
+              "file-drawer effect",
+              "the file-drawer effect"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "publication bias—commonly nicknamed the file-drawer effect",
+            "explanation": "Paragraph B explicitly names \"the file-drawer effect\" (\"file-drawer\" counts as 1 word)."
+          }
+        ]
+      }
+    }
+  ],
+  "generalTrainingReadingPassages": [
+    {
+      "id": "m8-gt-r1",
+      "title": "Section 1 — Municipal Transit Passes, Evening Trade Bursaries & Consumer Recall Notices",
+      "track": "general_training",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l1",
+          "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l2",
+          "prerequisiteSkillLabel": "Recognizing synonym paraphrases rather than word-matching traps"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Community Bulletins: Transit Passes, Trade Bursaries & Safety Notices",
+        "paragraphs": [
+          {
+            "label": "A",
+            "subTextTitle": "Notice A — MetroLink Off-Peak Smart Pass",
+            "text": "Residents aged eighteen and above living within Zones 1 to 4 may purchase the MetroLink Off-Peak Smart Pass for £42 per calendar month, granting unlimited bus and light-rail journeys after 09:30 on weekdays and all day on weekends and public holidays. Boarding any commuter tram before 09:30 on Mondays through Fridays deducts the standard single fare from your stored balance even if your monthly pass is active. Replacement cards for lost passes incur a £7 administrative fee, though damaged cards that still display a readable serial code are swapped free of charge at Central Station kiosk windows. Commuters should always tap both yellow platform readers upon boarding and alighting to prevent automatic maximum-zone fare deductions. Auto-renewal reminders arrive by text message seventy-two hours prior to monthly billing so cardholders may pause subscriptions effortlessly before holidays."
+          },
+          {
+            "label": "B",
+            "subTextTitle": "Notice B — Regional Evening Trade-Skill Bursaries",
+            "text": "The Borough Skills Trust is accepting autumn applications for 75% tuition bursaries covering evening certificate courses in solar photovoltaic wiring, refrigeration servicing, and domestic plumbing. Applicants must have resided in the borough for at least twelve consecutive months and earn below £29,000 gross annually; full-time university undergraduates are ineligible for this specific adult retraining fund. Classes meet twice weekly between 18:30 and 21:00 at Eastgate Technical College, and toolkits remain on free loan throughout the sixteen-week term provided trainees maintain at least eighty percent attendance. Career advisers also host optional portfolio clinics on alternate Thursdays to assist graduates with local trade accreditation paperwork and employer interviews. Completed online applications must include one utility bill confirming current borough residency alongside recent payslips or an accountant’s self-employment summary."
+          },
+          {
+            "label": "C",
+            "subTextTitle": "Notice C — Safety Recall: Calder Kettle Model CK-400",
+            "text": "Calder Domestic Appliances has issued a voluntary safety recall strictly for Model CK-400 cordless electric kettles manufactured between March and August 2025 carrying batch prefix 25-M on the base plate. Earlier Model CK-300 kettles and units stamped 25-S are unaffected and safe to continue using. Moisture seepage inside the handle switch of affected CK-400 batches can trigger intermittent overheating. Owners should unplug affected kettles immediately and return them to any authorized service counter for either a full cash refund or an upgraded replacement unit—no original paper till receipt is required. Households unable to visit a counter in person may request a prepaid postal courier bag via our freephone helpline. Replacement units ship within five working days accompanied by a refreshed two-year manufacturer parts warranty."
+          },
+          {
+            "label": "D",
+            "subTextTitle": "Notice D — Riverside Community Tool Library",
+            "text": "Borrow hedge trimmers, cordless drills, wallpaper steamers, and bike-repair stands instead of buying tools used once a year. Annual household membership costs £25 (or £12 for pensioners and registered apprentices) and allows up to three tools on loan simultaneously for seven days. Late returns attract a flat £2 daily surcharge per tool, capped at £14. All electric power tools must be returned brushed clean and free of paint splatters; borrowers who lose detachable charger packs are billed solely for the wholesale replacement cost rather than a brand-new kit. New members complete a quick five-minute safety briefing on Saturday mornings before reserving heavy garden machinery online. Volunteer mechanics also inspect blades, batteries, and electrical leads every Wednesday evening to guarantee safe community lending."
+          },
+          {
+            "label": "E",
+            "subTextTitle": "Notice E — Autumn Neighbourhood Bulk-Waste Collection",
+            "text": "Municipal crews will collect up to four bulky household items per property—such as mattresses, wardrobes, or broken washing machines—at no charge during the third week of October. Residents must book a collection slot online or via the automated telephone line by 16:00 on Friday, 10 October, and place booked items neatly beside their front boundary wall no earlier than 19:00 the evening before pickup. Crews will not enter back gardens or upper-floor flats, and hazardous liquids including motor oil, wet paint tins, and car batteries remain strictly excluded from kerbside collection. Reusable wooden furniture in sound condition can alternatively be diverted to the Civic Reuse Depot for donation to local families. Please tape glass cabinet doors securely with cross-strips to safeguard loaders from accidental shattering."
+          },
+          {
+            "label": "F",
+            "subTextTitle": "Notice F — Weekend Family Swimming & Quiet Lane Hours",
+            "text": "Oakwood Leisure Pool reserves Lanes 1 to 3 strictly for uninterrupted adult lap swimming from 07:00 to 09:00 every Saturday and Sunday; diving blocks and inflatable floats are not permitted during quiet lane sessions. Family splash hours run from 10:00 to 16:00, during which children under eight must be accompanied directly in the water by an adult swimmer (maximum two young children per adult). Spectators watching from the heated upper gallery enter free of charge without booking a wristband, though outdoor footwear must be covered with complimentary blue overshoes. Changing-room lockers operate on refundable £1 coins or reusable plastic tokens available at the main reception desk. Certified lifeguards remain continuously on deck throughout all weekend hours and offer free buoyancy-aid sizing checks beside Lane 6."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-gtr1-q1",
+            "archetype": "true_false_not_given",
+            "prompt": "Holders of the MetroLink Off-Peak Smart Pass can board weekday commuter trams at 08:45 without paying any extra fare.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Boarding any commuter tram before 09:30 on Mondays through Fridays deducts the standard single fare from your stored balance",
+            "explanation": "Notice A explicitly states boarding before 09:30 on weekdays deducts the standard single fare."
+          },
+          {
+            "id": "m8-gtr1-q2",
+            "archetype": "true_false_not_given",
+            "prompt": "A MetroLink card damaged in a wallet is replaced for free provided its printed serial code can still be read.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "damaged cards that still display a readable serial code are swapped free of charge at Central Station kiosk windows",
+            "explanation": "Notice A directly confirms free replacement for damaged cards with readable serial codes."
+          },
+          {
+            "id": "m8-gtr1-q3",
+            "archetype": "true_false_not_given",
+            "prompt": "Full-time university students who have lived in the borough for two years may apply for the 75% trade-skill bursary.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "full-time university undergraduates are ineligible for this specific adult retraining fund",
+            "explanation": "Notice B explicitly bars full-time university undergraduates from this fund."
+          },
+          {
+            "id": "m8-gtr1-q4",
+            "archetype": "true_false_not_given",
+            "prompt": "Owners returning an affected Calder CK-400 kettle must present their original shop receipt to claim a cash refund.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "no original paper till receipt is required",
+            "explanation": "Notice C states clearly that no original paper till receipt is required."
+          },
+          {
+            "id": "m8-gtr1-q5",
+            "archetype": "true_false_not_given",
+            "prompt": "Calder Domestic Appliances plans to launch a new Model CK-500 kettle in spring 2026.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Notice C discusses only CK-400 and CK-300; no future CK-500 release is mentioned."
+          },
+          {
+            "id": "m8-gtr1-q6",
+            "archetype": "true_false_not_given",
+            "prompt": "Municipal bulk-waste crews will carry broken washing machines down stairs from upper-floor flats if booked online.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Crews will not enter back gardens or upper-floor flats",
+            "explanation": "Notice E explicitly states crews will not enter back gardens or upper-floor flats."
+          },
+          {
+            "id": "m8-gtr1-q7",
+            "archetype": "true_false_not_given",
+            "prompt": "Oakwood Leisure Pool serves hot refreshments inside the heated upper spectator gallery.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Notice F mentions the heated upper gallery and free entry, yet never mentions food or refreshments."
+          },
+          {
+            "id": "m8-gtr1-q8",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice mentions a reduced annual membership rate specifically for retired people and apprentices? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Annual household membership costs £25 (or £12 for pensioners and registered apprentices)",
+            "explanation": "Notice D lists the £12 concession rate for pensioners and registered apprentices."
+          },
+          {
+            "id": "m8-gtr1-q9",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice specifies a minimum attendance percentage needed to keep borrowed equipment free of charge? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "toolkits remain on free loan throughout the sixteen-week term provided trainees maintain at least eighty percent attendance",
+            "explanation": "Notice B links free toolkit loans to maintaining at least 80% attendance."
+          },
+          {
+            "id": "m8-gtr1-q10",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice requires visitors who are not taking part in the main activity to cover their outdoor shoes? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "F"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Spectators watching from the heated upper gallery enter free of charge without booking a wristband, though outdoor footwear must be covered with complimentary blue overshoes.",
+            "explanation": "Notice F requires gallery spectators to wear complimentary blue overshoes."
+          },
+          {
+            "id": "m8-gtr1-q11",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice warns against setting out hazardous fluids such as motor oil for kerbside pickup? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "E"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "hazardous liquids including motor oil, wet paint tins, and car batteries remain strictly excluded from kerbside collection",
+            "explanation": "Notice E excludes motor oil, wet paint tins, and car batteries."
+          },
+          {
+            "id": "m8-gtr1-q12",
+            "archetype": "short_answer",
+            "prompt": "What batch prefix appears on the base plate of recalled Calder CK-400 kettles? (ONE CODE ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "25-M"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "carrying batch prefix 25-M on the base plate",
+            "explanation": "Notice C identifies batch prefix 25-M (25-S units are unaffected)."
+          },
+          {
+            "id": "m8-gtr1-q13",
+            "archetype": "short_answer",
+            "prompt": "What is the maximum late-return fee charged per overdue tool at the Riverside Community Tool Library? (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "£14",
+              "14",
+              "14 pounds"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Late returns attract a flat £2 daily surcharge per tool, capped at £14.",
+            "explanation": "Notice D caps late surcharges at £14."
+          },
+          {
+            "id": "m8-gtr1-q14",
+            "archetype": "short_answer",
+            "prompt": "How many children under eight may a single adult supervise in the water during family splash hours? (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "two",
+              "2"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "maximum two young children per adult",
+            "explanation": "Notice F specifies a maximum of two young children per adult swimmer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-gt-r2",
+      "title": "Section 2 — Workplace Safety Handover, Ergonomic Equipment Reimbursement & Apprenticeship Policies",
+      "track": "general_training",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l1",
+          "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+        },
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l2",
+          "prerequisiteSkillLabel": "Tracking neutral attribution and which source holds each view"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Northstar Logistics — Employee Safety & Operations Handbook Excerpts",
+        "paragraphs": [
+          {
+            "label": "A",
+            "subTextTitle": "Policy 1 — Warehouse Shift-Handover Protocol",
+            "text": "Every outgoing loading-bay supervisor must complete a ten-minute verbal and digital handover with the incoming shift lead before clocking out. Outstanding pallet audits, blocked fire exits, and forklift battery warnings must be logged inside the shared Shift Ledger rather than scribbled on loose clipboards. If a hydraulic pallet truck shows oil leakage or sluggish braking, the supervisor must attach a red Quarantine Tag to the steering handle immediately and notify Fleet Maintenance; under no circumstances may an incoming operator \"finish one quick lorry\" using a tagged machine. Weekly compliance spot-checks verify that both shift leads countersign each handover entry and confirm that battery-charging bays remain dry, ventilated, and clear of shrink-wrap packaging. Supervisors covering weekend night shifts also record ambient loading-dock lighting faults so contractors can replace blown floodlamps before Monday dawn."
+          },
+          {
+            "label": "B",
+            "subTextTitle": "Policy 2 — Ergonomic Workstation & Footwear Allowance",
+            "text": "Permanent staff who have completed their ninety-day probationary review are eligible for an annual ergonomic allowance of up to £180 toward approved composite-toe safety boots, lumbar support cushions, or anti-fatigue floor mats. Purchases require prior written sign-off from your Line Manager before ordering; Payroll Operations only processes completed expense claims once an itemized vendor invoice is uploaded within fourteen calendar days of purchase. Receipts showing only a generic credit-card slip without product descriptions will be returned unpaid. Unused portions of the annual allowance do not roll over into the following financial year, though employees changing to specialist high-voltage bays may request an additional mid-year footwear assessment. Approved vendor catalogues offering pre-negotiated bulk discounts remain pinned inside the Employee Portal so staff maximize their reimbursement budget."
+          },
+          {
+            "label": "C",
+            "subTextTitle": "Policy 3 — Accredited Apprenticeship Study-Release Leave",
+            "text": "Trainees enrolled on company-sponsored mechanical, electrical, or supply-chain apprenticeships receive one paid college-release day every week—calculated as twenty percent of contracted working hours—to attend classroom modules and complete portfolio evidence. When a seasonal depot surge clashes with a scheduled college workshop, Depot Managers may request a same-week day swap only with seven days’ advance notice to the Apprenticeship Coordinator; cancelling study release outright without replacement hours breaches national apprenticeship funding rules. Every trainee is also paired with a certified floor mentor who signs off quarterly workshop competencies and helps link classroom fault-diagnosis theory to live conveyor and refrigeration maintenance jobs. Travel expenses for external trade assessment exams are reimbursed in full alongside standard daytime mileage rates upon submission of attendance certificates."
+          },
+          {
+            "label": "D",
+            "subTextTitle": "Policy 4 — Cold-Storage Thermal Rotation Rules",
+            "text": "Personnel assigned to the minus-eighteen-degree frozen food chamber must wear issued insulated coveralls, thermal liners, and gripped cold-weather gloves inspected at the start of every shift. Continuous work inside the frozen chamber is strictly capped at forty-five minutes per cycle, followed by a mandatory fifteen-minute warm-up break inside the heated recovery lounge where hot drinks are stocked free. Staff who notice numbness in fingers or foggy visor seals must exit the chamber immediately and inform the Floor Safety Warden without waiting for the timer buzzer. Emergency push-bar doors inside every freezer aisle are tested daily prior to loading to ensure frosted gaskets never obstruct rapid manual egress. Acoustic intercom call boxes mounted at waist height along each racking lane connect directly to the main dispatch control room in case a handheld radio battery fails."
+          },
+          {
+            "label": "E",
+            "subTextTitle": "Policy 5 — Incident & Near-Miss Reporting Without Blame",
+            "text": "Northstar Logistics treats near-miss reports—such as a loosely strapped pallet shifting on a high rack without striking anyone—with the same analytical urgency as actual injuries. Any employee or agency contractor may submit a confidential near-miss entry via wall-mounted QR kiosks inside two minutes, and the Health & Safety Officer reviews all submissions every Wednesday morning. Crucially, honest reporting of equipment faults or near-misses never triggers disciplinary points; penalties apply solely when staff deliberately bypass lockout guards or conceal a collision. Monthly bulletin boards summarize anonymized corrective steps taken after staff reports—such as widening convex mirror angles or repainting pedestrian walkways—so teams see tangible safety improvements from speaking up. Quarterly town-hall reviews invite floor operatives from each shift to nominate high-impact ergonomic upgrades funded directly from the depot safety reserve."
+          },
+          {
+            "label": "F",
+            "subTextTitle": "Policy 6 — Cross-Depot Internal Transfer Applications",
+            "text": "Employees with at least six months of continuous service and zero active written warnings may apply directly for open roles at partner regional depots through the internal Careers Board five days before posts open to external applicants. Candidates must notify their current Line Manager out of courtesy once shortlisted for interview, though a Line Manager cannot block a transfer permanently—at most, operational handover requirements may delay a start date by up to four weeks while a replacement is inducted. Seniority tenure, accrued annual leave balances, and workplace pension contributions transfer seamlessly across all wholly owned Northstar Logistics branches without requiring a fresh probationary waiting period. Staff relocating more than forty miles to fill specialist refrigeration or fleet technician vacancies may additionally apply for a one-off settling-in relocation grant."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-gtr2-q1",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Handover Note — Supervisors log pallet audits and forklift battery warnings inside the shared ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "Shift Ledger"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "must be logged inside the shared Shift Ledger rather than scribbled on loose clipboards",
+            "explanation": "Policy 1 requires logging warnings inside the shared Shift Ledger."
+          },
+          {
+            "id": "m8-gtr2-q2",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Handover Note — A faulty hydraulic pallet truck must receive a red ___ on its steering handle (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "Quarantine Tag"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "the supervisor must attach a red Quarantine Tag to the steering handle immediately",
+            "explanation": "Policy 1 specifies attaching a red Quarantine Tag."
+          },
+          {
+            "id": "m8-gtr2-q3",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Allowance Note — Expense claims require uploading an itemized ___ within 14 days (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "vendor invoice"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "once an itemized vendor invoice is uploaded within fourteen calendar days of purchase",
+            "explanation": "Policy 2 mandates an itemized vendor invoice (generic credit-card slips are rejected)."
+          },
+          {
+            "id": "m8-gtr2-q4",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Cold-Storage Note — Continuous work inside the frozen chamber is strictly limited to ___ minutes per cycle (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "forty-five",
+              "45"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Continuous work inside the frozen chamber is strictly capped at forty-five minutes per cycle",
+            "explanation": "Policy 4 caps frozen-chamber cycles at forty-five minutes."
+          },
+          {
+            "id": "m8-gtr2-q5",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Cold-Storage Note — After each cycle, staff take a 15-minute break inside the heated ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "recovery lounge"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "followed by a mandatory fifteen-minute warm-up break inside the heated recovery lounge",
+            "explanation": "Policy 4 names the \"heated recovery lounge\"; \"heated\" is printed before the blank."
+          },
+          {
+            "id": "m8-gtr2-q6",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Must give written approval BEFORE an employee buys safety boots or ergonomic cushions:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "A — Line Manager"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Purchases require prior written sign-off from your Line Manager before ordering",
+            "explanation": "Policy 2 assigns pre-purchase approval to the Line Manager, while Payroll only reimburses afterward."
+          },
+          {
+            "id": "m8-gtr2-q7",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Must receive seven days’ advance notice if a depot surge requires swapping an apprentice’s study day:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "C — Apprenticeship Coordinator"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Depot Managers may request a same-week day swap only with seven days’ advance notice to the Apprenticeship Coordinator",
+            "explanation": "Policy 3 specifies seven days’ advance notice to the Apprenticeship Coordinator."
+          },
+          {
+            "id": "m8-gtr2-q8",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Must be alerted immediately if a cold-storage worker notices numb fingers or foggy visor seals:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "D — Floor Safety Warden"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "must exit the chamber immediately and inform the Floor Safety Warden without waiting for the timer buzzer",
+            "explanation": "Policy 4 instructs staff to inform the Floor Safety Warden immediately."
+          },
+          {
+            "id": "m8-gtr2-q9",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Audits all confidential QR near-miss entries every Wednesday morning:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "E — Health & Safety Officer"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "the Health & Safety Officer reviews all submissions every Wednesday morning",
+            "explanation": "Policy 5 assigns weekly Wednesday near-miss reviews to the Health & Safety Officer."
+          },
+          {
+            "id": "m8-gtr2-q10",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 1 — Staff must finish a ninety-day ___ review before claiming the £180 ergonomic allowance (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "probationary"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Permanent staff who have completed their ninety-day probationary review are eligible",
+            "explanation": "Policy 2 specifies completing the ninety-day probationary review."
+          },
+          {
+            "id": "m8-gtr2-q11",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 2 — Honest near-miss reporting incurs no penalties unless staff bypass ___ guards or hide a collision (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "lockout"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "penalties apply solely when staff deliberately bypass lockout guards or conceal a collision",
+            "explanation": "Policy 5 restricts disciplinary points to bypassing lockout guards or concealing collisions."
+          },
+          {
+            "id": "m8-gtr2-q12",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 3 — Internal vacancies appear on the Careers Board ___ days before external advertising opens (ONE NUMBER / WORD):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "five",
+              "5"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "through the internal Careers Board five days before posts open to external applicants",
+            "explanation": "Policy 6 gives internal staff a five-day advance window."
+          },
+          {
+            "id": "m8-gtr2-q13",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 4 — Operational handover needs may delay an internal transfer start date by at most four ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "weeks"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "operational handover requirements may delay a start date by up to four weeks while a replacement is inducted",
+            "explanation": "Policy 6 caps transfer start delays at four weeks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-gt-r3",
+      "title": "Section 3 — The Quiet Revival of Night Trains & Regional Rail Sleeper Networks",
+      "track": "general_training",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l5",
+          "prerequisiteSkillLabel": "Detecting author stance, hedging qualifiers, and subtle bias"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l5",
+          "prerequisiteSkillLabel": "Comparing contrasting viewpoints across multiple named researchers"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "The Quiet Revival of Night Trains and Regional Rail Sleeper Networks",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "For nearly three decades following the rise of budget airlines in the early 1990s, overnight sleeper trains seemed bound for transport museums. National rail operators across Western Europe and parts of South Asia quietly retired ageing couchette carriages, concluding that passengers would always prefer a ninety-minute flight over ten hours on steel tracks. Yet over the past six years, a surprising reversal has gathered momentum. From Vienna and Zurich to Milan, Brussels, and Scottish Highland corridors, newly refurbished night trains are routinely selling out weeks in advance—prompting railway ministries and private rolling-stock manufacturers to reconsider the economics of sleeping on the move. Even peak winter ski corridors and summer coastal routes now record waiting lists months prior to school holidays, surprising transport forecasters who had written overnight passenger rail off as an irreversible relic. Newly formed cross-border cooperatives are even leasing surplus sleeping coaches to restore abandoned city pairs linking Amsterdam, Prague, and Alpine mountain valleys."
+          },
+          {
+            "label": "B",
+            "text": "Part of this resurgence clearly reflects rising climate consciousness among younger travellers and corporate sustainability policies that discourage short-haul aviation on routes under one thousand kilometres. Even so, transport historian Elena Rossi warns against explaining the sleeper boom purely through environmental idealism. Equally powerful, she argues, is the hidden exhaustion of modern airport friction: travelling to distant peripheral terminals, queuing through security screening, paying for cabin luggage, and booking an early-morning hotel room turns a nominal ninety-minute flight into a fragmented five-hour ordeal. Boarding a city-centre sleeper at ten in the evening and stepping onto a destination platform at eight the next morning converts dead transit time into genuine rest. For regional consultants and university lecturers attending morning conferences, arriving refreshed downtown without pre-dawn taxi rides often outweighs saving two hours on paper. Families travelling with toddlers likewise appreciate strolling along carpeted corridors rather than keeping restless children buckled inside cramped departure lounges."
+          },
+          {
+            "label": "C",
+            "text": "Modern carriage design has also dismantled the spartan stereotypes that once alienated business and solo travellers. Earlier six-berth compartments offered minimal acoustic insulation, shared corridor washrooms, and awkward luggage racks. Contemporary next-generation fleets—such as Austria’s Nightjet rolling stock—now feature compact private mini-cabins stacked like capsule pods alongside en-suite double berths equipped with silent air-conditioning, reading lamps, and magnetic keycard locks. According to passenger surveys conducted by operator ÖBB, privacy and reliable morning arrival punctuality rank higher than restaurant dining cars when solo commuters decide whether to switch permanently from early flights. Dedicated wheelchair-accessible suites and secure bicycle storage bays have broadened appeal further, attracting multi-generational holidaymakers and long-distance cycle tourists who previously struggled with strict airline baggage rules. Upgraded wireless charging shelves, sound-damped bogies, and fresh breakfast trays delivered quietly before disembarkation have transformed overnight rail into an understated mobile hotel."
+          },
+          {
+            "label": "D",
+            "text": "Nevertheless, running profitable overnight rail services remains far trickier than enthusiasts assume. Unlike daytime intercity coaches that complete four or five revenue-generating loops every twenty-four hours, a sleeper carriage earns income on strictly one journey per night before sitting idle inside maintenance sidings all afternoon. Worse still, night trains must navigate cross-border patchwork grids with differing overhead electrical voltages, incompatible signalling beacons, and steep track-access tolls charged by national infrastructure managers. Because aviation jet fuel remains largely exempt from cross-border excise duties while electric railways pay full grid tariffs and track tolls, sleeper operators often struggle to keep ticket prices competitive with off-peak budget flights. Securing long-term private financing for specialized sleeper fleets therefore proves far harder than leasing standard daytime commuter sets. Laundering hundreds of linen sets daily and staffing overnight attendants across multiple national labour jurisdictions add further recurring operating costs rarely visible to casual admirers."
+          },
+          {
+            "label": "E",
+            "text": "Infrastructure scheduling presents a further hidden obstacle. Overnight hours are traditionally reserved for heavy freight locomotives and essential track-welding maintenance crews, leaving sleeper dispatchers squeezed into narrow timetable windows. When unplanned line repairs force a night express onto slow regional diversion tracks, a ninety-minute delay ripples through morning commuter junctions and erodes business travellers’ confidence. Rail engineers therefore advocate constructing dedicated passing loops and harmonized digital signalling systems across borders so passenger sleepers and freight wagons share nocturnal corridors smoothly without sacrificing reliability. Transparent multi-month engineering calendars published jointly by neighbouring rail agencies would also let operators adjust departure windows early rather than cancelling booked sleeper tickets days before travel. Where trunk corridors reserve protected night-train paths in advance, on-time arrival reliability climbs above ninety percent even during peak summer construction months."
+          },
+          {
+            "label": "F",
+            "text": "Looking ahead, few analysts expect sleeper networks to replace aviation across continental oceans or replace daytime high-speed rail on three-hour intercity hops. Rather, night trains occupy a distinct middle sweet spot—journeys spanning roughly seven hundred to fifteen hundred kilometres where daytime rail consumes a full working day while flying wastes an evening in transit. If transport ministries equalize cross-border track charges and pool public financing for standardized multi-voltage carriages, overnight rail can evolve from a nostalgic boutique novelty into a dependable backbone of low-carbon regional mobility. Integrated single-ticket booking platforms linking national rail operators will prove equally decisive, ensuring travellers can reserve connecting international berths as effortlessly as a return flight. Treated as strategic public climate infrastructure rather than isolated commercial curiosities, night trains offer a rare transport upgrade that lowers emissions while restoring comfort to long-distance travel."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-gtr3-q1",
+            "archetype": "yes_no_not_given",
+            "prompt": "Elena Rossi believes environmental concern is the sole explanation for the recent rebound in overnight sleeper demand.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "transport historian Elena Rossi warns against explaining the sleeper boom purely through environmental idealism. Equally powerful, she argues, is the hidden exhaustion of modern airport friction",
+            "explanation": "Paragraph B explicitly notes Rossi warns against citing environmental idealism alone, pointing equally to airport friction."
+          },
+          {
+            "id": "m8-gtr3-q2",
+            "archetype": "yes_no_not_given",
+            "prompt": "Solo commuters surveyed by ÖBB valued privacy and morning punctuality more highly than onboard restaurant dining cars.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "privacy and reliable morning arrival punctuality rank higher than restaurant dining cars when solo commuters decide whether to switch permanently from early flights",
+            "explanation": "Paragraph C directly confirms ÖBB’s survey ranking."
+          },
+          {
+            "id": "m8-gtr3-q3",
+            "archetype": "yes_no_not_given",
+            "prompt": "Austria’s Nightjet carriages are currently manufactured inside Italy rather than Austria.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph C describes Nightjet features without mentioning where the carriages are manufactured."
+          },
+          {
+            "id": "m8-gtr3-q4",
+            "archetype": "yes_no_not_given",
+            "prompt": "A sleeper carriage generates revenue across as many daily trips as a standard daytime intercity carriage.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Unlike daytime intercity coaches that complete four or five revenue-generating loops every twenty-four hours, a sleeper carriage earns income on strictly one journey per night",
+            "explanation": "Paragraph D directly contrasts daytime coaches (4–5 loops) with sleeper carriages (strictly one journey per night)."
+          },
+          {
+            "id": "m8-gtr3-q5",
+            "archetype": "yes_no_not_given",
+            "prompt": "Cross-border tax exemptions on aviation fuel currently place electric night-train operators at a pricing disadvantage.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Because aviation jet fuel remains largely exempt from cross-border excise duties while electric railways pay full grid tariffs and track tolls, sleeper operators often struggle to keep ticket prices competitive",
+            "explanation": "Paragraph D directly links fuel-tax asymmetry and track tolls to pricing pressure on sleeper operators."
+          },
+          {
+            "id": "m8-gtr3-q6",
+            "archetype": "yes_no_not_given",
+            "prompt": "Overnight rail operators are already planning to replace three-hour daytime high-speed trains across Europe.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "few analysts expect sleeper networks to replace aviation across continental oceans or replace daytime high-speed rail on three-hour intercity hops",
+            "explanation": "Paragraph F explicitly states sleeper networks are not expected to replace three-hour daytime high-speed rail."
+          },
+          {
+            "id": "m8-gtr3-q7",
+            "archetype": "multiple_choice_single",
+            "prompt": "According to Paragraph B, what practical advantage does a 10 p.m. city-centre sleeper hold over a short early flight?",
+            "options": [
+              "A — It eliminates border passport inspection completely across all international junctions.",
+              "B — It converts unproductive airport-transit hours into uninterrupted overnight rest.",
+              "C — It guarantees ticket fares at half the cost of seasonal budget airlines.",
+              "D — It departs directly from suburban motorway junctions with free car parking."
+            ],
+            "acceptedAnswers": [
+              "B — It converts unproductive airport-transit hours into uninterrupted overnight rest."
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Boarding a city-centre sleeper at ten in the evening and stepping onto a destination platform at eight the next morning converts dead transit time into genuine rest.",
+            "explanation": "Paragraph B contrasts fragmented airport friction with sleeping overnight from city centre to city centre."
+          },
+          {
+            "id": "m8-gtr3-q8",
+            "archetype": "multiple_choice_single",
+            "prompt": "What technical barrier complicates running a single overnight sleeper train across multiple countries in Paragraph D?",
+            "options": [
+              "A — Varying overhead electrical voltages and incompatible national signalling systems.",
+              "B — A shortage of trained restaurant chefs willing to work late evening shifts.",
+              "C — Prohibitions on magnetic keycard locks inside mountain railway tunnels.",
+              "D — Strict speed limits preventing sleeper trains from exceeding fifty kilometres per hour."
+            ],
+            "acceptedAnswers": [
+              "A — Varying overhead electrical voltages and incompatible national signalling systems."
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "night trains must navigate cross-border patchwork grids with differing overhead electrical voltages, incompatible signalling beacons, and steep track-access tolls",
+            "explanation": "Paragraph D highlights differing overhead voltages and incompatible signalling beacons."
+          },
+          {
+            "id": "m8-gtr3-q9",
+            "archetype": "multiple_choice_single",
+            "prompt": "Why do overnight track-welding repairs pose a special reliability risk for sleeper trains in Paragraph E?",
+            "options": [
+              "A — Welding crews shut down municipal electricity grids feeding railway ticket offices.",
+              "B — Slow regional diversions create arrival delays that spill into morning commuter hubs.",
+              "C — Heavy freight locomotives refuse to share tracks with electric passenger coaches.",
+              "D — Track maintenance happens strictly during summer weekends when demand peaks."
+            ],
+            "acceptedAnswers": [
+              "B — Slow regional diversions create arrival delays that spill into morning commuter hubs."
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "When unplanned line repairs force a night express onto slow regional diversion tracks, a ninety-minute delay ripples through morning commuter junctions and erodes business travellers’ confidence.",
+            "explanation": "Paragraph E explains diversions cause delays that cascade through morning commuter junctions."
+          },
+          {
+            "id": "m8-gtr3-q10",
+            "archetype": "multiple_choice_single",
+            "prompt": "What journey distance range represents the core market \"sweet spot\" for night trains in Paragraph F?",
+            "options": [
+              "A — Under three hundred kilometres between neighbouring suburban commuter towns.",
+              "B — Between seven hundred and fifteen hundred kilometres across regional corridors.",
+              "C — Intercontinental routes exceeding four thousand kilometres across major oceans.",
+              "D — Short ninety-minute tourist excursions along scenic coastal branches."
+            ],
+            "acceptedAnswers": [
+              "B — Between seven hundred and fifteen hundred kilometres across regional corridors."
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "journeys spanning roughly seven hundred to fifteen hundred kilometres where daytime rail consumes a full working day while flying wastes an evening in transit",
+            "explanation": "Paragraph F explicitly defines the 700–1,500 km sweet spot."
+          },
+          {
+            "id": "m8-gtr3-q11",
+            "archetype": "short_answer",
+            "prompt": "What compact solo-sleeper design stacked like capsule pods appears on Austria’s newer Nightjet fleets? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "mini-cabins"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "compact private mini-cabins stacked like capsule pods alongside en-suite double berths",
+            "explanation": "Paragraph C names \"mini-cabins\" (hyphenated compound = 1 word)."
+          },
+          {
+            "id": "m8-gtr3-q12",
+            "archetype": "short_answer",
+            "prompt": "Where do idle sleeper carriages typically spend the afternoon between nightly runs? Inside ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "maintenance sidings"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "before sitting idle inside maintenance sidings all afternoon",
+            "explanation": "Paragraph D states idle carriages sit inside maintenance sidings."
+          },
+          {
+            "id": "m8-gtr3-q13",
+            "archetype": "short_answer",
+            "prompt": "What track feature do rail engineers propose building alongside harmonized digital signalling so freight and sleepers share night routes smoothly? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "passing loops"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Rail engineers therefore advocate constructing dedicated passing loops and harmonized digital signalling systems across borders",
+            "explanation": "Paragraph E recommends dedicated passing loops."
+          }
+        ]
+      }
+    }
+  ]
 };

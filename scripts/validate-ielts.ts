@@ -24,6 +24,8 @@ import {
   ieltsBlueprintCatalogSchema,
 } from '../curriculum/ielts/schema.ts';
 import type { IeltsBlueprintCatalog } from '../src/types/ielts.ts';
+import { MEMORIZED_SPEAKING_CLICHE_WATCHLIST } from '../src/lib/ielts/speaking-evaluator.ts';
+import { scanIeltsContrastiveGrammar } from '../src/lib/ielts/writing-evaluator.ts';
 import {
   compileGeneratedIeltsSource,
   GENERATED_IELTS_PATH,
@@ -575,7 +577,7 @@ export function validateIeltsFullPipeline(): IeltsFullValidationReport {
         }
       }
 
-      // (c) Stage 3 microCheck length parity
+      // (c) Stage 3 microCheck length parity + Wave B Clause-Tap Noticing & Band 7.0 Plateau Specimen
       const mc = lesson.content.coreConcept.microCheck;
       microCheckTotal += 1;
       if (
@@ -583,6 +585,101 @@ export function validateIeltsFullPipeline(): IeltsFullValidationReport {
         countWords(mc.awkwardBand6Sentence)
       ) {
         microCheckNaturalLonger += 1;
+      }
+
+      const noticing = lesson.content.coreConcept.clauseTapNoticing;
+      if (!noticing) {
+        errors.push(
+          `[wave-b] Lesson ${lesson.id} is missing coreConcept.clauseTapNoticing`
+        );
+      } else {
+        if (noticing.clauses.length < 3 || noticing.clauses.length > 5) {
+          errors.push(
+            `[wave-b] Lesson ${lesson.id} clauseTapNoticing must contain 3..5 clauses`
+          );
+        }
+        const slipCount = noticing.clauses.filter((c) => c.isCeilingSlip).length;
+        if (slipCount !== 1) {
+          errors.push(
+            `[wave-b] Lesson ${lesson.id} clauseTapNoticing must mark strictly 1 clause as isCeilingSlip=true (found ${slipCount})`
+          );
+        }
+      }
+
+      if (!lesson.content.coreConcept.band7CeilingSpecimen) {
+        errors.push(
+          `[wave-b] Lesson ${lesson.id} is missing coreConcept.band7CeilingSpecimen`
+        );
+      }
+
+      // Wave B Gate: M6 Playable Band 8.0 Spoken Models (chunk markers, 0 clichés, 0 contrastive slips)
+      if (lesson.content.mastery.kind === 'speaking') {
+        const sp = lesson.content.mastery;
+        const modelsToVerify: Array<{
+          label: string;
+          model:
+            | { stressMarkedTranscript: string; cleanSpokenText: string }
+            | undefined;
+        }> = [];
+
+        if (sp.part1Questions && sp.part1Questions.length > 0) {
+          if (
+            !sp.part1ModelResponses ||
+            sp.part1ModelResponses.length !== sp.part1Questions.length
+          ) {
+            errors.push(
+              `[wave-b] Speaking lesson ${lesson.id} part1ModelResponses must match part1Questions.length (${sp.part1Questions.length})`
+            );
+          } else {
+            sp.part1ModelResponses.forEach((m, idx) =>
+              modelsToVerify.push({ label: `part1[${idx}]`, model: m })
+            );
+          }
+        }
+        if (sp.cueCard) {
+          modelsToVerify.push({
+            label: 'cueCard',
+            model: sp.cueCard.band8SpokenModel,
+          });
+        }
+        if (sp.part3FollowUps && sp.part3FollowUps.length > 0) {
+          sp.part3FollowUps.forEach((item, idx) =>
+            modelsToVerify.push({
+              label: `part3FollowUps[${idx}]`,
+              model: item.band8SpokenModel,
+            })
+          );
+        }
+
+        for (const entry of modelsToVerify) {
+          if (!entry.model) {
+            errors.push(
+              `[wave-b] Speaking lesson ${lesson.id} ${entry.label} is missing band8SpokenModel`
+            );
+            continue;
+          }
+          if (!entry.model.stressMarkedTranscript.includes('|')) {
+            errors.push(
+              `[wave-b] Speaking lesson ${lesson.id} ${entry.label} stressMarkedTranscript must include '|' thought-group markers`
+            );
+          }
+          const lowerClean = entry.model.cleanSpokenText.toLowerCase();
+          for (const cliche of MEMORIZED_SPEAKING_CLICHE_WATCHLIST) {
+            if (lowerClean.includes(cliche.toLowerCase())) {
+              errors.push(
+                `[wave-b] Speaking lesson ${lesson.id} ${entry.label} contains memorized cliché "${cliche}"`
+              );
+            }
+          }
+          const slips = scanIeltsContrastiveGrammar(
+            entry.model.cleanSpokenText
+          );
+          if (slips.length > 0) {
+            errors.push(
+              `[wave-b] Speaking lesson ${lesson.id} ${entry.label} triggered contrastive slip(s): ${slips.map((s) => s.matchedText).join(', ')}`
+            );
+          }
+        }
       }
 
       // (d) M1 Orientation triageItems de-cueing
@@ -719,6 +816,141 @@ export function validateIeltsFullPipeline(): IeltsFullValidationReport {
       if (m5LongShare > 0.5) {
         errors.push(
           `[psychometrics] M5 Listening MCQ strictly-longest-option-wins rate ${(m5LongShare * 100).toFixed(1)}% (${m5McqLongestWins}/${m5McqTotal}) exceeds 50%`
+        );
+      }
+    }
+
+    // Wave B Gate: M8 Full-Density Endurance Pack (m8.json)
+    const endurance = authored.authoredEndurancePack;
+    if (!endurance) {
+      errors.push(
+        '[wave-b] Missing authored M8 Full-Endurance Pack (curriculum/ielts/units/m8.json)'
+      );
+    } else {
+      if (endurance.listeningSections.length !== 4) {
+        errors.push(
+          `[wave-b] m8.json expected 4 listeningSections, found ${endurance.listeningSections.length}`
+        );
+      }
+      let m8LstQuestions = 0;
+      let m8LstWords = 0;
+      for (const sec of endurance.listeningSections) {
+        const turns = sec.mastery.scriptTurns;
+        m8LstWords += turns.reduce((acc, t) => acc + countWords(t.line), 0);
+        const distractorCount = turns.filter((t) => t.isDistractorTurn).length;
+        if (distractorCount < 2) {
+          errors.push(
+            `[wave-b] m8.json listening ${sec.id} requires >= 2 distractor buffer turns (found ${distractorCount})`
+          );
+        }
+        if (
+          sec.mastery.section === 2 &&
+          sec.mastery.mapPlanSpec?.compassOrientation !== 'north_up'
+        ) {
+          errors.push(
+            `[wave-b] m8.json listening Section 2 (${sec.id}) must define a north_up mapPlanSpec`
+          );
+        }
+        const qs = sec.mastery.questions;
+        m8LstQuestions += qs.length;
+        for (let i = 0; i < qs.length; i += 1) {
+          const q = qs[i]!;
+          if (
+            typeof q.evidenceTurnIndex !== 'number' ||
+            q.evidenceTurnIndex < 0 ||
+            q.evidenceTurnIndex >= turns.length
+          ) {
+            errors.push(
+              `[wave-b] m8.json listening question ${q.id} missing valid evidenceTurnIndex`
+            );
+          } else {
+            if (turns[q.evidenceTurnIndex]?.isDistractorTurn === true) {
+              errors.push(
+                `[wave-b] m8.json listening question ${q.id} evidenceTurnIndex points to distractor turn`
+              );
+            }
+            if (i > 0) {
+              const prevIdx = qs[i - 1]?.evidenceTurnIndex;
+              if (
+                typeof prevIdx === 'number' &&
+                prevIdx > q.evidenceTurnIndex
+              ) {
+                errors.push(
+                  `[wave-b] m8.json listening chronology inversion in ${sec.id} at ${q.id}`
+                );
+              }
+            }
+          }
+        }
+      }
+      if (m8LstQuestions !== 40) {
+        errors.push(
+          `[wave-b] m8.json listeningSections must total 40 questions (found ${m8LstQuestions})`
+        );
+      }
+      if (m8LstWords < 2200) {
+        errors.push(
+          `[wave-b] m8.json listeningSections total words (${m8LstWords}) must be >= 2,200`
+        );
+      }
+
+      if (endurance.academicReadingPassages.length !== 3) {
+        errors.push(
+          `[wave-b] m8.json expected 3 academicReadingPassages, found ${endurance.academicReadingPassages.length}`
+        );
+      }
+      let m8AcadQs = 0;
+      let m8AcadWords = 0;
+      for (const p of endurance.academicReadingPassages) {
+        m8AcadQs += p.mastery.questions.length;
+        m8AcadWords += p.mastery.paragraphs.reduce(
+          (acc, para) => acc + countWords(para.text),
+          0
+        );
+      }
+      if (m8AcadQs !== 40) {
+        errors.push(
+          `[wave-b] m8.json academicReadingPassages must total 40 questions (found ${m8AcadQs})`
+        );
+      }
+      if (m8AcadWords < 2450) {
+        errors.push(
+          `[wave-b] m8.json academicReadingPassages total words (${m8AcadWords}) must be >= 2,450`
+        );
+      }
+
+      if (endurance.generalTrainingReadingPassages.length !== 3) {
+        errors.push(
+          `[wave-b] m8.json expected 3 generalTrainingReadingPassages, found ${endurance.generalTrainingReadingPassages.length}`
+        );
+      }
+      let m8GtQs = 0;
+      let m8GtWords = 0;
+      endurance.generalTrainingReadingPassages.forEach((p, idx) => {
+        m8GtQs += p.mastery.questions.length;
+        m8GtWords += p.mastery.paragraphs.reduce(
+          (acc, para) => acc + countWords(para.text),
+          0
+        );
+        if (idx < 2) {
+          const missingSubTitles = p.mastery.paragraphs.filter(
+            (para) => !para.subTextTitle?.trim()
+          );
+          if (missingSubTitles.length > 0) {
+            errors.push(
+              `[wave-b] m8.json GT Section ${idx + 1} (${p.id}) paragraphs must define subTextTitle notices`
+            );
+          }
+        }
+      });
+      if (m8GtQs !== 40) {
+        errors.push(
+          `[wave-b] m8.json generalTrainingReadingPassages must total 40 questions (found ${m8GtQs})`
+        );
+      }
+      if (m8GtWords < 2200) {
+        errors.push(
+          `[wave-b] m8.json generalTrainingReadingPassages total words (${m8GtWords}) must be >= 2,200`
         );
       }
     }

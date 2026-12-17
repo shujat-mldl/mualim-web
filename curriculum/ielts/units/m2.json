@@ -116,6 +116,35 @@
             "awkwardBand6Sentence": "Mark FALSE right away because satellite imaging is obviously much cheaper than underwater sonar surveys in modern marine research, even if the passage itself never directly mentions any cost comparison.",
             "naturalBand8Sentence": "Mark NOT GIVEN because the passage confirms researchers used acoustic mapping, yet never compares its financial cost against satellite imaging.",
             "why": "Outside background assumptions cannot create a FALSE verdict. Without a verbatim statement comparing affordability between acoustic mapping and satellite imaging, the text is silent—making NOT GIVEN the only evidence-grounded answer."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the reasoning step that converts a NOT GIVEN item into a preventable Band 6.0 mark loss.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l1-c1",
+                "text": "I verify the exact plural form \"sediment cores\" from Paragraph D while obeying the TWO WORDS cap,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Exact verbatim plural extraction obeying maxWords. Look for imported world knowledge."
+              },
+              {
+                "id": "m2-l1-c2",
+                "text": "mark TRUE because mangroves absorb storm waves well and are obviously cheaper than concrete seawalls in real life,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Importing outside real-world assumptions when the passage never compares mangrove cost against seawalls breaks the NOT GIVEN rule."
+              },
+              {
+                "id": "m2-l1-c3",
+                "text": "and reject \"every coastal site\" as FALSE after underlining \"only a subset of intertidal plots\" in Paragraph B.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Textbook FALSE proof-span verification where an extreme quantifier directly contradicts a hedged sentence."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I check the passage for keywords before answering T/F/NG and usually catch obvious FALSE opposites, though when two concepts appear in the same paragraph I sometimes infer an unstated comparison as TRUE.",
+            "plateauNote": "Accurate on clear factual matches, yet inferring implicit comparisons between co-occurring nouns caps Reading around 29–31/40 instead of Band 8.0+ precision."
           }
         },
         "mastery": {
@@ -435,6 +464,35 @@
             "awkwardBand6Sentence": "YES, because the sentence explicitly states that diagnostic algorithms will soon render specialist clinicians redundant.",
             "naturalBand8Sentence": "NO, because the writer attributes that prediction to 'automation promoters' and immediately counters it with hospital trial evidence showing specialist oversight remains essential.",
             "why": "Tracking attribution ('promoters insist') and the concessive turn ('yet hospital trials show') reveals that the writer directly rejects the redundancy claim."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause where the reader confuses a cited third-party claim with the writer’s own view.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l2-c1",
+                "text": "I read the MCQ stem first and summarize the paragraph’s logic mentally before scanning Options A–D,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong anti-echo discipline. Look for an attribution misread on Yes/No/Not Given."
+              },
+              {
+                "id": "m2-l2-c2",
+                "text": "mark YES because Paragraph A says software vendors promise bias-free recruitment,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! \"Vendors promise\" attributes the claim to an outside party—when the writer undercuts it with independent audit evidence, the writer’s own view is NO."
+              },
+              {
+                "id": "m2-l2-c3",
+                "text": "and eliminate any option whose causal explanation contradicts the closing evidence in Paragraph F.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate logic-and-scope elimination. Re-check how attribution verbs signal speaker ownership."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I look for opinion adjectives like \"promising\" or \"flawed\" to identify the writer’s attitude, and I generally spot clear disagreements, though subtle concessive pivots (\"while advocates claim...\") occasionally mislead me.",
+            "plateauNote": "Handles direct opinion statements well, yet Band 8.0 Section 3 passages systematically embed concessive attribution pivots where the writer’s actual verdict lands only after \"yet/however\"."
           }
         },
         "mastery": {
@@ -736,6 +794,35 @@
             "awkwardBand6Sentence": "Heading ii — Heavy daytime traffic disruption caused across central city avenues by noisy urban construction equipment and delivery trucks.",
             "naturalBand8Sentence": "Heading iv — Physical design barriers that complicate residential conversion of commercial towers.",
             "why": "The crane comment is a single-sentence minor detail; the governing claim of the entire paragraph is the architectural barrier to converting commercial offices into housing."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the reading shortcut that causes the Single-Sentence Detail Trap on Matching Headings.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l3-c1",
+                "text": "I complete Matching Headings first so I build a clear structural map of every paragraph,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Optimal ordering: mapping paragraphs first makes subsequent out-of-order Paragraph Info lookups much faster."
+              },
+              {
+                "id": "m2-l3-c2",
+                "text": "select Heading vii (\"Advances in elevator engineering\") simply because sentence 3 mentions a steel elevator shaft,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Matching a heading to one concrete example noun ignores Paragraph D’s governing claim about office-to-housing conversion constraints."
+              },
+              {
+                "id": "m2-l3-c3",
+                "text": "and verify whether a mid-paragraph \"however\" reverses the opening traditional assumption.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Essential Band 8.0 skill: main ideas frequently sit after a mid-paragraph contrast pivot."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I read the opening and closing sentences of each paragraph to pick Matching Headings quickly, which works on straightforward paragraphs though I miss shifted main ideas hidden in sentence 3.",
+            "plateauNote": "First-and-last-sentence skimming succeeds roughly 70% of the time (Band 7.0), yet IELTS deliberately plants concessive topic reversals mid-paragraph to separate Band 7.0 from Band 8.0+."
           }
         },
         "mastery": {
@@ -1056,6 +1143,35 @@
             "awkwardBand6Sentence": "Dr. Sato, because his name appears first in the sentence describing short modular certificates.",
             "naturalBand8Sentence": "Dr. Osei, because the concessive clause pairs Sato with praise for software updates while attributing the warning about regulated hospital employers directly to Osei.",
             "why": "Proximity to a topic noun does not equal ownership of the viewpoint—always match the exact reporting verb ('praises' vs. 'warns') to its grammatical subject."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the mistake that causes missed researcher ownership on Matching Features.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l4-c1",
+                "text": "On Sentence Endings, I check grammatical syntax with the stem before verifying factual meaning,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Correct Two-Key Check sequence. Inspect the researcher scanning strategy next."
+              },
+              {
+                "id": "m2-l4-c2",
+                "text": "check Dr. Elena Vance’s first appearance in Paragraph B and rule her out immediately without scanning Paragraphs C–F,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Named researchers frequently reappear in later paragraphs with a second distinct finding that answers a different Matching Features question."
+              },
+              {
+                "id": "m2-l4-c3",
+                "text": "and reject any grammatically smooth ending whose causal claim is absent from the passage.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Smart verification against passage evidence. Re-examine the single-mention scan assumption."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I scan for each researcher’s surname as each question arises and match the closest quote nearby, though when two scholars are contrasted inside one concessive sentence I sometimes swap their claims.",
+            "plateauNote": "Locates researcher names accurately, yet scanning piecemeal without circling every occurrence across the whole text leaves multi-mention attribution swaps exposed."
           }
         },
         "mastery": {
@@ -1373,6 +1489,35 @@
             "awkwardBand6Sentence": "of nocturnal melatonin (3 words — mistakenly repeats the boundary preposition \"of\" printed right before the summary blank and breaks maxWords)",
             "naturalBand8Sentence": "nocturnal melatonin (2 words — exact verbatim noun phrase fitting cleanly after 'of')",
             "why": "'of' is already printed before the blank, so lifting 'nocturnal melatonin' (or 'melatonin') preserves grammatical flow and strictly respects the TWO WORDS cap."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the summary-completion error that loses a guaranteed mark despite finding the right fact.",
+            "violatedCriterion": "SPELLING_WORD_LIMIT",
+            "clauses": [
+              {
+                "id": "m2-l5-c1",
+                "text": "Before scanning the passage, I inspect the words around the gap to predict whether a noun or adjective fits,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Excellent grammatical slot prediction. Check how boundary prepositions are handled next."
+              },
+              {
+                "id": "m2-l5-c2",
+                "text": "copy \"in blood glucose\" into the frame \"a sharp rise in evening ___\" (NO MORE THAN TWO WORDS),",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Copying the boundary preposition \"in\" both duplicates a printed word and pushes the entry to 3 words, scoring 0 under maxWords=2."
+              },
+              {
+                "id": "m2-l5-c3",
+                "text": "and on Word-Box summaries, eliminate wrong word classes before matching contextual synonym polarity.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Textbook Word-Box elimination strategy. Check the verbatim gap entry above."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I find the matching summary paragraph quickly and copy the right noun phrase within the word limit, though on Word-Box summaries I occasionally choose a synonym with slightly mismatched positive/negative polarity.",
+            "plateauNote": "Eliminates mechanical word-limit violations, yet Band 8.0 Word-Box items test exact contextual polarity (e.g., \"detection\" vs. \"prevention\") in addition to word class."
           }
         },
         "mastery": {
@@ -1671,6 +1816,35 @@
             "awkwardBand6Sentence": "trackside solid-state inverters (3 words — mistakenly repeats \"trackside\" from the printed label before the gap and exceeds the TWO WORDS limit)",
             "naturalBand8Sentence": "solid-state inverters (2 words — 'solid-state' counts as 1 word, matching plural verb 'route')",
             "why": "Official IELTS word counting treats 'solid-state' as one hyphenated word, so 'solid-state inverters' is exactly 2 words and agrees cleanly with the plural verb 'route'."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the technical-diagram slip that forfeits a mark even after locating the right mechanism.",
+            "violatedCriterion": "SPELLING_WORD_LIMIT",
+            "clauses": [
+              {
+                "id": "m2-l6-c1",
+                "text": "I trace directional verbs (\"lifted up\" vs. \"released down\") so I never confuse charging and discharging stages,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong spatial-process orientation. Check word-limit and plural agreement compliance next."
+              },
+              {
+                "id": "m2-l6-c2",
+                "text": "verify that hyphenated compounds like \"bi-directional\" count as strictly one word,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate official IELTS word-counting rule. Look at the remaining diagram entry."
+              },
+              {
+                "id": "m2-l6-c3",
+                "text": "and write \"modern solid-state inverters\" (3 words) for a NO MORE THAN TWO WORDS label.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Keeping the unnecessary modifier \"modern\" pushes \"solid-state inverters\" from 2 legal words to 3 words, forfeiting the entire mark."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I obey the two-word limit on technical diagrams and trace process arrows in order, though I sometimes drop plural -s endings when a diagram note uses quiet cues like \"twin\" or \"paired\".",
+            "plateauNote": "Follows process flow and word caps cleanly, yet overlooking subtle grammatical number cues on schematic notes costs 1–2 marks per technical passage."
           }
         },
         "mastery": {
@@ -1946,6 +2120,35 @@
             "awkwardBand6Sentence": "Select it because the passage explicitly confirms that messaging apps frequently strip embedded credentials.",
             "naturalBand8Sentence": "Reject it as a Half-True Distractor: the opening clause matches the text, but the causal tail ('causing major news networks to cancel provenance trials') is unsupported.",
             "why": "Every clause of a Multi-Select option must be backed by the text; an invented consequence turns a true opening phrase into a trap."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the distractor-checking shortcut that triggers Band 6.0 misses on Multi-Select (Choose TWO from A–E).",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l7-c1",
+                "text": "I bracket the exact prompt scope (such as Paragraph B vulnerabilities only) before evaluating choices,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Disciplined scope bracketing prevents selecting facts from the wrong paragraph."
+              },
+              {
+                "id": "m2-l7-c2",
+                "text": "lock Option A as soon as its opening four words match Paragraph B without verifying its closing causal tail,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Section 3 Half-True Distractors pair an accurate opening clause with an unsupported causal consequence or extreme qualifier in the second half."
+              },
+              {
+                "id": "m2-l7-c3",
+                "text": "and treat absolute words like \"always\" or \"universally\" as immediate FALSE warning lights against hedged texts.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Sharp qualifier sensitivity. Inspect the multi-select verification shortcut above."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I read all five A–E options carefully and spot obvious contradictions, though when an option paraphrases a valid fact and subtly upgrades \"often\" to \"exclusively\" at the end I sometimes accept it.",
+            "plateauNote": "Avoids hasty Option A/B bias, yet closing the gap to Band 8.0 requires auditing every quantifier and causal verb in the final half of each candidate option."
           }
         },
         "mastery": {
@@ -2256,6 +2459,35 @@
             "awkwardBand6Sentence": "TRUE, because Notice C confirms that delayed passengers on replacement coaches are entitled to refunds.",
             "naturalBand8Sentence": "FALSE, because Notice C explicitly restricts compensation to an online fare voucher and states that 'cash refunds are not issued at bus stops'.",
             "why": "GT Section 1 routinely combines a true condition (delay compensation exists) with a contradicted method (cash at bus stops vs. online voucher), making careful exception checking essential."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the General Training Section 1 scanning error that erodes the 34–35/40 Band 7.0 cushion.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l8-c1",
+                "text": "I index all five bold notice titles in ten seconds so I can jump straight to the matching notice,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Fast, accurate multi-notice indexing saves precious minutes for Section 3."
+              },
+              {
+                "id": "m2-l8-c2",
+                "text": "mark \"Full-sized bicycles are welcome on morning express trains\" TRUE after seeing \"bicycles\" in Notice B’s title,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! General Training Section 1 hides FALSE verdicts inside fine-print exception clauses (peak-hour bans on non-folding frames) beneath a broad notice heading."
+              },
+              {
+                "id": "m2-l8-c3",
+                "text": "and strip leading articles on Short-Answer boxes so \"protective sleeve\" obeys the TWO WORDS limit.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean verbatim extraction obeying maxWords. Look at the exception-clause skip above."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I locate the right public notice swiftly and catch bold fee exclusions, yet I lose 2–3 marks on Section 1 when time windows or weekend exceptions appear in a closing footnote sentence.",
+            "plateauNote": "Because General Training Band 7.0 requires ~34–35/40, losing even 3 marks to fine-print notice exceptions forces near-perfection on the far harder Section 3 passage."
           }
         },
         "mastery": {
@@ -2559,6 +2791,35 @@
             "awkwardBand6Sentence": "itemized tax bill (paraphrases the handbook phrase instead of copying the exact verbatim noun phrase from the policy text)",
             "naturalBand8Sentence": "tax receipt (2 words — exact verbatim wording fitting directly after 'itemized')",
             "why": "Official IELTS completion items require exact words from the policy text ('tax receipt'), never loose synonyms like 'tax bill'."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the workplace-policy extraction error that costs marks on General Training Section 2.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m2-l9-c1",
+                "text": "I anchor every workplace handbook scan around Eligibility, Required Proof, Approving Authority, and Deadlines,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Systematic four-anchor policy scanning speeds up Section 2 lookups dramatically."
+              },
+              {
+                "id": "m2-l9-c2",
+                "text": "paraphrase the handbook term \"signed timesheet\" as \"approved hours log\" on a completion question,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Short-answer and flowchart completion tasks demand exact verbatim wording lifted from the text—inventing a synonym paraphrase scores 0."
+              },
+              {
+                "id": "m2-l9-c3",
+                "text": "and distinguish the initial pre-approving manager from the downstream payroll archive office.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Prevents classic Section 2 approver-role swaps. Check the verbatim extraction rule above."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I lift exact verbatim nouns from employee handbooks without paraphrasing, though when a policy separates probationary staff from permanent staff in two adjacent clauses I occasionally apply the wrong eligibility window.",
+            "plateauNote": "Respects verbatim word caps cleanly, yet Band 8.0 GT Section 2 mastery requires double-checking conditional eligibility brackets (\"after 12 months\", \"contractors only\") before writing."
           }
         },
         "mastery": {

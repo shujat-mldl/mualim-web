@@ -276,14 +276,40 @@ export interface IeltsCoreConceptSpecimen {
   strengthSummary?: string;
 }
 
+export interface IeltsClauseTapItem {
+  id: string;
+  text: string;
+  isCeilingSlip: boolean;
+  diagnosticFeedback: string;
+}
+
+export interface IeltsClauseTapNoticing {
+  instruction: string;
+  violatedCriterion: IeltsBandCriterion;
+  clauses: IeltsClauseTapItem[];
+}
+
+export interface IeltsBand7CeilingSpecimen {
+  label: string;
+  excerpt: string;
+  plateauNote: string;
+}
+
+export interface IeltsSpokenBand8Model {
+  stressMarkedTranscript: string;
+  cleanSpokenText: string;
+}
+
 export interface IeltsCoreConceptStage {
   principleTitle: string;
   explanation: string;
+  clauseTapNoticing?: IeltsClauseTapNoticing;
   band6Specimen: {
     label: string;
     excerpt: string;
     weaknessSummary: string;
   };
+  band7CeilingSpecimen?: IeltsBand7CeilingSpecimen;
   band8Specimen: {
     label: string;
     excerpt: string;
@@ -399,12 +425,14 @@ export interface IeltsSpeakingCueCard {
   prepSeconds: 60;
   speakSeconds: 120;
   modelTemporalSpineNotes: string[];
+  band8SpokenModel?: IeltsSpokenBand8Model;
 }
 
 export interface IeltsSpeakingPart3FollowUp {
   question: string;
   examinerPushbackProbe: string;
   band8SampleAngle: string;
+  band8SpokenModel?: IeltsSpokenBand8Model;
 }
 
 export type IeltsMasteryStage =
@@ -458,6 +486,7 @@ export type IeltsMasteryStage =
       kind: 'speaking';
       partFocus: IeltsSpeakingPartFocus;
       part1Questions?: string[];
+      part1ModelResponses?: IeltsSpokenBand8Model[];
       cueCard?: IeltsSpeakingCueCard;
       part3FollowUps?: IeltsSpeakingPart3FollowUp[];
       rubricFocusNotes: Record<'FC' | 'LR' | 'GRA' | 'P', string>;
@@ -550,6 +579,31 @@ export interface IeltsAuthoredThemeModuleFile {
   track: 'both';
   deliveryWave: 6;
   themeDossiers: IeltsAuthoredThemeDossierEntry[];
+}
+
+export interface IeltsEnduranceListeningSectionEntry {
+  id: string;
+  title: string;
+  spiralBridges: IeltsSpiralBridgeRef[];
+  mastery: Extract<IeltsMasteryStage, { kind: 'listening' }>;
+}
+
+export interface IeltsEnduranceReadingPassageEntry {
+  id: string;
+  title: string;
+  track: 'academic' | 'general_training';
+  spiralBridges: IeltsSpiralBridgeRef[];
+  mastery: Extract<IeltsMasteryStage, { kind: 'reading' }>;
+}
+
+export interface IeltsAuthoredEnduranceModuleFile {
+  id: 'm8';
+  orderIndex: 8;
+  code: 'M8';
+  title: string;
+  listeningSections: IeltsEnduranceListeningSectionEntry[];
+  academicReadingPassages: IeltsEnduranceReadingPassageEntry[];
+  generalTrainingReadingPassages: IeltsEnduranceReadingPassageEntry[];
 }
 
 /* ============================================================================

@@ -40,6 +40,8 @@ export interface IeltsSpeakingPromptResponseInput {
   transcript: string;
   durationSec: number;
   inputMode: 'voice' | 'typed_quiet_lab';
+  phonationRatio?: number;
+  longPauseCount?: number;
 }
 
 export interface IeltsSpeakingTelemetryScan {
@@ -55,6 +57,8 @@ export interface IeltsSpeakingTelemetryScan {
   discourseMarkersFound: string[];
   subordinateClauseSignals: number;
   voiceRecordedCount: number;
+  meanPhonationRatio: number | null;
+  totalLongPauses: number;
   contrastiveSlips: IeltsContrastiveSlipMatch[];
   doubleConjunctionCount: number;
   valencySlipCount: number;
@@ -115,6 +119,9 @@ export function scanIeltsSpeakingSubmission(params: {
   let answeredPromptCount = 0;
   let shortClippedAnswerCount = 0;
   let voiceRecordedCount = 0;
+  let phonationSum = 0;
+  let phonationSampleCount = 0;
+  let totalLongPauses = 0;
 
   const part2Responses: Array<{ words: number; durationSec: number }> = [];
 
@@ -131,6 +138,22 @@ export function scanIeltsSpeakingSubmission(params: {
       totalDurationSec += safeDur;
       if (resp.inputMode === 'voice') {
         voiceRecordedCount += 1;
+        if (
+          typeof resp.phonationRatio === 'number' &&
+          Number.isFinite(resp.phonationRatio) &&
+          resp.phonationRatio >= 0 &&
+          resp.phonationRatio <= 1
+        ) {
+          phonationSum += resp.phonationRatio;
+          phonationSampleCount += 1;
+        }
+        if (
+          typeof resp.longPauseCount === 'number' &&
+          Number.isFinite(resp.longPauseCount) &&
+          resp.longPauseCount > 0
+        ) {
+          totalLongPauses += Math.floor(resp.longPauseCount);
+        }
       }
       if (words < getClippedWordFloor(resp.partLabel)) {
         shortClippedAnswerCount += 1;
@@ -197,6 +220,11 @@ export function scanIeltsSpeakingSubmission(params: {
   const averageWordsPerPrompt =
     promptCount > 0 ? Math.round(totalWords / promptCount) : 0;
 
+  const meanPhonationRatio =
+    phonationSampleCount > 0
+      ? Number((phonationSum / phonationSampleCount).toFixed(3))
+      : null;
+
   return {
     totalWords,
     totalDurationSec,
@@ -210,6 +238,8 @@ export function scanIeltsSpeakingSubmission(params: {
     discourseMarkersFound,
     subordinateClauseSignals,
     voiceRecordedCount,
+    meanPhonationRatio,
+    totalLongPauses,
     contrastiveSlips,
     doubleConjunctionCount,
     valencySlipCount,
@@ -301,6 +331,19 @@ export function enforceIeltsSpeakingRubricCeilings(
     );
   }
 
+  if (
+    scan.voiceRecordedCount > 0 &&
+    scan.meanPhonationRatio !== null &&
+    scan.totalDurationSec >= 12 &&
+    (scan.meanPhonationRatio < 0.46 || scan.totalLongPauses >= 5)
+  ) {
+    FC = Math.min(FC, 6.0);
+    P = Math.min(P, 6.0);
+    ceilingAppliedReasons.push(
+      `Acoustic speech-continuity alert (phonation ratio ${Math.round(scan.meanPhonationRatio * 100)}%, ${scan.totalLongPauses} long pause(s) > 650ms): Fluency & Coherence (FC) and Pronunciation (P) are capped at Band 6.0.`
+    );
+  }
+
   if (scan.doubleConjunctionCount >= 2 || scan.contrastiveSlips.length >= 3) {
     GRA = Math.min(GRA, 6.0);
     ceilingAppliedReasons.push(
@@ -379,6 +422,13 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   if (scan.discourseMarkersFound.length >= 4 && !scan.part2DurationUnderRun) {
     rawFC += 0.5;
   }
+  if (
+    scan.meanPhonationRatio !== null &&
+    scan.meanPhonationRatio >= 0.64 &&
+    scan.totalLongPauses <= 2
+  ) {
+    rawFC += 0.5;
+  }
 
   // Baseline LR
   let rawLR = 5.5;
@@ -417,6 +467,13 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   ) {
     rawP += 0.5;
   }
+  if (
+    scan.meanPhonationRatio !== null &&
+    scan.meanPhonationRatio >= 0.64 &&
+    scan.totalLongPauses <= 2
+  ) {
+    rawP += 0.5;
+  }
 
   const enforced = enforceIeltsSpeakingRubricCeilings(
     { FC: rawFC, LR: rawLR, GRA: rawGRA, P: rawP },
@@ -446,9 +503,14 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   const pNote =
     scan.voiceRecordedCount === 0
       ? 'Quiet-Lab typed fallback used: Pronunciation (P) is provisionally capped at Band 6.0. Record live voice responses with your headset to unlock Band 6.5+ Pronunciation evaluation.'
-      : scan.estimatedWpm !== null
-        ? `Live voice responses captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded, ~${scan.estimatedWpm} WPM). Keep grouping phrases into natural thought chunks with clear word stress.`
-        : `Live voice responses captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded). Sustain smooth thought-group chunking and natural rising-falling intonation.`;
+      : scan.meanPhonationRatio !== null &&
+          (scan.meanPhonationRatio < 0.46 || scan.totalLongPauses >= 5)
+        ? `Acoustic VAD detected low speech continuity (${Math.round(scan.meanPhonationRatio * 100)}% phonation, ${scan.totalLongPauses} long pauses > 650ms). Shadow the 0.85x Calm spoken exemplar to link clauses cleanly without mid-phrase stalls.`
+        : scan.meanPhonationRatio !== null
+          ? `Live voice captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded, ${Math.round(scan.meanPhonationRatio * 100)}% speech continuity${scan.estimatedWpm !== null ? `, ~${scan.estimatedWpm} WPM` : ''}). Sustain steady thought-group rhythm and contrastive word stress.`
+          : scan.estimatedWpm !== null
+            ? `Live voice responses captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded, ~${scan.estimatedWpm} WPM). Keep grouping phrases into natural thought chunks with clear word stress.`
+            : `Live voice responses captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded). Sustain smooth thought-group chunking and natural rising-falling intonation.`;
 
   const strengths: string[] = [];
   if (scan.answeredPromptCount === scan.promptCount && scan.promptCount > 0) {
@@ -484,6 +546,15 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
         `Repair spoken phrasing "${slip.matchedText}": ${slip.fixHint}`
       );
     }
+  }
+  if (
+    scan.voiceRecordedCount > 0 &&
+    scan.meanPhonationRatio !== null &&
+    (scan.meanPhonationRatio < 0.46 || scan.totalLongPauses >= 5)
+  ) {
+    upgradeActions.push(
+      `Reduce mid-clause hesitation bursts (${scan.totalLongPauses} pauses > 650ms, ${Math.round(scan.meanPhonationRatio * 100)}% continuity) by shadowing the 0.85x Calm Band 8.0 spoken exemplar in complete thought groups.`
+    );
   }
   if (scan.shortClippedAnswerCount > 0 || scan.totalWords < 60) {
     upgradeActions.push(

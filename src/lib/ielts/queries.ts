@@ -3,6 +3,7 @@ import { normalizeIeltsCompletedStages } from './band-math.ts';
 import {
   GENERATED_IELTS_ADVISORY_CONFIG,
   GENERATED_IELTS_LESSONS_BY_ID,
+  GENERATED_IELTS_M8_ENDURANCE,
   GENERATED_IELTS_MACRO_THEMES,
   GENERATED_IELTS_MODULES,
   GENERATED_IELTS_SPIRAL_BRIDGE_LOOKUP,
@@ -607,6 +608,35 @@ function hydrateRecallCardFromLesson(
   };
 }
 
+function assembleEnduranceListeningSections():
+  | IeltsAssembledListeningSection[]
+  | null {
+  if (!GENERATED_IELTS_M8_ENDURANCE) return null;
+  return GENERATED_IELTS_M8_ENDURANCE.listeningSections.map((sec) => ({
+    lessonId: sec.id,
+    title: sec.title,
+    mastery: sec.mastery,
+    spiralBridges: sec.spiralBridges,
+  }));
+}
+
+function assembleEnduranceReadingPassages(
+  track: 'academic' | 'general_training'
+): IeltsAssembledReadingPassage[] | null {
+  if (!GENERATED_IELTS_M8_ENDURANCE) return null;
+  const source =
+    track === 'academic'
+      ? GENERATED_IELTS_M8_ENDURANCE.academicReadingPassages
+      : GENERATED_IELTS_M8_ENDURANCE.generalTrainingReadingPassages;
+  return source.map((entry) => ({
+    lessonId: entry.id,
+    title: entry.title,
+    track: entry.track,
+    mastery: entry.mastery,
+    spiralBridges: entry.spiralBridges,
+  }));
+}
+
 function assembleListeningSections(
   lessonIds: readonly string[]
 ): IeltsAssembledListeningSection[] {
@@ -847,59 +877,57 @@ export async function getIeltsSimulationBundleBySlotId(
 
   switch (slotId) {
     case 'ielts-m8-s2':
-      listeningSections = assembleListeningSections([
-        'ielts-m5-l1',
-        'ielts-m5-l2',
-        'ielts-m5-l3',
-        'ielts-m5-l5',
-      ]);
-      readingPassages = assembleReadingPassages([
-        'ielts-m2-l1',
-        'ielts-m2-l3',
-        'ielts-m2-l5',
-      ]);
+      listeningSections =
+        assembleEnduranceListeningSections() ??
+        assembleListeningSections([
+          'ielts-m5-l1',
+          'ielts-m5-l2',
+          'ielts-m5-l3',
+          'ielts-m5-l5',
+        ]);
+      readingPassages =
+        assembleEnduranceReadingPassages('academic') ??
+        assembleReadingPassages(['ielts-m2-l1', 'ielts-m2-l3', 'ielts-m2-l5']);
       writingTask1 = assembleWritingTask1('ielts-m3-l3', 'ielts-m3-l6');
       writingTask2 = assembleWritingTask2('ielts-m4-l3');
       speakingSection = assembleSpeakingSection('ielts-m6-l6');
       break;
 
     case 'ielts-m8-s3':
-      listeningSections = assembleListeningSections([
-        'ielts-m5-l1',
-        'ielts-m5-l2',
-        'ielts-m5-l3',
-        'ielts-m5-l5',
-      ]);
-      readingPassages = assembleReadingPassages([
-        'ielts-m2-l8',
-        'ielts-m2-l9',
-        'ielts-m2-l4',
-      ]);
+      listeningSections =
+        assembleEnduranceListeningSections() ??
+        assembleListeningSections([
+          'ielts-m5-l1',
+          'ielts-m5-l2',
+          'ielts-m5-l3',
+          'ielts-m5-l5',
+        ]);
+      readingPassages =
+        assembleEnduranceReadingPassages('general_training') ??
+        assembleReadingPassages(['ielts-m2-l8', 'ielts-m2-l9', 'ielts-m2-l4']);
       writingTask1 = assembleWritingTask1('ielts-m3-l3', 'ielts-m3-l6');
       writingTask2 = assembleWritingTask2('ielts-m4-l4');
       speakingSection = assembleSpeakingSection('ielts-m6-l6');
       break;
 
     case 'ielts-m8-s4':
-      listeningSections = assembleListeningSections([
-        'ielts-m5-l1',
-        'ielts-m5-l2',
-        'ielts-m5-l4',
-        'ielts-m5-l5',
-      ]);
+      listeningSections =
+        assembleEnduranceListeningSections() ??
+        assembleListeningSections([
+          'ielts-m5-l1',
+          'ielts-m5-l2',
+          'ielts-m5-l4',
+          'ielts-m5-l5',
+        ]);
       break;
 
     case 'ielts-m8-s5':
-      readingPassages = assembleReadingPassages([
-        'ielts-m2-l2',
-        'ielts-m2-l5',
-        'ielts-m2-l7',
-      ]);
-      gtReadingPassages = assembleReadingPassages([
-        'ielts-m2-l8',
-        'ielts-m2-l9',
-        'ielts-m2-l7',
-      ]);
+      readingPassages =
+        assembleEnduranceReadingPassages('academic') ??
+        assembleReadingPassages(['ielts-m2-l2', 'ielts-m2-l5', 'ielts-m2-l7']);
+      gtReadingPassages =
+        assembleEnduranceReadingPassages('general_training') ??
+        assembleReadingPassages(['ielts-m2-l8', 'ielts-m2-l9', 'ielts-m2-l7']);
       break;
 
     case 'ielts-m8-s6':

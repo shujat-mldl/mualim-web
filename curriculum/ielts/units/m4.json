@@ -116,6 +116,35 @@
             "awkwardBand6Sentence": "Copy the prompt sentence cleanly so you stay on topic, swap 'students' for 'academic youngsters', and write 'In this essay I will discuss both sides before giving my conclusion.'",
             "naturalBand8Sentence": "Restructure the prompt's syntax using natural collocations with zero verbatim copying, and declare your qualified thesis position directly in Sentence 2.",
             "why": "Verbatim prompt phrases are discounted from your 250-word total, awkward thesaurus swaps hurt LR, and hiding your thesis behind an announcement sentence caps Task Response."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Task 2 introduction sentence that both loses net word count and caps Task Response near Band 6.0.",
+            "violatedCriterion": "TR",
+            "clauses": [
+              {
+                "id": "m4-l1-c1",
+                "text": "Debates over financing tertiary study increasingly weigh universal public subsidies against shared graduate contributions.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean structural paraphrase using natural academic collocations with zero verbatim prompt copying."
+              },
+              {
+                "id": "m4-l1-c2",
+                "text": "Nowadays, every coin has two sides, so in this essay I will discuss both views and give my opinion in the conclusion.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Opening with a memorized cliché (\"every coin has two sides\") and a hollow thesis announcement that hides your real stance caps TR and LR at Band 6.0."
+              },
+              {
+                "id": "m4-l1-c3",
+                "text": "An income-contingent repayment framework paired with low-income grants balances access with fiscal sustainability.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Crisp, defensible thesis naming an exact policy balance upfront."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Whether governments should pay full university fees or ask graduates to repay part of the cost is widely debated. I believe a shared funding model is fairer because it supports needy students while reducing taxpayer pressure.",
+            "plateauNote": "Avoids copied prompt strings and declares a clear upfront thesis, yet relies on broad phrasing (\"needy students\", \"fairer\") instead of precise fiscal concepts like income-contingent repayment."
           }
         },
         "mastery": {
@@ -325,6 +354,35 @@
             "awkwardBand6Sentence": "In this essay I will discuss about both longer prison terms and job training programmes, because prisons never really work for any offender anywhere in society and every single person just deserves another free chance.",
             "naturalBand8Sentence": "While secure custody remains essential for dangerous repeat offenders, I largely agree that directing non-violent first-time lawbreakers into certified vocational training and restorative restitution reduces recidivism far more effectively than prolonged imprisonment.",
             "why": "Combines an explicit extent ('largely agree'), realistic scope qualification, and zero hollow announcements or sweeping generalizations."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the sentence that creates a fatal mid-essay stance contradiction on an Opinion prompt.",
+            "violatedCriterion": "TR",
+            "clauses": [
+              {
+                "id": "m4-l2-c1",
+                "text": "Although secure custody remains necessary for serious violent offenses, I largely support vocational rehabilitation for minor first-time offenders.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Well-calibrated qualified thesis that avoids easy counter-examples while declaring a clear stance."
+              },
+              {
+                "id": "m4-l2-c2",
+                "text": "In Body 1, longer prison terms always fail every offender completely; in Body 2, longer sentences are actually essential for all crimes.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Combining sweeping absolutism (\"always fail every offender\") with a direct stance reversal in Body 2 leaves the examiner unable to identify a consistent position (TR capped at 6.0)."
+              },
+              {
+                "id": "m4-l2-c3",
+                "text": "Admittedly, critics question upfront training budgets, yet lower repeat-offending rates reduce long-term detention spending.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean concession-and-rebuttal structure that strengthens rather than contradicts the thesis."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I mostly agree that vocational training works better than longer prison sentences for minor offenders. Although some people think strict punishment deters crime, teaching practical job skills helps former prisoners find stable work after release.",
+            "plateauNote": "Maintains a steady, logical position across paragraphs, yet stays at Band 7.0 because the rebuttal lacks institutional specificity (such as accredited apprenticeships or restorative accountability)."
           }
         },
         "mastery": {
@@ -533,6 +591,35 @@
             "awkwardBand6Sentence": "Firstly, continuous digital monitoring always boosts office fairness and improves every single employee performance metric immediately. However, on the other hand, autonomous grading is obviously much better because workplace monitoring completely destroys staff trust.",
             "naturalBand8Sentence": "Advocates of automated monitoring maintain that real-time metrics help managers detect workload bottlenecks fairly; nevertheless, conflating screen activity with analytical value often erodes staff trust.",
             "why": "Distancing attribution ('Advocates... maintain') prevents the essay from contradicting its own stance when transitioning into your endorsed opinion."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause that fails the Discussion + Own View requirement by caricaturing View A and hiding the writer’s voice.",
+            "violatedCriterion": "TR",
+            "clauses": [
+              {
+                "id": "m4-l3-c1",
+                "text": "Proponents of activity-monitoring tools argue that transparent workflow logs help distributed teams balance heavy workloads fairly.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Fair third-person steelmanning of the opposing operational rationale."
+              },
+              {
+                "id": "m4-l3-c2",
+                "text": "Managers use tracking software simply because they are greedy and lazy, and I will reveal which side I prefer only in the conclusion.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Strawmanning View A (\"greedy and lazy\") while withholding your own view until the conclusion breaks both balanced discussion and consistent-position TR criteria."
+              },
+              {
+                "id": "m4-l3-c3",
+                "text": "Nevertheless, equating keystroke frequency with analytical quality erodes psychological trust and encourages shallow busywork.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Nuanced structural critique transitioning clearly into the writer’s endorsed evaluation."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Supporters of monitoring software believe it keeps remote staff accountable, whereas others argue it creates unnecessary stress. In my view, judging employees by finished deliverables is more effective than tracking screen hours.",
+            "plateauNote": "Presents both views fairly and states a clear early opinion, yet explains the opposing rationale only at surface level rather than unpacking how metric-gaming distorts knowledge work."
           }
         },
         "mastery": {
@@ -741,6 +828,35 @@
             "awkwardBand6Sentence": "Governments should tell people to exercise more and eat vegetables because healthy habits are very important for life.",
             "naturalBand8Sentence": "To reclaim lost evening hours and curb reliance on ultra-processed takeaways, city authorities should expand rapid public transit alongside zoning incentives that bring affordable fresh-produce markets directly into residential commuter hubs.",
             "why": "Specifies exact actors ('city authorities'), concrete infrastructural tools ('rapid public transit', 'zoning incentives'), and maps directly onto the commuting/diet root cause."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the policy-solution clause that stalls at Band 6.0 due to vague \"raise awareness\" slogans.",
+            "violatedCriterion": "TR",
+            "clauses": [
+              {
+                "id": "m4-l4-c1",
+                "text": "Lengthy cross-city commutes erode evening cooking time and push tired households toward ultra-processed convenience meals.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clear multi-step causal mechanism linking urban infrastructure to dietary decline."
+              },
+              {
+                "id": "m4-l4-c2",
+                "text": "To fix all of these urban health issues, governments should run TV campaigns to raise awareness so citizens simply live healthier.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Generic \"raise awareness\" advice ignores the structural cause (commute time & after-hours messaging) and fails to name an enforceable policy lever."
+              },
+              {
+                "id": "m4-l4-c3",
+                "text": "Enacting statutory right-to-disconnect rules curbs after-hours managerial messaging and restores predictable sleep recovery.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Concrete regulatory lever paired 1-to-1 with a stated root cause."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Long working hours and slow commuting leave city residents little time to cook nutritious meals or exercise. Governments can address this by improving public transport and encouraging healthier food options near offices.",
+            "plateauNote": "Identifies genuine causes and relevant remedies, yet relies on broad verbs (\"improving\", \"encouraging\") rather than specifying enforceable zoning, transit-frequency, or statutory mechanisms."
           }
         },
         "mastery": {
@@ -949,6 +1065,35 @@
             "awkwardBand6Sentence": "Secondly, another disadvantage of mass tourism is that historic streets become crowded and apartment prices increase for local families.",
             "naturalBand8Sentence": "Far more consequential than seasonal restaurant revenues is the permanent conversion of residential housing into short-stay rentals, which hollows out working neighborhoods long after peak travel months pass.",
             "why": "Explicitly compares the weight of permanent neighborhood hollowing against seasonal restaurant revenues, directly fulfilling the 'outweigh' task."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the concluding clause that leaves an \"Advantages Outweigh Disadvantages\" prompt unanswered.",
+            "violatedCriterion": "TR",
+            "clauses": [
+              {
+                "id": "m4-l5-c1",
+                "text": "Seasonal budget flights undoubtedly lift short-term turnover for historic-quarter cafes and independent tour operators.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Realistic, well-scoped acknowledgement of the lighter side of the trade-off."
+              },
+              {
+                "id": "m4-l5-c2",
+                "text": "However, permanent conversion of family apartments into short-stay lets displaces year-round residents and strains heritage masonry.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong structural cost framing comparing permanence against seasonality."
+              },
+              {
+                "id": "m4-l5-c3",
+                "text": "Overall, mass tourism clearly brings both positive economic benefits and negative social drawbacks for historic cities.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Fence-sitting (\"brings both benefits and drawbacks\") refuses to issue an explicit comparative verdict on which side outweighs the other (TR <= 6.0)."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Although low-cost tourism creates seasonal jobs and extra retail spending, I believe the disadvantages outweigh the advantages because rising rents and crowded streets harm local communities throughout the year.",
+            "plateauNote": "Delivers a clear explicit outweigh verdict (clearing Band 6.0), yet lacks an articulated analytical yardstick comparing narrow short-term inflows against irreversible housing and ecological costs."
           }
         },
         "mastery": {
@@ -1157,6 +1302,35 @@
             "awkwardBand6Sentence": "Write two body paragraphs about why youth dislike museums, then answer whether taxes should pay for tickets inside the conclusion.",
             "naturalBand8Sentence": "Answer both sub-questions upfront in the thesis, dedicate Body 1 fully to the causes of declining youth attendance, dedicate Body 2 equally to your public-funding verdict, and unify both in the conclusion.",
             "why": "Equal 50/50 body allocation and upfront dual-thesis framing satisfy Band 8.0 Task Response across every prompt component."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the structural mistake that caps Task Response on a Two-Part Direct Question essay.",
+            "violatedCriterion": "TR",
+            "clauses": [
+              {
+                "id": "m4-l6-c1",
+                "text": "Body Paragraph 1 unpacks how passive glass-case curation and high admission charges deter younger museum visitors.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Well-developed coverage of Question 1 anchored on two concrete causal drivers."
+              },
+              {
+                "id": "m4-l6-c2",
+                "text": "I omit Question 2 from my introduction thesis and answer whether taxes should fund museums in one closing sentence at the end.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Compressing Question 2 into a single closing remark creates lopsided Task Response and caps TR at Band 6.0."
+              },
+              {
+                "id": "m4-l6-c3",
+                "text": "Body Paragraph 2 opens by linking ticket barriers directly to targeted municipal funding paired with interactive digital curation.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong cross-paragraph callback connecting Body 1’s diagnosis directly into Body 2’s funding verdict."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Young people visit museums less often because exhibits feel outdated and tickets are pricey. Therefore, governments should fund free public entry while museums modernize their displays.",
+            "plateauNote": "Answers both sub-questions evenly upfront (clearing Band 6.0), yet treats public funding as an unqualified blanket rule rather than weighing permanent-collection access against commercial revenue."
           }
         },
         "mastery": {
@@ -1360,6 +1534,35 @@
             "awkwardBand6Sentence": "Furthermore, moreover, large social media companies also constantly disguise paid promotional advertisements as ordinary creator videos, and this common marketing practice directly causes impressionable teenagers to purchase many unnecessary consumer items.",
             "naturalBand8Sentence": "Disguising sponsored placements as organic creator reviews further erodes commercial transparency, nudging impressionable adolescents toward impulsive purchases.",
             "why": "Deletes the mechanical 'Furthermore' starter, uses a crisp gerund-nominal subject ('Disguising sponsored placements...'), and weaves an authentic lexical chain ('commercial transparency', 'impulsive purchases')."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the cohesion pattern that triggers a Band 6.0 mechanical-linker ceiling.",
+            "violatedCriterion": "CC",
+            "clauses": [
+              {
+                "id": "m4-l7-c1",
+                "text": "Commercial algorithms track scroll pauses and late-night searches to assemble granular adolescent profiles.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Crisp, high-precision academic prose with zero filler starters."
+              },
+              {
+                "id": "m4-l7-c2",
+                "text": "Such behavioral targeting blurs genuine peer advice with paid endorsements, nudging teens toward impulse spending.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Textbook shell-noun referencing (\"Such behavioral targeting\") chaining effortlessly back to Sentence 1."
+              },
+              {
+                "id": "m4-l7-c3",
+                "text": "Firstly, companies advertise too much. Secondly, teens buy things. Moreover, ads look fake. Furthermore, governments must ban them. In a nutshell, ads are bad.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Stacking five front-loaded mechanical linkers (\"Firstly, Secondly, Moreover, Furthermore, In a nutshell\") signals memorized templates and caps CC at Band 6.0."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Online platforms collect browsing data from young users to personalize advertisements. As a result, teenagers frequently click on sponsored posts without realizing they are paid promotions, which leads to unnecessary spending.",
+            "plateauNote": "Avoids mechanical linker overload and progresses logically, yet relies on spoken verb-heavy clauses (\"without realizing they are...\") rather than compact academic nominalization and shell-noun cohesion."
           }
         },
         "mastery": {
@@ -1569,6 +1772,35 @@
             "awkwardBand6Sentence": "Although pension budgets are severely strained across aging countries, but raising the statutory retirement age abruptly without exemptions still hurt older manual construction workers in every physical trade.",
             "naturalBand8Sentence": "Although pension budgets face mounting demographic strain, raising statutory retirement ages abruptly without exemptions would disproportionately penalize manual laborers.",
             "why": "Replaces the comma splice with a clean concessive subordinate clause ('Although...'), fixes subject-verb/modal control, and maintains natural Band 8.0 precision."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause containing paired correlative double conjunctions and redundant verb-preposition calques.",
+            "violatedCriterion": "GRA",
+            "clauses": [
+              {
+                "id": "m4-l8-c1",
+                "text": "Confronted with lengthening lifespans and narrowing taxpayer bases, aging economies must adapt pension rules carefully.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean participle framing with zero agreement or article errors."
+              },
+              {
+                "id": "m4-l8-c2",
+                "text": "Although public transit subsidies widen access, but they strain municipal budgets while planners discuss about fares and emphasize on road widening.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Pairing \"Although ..., but\" creates a double-conjunction error, while \"discuss about\" and \"emphasize on\" insert redundant prepositions after transitive verbs—capping GRA and LR."
+              },
+              {
+                "id": "m4-l8-c3",
+                "text": "Were policymakers to introduce phased exemptions for physically strenuous trades, pension reform would remain equitable.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate Band 8.0 inverted conditional with controlled modal tense."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Although raising the retirement age helps national pension budgets, it can create hardship for older manual workers. Therefore, governments should introduce flexible retirement options so physically demanding trades receive earlier support.",
+            "plateauNote": "Completely free of comma splices, double conjunctions, and valency slips (solid Band 7.0), yet stays within repetitive Subject-Verb-Object openings rather than blending participle clauses and inverted conditionals."
           }
         },
         "mastery": {

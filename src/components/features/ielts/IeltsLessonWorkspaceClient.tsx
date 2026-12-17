@@ -31,6 +31,7 @@ import { IeltsSpeakingMasteryStudio } from '@/components/features/ielts/IeltsSpe
 import { IeltsWritingMasteryStudio } from '@/components/features/ielts/IeltsWritingMasteryStudio';
 import {
   dispatchFluencyXpUpdate,
+  subscribeLabSignOut,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import {
@@ -117,6 +118,21 @@ export function IeltsLessonWorkspaceClient({
   const [selectedMicroChoice, setSelectedMicroChoice] = useState<
     'band6' | 'band8' | null
   >(initialProgress.coreMicroCheckPassed ? 'band8' : null);
+  const [noticingState, setNoticingState] = useState<{
+    lessonId: string;
+    selectedClauseId: string | null;
+    unlocked: boolean;
+  }>({
+    lessonId: slot.id,
+    selectedClauseId: null,
+    unlocked: initialProgress.coreMicroCheckPassed,
+  });
+
+  const activeSelectedClauseId =
+    noticingState.lessonId === slot.id ? noticingState.selectedClauseId : null;
+  const activeNoticingUnlocked =
+    (noticingState.lessonId === slot.id && noticingState.unlocked) ||
+    coreMicroCheckPassed;
 
   const [isSavingStage, startSavingStage] = useTransition();
 
@@ -173,11 +189,20 @@ export function IeltsLessonWorkspaceClient({
     const unsub = subscribeUrduSupportUpdate((enabled) => {
       setUrduSupport(enabled);
     });
+    const unsubSignOut = subscribeLabSignOut(() => {
+      stopSpeechPlayback();
+      setNoticingState({
+        lessonId: slot.id,
+        selectedClauseId: null,
+        unlocked: false,
+      });
+    });
     return () => {
       unsub();
+      unsubSignOut();
       stopSpeechPlayback();
     };
-  }, []);
+  }, [slot.id]);
 
   useEffect(() => {
     stopSpeechPlayback();
@@ -893,8 +918,159 @@ export function IeltsLessonWorkspaceClient({
             {content.coreConcept.explanation}
           </p>
 
-          {/* Band 6 vs Band 8 Specimen Comparison */}
-          <div className="ielts-contrast-grid">
+          {/* Zero-Spoiler Clause-Tap Noticing Challenge */}
+          {content.coreConcept.clauseTapNoticing ? (() => {
+            const noticing = content.coreConcept.clauseTapNoticing;
+            const selectedClause =
+              noticing.clauses.find((c) => c.id === activeSelectedClauseId) ??
+              null;
+            return (
+              <div
+                className="ielts-microcheck-card"
+                data-tour="ielts-clause-noticing"
+                style={{ marginBottom: '16px' }}
+              >
+                <div
+                  className="ielts-microcheck-head"
+                  style={{
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <Sparkles size={17} aria-hidden="true" />
+                    <h3>Zero-Spoiler Clause-Tap Noticing</h3>
+                    <span className="ielts-criterion-chip mono">
+                      {noticing.violatedCriterion.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+                  {!activeNoticingUnlocked ? (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() =>
+                        setNoticingState((prev) => ({
+                          lessonId: slot.id,
+                          selectedClauseId:
+                            prev.lessonId === slot.id
+                              ? prev.selectedClauseId
+                              : null,
+                          unlocked: true,
+                        }))
+                      }
+                    >
+                      <Eye size={14} aria-hidden="true" />
+                      <span>Reveal 3-Tier Specimen Ladder</span>
+                    </button>
+                  ) : (
+                    <span className="badge badge-emerald">
+                      3-Tier Ladder Unlocked
+                    </span>
+                  )}
+                </div>
+
+                <p className="ielts-microcheck-prompt">
+                  {noticing.instruction}
+                </p>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                    marginTop: '10px',
+                  }}
+                >
+                  {noticing.clauses.map((clause, idx) => {
+                    const isSelected = activeSelectedClauseId === clause.id;
+                    const isHit = isSelected && clause.isCeilingSlip;
+                    const isMiss = isSelected && !clause.isCeilingSlip;
+                    return (
+                      <button
+                        key={clause.id}
+                        type="button"
+                        aria-pressed={isSelected}
+                        data-clause-slip={
+                          clause.isCeilingSlip ? 'true' : 'false'
+                        }
+                        onClick={() =>
+                          setNoticingState({
+                            lessonId: slot.id,
+                            selectedClauseId: clause.id,
+                            unlocked:
+                              activeNoticingUnlocked || clause.isCeilingSlip,
+                          })
+                        }
+                        className={`ielts-choice-card ${isSelected ? 'is-selected' : ''} ${isHit ? 'is-correct' : ''} ${isMiss ? 'is-wrong' : ''}`}
+                        style={{
+                          flex: '1 1 210px',
+                          textAlign: 'left',
+                          padding: '10px 12px',
+                        }}
+                      >
+                        <span
+                          className="mono"
+                          style={{
+                            fontSize: '0.72rem',
+                            opacity: 0.75,
+                            display: 'block',
+                            marginBottom: '4px',
+                          }}
+                        >
+                          Clause {idx + 1}
+                        </span>
+                        <span className="ielts-choice-text">
+                          {clause.text}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {selectedClause ? (
+                  <div
+                    className={`ielts-feedback-banner ${selectedClause.isCeilingSlip ? 'is-success' : 'is-warning'}`}
+                    role={selectedClause.isCeilingSlip ? 'status' : 'alert'}
+                    style={{ marginTop: '12px' }}
+                  >
+                    {selectedClause.isCeilingSlip ? (
+                      <CheckCircle2 size={16} aria-hidden="true" />
+                    ) : (
+                      <AlertTriangle size={16} aria-hidden="true" />
+                    )}
+                    <div>
+                      <strong>
+                        {selectedClause.isCeilingSlip
+                          ? 'Rubric Ceiling Breach Pinpointed:'
+                          : 'Keep Scanning This Attempt:'}
+                      </strong>{' '}
+                      {selectedClause.diagnosticFeedback}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })() : null}
+
+          {/* Three-Tier Band 6 -> Band 7.0 Plateau -> Band 8.0+ Specimen Ladder */}
+          <div
+            className="ielts-contrast-grid"
+            style={
+              activeNoticingUnlocked && content.coreConcept.band7CeilingSpecimen
+                ? {
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  }
+                : undefined
+            }
+          >
             <article className="ielts-contrast-card is-trap">
               <div className="ielts-contrast-head">
                 <XCircle size={17} aria-hidden="true" />
@@ -909,19 +1085,85 @@ export function IeltsLessonWorkspaceClient({
               </p>
             </article>
 
-            <article className="ielts-contrast-card is-shift">
-              <div className="ielts-contrast-head">
-                <CheckCircle2 size={17} aria-hidden="true" />
-                <h3>{content.coreConcept.band8Specimen.label}</h3>
-              </div>
-              <blockquote className="ielts-specimen-quote">
-                &ldquo;{content.coreConcept.band8Specimen.excerpt}&rdquo;
-              </blockquote>
-              <p className="ielts-specimen-note">
-                <strong>Why this earns Band 8.0:</strong>{' '}
-                {content.coreConcept.band8Specimen.strengthSummary}
-              </p>
-            </article>
+            {!activeNoticingUnlocked && content.coreConcept.clauseTapNoticing ? (
+              <article
+                className="ielts-contrast-card is-shift"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: '10px',
+                }}
+              >
+                <div className="ielts-contrast-head">
+                  <Lock size={17} aria-hidden="true" />
+                  <h3>Band 7.0 Plateau &amp; Band 8.0+ Specimens Veiled</h3>
+                </div>
+                <p className="ielts-specimen-note">
+                  Tap the rubric-breaching clause in the challenge above to
+                  diagnose the Band 6.0 ceiling yourself first — then inspect
+                  the Band 7.0 Plateau and Band 8.0+ upgrades side by side.
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() =>
+                      setNoticingState({
+                        lessonId: slot.id,
+                        selectedClauseId: activeSelectedClauseId,
+                        unlocked: true,
+                      })
+                    }
+                  >
+                    <Eye size={14} aria-hidden="true" />
+                    <span>Reveal 3-Tier Specimen Ladder</span>
+                  </button>
+                </div>
+              </article>
+            ) : (
+              <>
+                {content.coreConcept.band7CeilingSpecimen ? (
+                  <article
+                    className="ielts-contrast-card"
+                    style={{
+                      borderColor: '#D97706',
+                      background: '#FFFBEB',
+                    }}
+                  >
+                    <div
+                      className="ielts-contrast-head"
+                      style={{ color: '#92400E' }}
+                    >
+                      <AlertTriangle size={17} aria-hidden="true" />
+                      <h3>{content.coreConcept.band7CeilingSpecimen.label}</h3>
+                    </div>
+                    <blockquote className="ielts-specimen-quote">
+                      &ldquo;
+                      {content.coreConcept.band7CeilingSpecimen.excerpt}&rdquo;
+                    </blockquote>
+                    <p className="ielts-specimen-note">
+                      <strong>Why this plateaus at Band 7.0:</strong>{' '}
+                      {content.coreConcept.band7CeilingSpecimen.plateauNote}
+                    </p>
+                  </article>
+                ) : null}
+
+                <article className="ielts-contrast-card is-shift">
+                  <div className="ielts-contrast-head">
+                    <CheckCircle2 size={17} aria-hidden="true" />
+                    <h3>{content.coreConcept.band8Specimen.label}</h3>
+                  </div>
+                  <blockquote className="ielts-specimen-quote">
+                    &ldquo;{content.coreConcept.band8Specimen.excerpt}&rdquo;
+                  </blockquote>
+                  <p className="ielts-specimen-note">
+                    <strong>Why this earns Band 8.0:</strong>{' '}
+                    {content.coreConcept.band8Specimen.strengthSummary}
+                  </p>
+                </article>
+              </>
+            )}
           </div>
 
           {/* Criterion Annotations */}

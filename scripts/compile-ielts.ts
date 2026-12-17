@@ -41,6 +41,7 @@ export function compileGeneratedIeltsSource(
     "import type {",
     '  CoreSpiralBridgeTarget,',
     '  IeltsAdvisoryPrerequisiteConfig,',
+    '  IeltsAuthoredEnduranceModuleFile,',
     '  IeltsAuthoredLessonEntry,',
     '  IeltsCompiledModule,',
     '  IeltsMacroThemeBlueprint,',
@@ -55,6 +56,8 @@ export function compileGeneratedIeltsSource(
     `export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEntry> = ${JSON.stringify(sortedLessonsById, null, 2)};`,
     '',
     `export const GENERATED_IELTS_SPIRAL_BRIDGE_LOOKUP: Record<string, CoreSpiralBridgeTarget> = ${JSON.stringify(sortedBridgeLookup, null, 2)};`,
+    '',
+    `export const GENERATED_IELTS_M8_ENDURANCE: IeltsAuthoredEnduranceModuleFile | null = ${JSON.stringify(loaded.authoredEndurancePack, null, 2)};`,
     '',
   ].join('\n');
 }

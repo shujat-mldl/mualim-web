@@ -106,6 +106,35 @@
             "awkwardBand6Sentence": "Spend 35 minutes perfecting Writing Task 1 first because both tasks are equal, and leave the last 10 minutes of Reading to copy answers from the passage booklet.",
             "naturalBand8Sentence": "Cap Writing Task 1 at 20 minutes to protect Task 2's double weight, and record every Reading answer live since Reading offers zero extra transfer minutes.",
             "why": "Writing Task 2 carries twice the weight of Task 1 (2/3 of the Writing paper), and IELTS Reading provides 60 total minutes with zero additional answer-transfer time."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause in this candidate’s test-day plan that creates the steepest Band-score risk under official IELTS mechanics.",
+            "violatedCriterion": "TIME_PACING",
+            "clauses": [
+              {
+                "id": "m1-l1-c1",
+                "text": "I will treat Listening recordings as single-play audio and preview each section during pauses,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Solid exam habit: IELTS Listening plays once, so active previewing protects accuracy. Keep inspecting the remaining clauses."
+              },
+              {
+                "id": "m1-l1-c2",
+                "text": "spend 32 minutes polishing Task 1 before rushing Task 2 in 28 minutes without editing,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Writing Task 2 carries double (2/3) weight—starving it to 28 minutes while over-investing in the 1/3 Task 1 report depresses your overall Writing band."
+              },
+              {
+                "id": "m1-l1-c3",
+                "text": "and enter every Reading answer directly onto the sheet as soon as I verify its proof span.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong habit: Reading grants zero extra transfer minutes, so live answer entry prevents blank fields at minute 60."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I try to finish Writing Task 1 in about 25 minutes so Task 2 still gets 35 minutes, copy my Reading answers at minute 57 once I finish Passage 3, and prepare rough Speaking ideas rather than reading full memorized speeches.",
+            "plateauNote": "Clears the worst Band 6.0 blunders, yet still leaks 5 critical editing minutes from double-weighted Task 2 and risks a last-minute Reading transfer panic if Passage 3 runs tight."
           }
         },
         "mastery": {
@@ -379,6 +408,35 @@
             "awkwardBand6Sentence": "Moreover, automation is a hot potato that generates colossal unemployment damage, which makes workers having severe income decline.",
             "naturalBand8Sentence": "Although automated workflows raise factory output, they can erode mid-skill earnings unless firms invest in targeted workforce retraining.",
             "why": "The Band 6.0 draft relies on an informal idiom ('hot potato'), an unnatural collocation ('colossal unemployment damage'), and a faulty verb pattern ('makes workers having'), whereas the Band 8.0 sentence pairs natural collocations with an error-free concession and conditional."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause that directly triggers a Band 6.0 Lexical Resource & Cohesion ceiling under official examiner descriptors.",
+            "violatedCriterion": "LR",
+            "clauses": [
+              {
+                "id": "m1-l2-c1",
+                "text": "Automated inspection equipment can lower unit manufacturing costs across regional factories,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean academic collocation (\"unit manufacturing costs\") and accurate clause grammar. Look for forced clichés or broken register."
+              },
+              {
+                "id": "m1-l2-c2",
+                "text": "First and foremost, artificial intelligence is a double-edged sword causing humongous job abolition,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Front-loading a mechanical starter (\"First and foremost\"), a memorized cliché (\"double-edged sword\"), and unnatural collocation (\"humongous job abolition\") caps both CC and LR at Band 6.0."
+              },
+              {
+                "id": "m1-l2-c3",
+                "text": "so employers should co-fund practical mid-career reskilling for displaced technicians.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Concrete, natural policy wording (\"co-fund practical mid-career reskilling\") without vague slogans. Inspect the earlier clause."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Automation raises factory efficiency, and although some workers lose routine jobs, companies can train them for newer roles. Therefore, governments should support training programs so that unemployment does not rise sharply.",
+            "plateauNote": "Grammatically clean and free of Band 6.0 clichés, yet relies on generic verbs (\"train them\", \"support\") and broad claims rather than precise domain collocations and concrete policy mechanisms."
           }
         },
         "mastery": {
@@ -640,6 +698,35 @@
             "awkwardBand6Sentence": "Stay carefully on Question 12 for another five full minutes until you feel completely certain of the wording, because finishing Section 1 with perfect accuracy matters much more than starting Section 2 on time.",
             "naturalBand8Sentence": "Enter your best evidence-based choice for Question 12, note its number in the margin to revisit if spare minutes remain, and start Section 2 immediately.",
             "why": "Every question is worth 1 raw mark; spending five extra minutes on a single ambiguous Section 1 item starves Section 3 of time needed to collect 4–6 straightforward marks."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the pacing decision that destroys Reading Passage 3 accuracy on the 60-minute clock.",
+            "violatedCriterion": "TIME_PACING",
+            "clauses": [
+              {
+                "id": "m1-l3-c1",
+                "text": "I scan the word-limit cap before every Listening section and underline stem anchor nouns,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "High-value Listening triage behavior. Check the Reading clock allocation clause instead."
+              },
+              {
+                "id": "m1-l3-c2",
+                "text": "keep my eyes moving forward once a passage proof span confirms my answer,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Disciplined forward momentum. Look for where a single uncertain question steals minutes from an entire passage."
+              },
+              {
+                "id": "m1-l3-c3",
+                "text": "and spend 24 minutes perfecting Passage 1 so I never move past Q11 until 100% certain.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Every Reading item is worth strictly 1 mark—spending 24 minutes on Passage 1 starves Passage 3 and forfeits 5–6 easier marks later."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I split Reading into three flat 20-minute blocks and move on after two minutes if an item feels stuck, which lets me finish almost all questions though Passage 3 still feels rushed.",
+            "plateauNote": "Prevents catastrophic Passage 3 abandonment, yet flat 20/20/20 pacing ignores rising passage density—shifting to progressive 17/20/23 pacing unlocks calm Passage 3 verification."
           }
         },
         "mastery": {
@@ -913,6 +1000,35 @@
             "awkwardBand6Sentence": "Focus primarily on pushing Listening from 8.0 to 9.0 and Reading from 7.5 to 8.5 because those papers feel faster to practice.",
             "naturalBand8Sentence": "Dedicate the bulk of weekly sessions to lifting Writing from 6.0 to 7.0 and Speaking from 6.5 to 7.0—raising the four-paper mean from 7.00 to 7.375, which rounds up to Band 7.5.",
             "why": "Lifting Writing (+1.0) and Speaking (+0.5) adds +1.5 raw paper points (mean 29.5 ÷ 4 = 7.375 -> rounds to Band 7.5) and also protects university/visa minimum sub-band cutoffs."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the study-plan habit that keeps a candidate’s four-paper IELTS Overall Band stalled.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m1-l4-c1",
+                "text": "I review my baseline band across all four papers to see which mean crosses the .25 threshold,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Smart ROI calculation—knowing how close you are to a .25/.75 rounding boundary guides weekly effort."
+              },
+              {
+                "id": "m1-l4-c2",
+                "text": "keep taking extra full Listening tests where I already score 7.5 while deferring Writing 6.0 until the final week,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Over-practicing an already-strong receptive paper while neglecting lagging productive rubrics (Writing 6.0) yields minimal Overall Band lift."
+              },
+              {
+                "id": "m1-l4-c3",
+                "text": "and pull natural topic collocations from Theme Dossiers to enrich my Speaking answers.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong lexical preparation habit. Inspect where weekly study hours are misallocated."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I study all four papers equally for one hour each day and check the answer key at the end of every session, though I rarely categorize my recurring error patterns or revisit missed items a week later.",
+            "plateauNote": "Balanced effort lifts general familiarity to Band 7.0, yet equal-time practice without error-genome logging and Day 1/3/7/14 retrieval lets the same subtle traps recur on test day."
           }
         },
         "mastery": {

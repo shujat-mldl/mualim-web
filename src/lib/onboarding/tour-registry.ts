@@ -1942,11 +1942,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'ielts-hub-modules',
         eyebrow: 'M1–M8 Exam Roadmap',
-        title: 'Explore All 8 Modules, 40 Lessons & M8 Mocks',
-        body: 'Browse Orientation, Reading, Writing Task 1 & 2, Listening, Speaking, 12 Global Theme Dossiers, and Spaced Vault mocks in one clear view.',
+        title: 'Explore All 8 Modules, M7 Synthesis Forge & 40-Item M8 Mocks',
+        body: 'Browse Orientation, Reading, Writing Task 1 & 2, Listening, Speaking, 12 Global Theme Dossiers with Active Synthesis Forge, and full 40-item M8 endurance mocks in one clear view.',
         highlights: [
-          '5-Stage Progress Dots: see Overview, ELI5, Core, Mastery, and Recall status on live lessons',
-          'Full Exam Blueprint: preview upcoming wave lessons and timing plans before they unlock',
+          'M7 Active Synthesis Forge: draft live concession-refutation paragraphs deploying Band 7.5+ dossier collocations with zero mechanical linkers',
+          'Full 40-Item M8 Endurance Mocks: test 90s/item Reading & Listening stamina alongside official One-Skill Retakes and the Spaced Recall Vault',
         ],
         urduBody:
           'یہاں M1 سے M8 تک تمام ماڈیولز، 5 مرحلوں والے اسباق، 12 عالمی موضوعات اور فرضی امتحانات ایک ساتھ ترتیب سے موجود ہیں۔',
@@ -1982,11 +1982,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'ielts-lesson-stepper',
         eyebrow: 'Universal 5-Stage Flow',
-        title: 'Move Smoothly Across Overview, ELI5, Core, Mastery & Recall',
-        body: 'Every IELTS lesson follows five clear cognitive stages so you understand the exam rule, build intuition, compare Band 6 vs. 8, practice, and prove recall.',
+        title: 'Move Smoothly Across Overview, ELI5, Core Noticing, Mastery & Recall',
+        body: 'Every IELTS lesson follows five clear cognitive stages: understand the rule, build intuition, pinpoint traps in Stage 3 Clause-Tap Noticing & Band 7.0 Plateau Ladders, practice in Mastery, and prove recall.',
         highlights: [
-          'Freely Preview Stages 1–4: jump between study tabs anytime before starting Recall',
-          'Closed-Book Lock: tabs 1–4 lock automatically only while the Stage 5 timer is running',
+          'Stage 3 Clause-Tap Noticing & 3-Tier Ladder: diagnose the Band 6.0 ceiling breach first, then compare Band 6.0 -> Band 7.0 Plateau -> Band 8.0+ specimens',
+          'Closed-Book Lock: tabs 1–4 lock automatically only while the Stage 5 retrieval timer is running',
         ],
         urduBody:
           'ہر آئی ایل ٹی ایس سبق پانچ منظم مراحل پر مشتمل ہے تاکہ آپ اصول سمجھیں، مثالیں دیکھیں، مشق کریں اور یادداشت کی تصدیق کریں۔',
@@ -2030,10 +2030,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'ielts-lesson-mastery',
         eyebrow: 'Stage 4 · Applied Exam Studio',
-        title: 'Run Timed Exam Simulations, Proof-Span Checks & Band Scoring',
-        body: 'Practice in each paper’s dedicated exam studio—from the Split-Pane Reading passage with verbatim proof-span highlighting and hyphen-aware word limits to the 9-band readiness simulator—then review instant diagnostics.',
+        title: 'Run Timed Simulations, 1.0x/0.85x Shadowing & 2-Up Viva Co-Op',
+        body: 'Practice in each paper’s dedicated exam studio—from Split-Pane Reading proof pinning and Writing contrast scanners to playable 1.0x/0.85x spoken models, acoustic continuity checks, and 2-Up Classmate Viva Co-Op.',
         highlights: [
-          'Paper-Specific Exam Engine: supports Split-Pane Reading proof pinning, live word-limit gauges, and the 9-band calculator',
+          'Paper-Specific Exam Engine: supports Split-Pane Reading proof pinning, 1.0x/0.85x spoken shadowing exemplars, and 2-Up Classmate Viva Co-Op on shared lab PCs',
           'Honest Pass Threshold & Repair: missed items highlight verbatim passage evidence and 1-click Spiral Foundation Bridges',
         ],
         urduBody:
@@ -2102,10 +2102,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'ielts-sim-engine',
         eyebrow: 'Authentic Exam Engine',
-        title: 'Execute Single-Play Audio, Proof Reading, Writing & Speaking',
-        body: 'Practice under real IELTS rules: single-play Listening with North-Up floor plans, split-pane Reading passages, Task 1 visual synthesis, Task 2 net word tracking, and 3-part Speaking capture.',
+        title: 'Execute 40-Item Endurance Papers, 90s/Item Pacing & Commonwealth Ear Rules',
+        body: 'Practice under real IELTS endurance rules: 40-item single-play Listening with North-Up floor plans and Commonwealth UK format tips, 40-item Reading passages at 90s/item with zero extra transfer time, Writing, and 3-part Speaking.',
         highlights: [
-          'Real Rubric Guardrails: hyphen-aware word-limit badges and copied-prompt discounting stay live as you work',
+          'Real Rubric & Orthography Guardrails: 90s/item endurance pacing gauge, dual UK/US Commonwealth spelling support, and copied-prompt discounting stay live',
           'Quiet-Lab Friendly: captions and typed speaking fallback remain available for shared school computer labs',
         ],
         urduBody:

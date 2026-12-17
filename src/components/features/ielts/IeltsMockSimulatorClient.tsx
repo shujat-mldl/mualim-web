@@ -89,6 +89,8 @@ interface SimSpeakingDraft {
   transcript: string;
   durationSec: number;
   inputMode: 'voice' | 'typed_quiet_lab';
+  phonationRatio?: number;
+  longPauseCount?: number;
 }
 
 const PAPER_TAB_META: Record<
@@ -338,6 +340,8 @@ export function IeltsMockSimulatorClient({
   const [captionsByLessonId, setCaptionsByLessonId] = useState<
     Record<string, boolean>
   >({});
+  const [showCommonwealthGuide, setShowCommonwealthGuide] =
+    useState<boolean>(false);
 
   // Reading state
   const [activeReadingPassageIdx, setActiveReadingPassageIdx] =
@@ -490,6 +494,7 @@ export function IeltsMockSimulatorClient({
       setIsPrepRunning(false);
       setRecordingPromptId(null);
       setPlayingListeningLessonId(null);
+      setShowCommonwealthGuide(false);
     });
 
     return () => {
@@ -861,6 +866,8 @@ export function IeltsMockSimulatorClient({
             transcript: data.transcript!.trim(),
             durationSec: verifiedSec,
             inputMode: 'voice',
+            phonationRatio: recorded.vadTelemetry?.phonationRatio,
+            longPauseCount: recorded.vadTelemetry?.longPauseCount,
           },
         }));
         showToast(`Voice captured (${verifiedSec}s verified).`, 'success');
@@ -908,6 +915,8 @@ export function IeltsMockSimulatorClient({
           transcript: draft?.transcript ?? '',
           durationSec: draft?.durationSec ?? 0,
           inputMode: draft?.inputMode ?? 'typed_quiet_lab',
+          phonationRatio: draft?.phonationRatio,
+          longPauseCount: draft?.longPauseCount,
         };
       });
 
@@ -966,6 +975,7 @@ export function IeltsMockSimulatorClient({
     setListeningAnswers({});
     setListeningPlayedByLessonId({});
     setCaptionsByLessonId({});
+    setShowCommonwealthGuide(false);
     setReadingAnswers({});
     setWritingTask1Draft('');
     setWritingTask2Draft('');
@@ -1204,10 +1214,23 @@ export function IeltsMockSimulatorClient({
 
             <div className="ielts-mock-listening-deck">
               <div className="ielts-mock-deck-copy">
-                <span className="badge badge-gold mono">
-                  Section {currentListeningSection.mastery.section} · Official
-                  Single-Play
-                </span>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <span className="badge badge-gold mono">
+                    Section {currentListeningSection.mastery.section} · Official
+                    Single-Play
+                  </span>
+                  <span className="badge badge-emerald mono">
+                    {listeningTotals.total} Items · 90s/Item Target · Zero Extra
+                    Reading Transfer Time
+                  </span>
+                </div>
                 <h2 className="ielts-stage-title">
                   {currentListeningSection.title}
                 </h2>
@@ -1270,8 +1293,62 @@ export function IeltsMockSimulatorClient({
                     ? 'Hide Quiet-Lab Captions'
                     : 'Quiet-Lab Captions'}
                 </button>
+
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  aria-expanded={showCommonwealthGuide}
+                  onClick={() => setShowCommonwealthGuide((prev) => !prev)}
+                >
+                  <Volume2 size={13} aria-hidden="true" />
+                  <span>
+                    {showCommonwealthGuide
+                      ? 'Hide Commonwealth Ear Guide'
+                      : 'Commonwealth Ear & UK Format Guide'}
+                  </span>
+                </button>
               </div>
             </div>
+
+            {showCommonwealthGuide ? (
+              <div
+                role="region"
+                aria-label="Commonwealth Non-Rhotic and Alphanumeric Ear Briefing"
+                style={{
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(13, 105, 48, 0.25)',
+                  background: 'rgba(13, 105, 48, 0.05)',
+                  fontSize: '0.86rem',
+                  lineHeight: 1.55,
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                }}
+              >
+                <strong style={{ width: '100%' }}>
+                  Commonwealth Non-Rhotic &amp; Alphanumeric Ear Briefing:
+                </strong>
+                <span>
+                  • <strong>Non-rhotic /r/ vowel lengthening:</strong> Expect
+                  lengthened vowels before final /r/ (e.g., <em>harbour</em>,{' '}
+                  <em>water</em>, <em>quarter</em>).
+                </span>
+                <span>
+                  • <strong>Alphanumeric postcodes &amp; &ldquo;double O&rdquo;:</strong>{' '}
+                  Write UK postcodes like <code>MK42 8JP</code> cleanly; &ldquo;double
+                  O&rdquo; means <code>00</code> in phone numbers.
+                </span>
+                <span>
+                  • <strong>Day-month dates &amp; UK/US spelling:</strong> Both{' '}
+                  <code>14 October</code> / <code>14th October</code> and dual
+                  UK/US orthography (<code>colour/color</code>,{' '}
+                  <code>organisation/organization</code>,{' '}
+                  <code>centre/center</code>, <code>travelling/traveling</code>)
+                  are accepted automatically.
+                </span>
+              </div>
+            ) : null}
 
             {captionsByLessonId[currentListeningSection.lessonId] || result ? (
               <div className="ielts-mock-captions-box">
@@ -1426,25 +1503,52 @@ export function IeltsMockSimulatorClient({
         {/* ======================== READING PAPER ======================== */}
         {activeTab === 'reading' && currentReadingPassage ? (
           <div className="ielts-mock-section-stack">
-            <div className="ielts-mock-subtabs" role="tablist">
-              {activeReadingPassages.map((passage, idx) => {
-                const answeredInP = passage.mastery.questions.filter(
-                  (q) => (readingAnswers[q.id] ?? '').trim().length > 0
-                ).length;
-                return (
-                  <button
-                    key={passage.lessonId}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeReadingPassageIdx === idx}
-                    className={`ielts-dossier-tab-btn ${activeReadingPassageIdx === idx ? 'active' : ''}`}
-                    onClick={() => setActiveReadingPassageIdx(idx)}
-                  >
-                    Passage {idx + 1} ({answeredInP}/
-                    {passage.mastery.questions.length})
-                  </button>
-                );
-              })}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+              }}
+            >
+              <div className="ielts-mock-subtabs" role="tablist">
+                {activeReadingPassages.map((passage, idx) => {
+                  const answeredInP = passage.mastery.questions.filter(
+                    (q) => (readingAnswers[q.id] ?? '').trim().length > 0
+                  ).length;
+                  return (
+                    <button
+                      key={passage.lessonId}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeReadingPassageIdx === idx}
+                      className={`ielts-dossier-tab-btn ${activeReadingPassageIdx === idx ? 'active' : ''}`}
+                      onClick={() => setActiveReadingPassageIdx(idx)}
+                    >
+                      Passage {idx + 1} ({answeredInP}/
+                      {passage.mastery.questions.length})
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+              >
+                <span className="badge badge-gold mono">
+                  {readingTotals.total} Items · 90s/Item Target · Zero Extra
+                  Reading Transfer Time
+                </span>
+                <span className="badge badge-emerald">
+                  Dual UK/US Orthography Accepted
+                </span>
+              </div>
             </div>
 
             <div className="ielts-mock-reading-split">

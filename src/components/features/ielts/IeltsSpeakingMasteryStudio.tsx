@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   Award,
   CheckCircle2,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   Square,
+  Users,
   Volume2,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
@@ -45,10 +47,19 @@ import type {
   CoreSpiralBridgeTarget,
   IeltsMasteryStage,
   IeltsSpiralBridgeRef,
+  IeltsSpokenBand8Model,
 } from '@/types/ielts';
 
 type SpeakingMasteryPayload = Extract<IeltsMasteryStage, { kind: 'speaking' }>;
 type SimulationPartFilter = 'all' | 'part1' | 'part2' | 'part3';
+type VivaLabMode = 'solo' | 'coop';
+
+const COOP_PEER_CHECKLIST_ITEMS = [
+  { id: 'expansion', label: '3-Sentence Expansion' },
+  { id: 'no_cliches', label: 'Zero Canned Idioms' },
+  { id: 'no_double_conj', label: 'No Double Conjunctions' },
+  { id: 'smooth_pausing', label: 'Smooth Clause Pausing' },
+] as const;
 
 interface SpeakingPromptSlot {
   promptId: string;
@@ -59,12 +70,15 @@ interface SpeakingPromptSlot {
   examinerPushbackProbe?: string;
   band8SampleAngle?: string;
   modelTemporalSpineNotes?: readonly string[];
+  band8SpokenModel?: IeltsSpokenBand8Model;
 }
 
 interface PromptDraftEntry {
   transcript: string;
   durationSec: number;
   inputMode: 'voice' | 'typed_quiet_lab';
+  phonationRatio?: number;
+  longPauseCount?: number;
 }
 
 interface IeltsSpeakingMasteryStudioProps {
@@ -106,6 +120,7 @@ function buildPromptSlots(
         partLabel: 'part1',
         badgeLabel: `Part 1 · Q${idx + 1}`,
         promptText: question,
+        band8SpokenModel: mastery.part1ModelResponses?.[idx],
       });
     });
   }
@@ -118,6 +133,7 @@ function buildPromptSlots(
       promptText: mastery.cueCard.topicPrompt,
       bulletPrompts: mastery.cueCard.bulletPrompts,
       modelTemporalSpineNotes: mastery.cueCard.modelTemporalSpineNotes,
+      band8SpokenModel: mastery.cueCard.band8SpokenModel,
     });
   }
 
@@ -130,6 +146,7 @@ function buildPromptSlots(
         promptText: item.question,
         examinerPushbackProbe: item.examinerPushbackProbe,
         band8SampleAngle: item.band8SampleAngle,
+        band8SpokenModel: item.band8SpokenModel,
       });
     });
   }
@@ -151,6 +168,16 @@ function parseInitialDraftMap(raw: unknown): Record<string, PromptDraftEntry> {
             ? Math.max(0, Math.round(rec.durationSec))
             : 0,
         inputMode: rec.inputMode === 'voice' ? 'voice' : 'typed_quiet_lab',
+        phonationRatio:
+          typeof rec.phonationRatio === 'number' &&
+          Number.isFinite(rec.phonationRatio)
+            ? rec.phonationRatio
+            : undefined,
+        longPauseCount:
+          typeof rec.longPauseCount === 'number' &&
+          Number.isFinite(rec.longPauseCount)
+            ? rec.longPauseCount
+            : undefined,
       };
     }
   }
@@ -228,6 +255,17 @@ export function IeltsSpeakingMasteryStudio({
     useState<boolean>(false);
   const [showPart3ModelIds, setShowPart3ModelIds] = useState<
     Record<string, boolean>
+  >({});
+  const [showSpokenModelIds, setShowSpokenModelIds] = useState<
+    Record<string, boolean>
+  >({});
+
+  // 2-Up School-Lab Live IELTS Viva Co-Op state
+  const [vivaMode, setVivaMode] = useState<VivaLabMode>('solo');
+  const [seatAExaminer, setSeatAExaminer] = useState<string>('Examiner A');
+  const [seatBCandidate, setSeatBCandidate] = useState<string>('Candidate B');
+  const [peerChecklistByPrompt, setPeerChecklistByPrompt] = useState<
+    Record<string, Record<string, boolean>>
   >({});
 
   // Part 2 official 60s Prep & 120s Speaking timers
@@ -337,6 +375,11 @@ export function IeltsSpeakingMasteryStudio({
       setIsSpeakTimerRunning(false);
       setPrepSecondsLeft(mastery.cueCard?.prepSeconds ?? 60);
       setSpeakSecondsLeft(mastery.cueCard?.speakSeconds ?? 120);
+      setShowSpokenModelIds({});
+      setVivaMode('solo');
+      setSeatAExaminer('Examiner A');
+      setSeatBCandidate('Candidate B');
+      setPeerChecklistByPrompt({});
       try {
         window.localStorage.removeItem(storageKey);
       } catch {
@@ -412,6 +455,8 @@ export function IeltsSpeakingMasteryStudio({
           transcript: entry?.transcript ?? '',
           durationSec: entry?.durationSec ?? 0,
           inputMode: entry?.inputMode ?? 'typed_quiet_lab',
+          phonationRatio: entry?.phonationRatio,
+          longPauseCount: entry?.longPauseCount,
         };
       }),
     [draftsByPromptId, promptSlots]
@@ -518,6 +563,8 @@ export function IeltsSpeakingMasteryStudio({
             transcript,
             durationSec: verifiedDurationSec,
             inputMode: 'voice',
+            phonationRatio: recorded.vadTelemetry?.phonationRatio,
+            longPauseCount: recorded.vadTelemetry?.longPauseCount,
           },
         }));
         showToast(
@@ -573,6 +620,10 @@ export function IeltsSpeakingMasteryStudio({
           durationSec: existing?.inputMode === 'voice' ? existing.durationSec : 0,
           inputMode:
             existing?.inputMode === 'voice' ? 'voice' : 'typed_quiet_lab',
+          phonationRatio:
+            existing?.inputMode === 'voice' ? existing.phonationRatio : undefined,
+          longPauseCount:
+            existing?.inputMode === 'voice' ? existing.longPauseCount : undefined,
         },
       };
     });
@@ -645,6 +696,7 @@ export function IeltsSpeakingMasteryStudio({
     setIsSpeakTimerRunning(false);
     setPrepSecondsLeft(mastery.cueCard?.prepSeconds ?? 60);
     setSpeakSecondsLeft(mastery.cueCard?.speakSeconds ?? 120);
+    setPeerChecklistByPrompt({});
     try {
       window.localStorage.removeItem(storageKey);
     } catch {
@@ -705,33 +757,169 @@ export function IeltsSpeakingMasteryStudio({
             </span>
           </div>
 
-          {mastery.partFocus === 'full_3_part_simulation' ? (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
             <div
               className="segmented"
               role="group"
-              aria-label="Filter speaking exam part"
+              aria-label="Select IELTS Speaking practice mode"
+              data-tour="ielts-viva-mode-switch"
             >
-              {(
-                [
-                  ['all', 'All Parts'],
-                  ['part1', 'Part 1'],
-                  ['part2', 'Part 2'],
-                  ['part3', 'Part 3'],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`segmented-btn ${activePartFilter === key ? 'active' : ''}`}
-                  aria-pressed={activePartFilter === key}
-                  onClick={() => setActivePartFilter(key)}
-                >
-                  {label}
-                </button>
-              ))}
+              <button
+                type="button"
+                className={`segmented-btn ${vivaMode === 'solo' ? 'active' : ''}`}
+                aria-pressed={vivaMode === 'solo'}
+                onClick={() => setVivaMode('solo')}
+              >
+                1-on-1 Solo Viva
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${vivaMode === 'coop' ? 'active' : ''}`}
+                aria-pressed={vivaMode === 'coop'}
+                onClick={() => setVivaMode('coop')}
+              >
+                <Users size={13} aria-hidden="true" />
+                <span>2-Up Classmate Viva Co-Op</span>
+              </button>
             </div>
-          ) : null}
+
+            {mastery.partFocus === 'full_3_part_simulation' ? (
+              <div
+                className="segmented"
+                role="group"
+                aria-label="Filter speaking exam part"
+              >
+                {(
+                  [
+                    ['all', 'All Parts'],
+                    ['part1', 'Part 1'],
+                    ['part2', 'Part 2'],
+                    ['part3', 'Part 3'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`segmented-btn ${activePartFilter === key ? 'active' : ''}`}
+                    aria-pressed={activePartFilter === key}
+                    onClick={() => setActivePartFilter(key)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
+
+        {/* 2-Up School-Lab Live IELTS Viva Co-Op Desk Bar */}
+        {vivaMode === 'coop' ? (
+          <div
+            style={{
+              marginTop: '10px',
+              padding: '10px 12px',
+              borderRadius: '12px',
+              border: '1px solid rgba(13, 105, 48, 0.25)',
+              background: 'rgba(13, 105, 48, 0.06)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '10px',
+              }}
+            >
+              <span className="badge badge-emerald">
+                <Users size={13} aria-hidden="true" />
+                <span>Shared-PC Viva Desk</span>
+              </span>
+              <label
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                }}
+              >
+                <span>Examiner (Seat A):</span>
+                <input
+                  type="text"
+                  value={seatAExaminer}
+                  onChange={(e) => setSeatAExaminer(e.target.value)}
+                  aria-label="Examiner Seat A name"
+                  maxLength={24}
+                  style={{
+                    width: '120px',
+                    padding: '4px 8px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(15, 36, 25, 0.2)',
+                    background: '#FFFFFF',
+                    fontSize: '0.82rem',
+                  }}
+                />
+              </label>
+              <label
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                }}
+              >
+                <span>Candidate (Seat B):</span>
+                <input
+                  type="text"
+                  value={seatBCandidate}
+                  onChange={(e) => setSeatBCandidate(e.target.value)}
+                  aria-label="Candidate Seat B name"
+                  maxLength={24}
+                  style={{
+                    width: '120px',
+                    padding: '4px 8px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(15, 36, 25, 0.2)',
+                    background: '#FFFFFF',
+                    fontSize: '0.82rem',
+                  }}
+                />
+              </label>
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                const nextExaminer = seatBCandidate.trim() || 'Examiner A';
+                const nextCandidate = seatAExaminer.trim() || 'Candidate B';
+                setSeatAExaminer(nextExaminer);
+                setSeatBCandidate(nextCandidate);
+                showToast(
+                  `Roles swapped: ${nextExaminer} is now Examiner (Seat A) and ${nextCandidate} is Candidate (Seat B).`,
+                  'success'
+                );
+              }}
+            >
+              <ArrowLeftRight size={13} aria-hidden="true" />
+              <span>Swap Examiner &amp; Candidate Roles</span>
+            </button>
+          </div>
+        ) : null}
 
         {/* Live Telemetry Bar */}
         <div className="ielts-speaking-telemetry-strip" role="status">
@@ -742,6 +930,26 @@ export function IeltsSpeakingMasteryStudio({
           {liveTelemetry.estimatedWpm !== null ? (
             <span className="ielts-speaking-telemetry-pill mono is-good">
               Pace: ~{liveTelemetry.estimatedWpm} WPM
+            </span>
+          ) : null}
+
+          {liveTelemetry.meanPhonationRatio !== null ? (
+            <span
+              className={`ielts-speaking-telemetry-pill mono ${
+                liveTelemetry.meanPhonationRatio >= 0.64 &&
+                liveTelemetry.totalLongPauses <= 2
+                  ? 'is-good'
+                  : liveTelemetry.meanPhonationRatio < 0.46 ||
+                      liveTelemetry.totalLongPauses >= 5
+                    ? 'is-alert'
+                    : ''
+              }`}
+            >
+              Speech Continuity:{' '}
+              {Math.round(liveTelemetry.meanPhonationRatio * 100)}%
+              {liveTelemetry.totalLongPauses > 0
+                ? ` · ${liveTelemetry.totalLongPauses} Long Pause(s)`
+                : ''}
             </span>
           ) : null}
 
@@ -801,6 +1009,8 @@ export function IeltsSpeakingMasteryStudio({
             (transcript.length > 0 && entry?.inputMode === 'typed_quiet_lab');
           const isProbeOpen = Boolean(revealedProbeIds[slot.promptId]);
           const isModelOpen = Boolean(showPart3ModelIds[slot.promptId]);
+          const isSpokenModelOpen = Boolean(showSpokenModelIds[slot.promptId]);
+          const peerChecks = peerChecklistByPrompt[slot.promptId] ?? {};
 
           return (
             <article
@@ -1154,6 +1364,218 @@ export function IeltsSpeakingMasteryStudio({
                       ) : null}
                     </div>
                   ) : null}
+                </div>
+              ) : null}
+
+              {/* Playable 1.0x / 0.85x Band 8.0 Spoken Shadowing Exemplar */}
+              {slot.band8SpokenModel ? (
+                <div
+                  className="ielts-speaking-model-reveal"
+                  style={{ marginTop: '10px' }}
+                >
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    aria-expanded={isSpokenModelOpen}
+                    onClick={() =>
+                      setShowSpokenModelIds((prev) => ({
+                        ...prev,
+                        [slot.promptId]: !isSpokenModelOpen,
+                      }))
+                    }
+                  >
+                    {isSpokenModelOpen ? (
+                      <EyeOff size={14} aria-hidden="true" />
+                    ) : (
+                      <Volume2 size={14} aria-hidden="true" />
+                    )}
+                    <span>
+                      {isSpokenModelOpen
+                        ? 'Hide Band 8.0 Spoken Exemplar'
+                        : 'Show Band 8.0 Spoken Exemplar'}
+                    </span>
+                  </button>
+
+                  {isSpokenModelOpen ? (
+                    <div
+                      style={{
+                        marginTop: '10px',
+                        padding: '12px 14px',
+                        borderRadius: '12px',
+                        border: '1px solid rgba(13, 105, 48, 0.25)',
+                        background: 'rgba(13, 105, 48, 0.05)',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                          marginBottom: '8px',
+                        }}
+                      >
+                        <span className="ielts-kpi-label">
+                          Band 8.0 Stress-Timed Exemplar (| = chunk pause · CAPS
+                          = tonic stress)
+                        </span>
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            flexWrap: 'wrap',
+                            gap: '6px',
+                          }}
+                        >
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() =>
+                              speakEnglishText(
+                                slot.band8SpokenModel!.cleanSpokenText,
+                                1.0,
+                                'daniel'
+                              )
+                            }
+                          >
+                            <Volume2 size={13} aria-hidden="true" />
+                            <span>Listen 1.0x Natural</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={() =>
+                              speakEnglishText(
+                                slot.band8SpokenModel!.cleanSpokenText,
+                                0.85,
+                                'daniel'
+                              )
+                            }
+                          >
+                            <Volume2 size={13} aria-hidden="true" />
+                            <span>Shadow 0.85x Calm</span>
+                          </button>
+                        </div>
+                      </div>
+                      <p
+                        style={{
+                          margin: 0,
+                          fontSize: '0.92rem',
+                          lineHeight: 1.65,
+                        }}
+                      >
+                        {slot.band8SpokenModel.stressMarkedTranscript}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {/* 2-Up Co-Op Assistant Examiner Peer Rubric Checklist */}
+              {vivaMode === 'coop' ? (
+                <div
+                  style={{
+                    marginTop: '12px',
+                    padding: '10px 12px',
+                    borderRadius: '12px',
+                    border: '1px dashed rgba(180, 83, 9, 0.35)',
+                    background: '#FFFBEB',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      marginBottom: '8px',
+                    }}
+                  >
+                    <span
+                      className="ielts-kpi-label"
+                      style={{ color: '#92400E' }}
+                    >
+                      Assistant Examiner ({seatAExaminer || 'Seat A'}) Checklist
+                      for {seatBCandidate || 'Seat B'}
+                    </span>
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        flexWrap: 'wrap',
+                        gap: '6px',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() =>
+                          speakEnglishText(slot.promptText, 0.95, 'diana')
+                        }
+                      >
+                        <Volume2 size={12} aria-hidden="true" />
+                        <span>Deliver Prompt Cue</span>
+                      </button>
+                      {slot.examinerPushbackProbe ? (
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => {
+                            setRevealedProbeIds((prev) => ({
+                              ...prev,
+                              [slot.promptId]: true,
+                            }));
+                            speakEnglishText(
+                              slot.examinerPushbackProbe!,
+                              0.95,
+                              'diana'
+                            );
+                          }}
+                        >
+                          <MessageSquare size={12} aria-hidden="true" />
+                          <span>Fire Pushback Probe</span>
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '6px',
+                    }}
+                  >
+                    {COOP_PEER_CHECKLIST_ITEMS.map((item) => {
+                      const checked = Boolean(peerChecks[item.id]);
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={checked}
+                          onClick={() =>
+                            setPeerChecklistByPrompt((prev) => ({
+                              ...prev,
+                              [slot.promptId]: {
+                                ...(prev[slot.promptId] ?? {}),
+                                [item.id]: !checked,
+                              },
+                            }))
+                          }
+                          className={`badge ${checked ? 'badge-emerald' : 'badge-gold'}`}
+                          style={{
+                            cursor: 'pointer',
+                            padding: '5px 10px',
+                            border: checked
+                              ? '1px solid #0D6930'
+                              : '1px solid rgba(180, 83, 9, 0.35)',
+                          }}
+                        >
+                          {checked ? '✓ ' : '○ '}
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               ) : null}
             </article>

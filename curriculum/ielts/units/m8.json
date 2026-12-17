@@ -1,0 +1,2665 @@
+{
+  "id": "m8",
+  "orderIndex": 8,
+  "code": "M8",
+  "title": "Full-Endurance 40-Item IELTS Simulation Pack (Listening · Academic Reading · General Training Reading)",
+  "listeningSections": [
+    {
+      "id": "m8-lst-sec1",
+      "title": "Section 1 — Municipal Sports & Library Membership Registration (UK Postcode & Date Conventions)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u22",
+          "coreLessonId": "u22-l5",
+          "prerequisiteSkillLabel": "Confirming booking codes, dates, and spoken revisions accurately"
+        },
+        {
+          "coreUnitId": "u21",
+          "coreLessonId": "u21-l5",
+          "prerequisiteSkillLabel": "Capturing appointment times and rescheduled details on first listen"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 1,
+        "contextSummary": "A new postgraduate resident phones a municipal civic centre to open a combined library and sports membership, confirming UK postcode, date, fee, and evening class details.",
+        "scriptTurns": [
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Good morning, Bedford Civic Leisure and Library Services, Claire speaking. How can I assist you with your neighbourhood registration today?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Hello Claire, I moved into Bedford last week and would like to register for the combined swimming pool and reference library card before autumn term starts."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Lovely, we can set that up in just a few minutes. First, could you confirm your surname and residential street address for our borough database?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Certainly. My name is Hamza Qureshi, and I live at 28 Sycamore Terrace—oh, sorry, that was my temporary hostel. My new flat is 42 Birchwood Avenue.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Got it, 42 Birchwood Avenue. And what is the residential postcode there so our system verifies your borough resident discount?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "The postcode is M-K-4-2, 8-J-P. Let me double-check the lease letter—yes, definitely MK42 8JP."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Thank you, MK42 8JP pulls up the Bedford resident tier right away. We also log an emergency contact telephone number ending with your mobile digits; whenever there are repeated zeroes, feel free to say double zero or double O.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Sure, my mobile is zero-seven-seven, double-O-four, nine-six-two-one-eight. That is 07700 496218."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Perfect, I have 07700 496218 recorded. Now, when would you like your induction and photo card pick-up scheduled? We had a slot on the 12th of October, though our pool filter check closed that morning.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "So our earliest open induction is Tuesday, 14th October at quarter past six in the evening. Does 14th October suit your timetable?"
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Tuesday, 14th October works smoothly for me. Could you also clarify the monthly resident fee? The online leaflet mentioned thirty-eight pounds."
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Thirty-eight pounds is the peak unrestricted rate, yet because you are enrolled full-time at the college, the concession tariff brings it down to £26 per month with no joining surcharge."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Twenty-six pounds a month is very reasonable. Do I need to bring my original tenancy contract and a utility invoice on induction evening?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "You do not need paper utility bills anymore—just bring your official student identity card plus a passport photograph, and our front counter will laminate your access pass."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Great, I will bring my student identity card and photograph. I noticed you run beginner badminton sessions on Wednesdays—are those included in the £26 pass?"
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Wednesday badminton is full until November, so we opened an extra social squash ladder on Thursdays instead—actually, pardon me, Thursday is adult swimming coaching, while our recreational badminton court block moved to Friday evenings."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Friday evenings actually suit me even better. What about reserving quiet study booths inside the reference library annex?"
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "Each cardholder can reserve a study booth for up to three hours daily using our online portal, and overdue books accrue no fines provided you renew online before midnight. Your temporary locker key requires a refundable five-pound deposit—no, sorry, we switched to digital wristbands, so lockers simply take a refundable £2 coin.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Receptionist",
+            "voiceHint": "female",
+            "line": "To sum up your booking: bring your student card on 14th October, keep a £2 coin handy for poolside lockers, and enjoy free access to the bicycle shelter right beside the west gate—spelled S-H-E-L-T-E-R. One last detail: our quiet reading room stays open until 9:30 p.m. on weekdays, and you can borrow up to 12 reference or fiction volumes at once."
+          },
+          {
+            "speaker": "Hamza",
+            "voiceHint": "male",
+            "line": "Twelve volumes at once and open until 9:30 p.m.—thank you so much, Claire. And I will use the secure bicycle shelter on Tuesday evening. Have a great afternoon!"
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l1-q1",
+            "archetype": "form_note_table_completion",
+            "prompt": "Confirmed street address for borough resident database: 42 ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "Birchwood Avenue"
+            ],
+            "distractorTrapNote": "Hamza initially mentions his old temporary hostel (28 Sycamore Terrace) before correcting to 42 Birchwood Avenue.",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l1-q2",
+            "archetype": "form_note_table_completion",
+            "prompt": "Residential UK postcode for resident verification (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "MK42 8JP",
+              "MK428JP"
+            ],
+            "distractorTrapNote": "UK postcodes pair two letters, two digits, a space, one digit, and two letters—verify each spoken letter cleanly.",
+            "evidenceTurnIndex": 5
+          },
+          {
+            "id": "m8-l1-q3",
+            "archetype": "form_note_table_completion",
+            "prompt": "Applicant mobile telephone number including \"double O\" digits (ONE NUMBER / TWO GROUPS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "07700 496218",
+              "07700496218"
+            ],
+            "distractorTrapNote": "Commonwealth telephone dictation reads \"00\" as \"double O\"—do not write the letter O instead of zeroes.",
+            "evidenceTurnIndex": 7
+          },
+          {
+            "id": "m8-l1-q4",
+            "archetype": "form_note_table_completion",
+            "prompt": "Confirmed evening induction date (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "14th October",
+              "14 October",
+              "October 14"
+            ],
+            "distractorTrapNote": "12th October is withdrawn because of a pool filter check; 14th October is the confirmed booking.",
+            "evidenceTurnIndex": 9
+          },
+          {
+            "id": "m8-l1-q5",
+            "archetype": "form_note_table_completion",
+            "prompt": "Monthly full-time student concession tariff in pounds (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "£26",
+              "26",
+              "26 pounds"
+            ],
+            "distractorTrapNote": "£38 is the peak unrestricted rate; full-time college students pay the £26 concession tariff.",
+            "evidenceTurnIndex": 11
+          },
+          {
+            "id": "m8-l1-q6",
+            "archetype": "form_note_table_completion",
+            "prompt": "Required item besides student identity card to issue the laminated pass: a ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "passport photograph",
+              "photograph"
+            ],
+            "distractorTrapNote": "Paper utility bills and tenancy contracts are ruled out; bring student ID plus a passport photograph.",
+            "evidenceTurnIndex": 13
+          },
+          {
+            "id": "m8-l1-q7",
+            "archetype": "short_answer",
+            "prompt": "On which evening of the week does the recreational badminton court block now run? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "Friday",
+              "Fridays"
+            ],
+            "distractorTrapNote": "Wednesday is full and Thursday is corrected to adult swimming coaching; recreational badminton moved to Friday.",
+            "evidenceTurnIndex": 15
+          },
+          {
+            "id": "m8-l1-q8",
+            "archetype": "form_note_table_completion",
+            "prompt": "Refundable coin required for poolside lockers: £___ (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "2",
+              "£2",
+              "2 coin"
+            ],
+            "distractorTrapNote": "The receptionist self-corrects from an old £5 key deposit to a refundable £2 coin.",
+            "evidenceTurnIndex": 18
+          },
+          {
+            "id": "m8-l1-q9",
+            "archetype": "short_answer",
+            "prompt": "How many library volumes may a cardholder borrow at the same time? (ONE NUMBER ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "12",
+              "twelve"
+            ],
+            "distractorTrapNote": "Do not confuse the 3-hour study booth limit with the 12-volume borrowing limit.",
+            "evidenceTurnIndex": 18
+          },
+          {
+            "id": "m8-l1-q10",
+            "archetype": "form_note_table_completion",
+            "prompt": "Free commuter facility located right beside the west gate: bicycle ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "shelter"
+            ],
+            "distractorTrapNote": "The word \"bicycle\" is already printed before the gap—write only \"shelter\" to obey ONE WORD ONLY.",
+            "highMortalitySpellingWord": "shelter",
+            "evidenceTurnIndex": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-lst-sec2",
+      "title": "Section 2 — Science & Heritage Innovation Campus Briefing (North-Up Floor Plan & Policy MCQs)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u11",
+          "coreLessonId": "u11-l2",
+          "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+        },
+        {
+          "coreUnitId": "u4",
+          "coreLessonId": "u4-l1",
+          "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 2,
+        "contextSummary": "A campus coordinator briefs new apprentices and visitors on the renovated North-Up ground floor plan of the Rivergate Science & Heritage Campus, plus workshop safety and commuter rules.",
+        "mapPlanSpec": {
+          "title": "Rivergate Science & Heritage Campus — Ground Floor (North-Up)",
+          "entranceLabel": "South Riverfront Gate",
+          "compassOrientation": "north_up",
+          "fixedLandmarks": [
+            {
+              "label": "South Riverfront Gate",
+              "xPct": 50,
+              "yPct": 92
+            },
+            {
+              "label": "Central Glass Atrium",
+              "xPct": 50,
+              "yPct": 52
+            },
+            {
+              "label": "West Botanical Walkway",
+              "xPct": 14,
+              "yPct": 52
+            },
+            {
+              "label": "East Canal Footbridge",
+              "xPct": 86,
+              "yPct": 52
+            }
+          ],
+          "candidateZones": [
+            {
+              "letter": "A",
+              "xPct": 18,
+              "yPct": 18
+            },
+            {
+              "letter": "B",
+              "xPct": 50,
+              "yPct": 16
+            },
+            {
+              "letter": "C",
+              "xPct": 82,
+              "yPct": 18
+            },
+            {
+              "letter": "D",
+              "xPct": 20,
+              "yPct": 78
+            },
+            {
+              "letter": "E",
+              "xPct": 80,
+              "yPct": 78
+            },
+            {
+              "letter": "F",
+              "xPct": 33,
+              "yPct": 34
+            },
+            {
+              "letter": "G",
+              "xPct": 68,
+              "yPct": 34
+            }
+          ]
+        },
+        "scriptTurns": [
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Welcome everyone to the newly reopened Rivergate Science and Heritage Campus. Before we distribute visitor lanyards, let me spend a few minutes walking you through our renovated ground floor and explaining how the public workshops operate this year."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Just a brief bit of background while you unfold your floor plans: this entire brickwork complex originally operated as a nineteenth-century woollen mill until flood-control gates reshaped the canal bank in 1984. Rather than demolishing the historic timber trusses, borough engineers retrofitted solar skylight panels overhead so every hall enjoys natural daylight without glare.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Right, orient your printed map from the South Riverfront Gate at the very bottom, facing straight north toward the Central Glass Atrium. First up is the Optics Demonstration Theatre. Old guidebooks still show it in the far northwest corner, yet acoustic leaks pushed us to rebuild it elsewhere.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "So if you walk straight north past the Central Glass Atrium, the Optics Demonstration Theatre now sits directly ahead along the centre of the northern wall."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Next, look toward the top-right corner of your map. Our Robotics Prototyping Bay was originally sketched near the south entrance, yet heavy power cabling led engineers to install the Robotics Prototyping Bay in the far northeastern corner, right above the East Canal Footbridge."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Now swing your eyes back down to the South Riverfront Gate. As you walk inside, immediately to your left in the southwestern corner beside the lower end of the West Botanical Walkway is our Visitor Accessibility Desk, where mobility scooters and hearing loops are loaned free."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Opposite that, across the foyer in the southeastern corner below the East Canal Footbridge, you will find our new Community Seed Exchange, replacing the old souvenir kiosk that closed last autumn."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Our final map landmark is the Acoustic Recording Booth. We briefly trialled a portable booth northeast of the Atrium, yet canal barge horns carried straight through the glass.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Consequently, we moved the Acoustic Recording Booth to the sheltered inner bay just northwest of the Central Glass Atrium, tucked quietly away from the canal side."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Let me pause for a moment on our broader autumn outreach calendar before turning to practical workshop rules. Every second Saturday, retired railway machinists volunteer to demonstrate brass lathe work beside the canal basin, and local secondary schools have already booked out most morning demonstrations through early December.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Turning to workshop booking fees: general daytime entry to all permanent exhibits stays completely free thanks to the regional trust, whereas weekend hands-on electronics workshops carry a modest twelve-pound material fee strictly to restock solder, circuit boards, and replacement sensors."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Regarding visitor parking, please note that our compact gravel forecourt beside the north lane is reserved solely for wheelchair badge holders and delivery vans—we urge all other visitors to ride the electric river shuttle, which departs from Central Station every ten minutes."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Inside the Robotics Prototyping Bay, safety rules are non-negotiable: open sandals are banned, and anyone operating a bench drill or soldering iron must sign the digital induction register and wear shatterproof protective goggles supplied at the bench."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "If you bring packed lunches, kindly eat inside the covered courtyard terrace rather than inside exhibit halls, since crumbs attract pests that threaten our archival paper models. Hot drinks with sealed lids remain welcome inside the Central Glass Atrium."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "Finally, for anyone interested in joining our quarterly community repair evenings, volunteers mend household kettles, sewing machines, and bicycles free of charge—simply register your broken item online at least 48 hours beforehand so we assign a qualified technician with the right spare parts."
+          },
+          {
+            "speaker": "Campus Coordinator Hannah",
+            "voiceHint": "female",
+            "line": "That wraps up your orientation—feel free to grab a complimentary audio headset at the southwestern desk and explore the Atrium at your own pace."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l2-q1",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 1 — Optics Demonstration Theatre (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "distractorTrapNote": "Old guidebooks list the northwest corner (A), yet it was rebuilt at top centre along the northern wall (B).",
+            "evidenceTurnIndex": 3
+          },
+          {
+            "id": "m8-l2-q2",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 2 — Robotics Prototyping Bay (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "C"
+            ],
+            "distractorTrapNote": "Originally sketched near the south entrance, now installed in the far northeastern corner above East Canal Footbridge (C).",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l2-q3",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 3 — Visitor Accessibility Desk (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "distractorTrapNote": "Immediately left upon entering South Riverfront Gate in the southwestern corner (D).",
+            "evidenceTurnIndex": 5
+          },
+          {
+            "id": "m8-l2-q4",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 4 — Community Seed Exchange (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "E"
+            ],
+            "distractorTrapNote": "Replaced the former souvenir kiosk in the southeastern corner below East Canal Footbridge (E).",
+            "evidenceTurnIndex": 6
+          },
+          {
+            "id": "m8-l2-q5",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 5 — Acoustic Recording Booth (Select Zone A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "F"
+            ],
+            "distractorTrapNote": "Northeast of the Atrium (G) was abandoned due to canal horns; permanently moved to the inner bay northwest of the Atrium (F).",
+            "evidenceTurnIndex": 8
+          },
+          {
+            "id": "m8-l2-q6",
+            "archetype": "multiple_choice",
+            "prompt": "Why does the campus charge a £12 fee for weekend hands-on electronics workshops?",
+            "options": [
+              "A — To replace consumable circuit boards, solder, and sensors",
+              "B — Because the regional heritage trust withdrew all daytime exhibition grant funding last winter",
+              "C — To restrict weekend bench access exclusively to accredited engineering lecturers and supervisors"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — To replace consumable circuit boards, solder, and sensors"
+            ],
+            "distractorTrapNote": "Permanent exhibits remain free via trust grants; the £12 fee strictly restocks workshop consumables.",
+            "evidenceTurnIndex": 10
+          },
+          {
+            "id": "m8-l2-q7",
+            "archetype": "multiple_choice",
+            "prompt": "How are general visitors without disability badges advised to reach the campus?",
+            "options": [
+              "A — Reserve a paid space inside the north gravel forecourt twenty-four hours in advance",
+              "B — Park along the narrow canal towpath beside the historic brass lathe demonstration yard",
+              "C — Take the electric river shuttle departing every ten minutes from Central Station"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Take the electric river shuttle departing every ten minutes from Central Station"
+            ],
+            "distractorTrapNote": "The north forecourt is restricted strictly to wheelchair badge holders and delivery vans.",
+            "evidenceTurnIndex": 11
+          },
+          {
+            "id": "m8-l2-q8",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Anyone using a bench drill or soldering iron must sign the induction register and wear protective ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "goggles"
+            ],
+            "distractorTrapNote": "The word \"protective\" sits before the blank—write only the plural noun \"goggles\".",
+            "highMortalitySpellingWord": "goggles",
+            "evidenceTurnIndex": 12
+          },
+          {
+            "id": "m8-l2-q9",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Visitors eating packed lunches must use the covered courtyard ___ to protect archival paper models (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "terrace"
+            ],
+            "distractorTrapNote": "Hot drinks with sealed lids are allowed in the Atrium, while packed lunches belong on the courtyard terrace.",
+            "evidenceTurnIndex": 13
+          },
+          {
+            "id": "m8-l2-q10",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Items for quarterly community repair evenings must be registered online at least ___ hours ahead (ONE NUMBER ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "48"
+            ],
+            "distractorTrapNote": "Register at least 48 hours ahead so volunteers prepare matching spare parts.",
+            "evidenceTurnIndex": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-lst-sec3",
+      "title": "Section 3 — Agrivoltaic Crop-Shading & Irrigation Research Tutorial (Consensus & Method Critique)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u1",
+          "coreLessonId": "u1-l5",
+          "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+        },
+        {
+          "coreUnitId": "u19",
+          "coreLessonId": "u19-l3",
+          "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 3,
+        "contextSummary": "Two agricultural engineering postgraduates (Aisha and Ben) review their agrivoltaic solar-shading field-trial draft with their supervisor Dr. Karim, negotiating section revisions, methodology fixes, and presentation focus.",
+        "scriptTurns": [
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Come in, Aisha and Ben. I read your agrivoltaic draft carefully last night—mounting elevated solar panels above vegetable beds in semi-arid districts is a timely topic, so let us refine your four manuscript sections and field protocol before submission."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Thanks, Dr. Karim. Before diving into edits, our partner growers in Multan asked whether we will share a short farmer leaflet in Urdu once the peer-reviewed paper is accepted, because smallholders mainly care about afternoon heat stress and pump diesel savings.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "A farmer summary afterward is a great idea, though let us nail down the journal manuscript first. Starting with Section 1, your European Literature Survey: Ben, you worked hard gathering twelve German greenhouse citations.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "I thought those twelve German citations showed strong global context, though Aisha pointed out northern European solar angles barely resemble our 44-degree summer plains."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Aisha is right—keep two landmark papers for comparison, and replace the remaining temperate citations with arid Mediterranean and South Asian trials so the literature matches your climate zone."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Agreed, we will swap in arid-zone trials. Next is Section 2, the Soil Moisture Chart. I was tempted to delete the sub-surface graph completely because the lines looked slightly tangled.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "No, do not cut it—that moisture retention curve under panel shade is our strongest discovery! We just need to split the chart into two cleaner panels—morning versus peak afternoon—so readers grasp the drop immediately."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Exactly—retain the soil moisture data and split it into clearer morning and afternoon panels. Now, Section 3, your Farmer Interview Quotes: you pasted nine full interview transcripts verbatim."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Nine verbatim transcripts definitely bloat our word limit. Let us condense them into a tight thematic matrix comparing labour ease, irrigation savings, and shade tolerance across three representative farms."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Much sharper. Lastly, Section 4, your Equipment Cost Appendix: honestly, those 2021 imported inverter quotes are completely obsolete after domestic assembly scaled up, so drop that entire appendix."
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "Will do—outdated 2021 hardware prices go straight out. Moving to our Phase 2 field trials next month, we also noticed that dust storms coated our fixed glass modules within ten days, cutting afternoon power output by nearly a fifth.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "That dust fouling figure is crucial. Are you still planning to rinse panels manually with canal water every Friday?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Canal water left mineral scale across the glass during our pilot, so for the main trial we switched to tilting panels steeply at dusk paired with dry microfibre brushes to avoid wasting scarce irrigation water."
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "And for measuring crop yield accurately, Dr. Karim, should we weigh total green foliage including stems or only marketable harvest?"
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Record marketable harvest weight separately—shaded spinach grows taller stems, yet growers only earn income on crisp, undamaged leaves, so lumping stems in would artificially inflate your profitability metric."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Good catch on separating leaf weight from stems. We also tracked soil temperature at ten-centimetre depth using buried wireless probes—each probe logs readings every thirty minutes onto a central solar datalogger."
+          },
+          {
+            "speaker": "Ben",
+            "voiceHint": "male",
+            "line": "One surprise from our shaded tomato rows: evapotranspiration fell by twenty-eight percent, meaning farmers skipped two full irrigation cycles per month without reducing fruit sweetness."
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Before you leave, let us check your symposium talk next Thursday. Remember that half the room consists of municipal water planners rather than electrical engineers, so keep circuit diagrams minimal and open with the groundwater conservation case."
+          },
+          {
+            "speaker": "Aisha",
+            "voiceHint": "female",
+            "line": "Got it—lead with groundwater savings and cut dense electrical schematics. Should we bring a scale timber model of the elevated racking frame?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Karim",
+            "voiceHint": "male",
+            "line": "Skip physical props that waste setup minutes—one crisp cross-section diagram showing tractor clearance height beneath the panels communicates the engineering far faster."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l3-q1",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 1 (European Literature Survey) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — Replace most temperate citations with arid-zone studies"
+            ],
+            "distractorTrapNote": "Dr. Karim praises Ben’s effort politely before instructing them to swap most temperate citations for arid-zone trials.",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l3-q2",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 2 (Soil Moisture Chart) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Retain the findings but split the graphic into two clearer panels"
+            ],
+            "distractorTrapNote": "Aisha considers deleting the chart, yet Ben and Dr. Karim agree to keep it and split morning vs. afternoon panels.",
+            "evidenceTurnIndex": 7
+          },
+          {
+            "id": "m8-l3-q3",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 3 (Farmer Interview Quotes) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix"
+            ],
+            "distractorTrapNote": "Nine full transcripts bloat the paper; they agree to summarize them in a three-farm thematic matrix.",
+            "evidenceTurnIndex": 8
+          },
+          {
+            "id": "m8-l3-q4",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Manuscript Section 4 (Equipment Cost Appendix) — Agreed final revision:",
+            "options": [
+              "A — Replace most temperate citations with arid-zone studies",
+              "B — Retain the findings but split the graphic into two clearer panels",
+              "C — Condense lengthy quotes into a concise thematic comparison matrix",
+              "D — Remove the section entirely because the figures are obsolete",
+              "E — Expand the section with extra electrical circuit equations"
+            ],
+            "acceptedAnswers": [
+              "D",
+              "D — Remove the section entirely because the figures are obsolete"
+            ],
+            "distractorTrapNote": "2021 imported inverter quotes are outdated after domestic assembly scaled up, so the appendix is cut completely.",
+            "evidenceTurnIndex": 9
+          },
+          {
+            "id": "m8-l3-q5",
+            "archetype": "multiple_choice",
+            "prompt": "Why did the researchers stop rinsing dusty solar panels with canal water?",
+            "options": [
+              "A — Local borough regulations barred drawing canal water during summer evenings",
+              "B — Canal water left mineral scale and wasted scarce irrigation supplies",
+              "C — Pressurized hoses cracked the elevated steel racking supports during pilot storms"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Canal water left mineral scale and wasted scarce irrigation supplies"
+            ],
+            "distractorTrapNote": "Aisha explains canal water deposited mineral scale during the pilot and wasted scarce irrigation water.",
+            "evidenceTurnIndex": 12
+          },
+          {
+            "id": "m8-l3-q6",
+            "archetype": "multiple_choice",
+            "prompt": "Why does Dr. Karim advise weighing marketable leaves separately from stems on shaded spinach plots?",
+            "options": [
+              "A — Including taller stems would artificially inflate farm profitability metrics",
+              "B — Digital field scales cannot weigh fibrous spinach stems accurately outdoors",
+              "C — Journal editors forbid reporting total biomass figures in agrivoltaic papers"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — Including taller stems would artificially inflate farm profitability metrics"
+            ],
+            "distractorTrapNote": "Growers only earn revenue on undamaged leaves, so lumping taller stems in skews profitability.",
+            "evidenceTurnIndex": 14
+          },
+          {
+            "id": "m8-l3-q7",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Buried wireless probes log soil temperature every thirty minutes onto a central solar ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "datalogger"
+            ],
+            "distractorTrapNote": "Wait past \"ten-centimetre depth\" and \"thirty minutes\" to capture the compound noun \"datalogger\".",
+            "evidenceTurnIndex": 15
+          },
+          {
+            "id": "m8-l3-q8",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Lower evapotranspiration let tomato growers skip two monthly ___ cycles without losing sweetness (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "irrigation"
+            ],
+            "distractorTrapNote": "\"cycles\" already follows the blank—write only the single noun modifier \"irrigation\".",
+            "highMortalitySpellingWord": "irrigation",
+            "evidenceTurnIndex": 16
+          },
+          {
+            "id": "m8-l3-q9",
+            "archetype": "multiple_choice",
+            "prompt": "Which opening theme does Dr. Karim recommend for Thursday’s symposium audience?",
+            "options": [
+              "A — Detailed inverter circuit schematics comparing single-phase and three-phase grids",
+              "B — Historical European greenhouse subsidy budgets from the early 2000s",
+              "C — Groundwater conservation gains relevant to municipal water planners"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Groundwater conservation gains relevant to municipal water planners"
+            ],
+            "distractorTrapNote": "Half the audience are municipal water planners, so open with groundwater conservation rather than circuit diagrams.",
+            "evidenceTurnIndex": 17
+          },
+          {
+            "id": "m8-l3-q10",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Instead of a physical timber model, one cross-section diagram should illustrate tractor ___ height (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "clearance"
+            ],
+            "distractorTrapNote": "Dr. Karim rejects the timber prop and specifies one diagram showing tractor clearance height.",
+            "highMortalitySpellingWord": "clearance",
+            "evidenceTurnIndex": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-lst-sec4",
+      "title": "Section 4 — Coastal Mangrove Bio-Engineering & Wave Attenuation Lecture (Continuous Audio Endurance)",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u3",
+          "coreLessonId": "u3-l3",
+          "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+        },
+        {
+          "coreUnitId": "u14",
+          "coreLessonId": "u14-l2",
+          "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+        }
+      ],
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 4,
+        "contextSummary": "An uninterrupted university coastal engineering lecture examining how mangrove root architecture dampens storm surge energy, traps silt, fails in monoculture plantations, and integrates with hybrid earthen dykes.",
+        "scriptTurns": [
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Good afternoon everyone. In today’s coastal engineering lecture we examine bio-engineered shoreline defence—specifically why intact mangrove belts frequently outperform isolated concrete seawalls along tropical deltas, and why poorly sited restoration plantations often fail within two monsoon seasons."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "First, let us understand the physical hydrodynamics. Unlike rigid masonry walls that reflect incoming waves abruptly and scour sand from their own foundations, dense tangles of mangrove aerial prop roots introduce hydraulic friction across hundreds of metres of shallow water, steadily dissipating storm energy before it reaches coastal villages."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "To put that friction into historical perspective, colonial harbour surveyors in the late nineteenth century routinely cleared estuarine marshes under the mistaken assumption that mudflats bred stagnant drainage problems. Only after severe cyclone surges in the 1970s and 1990s did coastal ministries begin comparing damage maps side by side between cleared shorelines and forested estuaries.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Field wave-gauge arrays deployed across the Sundarbans and Indus delta show that a healthy belt roughly one hundred metres wide can slash surface wave height by up to sixty percent, turning destructive breaking crests into gentle tidal swells."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Equally vital is vertical land building. As slowed tidal water filters through fibrous root networks, suspended river silt settles onto the forest floor—a gradual elevation process coastal geologists call sediment accretion."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Remarkably, organic peat accumulation beneath mature stands also locks away carbon at rates several times denser per hectare than upland rainforests, because waterlogged, low-oxygen mud slows bacterial decay of fallen leaves."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Now let us turn to a sobering reality in global conservation finance. Over the past two decades, well-meaning charities and corporate sponsors have funded the hand-planting of hundreds of millions of seedlings along exposed beaches, yet independent satellite audits reveal survival rates below twenty percent across numerous high-profile sites.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Why do so many well-funded plantations perish? The primary mistake is planting a single fast-growing species along mudflats that lie too low in the tidal frame, leaving young saplings submerged far longer than their oxygen-breathing roots can tolerate."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "A second overlooked culprit is local hydrological blockage. When abandoned shrimp ponds are ringed by compacted clay bunds, stagnant water cannot drain cleanly at low tide, raising pore-water salinity to toxic levels that kill emerging seedlings."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Instead of blind mass planting, modern ecological mangrove restoration follows a hydrological-first sequence: engineers excavate strategic breaches in disused pond walls so natural tidal channels reopen, allowing floating wild propagules carried by incoming tides to colonize the exact elevation bands suited to each species."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Before discussing hybrid urban designs, notice how governance shapes physical survival just as decisively as tide tables. Where fishing households hold secure community stewardship rights—gaining honey harvest, mud-crab nursery zones, and ecotourism guiding fees—illegal firewood felling drops sharply without requiring expensive coastal patrols.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "On rapidly eroding shorelines where fierce surf prevents seedlings from rooting initially, coastal engineers erect permeable bamboo fences parallel to the coast; these slatted screens trap drifting mud behind them until the seabed rises high enough for mangroves to establish naturally."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "In densely populated port zones where space cannot accommodate a kilometre-wide forest, planners increasingly pair a narrower foreshore mangrove buffer with a compacted earthen dyke behind it, cutting concrete maintenance bills dramatically."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Looking ahead to mid-century sea-level rise, a crucial constraint is urban squeeze: if coastal highways and industrial parks sit immediately behind a marsh, the forest cannot migrate landward as tides climb—a phenomenon ecologists term coastal squeeze."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "Therefore, resilient delta planning now combines satellite elevation mapping with setback corridors, reserving low-lying agricultural buffer strips inland so estuarine ecosystems can retreat gradually over decades."
+          },
+          {
+            "speaker": "Prof. Eleanor Hughes",
+            "voiceHint": "female",
+            "line": "To summarize, living coastal infrastructure succeeds when engineering respects natural tidal elevation, sediment supply, and local community livelihoods rather than treating trees like static concrete blocks."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-l4-q1",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Dense tangles of mangrove aerial prop roots generate hydraulic ___ that dissipates storm energy (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "friction"
+            ],
+            "distractorTrapNote": "Do not write \"scour\" (which applies to rigid masonry walls); prop roots introduce hydraulic friction.",
+            "evidenceTurnIndex": 1
+          },
+          {
+            "id": "m8-l4-q2",
+            "archetype": "sentence_summary_completion",
+            "prompt": "A healthy 100-metre-wide mangrove belt can cut surface wave height by up to ___ percent (ONE NUMBER ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "60",
+              "sixty"
+            ],
+            "distractorTrapNote": "Wait past the historical 1970s/1990s buffer turn; the wave-gauge figure is sixty percent.",
+            "evidenceTurnIndex": 3
+          },
+          {
+            "id": "m8-l4-q3",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Suspended river silt settling across root networks drives vertical land building called sediment ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "accretion"
+            ],
+            "distractorTrapNote": "Listen for the technical noun immediately following \"sediment\" — double \"c\" in \"accretion\".",
+            "highMortalitySpellingWord": "accretion",
+            "evidenceTurnIndex": 4
+          },
+          {
+            "id": "m8-l4-q4",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Waterlogged, low-oxygen mud beneath mature mangrove stands slows bacterial ___ of fallen leaves (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "decay"
+            ],
+            "distractorTrapNote": "\"bacterial\" is already printed before the gap—write only the uncountable noun \"decay\".",
+            "evidenceTurnIndex": 5
+          },
+          {
+            "id": "m8-l4-q5",
+            "archetype": "short_answer",
+            "prompt": "What happens to young saplings planted too low in the tidal frame? They remain ___ too long (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "submerged"
+            ],
+            "distractorTrapNote": "Listen past the 20% satellite survival buffer turn to capture the exact participle \"submerged\".",
+            "evidenceTurnIndex": 7
+          },
+          {
+            "id": "m8-l4-q6",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Compacted clay walls around disused shrimp ponds trap stagnant water and elevate pore-water ___ to toxic levels (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "salinity"
+            ],
+            "distractorTrapNote": "Predict an uncountable chemical property noun after \"pore-water\" (\"salinity\").",
+            "highMortalitySpellingWord": "salinity",
+            "evidenceTurnIndex": 8
+          },
+          {
+            "id": "m8-l4-q7",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Breaching abandoned pond bunds lets floating wild ___ settle naturally at suitable elevations (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "propagules"
+            ],
+            "distractorTrapNote": "Watch the plural \"-s\" on \"propagules\" matching \"floating wild ___\".",
+            "highMortalitySpellingWord": "propagules",
+            "evidenceTurnIndex": 9
+          },
+          {
+            "id": "m8-l4-q8",
+            "archetype": "short_answer",
+            "prompt": "Which permeable structures trap drifting mud along fiercely eroding coasts so seedlings can root? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "bamboo fences"
+            ],
+            "distractorTrapNote": "Wait past the governance/firewood buffer turn; \"permeable\" is already in the prompt, so write \"bamboo fences\" (plural!).",
+            "evidenceTurnIndex": 11
+          },
+          {
+            "id": "m8-l4-q9",
+            "archetype": "sentence_summary_completion",
+            "prompt": "In crowded port zones, a foreshore mangrove buffer is paired with a compacted earthen ___ behind it (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "dyke",
+              "dike"
+            ],
+            "distractorTrapNote": "Both UK \"dyke\" and US \"dike\" are accepted; do not repeat \"earthen\" to obey ONE WORD ONLY.",
+            "evidenceTurnIndex": 12
+          },
+          {
+            "id": "m8-l4-q10",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Inland agricultural buffer strips reserved as ___ corridors let marshes retreat as sea levels climb (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "setback"
+            ],
+            "distractorTrapNote": "\"corridors\" already follows the gap—write only \"setback\" (1 word).",
+            "evidenceTurnIndex": 14
+          }
+        ]
+      }
+    }
+  ],
+  "academicReadingPassages": [
+    {
+      "id": "m8-acad-r1",
+      "title": "Passage 1 — Subsurface Desalination & Brackish Aquifer Recharge",
+      "track": "academic",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l1",
+          "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l1",
+          "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Subsurface Desalination and Brackish Aquifer Recharge",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Coastal cities across arid belts have long turned to reverse-osmosis desalination plants to offset erratic river flows and shrinking mountain snowpacks. Conventional facilities draw seawater through open surface pipes extending several hundred metres offshore before forcing it across semi-permeable polymer membranes under pressures exceeding sixty atmospheres. While this open-intake architecture supplies dependable municipal water during multi-year droughts, it carries two persistent environmental and operational liabilities. Open suction pipes routinely entrain microscopic plankton, fish larvae, and suspended silt, forcing plant operators to dose incoming seawater with heavy coagulants and biocides before filtration can begin. At the opposite end of the cycle, concentrated brine—often twice as salty as ambient ocean water—settles onto seabed meadows if outfall diffusers fail to disperse the plume rapidly. Engineers therefore face relentless trade-offs between pumping reliability, marine habitat stewardship, and escalating energy tariffs across sprawling coastal metropolitan grids. Even where modern energy-recovery turbines reclaim a share of hydraulic pressure from rejected brine streams, raw intake fouling remains the single sharpest driver of unplanned chemical cleaning cycles."
+          },
+          {
+            "label": "B",
+            "text": "Over the past decade, hydrogeologists in Spain, Oman, and coastal California have pioneered an alternative intake architecture known as subsurface gallery abstraction. Rather than pulling water directly from the open surf zone, engineers bury perforated horizontal collection screens beneath several metres of natural beach sand and seabed gravel. As seawater percolates slowly downward through these layered sediments, resident biofilms and mineral grains strip away over ninety percent of algae, organic debris, and larval organisms before a single drop enters the desalination building. Because the feedwater arrives pre-clarified at a steadier seasonal temperature, operators cut chemical pre-treatment outlays sharply and extend expensive membrane replacement cycles by up to eighteen months. Monitoring stations along these subterranean galleries also record markedly calmer water quality during violent coastal winter storms, avoiding emergency shutdowns that routinely interrupt surface-pipe plants when offshore turbidity spikes overnight. Independent marine biologists surveying restored beaches above buried screens likewise report minimal disturbance to nearshore seagrass nurseries once initial trench construction concludes."
+          },
+          {
+            "label": "C",
+            "text": "Despite these operational gains, subsurface intakes are not universally deployable along every coastline. Sites underlain by fractured basalt rock or thick clay lenses lack the hydraulic permeability required to sustain industrial municipal flow rates, restricting buried galleries primarily to sandy coastal shelves with reliable littoral sediment transport. Moreover, upfront civil excavation beneath active surf zones typically raises initial capital expenditure by twelve to twenty percent compared with conventional open offshore pipelines. Municipal water boards therefore weigh higher construction loans against lower twenty-year chemical and membrane-cleaning bills, recognizing that payback horizons lengthen whenever regional electricity tariffs remain heavily subsidized. Careful geological core drilling and tidal-current modelling over at least four seasons are thus indispensable before committing public infrastructure bonds to buried intake works. Where coastal erosion threatens shallow beach shelves, hybrid slant-well bores angled diagonally beneath stable dunes offer a viable compromise between ecological protection and steady pumping yields."
+          },
+          {
+            "label": "D",
+            "text": "Parallel innovation has targeted inland brackish aquifers—vast subterranean reservoirs whose dissolved salt content sits roughly one-fifth as high as open seawater, too saline for drinking or orchard irrigation yet far cheaper to purify. Because osmotic pressure scales directly with salinity, desalinating inland brackish groundwater consumes roughly one-third the electrical energy required for coastal seawater plants. In several semi-arid valleys, water utilities pair solar-powered brackish reverse-osmosis units with managed aquifer recharge: surplus winter river runoff is routed into spreading basins so fresh water infiltrates porous gravel beds, pushing back encroaching saline fronts while creating underground drought reserves immune to open-reservoir evaporation losses. Agricultural cooperatives participating in metered recharge compacts report steadier borewell depths during peak summer heatwaves, allowing growers to transition from thirsty flood channels toward precision drip-irrigated horticulture. Real-time conductivity sensors installed along monitoring wells alert hydrologists promptly if heavy pumping begins drawing deeper mineral strata upward toward municipal extraction zones."
+          },
+          {
+            "label": "E",
+            "text": "Handling leftover inland brine nevertheless poses a tougher disposal puzzle than coastal discharge, since landlocked basins lack an ocean outfall. Early inland plants relied on wide lined evaporation ponds, yet sprawling lagoons tie up costly farmland and risk wildlife exposure when trace metals concentrate in shallow crust. Newer zero-liquid-discharge pilots pass concentrated brine through electrodialysis stacks and thermal crystallisers to recover industrial gypsum, magnesium hydroxide, and road salt. Although mineral harvesting rarely offsets total purification costs on its own today, chemical engineers expect stricter groundwater disposal regulations to make commercial brine valorisation financially attractive within the coming decade. Regional industrial parks located beside brackish treatment stations are already testing closed-loop pipelines that feed recovered calcium salts directly into local plasterboard and cement manufacturing kilns. Standardizing purity benchmarks for reclaimed industrial minerals will further shorten permitting reviews and encourage private chemical buyers to sign multi-year offtake agreements."
+          },
+          {
+            "label": "F",
+            "text": "Hydrologists emphasize that engineered water supply cannot succeed if municipal distribution pipes continue leaking thirty to forty percent of treated output beneath aging city streets. In pilot audits across three Mediterranean port municipalities, acoustic leak sensors and night-time pressure-reducing valves saved as much potable water over three years as constructing a mid-sized coastal desalination train, at less than a quarter of the lifecycle carbon footprint. Consequently, leading arid-region water strategies now treat subsurface desalination, brackish aquifer banking, and aggressive network leak repair as interlocking pillars rather than competing alternatives. Planners who sequence demand management ahead of mega-plant expansion protect ratepayers from oversized debt while keeping strategic desalination capacity ready for multi-season rainfall deficits. Transparent public dashboards publishing monthly non-revenue water losses alongside reservoir storage help sustain civic support for gradual tariff reforms across drought-prone metropolitan districts."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-ar1-q1",
+            "archetype": "true_false_not_given",
+            "prompt": "Conventional seawater reverse-osmosis facilities force feedwater through semi-permeable membranes at pressures above sixty atmospheres.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "forcing it across semi-permeable polymer membranes under pressures exceeding sixty atmospheres",
+            "explanation": "Paragraph A explicitly confirms pressures exceeding sixty atmospheres across semi-permeable polymer membranes."
+          },
+          {
+            "id": "m8-ar1-q2",
+            "archetype": "true_false_not_given",
+            "prompt": "Open offshore intake pipes prevent microscopic fish larvae from reaching desalination pre-treatment tanks.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Open suction pipes routinely entrain microscopic plankton, fish larvae, and suspended silt",
+            "explanation": "Paragraph A directly contradicts the statement: open suction pipes routinely pull in plankton and fish larvae."
+          },
+          {
+            "id": "m8-ar1-q3",
+            "archetype": "true_false_not_given",
+            "prompt": "Spain currently operates more subsurface gallery desalination plants than Oman and California combined.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph B names Spain, Oman, and coastal California as pioneers, yet provides no comparative count of facilities across those regions."
+          },
+          {
+            "id": "m8-ar1-q4",
+            "archetype": "true_false_not_given",
+            "prompt": "Subsurface intake galleries can be installed cost-effectively along coastlines composed mostly of thick clay lenses.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Sites underlain by fractured basalt rock or thick clay lenses lack the hydraulic permeability required to sustain industrial municipal flow rates",
+            "explanation": "Paragraph C explicitly states thick clay lenses lack sufficient permeability for municipal flow rates."
+          },
+          {
+            "id": "m8-ar1-q5",
+            "archetype": "true_false_not_given",
+            "prompt": "Purifying inland brackish groundwater uses approximately one-third as much electrical power as coastal seawater desalination.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "desalinating inland brackish groundwater consumes roughly one-third the electrical energy required for coastal seawater plants",
+            "explanation": "Paragraph D directly confirms the one-third electrical energy comparison."
+          },
+          {
+            "id": "m8-ar1-q6",
+            "archetype": "true_false_not_given",
+            "prompt": "Revenue from selling recovered gypsum and magnesium hydroxide already covers 100% of inland desalination operating costs.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Although mineral harvesting rarely offsets total purification costs on its own today",
+            "explanation": "Paragraph E explicitly contradicts full cost recovery today (\"rarely offsets total purification costs on its own today\")."
+          },
+          {
+            "id": "m8-ar1-q7",
+            "archetype": "true_false_not_given",
+            "prompt": "Most Mediterranean port municipalities have already mandated acoustic leak sensors by national law.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph F describes pilot audits across three municipalities without mentioning any national legal mandate."
+          },
+          {
+            "id": "m8-ar1-q8",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Subsurface Gallery Note — Perforated screens are buried beneath natural beach sand and seabed ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "gravel"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "bury perforated horizontal collection screens beneath several metres of natural beach sand and seabed gravel",
+            "explanation": "Paragraph B states the screens sit beneath beach sand and seabed gravel."
+          },
+          {
+            "id": "m8-ar1-q9",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Subsurface Gallery Note — Pre-clarified feedwater extends polymer membrane replacement cycles by up to ___ (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "eighteen months",
+              "18 months"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "extend expensive membrane replacement cycles by up to eighteen months",
+            "explanation": "Paragraph B specifies up to eighteen months of extended membrane life."
+          },
+          {
+            "id": "m8-ar1-q10",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Managed Aquifer Recharge Note — Surplus winter river runoff enters ___ basins to infiltrate porous beds (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "spreading"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "surplus winter river runoff is routed into spreading basins so fresh water infiltrates porous gravel beds",
+            "explanation": "Paragraph D names \"spreading basins\"; \"basins\" is already printed after the blank."
+          },
+          {
+            "id": "m8-ar1-q11",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Brine Recovery Note — Zero-liquid-discharge pilots use electrodialysis stacks and thermal ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "crystallisers",
+              "crystallizers"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "pass concentrated brine through electrodialysis stacks and thermal crystallisers to recover industrial gypsum",
+            "explanation": "Paragraph E specifies thermal crystallisers (both UK \"crystallisers\" and US \"crystallizers\" accepted)."
+          },
+          {
+            "id": "m8-ar1-q12",
+            "archetype": "short_answer",
+            "prompt": "What natural loss affecting open surface reservoirs do underground drought reserves avoid? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "evaporation"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "creating underground drought reserves immune to open-reservoir evaporation losses",
+            "explanation": "Paragraph D states underground reserves are immune to open-reservoir evaporation losses."
+          },
+          {
+            "id": "m8-ar1-q13",
+            "archetype": "short_answer",
+            "prompt": "Which device was paired with acoustic leak sensors in three Mediterranean port audits to save potable water? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "pressure-reducing valves"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "acoustic leak sensors and night-time pressure-reducing valves saved as much potable water",
+            "explanation": "\"pressure-reducing\" counts as 1 hyphenated word, making \"pressure-reducing valves\" strictly 2 words."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-acad-r2",
+      "title": "Passage 2 — Algorithmic Freight Routing & Port Decarbonisation",
+      "track": "academic",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l4",
+          "prerequisiteSkillLabel": "Distilling whole-paragraph central claims into concise summaries"
+        },
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l2",
+          "prerequisiteSkillLabel": "Tracking neutral attribution and which source holds each view"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Algorithmic Freight Routing and Port Decarbonisation",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Maritime shipping carries roughly four-fifths of global merchandise by volume yet operates under an archaic queuing norm inherited from the era of sail: first come, first served. Under standard charter contracts, container vessels steam at brisk cruising speeds across open oceans solely to secure an early spot on a congested terminal’s arrival roster, only to drop anchor outside the harbour breakwater for two or three days burning auxiliary diesel while waiting for a crane berth. Maritime economist Dr. Henrik Lindqvist estimates that this \"hurry up and wait\" incentive wastes between eight and fourteen percent of bunker fuel on major trans-oceanic corridors without delivering cargo a single hour sooner to inland warehouses. Anchored fleets also emit concentrated sulphur particulates directly upwind of dense port neighbourhoods, compounding coastal public-health burdens alongside avoidable carbon emissions and wasted crew overtime. Every extra day spent drifting at anchorage similarly disrupts downstream rail timetables and stretches container turnaround cycles across regional distribution centres."
+          },
+          {
+            "label": "B",
+            "text": "In response, major hubs from Rotterdam to Singapore have trialled just-in-time arrival algorithms that synchronize vessel cruising speeds with real-time berth availability twenty-four to seventy-two hours before landfall. Because hydrodynamic drag rises roughly with the cube of a ship’s velocity, trimming cruising speed by just ten percent can cut main-engine fuel burn by nearly a quarter. Dr. Mei-Ling Tan, who led a multi-port telemetry audit across East Asia, found that algorithmic speed advisories lowered coastal nitrogen-oxide emissions sharply near residential dockyards while giving tugboat pilots steadier, safer scheduling windows. By absorbing terminal delays smoothly across hundreds of nautical miles of open sea instead of crowded outer anchorages, dispatchers also reduce anchor-dragging incidents over subsea fibre-optic cables and sensitive benthic habitats. Automated satellite transponders now update arrival forecasts hourly as tidal currents or crane maintenance shifts alter anticipated berth clearance times."
+          },
+          {
+            "label": "C",
+            "text": "Yet technical software accuracy has rarely been the main bottleneck stalling global adoption. Maritime lawyer Prof. Omar Al-Mansoor points out that standard voyage-charter agreements still award financial bonuses—known as demurrage—to shipowners whose vessels arrive early and sit waiting at anchorage, while penalizing captains who slow down voluntarily without written charterer consent. Unless commercial contracts split fuel savings transparently between cargo owners and vessel operators, Al-Mansoor warns, sophisticated scheduling dashboards will remain ignored on ship bridges whenever spot freight rates spike. Recent model clauses drafted by international shipping councils attempt to replace \"utmost despatch\" boilerplate with virtual arrival timestamps, enabling masters to slow steam legally while preserving their contractual queue position at congested container terminals. Cargo insurers and trade-finance banks are gradually aligning letter-of-credit expiry rules so compliant slow-steaming voyages no longer trigger automated documentary penalties."
+          },
+          {
+            "label": "D",
+            "text": "Once vessels tie up alongside the quay, port decarbonisation shifts to shore-power connections and automated yard cranes. Plugging berthed ships into high-voltage municipal electricity grids allows crews to shut down noisy onboard diesel generators during forty-hour unloading cycles. However, electrical engineer Dr. Priya Nair cautions that cold-ironing installations only deliver genuine net climate reductions when local utility grids supply low-carbon power; plugging ships into coal-heavy regional substations merely shifts exhaust smoke inland without cutting overall greenhouse emissions, and retrofitting older vessels with standardized voltage converters remains costly for smaller regional feeders. Port authorities must therefore coordinate substation upgrades with utility solar and offshore wind procurement so quayside electrification matches clean generation peaks rather than straining fossil-fuelled backup turbines. Shared battery storage banks positioned behind deep-water berths further smooth abrupt megawatt demand spikes whenever multiple mega-carriers connect simultaneously during winter evenings."
+          },
+          {
+            "label": "E",
+            "text": "Landside congestion outside port gates often erodes gains achieved at sea. Thousands of short-haul drayage lorries still queue with idling engines outside security checkpoints during morning rush windows because warehouse dispatchers lack shared visibility into container customs release times. Port systems planner Dr. Henrik Lindqvist notes that dynamic appointment-slot software linked to automated licence-plate scanners halved average gate turnaround times at two northern European terminals, allowing electric short-haul lorries with smaller battery packs to complete predictable shuttle loops between rail depots and quaysides. Smoother gate throughput also discourages haulage firms from double-booking spare chassis, freeing scarce metropolitan road capacity during weekday commuter peaks and cutting brake-dust pollution around adjacent housing estates. Where inland dry ports pre-clear customs paperwork by rail, coastal terminals reclaim valuable stacking space without expanding waterfront concrete footprints."
+          },
+          {
+            "label": "F",
+            "text": "Longer-term zero-emission maritime corridors will eventually depend on green methanol and green ammonia propulsion alongside digital coordination. Dr. Mei-Ling Tan stresses that operational optimisation and clean fuels are sequential complements rather than rivals: green synthetic fuels will remain two to three times costlier per tonne than conventional marine gas oil for at least a decade, meaning every ten percent saved through just-in-time routing directly lowers the fuel bill required to make zero-carbon shipping commercially viable. Without shared data governance across customs agencies, rail operators, and charterers, however, ports risk digitizing isolated silos instead of whole supply chains. Transparent electronic bills of lading and open berth-schedule APIs are thus becoming as pivotal to maritime climate targets as new engine rooms. Coordinated green corridor accords between paired export and import harbours now link bunkering investments directly to verified voyage-efficiency benchmarks."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-ar2-q1",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph explains the physical relationship between vessel speed reduction and fuel consumption savings? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Because hydrodynamic drag rises roughly with the cube of a ship’s velocity, trimming cruising speed by just ten percent can cut main-engine fuel burn by nearly a quarter.",
+            "explanation": "Paragraph B details the cubic hydrodynamic drag relationship driving fuel savings."
+          },
+          {
+            "id": "m8-ar2-q2",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph describes a legal fee mechanism inside shipping contracts that rewards waiting at anchor? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "C"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "standard voyage-charter agreements still award financial bonuses—known as demurrage—to shipowners whose vessels arrive early and sit waiting at anchorage",
+            "explanation": "Paragraph C explains how demurrage clauses incentivize early arrival and anchorage waiting."
+          },
+          {
+            "id": "m8-ar2-q3",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph warns that plugging docked ships into municipal power can fail to reduce net greenhouse emissions? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "plugging ships into coal-heavy regional substations merely shifts exhaust smoke inland without cutting overall greenhouse emissions",
+            "explanation": "Paragraph D highlights that shore power needs clean grids to yield net climate reductions."
+          },
+          {
+            "id": "m8-ar2-q4",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph explains how digital gate booking helps battery-electric lorries operate shorter freight loops? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "E"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "allowing electric short-haul lorries with smaller battery packs to complete predictable shuttle loops between rail depots and quaysides",
+            "explanation": "Paragraph E links appointment-slot software to shorter turnarounds for battery-electric drayage lorries."
+          },
+          {
+            "id": "m8-ar2-q5",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which paragraph argues that digital routing efficiency helps offset the high projected cost of synthetic marine fuels? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "F"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "every ten percent saved through just-in-time routing directly lowers the fuel bill required to make zero-carbon shipping commercially viable",
+            "explanation": "Paragraph F links operational fuel savings directly to the affordability of green methanol and ammonia."
+          },
+          {
+            "id": "m8-ar2-q6",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Quantifies bunker fuel wasted by the \"hurry up and wait\" anchorage pattern and tracks northern European gate turnarounds:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "A — Dr. Henrik Lindqvist"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Maritime economist Dr. Henrik Lindqvist estimates that this \"hurry up and wait\" incentive wastes between eight and fourteen percent of bunker fuel",
+            "explanation": "Dr. Henrik Lindqvist appears in both Paragraph A (fuel waste) and Paragraph E (gate turnarounds)."
+          },
+          {
+            "id": "m8-ar2-q7",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Argues that charterers and vessel operators must share fuel savings legally before scheduling software gains wide use:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "C — Prof. Omar Al-Mansoor"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Unless commercial contracts split fuel savings transparently between cargo owners and vessel operators, Al-Mansoor warns, sophisticated scheduling dashboards will remain ignored",
+            "explanation": "Paragraph C attributes the contract-reform warning to Prof. Omar Al-Mansoor."
+          },
+          {
+            "id": "m8-ar2-q8",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Points out that retrofitting older regional feeder ships with shore-power voltage converters is expensive:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "D — Dr. Priya Nair"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "retrofitting older vessels with standardized voltage converters remains costly for smaller regional feeders",
+            "explanation": "Paragraph D attributes this shore-power grid and retrofit critique to Dr. Priya Nair."
+          },
+          {
+            "id": "m8-ar2-q9",
+            "archetype": "matching_features",
+            "prompt": "Match Researcher — Audited East Asian speed advisories and views operational efficiency as complementary to synthetic zero-carbon fuels:",
+            "options": [
+              "A — Dr. Henrik Lindqvist",
+              "B — Dr. Mei-Ling Tan",
+              "C — Prof. Omar Al-Mansoor",
+              "D — Dr. Priya Nair"
+            ],
+            "acceptedAnswers": [
+              "B — Dr. Mei-Ling Tan"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Dr. Mei-Ling Tan stresses that operational optimisation and clean fuels are sequential complements rather than rivals",
+            "explanation": "Dr. Mei-Ling Tan appears in Paragraph B (East Asian audit) and Paragraph F (clean fuel synergy)."
+          },
+          {
+            "id": "m8-ar2-q10",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 1 — Under traditional queues, ships rush across oceans only to sit outside the harbour ___ burning auxiliary fuel (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "breakwater"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "only to drop anchor outside the harbour breakwater for two or three days burning auxiliary diesel",
+            "explanation": "Paragraph A states vessels drop anchor outside the harbour breakwater."
+          },
+          {
+            "id": "m8-ar2-q11",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 2 — Algorithmic speed reductions also provided harbour tugboat ___ with steadier scheduling windows (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "pilots"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "while giving tugboat pilots steadier, safer scheduling windows",
+            "explanation": "Paragraph B explicitly names \"tugboat pilots\" (plural)."
+          },
+          {
+            "id": "m8-ar2-q12",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 3 — Connecting berthed ships to municipal electricity grids lets crews turn off noisy onboard diesel ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "generators"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "allows crews to shut down noisy onboard diesel generators during forty-hour unloading cycles",
+            "explanation": "Paragraph D specifies \"onboard diesel generators\" (plural)."
+          },
+          {
+            "id": "m8-ar2-q13",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 4 — Without shared data ___ across agencies and charterers, ports risk digitizing isolated silos (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "governance"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Without shared data governance across customs agencies, rail operators, and charterers, however, ports risk digitizing isolated silos",
+            "explanation": "Paragraph F names \"shared data governance\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-acad-r3",
+      "title": "Passage 3 — Epistemic Humility, Replication Incentives & Peer Review Architecture",
+      "track": "academic",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l5",
+          "prerequisiteSkillLabel": "Detecting author stance, hedging qualifiers, and subtle bias"
+        },
+        {
+          "coreUnitId": "u2",
+          "coreLessonId": "u2-l1",
+          "prerequisiteSkillLabel": "Distinguishing stated opinions from verifiable facts"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Epistemic Humility, Replication Incentives, and Peer Review Architecture",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "For much of the twentieth century, scientific self-correction was portrayed to the public as an effortless mechanical filter: flawed hypotheses would surface in print, independent laboratories would test them, and mistaken claims would quietly vanish from textbooks. Yet large-scale replication initiatives across psychology, preclinical medicine, and empirical economics over the past fifteen years have exposed a far messier institutional reality. When collaborative consortia repeated landmark experiments using transparent protocols and larger participant cohorts, between a third and half of original headline effects either shrank substantially or failed to materialize at all. Critics who equate such shortfalls with widespread deliberate fraud miss the subtler structural mechanism at work: ordinary career incentives quietly reward dramatic novelty over patient verification. Understanding this systemic architecture requires looking past individual misconduct toward the everyday metrics governing journal prestige, academic hiring, and grant renewals. Without reshaping those structural rewards, even conscientious laboratories struggle to justify allocating expensive personnel hours solely to auditing published claims."
+          },
+          {
+            "label": "B",
+            "text": "At the centre of this distortion sits publication bias—commonly nicknamed the file-drawer effect. Prestigious journals compete fiercely for citation impact, which leans heavily toward counter-intuitive, statistically striking discoveries rather than sober null results showing that an intervention produced no measurable change. Consequently, early-career researchers who run rigorous experiments yielding null findings often conclude that drafting a manuscript is a waste of precious grant months, leaving crucial negative evidence unpublished. When subsequent meta-analyses pool only the published positive slices of a research field, the literature projects an illusory certainty that misleads both policymakers and clinical practitioners. Whole graduate cohorts may then spend years building elaborate follow-up models atop fragile empirical foundations that quietly failed inside three unseen laboratory notebooks elsewhere. Public science journalism often magnifies this imbalance further by spotlighting sensational single-study breakthroughs while ignoring quieter methodological corrections published years later."
+          },
+          {
+            "label": "C",
+            "text": "Compounding publication bias is the quiet flexibility embedded inside routine statistical analysis. Faced with dozens of potential outcome variables, outlier thresholds, and subgroup comparisons, well-intentioned investigators can unknowingly explore pathways until a conventional significance threshold appears—a practice methodologists term researcher degrees of freedom. Once a surprising pattern emerges post hoc, human hindsight makes it deceptively easy to craft a plausible theoretical narrative as though the exact finding had been predicted from day one. Crucially, such hindsight storytelling rarely stems from malice; rather, it reflects normal cognitive vulnerability operating inside an academic system that penalizes ambiguity. Without a time-stamped analytical ledger, even conscientious scientists struggle to recall which exclusion rule they chose before glancing at the summary tables. Teaching transparent sensitivity analyses alongside classical hypothesis tests helps graduate trainees expose how fragile certain headline p-values become under minor modelling changes."
+          },
+          {
+            "label": "D",
+            "text": "One of the most promising institutional remedies to emerge over the last decade is the Registered Reports publishing format. Under this two-stage model, editorial peer review occurs before a single participant is recruited or a drop of reagent is measured. Reviewers evaluate solely the importance of the research question, the statistical power of the sampling plan, and the precision of pre-specified analysis code. If the design passes scrutiny, the journal grants an in-principle acceptance guaranteeing publication regardless of whether the eventual outcome turns out positive, mixed, or null—provided authors adhere faithfully to their registered protocol and clearly label any subsequent exploratory analyses. Shifting referee feedback upstream also saves scarce research money by catching under-powered control groups while experimental procedures can still be strengthened rather than merely criticized after completion. Over three hundred international journals across disciplines now host Registered Reports tracks alongside traditional submission pathways."
+          },
+          {
+            "label": "E",
+            "text": "Sceptics initially objected that pre-registration would suffocate serendipitous discovery, arguing that landmark breakthroughs from penicillin to cosmic background radiation grew out of unexpected anomalies rather than rigid checklists. Yet proponents of Registered Reports reply that pre-specification never bans exploratory curiosity; it merely draws an honest boundary between planned confirmatory tests and unplanned hypotheses generated while inspecting data. Early empirical audits across participating neuroscience and behavioural journals support that distinction: Registered Reports publish null findings at roughly five times the rate of traditional articles while earning citation counts comparable to conventional peers, refuting fears that sober verification bores the scientific community. Readers benefit from knowing immediately whether an eye-catching subgroup effect represents a rigorous confirmatory test or a fresh clue awaiting independent replication. In practice, disciplined documentation sharpens creative hypothesis generation by distinguishing solid baseline mechanisms from noisy sampling flukes."
+          },
+          {
+            "label": "F",
+            "text": "Still, reforming journal formats alone cannot sustain epistemic humility unless university hiring committees and funding councils rewrite how they evaluate scholarly portfolios. Today, a junior scientist who spends a full year conducting a meticulous multi-site replication of an influential policy trial often receives less promotion credit than a colleague who publishes a splashy, under-powered pilot study. Until grant agencies reserve dedicated funding lines for independent verification—and tenure boards reward open datasets, documented code, and transparent null reports alongside novel discoveries—peer review will remain an overburdened gatekeeper trying to police incentives set elsewhere. Embedding methodological openness into doctoral curricula and institutional promotion rubrics offers the surest path toward a slower, more durable body of public knowledge. Ultimately, genuine scientific credibility rests less on never erring than on maintaining visible, well-funded pathways to recognize and correct error swiftly."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-ar3-q1",
+            "archetype": "yes_no_not_given",
+            "prompt": "The writer believes that deliberate fraud is the primary cause behind most failed replication attempts in recent consortia.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Critics who equate such shortfalls with widespread deliberate fraud miss the subtler structural mechanism at work: ordinary career incentives quietly reward dramatic novelty over patient verification.",
+            "explanation": "Paragraph A explicitly rejects deliberate fraud as the main explanation, pointing instead to career incentives."
+          },
+          {
+            "id": "m8-ar3-q2",
+            "archetype": "yes_no_not_given",
+            "prompt": "When meta-analyses combine only published positive findings, they can create a misleading impression of certainty for decision-makers.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "When subsequent meta-analyses pool only the published positive slices of a research field, the literature projects an illusory certainty that misleads both policymakers and clinical practitioners.",
+            "explanation": "Paragraph B directly supports this view."
+          },
+          {
+            "id": "m8-ar3-q3",
+            "archetype": "yes_no_not_given",
+            "prompt": "Preclinical medicine has experienced lower replication rates than empirical economics over the last fifteen years.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph A mentions psychology, preclinical medicine, and empirical economics together without comparing their individual failure rates."
+          },
+          {
+            "id": "m8-ar3-q4",
+            "archetype": "yes_no_not_given",
+            "prompt": "Post-hoc theoretical storytelling usually arises from conscious dishonesty among junior researchers.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Crucially, such hindsight storytelling rarely stems from malice; rather, it reflects normal cognitive vulnerability operating inside an academic system that penalizes ambiguity.",
+            "explanation": "Paragraph C explicitly contradicts conscious malice, attributing hindsight narratives to normal cognitive vulnerability."
+          },
+          {
+            "id": "m8-ar3-q5",
+            "archetype": "yes_no_not_given",
+            "prompt": "Registered Reports prevent scientists from investigating unexpected patterns discovered during data inspection.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "proponents of Registered Reports reply that pre-specification never bans exploratory curiosity; it merely draws an honest boundary between planned confirmatory tests and unplanned hypotheses",
+            "explanation": "Paragraph E states pre-specification never bans exploratory curiosity, only separates planned from unplanned tests."
+          },
+          {
+            "id": "m8-ar3-q6",
+            "archetype": "yes_no_not_given",
+            "prompt": "Journal format reform by itself is insufficient without parallel changes in university promotion and grant criteria.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Still, reforming journal formats alone cannot sustain epistemic humility unless university hiring committees and funding councils rewrite how they evaluate scholarly portfolios.",
+            "explanation": "Paragraph F directly states journal reform alone cannot sustain epistemic humility without hiring and grant reform."
+          },
+          {
+            "id": "m8-ar3-q7",
+            "archetype": "multiple_choice_single",
+            "prompt": "According to Paragraph B, why do many early-career researchers leave null findings unpublished?",
+            "options": [
+              "A — Journal competition for striking results makes submitting null outcomes appear unrewarding.",
+              "B — University ethics panels routinely prohibit releasing participant datasets when trials fail.",
+              "C — Funding agencies cancel remaining research grants whenever an intervention shows zero effect.",
+              "D — Statistical software packages cannot archive negative outcomes inside standardized meta-analyses."
+            ],
+            "acceptedAnswers": [
+              "A — Journal competition for striking results makes submitting null outcomes appear unrewarding."
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "early-career researchers who run rigorous experiments yielding null findings often conclude that drafting a manuscript is a waste of precious grant months",
+            "explanation": "Paragraph B links journal preference for striking discoveries directly to researchers abandoning null manuscripts."
+          },
+          {
+            "id": "m8-ar3-q8",
+            "archetype": "multiple_choice_single",
+            "prompt": "What happens under Stage 1 of the Registered Reports workflow described in Paragraph D?",
+            "options": [
+              "A — Editors collect raw participant responses independently before inviting external referees.",
+              "B — Peer reviewers judge the research question, sampling power, and analysis plan before data collection.",
+              "C — Authors publish preliminary positive trends while withholding exploratory subgroup comparisons.",
+              "D — Journals guarantee financial grants for multi-site replications after final outcomes are submitted."
+            ],
+            "acceptedAnswers": [
+              "B — Peer reviewers judge the research question, sampling power, and analysis plan before data collection."
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "editorial peer review occurs before a single participant is recruited or a drop of reagent is measured. Reviewers evaluate solely the importance of the research question, the statistical power of the sampling plan, and the precision of pre-specified analysis code.",
+            "explanation": "Paragraph D explains that Stage 1 review evaluates design quality before recruitment or measurement begins."
+          },
+          {
+            "id": "m8-ar3-q9",
+            "archetype": "multiple_choice_single",
+            "prompt": "What did empirical audits of participating neuroscience and behavioural journals reveal in Paragraph E?",
+            "options": [
+              "A — Registered Reports attracted significantly fewer scholarly citations than traditional journal articles.",
+              "B — Registered Reports eliminated all exploratory subgroup discoveries across clinical laboratories.",
+              "C — Registered Reports published null findings far more often while achieving comparable citation rates.",
+              "D — Sceptical editors withdrew from Registered Reports trials after two publication cycles."
+            ],
+            "acceptedAnswers": [
+              "C — Registered Reports published null findings far more often while achieving comparable citation rates."
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Registered Reports publish null findings at roughly five times the rate of traditional articles while earning citation counts comparable to conventional peers",
+            "explanation": "Paragraph E directly confirms ~5x null-finding publication alongside comparable citation counts."
+          },
+          {
+            "id": "m8-ar3-q10",
+            "archetype": "multiple_choice_multi",
+            "prompt": "Choose TWO letters, A–E: Which TWO reforms does the writer call for in Paragraph F to support long-term epistemic humility?",
+            "options": [
+              "A — Closing traditional journals that decline to adopt anonymous open peer review.",
+              "B — Dedicated grant agency funding streams reserved specifically for independent replication work.",
+              "C — Replacing quantitative statistics with qualitative historical narratives in economics.",
+              "D — Tenure boards crediting open datasets, documented code, and transparent null reports.",
+              "E — Banning junior scientists from launching small-scale exploratory pilot experiments."
+            ],
+            "acceptedAnswers": [
+              "B — Dedicated grant agency funding streams reserved specifically for independent replication work.|D — Tenure boards crediting open datasets, documented code, and transparent null reports."
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Until grant agencies reserve dedicated funding lines for independent verification—and tenure boards reward open datasets, documented code, and transparent null reports alongside novel discoveries",
+            "explanation": "Paragraph F explicitly identifies both dedicated verification funding lines (B) and tenure recognition for open datasets, code, and null reports (D)."
+          },
+          {
+            "id": "m8-ar3-q11",
+            "archetype": "matching_sentence_endings",
+            "prompt": "Complete the sentence: When analysts test numerous outlier rules and subgroup splits until a threshold appears, they exercise ...",
+            "options": [
+              "A — researcher degrees of freedom that inflate post-hoc findings.",
+              "B — dedicated municipal funding lines for independent verification.",
+              "C — in-principle acceptance prior to recruiting any study participants.",
+              "D — mandatory withdrawal of all exploratory subgroup discoveries.",
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "acceptedAnswers": [
+              "A — researcher degrees of freedom that inflate post-hoc findings."
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "well-intentioned investigators can unknowingly explore pathways until a conventional significance threshold appears—a practice methodologists term researcher degrees of freedom",
+            "explanation": "Paragraph C defines exploring analytic paths until significance appears as researcher degrees of freedom."
+          },
+          {
+            "id": "m8-ar3-q12",
+            "archetype": "matching_sentence_endings",
+            "prompt": "Complete the sentence: Once a Stage 1 Registered Report passes design scrutiny, the journal issues ...",
+            "options": [
+              "A — researcher degrees of freedom that inflate post-hoc findings.",
+              "B — dedicated municipal funding lines for independent verification.",
+              "C — in-principle acceptance prior to recruiting any study participants.",
+              "D — mandatory withdrawal of all exploratory subgroup discoveries.",
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "acceptedAnswers": [
+              "C — in-principle acceptance prior to recruiting any study participants."
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "the journal grants an in-principle acceptance guaranteeing publication regardless of whether the eventual outcome turns out positive, mixed, or null",
+            "explanation": "Paragraph D explains journals grant in-principle acceptance before data collection begins."
+          },
+          {
+            "id": "m8-ar3-q13",
+            "archetype": "matching_sentence_endings",
+            "prompt": "Complete the sentence: Critics who worried pre-registration might stifle serendipity pointed to ...",
+            "options": [
+              "A — researcher degrees of freedom that inflate post-hoc findings.",
+              "B — dedicated municipal funding lines for independent verification.",
+              "C — in-principle acceptance prior to recruiting any study participants.",
+              "D — mandatory withdrawal of all exploratory subgroup discoveries.",
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "acceptedAnswers": [
+              "E — historical anomalies comparable to cosmic background radiation."
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "landmark breakthroughs from penicillin to cosmic background radiation grew out of unexpected anomalies rather than rigid checklists",
+            "explanation": "Paragraph E cites penicillin and cosmic background radiation as sceptics’ examples of unexpected anomalies."
+          },
+          {
+            "id": "m8-ar3-q14",
+            "archetype": "short_answer",
+            "prompt": "What informal nickname does Paragraph B give to publication bias when negative studies remain unprinted? (NO MORE THAN THREE WORDS):",
+            "maxWords": 3,
+            "acceptedAnswers": [
+              "file-drawer effect",
+              "the file-drawer effect"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "publication bias—commonly nicknamed the file-drawer effect",
+            "explanation": "Paragraph B explicitly names \"the file-drawer effect\" (\"file-drawer\" counts as 1 word)."
+          }
+        ]
+      }
+    }
+  ],
+  "generalTrainingReadingPassages": [
+    {
+      "id": "m8-gt-r1",
+      "title": "Section 1 — Municipal Transit Passes, Evening Trade Bursaries & Consumer Recall Notices",
+      "track": "general_training",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l1",
+          "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l2",
+          "prerequisiteSkillLabel": "Recognizing synonym paraphrases rather than word-matching traps"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Community Bulletins: Transit Passes, Trade Bursaries & Safety Notices",
+        "paragraphs": [
+          {
+            "label": "A",
+            "subTextTitle": "Notice A — MetroLink Off-Peak Smart Pass",
+            "text": "Residents aged eighteen and above living within Zones 1 to 4 may purchase the MetroLink Off-Peak Smart Pass for £42 per calendar month, granting unlimited bus and light-rail journeys after 09:30 on weekdays and all day on weekends and public holidays. Boarding any commuter tram before 09:30 on Mondays through Fridays deducts the standard single fare from your stored balance even if your monthly pass is active. Replacement cards for lost passes incur a £7 administrative fee, though damaged cards that still display a readable serial code are swapped free of charge at Central Station kiosk windows. Commuters should always tap both yellow platform readers upon boarding and alighting to prevent automatic maximum-zone fare deductions. Auto-renewal reminders arrive by text message seventy-two hours prior to monthly billing so cardholders may pause subscriptions effortlessly before holidays."
+          },
+          {
+            "label": "B",
+            "subTextTitle": "Notice B — Regional Evening Trade-Skill Bursaries",
+            "text": "The Borough Skills Trust is accepting autumn applications for 75% tuition bursaries covering evening certificate courses in solar photovoltaic wiring, refrigeration servicing, and domestic plumbing. Applicants must have resided in the borough for at least twelve consecutive months and earn below £29,000 gross annually; full-time university undergraduates are ineligible for this specific adult retraining fund. Classes meet twice weekly between 18:30 and 21:00 at Eastgate Technical College, and toolkits remain on free loan throughout the sixteen-week term provided trainees maintain at least eighty percent attendance. Career advisers also host optional portfolio clinics on alternate Thursdays to assist graduates with local trade accreditation paperwork and employer interviews. Completed online applications must include one utility bill confirming current borough residency alongside recent payslips or an accountant’s self-employment summary."
+          },
+          {
+            "label": "C",
+            "subTextTitle": "Notice C — Safety Recall: Calder Kettle Model CK-400",
+            "text": "Calder Domestic Appliances has issued a voluntary safety recall strictly for Model CK-400 cordless electric kettles manufactured between March and August 2025 carrying batch prefix 25-M on the base plate. Earlier Model CK-300 kettles and units stamped 25-S are unaffected and safe to continue using. Moisture seepage inside the handle switch of affected CK-400 batches can trigger intermittent overheating. Owners should unplug affected kettles immediately and return them to any authorized service counter for either a full cash refund or an upgraded replacement unit—no original paper till receipt is required. Households unable to visit a counter in person may request a prepaid postal courier bag via our freephone helpline. Replacement units ship within five working days accompanied by a refreshed two-year manufacturer parts warranty."
+          },
+          {
+            "label": "D",
+            "subTextTitle": "Notice D — Riverside Community Tool Library",
+            "text": "Borrow hedge trimmers, cordless drills, wallpaper steamers, and bike-repair stands instead of buying tools used once a year. Annual household membership costs £25 (or £12 for pensioners and registered apprentices) and allows up to three tools on loan simultaneously for seven days. Late returns attract a flat £2 daily surcharge per tool, capped at £14. All electric power tools must be returned brushed clean and free of paint splatters; borrowers who lose detachable charger packs are billed solely for the wholesale replacement cost rather than a brand-new kit. New members complete a quick five-minute safety briefing on Saturday mornings before reserving heavy garden machinery online. Volunteer mechanics also inspect blades, batteries, and electrical leads every Wednesday evening to guarantee safe community lending."
+          },
+          {
+            "label": "E",
+            "subTextTitle": "Notice E — Autumn Neighbourhood Bulk-Waste Collection",
+            "text": "Municipal crews will collect up to four bulky household items per property—such as mattresses, wardrobes, or broken washing machines—at no charge during the third week of October. Residents must book a collection slot online or via the automated telephone line by 16:00 on Friday, 10 October, and place booked items neatly beside their front boundary wall no earlier than 19:00 the evening before pickup. Crews will not enter back gardens or upper-floor flats, and hazardous liquids including motor oil, wet paint tins, and car batteries remain strictly excluded from kerbside collection. Reusable wooden furniture in sound condition can alternatively be diverted to the Civic Reuse Depot for donation to local families. Please tape glass cabinet doors securely with cross-strips to safeguard loaders from accidental shattering."
+          },
+          {
+            "label": "F",
+            "subTextTitle": "Notice F — Weekend Family Swimming & Quiet Lane Hours",
+            "text": "Oakwood Leisure Pool reserves Lanes 1 to 3 strictly for uninterrupted adult lap swimming from 07:00 to 09:00 every Saturday and Sunday; diving blocks and inflatable floats are not permitted during quiet lane sessions. Family splash hours run from 10:00 to 16:00, during which children under eight must be accompanied directly in the water by an adult swimmer (maximum two young children per adult). Spectators watching from the heated upper gallery enter free of charge without booking a wristband, though outdoor footwear must be covered with complimentary blue overshoes. Changing-room lockers operate on refundable £1 coins or reusable plastic tokens available at the main reception desk. Certified lifeguards remain continuously on deck throughout all weekend hours and offer free buoyancy-aid sizing checks beside Lane 6."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-gtr1-q1",
+            "archetype": "true_false_not_given",
+            "prompt": "Holders of the MetroLink Off-Peak Smart Pass can board weekday commuter trams at 08:45 without paying any extra fare.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Boarding any commuter tram before 09:30 on Mondays through Fridays deducts the standard single fare from your stored balance",
+            "explanation": "Notice A explicitly states boarding before 09:30 on weekdays deducts the standard single fare."
+          },
+          {
+            "id": "m8-gtr1-q2",
+            "archetype": "true_false_not_given",
+            "prompt": "A MetroLink card damaged in a wallet is replaced for free provided its printed serial code can still be read.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "damaged cards that still display a readable serial code are swapped free of charge at Central Station kiosk windows",
+            "explanation": "Notice A directly confirms free replacement for damaged cards with readable serial codes."
+          },
+          {
+            "id": "m8-gtr1-q3",
+            "archetype": "true_false_not_given",
+            "prompt": "Full-time university students who have lived in the borough for two years may apply for the 75% trade-skill bursary.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "full-time university undergraduates are ineligible for this specific adult retraining fund",
+            "explanation": "Notice B explicitly bars full-time university undergraduates from this fund."
+          },
+          {
+            "id": "m8-gtr1-q4",
+            "archetype": "true_false_not_given",
+            "prompt": "Owners returning an affected Calder CK-400 kettle must present their original shop receipt to claim a cash refund.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "no original paper till receipt is required",
+            "explanation": "Notice C states clearly that no original paper till receipt is required."
+          },
+          {
+            "id": "m8-gtr1-q5",
+            "archetype": "true_false_not_given",
+            "prompt": "Calder Domestic Appliances plans to launch a new Model CK-500 kettle in spring 2026.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Notice C discusses only CK-400 and CK-300; no future CK-500 release is mentioned."
+          },
+          {
+            "id": "m8-gtr1-q6",
+            "archetype": "true_false_not_given",
+            "prompt": "Municipal bulk-waste crews will carry broken washing machines down stairs from upper-floor flats if booked online.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Crews will not enter back gardens or upper-floor flats",
+            "explanation": "Notice E explicitly states crews will not enter back gardens or upper-floor flats."
+          },
+          {
+            "id": "m8-gtr1-q7",
+            "archetype": "true_false_not_given",
+            "prompt": "Oakwood Leisure Pool serves hot refreshments inside the heated upper spectator gallery.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Notice F mentions the heated upper gallery and free entry, yet never mentions food or refreshments."
+          },
+          {
+            "id": "m8-gtr1-q8",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice mentions a reduced annual membership rate specifically for retired people and apprentices? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Annual household membership costs £25 (or £12 for pensioners and registered apprentices)",
+            "explanation": "Notice D lists the £12 concession rate for pensioners and registered apprentices."
+          },
+          {
+            "id": "m8-gtr1-q9",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice specifies a minimum attendance percentage needed to keep borrowed equipment free of charge? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "toolkits remain on free loan throughout the sixteen-week term provided trainees maintain at least eighty percent attendance",
+            "explanation": "Notice B links free toolkit loans to maintaining at least 80% attendance."
+          },
+          {
+            "id": "m8-gtr1-q10",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice requires visitors who are not taking part in the main activity to cover their outdoor shoes? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "F"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Spectators watching from the heated upper gallery enter free of charge without booking a wristband, though outdoor footwear must be covered with complimentary blue overshoes.",
+            "explanation": "Notice F requires gallery spectators to wear complimentary blue overshoes."
+          },
+          {
+            "id": "m8-gtr1-q11",
+            "archetype": "matching_paragraph_info",
+            "prompt": "Which notice warns against setting out hazardous fluids such as motor oil for kerbside pickup? (Write letter A–F):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "acceptedAnswers": [
+              "E"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "hazardous liquids including motor oil, wet paint tins, and car batteries remain strictly excluded from kerbside collection",
+            "explanation": "Notice E excludes motor oil, wet paint tins, and car batteries."
+          },
+          {
+            "id": "m8-gtr1-q12",
+            "archetype": "short_answer",
+            "prompt": "What batch prefix appears on the base plate of recalled Calder CK-400 kettles? (ONE CODE ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "25-M"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "carrying batch prefix 25-M on the base plate",
+            "explanation": "Notice C identifies batch prefix 25-M (25-S units are unaffected)."
+          },
+          {
+            "id": "m8-gtr1-q13",
+            "archetype": "short_answer",
+            "prompt": "What is the maximum late-return fee charged per overdue tool at the Riverside Community Tool Library? (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "£14",
+              "14",
+              "14 pounds"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Late returns attract a flat £2 daily surcharge per tool, capped at £14.",
+            "explanation": "Notice D caps late surcharges at £14."
+          },
+          {
+            "id": "m8-gtr1-q14",
+            "archetype": "short_answer",
+            "prompt": "How many children under eight may a single adult supervise in the water during family splash hours? (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "two",
+              "2"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "maximum two young children per adult",
+            "explanation": "Notice F specifies a maximum of two young children per adult swimmer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-gt-r2",
+      "title": "Section 2 — Workplace Safety Handover, Ergonomic Equipment Reimbursement & Apprenticeship Policies",
+      "track": "general_training",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l1",
+          "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+        },
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l2",
+          "prerequisiteSkillLabel": "Tracking neutral attribution and which source holds each view"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "Northstar Logistics — Employee Safety & Operations Handbook Excerpts",
+        "paragraphs": [
+          {
+            "label": "A",
+            "subTextTitle": "Policy 1 — Warehouse Shift-Handover Protocol",
+            "text": "Every outgoing loading-bay supervisor must complete a ten-minute verbal and digital handover with the incoming shift lead before clocking out. Outstanding pallet audits, blocked fire exits, and forklift battery warnings must be logged inside the shared Shift Ledger rather than scribbled on loose clipboards. If a hydraulic pallet truck shows oil leakage or sluggish braking, the supervisor must attach a red Quarantine Tag to the steering handle immediately and notify Fleet Maintenance; under no circumstances may an incoming operator \"finish one quick lorry\" using a tagged machine. Weekly compliance spot-checks verify that both shift leads countersign each handover entry and confirm that battery-charging bays remain dry, ventilated, and clear of shrink-wrap packaging. Supervisors covering weekend night shifts also record ambient loading-dock lighting faults so contractors can replace blown floodlamps before Monday dawn."
+          },
+          {
+            "label": "B",
+            "subTextTitle": "Policy 2 — Ergonomic Workstation & Footwear Allowance",
+            "text": "Permanent staff who have completed their ninety-day probationary review are eligible for an annual ergonomic allowance of up to £180 toward approved composite-toe safety boots, lumbar support cushions, or anti-fatigue floor mats. Purchases require prior written sign-off from your Line Manager before ordering; Payroll Operations only processes completed expense claims once an itemized vendor invoice is uploaded within fourteen calendar days of purchase. Receipts showing only a generic credit-card slip without product descriptions will be returned unpaid. Unused portions of the annual allowance do not roll over into the following financial year, though employees changing to specialist high-voltage bays may request an additional mid-year footwear assessment. Approved vendor catalogues offering pre-negotiated bulk discounts remain pinned inside the Employee Portal so staff maximize their reimbursement budget."
+          },
+          {
+            "label": "C",
+            "subTextTitle": "Policy 3 — Accredited Apprenticeship Study-Release Leave",
+            "text": "Trainees enrolled on company-sponsored mechanical, electrical, or supply-chain apprenticeships receive one paid college-release day every week—calculated as twenty percent of contracted working hours—to attend classroom modules and complete portfolio evidence. When a seasonal depot surge clashes with a scheduled college workshop, Depot Managers may request a same-week day swap only with seven days’ advance notice to the Apprenticeship Coordinator; cancelling study release outright without replacement hours breaches national apprenticeship funding rules. Every trainee is also paired with a certified floor mentor who signs off quarterly workshop competencies and helps link classroom fault-diagnosis theory to live conveyor and refrigeration maintenance jobs. Travel expenses for external trade assessment exams are reimbursed in full alongside standard daytime mileage rates upon submission of attendance certificates."
+          },
+          {
+            "label": "D",
+            "subTextTitle": "Policy 4 — Cold-Storage Thermal Rotation Rules",
+            "text": "Personnel assigned to the minus-eighteen-degree frozen food chamber must wear issued insulated coveralls, thermal liners, and gripped cold-weather gloves inspected at the start of every shift. Continuous work inside the frozen chamber is strictly capped at forty-five minutes per cycle, followed by a mandatory fifteen-minute warm-up break inside the heated recovery lounge where hot drinks are stocked free. Staff who notice numbness in fingers or foggy visor seals must exit the chamber immediately and inform the Floor Safety Warden without waiting for the timer buzzer. Emergency push-bar doors inside every freezer aisle are tested daily prior to loading to ensure frosted gaskets never obstruct rapid manual egress. Acoustic intercom call boxes mounted at waist height along each racking lane connect directly to the main dispatch control room in case a handheld radio battery fails."
+          },
+          {
+            "label": "E",
+            "subTextTitle": "Policy 5 — Incident & Near-Miss Reporting Without Blame",
+            "text": "Northstar Logistics treats near-miss reports—such as a loosely strapped pallet shifting on a high rack without striking anyone—with the same analytical urgency as actual injuries. Any employee or agency contractor may submit a confidential near-miss entry via wall-mounted QR kiosks inside two minutes, and the Health & Safety Officer reviews all submissions every Wednesday morning. Crucially, honest reporting of equipment faults or near-misses never triggers disciplinary points; penalties apply solely when staff deliberately bypass lockout guards or conceal a collision. Monthly bulletin boards summarize anonymized corrective steps taken after staff reports—such as widening convex mirror angles or repainting pedestrian walkways—so teams see tangible safety improvements from speaking up. Quarterly town-hall reviews invite floor operatives from each shift to nominate high-impact ergonomic upgrades funded directly from the depot safety reserve."
+          },
+          {
+            "label": "F",
+            "subTextTitle": "Policy 6 — Cross-Depot Internal Transfer Applications",
+            "text": "Employees with at least six months of continuous service and zero active written warnings may apply directly for open roles at partner regional depots through the internal Careers Board five days before posts open to external applicants. Candidates must notify their current Line Manager out of courtesy once shortlisted for interview, though a Line Manager cannot block a transfer permanently—at most, operational handover requirements may delay a start date by up to four weeks while a replacement is inducted. Seniority tenure, accrued annual leave balances, and workplace pension contributions transfer seamlessly across all wholly owned Northstar Logistics branches without requiring a fresh probationary waiting period. Staff relocating more than forty miles to fill specialist refrigeration or fleet technician vacancies may additionally apply for a one-off settling-in relocation grant."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-gtr2-q1",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Handover Note — Supervisors log pallet audits and forklift battery warnings inside the shared ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "Shift Ledger"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "must be logged inside the shared Shift Ledger rather than scribbled on loose clipboards",
+            "explanation": "Policy 1 requires logging warnings inside the shared Shift Ledger."
+          },
+          {
+            "id": "m8-gtr2-q2",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Handover Note — A faulty hydraulic pallet truck must receive a red ___ on its steering handle (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "Quarantine Tag"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "the supervisor must attach a red Quarantine Tag to the steering handle immediately",
+            "explanation": "Policy 1 specifies attaching a red Quarantine Tag."
+          },
+          {
+            "id": "m8-gtr2-q3",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Allowance Note — Expense claims require uploading an itemized ___ within 14 days (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "vendor invoice"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "once an itemized vendor invoice is uploaded within fourteen calendar days of purchase",
+            "explanation": "Policy 2 mandates an itemized vendor invoice (generic credit-card slips are rejected)."
+          },
+          {
+            "id": "m8-gtr2-q4",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Cold-Storage Note — Continuous work inside the frozen chamber is strictly limited to ___ minutes per cycle (ONE NUMBER / WORD):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "forty-five",
+              "45"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Continuous work inside the frozen chamber is strictly capped at forty-five minutes per cycle",
+            "explanation": "Policy 4 caps frozen-chamber cycles at forty-five minutes."
+          },
+          {
+            "id": "m8-gtr2-q5",
+            "archetype": "note_table_flowchart_diagram",
+            "prompt": "Cold-Storage Note — After each cycle, staff take a 15-minute break inside the heated ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "recovery lounge"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "followed by a mandatory fifteen-minute warm-up break inside the heated recovery lounge",
+            "explanation": "Policy 4 names the \"heated recovery lounge\"; \"heated\" is printed before the blank."
+          },
+          {
+            "id": "m8-gtr2-q6",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Must give written approval BEFORE an employee buys safety boots or ergonomic cushions:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "A — Line Manager"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Purchases require prior written sign-off from your Line Manager before ordering",
+            "explanation": "Policy 2 assigns pre-purchase approval to the Line Manager, while Payroll only reimburses afterward."
+          },
+          {
+            "id": "m8-gtr2-q7",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Must receive seven days’ advance notice if a depot surge requires swapping an apprentice’s study day:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "C — Apprenticeship Coordinator"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "Depot Managers may request a same-week day swap only with seven days’ advance notice to the Apprenticeship Coordinator",
+            "explanation": "Policy 3 specifies seven days’ advance notice to the Apprenticeship Coordinator."
+          },
+          {
+            "id": "m8-gtr2-q8",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Must be alerted immediately if a cold-storage worker notices numb fingers or foggy visor seals:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "D — Floor Safety Warden"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "must exit the chamber immediately and inform the Floor Safety Warden without waiting for the timer buzzer",
+            "explanation": "Policy 4 instructs staff to inform the Floor Safety Warden immediately."
+          },
+          {
+            "id": "m8-gtr2-q9",
+            "archetype": "matching_features",
+            "prompt": "Match Workplace Role — Audits all confidential QR near-miss entries every Wednesday morning:",
+            "options": [
+              "A — Line Manager",
+              "B — Payroll Operations",
+              "C — Apprenticeship Coordinator",
+              "D — Floor Safety Warden",
+              "E — Health & Safety Officer"
+            ],
+            "acceptedAnswers": [
+              "E — Health & Safety Officer"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "the Health & Safety Officer reviews all submissions every Wednesday morning",
+            "explanation": "Policy 5 assigns weekly Wednesday near-miss reviews to the Health & Safety Officer."
+          },
+          {
+            "id": "m8-gtr2-q10",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 1 — Staff must finish a ninety-day ___ review before claiming the £180 ergonomic allowance (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "probationary"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Permanent staff who have completed their ninety-day probationary review are eligible",
+            "explanation": "Policy 2 specifies completing the ninety-day probationary review."
+          },
+          {
+            "id": "m8-gtr2-q11",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 2 — Honest near-miss reporting incurs no penalties unless staff bypass ___ guards or hide a collision (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "lockout"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "penalties apply solely when staff deliberately bypass lockout guards or conceal a collision",
+            "explanation": "Policy 5 restricts disciplinary points to bypassing lockout guards or concealing collisions."
+          },
+          {
+            "id": "m8-gtr2-q12",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 3 — Internal vacancies appear on the Careers Board ___ days before external advertising opens (ONE NUMBER / WORD):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "five",
+              "5"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "through the internal Careers Board five days before posts open to external applicants",
+            "explanation": "Policy 6 gives internal staff a five-day advance window."
+          },
+          {
+            "id": "m8-gtr2-q13",
+            "archetype": "summary_completion_text",
+            "prompt": "Summary 4 — Operational handover needs may delay an internal transfer start date by at most four ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "weeks"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "operational handover requirements may delay a start date by up to four weeks while a replacement is inducted",
+            "explanation": "Policy 6 caps transfer start delays at four weeks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m8-gt-r3",
+      "title": "Section 3 — The Quiet Revival of Night Trains & Regional Rail Sleeper Networks",
+      "track": "general_training",
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l5",
+          "prerequisiteSkillLabel": "Detecting author stance, hedging qualifiers, and subtle bias"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l5",
+          "prerequisiteSkillLabel": "Comparing contrasting viewpoints across multiple named researchers"
+        }
+      ],
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 20,
+        "passageTitle": "The Quiet Revival of Night Trains and Regional Rail Sleeper Networks",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "For nearly three decades following the rise of budget airlines in the early 1990s, overnight sleeper trains seemed bound for transport museums. National rail operators across Western Europe and parts of South Asia quietly retired ageing couchette carriages, concluding that passengers would always prefer a ninety-minute flight over ten hours on steel tracks. Yet over the past six years, a surprising reversal has gathered momentum. From Vienna and Zurich to Milan, Brussels, and Scottish Highland corridors, newly refurbished night trains are routinely selling out weeks in advance—prompting railway ministries and private rolling-stock manufacturers to reconsider the economics of sleeping on the move. Even peak winter ski corridors and summer coastal routes now record waiting lists months prior to school holidays, surprising transport forecasters who had written overnight passenger rail off as an irreversible relic. Newly formed cross-border cooperatives are even leasing surplus sleeping coaches to restore abandoned city pairs linking Amsterdam, Prague, and Alpine mountain valleys."
+          },
+          {
+            "label": "B",
+            "text": "Part of this resurgence clearly reflects rising climate consciousness among younger travellers and corporate sustainability policies that discourage short-haul aviation on routes under one thousand kilometres. Even so, transport historian Elena Rossi warns against explaining the sleeper boom purely through environmental idealism. Equally powerful, she argues, is the hidden exhaustion of modern airport friction: travelling to distant peripheral terminals, queuing through security screening, paying for cabin luggage, and booking an early-morning hotel room turns a nominal ninety-minute flight into a fragmented five-hour ordeal. Boarding a city-centre sleeper at ten in the evening and stepping onto a destination platform at eight the next morning converts dead transit time into genuine rest. For regional consultants and university lecturers attending morning conferences, arriving refreshed downtown without pre-dawn taxi rides often outweighs saving two hours on paper. Families travelling with toddlers likewise appreciate strolling along carpeted corridors rather than keeping restless children buckled inside cramped departure lounges."
+          },
+          {
+            "label": "C",
+            "text": "Modern carriage design has also dismantled the spartan stereotypes that once alienated business and solo travellers. Earlier six-berth compartments offered minimal acoustic insulation, shared corridor washrooms, and awkward luggage racks. Contemporary next-generation fleets—such as Austria’s Nightjet rolling stock—now feature compact private mini-cabins stacked like capsule pods alongside en-suite double berths equipped with silent air-conditioning, reading lamps, and magnetic keycard locks. According to passenger surveys conducted by operator ÖBB, privacy and reliable morning arrival punctuality rank higher than restaurant dining cars when solo commuters decide whether to switch permanently from early flights. Dedicated wheelchair-accessible suites and secure bicycle storage bays have broadened appeal further, attracting multi-generational holidaymakers and long-distance cycle tourists who previously struggled with strict airline baggage rules. Upgraded wireless charging shelves, sound-damped bogies, and fresh breakfast trays delivered quietly before disembarkation have transformed overnight rail into an understated mobile hotel."
+          },
+          {
+            "label": "D",
+            "text": "Nevertheless, running profitable overnight rail services remains far trickier than enthusiasts assume. Unlike daytime intercity coaches that complete four or five revenue-generating loops every twenty-four hours, a sleeper carriage earns income on strictly one journey per night before sitting idle inside maintenance sidings all afternoon. Worse still, night trains must navigate cross-border patchwork grids with differing overhead electrical voltages, incompatible signalling beacons, and steep track-access tolls charged by national infrastructure managers. Because aviation jet fuel remains largely exempt from cross-border excise duties while electric railways pay full grid tariffs and track tolls, sleeper operators often struggle to keep ticket prices competitive with off-peak budget flights. Securing long-term private financing for specialized sleeper fleets therefore proves far harder than leasing standard daytime commuter sets. Laundering hundreds of linen sets daily and staffing overnight attendants across multiple national labour jurisdictions add further recurring operating costs rarely visible to casual admirers."
+          },
+          {
+            "label": "E",
+            "text": "Infrastructure scheduling presents a further hidden obstacle. Overnight hours are traditionally reserved for heavy freight locomotives and essential track-welding maintenance crews, leaving sleeper dispatchers squeezed into narrow timetable windows. When unplanned line repairs force a night express onto slow regional diversion tracks, a ninety-minute delay ripples through morning commuter junctions and erodes business travellers’ confidence. Rail engineers therefore advocate constructing dedicated passing loops and harmonized digital signalling systems across borders so passenger sleepers and freight wagons share nocturnal corridors smoothly without sacrificing reliability. Transparent multi-month engineering calendars published jointly by neighbouring rail agencies would also let operators adjust departure windows early rather than cancelling booked sleeper tickets days before travel. Where trunk corridors reserve protected night-train paths in advance, on-time arrival reliability climbs above ninety percent even during peak summer construction months."
+          },
+          {
+            "label": "F",
+            "text": "Looking ahead, few analysts expect sleeper networks to replace aviation across continental oceans or replace daytime high-speed rail on three-hour intercity hops. Rather, night trains occupy a distinct middle sweet spot—journeys spanning roughly seven hundred to fifteen hundred kilometres where daytime rail consumes a full working day while flying wastes an evening in transit. If transport ministries equalize cross-border track charges and pool public financing for standardized multi-voltage carriages, overnight rail can evolve from a nostalgic boutique novelty into a dependable backbone of low-carbon regional mobility. Integrated single-ticket booking platforms linking national rail operators will prove equally decisive, ensuring travellers can reserve connecting international berths as effortlessly as a return flight. Treated as strategic public climate infrastructure rather than isolated commercial curiosities, night trains offer a rare transport upgrade that lowers emissions while restoring comfort to long-distance travel."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m8-gtr3-q1",
+            "archetype": "yes_no_not_given",
+            "prompt": "Elena Rossi believes environmental concern is the sole explanation for the recent rebound in overnight sleeper demand.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "transport historian Elena Rossi warns against explaining the sleeper boom purely through environmental idealism. Equally powerful, she argues, is the hidden exhaustion of modern airport friction",
+            "explanation": "Paragraph B explicitly notes Rossi warns against citing environmental idealism alone, pointing equally to airport friction."
+          },
+          {
+            "id": "m8-gtr3-q2",
+            "archetype": "yes_no_not_given",
+            "prompt": "Solo commuters surveyed by ÖBB valued privacy and morning punctuality more highly than onboard restaurant dining cars.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "privacy and reliable morning arrival punctuality rank higher than restaurant dining cars when solo commuters decide whether to switch permanently from early flights",
+            "explanation": "Paragraph C directly confirms ÖBB’s survey ranking."
+          },
+          {
+            "id": "m8-gtr3-q3",
+            "archetype": "yes_no_not_given",
+            "prompt": "Austria’s Nightjet carriages are currently manufactured inside Italy rather than Austria.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Paragraph C describes Nightjet features without mentioning where the carriages are manufactured."
+          },
+          {
+            "id": "m8-gtr3-q4",
+            "archetype": "yes_no_not_given",
+            "prompt": "A sleeper carriage generates revenue across as many daily trips as a standard daytime intercity carriage.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Unlike daytime intercity coaches that complete four or five revenue-generating loops every twenty-four hours, a sleeper carriage earns income on strictly one journey per night",
+            "explanation": "Paragraph D directly contrasts daytime coaches (4–5 loops) with sleeper carriages (strictly one journey per night)."
+          },
+          {
+            "id": "m8-gtr3-q5",
+            "archetype": "yes_no_not_given",
+            "prompt": "Cross-border tax exemptions on aviation fuel currently place electric night-train operators at a pricing disadvantage.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "YES"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Because aviation jet fuel remains largely exempt from cross-border excise duties while electric railways pay full grid tariffs and track tolls, sleeper operators often struggle to keep ticket prices competitive",
+            "explanation": "Paragraph D directly links fuel-tax asymmetry and track tolls to pricing pressure on sleeper operators."
+          },
+          {
+            "id": "m8-gtr3-q6",
+            "archetype": "yes_no_not_given",
+            "prompt": "Overnight rail operators are already planning to replace three-hour daytime high-speed trains across Europe.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NO"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "few analysts expect sleeper networks to replace aviation across continental oceans or replace daytime high-speed rail on three-hour intercity hops",
+            "explanation": "Paragraph F explicitly states sleeper networks are not expected to replace three-hour daytime high-speed rail."
+          },
+          {
+            "id": "m8-gtr3-q7",
+            "archetype": "multiple_choice_single",
+            "prompt": "According to Paragraph B, what practical advantage does a 10 p.m. city-centre sleeper hold over a short early flight?",
+            "options": [
+              "A — It eliminates border passport inspection completely across all international junctions.",
+              "B — It converts unproductive airport-transit hours into uninterrupted overnight rest.",
+              "C — It guarantees ticket fares at half the cost of seasonal budget airlines.",
+              "D — It departs directly from suburban motorway junctions with free car parking."
+            ],
+            "acceptedAnswers": [
+              "B — It converts unproductive airport-transit hours into uninterrupted overnight rest."
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Boarding a city-centre sleeper at ten in the evening and stepping onto a destination platform at eight the next morning converts dead transit time into genuine rest.",
+            "explanation": "Paragraph B contrasts fragmented airport friction with sleeping overnight from city centre to city centre."
+          },
+          {
+            "id": "m8-gtr3-q8",
+            "archetype": "multiple_choice_single",
+            "prompt": "What technical barrier complicates running a single overnight sleeper train across multiple countries in Paragraph D?",
+            "options": [
+              "A — Varying overhead electrical voltages and incompatible national signalling systems.",
+              "B — A shortage of trained restaurant chefs willing to work late evening shifts.",
+              "C — Prohibitions on magnetic keycard locks inside mountain railway tunnels.",
+              "D — Strict speed limits preventing sleeper trains from exceeding fifty kilometres per hour."
+            ],
+            "acceptedAnswers": [
+              "A — Varying overhead electrical voltages and incompatible national signalling systems."
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "night trains must navigate cross-border patchwork grids with differing overhead electrical voltages, incompatible signalling beacons, and steep track-access tolls",
+            "explanation": "Paragraph D highlights differing overhead voltages and incompatible signalling beacons."
+          },
+          {
+            "id": "m8-gtr3-q9",
+            "archetype": "multiple_choice_single",
+            "prompt": "Why do overnight track-welding repairs pose a special reliability risk for sleeper trains in Paragraph E?",
+            "options": [
+              "A — Welding crews shut down municipal electricity grids feeding railway ticket offices.",
+              "B — Slow regional diversions create arrival delays that spill into morning commuter hubs.",
+              "C — Heavy freight locomotives refuse to share tracks with electric passenger coaches.",
+              "D — Track maintenance happens strictly during summer weekends when demand peaks."
+            ],
+            "acceptedAnswers": [
+              "B — Slow regional diversions create arrival delays that spill into morning commuter hubs."
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "When unplanned line repairs force a night express onto slow regional diversion tracks, a ninety-minute delay ripples through morning commuter junctions and erodes business travellers’ confidence.",
+            "explanation": "Paragraph E explains diversions cause delays that cascade through morning commuter junctions."
+          },
+          {
+            "id": "m8-gtr3-q10",
+            "archetype": "multiple_choice_single",
+            "prompt": "What journey distance range represents the core market \"sweet spot\" for night trains in Paragraph F?",
+            "options": [
+              "A — Under three hundred kilometres between neighbouring suburban commuter towns.",
+              "B — Between seven hundred and fifteen hundred kilometres across regional corridors.",
+              "C — Intercontinental routes exceeding four thousand kilometres across major oceans.",
+              "D — Short ninety-minute tourist excursions along scenic coastal branches."
+            ],
+            "acceptedAnswers": [
+              "B — Between seven hundred and fifteen hundred kilometres across regional corridors."
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "journeys spanning roughly seven hundred to fifteen hundred kilometres where daytime rail consumes a full working day while flying wastes an evening in transit",
+            "explanation": "Paragraph F explicitly defines the 700–1,500 km sweet spot."
+          },
+          {
+            "id": "m8-gtr3-q11",
+            "archetype": "short_answer",
+            "prompt": "What compact solo-sleeper design stacked like capsule pods appears on Austria’s newer Nightjet fleets? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "mini-cabins"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "compact private mini-cabins stacked like capsule pods alongside en-suite double berths",
+            "explanation": "Paragraph C names \"mini-cabins\" (hyphenated compound = 1 word)."
+          },
+          {
+            "id": "m8-gtr3-q12",
+            "archetype": "short_answer",
+            "prompt": "Where do idle sleeper carriages typically spend the afternoon between nightly runs? Inside ___ (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "maintenance sidings"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "before sitting idle inside maintenance sidings all afternoon",
+            "explanation": "Paragraph D states idle carriages sit inside maintenance sidings."
+          },
+          {
+            "id": "m8-gtr3-q13",
+            "archetype": "short_answer",
+            "prompt": "What track feature do rail engineers propose building alongside harmonized digital signalling so freight and sleepers share night routes smoothly? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "passing loops"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Rail engineers therefore advocate constructing dedicated passing loops and harmonized digital signalling systems across borders",
+            "explanation": "Paragraph E recommends dedicated passing loops."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -122,6 +122,35 @@
             "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which clearly shows that ordinary citizens and local governments cared much less about climate change policies back then.",
             "naturalBand8Sentence": "Overall, renewable generation expanded sharply enough to displace coal as the leading electricity source by 2025, whereas hydroelectric power held steady across the entire two-decade span.",
             "why": "A Band 8.0 Overview synthesizes macro trends and rank changes without cramming raw year-by-year numbers or speculating about unstated public attitudes."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the sentence in this Academic Task 1 report that breaches Task Achievement rules.",
+            "violatedCriterion": "TA",
+            "clauses": [
+              {
+                "id": "m3-l1-c1",
+                "text": "Overall, renewable generation surged to overtake coal as the primary electricity source by 2025,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong zero-number Macro Overview synthesizing the headline crossover trend."
+              },
+              {
+                "id": "m3-l1-c2",
+                "text": "whereas hydroelectric output remained remarkably steady near one-fifth throughout the twenty-year period.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Crisp contrastive subordination (\"whereas\") grouping the stable category cleanly."
+              },
+              {
+                "id": "m3-l1-c3",
+                "text": "Coal fell steeply because pollution damages public health and voters demand cleaner energy policies today.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Academic Task 1 forbids speculative outside causes or personal opinions—report only relationships visibly substantiated in the chart."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Overall, solar and wind power increased greatly while coal decreased over the period, and hydro stayed almost the same. In 2005 coal was 46% and fell to 14% in 2025, while renewables grew from 7% to 42%.",
+            "plateauNote": "Includes a valid Overview and accurate boundary figures (clearing Band 6.0), yet repeats basic verbs (\"increased\", \"fell\") and lacks comparative ratios, mid-period turning points, and crisp nominalization."
           }
         },
         "mastery": {
@@ -372,6 +401,35 @@
             "awkwardBand6Sentence": "Housing was 34% and transport was 16% and leisure was 5%, so housing was the biggest and leisure was the smallest.",
             "naturalBand8Sentence": "Housing absorbed just over a third of household expenditure at 34%—more than double the 16% directed to transport and nearly seven times the modest 5% share allotted to leisure.",
             "why": "Converting raw percentages into accurate fractional and multiplicative comparisons elevates both Lexical Resource and Grammatical Range while keeping figures exact."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause that drags this pie-chart and table summary down into mechanical Band 6.0 listing.",
+            "violatedCriterion": "TA",
+            "clauses": [
+              {
+                "id": "m3-l2-c1",
+                "text": "Overall, housing and elder care absorbed three-fifths of household expenditure combined in 2025,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Clean proportional grouping (\"three-fifths combined\") inside a zero-number Overview."
+              },
+              {
+                "id": "m3-l2-c2",
+                "text": "Housing is 34%, healthcare is 26%, food is 19%, transport is 16%, and leisure is 5% because seniors visit doctors more,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Listing every slice robotically with \"is\" without comparative multiples AND injecting an unstated outside cause (\"because seniors visit doctors more\") caps TA and LR."
+              },
+              {
+                "id": "m3-l2-c3",
+                "text": "while leisure accounted for a mere twentieth—nearly seven times smaller than housing.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "High-band fraction lexis (\"a mere twentieth\") paired with an accurate comparative multiple."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Overall, housing took the largest proportion of household spending and leisure took the smallest, while healthcare rose noticeably in the table. Housing stood at 34%, followed by healthcare at 26% and food at 19%.",
+            "plateauNote": "Covers both visuals accurately with a clear Overview, yet relies on descending list order (\"followed by\") instead of multi-slice grouping, proportional fractions, and explicit multiples."
           }
         },
         "mastery": {
@@ -628,6 +686,35 @@
             "awkwardBand6Sentence": "Humanities students worked 22 hours per week, which proves that part-time jobs destroy their university graduation rates.",
             "naturalBand8Sentence": "The widest completion gap—15 percentage points in Humanities—aligned with the heaviest median paid workload (22 hours per week) and the lowest grant coverage (38%) recorded in the companion table.",
             "why": "Band 8.0 synthesis states the exact numerical alignment across both visuals without asserting unproven causation beyond the data."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause that introduces an invalid causal overclaim on an Academic Mixed Charts task.",
+            "violatedCriterion": "TA",
+            "clauses": [
+              {
+                "id": "m3-l3-c1",
+                "text": "Overall, continuing-generation students achieved higher completion rates across all four faculties,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate macro synthesis of the bar chart without dumping raw numbers."
+              },
+              {
+                "id": "m3-l3-c2",
+                "text": "with the widest 15-percentage-point gap appearing in Humanities alongside 22 weekly paid work hours.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Precise unit handling (percentage-point gap vs. hours/week) linking both visuals objectively."
+              },
+              {
+                "id": "m3-l3-c3",
+                "text": "This proves conclusively that part-time jobs force poorer Humanities students to fail their final exams.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Charts show co-occurrence (\"aligned with\", \"coincided with\"), never causal proof of family poverty or exam failure."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Overall, continuing-generation students graduated at higher rates than first-generation peers, and Humanities students worked the longest hours. In the bar chart, Healthcare reached 86% versus 82%, whereas in the table grant coverage was 68%.",
+            "plateauNote": "Accurately covers both visuals without speculation, yet treats the bar chart and table in separate silos rather than synthesizing cross-visual patterns within unified comparative sentences."
           }
         },
         "mastery": {
@@ -885,6 +972,35 @@
             "awkwardBand6Sentence": "Firstly, factory workers collect the old packs. Secondly, they shred every single battery pack into tiny bits. Thirdly, they separate aluminum casings and collect black mass powder in large storage containers.",
             "naturalBand8Sentence": "Once the discharged modules have been mechanically shredded, magnetic and air-density separators strip away aluminum casings and plastic films to isolate fine mineral-rich black mass.",
             "why": "Using a present-perfect passive time clause ('Once ... have been mechanically shredded') eliminates mechanical starters and highlights the exact material transformation."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the process-diagram clause that triggers mechanical linker and active-voice Band 6.0 ceilings.",
+            "violatedCriterion": "CC",
+            "clauses": [
+              {
+                "id": "m3-l4-c1",
+                "text": "Overall, the closed-loop recycling workflow comprises seven stages spanning mechanical dismantling and chemical purification.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Textbook process Macro Overview stating stage count, phase grouping, and closed-loop structure."
+              },
+              {
+                "id": "m3-l4-c2",
+                "text": "Firstly, workers collect old packs. Secondly, they discharge electricity. Thirdly, they shred the modules and put acid on powder.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Front-loading mechanical signposts (\"Firstly, Secondly, Thirdly\") with repetitive active \"workers/they\" and informal verbs (\"put acid on\") stalls CC, LR, and GRA at Band 6.0."
+              },
+              {
+                "id": "m3-l4-c3",
+                "text": "Once purified cathode salts are precipitated, they are routed back into fresh transit battery assembly.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Smooth subordinate time clause (\"Once...\") paired with crisp present-simple passive voice."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Overall, spent transit batteries undergo seven recycling stages before becoming new battery cells. First, depleted modules are collected and safely discharged. After that, they are shredded and separated into metal casings and black mass powder.",
+            "plateauNote": "Applies present-simple passive cleanly and includes a clear Overview, yet relies on linear \"First / After that / Next\" transitions rather than phase grouping and participle/subordinate linking."
           }
         },
         "mastery": {
@@ -1096,6 +1212,35 @@
             "awkwardBand6Sentence": "The old red brick grain silos located over at the top right side of the harbour map were completely destroyed and changed into a brand-new modern maritime art museum building.",
             "naturalBand8Sentence": "In the northeastern quadrant, the historic brick grain silos have been preserved externally and repurposed into a contemporary maritime art museum.",
             "why": "'Destroyed' contradicts keeping the brick structure; 'have been repurposed into' uses accurate Present Perfect Passive for a 1995-to-Present adaptive reuse."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the map-description clause that suffers from vague spatial phrasing and tense/lexis errors.",
+            "violatedCriterion": "GRA",
+            "clauses": [
+              {
+                "id": "m3-l5-c1",
+                "text": "Overall, the harbour has transitioned since 1995 from an industrial freight dock into a pedestrianized civic quarter,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate Present Perfect Overview capturing the overarching land-use transformation."
+              },
+              {
+                "id": "m3-l5-c2",
+                "text": "while the western stone lighthouse remains intact as a preserved coastal landmark.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong spatial anchoring using an unchanged feature to orient the reader."
+              },
+              {
+                "id": "m3-l5-c3",
+                "text": "At the top right, the old grain silos were completely destroyed and changed to a tram stop yesterday.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Vague relative terms (\"top right\"), repetitive \"changed to\", factual misreading of retained silos, and past-simple tense instead of Present Perfect Passive weaken TA and GRA."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Overall, the waterfront has changed from a cargo port into a residential and cultural district since 1995. In the north, old cargo sheds have been replaced by apartments, and in the east a tram station has been built.",
+            "plateauNote": "Uses compass bearings and Present Perfect Passive accurately, yet relies on repetitive transformation verbs (\"replaced by\", \"built\") and omits preserved features as relational landmarks."
           }
         },
         "mastery": {
@@ -1314,6 +1459,35 @@
             "awkwardBand6Sentence": "I'm hoping you'll reply soon so I don't miss my certificate. Yours sincerely, Tariq",
             "naturalBand8Sentence": "I appreciate your time in reviewing this request and look forward to your guidance at your earliest convenience. Yours faithfully, Tariq Mahmood",
             "why": "Zero contractions, diplomatic formal tone, and the exact official pairing of 'Dear Sir or Madam,' with 'Yours faithfully,'."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause in this General Training Formal Letter that immediately triggers a register & sign-off penalty.",
+            "violatedCriterion": "TA",
+            "clauses": [
+              {
+                "id": "m3-l6-c1",
+                "text": "Dear Sir or Madam, I am writing regarding my Professional Certification examination (Reference 4820) scheduled for 18 November,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Appropriate formal salutation, clear purpose statement, and concrete reference details."
+              },
+              {
+                "id": "m3-l6-c2",
+                "text": "because I can't attend in person due to a client audit, so please give me an online test soon. Yours sincerely,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Contractions (\"can’t\"), blunt imperative demands (\"please give me\"), and mismatching \"Dear Sir or Madam\" with \"Yours sincerely\" (instead of \"Yours faithfully\") break formal GT conventions."
+              },
+              {
+                "id": "m3-l6-c3",
+                "text": "I have attached a confirmation letter from my audit director verifying the compulsory travel dates.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Polite, concrete extension of Bullet 2 matching formal correspondence tone."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Dear Sir or Madam, I am writing to inform you that I am unable to attend my exam on 18 November due to an urgent workplace audit. I would like to ask if I could sit the test online instead. Yours faithfully, Kamran",
+            "plateauNote": "Maintains formal register with zero contractions and correct \"Yours faithfully,\" sign-off, yet leaves the supporting documentation and alternative scheduling details underdeveloped."
           }
         },
         "mastery": {
@@ -1515,6 +1689,35 @@
             "awkwardBand6Sentence": "Yo Mr. Alvarez, just letting you know I'm landing Tuesday so pick me up, cheers!",
             "naturalBand8Sentence": "My flight is scheduled to arrive at Valencia Airport at 14:30 on Tuesday, 12 June, and I would be grateful if you could let me know the easiest train route to the residence hall.",
             "why": "Respectful, warm, specific, and naturally courteous—perfectly calibrated for a named exchange host coordinator."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the clause whose tone clashes sharply with a Semi-Formal letter to a named exchange host (Mr. Alvarez).",
+            "violatedCriterion": "TA",
+            "clauses": [
+              {
+                "id": "m3-l7-c1",
+                "text": "Dear Mr. Alvarez, thank you once again for coordinating our upcoming cultural exchange week in Valencia.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Warm, polite semi-formal opening matched cleanly to a named host coordinator."
+              },
+              {
+                "id": "m3-l7-c2",
+                "text": "I hereby formally notify your office pursuant to Clause 2 that halal meals shall be provisioned immediately.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Stiff bureaucratic legalese (\"hereby\", \"pursuant to\", \"shall be provisioned\") creates a jarring register mismatch in a polite semi-formal letter to a host."
+              },
+              {
+                "id": "m3-l7-c3",
+                "text": "I would also be delighted to lead a short hands-on embroidery workshop for visiting students.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Natural, courteous semi-formal phrasing (\"would be delighted to\") extending the second bullet smoothly."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "Dear Mr. Alvarez, I am writing to tell you my flight arrives at 14:30 on 12 June. I want to run a craft workshop during the exchange week, and I also eat halal food. Kind regards, Sana",
+            "plateauNote": "Correct semi-formal salutation and sign-off covering all three bullets, yet direct declarative verbs (\"I want to\", \"I also eat\") miss the courteous indirect phrasing that lifts Tone/LR to Band 8.0."
           }
         },
         "mastery": {

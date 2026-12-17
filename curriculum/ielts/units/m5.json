@@ -113,6 +113,35 @@
             "awkwardBand6Sentence": "Write \"the check-in\" so the article matches the printed booking form grammatically, or keep \"walk-through\" on the sheet simply because the housing officer spoke that earlier term first.",
             "naturalBand8Sentence": "Ignore the withdrawn 'walk-through' distractor and write 'check-in' without an article, because a hyphenated compound counts as exactly ONE word.",
             "why": "'Walk-through' was explicitly withdrawn by 'Sorry', and 'the check-in' contains 2 words—breaking the ONE WORD ONLY limit—whereas 'check-in' counts as 1 single hyphenated word."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Section 1 Listening sheet entry that forfeits marks due to early distractor commitment and word-cap slips.",
+            "violatedCriterion": "SPELLING_WORD_LIMIT",
+            "clauses": [
+              {
+                "id": "m5-l1-c1",
+                "text": "I hold a two-second mental buffer after hearing the first booking date so I catch \"sorry—make that 14 October\",",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Smart self-correction defense. Check the remaining sheet entries for spelling or word-limit mortality."
+              },
+              {
+                "id": "m5-l1-c2",
+                "text": "copy the echoed postcode GH4 8PN cleanly once the officer reads the corrected letters back,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate read-back verification. Inspect the final form entry below."
+              },
+              {
+                "id": "m5-l1-c3",
+                "text": "and write \"accomodation\" (one m) for Q3 plus \"the check-in\" on a ONE WORD ONLY blank.",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Dropping one \"m\" in \"accommodation\" scores 0 under strict IELTS spelling, and adding \"the\" turns 1-word hyphenated \"check-in\" into 2 words (exceeding maxWords=1)."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I wait past obvious \"sorry—actually\" corrections on dates and postcodes, yet on fast dictation I occasionally drop a double letter in words like \"accommodation\" or carry an article onto a ONE WORD ONLY blank.",
+            "plateauNote": "Eliminates raw distractor traps (scoring ~30/40 = Band 7.0), yet forfeiting 2–3 marks to preventable spelling/article slips blocks Band 8.0–8.5 Listening."
           }
         },
         "mastery": {
@@ -452,6 +481,35 @@
             "awkwardBand6Sentence": "Select the far northwest corner (A) because 'Audio Guide Desk' appeared right next to 'northwest corner'.",
             "naturalBand8Sentence": "Reject the past-tense 'used to sit' distractor and lock the southwestern zone immediately left of the South Entrance (D).",
             "why": "'Used to sit' signals a former-location trap; 'immediately inside on the left' facing north points straight to the southwest corner."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the spatial-listening slip that mislabels a Section 2 North-Up Floor Plan.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m5-l2-c1",
+                "text": "During the 35-second preview, I locate the South Courtyard Main Doors, North compass arrow, and fixed landmarks,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Essential pre-audio spatial orientation before the briefing starts."
+              },
+              {
+                "id": "m5-l2-c2",
+                "text": "lock Zone D immediately upon hearing \"used to occupy the southwest bay\" before listening to the relocation clause,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Past-tense \"used to occupy\" is a classic former-location trap—the present-state location (\"center of the northern wall\", Zone B) lands in the second clause."
+              },
+              {
+                "id": "m5-l2-c3",
+                "text": "and if I ever miss one room, I release it instantly and re-anchor my eyes on the next fixed landmark.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Prevents domino cursor loss across remaining map items."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I orient from the main entrance and catch most relocated rooms, though when a guide switches rapidly from left/right body directions to northeast/southwest compass terms I hesitate and risk missing the next label.",
+            "plateauNote": "Handles standard floor-plan directions accurately, yet hesitating between ego-centric (\"to your left\") and compass (\"northeastern corner\") shifts breaks single-play cursor flow."
           }
         },
         "mastery": {
@@ -878,6 +936,35 @@
             "awkwardBand6Sentence": "Match to 'Include as the primary benchmark' because Dr. Farah called it 'a landmark study'.",
             "naturalBand8Sentence": "Match to 'Omit because the data is no longer current', seeing through the polite 'landmark study' cushion.",
             "why": "'Landmark study' is a classic polite academic cushion immediately overturned by 'though tuition models shifted completely... stick to recent figures'."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Section 3 tutorial listening error caused by misreading a polite academic disagreement cushion.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m5-l3-c1",
+                "text": "I wait until all tutorial speakers finish negotiating a section before matching it to Options A–E,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Disciplined consensus tracking prevents premature proposal commits."
+              },
+              {
+                "id": "m5-l3-c2",
+                "text": "match \"Keep the section untouched\" because Dr. Farah opened with \"your draft struck me as lively\",",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Academic tutors routinely soften rejections with praise (\"lively, yet six profiles push us past the word cap\")—always wait for the pivot after \"yet/though\"."
+              },
+              {
+                "id": "m5-l3-c3",
+                "text": "and match the agreed decision to concise academic paraphrases rather than exact surface words.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "High-band paraphrase matching. Re-examine the polite cushion trap above."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I follow multi-speaker disagreements when a student says \"actually, let us drop that\", though subtle tutor hedges (\"fair point, although...\") still cause me to pick the student’s initial suggestion.",
+            "plateauNote": "Catches overt reversals cleanly, yet Section 3 Band 8.0 mastery demands recognizing understated academic cushions where praise precedes revision."
           }
         },
         "mastery": {
@@ -1240,6 +1327,35 @@
             "awkwardBand6Sentence": "Write \"coastal labratory\" in the table cell so you keep the full descriptive adjective from the audio even when it adds an extra word and drops the second \"o\" in spelling.",
             "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
             "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Section 3 research-table listening slip that loses marks on both distractors and spelling.",
+            "violatedCriterion": "SPELLING_WORD_LIMIT",
+            "clauses": [
+              {
+                "id": "m5-l4-c1",
+                "text": "I track row-header anchor words (Step 1, Step 2, Step 3) so my eyes stay synced with the protocol table,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Strong structural anchoring across multi-column research tables."
+              },
+              {
+                "id": "m5-l4-c2",
+                "text": "write \"nylon cords\" from the discarded pilot test and spell \"laboratory\" as \"labratory\" in Step 3,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Locking pilot-trial bait (\"nylon cords\" -> revised to \"hemp rope\") and dropping the unstressed \"o\" in \"laboratory\" forfeit two fully understood marks."
+              },
+              {
+                "id": "m5-l4-c3",
+                "text": "and convert \"every two weeks\" cleanly when the speaker confirms \"every fortnight\" as one word.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Accurate lexical recognition of high-frequency Commonwealth time vocabulary."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I filter out discarded pilot equipment and catch final method revisions reliably, yet fast academic dictation still causes occasional vowel-drop slips on words like \"thermometer\" or \"laboratory\".",
+            "plateauNote": "Strong conceptual comprehension in Section 3, yet unverified spelling on high-mortality scientific nouns separates Band 7.0 from Band 8.5."
           }
         },
         "mastery": {
@@ -1580,6 +1696,35 @@
             "awkwardBand6Sentence": "Write \"natural cross-ventilation\" (exceeds the ONE WORD ONLY cap printed above the summary) or \"ventilating\" (uses a gerund instead of the required noun).",
             "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
             "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the Section 4 continuous-lecture listening habit that causes missed gaps despite clear comprehension.",
+            "violatedCriterion": "RAW_ACCURACY",
+            "clauses": [
+              {
+                "id": "m5-l5-c1",
+                "text": "During the initial pre-read window, I tag each blank with its required word class and singular/plural cue,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "High-value grammatical prediction before uninterrupted Section 4 audio starts."
+              },
+              {
+                "id": "m5-l5-c2",
+                "text": "wait to hear the printed sentence wording \"dark roofs radiate stored\" verbatim before tuning in for the noun,",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Section 4 lecturers paraphrase surrounding stems (\"absorb solar radiation... slowly release trapped heat\") while speaking the exact target word aloud."
+              },
+              {
+                "id": "m5-l5-c3",
+                "text": "and listen for structural signposts (\"turning now to\", \"first\", \"second\") to track lecture transitions without a break.",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Essential continuous-lecture navigation. Re-check the verbatim-stem habit above."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I track lecture signposts well and catch paraphrased stems on Questions 31–36, though fatigue during long un-tested explanation paragraphs near Questions 38–40 causes me to drop soft plural -s endings.",
+            "plateauNote": "Sustains comprehension through most of Section 4, yet Band 8.0+ endurance requires maintaining grammatical plural vigilance through 40-second un-tested lecture stretches."
           }
         },
         "mastery": {
@@ -1907,6 +2052,35 @@
             "awkwardBand6Sentence": "Write 'commuter' because the soft 's' was hard to hear in fast speech.",
             "naturalBand8Sentence": "Write 'commuters' because both '40,000' and the plural verb 'rely' grammatically mandate the plural '-s' inflection.",
             "why": "Using syntactic grammar checking rescues plural '-s' marks even when connected speech softens the final consonant."
+          },
+          "clauseTapNoticing": {
+            "instruction": "Tap the post-audio habit that forfeits nearly an entire Band across a 40-item Listening paper.",
+            "violatedCriterion": "SPELLING_WORD_LIMIT",
+            "clauses": [
+              {
+                "id": "m5-l6-c1",
+                "text": "I scan every completion entry against printed word limits and verify hyphenated compounds count as 1 word,",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Pass 1 word-cap sweep protects against instant zero-mark limit breaches."
+              },
+              {
+                "id": "m5-l6-c2",
+                "text": "check surrounding verb agreement (\"40,000 daily ___ rely\") to confirm plural -s on \"commuters\",",
+                "isCeilingSlip": false,
+                "diagnosticFeedback": "Pass 2 grammatical fit audit catches soft spoken plurals reliably."
+              },
+              {
+                "id": "m5-l6-c3",
+                "text": "and submit immediately without inspecting high-mortality spelling on \"scedules\" and \"infastructure\".",
+                "isCeilingSlip": true,
+                "diagnosticFeedback": "Exact ceiling slip! Skipping Pass 3 letter-by-letter spelling checks forfeits 3–4 completely understood answers (\"schedules\", \"infrastructure\") in the final two minutes."
+              }
+            ]
+          },
+          "band7CeilingSpecimen": {
+            "label": "Band 7.0 Plateau Specimen",
+            "excerpt": "I check word limits after the recording finishes and fix obvious typos, though I rarely re-read full sentence frames to verify whether a plural verb mandates a final \"-s\" on an already-written noun.",
+            "plateauNote": "Catches gross word-count mistakes, yet skipping grammatical frame verification leaves subtle singular/plural losses uncorrected across Sections 3 and 4."
           }
         },
         "mastery": {

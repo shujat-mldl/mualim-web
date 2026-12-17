@@ -101,6 +101,27 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
       dialog.getByRole('button', { name: /Listen to Prompt/i }).first()
     ).toBeVisible();
 
+    // Open 4th tab: Active Synthesis Forge, deploy 2 dossier collocations in a 65+ word concession-refutation draft & verify
+    await dialog
+      .getByRole('tab', { name: /Active Synthesis Forge/i })
+      .click();
+    const forgeTextarea = dialog.getByLabel(
+      /Concession-refutation synthesis draft/i
+    );
+    await expect(forgeTextarea).toBeVisible();
+    await forgeTextarea.fill(
+      'Although rapid industrial investment generates immediate urban employment and modernizes regional infrastructure across developing cities, municipal planners must still prioritize long-term ecological safeguards. While short-term subsidies often appear attractive to budget committees, sustainable civic prosperity depends on pairing clean public transit with transparent accountability so residents gain durable health benefits alongside measurable economic resilience over the coming decade. Such balanced fiscal planning steadily integrates '
+    );
+    const collocationChips = dialog.locator('button.badge');
+    await collocationChips.nth(0).click();
+    await collocationChips.nth(1).click();
+    await dialog
+      .getByRole('button', { name: /Verify Band 8\.0 Synthesis/i })
+      .click();
+    await expect(
+      dialog.getByText(/Band 8\.0 Concession–Refutation Synthesis Verified!/i)
+    ).toBeVisible();
+
     // Close modal cleanly via Escape
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
@@ -125,6 +146,16 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
       page.getByText(/Stage 3 of 5 · Core Concept/i)
     ).toBeVisible();
     await expect(page.locator('.ielts-contrast-grid')).toBeVisible();
+    await expect(
+      page.locator('[data-tour="ielts-clause-noticing"]')
+    ).toBeVisible();
+    await page
+      .locator('[data-tour="ielts-clause-noticing"] button[data-clause-slip="true"]')
+      .first()
+      .click();
+    await expect(
+      page.locator('.ielts-contrast-grid').getByText(/Band 7\.0 Plateau/i).first()
+    ).toBeVisible();
 
     await stepper.getByRole('tab', { name: /Mastery/i }).click();
     await expect(
@@ -277,12 +308,27 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     expect(mockControlsBox!.x).toBeGreaterThan(mockTitleBox!.x + 250);
     expect(mockHeaderBox!.height).toBeLessThanOrEqual(135);
 
+    // Wave B: Verify 40-item Listening Endurance density (10 items/section), 90s/Item badge & Commonwealth Ear Guide
+    await expect(
+      page.getByRole('tab', { name: /Listening.*\/40/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: /Section 1 \(0\/10\)/i })
+    ).toBeVisible();
+    await expect(
+      page.getByText(/40 Items · 90s\/Item Target/i)
+    ).toBeVisible();
+    await page
+      .getByRole('button', { name: /Commonwealth Ear & UK Format Guide/i })
+      .click();
+    await expect(page.getByText(/MK42 8JP/i)).toBeVisible();
+
     // Switch to Section 2 and verify North-Up Floor Plan SVG canvas renders
     await page.getByRole('tab', { name: /Section 2/i }).click();
     const mapSvg = page.locator('svg.ielts-listening-map-svg');
     await expect(mapSvg).toBeVisible();
     await expect(
-      page.getByText(/North-Up Floor Plan/i)
+      page.getByText('North-Up Floor Plan', { exact: true })
     ).toBeVisible();
 
     // Pick a zone letter on Section 2 map labelling question & verify styled border

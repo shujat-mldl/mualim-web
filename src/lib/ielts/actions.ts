@@ -96,6 +96,8 @@ const speakingPromptResponseSchema = z.object({
   transcript: z.string().max(4500),
   durationSec: z.number().min(0).max(600),
   inputMode: z.enum(['voice', 'typed_quiet_lab']),
+  phonationRatio: z.number().min(0).max(1).optional(),
+  longPauseCount: z.number().int().min(0).max(500).optional(),
 });
 
 const submitSpeakingMasterySchema = z.object({

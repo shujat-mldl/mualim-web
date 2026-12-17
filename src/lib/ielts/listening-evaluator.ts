@@ -49,6 +49,160 @@ const CODE_PREFIX_ARCHETYPES = new Set([
 ]);
 
 /**
+ * Bidirectional official IELTS UK / US orthography equivalence table.
+ * Both British and American conventions are accepted verbatim on official
+ * IELTS Listening and Reading answer keys when word limits are obeyed.
+ */
+const COMMONWEALTH_SPELLING_PAIRS: readonly (readonly [string, string])[] = [
+  ['colour', 'color'],
+  ['colours', 'colors'],
+  ['coloured', 'colored'],
+  ['colouring', 'coloring'],
+  ['behaviour', 'behavior'],
+  ['behaviours', 'behaviors'],
+  ['behavioural', 'behavioral'],
+  ['labour', 'labor'],
+  ['labours', 'labors'],
+  ['labourer', 'laborer'],
+  ['labourers', 'laborers'],
+  ['neighbour', 'neighbor'],
+  ['neighbours', 'neighbors'],
+  ['neighbourhood', 'neighborhood'],
+  ['neighbourhoods', 'neighborhoods'],
+  ['favour', 'favor'],
+  ['favours', 'favors'],
+  ['favourable', 'favorable'],
+  ['honour', 'honor'],
+  ['humour', 'humor'],
+  ['odour', 'odor'],
+  ['odours', 'odors'],
+  ['vapour', 'vapor'],
+  ['vapours', 'vapors'],
+  ['harbour', 'harbor'],
+  ['harbours', 'harbors'],
+  ['centre', 'center'],
+  ['centres', 'centers'],
+  ['centred', 'centered'],
+  ['theatre', 'theater'],
+  ['theatres', 'theaters'],
+  ['metre', 'meter'],
+  ['metres', 'meters'],
+  ['kilometre', 'kilometer'],
+  ['kilometres', 'kilometers'],
+  ['litre', 'liter'],
+  ['litres', 'liters'],
+  ['fibre', 'fiber'],
+  ['fibres', 'fibers'],
+  ['defence', 'defense'],
+  ['offence', 'offense'],
+  ['pretence', 'pretense'],
+  ['licence', 'license'],
+  ['organise', 'organize'],
+  ['organises', 'organizes'],
+  ['organised', 'organized'],
+  ['organising', 'organizing'],
+  ['organisation', 'organization'],
+  ['organisations', 'organizations'],
+  ['realise', 'realize'],
+  ['realised', 'realized'],
+  ['recognise', 'recognize'],
+  ['recognised', 'recognized'],
+  ['analyse', 'analyze'],
+  ['analysed', 'analyzed'],
+  ['analysing', 'analyzing'],
+  ['prioritise', 'prioritize'],
+  ['prioritised', 'prioritized'],
+  ['urbanisation', 'urbanization'],
+  ['modernisation', 'modernization'],
+  ['decarbonisation', 'decarbonization'],
+  ['specialise', 'specialize'],
+  ['specialised', 'specialized'],
+  ['minimise', 'minimize'],
+  ['minimised', 'minimized'],
+  ['maximise', 'maximize'],
+  ['maximised', 'maximized'],
+  ['optimise', 'optimize'],
+  ['optimised', 'optimized'],
+  ['catalogue', 'catalog'],
+  ['catalogues', 'catalogs'],
+  ['dialogue', 'dialog'],
+  ['dialogues', 'dialogs'],
+  ['programme', 'program'],
+  ['programmes', 'programs'],
+  ['travelling', 'traveling'],
+  ['travelled', 'traveled'],
+  ['traveller', 'traveler'],
+  ['travellers', 'travelers'],
+  ['cancelled', 'canceled'],
+  ['cancelling', 'canceling'],
+  ['labelled', 'labeled'],
+  ['labelling', 'labeling'],
+  ['modelling', 'modeling'],
+  ['modelled', 'modeled'],
+  ['counsellor', 'counselor'],
+  ['counsellors', 'counselors'],
+  ['counselling', 'counseling'],
+  ['enrolment', 'enrollment'],
+  ['enrolments', 'enrollments'],
+  ['fulfil', 'fulfill'],
+  ['skilful', 'skillful'],
+  ['grey', 'gray'],
+  ['tyre', 'tire'],
+  ['tyres', 'tires'],
+  ['aluminium', 'aluminum'],
+  ['cheque', 'check'],
+  ['cheques', 'checks'],
+  ['jewellery', 'jewelry'],
+  ['artefact', 'artifact'],
+  ['artefacts', 'artifacts'],
+  ['plough', 'plow'],
+  ['sceptical', 'skeptical'],
+];
+
+const CANONICAL_COMMONWEALTH_TOKEN_MAP: ReadonlyMap<string, string> = (() => {
+  const map = new Map<string, string>();
+  for (const [uk, us] of COMMONWEALTH_SPELLING_PAIRS) {
+    map.set(uk, uk);
+    map.set(us, uk);
+  }
+  return map;
+})();
+
+function canonicalizeCommonwealthWord(token: string): string {
+  if (token.includes('-')) {
+    return token
+      .split('-')
+      .map((part) => CANONICAL_COMMONWEALTH_TOKEN_MAP.get(part) ?? part)
+      .join('-');
+  }
+  return CANONICAL_COMMONWEALTH_TOKEN_MAP.get(token) ?? token;
+}
+
+/**
+ * Returns true when two normalized IELTS Listening/Reading answers match
+ * identically after bidirectional UK/US Commonwealth orthography normalization
+ * (preserving word count, plural -s, and exact non-variant spelling).
+ */
+export function areEquivalentCommonwealthSpellings(
+  submittedNorm: string,
+  acceptedNorm: string
+): boolean {
+  if (!submittedNorm || !acceptedNorm) return false;
+  if (submittedNorm === acceptedNorm) return true;
+
+  const subTokens = submittedNorm.split(/\s+/).filter(Boolean);
+  const accTokens = acceptedNorm.split(/\s+/).filter(Boolean);
+  if (subTokens.length !== accTokens.length) return false;
+
+  for (let i = 0; i < subTokens.length; i += 1) {
+    const a = canonicalizeCommonwealthWord(subTokens[i]!);
+    const b = canonicalizeCommonwealthWord(accTokens[i]!);
+    if (a !== b) return false;
+  }
+  return true;
+}
+
+/**
  * Official IELTS Listening word-count rule:
  * trims whitespace and splits on whitespace so hyphenated compounds
  * (e.g., "check-in", "ground-floor") count as strictly 1 single word.
@@ -169,7 +323,11 @@ export function evaluateIeltsListeningQuestion(
     .map((ans) => normalizeListeningAnswer(ans))
     .filter((ans) => ans.length > 0);
 
-  let isCorrect = normalizedAcceptedList.includes(normalizedSubmitted);
+  let isCorrect =
+    normalizedAcceptedList.includes(normalizedSubmitted) ||
+    normalizedAcceptedList.some((acceptedNorm) =>
+      areEquivalentCommonwealthSpellings(normalizedSubmitted, acceptedNorm)
+    );
 
   if (!isCorrect && CODE_PREFIX_ARCHETYPES.has(question.archetype)) {
     const submittedCode = extractLeadingOptionLetter(normalizedSubmitted);

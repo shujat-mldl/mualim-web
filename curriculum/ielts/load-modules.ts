@@ -8,12 +8,14 @@ import {
 } from './blueprint.ts';
 import {
   findIeltsForbiddenTerms,
+  ieltsAuthoredEnduranceModuleFileSchema,
   ieltsAuthoredSkillModuleFileSchema,
   ieltsAuthoredThemeModuleFileSchema,
 } from './schema.ts';
 import type {
   CoreSpiralBridgeTarget,
   IeltsAdvisoryPrerequisiteConfig,
+  IeltsAuthoredEnduranceModuleFile,
   IeltsAuthoredLessonEntry,
   IeltsAuthoredSkillModuleFile,
   IeltsAuthoredThemeModuleFile,
@@ -38,6 +40,7 @@ export interface LoadedIeltsModulesResult {
   authoredSkillLessonCount: number;
   totalSkillLessonCount: number;
   authoredThemeDossierCount: number;
+  authoredEndurancePack: IeltsAuthoredEnduranceModuleFile | null;
 }
 
 function buildCoreBridgeLookup(): {
@@ -111,6 +114,7 @@ export function loadAndValidateAuthoredIeltsModules({
     'm5.json',
     'm6.json',
     'm7.json',
+    'm8.json',
   ]);
   if (existsSync(unitsDir)) {
     for (const entry of readdirSync(unitsDir)) {
@@ -126,10 +130,63 @@ export function loadAndValidateAuthoredIeltsModules({
   let totalSkillLessonCount = 0;
   let authoredSkillLessonCount = 0;
   let authoredThemeDossierCount = 0;
+  let authoredEndurancePack: IeltsAuthoredEnduranceModuleFile | null = null;
 
   for (const blueprintMod of IELTS_MODULES_BLUEPRINT) {
     if (blueprintMod.id === 'm8') {
       const sims = blueprintMod.mockSimulations ?? [];
+      const m8FilePath = resolve(unitsDir, 'm8.json');
+
+      if (existsSync(m8FilePath)) {
+        authoredFilesLoaded.push('curriculum/ielts/units/m8.json');
+        let rawJson: unknown;
+        try {
+          rawJson = JSON.parse(readFileSync(m8FilePath, 'utf8'));
+        } catch (parseErr) {
+          errors.push(
+            `Invalid JSON in curriculum/ielts/units/m8.json: ${
+              parseErr instanceof Error ? parseErr.message : String(parseErr)
+            }`
+          );
+          rawJson = null;
+        }
+
+        if (rawJson !== null) {
+          const forbidden = findIeltsForbiddenTerms(rawJson);
+          if (forbidden.length > 0) {
+            errors.push(
+              `Forbidden terms in curriculum/ielts/units/m8.json: ${forbidden.join(', ')}`
+            );
+          }
+
+          const parsed = ieltsAuthoredEnduranceModuleFileSchema.safeParse(rawJson);
+          if (!parsed.success) {
+            for (const issue of parsed.error.issues) {
+              errors.push(
+                `m8.json [${issue.path.join('.') || 'root'}]: ${issue.message}`
+              );
+            }
+          } else {
+            authoredEndurancePack = parsed.data;
+            for (const entry of [
+              ...parsed.data.listeningSections,
+              ...parsed.data.academicReadingPassages,
+              ...parsed.data.generalTrainingReadingPassages,
+            ]) {
+              for (const bridge of entry.spiralBridges) {
+                recordCoreBridge(
+                  `M8 endurance ${entry.id}`,
+                  bridge.coreUnitId,
+                  bridge.coreLessonId
+                );
+              }
+            }
+          }
+        }
+      } else if (strictAll) {
+        errors.push('Missing authored module file: curriculum/ielts/units/m8.json');
+      }
+
       compiledModules.push({
         id: blueprintMod.id,
         orderIndex: blueprintMod.orderIndex,
@@ -139,7 +196,7 @@ export function loadAndValidateAuthoredIeltsModules({
         track: blueprintMod.track,
         deliveryWave: blueprintMod.deliveryWave,
         mockSimulations: sims,
-        authoredLessonCount: 0,
+        authoredLessonCount: authoredEndurancePack ? sims.length : 0,
         totalSlotCount: sims.length,
       });
       continue;
@@ -420,5 +477,6 @@ export function loadAndValidateAuthoredIeltsModules({
     authoredSkillLessonCount,
     totalSkillLessonCount,
     authoredThemeDossierCount,
+    authoredEndurancePack,
   };
 }

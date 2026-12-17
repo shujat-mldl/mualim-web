@@ -9,10 +9,17 @@ export interface MicLevelFrame {
   bars: number[];
 }
 
+export interface AudioVadTelemetry {
+  phonationRatio: number;
+  longPauseCount: number;
+  sampledFrames: number;
+}
+
 export interface RecordedAudioResult {
   blob: Blob;
   mimeType: string;
   durationSec: number;
+  vadTelemetry?: AudioVadTelemetry;
 }
 
 export interface MicLevelMonitor {
@@ -42,6 +49,61 @@ const TARGET_AUDIO_BITS_PER_SECOND = 24_000;
 const SEGMENT_COUNT = 16;
 const FRAME_INTERVAL_MS = 55; // ~18fps, gentle on shared school-lab CPUs
 const ACTIVE_MEDIA_PING_INTERVAL_MS = 5_000;
+const LONG_PAUSE_FRAME_THRESHOLD = 12; // 12 * 55ms = 660ms (> 650ms hesitation)
+
+function computeAudioVadTelemetry(
+  frameVolumes: readonly number[]
+): AudioVadTelemetry | undefined {
+  const sampledFrames = frameVolumes.length;
+  if (sampledFrames < 10) {
+    return undefined;
+  }
+
+  const calibrationSlice = frameVolumes.slice(0, 6).sort((a, b) => a - b);
+  const noiseFloor = calibrationSlice[1] ?? calibrationSlice[0] ?? 0;
+  const speechThreshold = Math.min(0.28, Math.max(0.085, noiseFloor + 0.055));
+
+  let firstVoicedIdx = -1;
+  let lastVoicedIdx = -1;
+  for (let i = 0; i < sampledFrames; i += 1) {
+    if ((frameVolumes[i] ?? 0) >= speechThreshold) {
+      if (firstVoicedIdx === -1) firstVoicedIdx = i;
+      lastVoicedIdx = i;
+    }
+  }
+
+  if (firstVoicedIdx === -1 || lastVoicedIdx < firstVoicedIdx) {
+    return {
+      phonationRatio: 0,
+      longPauseCount: Math.floor(sampledFrames / LONG_PAUSE_FRAME_THRESHOLD),
+      sampledFrames,
+    };
+  }
+
+  let voicedCount = 0;
+  let longPauseCount = 0;
+  let currentUnvoicedRun = 0;
+  const activeSpan = lastVoicedIdx - firstVoicedIdx + 1;
+
+  for (let i = firstVoicedIdx; i <= lastVoicedIdx; i += 1) {
+    if ((frameVolumes[i] ?? 0) >= speechThreshold) {
+      voicedCount += 1;
+      if (currentUnvoicedRun >= LONG_PAUSE_FRAME_THRESHOLD) {
+        longPauseCount += 1;
+      }
+      currentUnvoicedRun = 0;
+    } else {
+      currentUnvoicedRun += 1;
+    }
+  }
+
+  const phonationRatio = Number((voicedCount / activeSpan).toFixed(3));
+  return {
+    phonationRatio,
+    longPauseCount,
+    sampledFrames,
+  };
+}
 
 type WindowWithWebkitAudio = Window & {
   webkitAudioContext?: typeof AudioContext;
@@ -238,6 +300,7 @@ export function createAudioRecorder(): AudioRecorderController {
   let mediaStream: MediaStream | null = null;
   let levelMonitor: MicLevelMonitor | null = null;
   let chunks: Blob[] = [];
+  let vadFrameVolumes: number[] = [];
   let startedAtMs = 0;
   let activeMimeType = '';
   let lastRecording: RecordedAudioResult | null = null;
@@ -321,6 +384,7 @@ export function createAudioRecorder(): AudioRecorderController {
 
         mediaRecorder = recorder;
         chunks = [];
+        vadFrameVolumes = [];
         startedAtMs = Date.now();
         recording = true;
 
@@ -332,16 +396,18 @@ export function createAudioRecorder(): AudioRecorderController {
         };
 
         recorder.onerror = () => {
+          vadFrameVolumes = [];
           cleanupResources();
         };
 
-        if (options?.onLevels) {
-          const onLevels = options.onLevels;
-          levelMonitor = createMicLevelMonitor(stream, (frame) => {
-            emitThrottledMediaPing();
+        const onLevels = options?.onLevels;
+        levelMonitor = createMicLevelMonitor(stream, (frame) => {
+          vadFrameVolumes.push(frame.volume);
+          emitThrottledMediaPing();
+          if (onLevels) {
             onLevels(frame);
-          });
-        }
+          }
+        });
 
         recorder.start(250);
         lastMediaPingMs = Date.now();
@@ -367,13 +433,16 @@ export function createAudioRecorder(): AudioRecorderController {
           const resolvedMime =
             recorder.mimeType || activeMimeType || 'audio/webm';
           const blob = new Blob(chunks, { type: resolvedMime });
+          const vadTelemetry = computeAudioVadTelemetry(vadFrameVolumes);
           const result: RecordedAudioResult = {
             blob,
             mimeType: resolvedMime,
             durationSec,
+            ...(vadTelemetry ? { vadTelemetry } : {}),
           };
           lastRecording = result;
           chunks = [];
+          vadFrameVolumes = [];
           cleanupResources();
           resolve(result);
         };
@@ -402,6 +471,7 @@ export function createAudioRecorder(): AudioRecorderController {
     cancel() {
       const recorder = mediaRecorder;
       chunks = [];
+      vadFrameVolumes = [];
 
       if (recorder && recorder.state !== 'inactive') {
         recorder.ondataavailable = null;

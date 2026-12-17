@@ -1,4 +1,5 @@
 import type { IeltsReadingQuestion, IeltsTrack } from '../../types/ielts.ts';
+import { areEquivalentCommonwealthSpellings } from './listening-evaluator.ts';
 
 /**
  * Pure, zero-corpus, client-safe IELTS Reading evaluator, hyphen-aware word-limit
@@ -123,7 +124,12 @@ export function isNearMissSpelling(
     .map((entry) => normalizeIeltsReadingAnswer(entry))
     .filter((entry) => entry.length > 0);
 
-  if (normalizedAccepted.includes(normCandidate)) {
+  if (
+    normalizedAccepted.includes(normCandidate) ||
+    normalizedAccepted.some((target) =>
+      areEquivalentCommonwealthSpellings(normCandidate, target)
+    )
+  ) {
     return false;
   }
 
@@ -275,9 +281,13 @@ export function evaluateIeltsReadingQuestion(
   const isCorrect =
     question.archetype === 'multiple_choice_multi'
       ? matchesMultiChoice(rawAnswer, question.acceptedAnswers)
-      : question.acceptedAnswers.some(
-          (accepted) => normalizeIeltsReadingAnswer(accepted) === normalized
-        );
+      : question.acceptedAnswers.some((accepted) => {
+          const acceptedNorm = normalizeIeltsReadingAnswer(accepted);
+          return (
+            acceptedNorm === normalized ||
+            areEquivalentCommonwealthSpellings(normalized, acceptedNorm)
+          );
+        });
 
   if (isCorrect) {
     return {

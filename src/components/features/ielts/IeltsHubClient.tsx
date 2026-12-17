@@ -36,6 +36,7 @@ import {
   IELTS_TARGET_BAND_OPTIONS,
   normalizeIeltsCompletedStages,
 } from '@/lib/ielts/band-math';
+import { scanIeltsWritingDraft } from '@/lib/ielts/writing-evaluator';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
@@ -189,8 +190,11 @@ export function IeltsHubClient({
   );
   const [activeDossierId, setActiveDossierId] = useState<string | null>(null);
   const [dossierTab, setDossierTab] = useState<
-    'collocations' | 'debates' | 'speaking'
+    'collocations' | 'debates' | 'speaking' | 'forge'
   >('collocations');
+  const [forgeDebateIndex, setForgeDebateIndex] = useState<number>(0);
+  const [forgeDraft, setForgeDraft] = useState<string>('');
+  const [forgeVerified, setForgeVerified] = useState<boolean>(false);
   const [isSavingPref, startSavingPref] = useTransition();
 
   useEffect(() => {
@@ -200,6 +204,10 @@ export function IeltsHubClient({
     const unsubLabSignOut = subscribeLabSignOut(() => {
       stopSpeechPlayback();
       setActiveDossierId(null);
+      setDossierTab('collocations');
+      setForgeDebateIndex(0);
+      setForgeDraft('');
+      setForgeVerified(false);
     });
     return () => {
       unsubUrdu();
@@ -214,6 +222,9 @@ export function IeltsHubClient({
       if (event.key === 'Escape') {
         stopSpeechPlayback();
         setActiveDossierId(null);
+        setForgeDebateIndex(0);
+        setForgeDraft('');
+        setForgeVerified(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -250,13 +261,100 @@ export function IeltsHubClient({
   const openDossierModal = (dossierId: string) => {
     stopSpeechPlayback();
     setDossierTab('collocations');
+    setForgeDebateIndex(0);
+    setForgeDraft('');
+    setForgeVerified(false);
     setActiveDossierId(dossierId);
   };
 
   const closeDossierModal = () => {
     stopSpeechPlayback();
     setActiveDossierId(null);
+    setForgeDebateIndex(0);
+    setForgeDraft('');
+    setForgeVerified(false);
   };
+
+  const forgeEvaluation = useMemo(() => {
+    if (!activeDossier) return null;
+    const activePair =
+      activeDossier.content.thesisDebatePairs[forgeDebateIndex] ??
+      activeDossier.content.thesisDebatePairs[0];
+    if (!activePair) return null;
+
+    const scan = scanIeltsWritingDraft({
+      kind: 'writing_task2',
+      genre: 'discussion_both_views',
+      promptText: activePair.debateQuestion,
+      draftText: forgeDraft,
+      minWords: 250,
+    });
+
+    const lowerDraft = forgeDraft.toLowerCase();
+    const matchedCollocations = activeDossier.content.collocationClusters
+      .filter((cluster) => lowerDraft.includes(cluster.phrase.toLowerCase()))
+      .map((cluster) => cluster.phrase);
+
+    const hasConcessiveSubordinator =
+      /\b(although|even though|though|while|whereas|despite|granted that)\b/i.test(
+        forgeDraft
+      );
+
+    const checks = [
+      {
+        id: 'word_count',
+        label: 'Length: 60–110+ words',
+        passed: scan.rawWordCount >= 60,
+        detail: `${scan.rawWordCount} words drafted (target 60–110 words).`,
+      },
+      {
+        id: 'collocations',
+        label: 'Dossier Collocations (>= 2)',
+        passed: matchedCollocations.length >= 2,
+        detail:
+          matchedCollocations.length >= 2
+            ? `Deployed ${matchedCollocations.length} glowing collocations.`
+            : `Detected ${matchedCollocations.length}/2 required dossier collocations.`,
+      },
+      {
+        id: 'concession',
+        label: 'Concessive Subordinator (>= 1)',
+        passed: hasConcessiveSubordinator,
+        detail: hasConcessiveSubordinator
+          ? 'Concessive framing clause detected ("although / while / whereas / despite").'
+          : 'Add a concessive subordinator (e.g., "Although...", "While...", "Whereas...") to concede then refute.',
+      },
+      {
+        id: 'mechanical_linkers',
+        label: 'Zero Mechanical Linkers',
+        passed: scan.detectedMechanicalLinkers.length === 0,
+        detail:
+          scan.detectedMechanicalLinkers.length === 0
+            ? 'No formulaic sentence starters detected.'
+            : `Remove mechanical linker(s): ${scan.detectedMechanicalLinkers.join(', ')}.`,
+      },
+      {
+        id: 'contrastive_slips',
+        label: 'Zero Contrastive Grammar Calques',
+        passed: scan.contrastiveSlips.length === 0,
+        detail:
+          scan.contrastiveSlips.length === 0
+            ? 'Clean clause subordinators and verb-preposition valency.'
+            : scan.contrastiveSlips
+                .slice(0, 2)
+                .map((s) => `"${s.matchedText}" -> ${s.fixHint}`)
+                .join(' '),
+      },
+    ];
+
+    return {
+      activePair,
+      scan,
+      matchedCollocations,
+      checks,
+      allPassed: checks.every((c) => c.passed),
+    };
+  }, [activeDossier, forgeDebateIndex, forgeDraft]);
 
   const readiness = useMemo(
     () =>
@@ -1123,6 +1221,9 @@ export function IeltsHubClient({
                                     {p.replace(/_/g, ' ')}
                                   </span>
                                 ))}
+                                <span className="badge badge-gold mono">
+                                  40 Listening Qs · 40 Reading Qs · 90s/Item Pace
+                                </span>
                               </div>
 
                               <div className="ielts-mock-card-status-row">
@@ -1197,6 +1298,12 @@ export function IeltsHubClient({
                                     {p.replace(/_/g, ' ')}
                                   </span>
                                 ))}
+                                {sim.id === 'ielts-m8-s4' ||
+                                sim.id === 'ielts-m8-s5' ? (
+                                  <span className="badge badge-gold mono">
+                                    40 Qs · Official Endurance
+                                  </span>
+                                ) : null}
                               </div>
 
                               <div className="ielts-mock-card-status-row">
@@ -1351,6 +1458,18 @@ export function IeltsHubClient({
               >
                 Speaking Part 3 Prompts (
                 {activeDossier.content.speakingPart3PracticePrompts.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={dossierTab === 'forge'}
+                className={`ielts-dossier-tab-btn ${dossierTab === 'forge' ? 'active' : ''}`}
+                onClick={() => {
+                  stopSpeechPlayback();
+                  setDossierTab('forge');
+                }}
+              >
+                Active Synthesis Forge
               </button>
             </div>
 
@@ -1525,6 +1644,240 @@ export function IeltsHubClient({
                       );
                     }
                   )}
+                </div>
+              ) : null}
+
+              {dossierTab === 'forge' && forgeEvaluation ? (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '14px',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '6px',
+                      }}
+                    >
+                      {activeDossier.content.thesisDebatePairs.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          className={`btn btn-sm ${forgeDebateIndex === idx ? 'btn-primary' : 'btn-secondary'}`}
+                          onClick={() => {
+                            setForgeDebateIndex(idx);
+                            setForgeVerified(false);
+                          }}
+                        >
+                          Debate {idx + 1}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="badge badge-gold mono">
+                      {forgeEvaluation.scan.rawWordCount} words ·{' '}
+                      {forgeEvaluation.matchedCollocations.length}/2+ collocations
+                    </span>
+                  </div>
+
+                  <div className="ielts-debate-card">
+                    <div className="ielts-debate-card-head">
+                      <span className="badge badge-emerald">
+                        Concession–Refutation Prompt
+                      </span>
+                      <h3 className="ielts-debate-question">
+                        {forgeEvaluation.activePair.debateQuestion}
+                      </h3>
+                    </div>
+                    <div className="ielts-debate-pair-grid">
+                      <div className="ielts-debate-side is-prop">
+                        <span className="ielts-debate-side-label">
+                          Thesis to Concede / Qualify
+                        </span>
+                        <p className="ielts-debate-thesis">
+                          {forgeEvaluation.activePair.propositionThesis}
+                        </p>
+                      </div>
+                      <div className="ielts-debate-side is-counter">
+                        <span className="ielts-debate-side-label">
+                          Counter-Angle to Refute / Balance
+                        </span>
+                        <p className="ielts-debate-thesis">
+                          {forgeEvaluation.activePair.counterThesis}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span
+                      className="ielts-spiral-label"
+                      style={{ marginBottom: '6px', display: 'block' }}
+                    >
+                      Tap to insert or type at least 2 Band 7.5+ dossier
+                      collocations (glows emerald when detected):
+                    </span>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '6px',
+                      }}
+                    >
+                      {activeDossier.content.collocationClusters.map(
+                        (cluster, cIdx) => {
+                          const isUsed =
+                            forgeEvaluation.matchedCollocations.includes(
+                              cluster.phrase
+                            );
+                          return (
+                            <button
+                              key={cIdx}
+                              type="button"
+                              onClick={() => {
+                                setForgeDraft((prev) => {
+                                  const sep =
+                                    prev.trim().length > 0 &&
+                                    !prev.endsWith(' ')
+                                      ? ' '
+                                      : '';
+                                  return `${prev}${sep}${cluster.phrase} `;
+                                });
+                                setForgeVerified(false);
+                              }}
+                              className={`badge ${isUsed ? 'badge-emerald' : 'badge-neutral'}`}
+                              style={{
+                                cursor: 'pointer',
+                                padding: '5px 10px',
+                                border: isUsed
+                                  ? '1px solid #0D6930'
+                                  : '1px solid rgba(15, 36, 25, 0.2)',
+                              }}
+                            >
+                              {isUsed ? '✓ ' : '+ '}
+                              {cluster.phrase}
+                            </button>
+                          );
+                        }
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <textarea
+                      value={forgeDraft}
+                      onChange={(e) => {
+                        setForgeDraft(e.target.value);
+                        setForgeVerified(false);
+                      }}
+                      rows={5}
+                      aria-label="Concession-refutation synthesis draft"
+                      placeholder="Draft a 60–110 word concession–refutation synthesis starting with 'Although...' or 'While...', weaving in at least 2 glowing dossier collocations without mechanical linkers or double conjunctions..."
+                      style={{
+                        width: '100%',
+                        padding: '12px 14px',
+                        borderRadius: '12px',
+                        border: '1px solid rgba(15, 36, 25, 0.22)',
+                        fontSize: '0.94rem',
+                        lineHeight: 1.6,
+                        background: '#FFFFFF',
+                        color: '#0F2419',
+                      }}
+                    />
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      gap: '10px',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => setForgeVerified(true)}
+                    >
+                      <Sparkles size={14} aria-hidden="true" />
+                      <span>Verify Band 8.0 Synthesis</span>
+                    </button>
+                    {forgeDraft.trim().length > 0 ? (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => {
+                          setForgeDraft('');
+                          setForgeVerified(false);
+                        }}
+                      >
+                        <span>Clear Draft</span>
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {forgeVerified ? (
+                    <div
+                      role="status"
+                      style={{
+                        padding: '14px',
+                        borderRadius: '12px',
+                        border: forgeEvaluation.allPassed
+                          ? '1.5px solid #0D6930'
+                          : '1.5px solid #D97706',
+                        background: forgeEvaluation.allPassed
+                          ? 'rgba(13, 105, 48, 0.06)'
+                          : '#FFFBEB',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px',
+                      }}
+                    >
+                      <strong>
+                        {forgeEvaluation.allPassed
+                          ? 'Band 8.0 Concession–Refutation Synthesis Verified!'
+                          : 'Synthesis Rubric Check — Refine Flagged Criteria Below:'}
+                      </strong>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: '18px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px',
+                          fontSize: '0.88rem',
+                        }}
+                      >
+                        {forgeEvaluation.checks.map((chk) => (
+                          <li key={chk.id}>
+                            <strong>
+                              {chk.passed ? '✓ ' : '⚠ '}
+                              {chk.label}:
+                            </strong>{' '}
+                            {chk.detail}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="ielts-debate-synthesis">
+                        <strong>
+                          Band 8.0 Model Comparison Synthesis:
+                        </strong>{' '}
+                        {forgeEvaluation.activePair.balancedBand8Synthesis}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
