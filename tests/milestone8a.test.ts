@@ -56,27 +56,55 @@ describe('Milestone 8A — Step 1 Warm-Up & Step 2 Concept Mastery Gates', () =>
     assert.equal(passingNoSlip.checks.length, 2);
   });
 
-  it('evaluateConceptMastery requires >=2 listens + review, with accessible no-speakers fallback', () => {
-    const oneListen = evaluateConceptMastery({
-      listenedCount: 1,
-      reviewedRulesAndTraps: false,
+  it('evaluateConceptMastery enforces 100% tab completion, with honest no-speakers fallback requiring all slips solved + all tabs visited', () => {
+    const partialTabs = evaluateConceptMastery({
+      completedTabsCount: 2,
+      totalTabsCount: 4,
+      visitedTabsCount: 4,
+      completedSlipsCount: 1,
+      totalSlipsCount: 2,
     });
-    assert.equal(oneListen.passed, false);
-    assert.ok(oneListen.coachingHint);
+    assert.equal(partialTabs.passed, false);
+    assert.ok(partialTabs.coachingHint);
 
-    const twoListens = evaluateConceptMastery({
+    const fullTabs = evaluateConceptMastery({
+      completedTabsCount: 4,
+      totalTabsCount: 4,
+      visitedTabsCount: 4,
+      completedSlipsCount: 2,
+      totalSlipsCount: 2,
+    });
+    assert.equal(fullTabs.passed, true);
+    assert.equal(fullTabs.coachingHint, null);
+
+    const fallbackUnsolvedSlips = evaluateConceptMastery({
+      completedTabsCount: 0,
+      totalTabsCount: 4,
+      visitedTabsCount: 4,
+      completedSlipsCount: 1,
+      totalSlipsCount: 2,
+      noSpeakersFallback: true,
+    });
+    assert.equal(fallbackUnsolvedSlips.passed, false);
+    assert.ok(fallbackUnsolvedSlips.coachingHint);
+
+    const fallbackAllSolvedAndVisited = evaluateConceptMastery({
+      completedTabsCount: 1,
+      totalTabsCount: 4,
+      visitedTabsCount: 4,
+      completedSlipsCount: 2,
+      totalSlipsCount: 2,
+      noSpeakersFallback: true,
+    });
+    assert.equal(fallbackAllSolvedAndVisited.passed, true);
+    assert.equal(fallbackAllSolvedAndVisited.coachingHint, null);
+
+    // Backward-compatible legacy fallback when totalTabsCount is omitted
+    const legacyTwoListens = evaluateConceptMastery({
       listenedCount: 2,
       reviewedRulesAndTraps: true,
     });
-    assert.equal(twoListens.passed, true);
-    assert.equal(twoListens.coachingHint, null);
-
-    const fallback = evaluateConceptMastery({
-      listenedCount: 0,
-      reviewedRulesAndTraps: false,
-      noSpeakersFallback: true,
-    });
-    assert.equal(fallback.passed, true);
+    assert.equal(legacyTwoListens.passed, true);
   });
 });
 

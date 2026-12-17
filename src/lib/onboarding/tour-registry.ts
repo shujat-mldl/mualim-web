@@ -909,16 +909,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 's2-beats',
         eyebrow: 'Phonology-First 4-Tab Flow',
         title: '4 Phonology-First Concept Tabs (Words -> Sentences -> Dialogue)',
-        body: 'Step 2 builds your speaking confidence from small to big: warm up on stressed words and linking chunks first, then step into full model sentences, slip fixes, and a multi-turn dialogue.',
+        body: 'Step 2 builds your speaking confidence from small to big: each tab turns green ✓ only when 100% of the tasks inside it are completed across stressed words, model sentences, slip fixes, and dialogue turns.',
         highlights: [
-          '1. Stress & Pronunciation -> 2. Rule & Model Voices: master key sounds first before repeating full sentences',
-          '3. Common Speaking Slips: rewrite awkward sentences in full for instant inline verification or no-spoiler coaching clues',
-          '4. Karaoke Dialogue: hear both speakers back-to-back and repeat any dialogue turn with feedback',
+          '1. Stress & Pronunciation -> 2. Rule & Model Voices: verify every stressed word, linking chunk, rule example, and model sentence to turn each tab green ✓',
+          '3. Common Speaking Slips: rewrite every awkward sentence in full (100% solved) for instant inline verification or no-spoiler coaching clues',
+          '4. Karaoke Dialogue: hear both speakers back-to-back and repeat every dialogue turn to complete the tab',
         ],
         urduBody:
-          'دوسرا مرحلہ آواز سے جملے کی ترتیب میں چلتا ہے: پہلے 1. Stress & Pronunciation، پھر 2. Rule & Model Voices، پھر 3. Common Speaking Slips اور آخر میں 4. Karaoke Dialogue۔',
+          'دوسرا مرحلہ آواز سے جملے کی ترتیب میں چلتا ہے اور ہر ٹیب صرف اس وقت سبز ✓ ہوتا ہے جب اس کی 100 فیصد مشقیں مکمل ہوں: 1. Stress & Pronunciation، 2. Rule & Model Voices، 3. Common Speaking Slips اور 4. Karaoke Dialogue۔',
         tryItHint:
-          'Start on Tab 1 (1. Stress & Pronunciation), then switch to Tab 2 (2. Rule & Model Voices) to repeat full sentences.',
+          'Complete 100% of the items in Tab 1 (1. Stress & Pronunciation), then move through Tabs 2, 3, and 4 until every tab shows a green ✓.',
         targetSelector: '[data-tour="step2-beat-tabs"]',
         fallbackSelector: '[data-tour="step2-stress-spotlight"]',
       },
@@ -1985,7 +1985,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Move Smoothly Across Overview, ELI5, Core Noticing, Mastery & Recall',
         body: 'Every IELTS lesson follows five clear cognitive stages: understand the rule, build intuition, pinpoint traps in Stage 3 Clause-Tap Noticing & Band 7.0 Plateau Ladders, practice in Mastery, and prove recall.',
         highlights: [
-          'Stage 3 Clause-Tap Noticing & 3-Tier Ladder: diagnose the Band 6.0 ceiling breach first, then compare Band 6.0 -> Band 7.0 Plateau -> Band 8.0+ specimens',
+          'Stage 3 Clause-Tap Noticing & Band-8 Micro-Check: complete BOTH tasks (pinpoint the ceiling-breaching clause AND pass the Band-8 Micro-Check) to turn the Core tab green ✓',
           'Closed-Book Lock: tabs 1–4 lock automatically only while the Stage 5 retrieval timer is running',
         ],
         urduBody:

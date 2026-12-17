@@ -324,7 +324,7 @@ export function LessonWorkspaceClient({
         });
       } else if (!conceptMastered) {
         showToast(
-          'Previewing Step 3 — listen to 2 model examples (or confirm read-aloud) to master Step 2.',
+          'Previewing Step 3 — complete 100% of tasks across all Step 2 lesson tabs (or confirm no-speakers read-aloud after fixing all slips) to master Step 2.',
           'warn'
         );
       }

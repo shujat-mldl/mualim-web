@@ -141,10 +141,15 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await stepper.getByRole('tab', { name: /ELI5/i }).click();
     await expect(page.locator('[data-tour="ielts-eli5-card"]')).toBeVisible();
 
-    await stepper.getByRole('tab', { name: /Core/i }).click();
+    const coreTabBefore = stepper.getByRole('tab', { name: /Core/i });
+    await coreTabBefore.click();
     await expect(
       page.getByText(/Stage 3 of 5 · Core Concept/i)
     ).toBeVisible();
+    await expect(coreTabBefore).not.toContainText('✓');
+    await expect(
+      page.getByRole('button', { name: /Continue to Stage 4: Mastery/i })
+    ).toBeDisabled();
     await expect(page.locator('.ielts-contrast-grid')).toBeVisible();
     await expect(
       page.locator('[data-tour="ielts-clause-noticing"]')
@@ -156,6 +161,22 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await expect(
       page.locator('.ielts-contrast-grid').getByText(/Band 7\.0 Plateau/i).first()
     ).toBeVisible();
+    // Only 1 of 2 Stage 3 tasks done -> Core tab must STILL not show ✓
+    await expect(coreTabBefore).not.toContainText('✓');
+    await expect(
+      page.getByRole('button', { name: /Continue to Stage 4: Mastery/i })
+    ).toBeDisabled();
+
+    // Complete Task 2 (Band-8 Micro-Check) -> 2/2 (100%) turns Core tab green ✓
+    await page
+      .locator('.ielts-microcheck-options button.ielts-choice-card')
+      .first()
+      .click();
+    await expect(page.getByText(/Band 8\.0 Precision Verified!/i)).toBeVisible();
+    await expect(coreTabBefore).toContainText('✓');
+    await expect(
+      page.getByRole('button', { name: /Continue to Stage 4: Mastery/i })
+    ).toBeEnabled();
 
     await stepper.getByRole('tab', { name: /Mastery/i }).click();
     await expect(

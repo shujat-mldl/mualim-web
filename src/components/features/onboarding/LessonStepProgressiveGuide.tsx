@@ -143,10 +143,10 @@ function buildLessonSubBeat(props: {
     }
     return {
       badge: 'STEP 2 OF 5 · PHONOLOGY-FIRST CONCEPT & 4 TABS',
-      title: 'How to Master Step 2: Warm Up on Sounds, Then Repeat 2 Model Examples',
-      body: 'Start on Tab 1 (1. Stress & Pronunciation) to hear and say stressed words & linking phrases, then open Tab 2 (2. Rule & Model Voices) to listen & repeat at least 2 model examples — or explore 3. Common Speaking Slips and 4. Karaoke Dialogue.',
+      title: 'How to Master Step 2: Complete 100% of Tasks Across All 4 Tabs',
+      body: 'Each tab turns green ✓ only when 100% of the tasks inside it are completed: finish 1. Stress & Pronunciation, 2. Rule & Model Voices, 3. Common Speaking Slips, and 4. Karaoke Dialogue (or fix all slips, open every tab to read aloud, and check the no-speakers box).',
       urduBody:
-        'پہلے Tab 1 (1. Stress & Pronunciation) میں اہم الفاظ اور جڑے ہوئے حصے سن کر بولیں، پھر Tab 2 (2. Rule & Model Voices) میں کم از کم 2 ماڈل مثالیں سنیں اور دہرائیں — یا Tab 3 اور Tab 4 میں مزید مشق کریں۔',
+        'ہر ٹیب صرف اس وقت سبز ✓ ہوگا جب اس کے اندر 100 فیصد مشقیں مکمل ہو جائیں: 1. Stress & Pronunciation، 2. Rule & Model Voices، 3. Common Speaking Slips اور 4. Karaoke Dialogue مکمل کریں (یا اسپیکر نہ ہونے کی صورت میں تمام سلپس درست کر کے ہر ٹیب بلند آواز سے پڑھیں)۔',
       isMastered: false,
     };
   }

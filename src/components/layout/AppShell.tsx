@@ -16,6 +16,7 @@ import {
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
 import {
+  dispatchCloseContextualGuide,
   dispatchOpenContextualGuide,
   dispatchUrduSupportUpdate,
   subscribeFluencyXpUpdate,
@@ -52,6 +53,7 @@ export function AppShell({ student, children }: AppShellProps) {
   } | null>(null);
   const [urduSupport, setUrduSupport] = useState<boolean>(student.urduSupport);
   const [urduUpdating, setUrduUpdating] = useState(false);
+  const [isGuideActive, setIsGuideActive] = useState(false);
 
   const displayedFluencyXp =
     xpOverride && xpOverride.baseXp === student.fluencyXp
@@ -243,7 +245,14 @@ export function AppShell({ student, children }: AppShellProps) {
           urduSupport={urduSupport}
           urduUpdating={urduUpdating}
           onToggleUrduSupport={() => void handleToggleUrduSupport()}
-          onOpenGuide={() => dispatchOpenContextualGuide({ restart: true })}
+          isGuideActive={isGuideActive}
+          onOpenGuide={() => {
+            if (isGuideActive) {
+              dispatchCloseContextualGuide();
+            } else {
+              dispatchOpenContextualGuide({ restart: true });
+            }
+          }}
           sharedLabMode={sharedLabMode}
           onOpenLabInfo={() => setLabInfoOpen(true)}
           onSignOut={handleSignOut}
@@ -266,6 +275,7 @@ export function AppShell({ student, children }: AppShellProps) {
         student={student}
         urduSupport={urduSupport}
         liveFluencyXp={displayedFluencyXp}
+        onOpenChange={setIsGuideActive}
       />
     </div>
   );

@@ -23,6 +23,7 @@ import {
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
+  subscribeCloseContextualGuide,
   subscribeLabSignOut,
   subscribeOpenContextualGuide,
 } from '@/lib/events/student-events';
@@ -62,6 +63,7 @@ interface ContextualTourOverlayProps {
   student: StudentShellProfile;
   urduSupport: boolean;
   liveFluencyXp: number;
+  onOpenChange?: (isOpen: boolean) => void;
 }
 
 type DockPlacement = 'bottom-right' | 'bottom-left' | 'top-right';
@@ -268,6 +270,7 @@ export function ContextualTourOverlay({
   student,
   urduSupport,
   liveFluencyXp,
+  onOpenChange,
 }: ContextualTourOverlayProps) {
   const isHydrated = useSyncExternalStore(
     subscribeHydration,
@@ -386,6 +389,20 @@ export function ContextualTourOverlay({
       ? `${currentRouteKey}:${currentStep.id}`
       : null;
 
+  const isEffectivelyOpen = Boolean(
+    isOpen && tour && currentStep && currentStepKey
+  );
+
+  useEffect(() => {
+    onOpenChange?.(isEffectivelyOpen);
+  }, [isEffectivelyOpen, onOpenChange]);
+
+  useEffect(() => {
+    return () => {
+      onOpenChange?.(false);
+    };
+  }, [onOpenChange]);
+
   // Clear all session-only onboarding state on sign-out so zero-progress learners
   // always receive contextual onboarding again on every subsequent sign-in.
   useEffect(() => {
@@ -442,6 +459,13 @@ export function ContextualTourOverlay({
       stepIndex: 0,
     });
   }, [currentRouteKey, student.id]);
+
+  // Listen for explicit "Guide" button toggle-to-close while the tour is active
+  useEffect(() => {
+    return subscribeCloseContextualGuide(() => {
+      handleDismiss();
+    });
+  }, [handleDismiss]);
 
   const handleStepTo = useCallback(
     (nextIdx: number) => {

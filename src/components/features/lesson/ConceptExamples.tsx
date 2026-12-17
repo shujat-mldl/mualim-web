@@ -109,10 +109,66 @@ export function ConceptExamples({
     hasStressContent ? 'stress' : 'models'
   );
   const [visitedBeats, setVisitedBeats] = useState<Record<string, boolean>>(
-    () => ({
-      [hasStressContent ? 'stress' : 'models']: true,
-    })
+    () => {
+      if (initialMastered) {
+        return {
+          stress: true,
+          models: true,
+          slips: true,
+          dialogue: true,
+        };
+      }
+      return {
+        [hasStressContent ? 'stress' : 'models']: true,
+      };
+    }
   );
+  const [verifiedStressMap, setVerifiedStressMap] = useState<
+    Record<string, boolean>
+  >(() => {
+    if (!initialMastered) return {};
+    const seeded: Record<string, boolean> = {};
+    (content.pronunciationFocus ?? []).forEach((_, idx) => {
+      seeded[`word:${idx}`] = true;
+    });
+    (content.connectedSpeech ?? []).forEach((_, idx) => {
+      seeded[`chunk:${idx}`] = true;
+    });
+    return seeded;
+  });
+  const [verifiedModelsMap, setVerifiedModelsMap] = useState<
+    Record<string, boolean>
+  >(() => {
+    if (!initialMastered) return {};
+    const seeded: Record<string, boolean> = { goodExample: true };
+    (content.keyRules ?? []).forEach((_, idx) => {
+      seeded[`rule:${idx}`] = true;
+    });
+    content.examples.forEach((_, idx) => {
+      seeded[`example:${idx}`] = true;
+    });
+    return seeded;
+  });
+  const [solvedSlipsMap, setSolvedSlipsMap] = useState<Record<string, boolean>>(
+    () => {
+      if (!initialMastered) return {};
+      const seeded: Record<string, boolean> = {};
+      (content.l1Traps ?? []).forEach((_, idx) => {
+        seeded[`slip:${idx}`] = true;
+      });
+      return seeded;
+    }
+  );
+  const [verifiedDialogueMap, setVerifiedDialogueMap] = useState<
+    Record<string, boolean>
+  >(() => {
+    if (!initialMastered) return {};
+    const seeded: Record<string, boolean> = {};
+    (content.modelDialogue ?? []).forEach((_, idx) => {
+      seeded[`turn:${idx}`] = true;
+    });
+    return seeded;
+  });
   const [activeRuleIndex, setActiveRuleIndex] = useState(0);
   const [listenedExamples, setListenedExamples] = useState<
     Record<number, boolean>
@@ -184,25 +240,87 @@ export function ConceptExamples({
     );
   }
 
-  const exploredBeatsCount = availableBeats.filter(
+  const stressTotal =
+    (content.pronunciationFocus?.length ?? 0) +
+    (content.connectedSpeech?.length ?? 0);
+  const stressDone =
+    (content.pronunciationFocus ?? []).filter((_, idx) =>
+      Boolean(verifiedStressMap[`word:${idx}`])
+    ).length +
+    (content.connectedSpeech ?? []).filter((_, idx) =>
+      Boolean(verifiedStressMap[`chunk:${idx}`])
+    ).length;
+
+  const modelsTotal =
+    1 + (content.keyRules?.length ?? 0) + content.examples.length;
+  const verifiedExamplesCount = content.examples.filter((_, idx) =>
+    Boolean(verifiedModelsMap[`example:${idx}`])
+  ).length;
+  const modelsDone =
+    (verifiedModelsMap.goodExample ? 1 : 0) +
+    (content.keyRules ?? []).filter((_, idx) =>
+      Boolean(verifiedModelsMap[`rule:${idx}`])
+    ).length +
+    verifiedExamplesCount;
+
+  const slipsTotal = content.l1Traps?.length ?? 0;
+  const slipsDone = (content.l1Traps ?? []).filter((_, idx) =>
+    Boolean(solvedSlipsMap[`slip:${idx}`])
+  ).length;
+
+  const dialogueTotal = content.modelDialogue?.length ?? 0;
+  const dialogueDone = (content.modelDialogue ?? []).filter((_, idx) =>
+    Boolean(verifiedDialogueMap[`turn:${idx}`])
+  ).length;
+
+  const beatProgress: Record<
+    ConceptBeatId,
+    { done: number; total: number; isComplete: boolean }
+  > = {
+    stress: {
+      done: stressDone,
+      total: stressTotal,
+      isComplete: stressTotal > 0 && stressDone === stressTotal,
+    },
+    models: {
+      done: modelsDone,
+      total: modelsTotal,
+      isComplete: modelsTotal > 0 && modelsDone === modelsTotal,
+    },
+    slips: {
+      done: slipsDone,
+      total: slipsTotal,
+      isComplete: slipsTotal > 0 && slipsDone === slipsTotal,
+    },
+    dialogue: {
+      done: dialogueDone,
+      total: dialogueTotal,
+      isComplete: dialogueTotal > 0 && dialogueDone === dialogueTotal,
+    },
+  };
+
+  const completedBeatsCount = availableBeats.filter(
+    (b) => beatProgress[b.id].isComplete
+  ).length;
+  const visitedBeatsCount = availableBeats.filter(
     (b) => visitedBeats[b.id] || b.id === resolvedBeatId
   ).length;
 
-  const reportMasteryIfChanged = useCallback(
-    (nextListens: number, nextFallback: boolean) => {
-      const evaluation = evaluateConceptMastery({
-        listenedCount: nextListens,
-        reviewedRulesAndTraps:
-          nextListens >= 2 || nextFallback || initialMastered,
-        noSpeakersFallback: nextFallback,
-      });
-      if (evaluation.passed !== lastReportedPassedRef.current) {
-        lastReportedPassedRef.current = evaluation.passed;
-        onConceptMasteryChange(evaluation.passed);
-      }
-    },
-    [initialMastered, onConceptMasteryChange]
-  );
+  const conceptMastery = evaluateConceptMastery({
+    completedTabsCount: completedBeatsCount,
+    totalTabsCount: availableBeats.length,
+    visitedTabsCount: visitedBeatsCount,
+    completedSlipsCount: slipsDone,
+    totalSlipsCount: slipsTotal,
+    noSpeakersFallback,
+  });
+
+  useEffect(() => {
+    if (conceptMastery.passed !== lastReportedPassedRef.current) {
+      lastReportedPassedRef.current = conceptMastery.passed;
+      onConceptMasteryChange(conceptMastery.passed);
+    }
+  }, [conceptMastery.passed, onConceptMasteryChange]);
 
   const cancelDialogueSequenceOnly = useCallback(() => {
     if (playingTurnIndex !== null) {
@@ -248,7 +366,6 @@ export function ConceptExamples({
     if (exampleIndex !== undefined) {
       setListenedExamples((prev) => ({ ...prev, [exampleIndex]: true }));
     }
-    reportMasteryIfChanged(nextListens, noSpeakersFallback);
   }
 
   function handleTogglePlayDialogue() {
@@ -270,6 +387,9 @@ export function ConceptExamples({
         onComplete: () => {
           dialogueControllerRef.current = null;
           setPlayingTurnIndex(null);
+          const nextListens = Math.max(listenedCountRef.current + 2, 2);
+          listenedCountRef.current = nextListens;
+          setListenedCount(nextListens);
         },
         onError: () => {
           dialogueControllerRef.current = null;
@@ -281,11 +401,6 @@ export function ConceptExamples({
         },
       }
     );
-
-    const nextListens = Math.max(listenedCountRef.current + 2, 2);
-    listenedCountRef.current = nextListens;
-    setListenedCount(nextListens);
-    reportMasteryIfChanged(nextListens, noSpeakersFallback);
 
     if (!controller) {
       showToast(
@@ -300,16 +415,7 @@ export function ConceptExamples({
 
   function handleToggleNoSpeakersFallback(checked: boolean) {
     setNoSpeakersFallback(checked);
-    reportMasteryIfChanged(listenedCountRef.current, checked);
   }
-
-  const effectiveListens = Math.max(listenedCount, initialMastered ? 2 : 0);
-  const conceptMastery = evaluateConceptMastery({
-    listenedCount: effectiveListens,
-    reviewedRulesAndTraps:
-      effectiveListens >= 2 || noSpeakersFallback || initialMastered,
-    noSpeakersFallback,
-  });
 
   const firstSpeaker = content.modelDialogue?.[0]?.speaker ?? '';
   const hasDialogueUrdu = Boolean(
@@ -333,7 +439,10 @@ export function ConceptExamples({
           checks={conceptMastery.checks}
           passed={conceptMastery.passed}
           coachingHint={conceptMastery.coachingHint}
-          showHint={listenedCount > 0 && !conceptMastery.passed}
+          showHint={
+            (listenedCount > 0 || slipsDone > 0 || noSpeakersFallback) &&
+            !conceptMastery.passed
+          }
         />
       </div>
 
@@ -343,10 +452,10 @@ export function ConceptExamples({
           <div className="beat-switcher-head">
             <span className="beat-switcher-kicker">
               <Sparkles size={13} aria-hidden="true" />
-              <span>Explore All {availableBeats.length} Lesson Tabs</span>
+              <span>Complete All {availableBeats.length} Lesson Tabs</span>
             </span>
             <span className="beat-switcher-progress mono">
-              {exploredBeatsCount} / {availableBeats.length} explored
+              {completedBeatsCount} / {availableBeats.length} completed
             </span>
           </div>
 
@@ -358,7 +467,10 @@ export function ConceptExamples({
             {availableBeats.map((beat) => {
               const isActive = resolvedBeatId === beat.id;
               const isVisited = Boolean(visitedBeats[beat.id]);
-              const isUnvisited = !isActive && !isVisited;
+              const progress = beatProgress[beat.id];
+              const isCompleted = progress.isComplete;
+              const isUnvisited =
+                !isActive && !isVisited && progress.done === 0;
               const BeatIcon =
                 beat.id === 'stress'
                   ? Volume2
@@ -373,8 +485,8 @@ export function ConceptExamples({
                   key={beat.id}
                   type="button"
                   className={`beat-pill-btn${isActive ? ' active' : ''}${
-                    isUnvisited ? ' is-unvisited' : ''
-                  }`}
+                    isCompleted ? ' is-completed' : ''
+                  }${isUnvisited ? ' is-unvisited' : ''}`}
                   aria-label={beat.label}
                   aria-pressed={isActive}
                   onClick={() => selectBeat(beat.id)}
@@ -385,26 +497,33 @@ export function ConceptExamples({
                     </span>
                     <span className="beat-pill-label">{beat.label}</span>
                   </span>
-                  {isActive ? (
+                  {isCompleted ? (
+                    <span
+                      className="beat-pill-status is-completed"
+                      aria-hidden="true"
+                    >
+                      <Check size={12} />
+                    </span>
+                  ) : isActive ? (
                     <span
                       className="beat-pill-status is-active"
                       aria-hidden="true"
                     >
-                      Open
+                      {progress.done}/{progress.total}
                     </span>
-                  ) : isVisited ? (
+                  ) : isVisited || progress.done > 0 ? (
                     <span
-                      className="beat-pill-status is-visited"
+                      className="beat-pill-status is-in-progress"
                       aria-hidden="true"
                     >
-                      <Check size={12} />
+                      {progress.done}/{progress.total}
                     </span>
                   ) : (
                     <span
                       className="beat-pill-status is-unvisited"
                       aria-hidden="true"
                     >
-                      Try
+                      0/{progress.total}
                     </span>
                   )}
                 </button>
@@ -446,7 +565,7 @@ export function ConceptExamples({
                 className="stress-spotlight-grid"
                 data-tour="step2-stress-spotlight"
               >
-                {content.pronunciationFocus.map((item) => (
+                {content.pronunciationFocus.map((item, idx) => (
                   <div key={item.word} className="stress-spotlight-card">
                     <div className="stress-word-row">
                       <strong className="stress-word-title">{item.word}</strong>
@@ -487,11 +606,21 @@ export function ConceptExamples({
                         repeatLabel="Say Word"
                         slowAriaLabel={`Listen to ${item.word} slowly at 0.85x`}
                         listenAriaLabel={`Listen to ${item.word} at natural speed`}
+                        isVerifiedExternal={Boolean(
+                          verifiedStressMap[`word:${idx}`]
+                        )}
                         onListen={() => {
                           cancelDialogueSequenceOnly();
                           recordModelEngagement();
                         }}
-                        onVerified={() => recordModelEngagement()}
+                        onVerified={() => {
+                          setVerifiedStressMap((prev) =>
+                            prev[`word:${idx}`]
+                              ? prev
+                              : { ...prev, [`word:${idx}`]: true }
+                          );
+                          recordModelEngagement();
+                        }}
                       />
                     </div>
                   </div>
@@ -523,7 +652,7 @@ export function ConceptExamples({
               </h3>
 
               <div className="stress-spotlight-grid">
-                {content.connectedSpeech.map((item) => (
+                {content.connectedSpeech.map((item, idx) => (
                   <div key={item.phrase} className="stress-spotlight-card">
                     <div className="stress-word-row">
                       <strong className="stress-word-title">
@@ -568,11 +697,21 @@ export function ConceptExamples({
                         repeatLabel="Say Phrase"
                         slowAriaLabel={`Listen to ${item.phrase} slowly at 0.85x`}
                         listenAriaLabel={`Listen to ${item.phrase} at natural speed`}
+                        isVerifiedExternal={Boolean(
+                          verifiedStressMap[`chunk:${idx}`]
+                        )}
                         onListen={() => {
                           cancelDialogueSequenceOnly();
                           recordModelEngagement();
                         }}
-                        onVerified={() => recordModelEngagement()}
+                        onVerified={() => {
+                          setVerifiedStressMap((prev) =>
+                            prev[`chunk:${idx}`]
+                              ? prev
+                              : { ...prev, [`chunk:${idx}`]: true }
+                          );
+                          recordModelEngagement();
+                        }}
                       />
                     </div>
                   </div>
@@ -622,11 +761,17 @@ export function ConceptExamples({
                   pronunciationHints={lessonPronunciationHints}
                   listenAriaLabel="Listen to natural English phrasing"
                   repeatLabel="Repeat"
+                  isVerifiedExternal={Boolean(verifiedModelsMap.goodExample)}
                   onListen={() => {
                     cancelDialogueSequenceOnly();
                     recordModelEngagement();
                   }}
-                  onVerified={() => recordModelEngagement()}
+                  onVerified={() => {
+                    setVerifiedModelsMap((prev) =>
+                      prev.goodExample ? prev : { ...prev, goodExample: true }
+                    );
+                    recordModelEngagement();
+                  }}
                 />
               </div>
             </div>
@@ -647,7 +792,10 @@ export function ConceptExamples({
                     onClick={() => setActiveRuleIndex(idx)}
                   >
                     <span className="mono">0{idx + 1}</span>
-                    <span>{item.title}</span>
+                    <span>
+                      {item.title}
+                      {verifiedModelsMap[`rule:${idx}`] ? ' ✓' : ''}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -674,11 +822,20 @@ export function ConceptExamples({
                     contextLabel={`Key Rule 0${activeRuleIndex + 1} · ${selectedRule.title}`}
                     pronunciationHints={lessonPronunciationHints}
                     repeatLabel="Repeat Example"
+                    isVerifiedExternal={Boolean(
+                      verifiedModelsMap[`rule:${activeRuleIndex}`]
+                    )}
                     onListen={() => {
                       cancelDialogueSequenceOnly();
                       recordModelEngagement();
                     }}
-                    onVerified={() => recordModelEngagement()}
+                    onVerified={() => {
+                      const ruleKey = `rule:${activeRuleIndex}`;
+                      setVerifiedModelsMap((prev) =>
+                        prev[ruleKey] ? prev : { ...prev, [ruleKey]: true }
+                      );
+                      recordModelEngagement();
+                    }}
                   />
                 </div>
               </div>
@@ -691,7 +848,7 @@ export function ConceptExamples({
               Model Voices (Listen &amp; Repeat)
             </h3>
             <span className="badge badge-teal mono" style={{ fontSize: '13.5px' }}>
-              {Math.min(2, effectiveListens)} / 2 listens
+              {verifiedExamplesCount} / {content.examples.length} verified
             </span>
           </div>
 
@@ -702,13 +859,16 @@ export function ConceptExamples({
                 ttsSnapshot.phase === 'playing' &&
                 ttsSnapshot.activeText === example.sentence.trim();
               const wasListened = Boolean(listenedExamples[index]);
+              const isVerifiedExample = Boolean(
+                verifiedModelsMap[`example:${index}`]
+              );
 
               return (
                 <div
                   key={example.sentence}
                   className={`model-voice-card ${
                     isPlayingExample ? 'is-playing' : ''
-                  } ${wasListened ? 'is-listened' : ''}`}
+                  } ${wasListened || isVerifiedExample ? 'is-listened' : ''}`}
                 >
                   <div className="model-voice-top">
                     <div
@@ -734,16 +894,30 @@ export function ConceptExamples({
                     listenAriaLabel={`Listen to model example ${index + 1}`}
                     repeatAriaLabel={`Repeat model example ${index + 1}`}
                     repeatLabel="Repeat Sentence"
+                    isVerifiedExternal={isVerifiedExample}
                     onListen={() => {
                       cancelDialogueSequenceOnly();
                       recordModelEngagement(index);
                     }}
-                    onVerified={() => recordModelEngagement(index)}
+                    onVerified={() => {
+                      const exampleKey = `example:${index}`;
+                      setVerifiedModelsMap((prev) =>
+                        prev[exampleKey]
+                          ? prev
+                          : { ...prev, [exampleKey]: true }
+                      );
+                      recordModelEngagement(index);
+                    }}
                   />
 
                   <div className="model-voice-footer">
                     <span className="model-voice-tip">Tip: {example.tip}</span>
-                    {wasListened ? (
+                    {isVerifiedExample ? (
+                      <span className="badge badge-emerald">
+                        <Check size={11} aria-hidden="true" />
+                        <span>Verified</span>
+                      </span>
+                    ) : wasListened ? (
                       <span className="badge badge-emerald">
                         <Check size={11} aria-hidden="true" />
                         <span>Listened</span>
@@ -797,9 +971,16 @@ export function ConceptExamples({
                 coachRate={coachRate}
                 contextLabel={`Speaking Slip ${idx + 1} · Natural English`}
                 pronunciationHints={lessonPronunciationHints}
+                initialSolved={Boolean(solvedSlipsMap[`slip:${idx}`])}
                 listenLabel="Hear"
                 repeatLabel="Repeat Fix"
-                onSolved={() => recordModelEngagement()}
+                onSolved={() => {
+                  const slipKey = `slip:${idx}`;
+                  setSolvedSlipsMap((prev) =>
+                    prev[slipKey] ? prev : { ...prev, [slipKey]: true }
+                  );
+                  recordModelEngagement();
+                }}
                 onListen={() => {
                   cancelDialogueSequenceOnly();
                   recordModelEngagement();
@@ -924,11 +1105,20 @@ export function ConceptExamples({
                       pronunciationHints={lessonPronunciationHints}
                       listenAriaLabel={`Listen to ${turn.speaker} turn ${idx + 1}`}
                       repeatLabel="Repeat Turn"
+                      isVerifiedExternal={Boolean(
+                        verifiedDialogueMap[`turn:${idx}`]
+                      )}
                       onListen={() => {
                         cancelDialogueSequenceOnly();
                         recordModelEngagement();
                       }}
-                      onVerified={() => recordModelEngagement()}
+                      onVerified={() => {
+                        const turnKey = `turn:${idx}`;
+                        setVerifiedDialogueMap((prev) =>
+                          prev[turnKey] ? prev : { ...prev, [turnKey]: true }
+                        );
+                        recordModelEngagement();
+                      }}
                     />
                   </div>
 
@@ -958,8 +1148,8 @@ export function ConceptExamples({
             }}
           />
           <span>
-            My lab PC has no speakers — I read the examples and common slips
-            aloud
+            My lab PC has no mic/speakers — I read every tab aloud and fixed all
+            Common Speaking Slips
           </span>
         </label>
       ) : null}

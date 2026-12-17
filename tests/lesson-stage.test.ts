@@ -102,7 +102,15 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     );
 
     assert.match(concept, /beat-switcher-dock/);
-    assert.match(concept, /Explore All/);
+    assert.match(concept, /Complete All/);
+    assert.match(concept, /completedBeatsCount/);
+    assert.match(concept, /isVerifiedExternal/);
+    assert.match(concept, /initialSolved=/);
+    assert.doesNotMatch(
+      concept,
+      /isVisited\s*\?\s*\(\s*<span[^>]*is-visited[^>]*>\s*<Check/,
+      'ConceptExamples must never render a completion checkmark merely because a tab was visited'
+    );
     assert.match(concept, /visitedBeats/);
     assert.match(concept, /aria-label=\{beat\.label\}/);
     assert.match(concept, /<SpotTheSlipCard\b/);

@@ -72,6 +72,7 @@ interface TopbarProps {
   urduSupport: boolean;
   urduUpdating?: boolean;
   onToggleUrduSupport: () => void;
+  isGuideActive?: boolean;
   onOpenGuide?: () => void;
   sharedLabMode: boolean;
   onOpenLabInfo: () => void;
@@ -108,6 +109,7 @@ export function Topbar({
   urduSupport,
   urduUpdating = false,
   onToggleUrduSupport,
+  isGuideActive = false,
   onOpenGuide,
   sharedLabMode,
   onOpenLabInfo,
@@ -222,11 +224,21 @@ export function Topbar({
 
             <button
               type="button"
-              className="guide-hud-pill"
+              className={`guide-hud-pill${isGuideActive ? ' is-active' : ''}`}
               onClick={onOpenGuide}
-              aria-label="Open page guide"
-              title="Open interactive step-by-step guide for this screen"
+              aria-pressed={isGuideActive}
+              aria-label={
+                isGuideActive ? 'Close active page guide' : 'Open page guide'
+              }
+              title={
+                isGuideActive
+                  ? 'Interactive guide is active — click to close guide'
+                  : 'Open interactive step-by-step guide for this screen'
+              }
             >
+              {isGuideActive ? (
+                <span className="guide-active-dot" aria-hidden="true" />
+              ) : null}
               <HelpCircle size={15} aria-hidden="true" />
               <span className="guide-pill-label">Guide</span>
             </button>

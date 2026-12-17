@@ -3,6 +3,7 @@ export const LAB_SIGNOUT_EVENT = 'mualim:signout';
 export const URDU_SUPPORT_UPDATE_EVENT = 'mualim:urdu-support-update';
 export const ACTIVE_MEDIA_PING_EVENT = 'mualim:active-media-ping';
 export const OPEN_CONTEXTUAL_GUIDE_EVENT = 'mualim:open-contextual-guide';
+export const CLOSE_CONTEXTUAL_GUIDE_EVENT = 'mualim:close-contextual-guide';
 
 export interface FluencyXpUpdateDetail {
   delta?: number;
@@ -138,4 +139,23 @@ export function subscribeOpenContextualGuide(
   window.addEventListener(OPEN_CONTEXTUAL_GUIDE_EVENT, listener);
   return () =>
     window.removeEventListener(OPEN_CONTEXTUAL_GUIDE_EVENT, listener);
+}
+
+/**
+ * Broadcasts an explicit student request to close/dismiss the currently active
+ * interactive contextual spotlight tour (e.g. clicking the blinking Topbar Guide button).
+ */
+export function dispatchCloseContextualGuide(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent(CLOSE_CONTEXTUAL_GUIDE_EVENT));
+}
+
+export function subscribeCloseContextualGuide(
+  handler: () => void
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  window.addEventListener(CLOSE_CONTEXTUAL_GUIDE_EVENT, handler);
+  return () =>
+    window.removeEventListener(CLOSE_CONTEXTUAL_GUIDE_EVENT, handler);
 }

@@ -335,7 +335,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     const beatDock = page.locator('.beat-switcher-dock');
     await expect(beatDock).toBeVisible();
-    await expect(beatDock).toContainText('1 / 4 explored');
+    await expect(beatDock).toContainText('0 / 4 completed');
+    await expect(
+      beatDock.locator('.beat-pill-status.is-completed')
+    ).toHaveCount(0);
 
     const stressBeatBtn = page.getByRole('button', {
       name: '1. Stress & Pronunciation',
@@ -351,7 +354,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
     await modelsBeatBtn.click();
     await expect(modelsBeatBtn).toHaveAttribute('aria-pressed', 'true');
-    await expect(beatDock).toContainText('2 / 4 explored');
+    await expect(beatDock).toContainText('0 / 4 completed');
+    await expect(
+      beatDock.locator('.beat-pill-status.is-completed')
+    ).toHaveCount(0);
 
     const repeatModel1Btn = page.getByRole('button', {
       name: 'Repeat model example 1',
@@ -381,8 +387,55 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     ).toBeHidden();
     expect(transcribeUploads).toHaveLength(2);
 
-    await page.getByRole('button', { name: 'Listen to model example 1' }).click();
-    await page.getByRole('button', { name: 'Listen to model example 2' }).click();
+    // Clicking Tab 4 and Tab 3 without solving tasks must keep 0 / 4 completed and ZERO checkmarks
+    const dialogueBeatBtn = page.getByRole('button', {
+      name: '4. Karaoke Dialogue',
+    });
+    await dialogueBeatBtn.click();
+    await expect(dialogueBeatBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(beatDock).toContainText('0 / 4 completed');
+    await expect(
+      beatDock.locator('.beat-pill-status.is-completed')
+    ).toHaveCount(0);
+
+    const slipsBeatBtn = page.getByRole('button', {
+      name: '3. Common Speaking Slips',
+    });
+    await slipsBeatBtn.click();
+    await expect(slipsBeatBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(beatDock).toContainText('0 / 4 completed');
+    await expect(
+      beatDock.locator('.beat-pill-status.is-completed')
+    ).toHaveCount(0);
+
+    // Solve Slip 1 -> Tab 3 badge advances to 1/2 (still 0 / 4 completed, 0 checkmarks)
+    const slipInputs = page.locator('.slips-flip-grid textarea.slip-rewrite-input');
+    const slipCheckBtns = page.locator('.slips-flip-grid').getByRole('button', {
+      name: /Check My Fix/i,
+    });
+    await slipInputs.nth(0).fill('The gate was built in 1673.');
+    await slipCheckBtns.nth(0).click();
+    await expect(slipsBeatBtn.locator('.beat-pill-status')).toHaveText('1/2');
+    await expect(beatDock).toContainText('0 / 4 completed');
+    await expect(
+      beatDock.locator('.beat-pill-status.is-completed')
+    ).toHaveCount(0);
+
+    // Solve Slip 2 (2/2 = 100%) -> Tab 3 turns green ✓ (1 / 4 completed)
+    await slipInputs.nth(1).fill('The fort was constructed by artisans.');
+    await slipCheckBtns.nth(1).click();
+    await expect(
+      slipsBeatBtn.locator('.beat-pill-status.is-completed')
+    ).toBeVisible();
+    await expect(beatDock).toContainText('1 / 4 completed');
+    await expect(
+      beatDock.locator('.beat-pill-status.is-completed')
+    ).toHaveCount(1);
+
+    // All 4 tabs visited + 2/2 slips solved + no-speakers read-aloud fallback -> Step 2 Mastered
+    await page
+      .locator('.no-speakers-fallback-row input[type="checkbox"]')
+      .check();
     await expect(page.getByText('Step 2 Pass Criteria')).toBeVisible();
     await expect(
       page
@@ -1033,7 +1086,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(lessonGuide).toContainText('Step 2');
-    await expect(lessonGuide).toContainText('2 model examples');
+    await expect(lessonGuide).toContainText('100% of Tasks Across All 4 Tabs');
     await expect(tourDock).toContainText(
       'Step 2 · Concept & Examples · Step 1 of 5'
     );
@@ -1079,8 +1132,17 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       '2-Up Classmate Partner Co-Op Guide'
     );
 
+    // Active contextual tour causes Topbar Guide button to blink (.is-active) and toggle closed on 1 click
+    const guidePill = page.locator('.guide-hud-pill');
+    await expect(tourDock).toBeVisible();
+    await expect(guidePill).toHaveClass(/is-active/);
+    await page.getByRole('button', { name: 'Close active page guide' }).click();
+    await expect(tourDock).toBeHidden();
+    await expect(guidePill).not.toHaveClass(/is-active/);
+
     await page.getByRole('button', { name: 'Open page guide' }).click();
     await expect(tourDock).toBeVisible();
+    await expect(guidePill).toHaveClass(/is-active/);
     await expect(tourDock).toContainText('2-Up Partner Lab · Step 1 of 5');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
     await expect(tourDock).toContainText('Step 2 of 5');

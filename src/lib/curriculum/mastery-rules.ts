@@ -152,18 +152,104 @@ export function evaluateWarmUpMastery(
 // ============================================================================
 
 export interface ConceptMasteryInput {
-  listenedCount: number;
-  reviewedRulesAndTraps: boolean;
+  completedTabsCount?: number;
+  totalTabsCount?: number;
+  visitedTabsCount?: number;
+  completedSlipsCount?: number;
+  totalSlipsCount?: number;
+  listenedCount?: number;
+  reviewedRulesAndTraps?: boolean;
   noSpeakersFallback?: boolean;
 }
 
 export function evaluateConceptMastery(
   input: ConceptMasteryInput
 ): MasteryEvaluation {
-  const safeListens = Number.isFinite(input.listenedCount)
-    ? Math.max(0, Math.floor(input.listenedCount))
-    : 0;
   const fallback = Boolean(input.noSpeakersFallback);
+
+  if (
+    typeof input.totalTabsCount === 'number' &&
+    Number.isFinite(input.totalTabsCount) &&
+    input.totalTabsCount > 0
+  ) {
+    const safeTotalTabs = Math.max(1, Math.floor(input.totalTabsCount));
+    const safeCompletedTabs = Math.min(
+      safeTotalTabs,
+      Math.max(0, Math.floor(input.completedTabsCount ?? 0))
+    );
+    const safeVisitedTabs = Math.min(
+      safeTotalTabs,
+      Math.max(0, Math.floor(input.visitedTabsCount ?? 0))
+    );
+    const safeTotalSlips = Math.max(
+      0,
+      Math.floor(input.totalSlipsCount ?? 0)
+    );
+    const safeCompletedSlips = Math.min(
+      safeTotalSlips,
+      Math.max(0, Math.floor(input.completedSlipsCount ?? 0))
+    );
+
+    const allSlipsSolved =
+      safeTotalSlips === 0 || safeCompletedSlips >= safeTotalSlips;
+    const allTabsVisited = safeVisitedTabs >= safeTotalTabs;
+    const tabsMet =
+      safeCompletedTabs >= safeTotalTabs ||
+      (fallback && allSlipsSolved && allTabsVisited);
+
+    const checks: MasteryCheckItem[] = [
+      {
+        id: 'concept-tabs',
+        label: `Complete 100% of tasks across all ${safeTotalTabs} lesson tabs`,
+        met: tabsMet,
+        detail:
+          fallback &&
+          allSlipsSolved &&
+          allTabsVisited &&
+          safeCompletedTabs < safeTotalTabs
+            ? `Read aloud + ${safeCompletedSlips}/${safeTotalSlips} slips fixed`
+            : `${safeCompletedTabs} / ${safeTotalTabs} tabs completed`,
+      },
+    ];
+
+    if (safeTotalSlips > 0) {
+      checks.push({
+        id: 'concept-slips',
+        label: `Fix all ${safeTotalSlips} Common Speaking Slips`,
+        met: allSlipsSolved,
+        detail: `${safeCompletedSlips} / ${safeTotalSlips} fixed`,
+      });
+    }
+
+    const passed = checks.every((check) => check.met);
+
+    let coachingHint: string | null = null;
+    if (!passed) {
+      if (fallback) {
+        if (!allSlipsSolved) {
+          const remainingSlips = Math.max(
+            1,
+            safeTotalSlips - safeCompletedSlips
+          );
+          coachingHint = `Fix ${remainingSlips} more Common Speaking ${remainingSlips === 1 ? 'Slip' : 'Slips'} (and open every lesson tab) to master Step 2 in no-speakers mode.`;
+        } else if (!allTabsVisited) {
+          const remainingTabs = Math.max(1, safeTotalTabs - safeVisitedTabs);
+          coachingHint = `Open and read aloud the remaining ${remainingTabs} lesson ${remainingTabs === 1 ? 'tab' : 'tabs'} to complete Step 2 in no-speakers mode.`;
+        }
+      } else {
+        const remainingTabs = Math.max(1, safeTotalTabs - safeCompletedTabs);
+        coachingHint = `Complete 100% of tasks in ${remainingTabs} more lesson ${remainingTabs === 1 ? 'tab' : 'tabs'} so every tab turns green — or open every tab, fix all Common Speaking Slips, and check the no-speakers box if your lab PC has no mic/speakers.`;
+      }
+    }
+
+    return { passed, checks, coachingHint };
+  }
+
+  const safeListens =
+    typeof input.listenedCount === 'number' &&
+    Number.isFinite(input.listenedCount)
+      ? Math.max(0, Math.floor(input.listenedCount))
+      : 0;
 
   const listenedMet =
     safeListens >= MASTERY_THRESHOLDS.conceptMinListens || fallback;

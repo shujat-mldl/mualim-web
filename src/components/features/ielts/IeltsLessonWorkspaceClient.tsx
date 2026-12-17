@@ -118,21 +118,40 @@ export function IeltsLessonWorkspaceClient({
   const [selectedMicroChoice, setSelectedMicroChoice] = useState<
     'band6' | 'band8' | null
   >(initialProgress.coreMicroCheckPassed ? 'band8' : null);
+  const hasClauseNoticing = Boolean(
+    authoredLesson?.content.coreConcept.clauseTapNoticing
+  );
+  const initialStage3Done = normalizeIeltsCompletedStages(
+    initialProgress.completedStages
+  ).includes(2);
   const [noticingState, setNoticingState] = useState<{
     lessonId: string;
     selectedClauseId: string | null;
     unlocked: boolean;
+    solved: boolean;
   }>({
     lessonId: slot.id,
     selectedClauseId: null,
-    unlocked: initialProgress.coreMicroCheckPassed,
+    unlocked: initialStage3Done || initialProgress.coreMicroCheckPassed,
+    solved: initialStage3Done || !hasClauseNoticing,
   });
 
   const activeSelectedClauseId =
     noticingState.lessonId === slot.id ? noticingState.selectedClauseId : null;
+  const activeNoticingSolved =
+    !hasClauseNoticing ||
+    completedStages.includes(2) ||
+    (noticingState.lessonId === slot.id && noticingState.solved);
   const activeNoticingUnlocked =
     (noticingState.lessonId === slot.id && noticingState.unlocked) ||
+    activeNoticingSolved ||
     coreMicroCheckPassed;
+  const isStage3FullyCompleted =
+    coreMicroCheckPassed && (!hasClauseNoticing || activeNoticingSolved);
+  const stage3TasksTotal = hasClauseNoticing ? 2 : 1;
+  const stage3TasksDone =
+    (coreMicroCheckPassed ? 1 : 0) +
+    (hasClauseNoticing && activeNoticingSolved ? 1 : 0);
 
   const [isSavingStage, startSavingStage] = useTransition();
 
@@ -195,6 +214,7 @@ export function IeltsLessonWorkspaceClient({
         lessonId: slot.id,
         selectedClauseId: null,
         unlocked: false,
+        solved: !hasClauseNoticing,
       });
     });
     return () => {
@@ -202,7 +222,7 @@ export function IeltsLessonWorkspaceClient({
       unsubSignOut();
       stopSpeechPlayback();
     };
-  }, [slot.id]);
+  }, [hasClauseNoticing, slot.id]);
 
   useEffect(() => {
     stopSpeechPlayback();
@@ -484,24 +504,41 @@ export function IeltsLessonWorkspaceClient({
     });
   };
 
+  const persistStage3IfComplete = (
+    nextNoticingSolved: boolean,
+    nextMicroPassed: boolean
+  ) => {
+    if (!nextMicroPassed || (hasClauseNoticing && !nextNoticingSolved)) {
+      return;
+    }
+    startSavingStage(async () => {
+      const res = await recordIeltsStageCompletionAction({
+        lessonId: slot.id,
+        stageIndex: 2,
+        coreMicroCheckPassed: true,
+      });
+      if (res.ok) {
+        setCompletedStages(normalizeIeltsCompletedStages(res.completedStages));
+        showToast(
+          'Stage 3 Core Concept 100% verified! Stage 4: Mastery is ready.',
+          'success'
+        );
+      }
+    });
+  };
+
   const handleSelectMicroChoice = (choice: 'band6' | 'band8') => {
     setSelectedMicroChoice(choice);
     if (choice === 'band8') {
       setCoreMicroCheckPassed(true);
-      startSavingStage(async () => {
-        const res = await recordIeltsStageCompletionAction({
-          lessonId: slot.id,
-          stageIndex: 2,
-          coreMicroCheckPassed: true,
-        });
-        if (res.ok) {
-          setCompletedStages(normalizeIeltsCompletedStages(res.completedStages));
-          showToast(
-            'Band-8 Micro-Check passed! Stage 4: Mastery is ready.',
-            'success'
-          );
-        }
-      });
+      if (hasClauseNoticing && !activeNoticingSolved) {
+        showToast(
+          'Band-8 Micro-Check passed! Now tap the ceiling-breaching clause above to complete Stage 3.',
+          'warn'
+        );
+        return;
+      }
+      persistStage3IfComplete(activeNoticingSolved, true);
     }
   };
 
@@ -662,6 +699,9 @@ export function IeltsLessonWorkspaceClient({
               className="mono ielts-mastery-criteria-pct"
               style={{ color: lessonTone.textHex }}
             >
+              {activeStageIndex === 2 && !isStage3FullyCompleted
+                ? `${stage3TasksDone}/${stage3TasksTotal} Tasks Verified · `
+                : ''}
               {lessonPct}% Complete
             </span>
           </div>
@@ -964,6 +1004,7 @@ export function IeltsLessonWorkspaceClient({
                               ? prev.selectedClauseId
                               : null,
                           unlocked: true,
+                          solved: prev.lessonId === slot.id ? prev.solved : false,
                         }))
                       }
                     >
@@ -1001,14 +1042,23 @@ export function IeltsLessonWorkspaceClient({
                         data-clause-slip={
                           clause.isCeilingSlip ? 'true' : 'false'
                         }
-                        onClick={() =>
+                        onClick={() => {
+                          const nextSolved =
+                            activeNoticingSolved || clause.isCeilingSlip;
                           setNoticingState({
                             lessonId: slot.id,
                             selectedClauseId: clause.id,
                             unlocked:
                               activeNoticingUnlocked || clause.isCeilingSlip,
-                          })
-                        }
+                            solved: nextSolved,
+                          });
+                          if (clause.isCeilingSlip) {
+                            persistStage3IfComplete(
+                              nextSolved,
+                              coreMicroCheckPassed
+                            );
+                          }
+                        }}
                         className={`ielts-choice-card ${isSelected ? 'is-selected' : ''} ${isHit ? 'is-correct' : ''} ${isMiss ? 'is-wrong' : ''}`}
                         style={{
                           flex: '1 1 210px',
@@ -1109,11 +1159,12 @@ export function IeltsLessonWorkspaceClient({
                     type="button"
                     className="btn btn-secondary btn-sm"
                     onClick={() =>
-                      setNoticingState({
+                      setNoticingState((prev) => ({
                         lessonId: slot.id,
                         selectedClauseId: activeSelectedClauseId,
                         unlocked: true,
-                      })
+                        solved: prev.lessonId === slot.id ? prev.solved : false,
+                      }))
                     }
                   >
                     <Eye size={14} aria-hidden="true" />
@@ -1264,7 +1315,7 @@ export function IeltsLessonWorkspaceClient({
             <button
               type="button"
               className="btn btn-primary"
-              disabled={!coreMicroCheckPassed || isSavingStage}
+              disabled={!isStage3FullyCompleted || isSavingStage}
               onClick={() => handleCompleteStageAndAdvance(2, 3, true)}
             >
               <span>Continue to Stage 4: Mastery →</span>

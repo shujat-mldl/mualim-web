@@ -621,16 +621,25 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
 
     // Topbar & AppShell wiring
     const topbarSource = readRepoFile('src/components/layout/Topbar.tsx');
-    assert.match(topbarSource, /className="guide-hud-pill"/);
-    assert.match(topbarSource, /aria-label="Open page guide"/);
+    assert.match(topbarSource, /isGuideActive\?: boolean/);
+    assert.match(topbarSource, /guide-hud-pill\$\{isGuideActive \? ' is-active' : ''\}/);
+    assert.match(topbarSource, /aria-pressed=\{isGuideActive\}/);
+    assert.match(topbarSource, /'Close active page guide'/);
+    assert.match(topbarSource, /'Open page guide'/);
     assert.match(topbarSource, /data-tour="topbar-urdu-xp"/);
 
     const appShellSource = readRepoFile('src/components/layout/AppShell.tsx');
     assert.match(appShellSource, /<ContextualTourOverlay\b/);
     assert.match(appShellSource, /dispatchOpenContextualGuide/);
+    assert.match(appShellSource, /dispatchCloseContextualGuide/);
 
     // CSS non-blocking spotlight ring, SVG leader arrow, pointer beak, pinned sticky footer & print hiding
     const cssSource = readRepoFile('src/app/globals.css');
+    assert.match(
+      cssSource,
+      /@keyframes\s+guide-pill-blink/,
+      'globals.css must define @keyframes guide-pill-blink for the active Guide button'
+    );
     assert.match(
       cssSource,
       /\.tour-spotlight-ring\s*\{[^}]*pointer-events:\s*none;/,
