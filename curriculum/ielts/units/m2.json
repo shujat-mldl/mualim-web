@@ -331,6 +331,2418 @@
           ]
         }
       }
+    },
+    {
+      "id": "ielts-m2-l2",
+      "moduleId": "m2",
+      "orderIndex": 2,
+      "title": "Yes / No / Not Given & Single-Choice Writer Attitude Inference",
+      "paper": "reading",
+      "track": "academic",
+      "macroThemeId": "ai_automation_future_work",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING"
+      ],
+      "estimatedTotalMin": 30,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 18,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l5",
+          "prerequisiteSkillLabel": "Detecting author stance, hedging qualifiers, and subtle bias"
+        },
+        {
+          "coreUnitId": "u2",
+          "coreLessonId": "u2-l1",
+          "prerequisiteSkillLabel": "Distinguishing stated opinions from verifiable facts"
+        }
+      ],
+      "readingArchetypes": [
+        "yes_no_not_given",
+        "multiple_choice_single"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Academic Reading — Section 2/3 Authorial Stance & Inference (60m · 3 Sections · 40 Questions)",
+          "timeBudgetLabel": "18m target for this passage set · Separate the writer's own view from cited sources",
+          "scoreWeightLabel": "25% of Overall Band · Section 3 Yes/No/Not Given & MCQ sets often separate Band 6.5 from Band 8.0",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING"
+          ],
+          "band6CeilingTrap": "Confusing a viewpoint quoted from an outside vendor or critic with the author's own conclusion triggers false YES picks, while falling for Single-Choice distractors that reuse exact passage words with a twisted polarity loses high-value Section 3 marks.",
+          "band75TargetShift": "Track attribution verbs ('vendors boast' vs. 'the evidence reveals') to isolate the writer's genuine stance on Y/N/NG, and eliminate Single-Choice distractors systematically by checking scope, hedging, and causal direction against the proof span.",
+          "postU24ScopeNote": "Extending the stance-detection and fact-vs-opinion foundations from Core Units 17 and 2, this lesson sharpens your eye for subtle academic hedging, concessive pivots, and examiner distractor construction.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u17",
+              "coreLessonId": "u17-l5",
+              "prerequisiteSkillLabel": "Detecting author stance, hedging qualifiers, and subtle bias"
+            },
+            {
+              "coreUnitId": "u2",
+              "coreLessonId": "u2-l1",
+              "prerequisiteSkillLabel": "Distinguishing stated opinions from verifiable facts"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Film Critic's Review vs. the Studio's Poster Quote",
+          "everydayMentalModel": "Suppose an essay reviewer begins by quoting a film studio's claim that its movie is 'a revolutionary triumph', and in the very next sentence writes, 'Yet the dialogue feels hollow and the pacing drags.' If someone asks whether the reviewer agrees the film is revolutionary, the answer is NO—quoting someone else's enthusiasm is not endorsing it. IELTS Yes/No/Not Given works the same way: ignore quoted hype and listen for the writer's own pivot words ('yet', 'however', 'premature', 'overstates').",
+          "urduMentalModel": "آئی ایل ٹی ایس میں Yes / No / Not Given سوالات حقائق کے بجائے مصنف کی اپنی رائے اور موقف جانچتے ہیں۔ اگر مصنف کسی کمپنی یا ناقد کا دعویٰ نقل کر کے اگلے جملے میں 'yet' یا 'however' کے ذریعے اس پر تنقید کرے، تو مصنف کا اصل موقف وہ دوسرا جملہ ہوتا ہے نہ کہ پہلا حوالہ۔ اسی طرح چار اختیارات والے سوالات میں محض ملتے جلتے الفاظ دیکھ کر انتخاب نہ کریں بلکہ مصنف کے لہجے، احتیاطی الفاظ (hedging) اور اصل دلیل کی سمت کی تصدیق کریں۔",
+          "oneLineTakeaway": "Always separate who holds a claim—distinguishing cited voices from the writer's own concessive verdict—and verify every MCQ option against tone and scope."
+        },
+        "coreConcept": {
+          "principleTitle": "Attribution Filtering, Evaluative Hedging & 4-Option Distractor Anatomy",
+          "explanation": "Whereas True/False/Not Given checks objective factual claims, Yes/No/Not Given tests whether a statement agrees with the views or claims of the writer. Academic IELTS writers rarely shout opinions; they signal attitude through reporting verbs ('assert', 'overstate', 'demonstrate'), evaluative adjectives ('premature', 'indispensable', 'misplaced'), and concessive pivots ('While automated screening accelerates initial sorting, it frequently entrenches historical hiring bias'). Four distractor blueprints dominate Single-Choice Multiple Choice in Section 3: (1) The Reversed Concession, which lifts the first half of a 'While X, Y' sentence as if it were the main point; (2) The Extreme Qualifier, which turns 'can assist' into 'eliminates the need for'; (3) The Unmentioned Comparison, which introduces a ranking the writer never argues; and (4) The Lexical Echo, which repeats three nouns from the paragraph while reversing the logical relationship.",
+          "band6Specimen": {
+            "label": "Band 6.0 Stance Analysis (Attribution Confusion & Lexical Echo)",
+            "excerpt": "Paragraph A says software vendors promise bias-free recruitment, so the writer agrees automated hiring removes human prejudice—I will pick YES. On the MCQ, Option B repeats the exact phrase 'productivity paradox' from Paragraph F, so B must be the writer's conclusion.",
+            "weaknessSummary": "Mistakes a cited vendor promise for the writer's opinion and selects an MCQ distractor purely because it echoes a memorable phrase from the text."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Stance Analysis (Pivot Tracking & Distractor Elimination)",
+            "excerpt": "In Paragraph A, the verb 'promise' signals a vendor claim that the writer immediately undercuts with 'independent audits rarely bear out that assurance', proving NO. On the MCQ, I reject Option B because Paragraph F attributes the lag to organizational redesign rather than worker hostility, matching Option C's exact paraphrase.",
+            "strengthSummary": "Reads past cited claims to the writer's evaluative pivot and eliminates MCQ distractors by comparing logical cause and scope rather than surface keywords."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Check who owns the opinion in every Y/N/NG proof span: a view attributed solely to 'promoters' or 'early critics' is not automatically the writer's stance."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Read the MCQ question stem first, locate the exact target paragraph, form a 5-word mental answer from the text, and ONLY THEN compare the four choices to resist distractor framing."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Circle reporting verbs ('claim', 'contend', 'question', 'confirm') and pivot markers ('yet', 'nonetheless', 'far from') to isolate the writer's personal verdict.",
+            "On Y/N/NG, check whether the writer expresses any judgment at all on the prompt's specific claim—silence on the writer's opinion equals NOT GIVEN.",
+            "On Single-Choice MCQ, answer the question stem directly from the paragraph before scanning options A–D so lexical-echo distractors cannot hijack your judgment.",
+            "Cross out any MCQ option containing an extreme modifier ('solely', 'completely', 'inevitably') unless the writer's own sentence carries identical certainty."
+          ],
+          "microCheck": {
+            "prompt": "A writer states: 'Automation promoters insist that diagnostic algorithms will soon render specialist clinicians redundant, yet hospital trials show error rates climb whenever experienced oversight is removed.' Does the writer agree that algorithms will make specialist clinicians unnecessary?",
+            "awkwardBand6Sentence": "YES, because the sentence explicitly states that diagnostic algorithms will soon render specialist clinicians redundant.",
+            "naturalBand8Sentence": "NO, because the writer attributes that prediction to 'automation promoters' and immediately counters it with hospital trial evidence showing specialist oversight remains essential.",
+            "why": "Tracking attribution ('promoters insist') and the concessive turn ('yet hospital trials show') reveals that the writer directly rejects the redundancy claim."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 18,
+          "passageTitle": "Auditing the Automated Workplace: Algorithmic Screening, Human Oversight and the Productivity Paradox",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "Over the past decade, commercial software vendors have promoted automated recruitment platforms as a swift remedy for inconsistent human judgment. By scoring thousands of digital resumes in seconds, these tools promise objective shortlisting stripped of personal favoritism. Yet independent workplace audits paint a far more sobering picture. Because supervised ranking models learn from historical hiring archives, they routinely encode past demographic imbalances and reward surface formatting patterns rather than demonstrable competence. Far from erasing workplace prejudice, unexamined screening algorithms often standardize existing exclusions at industrial scale. Worse still, rejected applicants rarely receive transparent explanations for why a scoring engine filtered out their profiles, leaving systemic errors hidden for years."
+            },
+            {
+              "label": "B",
+              "text": "Advocates of rapid deregulation argue that requiring external bias testing before deployment would stifle software innovation and delay beneficial hiring efficiency. That objection, however, misreads both technical reality and commercial risk. Pre-deployment stress audits conducted across several large European and East Asian employers added less than three weeks to procurement cycles while preventing costly discriminatory rejections that would later invite regulatory penalties. Treating rigorous algorithmic inspection as an obstacle to progress overlooks how fragile unchecked models become once they confront unfamiliar applicant profiles."
+            },
+            {
+              "label": "C",
+              "text": "Similar debates surround decision-support tools introduced inside high-stakes clinical and industrial settings. In radiology departments and turbine maintenance centers, pattern-recognition models excel at flagging subtle anomalies across thousands of routine scans during long shifts when human attention naturally dips. Nevertheless, field studies reveal a troubling behavioral counterweight known as automation complacency: when junior operators trust software confidence scores too readily, they stop cross-checking edge cases and miss rare faults that fall outside the system's training library. Over extended operating periods, passive reliance on glowing green confirmation badges can quietly dull the very diagnostic alertness that safety-critical teams depend on during emergencies."
+            },
+            {
+              "label": "D",
+              "text": "The most resilient operational outcomes therefore emerge neither from fully autonomous software nor from rejecting computational aids altogether, but from deliberate human-in-the-loop workflows. In facilities that force algorithms to display calibrated uncertainty bands and require senior specialists to record an independent initial impression before viewing machine prompts, diagnostic accuracy consistently surpasses both unaided practitioners and standalone models. Designing interfaces that preserve active human scrutiny is consequently far more valuable than chasing marginal gains in raw model benchmark scores."
+            },
+            {
+              "label": "E",
+              "text": "Training policies inside adopting firms have struggled to keep pace with these hybrid workflows. Many corporate executives assume that automating entry-level drafting, coding, or triage tasks frees junior staff to move seamlessly into strategic supervisory roles. In practice, stripping away routine foundational work erodes the very apprenticeship ladder through which novices historically built tacit judgment. Without structured simulation drills and supervised error reviews, organizations risk producing a future cohort of managers who lack the deep domain intuition required to catch subtle machine failures."
+            },
+            {
+              "label": "F",
+              "text": "Economists examining national output figures have also noted a puzzling lag reminiscent of earlier electrification waves: despite heavy corporate spending on artificial intelligence tools, economy-wide productivity statistics initially barely budged. Rather than indicating that the underlying technology is trivial, historical analysis suggests that general-purpose tools yield measurable dividends only after institutions rebuild internal workflows, rewrite incentive structures, and invest heavily in staff training. Expecting instant financial windfalls from software installation alone confuses buying a new instrument with mastering the craft of using it."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l2-q1",
+              "archetype": "yes_no_not_given",
+              "prompt": "Do the following statements agree with the views of the writer? Unchecked automated hiring platforms frequently reproduce and scale up historical workplace bias.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "YES"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "Far from erasing workplace prejudice, unexamined screening algorithms often standardize existing exclusions at industrial scale.",
+              "explanation": "In Paragraph A, after introducing vendors' claims, the writer uses 'Yet' and 'Far from erasing' to affirm that unexamined algorithms standardize existing exclusions at scale (YES)."
+            },
+            {
+              "id": "m2-l2-q2",
+              "archetype": "yes_no_not_given",
+              "prompt": "Do the following statements agree with the views of the writer? Mandatory pre-deployment bias audits severely hinder innovation and impose unacceptable commercial delays.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "That objection, however, misreads both technical reality and commercial risk. Pre-deployment stress audits conducted across several large European and East Asian employers added less than three weeks to procurement cycles while preventing costly discriminatory rejections that would later invite regulatory penalties.",
+              "explanation": "Attribution trap: advocates of deregulation make this claim, and the writer explicitly counters it ('misreads both technical reality and commercial risk', 'less than three weeks'), giving NO."
+            },
+            {
+              "id": "m2-l2-q3",
+              "archetype": "yes_no_not_given",
+              "prompt": "Do the following statements agree with the views of the writer? Governments should offer direct tax credits to small businesses that purchase clinical pattern-recognition software.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "proofParagraphLabel": null,
+              "proofQuote": null,
+              "explanation": "Paragraphs B and C discuss pre-deployment audits and clinical pattern-recognition tools, yet the writer never expresses any opinion on government tax credits for small businesses (NOT GIVEN)."
+            },
+            {
+              "id": "m2-l2-q4",
+              "archetype": "yes_no_not_given",
+              "prompt": "Do the following statements agree with the views of the writer? Building software interfaces that sustain active human scrutiny delivers greater practical value than pursuing tiny improvements in standalone benchmark scores.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "YES"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "Designing interfaces that preserve active human scrutiny is consequently far more valuable than chasing marginal gains in raw model benchmark scores.",
+              "explanation": "Paragraph D directly mirrors the statement: preserving active human scrutiny is 'far more valuable than chasing marginal gains in raw model benchmark scores' (YES)."
+            },
+            {
+              "id": "m2-l2-q5",
+              "archetype": "multiple_choice_single",
+              "prompt": "According to Paragraph E, what long-term risk do executives overlook when they automate routine entry-level tasks?",
+              "options": [
+                "A — Senior specialists will refuse to collaborate with junior colleagues on strategic planning.",
+                "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later.",
+                "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years.",
+                "D — Entry-level staff will abandon simulation drills because automated coding eliminates all errors."
+              ],
+              "acceptedAnswers": [
+                "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later."
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "In practice, stripping away routine foundational work erodes the very apprenticeship ladder through which novices historically built tacit judgment. Without structured simulation drills and supervised error reviews, organizations risk producing a future cohort of managers who lack the deep domain intuition required to catch subtle machine failures.",
+              "explanation": "Paragraph E warns that removing foundational work erodes the apprenticeship ladder needed to cultivate domain intuition for catching subtle machine failures (Option B)."
+            },
+            {
+              "id": "m2-l2-q6",
+              "archetype": "multiple_choice_single",
+              "prompt": "What is the writer's main explanation in Paragraph F for the slow initial rise in national productivity statistics after heavy AI investment?",
+              "options": [
+                "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like electricity.",
+                "B — Official national statistics refuse to record software-generated output from private companies.",
+                "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff.",
+                "D — Corporate spending has been too small to produce measurable efficiency improvements."
+              ],
+              "acceptedAnswers": [
+                "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff."
+              ],
+              "proofParagraphLabel": "F",
+              "proofQuote": "Rather than indicating that the underlying technology is trivial, historical analysis suggests that general-purpose tools yield measurable dividends only after institutions rebuild internal workflows, rewrite incentive structures, and invest heavily in staff training.",
+              "explanation": "Paragraph F explicitly rejects Option A ('Rather than indicating that the underlying technology is trivial') and explains that dividends follow organizational workflow redesign, incentive alignment, and staff training (Option C)."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Writer Stance & Distractor Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l2-r1",
+              "prompt": "Why does an IELTS Yes/No/Not Given question often yield NO even when the prompt's exact claim appears in the passage?",
+              "expectedKeyPoints": [
+                "The claim may be attributed to outside critics or promoters",
+                "The writer counters it with a concessive pivot ('yet', 'however', 'misreads')"
+              ],
+              "options": [
+                "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
+                "Because every Yes/No/Not Given question has NO as the default answer",
+                "Because paraphrased claims are automatically marked NO"
+              ],
+              "answer": "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
+              "explanation": "Y/N/NG tracks the writer's own view; always check attribution verbs and concessive turns before deciding."
+            },
+            {
+              "id": "m2-l2-r2",
+              "prompt": "What is the safest sequence for solving a difficult Section 3 Single-Choice Multiple Choice question?",
+              "expectedKeyPoints": [
+                "Read the stem, verify the target paragraph, form a brief mental answer",
+                "Compare against options A–D and eliminate extreme qualifiers or lexical echoes"
+              ],
+              "options": [
+                "Pick whichever option contains the highest number of repeated words from the passage",
+                "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
+                "Always select the longest option without checking the passage"
+              ],
+              "answer": "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
+              "explanation": "Forming your own text-grounded mental answer before evaluating A–D immunizes you against lexical-echo distractors."
+            },
+            {
+              "id": "m2-l2-r3",
+              "prompt": "How does Yes/No/Not Given differ from True/False/Not Given on IELTS Reading?",
+              "expectedKeyPoints": [
+                "T/F/NG verifies objective factual information",
+                "Y/N/NG verifies alignment with the writer's opinions, claims, or attitude"
+              ],
+              "options": [
+                "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
+                "Y/N/NG never uses NOT GIVEN as an answer",
+                "Y/N/NG appears only in General Training Section 1"
+              ],
+              "answer": "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
+              "explanation": "Y/N/NG evaluates whether a statement agrees with, contradicts, or is absent from the writer's stated opinions and claims."
+            }
+          ],
+          "errorGenomeTags": [
+            "ynng_attribution_confusion",
+            "mcq_lexical_echo_distractor",
+            "concessive_pivot_tracking"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l3",
+      "moduleId": "m2",
+      "orderIndex": 3,
+      "title": "Matching Headings vs. Matching Paragraph Information: Main Idea vs. Detail",
+      "paper": "reading",
+      "track": "both",
+      "macroThemeId": "urbanization_housing",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING"
+      ],
+      "estimatedTotalMin": 30,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 18,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l4",
+          "prerequisiteSkillLabel": "Distilling whole-paragraph central claims into concise summaries"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l2",
+          "prerequisiteSkillLabel": "Recognizing synonym paraphrases rather than word-matching traps"
+        }
+      ],
+      "readingArchetypes": [
+        "matching_headings",
+        "matching_paragraph_info"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Academic & General Training Reading — Paragraph Gist vs. Micro-Detail Location (60m · 40 Questions)",
+          "timeBudgetLabel": "18m target · Solve Matching Headings first to build a mental map, then locate Paragraph Info details",
+          "scoreWeightLabel": "25% of Overall Band · Matching Headings + Paragraph Info account for 8–12 marks on many Reading papers",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING"
+          ],
+          "band6CeilingTrap": "Selecting a Roman-numeral heading merely because one minor example in the middle of a paragraph shares a keyword—and reversing the strategy on Matching Paragraph Information by looking only at topic sentences—causes cascading pairing errors across an entire passage.",
+          "band75TargetShift": "Apply opposite lenses to these two twin archetypes: synthesize the whole-paragraph governing purpose (opening claim + shift + closing synthesis) for Matching Headings, and scan inside paragraph interiors for paraphrased micro-details (a specific cost barrier, figure, or case contrast) for Matching Paragraph Information.",
+          "postU24ScopeNote": "Expanding on the summarizing and paraphrasing work in Core Unit 7, this lesson trains clean separation between macro paragraph architecture and buried evidence details.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u7",
+              "coreLessonId": "u7-l4",
+              "prerequisiteSkillLabel": "Distilling whole-paragraph central claims into concise summaries"
+            },
+            {
+              "coreUnitId": "u7",
+              "coreLessonId": "u7-l2",
+              "prerequisiteSkillLabel": "Recognizing synonym paraphrases rather than word-matching traps"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Chapter Title vs. the Index Entry at the Back of a Book",
+          "everydayMentalModel": "Think of Matching Headings as writing the title of a book chapter: a good chapter title must cover the main point of the entire chapter, not just a single anecdote on page three. Matching Paragraph Information is the exact opposite—it works like the index at the back of the book, pointing you to the exact room where one specific detail, statistic, or example is tucked away. Mixing up the chapter-title lens and the index-entry lens is why capable readers lose half a set on these two question types.",
+          "urduMentalModel": "میچنگ ہیڈنگز (Matching Headings) اور میچنگ پیراگراف انفارمیشن (Matching Paragraph Information) دو مختلف عدسوں سے حل ہوتے ہیں۔ ہیڈنگ کتاب کے باب کے عنوان کی طرح ہوتی ہے جو پورے پیراگراف کے مرکزی خیال اور مقصد کو سمیٹتی ہے، نہ کہ کسی ایک ذیلی مثال کو۔ اس کے برعکس پیراگراف انفارمیشن کتاب کے اشاریے (index) کی طرح ہے جو کسی مخصوص جزئیات، رکاوٹ یا اعداد و شمار کا درست پیراگراف تلاش کرتی ہے۔ پہلے ہیڈنگز حل کر کے پورے متن کا نقشہ بنائیں، پھر تفصیلات تلاش کریں۔",
+          "oneLineTakeaway": "Matching Headings summarizes the entire paragraph's governing function; Matching Paragraph Information hunts a specific paraphrased detail hidden anywhere inside a paragraph."
+        },
+        "coreConcept": {
+          "principleTitle": "Macro-Function Synthesis for Headings vs. Targeted Paraphrase Scanning for Paragraph Info",
+          "explanation": "IELTS intentionally places extra distractor headings (typically 7–9 headings for 5–6 paragraphs) that accurately describe ONE supporting sentence inside a paragraph while missing the paragraph's overarching argument. To beat the Single-Sentence Detail Trap in Matching Headings, read the opening frame, check for a mid-paragraph 'however/yet' pivot (when a paragraph pivots, the true main idea sits AFTER the contrast), and write a 4-word purpose label in your own words before scanning the Roman numerals. Notice that Matching Headings never appear in question order relative to the headings list, though each target paragraph is tested cleanly. Matching Paragraph Information ('Which paragraph contains the following information?') works differently: items are deliberately scrambled out of passage order, the same paragraph may occasionally be used twice (when stated), and the answer frequently rests inside sentence 3 or 4 rather than sentence 1. Watch for abstract category nouns in prompts—words like 'a financial obstacle', 'an unexpected environmental benefit', or 'a comparison with an earlier standard'—and translate each abstract noun into concrete examples you expect to spot in the text.",
+          "band6Specimen": {
+            "label": "Band 6.0 Matching Strategy (Keyword Hook & First-Sentence Tunnel Vision)",
+            "excerpt": "Paragraph D mentions a steel elevator shaft in sentence 3, and Heading vii says 'Advances in elevator engineering', so I match Paragraph D to vii. Then for Paragraph Information ('a reason investors hesitate'), I only skim the first sentence of each paragraph and guess Paragraph A.",
+            "weaknessSummary": "Falls for a single-detail distractor heading instead of reading Paragraph D's structural focus (adaptive office-to-housing conversion limits), and misses a mid-paragraph detail by skimming only topic sentences."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Matching Strategy (Dual-Lens Precision)",
+            "excerpt": "I summarize Paragraph D as 'architectural constraints limiting office-to-apartment retrofits' (deep floor plates, plumbing risers, daylight cores), immediately matching Heading iv while rejecting the single-detail elevator trap. Having mapped all six paragraphs, I jump straight to Paragraph C to confirm the paraphrased detail on why municipal maintenance crews initially struggled with permeable paving.",
+            "strengthSummary": "Uses whole-paragraph gist to lock headings immune to detail traps, then leverages that mental map to pinpoint paraphrased interior evidence rapidly."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Check whether a candidate heading covers 80%+ of the paragraph's sentences; if it describes only one minor illustration, classify it as a detail trap."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "When a passage combines Matching Headings and Paragraph Information, build a 3-word margin map while solving Headings so every Paragraph Info lookup takes seconds rather than a full re-read."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Read each target paragraph fully—paying special attention to any mid-paragraph contrast ('however', 'in reality')—and write a 4-word gist label before viewing the heading list.",
+            "Eliminate distractor headings that mirror a single colorful example or metric without covering the paragraph's central argument.",
+            "On Matching Paragraph Information, decode abstract nouns ('a maintenance drawback', 'a regulatory shift', 'a comparative cost metric') into concrete textual cues before scanning.",
+            "Confirm every selected paragraph by underlining the exact verbatim sentence that proves the match—never rely on general topic overlap."
+          ],
+          "microCheck": {
+            "prompt": "A paragraph spends four sentences explaining why converting deep glass office towers into apartments fails daylight and plumbing standards, and briefly mentions in one clause that construction cranes block nearby bus lanes. Which heading fits?",
+            "awkwardBand6Sentence": "Heading ii — Traffic disruption caused by urban construction equipment.",
+            "naturalBand8Sentence": "Heading iv — Physical design barriers that complicate residential conversion of commercial towers.",
+            "why": "The crane comment is a single-sentence minor detail; the governing claim of the entire paragraph is the architectural barrier to converting commercial offices into housing."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 18,
+          "passageTitle": "Re-Engineering Dense Cities: Sponge Streetscapes, Adaptive Tower Reuse and Fifteen-Minute Micro-Districts",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "For much of the twentieth century, municipal civil engineers treated urban rainfall as a nuisance to be expelled from city limits as quickly as possible through sealed asphalt avenues and subterranean concrete storm drains. As extreme cloudbursts have grown both more frequent and more intense, however, those impermeable pipe networks have repeatedly overwhelmed pumping stations, flooding basements and halting commuter rail lines. Hydrologists now point out that enlarging underground culverts indefinitely is prohibitively expensive and merely shifts peak flood waves downstream to neighboring river towns."
+            },
+            {
+              "label": "B",
+              "text": "In response, dozens of rapidly growing metropolitan areas have embraced the sponge-city model, redesigning ordinary streets to absorb, filter, and slowly release stormwater where it falls. Porous interlocking pavers replace continuous tarmac along side roads, sunken bioswales planted with deep-rooted native sedges border major boulevards, and terraced retention parks double as dry recreation lawns during sunny months before filling like temporary basins during monsoons. Beyond cutting surface flash-flood volumes by nearly half in monitored districts, these vegetated corridors cool overheated summer sidewalks through evapotranspiration and recharge depleted urban groundwater aquifers."
+            },
+            {
+              "label": "C",
+              "text": "Yet shifting from buried grey pipes to distributed green drainage has exposed practical operational hurdles that early master plans rarely anticipated. Municipal maintenance crews accustomed to periodic pipe flushing discovered that porous pavements rapidly lose infiltration capacity unless specialized vacuum sweepers remove fine road dust and fallen leaves twice each season. Furthermore, local transport budgets frequently fund surface resurfacing separately from water utility departments, leaving neither agency eager to absorb ongoing upkeep expenses for shared roadside rain gardens."
+            },
+            {
+              "label": "D",
+              "text": "A parallel transformation is unfolding upward as cities confront widespread vacancies in mid-century commercial office towers alongside acute shortages of affordable family housing. On paper, converting underused office blocks into apartments promises lower embodied carbon emissions than demolition and new construction. In architectural reality, however, many postwar towers feature deep, square floor plates whose central interiors sit more than fifteen meters from exterior windows, leaving windowless cores unsuited for bedrooms. Retrofitting individual water heaters, acoustic partitions, and vertical waste-plumbing stacks across reinforced concrete slabs often pushes conversion costs close to ground-up rebuilding."
+            },
+            {
+              "label": "E",
+              "text": "Where adaptive reuse has succeeded economically, municipal zoning boards paired targeted building-code flexibility with deliberate architectural triage. Rather than forcing every vacant office building into residential units, planners select narrow pre-war structures with operable windows and generous ceiling heights for housing, while repurposing deep-core glass towers into vertical urban clinics, vocational laboratories, or light-manufacturing studios that require less perimeter daylight. Several city councils have also waived mandatory underground parking minimums for transit-adjacent conversions, shaving up to twelve percent off total redevelopment expenditure."
+            },
+            {
+              "label": "F",
+              "text": "Linking resilient streetscapes and repurposed buildings together is a broader shift toward transit-oriented micro-districts designed so residents can reach primary schools, clinics, groceries, and frequent rail stops within a short walk or cycle ride. Critics initially worried that clustering mixed-income apartments beside rail hubs would inflate surrounding land values and price out long-standing working households. Recent evaluations of inclusionary zoning corridors, however, show that when cities mandate permanent affordable housing quotas alongside new rail stations and reinvest transit-adjacent property levies into neighborhood public amenities, mixed-income stability can coexist with sharply lower per-capita car ownership."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l3-q1",
+              "archetype": "matching_headings",
+              "prompt": "Choose the most suitable heading for Paragraph B:",
+              "options": [
+                "i — Why expanding conventional underground storm drains fails modern cloudbursts",
+                "ii — Multi-functional permeable street designs and their dual environmental benefits",
+                "iii — Funding disputes and specialized upkeep challenges for porous city surfaces",
+                "iv — Structural and plumbing obstacles that inflate office-to-apartment conversions",
+                "v — Selective building triage and zoning waivers that make adaptive reuse viable",
+                "vi — How inclusionary transit districts balance compact mobility with housing stability",
+                "vii — Replacing neighborhood recreation lawns with permanent concrete reservoirs"
+              ],
+              "acceptedAnswers": [
+                "ii — Multi-functional permeable street designs and their dual environmental benefits"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "Beyond cutting surface flash-flood volumes by nearly half in monitored districts, these vegetated corridors cool overheated summer sidewalks through evapotranspiration and recharge depleted urban groundwater aquifers.",
+              "explanation": "Paragraph B outlines the sponge-city toolkit (porous pavers, bioswales, retention parks) and highlights its combined flood-reduction, cooling, and aquifer-recharge benefits (Heading ii). Heading vii is a distortion of the dry/wet terraced parks detail."
+            },
+            {
+              "id": "m2-l3-q2",
+              "archetype": "matching_headings",
+              "prompt": "Choose the most suitable heading for Paragraph D:",
+              "options": [
+                "i — Why expanding conventional underground storm drains fails modern cloudbursts",
+                "ii — Multi-functional permeable street designs and their dual environmental benefits",
+                "iii — Funding disputes and specialized upkeep challenges for porous city surfaces",
+                "iv — Structural and plumbing obstacles that inflate office-to-apartment conversions",
+                "v — Selective building triage and zoning waivers that make adaptive reuse viable",
+                "vi — How inclusionary transit districts balance compact mobility with housing stability",
+                "vii — Replacing neighborhood recreation lawns with permanent concrete reservoirs"
+              ],
+              "acceptedAnswers": [
+                "iv — Structural and plumbing obstacles that inflate office-to-apartment conversions"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "In architectural reality, however, many postwar towers feature deep, square floor plates whose central interiors sit more than fifteen meters from exterior windows, leaving windowless cores unsuited for bedrooms. Retrofitting individual water heaters, acoustic partitions, and vertical waste-plumbing stacks across reinforced concrete slabs often pushes conversion costs close to ground-up rebuilding.",
+              "explanation": "After an opening concession about embodied carbon, Paragraph D pivots with 'In architectural reality, however' to detail deep floor-plate daylight limits and plumbing retrofit expenses (Heading iv)."
+            },
+            {
+              "id": "m2-l3-q3",
+              "archetype": "matching_headings",
+              "prompt": "Choose the most suitable heading for Paragraph F:",
+              "options": [
+                "i — Why expanding conventional underground storm drains fails modern cloudbursts",
+                "ii — Multi-functional permeable street designs and their dual environmental benefits",
+                "iii — Funding disputes and specialized upkeep challenges for porous city surfaces",
+                "iv — Structural and plumbing obstacles that inflate office-to-apartment conversions",
+                "v — Selective building triage and zoning waivers that make adaptive reuse viable",
+                "vi — How inclusionary transit districts balance compact mobility with housing stability",
+                "vii — Replacing neighborhood recreation lawns with permanent concrete reservoirs"
+              ],
+              "acceptedAnswers": [
+                "vi — How inclusionary transit districts balance compact mobility with housing stability"
+              ],
+              "proofParagraphLabel": "F",
+              "proofQuote": "Recent evaluations of inclusionary zoning corridors, however, show that when cities mandate permanent affordable housing quotas alongside new rail stations and reinvest transit-adjacent property levies into neighborhood public amenities, mixed-income stability can coexist with sharply lower per-capita car ownership.",
+              "explanation": "Paragraph F frames transit-oriented micro-districts, addresses displacement worries, and concludes that inclusionary quotas preserve mixed-income stability alongside reduced car dependence (Heading vi)."
+            },
+            {
+              "id": "m2-l3-q4",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which paragraph contains the following information? A reference to how conventional drainage expansions inadvertently transfer flood risks to downstream settlements.",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E",
+                "Paragraph F"
+              ],
+              "acceptedAnswers": [
+                "Paragraph A"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "Hydrologists now point out that enlarging underground culverts indefinitely is prohibitively expensive and merely shifts peak flood waves downstream to neighboring river towns.",
+              "explanation": "Paragraph A explicitly states that enlarging underground culverts 'merely shifts peak flood waves downstream to neighboring river towns'."
+            },
+            {
+              "id": "m2-l3-q5",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which paragraph contains the following information? An explanation of an administrative budget split between two municipal departments that complicates ongoing street-level maintenance.",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E",
+                "Paragraph F"
+              ],
+              "acceptedAnswers": [
+                "Paragraph C"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "Furthermore, local transport budgets frequently fund surface resurfacing separately from water utility departments, leaving neither agency eager to absorb ongoing upkeep expenses for shared roadside rain gardens.",
+              "explanation": "Paragraph C details the budget divide between local transport agencies and water utility departments over maintaining roadside rain gardens."
+            },
+            {
+              "id": "m2-l3-q6",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which paragraph contains the following information? A percentage figure showing the financial savings gained by eliminating mandatory parking provisions in converted buildings.",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E",
+                "Paragraph F"
+              ],
+              "acceptedAnswers": [
+                "Paragraph E"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "Several city councils have also waived mandatory underground parking minimums for transit-adjacent conversions, shaving up to twelve percent off total redevelopment expenditure.",
+              "explanation": "Paragraph E specifies that waiving mandatory underground parking minimums shaves 'up to twelve percent off total redevelopment expenditure'."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Headings vs. Paragraph Info Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l3-r1",
+              "prompt": "When a paragraph opens with a traditional view and then introduces 'however' or 'in architectural reality' in sentence 3, where does the true Matching Headings main idea sit?",
+              "expectedKeyPoints": [
+                "After the concessive pivot ('however', 'yet', 'in reality')",
+                "Synthesize the governing argument rather than the opening setup"
+              ],
+              "options": [
+                "Always exclusively in the first five words of sentence 1",
+                "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
+                "Inside the smallest numerical example mentioned once"
+              ],
+              "answer": "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
+              "explanation": "Examiners routinely plant setup sentences at the start of a paragraph before pivoting to the paragraph's real claim; always weigh the full arc after the pivot."
+            },
+            {
+              "id": "m2-l3-r2",
+              "prompt": "Why should you complete Matching Headings before Matching Paragraph Information when both appear on the same passage?",
+              "expectedKeyPoints": [
+                "Headings builds a fast 1-line mental map of every paragraph",
+                "Paragraph Information lookups then jump directly to likely paragraphs without re-reading the entire passage"
+              ],
+              "options": [
+                "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
+                "Matching Paragraph Information is worth zero marks unless Headings are solved first",
+                "Paragraph Information answers always follow alphabetical order A through F"
+              ],
+              "answer": "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
+              "explanation": "Because Paragraph Information questions are scrambled out of passage order, mapping each paragraph during Headings eliminates redundant full-text scans."
+            },
+            {
+              "id": "m2-l3-r3",
+              "prompt": "What defines the classic Single-Sentence Detail Trap in IELTS Matching Headings?",
+              "expectedKeyPoints": [
+                "A distractor heading matches one minor example or side clause inside the paragraph",
+                "It fails to summarize the paragraph's overall purpose"
+              ],
+              "options": [
+                "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
+                "A heading that contains fewer than six words",
+                "A heading written using Roman numerals instead of Arabic digits"
+              ],
+              "answer": "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
+              "explanation": "Verify that your chosen heading accounts for the majority of the paragraph's argument rather than a single illustration."
+            }
+          ],
+          "errorGenomeTags": [
+            "headings_single_detail_trap",
+            "paragraph_info_abstract_nouns",
+            "mid_paragraph_contrast_pivot"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l4",
+      "moduleId": "m2",
+      "orderIndex": 4,
+      "title": "Matching Features (Researchers/Dates) & Matching Sentence Endings",
+      "paper": "reading",
+      "track": "both",
+      "macroThemeId": "higher_education_equity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "GRA"
+      ],
+      "estimatedTotalMin": 30,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 18,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l2",
+          "prerequisiteSkillLabel": "Tracking neutral attribution and which source holds each view"
+        },
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l5",
+          "prerequisiteSkillLabel": "Comparing contrasting viewpoints across multiple named researchers"
+        }
+      ],
+      "readingArchetypes": [
+        "matching_features",
+        "matching_sentence_endings"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Academic & General Training Reading — Multi-Source Attribution & Clause Synthesis (60m · 40 Questions)",
+          "timeBudgetLabel": "18m target · Scan all mentions of each named researcher before matching; test grammar + meaning on endings",
+          "scoreWeightLabel": "25% of Overall Band · Matching Features & Sentence Endings test cross-paragraph precision and syntax control",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "GRA"
+          ],
+          "band6CeilingTrap": "Matching a researcher after reading only their first mention (missing a second appearance two paragraphs later) causes attribution errors, while choosing a Sentence Ending purely because it sounds grammatically fluent ignores whether the passage actually proves that logical link.",
+          "band75TargetShift": "Highlight every occurrence of each named researcher across the entire passage so multi-mention views stay grouped, and run a strict Two-Key Filter on Matching Sentence Endings: grammatical compatibility narrows candidates to 2–3 choices, then verbatim proof-span logic locks the single correct match.",
+          "postU24ScopeNote": "Drawing directly on neutral reporting attribution from Core Unit 17 and viewpoint synthesis from Core Unit 7, this lesson equips you to handle dense multi-researcher passages calmly under exam timing.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u17",
+              "coreLessonId": "u17-l2",
+              "prerequisiteSkillLabel": "Tracking neutral attribution and which source holds each view"
+            },
+            {
+              "coreUnitId": "u7",
+              "coreLessonId": "u7-l5",
+              "prerequisiteSkillLabel": "Comparing contrasting viewpoints across multiple named researchers"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Panel Moderator's Nameplate Board & the Two-Pin Electrical Plug",
+          "everydayMentalModel": "Picture four university panelists speaking across a debate where each speaker takes the microphone twice. For Matching Features, you act like the stenographer tagging every quote to the right nameplate—never stopping after a speaker's first comment because their decisive point may arrive in Round 2. For Matching Sentence Endings, think of a two-pin electrical plug: Pin 1 is grammar fit (tense, subject-verb agreement, preposition fit with the stem) and Pin 2 is textual truth (does the passage prove this exact cause or result?). Both pins must lock in, or the circuit fails.",
+          "urduMentalModel": "میچنگ فیچرز (Matching Features) میں کسی محقق یا ادارے کے صرف پہلے ذکر پر رک جانا عام غلطی ہے؛ پورے متن میں اس نام کے ہر ذکر کو نشان زد کریں تاکہ تمام آرا ایک ساتھ سامنے آ جائیں۔ میچنگ سینٹینس اینڈنگز (Matching Sentence Endings) میں دو تالوں والا اصول لگائیں: پہلا تالا گرامر کی مطابقت ہے (کیا جملے کا اگلا حصہ فاعل، فعل اور زمانے کے ساتھ درست جڑتا ہے) اور دوسرا تالا متن کی تصدیق ہے (کیا مصنف واقعی یہی وجہ یا نتیجہ بیان کرتا ہے)۔ دونوں شرطیں پوری ہوں تبھی جواب درست ہوگا۔",
+          "oneLineTakeaway": "Map every mention of each named researcher across the entire text for Matching Features, and require BOTH grammatical fit AND verbatim textual proof on Matching Sentence Endings."
+        },
+        "coreConcept": {
+          "principleTitle": "Exhaustive Name-Scanning & the Grammar-Plus-Proof Filter for Sentence Endings",
+          "explanation": "Matching Features questions are NOT ordered sequentially by question number, and named scholars or institutions frequently appear in two separate paragraphs (for example, introducing a study in Paragraph B and criticizing a policy in Paragraph E). The fastest Band 8.0 workflow reverses normal reading order: scan the passage for the capitalized names first, mark every occurrence of each person, and check each statement against the complete bundle of claims tied to that name—paying careful attention to pronouns ('she cautions', 'his team found') and counter-citations (when Researcher X summarizes Researcher Y's view only to disagree with it). By contrast, Matching Sentence Endings stems DO follow chronological passage order, and the examiner supplies 2–3 extra distractor endings. Apply a Two-Key Filter: first check syntactic compatibility (singular/plural verb agreement, infinitive vs. 'that'-clause fit, tense consistency) to prune impossible endings instantly; second, locate the stem's proof span in the passage and verify that the surviving ending preserves exact polarity and cause-effect logic rather than merely echoing topical nouns.",
+          "band6Specimen": {
+            "label": "Band 6.0 Matching Error (First-Mention Bias & Plausible-Grammar Guessing)",
+            "excerpt": "Dr. Elena Vance appears in Paragraph B, and that paragraph does not mention employer recognition, so I rule her out—even though she reappears in Paragraph E. On Sentence Endings, Ending D completes the sentence smoothly in English, so I pick D without checking whether the passage blames tuition or living costs.",
+            "weaknessSummary": "Misses a researcher's second appearance later in the passage and trusts grammatical smoothness without confirming factual alignment against the passage."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Matching Trace (Complete Name Map & Two-Key Ending Check)",
+            "excerpt": "I circle every occurrence of Dr. Elena Vance (Paragraphs B and E) and Prof. Kenji Sato (Paragraphs C and F) first, catching Vance's Paragraph E point about employer hiring filters. On Sentence Endings, the stem ends with 'depends primarily on', so I filter for noun-phrase endings first and verify the exact Paragraph D proof span citing living-cost stipends and peer advising.",
+            "strengthSummary": "Captures multi-paragraph researcher mentions cleanly and pairs grammatical pruning with verbatim proof verification."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Watch carefully when one scholar cites another's view ('Although Sato highlights X, Osei counters that Y'): attribute each claim strictly to the person endorsing it."
+            },
+            {
+              "criterion": "GRA",
+              "note": "Sentence-ending stems carry built-in syntactic clues—prepositions ('from', 'on'), singular/plural subjects, and passive agents—that eliminate half the distractor endings in seconds."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Scan the passage rapidly for all occurrences of every named researcher before reading the Matching Features statements so no second-half quote goes unseen.",
+            "Verify pronoun ownership ('her cohort', 'his longitudinal dataset') whenever two scholars are contrasted inside the same paragraph.",
+            "On Matching Sentence Endings, read the stem in chronological passage order and eliminate any ending that breaks grammar (verb agreement, preposition, or clause structure).",
+            "Check the remaining grammatically valid endings directly against the passage proof span to rule out opposite-polarity or half-true distractors."
+          ],
+          "microCheck": {
+            "prompt": "Passage: 'While Dr. Sato praises short modular certificates for accelerating mid-career software updates, Dr. Osei warns that unaccredited short courses rarely carry weight with regulated hospital employers.' Who argues that unaccredited short modules lack recognition in regulated healthcare hiring?",
+            "awkwardBand6Sentence": "Dr. Sato, because his name appears first in the sentence describing short modular certificates.",
+            "naturalBand8Sentence": "Dr. Osei, because the concessive clause pairs Sato with praise for software updates while attributing the warning about regulated hospital employers directly to Osei.",
+            "why": "Proximity to a topic noun does not equal ownership of the viewpoint—always match the exact reporting verb ('praises' vs. 'warns') to its grammatical subject."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 18,
+          "passageTitle": "Rethinking Pathways Through Higher Education: Micro-Credentials, Apprenticeships and First-Generation Persistence",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "Across both high-income and emerging economies, rising university tuition and rapid shifts in workplace technology have intensified scrutiny over whether conventional four-year degrees remain the sole reliable gateway to skilled employment. Policymakers increasingly promote stackable micro-credentials and paid technical apprenticeships alongside traditional bachelor's curricula, hoping to widen access for learners from lower-income households. At the same time, major regional employers frequently complain that rigid academic syllabi lag several years behind emerging digital and industrial tooling. Yet longitudinal tracking studies reveal sharp disagreements among education scholars over which reforms genuinely narrow socioeconomic gaps and which merely shift inequalities into new tiers."
+            },
+            {
+              "label": "B",
+              "text": "Dr. Elena Vance, a labor economist tracking eighty thousand adult learners over six years, found that short digital certificates produced measurable wage gains primarily among workers who already held an undergraduate degree and used modular courses to update specific analytical tools. Among applicants without prior tertiary qualifications, however, standalone badges rarely opened entry-level corporate interviews unless paired with verified workplace portfolios. Vance notes that treating brief online certificates as a universal substitute for foundational higher education risks steering disadvantaged youths into narrower, lower-ceiling roles."
+            },
+            {
+              "label": "C",
+              "text": "A contrasting perspective comes from Prof. Kenji Sato, who evaluated dual-track technical apprenticeships co-designed by regional engineering councils and community colleges. In Sato's multi-region dataset, apprentices who split their week between paid factory diagnostics and accredited college mathematics achieved higher five-year employment stability than peers graduating from general humanities degrees with substantial debt. Sato stresses that employer co-governance is the decisive ingredient: when industry associations help audit workshop assessments directly, hiring managers trust the credential without demanding a four-year diploma."
+            },
+            {
+              "label": "D",
+              "text": "While debates over alternative credentials capture headlines, sociologist Dr. Amara Osei directs attention back to why nearly one-third of first-generation undergraduates who do enter four-year universities leave before completing their second year. Analyzing administrative records across fourteen public campuses, Osei demonstrated that academic unpreparedness accounted for far fewer withdrawals than compounding non-tuition shocks—specifically unpredictable housing costs, part-time shift clashes, and unfamiliar institutional advising rules. Campuses that paired emergency living-cost micro-grants with structured first-year peer mentoring raised second-year retention by fourteen percentage points."
+            },
+            {
+              "label": "E",
+              "text": "Returning to the hiring side of the equation, Dr. Elena Vance warns that well-intentioned degree-free recruitment pledges frequently stall inside automated human-resources pipelines. Even after senior executives announce skills-first hiring campaigns, mid-level department screens often default back to familiar university prestige markers whenever applicant volume surges. Internal audit transcripts show that busy division managers treat selective degree labels as a quick defensive shield in case a new hire underperforms during probation. Unless firms replace legacy screening rubrics with standardized work-sample tasks, Vance argues, credentials earned outside prestigious campuses remain systematically discounted during high-volume hiring rounds."
+            },
+            {
+              "label": "F",
+              "text": "Synthesizing these competing strands, curriculum historian Dr. Henrik Lindholm rejects the binary choice between broad academic study and narrow technical training. Tracing European polytechnic reforms over fifty years, Lindholm shows that national systems achieve the highest upward mobility when modular credits earned through paid apprenticeships transfer smoothly toward full university degrees without repeating introductory coursework. When credit transfer pathways remain sealed off, technical routes quickly acquire social stigma; when bridges stay open in both directions, students can adjust ambitions as industries evolve."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l4-q1",
+              "archetype": "matching_features",
+              "prompt": "Match the finding or argument to the correct researcher: Direct participation by industry associations in verifying practical assessments builds strong employer trust without requiring a four-year degree.",
+              "options": [
+                "Dr. Elena Vance",
+                "Prof. Kenji Sato",
+                "Dr. Amara Osei",
+                "Dr. Henrik Lindholm"
+              ],
+              "acceptedAnswers": [
+                "Prof. Kenji Sato"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "Sato stresses that employer co-governance is the decisive ingredient: when industry associations help audit workshop assessments directly, hiring managers trust the credential without demanding a four-year diploma.",
+              "explanation": "Paragraph C explicitly attributes this claim about employer co-governance and audited workshop assessments to Prof. Kenji Sato."
+            },
+            {
+              "id": "m2-l4-q2",
+              "archetype": "matching_features",
+              "prompt": "Match the finding or argument to the correct researcher: Public commitments to skills-first recruitment often break down in practice when busy hiring screens revert to prestigious university labels.",
+              "options": [
+                "Dr. Elena Vance",
+                "Prof. Kenji Sato",
+                "Dr. Amara Osei",
+                "Dr. Henrik Lindholm"
+              ],
+              "acceptedAnswers": [
+                "Dr. Elena Vance"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "Even after senior executives announce skills-first hiring campaigns, mid-level department screens often default back to familiar university prestige markers whenever applicant volume surges.",
+              "explanation": "Checking Dr. Elena Vance's second appearance in Paragraph E captures her warning that automated and mid-level screens revert to university prestige markers during high-volume hiring."
+            },
+            {
+              "id": "m2-l4-q3",
+              "archetype": "matching_features",
+              "prompt": "Match the finding or argument to the correct researcher: Financial and scheduling pressures outside the classroom explain far more early university withdrawals than weak prior academic preparation.",
+              "options": [
+                "Dr. Elena Vance",
+                "Prof. Kenji Sato",
+                "Dr. Amara Osei",
+                "Dr. Henrik Lindholm"
+              ],
+              "acceptedAnswers": [
+                "Dr. Amara Osei"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "Analyzing administrative records across fourteen public campuses, Osei demonstrated that academic unpreparedness accounted for far fewer withdrawals than compounding non-tuition shocks—specifically unpredictable housing costs, part-time shift clashes, and unfamiliar institutional advising rules.",
+              "explanation": "Paragraph D attributes this finding across fourteen public campuses directly to Dr. Amara Osei."
+            },
+            {
+              "id": "m2-l4-q4",
+              "archetype": "matching_sentence_endings",
+              "prompt": "Complete the sentence using the correct ending (A–F): According to Dr. Vance's six-year study, brief digital certificates raised salaries mainly for learners who ...",
+              "options": [
+                "A — already possessed an undergraduate qualification and sought targeted skill updates.",
+                "B — abandoned paid technical apprenticeships before completing workshop audits.",
+                "C — received emergency living-cost grants alongside structured peer advising.",
+                "D — transferred modular workshop credits smoothly into university degree programs.",
+                "E — replaced standardized work-sample tasks with legacy prestige filters.",
+                "F — graduated from general humanities courses without incurring any student debt."
+              ],
+              "acceptedAnswers": [
+                "A — already possessed an undergraduate qualification and sought targeted skill updates."
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "short digital certificates produced measurable wage gains primarily among workers who already held an undergraduate degree and used modular courses to update specific analytical tools.",
+              "explanation": "Both grammar ('learners who already possessed...') and Paragraph B's exact proof confirm Ending A."
+            },
+            {
+              "id": "m2-l4-q5",
+              "archetype": "matching_sentence_endings",
+              "prompt": "Complete the sentence using the correct ending (A–F): Public universities studied by Dr. Osei substantially boosted second-year retention among first-generation students who ...",
+              "options": [
+                "A — already possessed an undergraduate qualification and sought targeted skill updates.",
+                "B — abandoned paid technical apprenticeships before completing workshop audits.",
+                "C — received emergency living-cost grants alongside structured peer advising.",
+                "D — transferred modular workshop credits smoothly into university degree programs.",
+                "E — replaced standardized work-sample tasks with legacy prestige filters.",
+                "F — graduated from general humanities courses without incurring any student debt."
+              ],
+              "acceptedAnswers": [
+                "C — received emergency living-cost grants alongside structured peer advising."
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "Campuses that paired emergency living-cost micro-grants with structured first-year peer mentoring raised second-year retention by fourteen percentage points.",
+              "explanation": "Paragraph D confirms that combining emergency living-cost micro-grants with structured peer mentoring lifted second-year retention by 14 percentage points (Ending C)."
+            },
+            {
+              "id": "m2-l4-q6",
+              "archetype": "matching_sentence_endings",
+              "prompt": "Complete the sentence using the correct ending (A–F): Dr. Lindholm's fifty-year review indicates that technical education avoids social stigma when students can ...",
+              "options": [
+                "A — already possessed an undergraduate qualification and sought targeted skill updates.",
+                "B — abandoned paid technical apprenticeships before completing workshop audits.",
+                "C — received emergency living-cost grants alongside structured peer advising.",
+                "D — transfer modular workshop credits smoothly into university degree programs.",
+                "E — replace standardized work-sample tasks with legacy prestige filters.",
+                "F — graduate from general humanities courses without incurring any student debt."
+              ],
+              "acceptedAnswers": [
+                "D — transfer modular workshop credits smoothly into university degree programs."
+              ],
+              "proofParagraphLabel": "F",
+              "proofQuote": "Lindholm shows that national systems achieve the highest upward mobility when modular credits earned through paid apprenticeships transfer smoothly toward full university degrees without repeating introductory coursework. When credit transfer pathways remain sealed off, technical routes quickly acquire social stigma",
+              "explanation": "Modal verb syntax ('students can transfer...') narrows options immediately to D, E, or F, and Paragraph F's proof on smooth credit transfer locks Ending D."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Features & Sentence Endings Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l4-r1",
+              "prompt": "Why is scanning the entire passage for every mention of each named researcher essential before answering Matching Features?",
+              "expectedKeyPoints": [
+                "Researchers often appear in more than one paragraph",
+                "Stopping at a researcher's first mention misses second-half arguments"
+              ],
+              "options": [
+                "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
+                "Because Matching Features questions always appear in strict chronological order",
+                "Because each researcher can only ever be selected once"
+              ],
+              "answer": "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
+              "explanation": "Mapping all appearances of each name up front prevents missing a crucial Paragraph E or F claim tied to a scholar introduced earlier."
+            },
+            {
+              "id": "m2-l4-r2",
+              "prompt": "What are the two mandatory filters in the Band 8.0 Two-Key Check for Matching Sentence Endings?",
+              "expectedKeyPoints": [
+                "Grammatical compatibility with the stem (tense, modal, verb agreement)",
+                "Exact factual/logical verification against the passage proof span"
+              ],
+              "options": [
+                "Word length symmetry and alphabetical order",
+                "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
+                "Choosing whichever ending shares the most repeated nouns with the stem"
+              ],
+              "answer": "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
+              "explanation": "Grammar rapidly cuts the candidate pool, while verbatim proof-span verification blocks grammatically smooth but factually false distractors."
+            },
+            {
+              "id": "m2-l4-r3",
+              "prompt": "In Matching Sentence Endings, do the question stems normally follow the order of information in the passage?",
+              "expectedKeyPoints": [
+                "Yes — sentence-ending stems follow chronological passage order",
+                "The list of endings (A–F) is scrambled and contains extra distractors"
+              ],
+              "options": [
+                "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
+                "No — neither the stems nor the endings follow any passage order",
+                "Every single lettered ending is always used exactly once"
+              ],
+              "answer": "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
+              "explanation": "Tracking chronological stem progression lets you bracket each search cleanly between the previous and next proof spans."
+            }
+          ],
+          "errorGenomeTags": [
+            "matching_features_multi_mention",
+            "sentence_endings_two_key_filter",
+            "attribution_ownership_check"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l5",
+      "moduleId": "m2",
+      "orderIndex": 5,
+      "title": "Summary Completion (Passage Words & Word-Box Synonyms) With Grammar Clues",
+      "paper": "reading",
+      "track": "academic",
+      "macroThemeId": "public_health_longevity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "SPELLING_WORD_LIMIT",
+        "LR"
+      ],
+      "estimatedTotalMin": 30,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 18,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l2",
+          "prerequisiteSkillLabel": "Mapping condensed summary phrasing back to original passage clauses"
+        },
+        {
+          "coreUnitId": "u3",
+          "coreLessonId": "u3-l2",
+          "prerequisiteSkillLabel": "Using clause connectors to predict missing grammatical word classes"
+        }
+      ],
+      "readingArchetypes": [
+        "summary_completion_text",
+        "summary_completion_box"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Academic Reading — Verbatim Gap-Fill & Synonym Word-Box Summaries (60m · 40 Questions)",
+          "timeBudgetLabel": "18m target · Predict word class first, then match verbatim text (Part 1) or semantic synonyms (Part 2)",
+          "scoreWeightLabel": "25% of Overall Band · Summary Completion rewards grammar prediction and precision paraphrase mapping",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "SPELLING_WORD_LIMIT",
+            "LR"
+          ],
+          "band6CeilingTrap": "Inserting a grammatically mismatched word class (putting a verb where a plural noun belongs), paraphrasing when exact passage wording is required, or picking a Word-Box option merely because it looks related to the topic costs rapid raw marks.",
+          "band75TargetShift": "Use the surrounding grammar ('an ___', 'causes ___ to rise', 'a steep decline in ___') to predict part of speech and singular/plural form BEFORE locating the target paragraph, copy exact passage words within maxWords for Text Summary, and map exact contextual synonyms for Word-Box Summary.",
+          "postU24ScopeNote": "Extending Core Unit 7 paraphrasing and Core Unit 3 clause linking, this lesson pairs grammatical gap-prediction with exact lexical verification across both IELTS Summary Completion variants.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u7",
+              "coreLessonId": "u7-l2",
+              "prerequisiteSkillLabel": "Mapping condensed summary phrasing back to original passage clauses"
+            },
+            {
+              "coreUnitId": "u3",
+              "coreLessonId": "u3-l2",
+              "prerequisiteSkillLabel": "Using clause connectors to predict missing grammatical word classes"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Shaped Jigsaw Socket: Exact Puzzle Cutout vs. Equivalent Replacement Tile",
+          "everydayMentalModel": "Every blank in an IELTS summary has a shaped grammatical socket around it: 'triggers the release of ___' wants a noun, while 'become increasingly ___' wants an adjective. In Passage-Word Summary Completion, you lift the exact original puzzle piece straight out of the passage without trimming or altering its spelling, obeying the strict word limit. In Word-Box Summary Completion, the examiner hides the original piece and gives you seven replacement tiles—you must select the one synonym tile that fits BOTH the socket's grammar and the passage's exact meaning.",
+          "urduMentalModel": "سمری کمپلیشن (Summary Completion) میں خالی جگہ کے اردگرد کے الفاظ آپ کو پہلے ہی بتا دیتے ہیں کہ وہاں اسم (noun)، صفت (adjective) یا جمع/واحد کیا آنا ہے۔ عبارت سے الفاظ والے سوالات (Text Summary) میں متن سے ہو بہو درست الفاظ، درست ہجے اور الفاظ کی حد کے اندر رہ کر نقل کریں۔ جبکہ ورڈ باکس (Word-Box) والے سوالات میں متن کے اصل لفظ کے بجائے باکس میں موجود اس کا درست ہم معنی (synonym) منتخب کرنا ہوتا ہے جو گرامر اور مفہوم دونوں پر پورا اترے۔",
+          "oneLineTakeaway": "Predict grammatical word class and number before scanning; copy exact passage words within maxWords for Text Summary, and pick exact contextual synonyms for Word-Box Summary."
+        },
+        "coreConcept": {
+          "principleTitle": "Grammatical Slot Prediction & Verbatim vs. Synonym Summary Mapping",
+          "explanation": "IELTS tests two distinct forms of Summary Completion. In Summary Completion (Passage Words), you must extract verbatim words from the passage without changing word form—so if the summary reads 'reduces evening production of ___', and the passage says 'suppresses nocturnal secretion of melatonin', the exact verbatim noun 'melatonin' fits cleanly without repeating words already printed before or after the blank (never write 'of melatonin'). In Summary Completion (Word Box), you are handed a bank of 6–9 lettered nouns, adjectives, or verbs where the correct answer is usually a precise synonym or abstract paraphrase of the passage phrase rather than the literal passage word (for example, 'chronic sleep irregularity' in the text mapped to 'inconsistency' in the box). In both formats, start by locating the summary's anchor paragraph (summaries typically condense 2–4 contiguous paragraphs rather than the whole text), diagnose the grammatical slot (singular vs. plural noun, adjective, or uncountable noun), and verify collocation fit by re-reading the completed sentence aloud mentally.",
+          "band6Specimen": {
+            "label": "Band 6.0 Summary Trace (Word-Repetition & Surface-Association Error)",
+            "excerpt": "For the blank 'a sharp rise in evening ___', I wrote 'in blood glucose' (3 words, repeating 'in' and breaking the 2-word limit). For the Word-Box blank about why mobile clinics worked, I picked 'costly' just because the paragraph mentioned budgets.",
+            "weaknessSummary": "Duplicates the preposition already printed before the gap, violates the word limit, and picks a Word-Box distractor with opposite polarity because it shares a loose financial association."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Summary Trace (Slot Diagnosis & Synonym Verification)",
+            "excerpt": "The frame 'a sharp rise in evening ___' needs a noun phrase without repeating 'in'; Paragraph C proves 'blood glucose' (2 words, exact match). On the Word-Box item, the gap 'improving early ___ among shift workers' requires a noun paraphrasing 'spotting early warning signs', cleanly matching 'D — detection' while ruling out adjectives.",
+            "strengthSummary": "Avoids preposition duplication, honors maxWords cleanly, filters Word-Box choices by part of speech first, and verifies synonym polarity."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Check words immediately before and after every Text Summary blank so you never duplicate an article ('a'/'the') or preposition ('of'/'in') that pushes you over maxWords."
+            },
+            {
+              "criterion": "LR",
+              "note": "Word-Box distractors frequently mix positive and negative synonyms from the same semantic family ('reluctance' vs. 'participation'); verify directional meaning in the proof span."
+            },
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Read the completed summary sentence back end-to-end; any awkward tense or plural clash immediately flags a wrong word-class selection."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Read the entire summary paragraph once to bracket which 2–4 passage paragraphs it condenses before filling any blank.",
+            "Label each blank with its required part of speech (singular noun, plural noun, uncountable noun, or adjective) and check adjacent prepositions/articles.",
+            "For Passage-Word blanks, lift exact verbatim words from the proof span, never exceed maxWords, and never repeat boundary words already printed around the gap.",
+            "For Word-Box blanks, eliminate options with the wrong grammatical class first, then match the surviving synonym to the exact direction and scope of the passage sentence."
+          ],
+          "microCheck": {
+            "prompt": "Summary sentence: 'Exposure to bright overhead lamps late at night delays the body's release of ___ (NO MORE THAN TWO WORDS).' Passage: 'Intense short-wavelength indoor lighting after dusk delays the pineal release of nocturnal melatonin.' Choose the Band 8.0 answer:",
+            "awkwardBand6Sentence": "of nocturnal melatonin (3 words — repeats 'of' and exceeds maxWords)",
+            "naturalBand8Sentence": "nocturnal melatonin (2 words — exact verbatim noun phrase fitting cleanly after 'of')",
+            "why": "'of' is already printed before the blank, so lifting 'nocturnal melatonin' (or 'melatonin') preserves grammatical flow and strictly respects the TWO WORDS cap."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 18,
+          "passageTitle": "Circadian Light Hygiene, Metabolic Resilience and Community Preventive Screening",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "Modern urban populations spend close to ninety percent of their waking hours indoors, bathed in dim artificial lighting throughout the morning and bright blue-enriched screens long after sunset. Chronobiologists describe this inverted illumination pattern as circadian flattening: without strong daylight contrast between dawn and dusk, the brain's master biological clock receives blurred timing cues. Architectural lighting standards written decades ago prioritized energy efficiency and uniform desk brightness rather than human biological signaling, inadvertently leaving office interiors far dimmer than even an overcast sky. Over months and years, weak alignment between environmental light and internal rhythms quietly erodes sleep depth even among adults who spend eight hours in bed."
+            },
+            {
+              "label": "B",
+              "text": "Controlled laboratory trials clarify the physiological cascade behind this disruption. Specialized retinal ganglion cells respond most strongly to bright morning sunlight, anchoring daytime alertness while setting a biological countdown for nighttime recovery. Because these light-sensitive cells evolved under natural solar cycles, even brief outdoor walks shortly after waking accelerate cortisol stabilization and sharpen daytime cognitive reaction speeds. When households instead sit beneath high-intensity LED panels past ten in the evening, those same receptors suppress the pineal gland's secretion of melatonin, pushing sleep onset later and shortening restorative slow-wave cycles."
+            },
+            {
+              "label": "C",
+              "text": "Disrupted timing signals extend well beyond morning drowsiness into core metabolic regulation. In crossover feeding studies where healthy volunteers ate identical evening meals either three hours before bedtime or immediately prior to sleep under bright room lamps, late-eaters exhibited pronounced spikes in blood glucose and elevated next-morning insulin resistance. Researchers concluded that pancreatic cells follow strict circadian schedules, processing nutrients far more efficiently during daylight windows than during biological night."
+            },
+            {
+              "label": "D",
+              "text": "Translating laboratory chronobiology into population longevity presents major real-world obstacles for rotating-shift personnel in hospitals, logistics depots, and transport networks. Telling overnight nurses or warehouse technicians simply to sleep at night is neither realistic nor helpful. Epidemiological cohorts tracking multi-year rotating crews consistently document elevated rates of hypertension, gastrointestinal discomfort, and cardiometabolic strain compared with daytime peers working identical weekly hours. Forward-looking occupational health teams have instead redesigned workplace lighting schedules—installing tunable amber lamps during pre-dawn break hours and spacing shift rotations forward rather than backward—which reduced self-reported exhaustion and cut workplace safety errors."
+            },
+            {
+              "label": "E",
+              "text": "Public-health agencies have simultaneously examined why chronic metabolic conditions such as early hypertension and pre-diabetes remain undiagnosed for years among working-age adults. Traditional hospital clinics operating strictly between nine and five create steep logistical barriers for hourly workers who forfeit wages whenever they take unpaid time off for routine checkups. Long commutes to central outpatient wings and multi-week referral queues further deter people who feel outwardly healthy and assume minor fatigue reflects routine work stress. Consequently, many residents postpone clinical visits until preventable risk factors escalate into acute emergencies requiring costly inpatient admission."
+            },
+            {
+              "label": "F",
+              "text": "Recent municipal pilots offer a practical counterweight through mobile neighborhood screening vans stationed beside commuter transit hubs and evening community markets. Offering ten-minute blood-pressure checks, point-of-care glucose strips, and brief lifestyle coaching at zero out-of-pocket fee, these street-level units substantially increased early detection among previously unscreened shift workers. Health economists tracking three pilot districts calculated that every dollar invested in accessible evening screening prevented nearly four dollars in subsequent emergency hospital expenditure."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l5-q1",
+              "archetype": "summary_completion_text",
+              "prompt": "Summary Completion (Passage Words — NO MORE THAN TWO WORDS): Chronobiologists refer to the muted contrast between dim indoor mornings and bright artificial nights as ___.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "circadian flattening"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "Chronobiologists describe this inverted illumination pattern as circadian flattening: without strong daylight contrast between dawn and dusk, the brain's master biological clock receives blurred timing cues.",
+              "explanation": "Paragraph A names the pattern verbatim as 'circadian flattening' (2 words, noun phrase fitting cleanly after 'as')."
+            },
+            {
+              "id": "m2-l5-q2",
+              "archetype": "summary_completion_text",
+              "prompt": "Summary Completion (Passage Words — NO MORE THAN TWO WORDS): Bright evening LED exposure acts through specialized retinal cells to suppress the pineal gland's release of ___.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "melatonin"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "When households instead sit beneath high-intensity LED panels past ten in the evening, those same receptors suppress the pineal gland's secretion of melatonin, pushing sleep onset later and shortening restorative slow-wave cycles.",
+              "explanation": "Paragraph B confirms 'secretion of melatonin'; because 'of' already precedes the blank, the exact 1-word noun 'melatonin' completes the summary."
+            },
+            {
+              "id": "m2-l5-q3",
+              "archetype": "summary_completion_text",
+              "prompt": "Summary Completion (Passage Words — NO MORE THAN TWO WORDS): Volunteers who consumed identical meals right before sleeping under bright light experienced sharp increases in ___.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "blood glucose"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "late-eaters exhibited pronounced spikes in blood glucose and elevated next-morning insulin resistance.",
+              "explanation": "Paragraph C pairs 'pronounced spikes in' (= 'sharp increases in') with the exact 2-word noun phrase 'blood glucose'."
+            },
+            {
+              "id": "m2-l5-q4",
+              "archetype": "summary_completion_box",
+              "prompt": "Summary Completion (Word Box — select the exact synonym from A–G): For overnight hospital and logistics staff, forward-rotating schedules paired with tunable amber pre-dawn lighting helped reduce worker ___.",
+              "options": [
+                "A — fatigue",
+                "B — attendance",
+                "C — reluctance",
+                "D — identification",
+                "E — expenditure",
+                "F — restriction",
+                "G — convenience"
+              ],
+              "acceptedAnswers": [
+                "A — fatigue"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "installing tunable amber lamps during pre-dawn break hours and spacing shift rotations forward rather than backward—which reduced self-reported exhaustion and cut workplace safety errors.",
+              "explanation": "'Exhaustion' in Paragraph D maps cleanly to the Word-Box synonym 'A — fatigue'."
+            },
+            {
+              "id": "m2-l5-q5",
+              "archetype": "summary_completion_box",
+              "prompt": "Summary Completion (Word Box — select the exact synonym from A–G): Standard daytime hospital schedules discourage routine preventive visits because hourly earners face wage loss and scheduling ___.",
+              "options": [
+                "A — fatigue",
+                "B — attendance",
+                "C — reluctance",
+                "D — identification",
+                "E — expenditure",
+                "F — restriction",
+                "G — convenience"
+              ],
+              "acceptedAnswers": [
+                "F — restriction"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "Traditional hospital clinics operating strictly between nine and five create steep logistical barriers for hourly workers who forfeit wages whenever they take unpaid time off for routine checkups.",
+              "explanation": "'Operating strictly between nine and five create steep logistical barriers' in Paragraph E corresponds to scheduling 'F — restriction' (noun matching 'wage loss and scheduling ___')."
+            },
+            {
+              "id": "m2-l5-q6",
+              "archetype": "summary_completion_box",
+              "prompt": "Summary Completion (Word Box — select the exact synonym from A–G): Positioning free mobile screening vans near evening transit corridors boosted early ___ of metabolic risks and saved four times their operating cost in emergency hospital bills.",
+              "options": [
+                "A — fatigue",
+                "B — attendance",
+                "C — reluctance",
+                "D — identification",
+                "E — expenditure",
+                "F — restriction",
+                "G — convenience"
+              ],
+              "acceptedAnswers": [
+                "D — identification"
+              ],
+              "proofParagraphLabel": "F",
+              "proofQuote": "these street-level units substantially increased early detection among previously unscreened shift workers.",
+              "explanation": "'Early detection' in Paragraph F maps directly to the contextual noun synonym 'D — identification'."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Summary Completion Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l5-r1",
+              "prompt": "What is the key difference between Summary Completion (Passage Words) and Summary Completion (Word Box)?",
+              "expectedKeyPoints": [
+                "Passage Words requires exact verbatim words from the text obeying maxWords",
+                "Word Box requires selecting a lettered contextual synonym/paraphrase from the supplied list"
+              ],
+              "options": [
+                "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
+                "Passage Words allows you to invent your own synonyms freely",
+                "Word Box always copies exact words verbatim from Paragraph A"
+              ],
+              "answer": "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
+              "explanation": "Never paraphrase in Passage-Word gaps, and never expect literal surface copies in Word-Box options—test synonym fit and grammar."
+            },
+            {
+              "id": "m2-l5-r2",
+              "prompt": "Before scanning the passage for a Summary Completion answer, what should you inspect immediately around the blank?",
+              "expectedKeyPoints": [
+                "Required part of speech (noun, plural noun, adjective, verb)",
+                "Boundary articles/prepositions ('a', 'an', 'of', 'in') so you do not duplicate them"
+              ],
+              "options": [
+                "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
+                "Only the title of the passage",
+                "How many paragraphs follow the summary box"
+              ],
+              "answer": "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
+              "explanation": "Diagnosing the grammatical socket prevents both wrong-form answers and accidental maxWords violations from duplicated prepositions."
+            },
+            {
+              "id": "m2-l5-r3",
+              "prompt": "How can you quickly eliminate half the distractors in a 7-option Summary Completion Word Box?",
+              "expectedKeyPoints": [
+                "Filter by grammatical word class first",
+                "Verify directional polarity (positive vs. negative meaning) against the proof span"
+              ],
+              "options": [
+                "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
+                "Pick the longest word in the box",
+                "Avoid any word starting with the same letter as the previous answer"
+              ],
+              "answer": "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
+              "explanation": "Grammar plus semantic polarity eliminates distractors systematically in seconds."
+            }
+          ],
+          "errorGenomeTags": [
+            "summary_boundary_word_duplication",
+            "word_box_synonym_polarity",
+            "grammatical_slot_prediction"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l6",
+      "moduleId": "m2",
+      "orderIndex": 6,
+      "title": "Note, Table, Flowchart & Technical Diagram Labelling Precision",
+      "paper": "reading",
+      "track": "both",
+      "macroThemeId": "transport_infrastructure",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "SPELLING_WORD_LIMIT"
+      ],
+      "estimatedTotalMin": 28,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 16,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u14",
+          "coreLessonId": "u14-l1",
+          "prerequisiteSkillLabel": "Following sequential mechanical and technical process stages"
+        },
+        {
+          "coreUnitId": "u14",
+          "coreLessonId": "u14-l2",
+          "prerequisiteSkillLabel": "Tracing cause, mechanism, and result across process steps"
+        }
+      ],
+      "readingArchetypes": [
+        "note_table_flowchart_diagram"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Academic & General Training Reading — Sequential Process, Flowchart & Diagram Labelling (60m · 40 Questions)",
+          "timeBudgetLabel": "16m target · Anchor on technical nouns and directional verbs; check word-limit & hyphen rules",
+          "scoreWeightLabel": "25% of Overall Band · Process/diagram sets offer fast, high-certainty raw marks when scanned methodically",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "SPELLING_WORD_LIMIT"
+          ],
+          "band6CeilingTrap": "Panicking over unfamiliar engineering terminology—or copying an extra descriptive adjective or article beyond ONE WORD ONLY / NO MORE THAN TWO WORDS—turns the most mechanical, high-yield IELTS Reading items into preventable zeroes.",
+          "band75TargetShift": "Treat technical diagrams, tables, and flowcharts as visual cause-and-effect maps: anchor each blank on an adjacent structural landmark (stage verb, arrow direction, or component role), lift the exact verbatim noun or hyphenated compound, and audit spelling and plurals before moving on.",
+          "postU24ScopeNote": "Expanding Core Unit 14's process-sequencing and cause-result tracking, this lesson shows how to extract exact technical component labels without needing an engineering degree.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u14",
+              "coreLessonId": "u14-l1",
+              "prerequisiteSkillLabel": "Following sequential mechanical and technical process stages"
+            },
+            {
+              "coreUnitId": "u14",
+              "coreLessonId": "u14-l2",
+              "prerequisiteSkillLabel": "Tracing cause, mechanism, and result across process steps"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Following a Flat-Pack Assembly Diagram by Arrow Order",
+          "everydayMentalModel": "When you assemble a bicycle pump from a diagram, you do not need a metallurgy degree to know which bolt fits into Step 3—you simply follow the arrow from Step 2 to Step 3 and look for the exact part name printed next to that arrow. IELTS technical flowcharts and diagrams operate identically: ignore intimidating engineering jargon, follow the sequence arrows ('enters', 'converts', 'stored inside', 'returned via'), and copy the exact part or material name within the word limit.",
+          "urduMentalModel": "فلو چارٹ، جدول (table) یا تکنیکی ڈایاگرام والے سوالات میں مشکل سائنسی اصطلاحات سے گھبرانے کی ضرورت نہیں۔ ان سوالات کو پرزے جوڑنے کے نقشے کی طرح دیکھیں: ہر تیر کے نشان اور مرحلے کے فعل (جیسے داخل ہوتا ہے، تبدیل کرتا ہے، محفوظ ہوتا ہے) کی پیروی کرتے ہوئے عبارت کے متعلقہ حصے تک پہنچیں، اور الفاظ کی حد (ایک یا دو الفاظ، جہاں ہائفن والا مرکب لفظ ایک لفظ گنا جاتا ہے) کی سختی سے پابندی کرتے ہوئے درست ہجے کے ساتھ پرزے یا مرحلے کا ہو بہو نام لکھیں۔",
+          "oneLineTakeaway": "Follow directional verbs and stage landmarks rather than guessing jargon, lift exact verbatim component names within maxWords, and count hyphenated compounds as one word."
+        },
+        "coreConcept": {
+          "principleTitle": "Landmark Anchoring, Process Sequencing & Hyphenated Technical Labels",
+          "explanation": "Note, Table, Flowchart, and Technical Diagram questions almost always draw from one concentrated technical section of the passage (typically 2 to 4 paragraphs), though individual labels inside a diagram can occasionally step one sentence backward or forward within that process zone. Four precision habits guarantee 100% accuracy: (1) Anchor on fixed labels already printed in the table header, flowchart box, or diagram callout (for example, 'traction motors', 'upper shaft', 'peak demand'); (2) Decode directional and causal verbs linking each box ('pumped up into', 'stepped down by', 'triggered whenever') to pinpoint the exact sentence describing that mechanism; (3) Match the grammatical form of sibling entries in the same column or stage (noun phrase vs. singular component vs. plural device); and (4) Obey official IELTS word-count rules strictly—hyphenated technical modifiers such as 'solid-state' or 'bi-directional' count as ONE single word, whereas adding an unneeded article ('a', 'the') or extra adjective past the word limit immediately disqualifies the answer.",
+          "band6Specimen": {
+            "label": "Band 6.0 Diagram Trace (Adjective Overload & Missing Plural)",
+            "excerpt": "Step 2 asks for 'NO MORE THAN TWO WORDS' for what reverses AC and DC current. I copied 'modern solid-state inverters' (3 words — over limit!) and for Step 5 I wrote 'steel valve' instead of 'steel valves' even though the diagram note says 'opens twin ___'.",
+            "weaknessSummary": "Exceeds the two-word limit by keeping 'modern' alongside 'solid-state inverters', and ignores the plural grammar clue 'twin' on the diagram note."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Diagram Trace (Landmark Lock & Exact Component Lift)",
+            "excerpt": "I anchor Step 2 on 'converts braking current' in Paragraph C, verify 'solid-state' counts as 1 word so 'solid-state inverters' equals strictly 2 words, and match the 'twin' cue in Step 5 to verify the exact plural 'sluice valves'.",
+            "strengthSummary": "Uses stage verbs to locate components rapidly, enforces hyphen-aware word counting cleanly, and checks plural agreement against surrounding diagram notes."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Check the direction of energy, fluid, or data flow ('into' vs. 'out of', 'decelerating' vs. 'accelerating') so you never swap input and output components on a reversible process."
+            },
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Technical passages contain multi-word noun stacks ('high-capacity solid-state inverters'); strip optional lead adjectives to keep the core noun phrase strictly within maxWords."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Read the flowchart or table title and pre-filled boxes first to bracket the exact technical paragraphs in the passage.",
+            "Track flow direction carefully (charging vs. discharging, braking vs. accelerating) whenever a mechanical system operates in two reversible phases.",
+            "Predict the exact grammatical slot of each blank (component noun, substance, measurement, or plural device) from neighboring box words.",
+            "Copy exact verbatim spelling from the passage, counting hyphenated technical words as 1 word and removing superfluous articles."
+          ],
+          "microCheck": {
+            "prompt": "Flowchart box (NO MORE THAN TWO WORDS): 'During braking, ___ route electrical energy back to the substation busbar.' Passage: 'When a train decelerates approaching a platform, trackside solid-state inverters route surplus direct current back into the substation busbar.' Choose the Band 8.0 answer:",
+            "awkwardBand6Sentence": "trackside solid-state inverters (3 words — exceeds the TWO WORDS cap)",
+            "naturalBand8Sentence": "solid-state inverters (2 words — 'solid-state' counts as 1 word, matching plural verb 'route')",
+            "why": "Official IELTS word counting treats 'solid-state' as one hyphenated word, so 'solid-state inverters' is exactly 2 words and agrees cleanly with the plural verb 'route'."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 16,
+          "passageTitle": "Capturing Kinetic Waste: Regenerative Braking and Subterranean Pumped-Hydro Storage in Urban Metro Networks",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "Every time a fully loaded metropolitan commuter train decelerates into an underground station, its moving mass carries several megajoules of kinetic energy. In older subway systems built during the twentieth century, mechanical friction pads dissipated that momentum almost entirely as waste heat inside deep tunnel walls. Not only did friction braking drive up annual electricity bills, but accumulated tunnel heat also forced transit agencies to run energy-hungry exhaust fans throughout humid summer months to keep station platforms tolerable for passengers."
+            },
+            {
+              "label": "B",
+              "text": "Modern electric fleets recover a substantial portion of that braking energy by briefly reversing the role of the train's onboard traction motors so they operate as electrical generators during deceleration. As the wheels slow down, the motors feed recovered direct current back into the overhead catenary or third rail. Ideally, another train accelerating simultaneously along the same track section draws that surplus electricity immediately, slashing peak utility demand without requiring intermediate storage. Because modern signaling schedules can coordinate station departures within narrow ten-second windows, dense downtown corridors frequently absorb more than half of every braking pulse directly from train to train."
+            },
+            {
+              "label": "C",
+              "text": "In off-peak intervals, however, no accelerating train may be present within the same electrical zone when a commuter set brakes. Without a receptive load on the line, voltage surges rapidly, forcing onboard resistor banks to burn off the excess power as heat once again. To prevent wasted surges, modern substations install trackside solid-state inverters that convert surplus direct current into grid-compatible alternating current or divert it smoothly toward local energy-storage chambers."
+            },
+            {
+              "label": "D",
+              "text": "While lithium-ion battery arrays can absorb brief braking pulses, fire-safety codes in dense underground tunnels strictly limit large chemical battery installations beneath crowded city blocks. Moreover, electrochemical cells degrade steadily under thousands of rapid high-current charge cycles per week, requiring expensive module replacements every five to seven years. Several civil engineering consortia have therefore piloted compact subterranean pumped-hydro reservoirs housed inside decommissioned utility shafts adjacent to major rail interchanges. During braking surpluses, diverted electrical power drives a bi-directional turbine pump that lifts treated water up a vertical lined conduit from a deep lower cavern into a sealed upper holding chamber."
+            },
+            {
+              "label": "E",
+              "text": "When three or more trains depart simultaneously during the morning rush hour, automated substation sensors detect a sharp line-voltage drop and open twin sluice valves at the base of the upper holding chamber. Gravity drives the stored water rapidly back down the vertical conduit, spinning the same reversible turbine in reverse to generate an immediate burst of supplemental electricity. Because the water circulates inside a closed loop with minimal evaporation, engineers only top up the reservoir periodically using filtered tunnel seepage."
+            },
+            {
+              "label": "F",
+              "text": "Operational audits from a two-year trial along a high-frequency commuter corridor demonstrated that combining regenerative inverters with shaft-based pumped storage cut net traction electricity consumption by twenty-two percent and lowered peak platform air temperatures by nearly three degrees Celsius. Maintenance logs also confirmed minimal mechanical wear on the reversible turbine blades compared with heavy-duty friction brake linings, extending overhaul intervals across the test fleet. Although excavating new vertical shafts from scratch remains costly in solid granite bedrock, retrofitting existing disused ventilation shafts delivers payback periods under seven years—making kinetic-energy harvesting an attractive upgrade for aging metropolitan railways worldwide."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l6-q1",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Process Flowchart — Stage 1 (NO MORE THAN TWO WORDS): In legacy subway fleets, deceleration momentum was converted into trapped tunnel heat by mechanical ___.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "friction pads"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "In older subway systems built during the twentieth century, mechanical friction pads dissipated that momentum almost entirely as waste heat inside deep tunnel walls.",
+              "explanation": "Paragraph A states that 'mechanical friction pads' dissipated momentum as waste heat; since 'mechanical' precedes the blank, 'friction pads' (2 words) fits cleanly."
+            },
+            {
+              "id": "m2-l6-q2",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Process Flowchart — Stage 2 (NO MORE THAN TWO WORDS): On modern electric trains, slowing wheels reverse the onboard ___ so they act temporarily as electrical generators.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "traction motors"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "Modern electric fleets recover a substantial portion of that braking energy by briefly reversing the role of the train's onboard traction motors so they operate as electrical generators during deceleration.",
+              "explanation": "Paragraph B identifies 'traction motors' (2 words) right after 'onboard'."
+            },
+            {
+              "id": "m2-l6-q3",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Technical Table — Off-Peak Voltage Control (NO MORE THAN TWO WORDS): When no nearby train is accelerating, trackside ___ convert surplus braking DC power or route it to storage.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "solid-state inverters"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "To prevent wasted surges, modern substations install trackside solid-state inverters that convert surplus direct current into grid-compatible alternating current or divert it smoothly toward local energy-storage chambers.",
+              "explanation": "Paragraph C names 'solid-state inverters'. Under official IELTS rules, the hyphenated compound 'solid-state' counts as 1 word, making 'solid-state inverters' exactly 2 words."
+            },
+            {
+              "id": "m2-l6-q4",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Diagram Label — Charging Shaft Component (ONE WORD ONLY): Diverted braking energy powers a ___ turbine pump that lifts water upward into the sealed upper chamber.",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "bi-directional"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "During braking surpluses, diverted electrical power drives a bi-directional turbine pump that lifts treated water up a vertical lined conduit from a deep lower cavern into a sealed upper holding chamber.",
+              "explanation": "Paragraph D specifies 'a bi-directional turbine pump'. Because hyphenated compounds count as 1 single word, 'bi-directional' strictly obeys ONE WORD ONLY."
+            },
+            {
+              "id": "m2-l6-q5",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Diagram Label — Peak-Rush Discharge Gate (NO MORE THAN TWO WORDS): When multiple trains depart together and line voltage drops, automated sensors open twin ___ to release stored water downward.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "sluice valves"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "When three or more trains depart simultaneously during the morning rush hour, automated substation sensors detect a sharp line-voltage drop and open twin sluice valves at the base of the upper holding chamber.",
+              "explanation": "Paragraph E confirms 'twin sluice valves' (2 words, plural required to match 'twin')."
+            },
+            {
+              "id": "m2-l6-q6",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Technical Note — Reservoir Refill Source (NO MORE THAN TWO WORDS): Because the closed water loop loses very little to evaporation, engineers periodically replenish it with filtered ___.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "tunnel seepage"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "Because the water circulates inside a closed loop with minimal evaporation, engineers only top up the reservoir periodically using filtered tunnel seepage.",
+              "explanation": "Paragraph E specifies 'filtered tunnel seepage'; with 'filtered' printed before the blank, 'tunnel seepage' (2 words) completes the note cleanly."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Process & Diagram Labelling Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l6-r1",
+              "prompt": "A diagram instruction reads 'ONE WORD ONLY'. Which candidate answer is counted as 1 word and accepted under official IELTS rules?",
+              "expectedKeyPoints": [
+                "Hyphenated compounds count as 1 single word",
+                "'bi-directional' counts as 1 word, whereas 'sluice valves' counts as 2 words"
+              ],
+              "options": [
+                "bi-directional (hyphenated compounds count as 1 word)",
+                "sluice valves (noun pairs count as 1 word)",
+                "a turbine (articles are ignored in word count)"
+              ],
+              "answer": "bi-directional (hyphenated compounds count as 1 word)",
+              "explanation": "Official IELTS word counting treats hyphenated words as 1 word and counts articles ('a', 'the') as separate words."
+            },
+            {
+              "id": "m2-l6-r2",
+              "prompt": "Why do directional verbs ('lifted up into' vs. 'released down through') matter so much in technical flowchart questions?",
+              "expectedKeyPoints": [
+                "Reversible systems use different paths/roles during charging vs. discharging",
+                "Directional verbs prevent swapping input and output components"
+              ],
+              "options": [
+                "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
+                "They tell you which paragraph is longest",
+                "They allow you to paraphrase component names freely"
+              ],
+              "answer": "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
+              "explanation": "Reversible engineering systems reuse pipes or turbines in opposing directions; verifying flow direction locks the exact stage component."
+            },
+            {
+              "id": "m2-l6-r3",
+              "prompt": "When the text reads 'install trackside solid-state inverters' and the flowchart blank already prints 'trackside ___ (NO MORE THAN TWO WORDS)', what should you type?",
+              "expectedKeyPoints": [
+                "Do not repeat 'trackside'",
+                "Type 'solid-state inverters' (2 words)"
+              ],
+              "options": [
+                "trackside solid-state inverters",
+                "solid-state inverters",
+                "solid state inverter"
+              ],
+              "answer": "solid-state inverters",
+              "explanation": "Dropping the already-printed word 'trackside' keeps the count strictly at 2 words and preserves the required plural noun 'inverters'."
+            }
+          ],
+          "errorGenomeTags": [
+            "diagram_direction_swap",
+            "hyphenated_word_count_rule",
+            "plural_agreement_diagram_note"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l7",
+      "moduleId": "m2",
+      "orderIndex": 7,
+      "title": "Multi-Select Multiple Choice & High-Difficulty Distractor Elimination",
+      "paper": "reading",
+      "track": "both",
+      "macroThemeId": "media_advertising_trust",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING"
+      ],
+      "estimatedTotalMin": 30,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 18,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u19",
+          "coreLessonId": "u19-l5",
+          "prerequisiteSkillLabel": "Spotting overgeneralization and qualifier traps (\"always\", \"solely\")"
+        },
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l5",
+          "prerequisiteSkillLabel": "Filtering out-of-context quotes and partial-truth distractors"
+        }
+      ],
+      "readingArchetypes": [
+        "multiple_choice_multi",
+        "true_false_not_given"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Academic & General Training Reading — Multi-Select (Choose TWO) & High-Difficulty Qualifier Traps (60m · 40 Questions)",
+          "timeBudgetLabel": "18m target · Verify EVERY option independently as a mini True/False test; watch extreme qualifiers",
+          "scoreWeightLabel": "25% of Overall Band · Choose-TWO items and Section 3 T/F/NG sets separate Band 7.0 from Band 8.5",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING"
+          ],
+          "band6CeilingTrap": "Falling for Half-True Distractors—options whose first half accurately echoes a passage fact while the second half adds an unstated cause, an inflated scope ('solely', 'universal'), or a reversed outcome—frequently leaves candidates getting only 1 out of 2 correct on Multi-Select sets.",
+          "band75TargetShift": "Audit each of the five A–E statements as an independent true-or-false claim against the exact proof zone, rejecting any choice with even one corrupted modifier or unsupported causal tail, and isolate every qualifier word before judging T/F/NG.",
+          "postU24ScopeNote": "Extending Core Unit 19's overgeneralization checks and Core Unit 17's out-of-context quote filtering, this lesson builds surgical resistance to the hardest Section 3 IELTS distractors.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u19",
+              "coreLessonId": "u19-l5",
+              "prerequisiteSkillLabel": "Spotting overgeneralization and qualifier traps (\"always\", \"solely\")"
+            },
+            {
+              "coreUnitId": "u17",
+              "coreLessonId": "u17-l5",
+              "prerequisiteSkillLabel": "Filtering out-of-context quotes and partial-truth distractors"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Counterfeit Banknote Test: One Wrong Watermark Fails the Whole Bill",
+          "everydayMentalModel": "A skilled counterfeiter never prints a ridiculous green cartoon dollar; they get 90% of the borders, serial fonts, and portrait right and slip in one tiny flaw. High-difficulty IELTS Multi-Select distractors work the exact same way: the opening clause matches the passage word-for-word to lull your brain into nodding 'yes', while the closing three words quietly swap 'some' for 'all' or reverse who paid the cost. Inspect every single clause of an option—if even three words fail verification, cross the entire option out.",
+          "urduMentalModel": "آئی ایل ٹی ایس کے مشکل کثیر الانتخابی سوالات (Choose TWO from A–E) میں غلط اختیارات جعلی نوٹ کی طرح بنائے جاتے ہیں جن کا پہلا آدھا حصہ متن کے مطابق درست لگتا ہے، مگر آخری چند الفاظ میں کوئی انتہا پسند لفظ (جیسے 'صرف'، 'ہمیشہ'، 'تمام') یا الٹا نتیجہ شامل کر دیا جاتا ہے۔ ہر اختیار (A تا E) کو علیحدہ طور پر متن کی کسوٹی پر پرکھیں؛ اگر کسی اختیار کا ایک معمولی حصہ بھی متن سے متصادم یا غیر مصدقہ ہو تو پورا اختیار فوراً مسترد کر دیں۔",
+          "oneLineTakeaway": "Test every clause of each A–E option like a counterfeit inspection—half-true statements with one corrupted qualifier or causal tail are always traps."
+        },
+        "coreConcept": {
+          "principleTitle": "Dissecting Half-True Distractors, Extreme Qualifiers & Multi-Select Verification",
+          "explanation": "On 'Choose TWO letters, A–E' Reading items, examiners construct three distractors using predictable engineering templates: (1) The Half-True Tail, where the opening phrase accurately paraphrases the passage ('Watermarks strip out during file compression') but the tail invents an unstated consequence ('...which forced newsrooms to abandon digital photography'); (2) The Qualifier Shift, where hedged language ('can erode trust among skeptical viewers') is hardened into an absolute ('universally destroys brand loyalty across every age group'); and (3) The Wrong-Target Match, where a genuine fact from Paragraph D is offered under a question asking strictly about limitations discussed in Paragraph B. To solve Multi-Select reliably at Band 8.0 speed, first bracket the exact scope stated in the prompt ('Which TWO limitations of invisible provenance watermarks are mentioned in Paragraph B?'), then score all five options A–E with explicit check/cross evidence marks rather than stopping as soon as two options merely look familiar. Apply the exact same modifier microscope to high-difficulty T/F/NG items by isolating exclusivity words ('solely', 'exclusively', 'only'), frequency words ('always', 'rarely'), and comparative claims.",
+          "band6Specimen": {
+            "label": "Band 6.0 Multi-Select Trace (Familiarity Scanning & Qualifier Blindness)",
+            "excerpt": "Option A mentions social media compression—I saw that word in Paragraph B, so I click A without reading the second half of Option A. Then on the T/F/NG statement saying disclosure badges 'always increase purchase intent', I mark TRUE because Paragraph D says transparency helps trust.",
+            "weaknessSummary": "Stops verifying halfway through Option A (missing its false causal tail) and overlooks the extreme qualifier 'always' in T/F/NG when the passage actually describes mixed audience reactions."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Multi-Select Trace (Full-Clause Audit & Scope Brackets)",
+            "excerpt": "I read all five A–E options end-to-end against Paragraph B: Option A accurately notes platform compression strips metadata AND stops there (confirmed), Option D accurately notes screenshots bypass invisible file tags (confirmed), while Option B exaggerates cost into 'impossible for major agencies' (rejected). On T/F/NG, 'always' collides directly with Paragraph D's 'backfired among older shoppers', locking FALSE.",
+            "strengthSummary": "Audits every clause of all five options inside the prompt's paragraph scope and checks extreme qualifiers directly against passage hedges."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "In Choose-TWO items, both selected options must be verified independently; a single corrupted word in the second half of an option disqualifies the entire choice."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Read the prompt's scope constraint first (e.g., 'limitations', 'study findings', 'reasons advertisers hesitated') to eliminate out-of-scope true facts instantly."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Underline the exact question scope ('TWO technical limitations', 'TWO findings from the consumer study') before evaluating A–E.",
+            "Split each option mentally at conjunctions ('because', 'which', 'while', 'leading to') and verify BOTH halves against the passage.",
+            "Highlight extreme qualifiers ('solely', 'always', 'never', 'entirely', 'every') in both Multi-Select options and T/F/NG statements as primary contradiction alarms.",
+            "Confirm your two final Multi-Select picks share direct textual proof in the target zone rather than relying on memory or general plausibility."
+          ],
+          "microCheck": {
+            "prompt": "Passage: 'Several news networks adopted cryptographic provenance tags, although re-uploading images through popular messaging apps frequently strips embedded credentials.' Evaluate this option for a Choose-TWO item: 'Messaging platforms frequently strip embedded credentials, causing major news networks to cancel provenance trials.'",
+            "awkwardBand6Sentence": "Select it because the passage explicitly confirms that messaging apps frequently strip embedded credentials.",
+            "naturalBand8Sentence": "Reject it as a Half-True Distractor: the opening clause matches the text, but the causal tail ('causing major news networks to cancel provenance trials') is unsupported.",
+            "why": "Every clause of a Multi-Select option must be backed by the text; an invented consequence turns a true opening phrase into a trap."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 18,
+          "passageTitle": "Synthetic Media, Cryptographic Provenance and the Fragile Economics of Advertising Trust",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "As generative image and audio models allow marketing studios to produce photorealistic product scenes in minutes rather than weeks, newsrooms and consumer brands face an unexpected credibility dilemma. Early industry surveys assumed that audiences cared primarily about visual polish and would scarcely notice whether an advertisement originated from a studio camera or a synthetic rendering engine. Longitudinal consumer polling across six countries, however, shows that once viewers suspect undisclosed artificial manipulation in health, financial, or news-adjacent campaigns, baseline brand trust drops sharply—and spills over to authentic photography published by the same company."
+            },
+            {
+              "label": "B",
+              "text": "To restore verifiable authenticity, hardware manufacturers and media coalitions have introduced open cryptographic provenance standards that attach a tamper-evident digital manifest directly to a photograph at the moment a camera shutter clicks. In controlled laboratory workflows, these manifests reliably trace every subsequent crop or color adjustment. Outside closed newsrooms, however, two practical vulnerabilities persist: first, routine image re-encoding across mainstream social-media and messaging platforms still strips embedded provenance headers unless operators maintain costly external lookup registries; second, a casual viewer who simply captures a screen photograph or screenshot produces a clean derivative file carrying none of the original cryptographic metadata."
+            },
+            {
+              "label": "C",
+              "text": "Invisible pixel watermarks have been proposed as a complementary defense because they weave statistical patterns directly into visual textures rather than relying on fragile file headers. Unlike cryptographic manifests that travel as attached metadata envelopes, pixel-level signals aim to persist even after an image has been renamed or stripped of file attributes. Even so, independent robustness benchmarks reveal an uncomfortable engineering trade-off. Strengthening a watermark enough to survive heavy cropping, geometric rotation, and re-compression frequently introduces faint visual artifacts that commercial art directors reject, while subtler marks can still be erased by open-source diffusion filters designed specifically to scrub synthetic signatures."
+            },
+            {
+              "label": "D",
+              "text": "Behavioral researchers testing visible 'AI-Assisted' disclosure badges on commercial advertisements uncovered equally nuanced psychological effects. Contrary to fears that labeling synthetic visuals would universally repel consumers, straightforward disclosure badges actually preserved or modestly increased purchase confidence for imaginative travel and fashion campaigns. In contrast, identical disclosure labels triggered measurable skepticism when placed on skincare testimonials, nutritional supplements, or banking endorsements, where shoppers interpret visual alteration as evidence that real-world product outcomes have been exaggerated."
+            },
+            {
+              "label": "E",
+              "text": "A follow-up field experiment conducted by media psychologists across four thousand online shoppers explored why public trust remained fragile even on platforms adopting strict verification badges. Two behavioral patterns stood out clearly: first, repeated exposure to verified labels alongside ordinary unlabelled snapshots induced an 'implied-truth effect', leading participants to assume erroneously that any unlabelled post had already passed authenticity screening; second, when news publishers overused dramatic warning banners on harmlessly edited thumbnails, audiences developed alert fatigue and began ignoring high-severity manipulation warnings altogether."
+            },
+            {
+              "label": "F",
+              "text": "Industry regulators and advertising standards councils consequently argue that technical provenance tools can never function as a standalone guarantee of public confidence. Rapidly evolving generative architectures continually outpace any single detection filter, meaning verification norms must rest on transparent institutional accountability as much as on cryptographic code. Lasting trust requires pairing durable camera-to-screen verification with clear editorial disclosure policies—distinguishing routine lighting corrections from fabricated human endorsements—and funding independent media-literacy initiatives so consumers recognize what verification icons actually certify rather than treating every unlabeled feed item as verified fact."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l7-q1",
+              "archetype": "multiple_choice_multi",
+              "prompt": "Choose TWO letters, A–E: Which TWO real-world vulnerabilities of cryptographic provenance manifests are identified in Paragraph B?",
+              "options": [
+                "A — Camera manufacturers have refused to support open cryptographic standards inside new studio hardware.",
+                "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.",
+                "C — Cryptographic manifests cannot record minor edits such as color adjustments inside closed newsroom workflows.",
+                "D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata.",
+                "E — Maintaining external lookup registries has been declared illegal under international consumer privacy statutes."
+              ],
+              "acceptedAnswers": [
+                "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.|D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata."
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "two practical vulnerabilities persist: first, routine image re-encoding across mainstream social-media and messaging platforms still strips embedded provenance headers unless operators maintain costly external lookup registries; second, a casual viewer who simply captures a screen photograph or screenshot produces a clean derivative file carrying none of the original cryptographic metadata.",
+              "explanation": "Paragraph B explicitly enumerates Options B and D as the two practical vulnerabilities outside closed newsrooms. Options A and C contradict Paragraph B, while Option E invents an unstated legal ban."
+            },
+            {
+              "id": "m2-l7-q2",
+              "archetype": "multiple_choice_multi",
+              "prompt": "Choose TWO letters, A–E: Which TWO behavioral patterns emerged from the four-thousand-shopper field experiment described in Paragraph E?",
+              "options": [
+                "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.",
+                "B — Participants stopped purchasing products entirely from platforms that displayed any verification icon.",
+                "C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts.",
+                "D — Older shoppers understood cryptographic lookup registries significantly faster than younger participants.",
+                "E — News publishers voluntarily removed all thumbnail images after receiving negative reader feedback."
+              ],
+              "acceptedAnswers": [
+                "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.|C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts."
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "Two behavioral patterns stood out clearly: first, repeated exposure to verified labels alongside ordinary unlabelled snapshots induced an 'implied-truth effect', leading participants to assume erroneously that any unlabelled post had already passed authenticity screening; second, when news publishers overused dramatic warning banners on harmlessly edited thumbnails, audiences developed alert fatigue and began ignoring high-severity manipulation warnings altogether.",
+              "explanation": "Paragraph E directly backs Options A (implied-truth effect on unlabelled posts) and C (alert fatigue causing audiences to ignore high-severity manipulation warnings)."
+            },
+            {
+              "id": "m2-l7-q3",
+              "archetype": "true_false_not_given",
+              "prompt": "When consumers suspect hidden synthetic alteration in health or financial advertisements, the resulting distrust affects only the manipulated campaign and leaves the brand's authentic photos untouched.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "baseline brand trust drops sharply—and spills over to authentic photography published by the same company.",
+              "explanation": "Exclusivity trap ('affects only'): Paragraph A states the distrust explicitly 'spills over to authentic photography published by the same company' (FALSE)."
+            },
+            {
+              "id": "m2-l7-q4",
+              "archetype": "true_false_not_given",
+              "prompt": "Making an invisible pixel watermark robust enough to survive heavy cropping and re-compression can introduce faint visual flaws that commercial art directors dislike.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "Strengthening a watermark enough to survive heavy cropping, geometric rotation, and re-compression frequently introduces faint visual artifacts that commercial art directors reject",
+              "explanation": "Paragraph C confirms this exact robustness-versus-appearance trade-off (TRUE)."
+            },
+            {
+              "id": "m2-l7-q5",
+              "archetype": "true_false_not_given",
+              "prompt": "Adding visible 'AI-Assisted' disclosure badges reduced consumer confidence across every advertising category tested by behavioral researchers.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "Contrary to fears that labeling synthetic visuals would universally repel consumers, straightforward disclosure badges actually preserved or modestly increased purchase confidence for imaginative travel and fashion campaigns.",
+              "explanation": "Extreme qualifier trap ('across every advertising category'): Paragraph D directly contradicts this by showing travel and fashion campaigns saw preserved or modestly higher purchase confidence (FALSE)."
+            },
+            {
+              "id": "m2-l7-q6",
+              "archetype": "true_false_not_given",
+              "prompt": "Most international advertising standards councils have agreed to impose uniform financial fines on unlabelled synthetic endorsements starting next year.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "proofParagraphLabel": null,
+              "proofQuote": null,
+              "explanation": "Paragraph F mentions that regulators and advertising standards councils advocate clear disclosure policies and media-literacy funding, with zero mention of uniform financial fines or a next-year start date (NOT GIVEN)."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Multi-Select & Qualifier Trap Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l7-r1",
+              "prompt": "What defines a Half-True Distractor in high-difficulty IELTS Multi-Select (Choose TWO from A–E) questions?",
+              "expectedKeyPoints": [
+                "First clause accurately matches a passage fact",
+                "Second clause invents an unstated consequence, exaggerates scope, or reverses causality"
+              ],
+              "options": [
+                "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
+                "An option written in fewer than six words",
+                "An option that uses a synonym instead of copying the exact passage word"
+              ],
+              "answer": "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
+              "explanation": "Always verify BOTH halves of every option before selecting it—one corrupted tail disqualifies the whole choice."
+            },
+            {
+              "id": "m2-l7-r2",
+              "prompt": "Why should words like 'only', 'solely', 'universally', and 'every' act as immediate warning lights on Section 3 T/F/NG items?",
+              "expectedKeyPoints": [
+                "Academic passages usually hedge claims ('frequently', 'for certain categories')",
+                "Extreme qualifiers in the prompt often create a direct FALSE contradiction against a hedged passage sentence"
+              ],
+              "options": [
+                "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
+                "Because every sentence containing 'every' is automatically NOT GIVEN",
+                "Because extreme words never appear in IELTS questions"
+              ],
+              "answer": "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
+              "explanation": "Compare the prompt's certainty level directly against the passage's hedging level before locking TRUE or FALSE."
+            },
+            {
+              "id": "m2-l7-r3",
+              "prompt": "When solving a 'Choose TWO letters, A–E' set, what is the risk of stopping as soon as Option A and Option B look vaguely familiar?",
+              "expectedKeyPoints": [
+                "Familiarity often comes from an out-of-scope true fact or a half-true distractor",
+                "Checking all five A–E options inside the prompt's exact scope prevents missing the stronger verbatim match in D or E"
+              ],
+              "options": [
+                "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
+                "Options D and E are always the two correct answers",
+                "Multi-select questions allow selecting three letters if unsure"
+              ],
+              "answer": "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
+              "explanation": "Auditing all five choices against the prompt's exact scope takes only 20 extra seconds and safeguards both marks."
+            }
+          ],
+          "errorGenomeTags": [
+            "multi_select_half_true_tail",
+            "extreme_qualifier_contradiction",
+            "prompt_scope_bracket_slip"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l8",
+      "moduleId": "m2",
+      "orderIndex": 8,
+      "title": "General Training Section 1 Multi-Text Survival Scanning & 34/40 Score Precision",
+      "paper": "reading",
+      "track": "general_training",
+      "macroThemeId": "transport_infrastructure",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING",
+        "SPELLING_WORD_LIMIT"
+      ],
+      "estimatedTotalMin": 26,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 4,
+        "masteryMin": 15,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u22",
+          "coreLessonId": "u22-l3",
+          "prerequisiteSkillLabel": "Scanning multi-notice transit schedules, transfer rules, and fare exceptions quickly"
+        },
+        {
+          "coreUnitId": "u22",
+          "coreLessonId": "u22-l1",
+          "prerequisiteSkillLabel": "Comparing service conditions, prices, and warranty restrictions accurately"
+        }
+      ],
+      "readingArchetypes": [
+        "true_false_not_given",
+        "matching_paragraph_info",
+        "short_answer"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "General Training Reading — Section 1 Everyday Multi-Notice Scanning (60m · 3 Sections · 40 Questions)",
+          "timeBudgetLabel": "15m target for Section 1 · Aim for 13/14 or 14/14 here to protect GT's 34/40 Band 7.0 bar",
+          "scoreWeightLabel": "25% of Overall Band · General Training Band 7.0 ≈ 34/40 (85%) · Band 8.0 ≈ 37/40 (92%)",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING",
+            "SPELLING_WORD_LIMIT"
+          ],
+          "band6CeilingTrap": "Treating everyday transit notices as 'easy' and skimming past small exception clauses ('except on public holidays', 'must be lodged within fourteen days', 'folded completely inside a protective sleeve') leaks 3–4 careless marks that immediately drop a General Training candidate below the 34/40 Band 7.0 threshold.",
+          "band75TargetShift": "Scan notice sub-headings first to build an instant 5-second directory, hunt every conditional exception ('unless', 'provided that', 'only after') inside the exact notice, and verify exact figures, fees, and two-word short answers with zero spelling or plural slips.",
+          "postU24ScopeNote": "Building on the transit-rules and consumer-terms foundations in Core Unit 22, this General Training lesson trains near-perfect Section 1 scanning speed and exception vigilance.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u22",
+              "coreLessonId": "u22-l3",
+              "prerequisiteSkillLabel": "Scanning multi-notice transit schedules, transfer rules, and fare exceptions quickly"
+            },
+            {
+              "coreUnitId": "u22",
+              "coreLessonId": "u22-l1",
+              "prerequisiteSkillLabel": "Comparing service conditions, prices, and warranty restrictions accurately"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Airport Gate Noticeboard & the Fine-Print Footnote",
+          "everydayMentalModel": "General Training Section 1 is like standing in front of five transit signs at a busy commuter hub—one for smartcards, one for folding bikes, one for replacement buses, one for parking bays, and one for lost property. You never read all five signs word-for-word from top to bottom like a novel. First glance at the five bold notice titles so you know which board holds which rule; then jump straight to the matching notice and read the fine-print exceptions ('before 09:30', 'non-refundable', 'photo identification') like a hawk because GT leaves almost zero room for careless errors.",
+          "urduMentalModel": "جنرل ٹریننگ ریڈنگ کے سیکشن 1 میں روزمرہ کے متعدد نوٹسز اور قواعد دیے جاتے ہیں جنہیں ناول کی طرح اوپر سے نیچے تک پڑھنے کے بجائے پہلے صرف ان کے عنوانات (sub-headings) دیکھ کر فوری نقشہ بنائیں۔ چونکہ جنرل ٹریننگ میں بینڈ 7.0 کے لیے تقریباً 34/40 درست جوابات ضروری ہوتے ہیں، اس لیے سیکشن 1 میں غفلت کی گنجائش نہیں ہوتی—ہر شرطیہ استثنیٰ (جیسے 'سوائے عوامی تعطیلات کے'، 'مقررہ وقت کے اندر' یا 'فیس کی واپسی کی شرائط') کو باریکی سے جانچیں اور مختصر جوابات میں الفاظ کی حد اور ہجے کی مکمل پابندی کریں۔",
+          "oneLineTakeaway": "Index the five notice titles first, jump directly to the matching notice, and audit every time window, fee condition, and exception clause to hit near-100% Section 1 accuracy."
+        },
+        "coreConcept": {
+          "principleTitle": "Multi-Notice Title Indexing, Condition-Exception Traps & GT 34/40 Precision",
+          "explanation": "General Training Reading Section 1 tests functional real-world scanning across 4 to 6 short independent notices (transport bulletins, community center flyers, library rules, or travel advisories). Because Section 3 of General Training resembles an Academic essay in difficulty, top scorers treat Section 1 as their high-certainty score bank—targeting 13/14 or 14/14 in under 16 minutes to secure the steeper 34–35/40 GT Band 7.0 cutoff. Three specific traps dominate GT Section 1: (1) The Exception Footnote, where the headline promises 'free travel' or 'automatic refunds' while sentence 3 restricts eligibility by time window ('off-peak only'), ticket type ('paper single tickets excluded'), or deadline ('within ten working days'); (2) The Near-Duplicate Notice Trap, where two notices mention a similar object (for instance, smartcards in Notice A and parking permits linked to smartcards in Notice D), requiring you to verify which notice states the specific action asked in Matching Paragraph Info; and (3) Short-Answer Modifier Drift, where candidates write a rough paraphrase or exceed 'NO MORE THAN TWO WORDS' instead of copying the exact phrase from the notice.",
+          "band6Specimen": {
+            "label": "Band 6.0 GT Scanning Trace (Headline-Only Reading & Missed Exception)",
+            "excerpt": "Notice B's title mentions folding bicycles, so I mark 'Full-sized bicycles are welcome on morning express trains' as TRUE after glancing at the word 'bicycles'. Then for Short-Answer ('NO MORE THAN TWO WORDS'), I write 'a padded zip bag' (4 words — over limit!).",
+            "weaknessSummary": "Misses the sharp distinction between folding bicycles and full-sized frames during peak commuter hours, and ignores the TWO WORDS cap on a straightforward extraction."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 GT Scanning Trace (Directory Lookup & Fine-Print Verification)",
+            "excerpt": "I index Notices A–E in 8 seconds by title, jump straight to Notice B, and underline 'standard non-folding frames are barred from all peak commuter trains between 07:00 and 09:30' (proving FALSE). On Short-Answer, I strip articles and extract the exact two-word phrase 'protective sleeve'.",
+            "strengthSummary": "Navigates multi-notice sets without wasted reading, checks peak-hour exclusion clauses directly, and extracts exact word-limit-compliant answers."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Always check time bands, day-of-week limits, eligibility tiers, and fee waivers—GT Section 1 FALSE verdicts almost always hinge on one overlooked condition."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Use the bold sub-text titles to skip irrelevant notices completely; finishing Section 1 cleanly in 15 minutes gifts precious minutes to GT Section 3."
+            },
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Every spelling slip or extra word in Section 1 costs the exact same 1 mark as a difficult Section 3 inference question—never rush the final 3-second spelling audit."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Spend 10 seconds reading ONLY the five notice titles (Notices A–E) so you know immediately which notice governs fares, bikes, refunds, parking, or lost property.",
+            "Before answering any T/F/NG statement, underline time limits, deadlines, and exception words ('except', 'only if', 'provided that', 'must').",
+            "When two notices mention the same topic, verify which specific notice states the exact obligation or fee asked in Matching Paragraph Info.",
+            "On Short-Answer items, copy exact verbatim words from the notice within maxWords and verify exact singular/plural spelling."
+          ],
+          "microCheck": {
+            "prompt": "Notice C reads: 'Passengers delayed by more than thirty minutes on scheduled rail-replacement coaches may claim a fifty-percent fare voucher online within ten working days; cash refunds are not issued at bus stops.' Evaluate: 'Delayed coach passengers can collect a cash refund directly from station bus drivers.'",
+            "awkwardBand6Sentence": "TRUE, because Notice C confirms that delayed passengers on replacement coaches are entitled to refunds.",
+            "naturalBand8Sentence": "FALSE, because Notice C explicitly restricts compensation to an online fare voucher and states that 'cash refunds are not issued at bus stops'.",
+            "why": "GT Section 1 routinely combines a true condition (delay compensation exists) with a contradicted method (cash at bus stops vs. online voucher), making careful exception checking essential."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 15,
+          "passageTitle": "HarbourLink Regional Transit Network — Commuter Service Notices (A–E)",
+          "paragraphs": [
+            {
+              "label": "A",
+              "subTextTitle": "Notice A — HarbourLink Commuter Smartcard Fare Rules",
+              "text": "All passengers traveling across HarbourLink rail and ferry zones receive an automatic twenty-percent discount off single paper fares when tapping a registered HarbourLink Smartcard at both entry and exit gates. Weekly fare capping activates automatically after ten paid commuter trips between Monday and Sunday, making subsequent off-peak rides free until midnight Sunday. Commuters who forget to tap out at an unbarriered suburban platform are charged the maximum outer-zone fare automatically; however, registered cardholders may request up to two tap-out adjustments per calendar quarter through the commuter web portal."
+            },
+            {
+              "label": "B",
+              "subTextTitle": "Notice B — Folding Bicycle & Peak-Hour Carriage Policy",
+              "text": "Compact folding bicycles may be carried free of charge on all HarbourLink services throughout the day provided they are folded prior to crossing the ticket barrier and enclosed inside a protective sleeve so chain grease cannot soil seats or adjacent passengers. By contrast, standard non-folding bicycles are strictly prohibited on weekday peak trains departing between 07:00 and 09:30 or between 16:30 and 19:00. Outside those peak windows and throughout weekends, up to four full-sized bicycles are permitted in the rear carriage marked with green cycle decals, on a strictly first-come basis without advance seat reservations."
+            },
+            {
+              "label": "C",
+              "subTextTitle": "Notice C — Regional Rail Replacement Coach Refunds",
+              "text": "During planned weekend track maintenance along the Northern Estuary Line, express replacement coaches depart every twelve minutes from the forecourt outside Gate Four. Standard smartcards remain valid onboard, though passengers holding pre-booked intercity paper tickets must display them to the boarding marshal before stepping onto the coach. Whenever unplanned mechanical breakdowns delay a replacement coach arrival by more than thirty minutes, affected riders can submit a digital claim within ten working days to receive a fifty-percent travel credit applied directly to their smartcard balance; cash refunds are never dispensed by coach drivers."
+            },
+            {
+              "label": "D",
+              "subTextTitle": "Notice D — Overnight Park-and-Ride Bay Permits",
+              "text": "Daytime parking at outer suburban station lots is free for valid smartcard commuters who validate their license plate at the platform kiosk before boarding. Vehicles left inside commuter lots past 01:00 require a pre-paid Overnight Stay Permit booked online at least two hours prior to arrival; permits are capped at three consecutive nights per vehicle to preserve spaces for daily rail riders. Drivers who leave unpermitted vehicles overnight incur an automated wheel-clamp release fee, though verified medical emergencies documented within forty-eight hours qualify for a one-time fee waiver."
+            },
+            {
+              "label": "E",
+              "subTextTitle": "Notice E — Lost Property Collection & Courier Dispatch",
+              "text": "Items found aboard trains, ferries, or station waiting rooms are cataloged by noon the following business day at the Central Concourse Lost Property Office. Owners may verify matching descriptions via the online inventory tracker and collect confirmed belongings in person at zero charge upon presenting government-issued photo identification. Unclaimed electronics, luggage, and spectacles are retained for twenty-eight days before charitable donation, whereas perishable food items are discarded after twenty-four hours. Commuters living outside the metropolitan area may alternatively request insured postal dispatch after paying a flat packaging charge online."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l8-q1",
+              "archetype": "true_false_not_given",
+              "prompt": "Passengers may bring standard non-folding bicycles onto weekday commuter trains departing at 08:15 as long as they use the rear carriage.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "By contrast, standard non-folding bicycles are strictly prohibited on weekday peak trains departing between 07:00 and 09:30 or between 16:30 and 19:00.",
+              "explanation": "Notice B explicitly prohibits standard non-folding bicycles on weekday trains between 07:00 and 09:30 (which covers 08:15), directly contradicting the claim (FALSE)."
+            },
+            {
+              "id": "m2-l8-q2",
+              "archetype": "true_false_not_given",
+              "prompt": "Senior citizens aged over sixty-five are exempt from the three-night maximum limit on Overnight Stay Permits.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "proofParagraphLabel": null,
+              "proofQuote": null,
+              "explanation": "Notice D specifies a three-consecutive-night cap and mentions a fee waiver for documented medical emergencies, with zero mention of any senior-citizen age exemption (NOT GIVEN)."
+            },
+            {
+              "id": "m2-l8-q3",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which notice explains how commuters can fix an automated maximum charge caused by forgetting to swipe out at an open station?",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E"
+              ],
+              "acceptedAnswers": [
+                "Paragraph A"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "Commuters who forget to tap out at an unbarriered suburban platform are charged the maximum outer-zone fare automatically; however, registered cardholders may request up to two tap-out adjustments per calendar quarter through the commuter web portal.",
+              "explanation": "Notice A explains the unbarriered tap-out penalty and the online adjustment allowance (up to two per calendar quarter)."
+            },
+            {
+              "id": "m2-l8-q4",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which notice describes an option for non-local passengers to have recovered belongings delivered to their home address?",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E"
+              ],
+              "acceptedAnswers": [
+                "Paragraph E"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "Commuters living outside the metropolitan area may alternatively request insured postal dispatch after paying a flat packaging charge online.",
+              "explanation": "Notice E offers insured postal dispatch for commuters living outside the metropolitan area."
+            },
+            {
+              "id": "m2-l8-q5",
+              "archetype": "short_answer",
+              "prompt": "Answer using NO MORE THAN TWO WORDS from the notices: What must a compact folding bicycle be placed inside before entering a train carriage?",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "protective sleeve"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "provided they are folded prior to crossing the ticket barrier and enclosed inside a protective sleeve so chain grease cannot soil seats or adjacent passengers.",
+              "explanation": "Notice B specifies 'a protective sleeve'; omitting the article 'a' yields the exact 2-word answer 'protective sleeve'."
+            },
+            {
+              "id": "m2-l8-q6",
+              "archetype": "short_answer",
+              "prompt": "Answer using NO MORE THAN TWO WORDS from the notices: What form of compensation is credited to a rider's smartcard after a replacement coach delay exceeds thirty minutes?",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "travel credit"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "affected riders can submit a digital claim within ten working days to receive a fifty-percent travel credit applied directly to their smartcard balance",
+              "explanation": "Notice C identifies 'travel credit' (2 words; adding 'fifty-percent' would push the count to 3 words and break maxWords)."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second GT Section 1 Scanning Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l8-r1",
+              "prompt": "Why do high-scoring General Training candidates aim for near-100% accuracy (13/14 or 14/14) on Section 1?",
+              "expectedKeyPoints": [
+                "GT Band 7.0 requires roughly 34–35/40 (85%)",
+                "Every careless miss in Section 1 puts unsustainable pressure on the harder Section 3 passage"
+              ],
+              "options": [
+                "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
+                "Because Section 1 questions are worth double points compared with Section 3",
+                "Because GT Reading only grades Section 1"
+              ],
+              "answer": "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
+              "explanation": "Section 1 carries equal 1-mark items with transparent text, making it the highest-certainty foundation for clearing GT's 34/40 bar."
+            },
+            {
+              "id": "m2-l8-r2",
+              "prompt": "What is the fastest opening move when confronting a 5-notice General Training Section 1 set?",
+              "expectedKeyPoints": [
+                "Scan only the bold notice titles (sub-headings) for 10 seconds first",
+                "Jump directly to the relevant notice for each question instead of reading all five linearly"
+              ],
+              "options": [
+                "Read all five notices slowly word-for-word twice before looking at Question 1",
+                "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
+                "Guess the notice letter by length of the prompt"
+              ],
+              "answer": "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
+              "explanation": "Title indexing turns a 5-text page into an instant lookup directory and protects your 15-minute Section 1 target."
+            },
+            {
+              "id": "m2-l8-r3",
+              "prompt": "Which textual feature most commonly creates a FALSE verdict in General Training Section 1 notices?",
+              "expectedKeyPoints": [
+                "Conditional exception clauses (time bands, deadlines, excluded ticket/bike types)",
+                "Statements that copy a general policy while contradicting its restriction"
+              ],
+              "options": [
+                "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
+                "Notices that contain bullet points instead of paragraphs",
+                "Using British instead of American spelling in the notice title"
+              ],
+              "answer": "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
+              "explanation": "Always read right through to 'however', 'provided that', 'except', and time-window boundaries before deciding."
+            }
+          ],
+          "errorGenomeTags": [
+            "gt_section1_exception_clause",
+            "gt_multi_notice_indexing",
+            "gt_short_answer_word_cap"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m2-l9",
+      "moduleId": "m2",
+      "orderIndex": 9,
+      "title": "General Training Section 2 Workplace Handbooks, Contracts & Policy Details",
+      "paper": "reading",
+      "track": "general_training",
+      "macroThemeId": "work_life_gig_economy",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING",
+        "SPELLING_WORD_LIMIT"
+      ],
+      "estimatedTotalMin": 28,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 16,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u24",
+          "coreLessonId": "u24-l4",
+          "prerequisiteSkillLabel": "Extracting concrete action rules and obligations from workplace handbooks"
+        },
+        {
+          "coreUnitId": "u22",
+          "coreLessonId": "u22-l2",
+          "prerequisiteSkillLabel": "Verifying procedural eligibility and refund or leave conditions in formal policies"
+        }
+      ],
+      "readingArchetypes": [
+        "matching_paragraph_info",
+        "note_table_flowchart_diagram",
+        "short_answer"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "General Training Reading — Section 2 Workplace Policy & Contract Extraction (60m · 3 Sections · 40 Questions)",
+          "timeBudgetLabel": "16m target for Section 2 · Map HR procedure sections, approval sign-offs, and exact reimbursement terms",
+          "scoreWeightLabel": "25% of Overall Band · Mastering GT Sections 1 & 2 locks in 25–27 raw marks before Section 3 even begins",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING",
+            "SPELLING_WORD_LIMIT"
+          ],
+          "band6CeilingTrap": "Confusing who must approve a workplace request (line manager vs. payroll officer vs. procurement desk), overlooking eligibility probation periods, or paraphrasing formal handbook terminology instead of lifting exact policy wording costs vital marks in GT Section 2.",
+          "band75TargetShift": "Parse every workplace policy section through four operational anchors—Eligibility, Required Document, Approving Role, and Deadline/Cap—so Matching Section Info, Procedure Flowcharts, and Short-Answer extractions lock in cleanly on the first pass.",
+          "postU24ScopeNote": "Drawing on formal meeting-action extraction from Core Unit 24 and policy-condition verification from Core Unit 22, this final M2 lesson completes all 12 IELTS Reading archetypes across both Academic and General Training tracks.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u24",
+              "coreLessonId": "u24-l4",
+              "prerequisiteSkillLabel": "Extracting concrete action rules and obligations from workplace handbooks"
+            },
+            {
+              "coreUnitId": "u22",
+              "coreLessonId": "u22-l2",
+              "prerequisiteSkillLabel": "Verifying procedural eligibility and refund or leave conditions in formal policies"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The HR Policy Checklist: Who Signs, What Receipt, Which Deadline",
+          "everydayMentalModel": "Reading a company handbook in General Training Section 2 is just like submitting an expense claim or study-leave request at a real job. HR policies always revolve around four concrete facts: who qualifies (full-time staff vs. independent contractors), what proof you attach (itemized tax receipt vs. exam registration slip), who signs off (line supervisor vs. finance controller), and what deadline applies (within fifteen calendar days). Scan with those four boxes ready and every procedure question snaps into place.",
+          "urduMentalModel": "جنرل ٹریننگ ریڈنگ کے سیکشن 2 میں دفتری ہینڈ بُک، ملازمت کے معاہدوں اور پالیسی کی تفصیلات سے سوالات آتے ہیں۔ ہر سیکشن کو چار عملی سوالوں کے ذریعے پڑھیں: کون اہل ہے (مستقل ملازم یا کنٹریکٹر)، کون سی دستاویز یا رسید درکار ہے، منظوری کون دے گا، اور آخری تاریخ یا مالی حد کیا ہے۔ یہ چار خانے ذہن میں ہوں تو پالیسی کی شقیں، فلو چارٹ اور مختصر جوابات بغیر کسی الجھن کے درست حل ہو جاتے ہیں۔",
+          "oneLineTakeaway": "Scan workplace handbooks through Eligibility, Document Proof, Approving Authority, and Deadlines, and extract exact verbatim terms within maxWords."
+        },
+        "coreConcept": {
+          "principleTitle": "Operational Anchor Scanning Across Workplace Policies, Eligibility Gates & Approval Flows",
+          "explanation": "General Training Section 2 always presents two work-related texts—typically employee handbooks, safety procedures, training-leave policies, pay-and-reimbursement guidelines, or contractor onboarding manuals. Unlike Academic essays driven by theory or debate, GT Section 2 tests procedural precision: whether a candidate can locate the exact clause governing an employee obligation, follow a multi-step administrative workflow in Note/Flowchart Completion, and extract exact noun phrases in Short-Answer items. Pay close attention to three recurring HR phrasing distinctions: (1) Staff Category Splits—rules that apply strictly to permanent salaried employees versus hourly shift staff or external contractors; (2) Sequential Approval Gates—for instance, securing pre-purchase approval BEFORE ordering safety footwear, followed by uploading an itemized receipt AFTER delivery; and (3) Repayment or Clawback Clauses—such as study-leave funding or equipment stipends that must be repaid if an employee resigns within a specified retention window. As with every completion task, copy exact verbatim vocabulary from the handbook and double-check singular/plural endings and maxWords caps.",
+          "band6Specimen": {
+            "label": "Band 6.0 Handbook Extraction (Role Swap & Loose Paraphrase)",
+            "excerpt": "For the study-leave workflow blank ('must obtain written sign-off from ___'), I wrote 'human resources' even though Section C specifies the 'department head'. On the Short-Answer item asking what document contractors attach, I paraphrased 'itemized timesheet' as 'work hours log' instead of copying the exact handbook words.",
+            "weaknessSummary": "Swaps two distinct workplace authorities and invents a synonym paraphrase on a verbatim Short-Answer extraction, losing both marks."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Handbook Extraction (Anchor Verification & Exact Copy)",
+            "excerpt": "I index Sections A–E by sub-heading, confirm Section C assigns pre-approval to the 'department head' (2 words, verbatim) while HR only logs final certificates, and extract 'signed timesheet' straight from Section D with zero paraphrasing and exact 2-word compliance.",
+            "strengthSummary": "Separates sequential approver roles accurately and copies exact handbook phrases strictly within maxWords."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Distinguish carefully between who approves a request upfront versus which office processes final payment or archives paperwork."
+            },
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Never paraphrase formal HR nouns ('itemized receipt', 'signed timesheet', 'probation period') when answering flowchart or short-answer items—copy verbatim spelling directly from the clause."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Using the five bold handbook section titles to jump straight to the matching policy clause keeps Section 2 under 16 minutes, preserving 23+ minutes for GT Section 3."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Read the five handbook section titles first to separate scheduling, safety reimbursement, study leave, contractor billing, and home-office asset policies.",
+            "In every procedural section, underline the four operational anchors: Eligibility, Document Required, Approving Role, and Deadline/Clawback Condition.",
+            "Trace Flowchart/Note Completion blanks in strict chronological sequence (before purchase -> during claim -> upon exit) so you never swap pre-approval and post-submission offices.",
+            "Verify every typed Short-Answer and Flowchart response against maxWords and exact handbook spelling before finishing."
+          ],
+          "microCheck": {
+            "prompt": "Handbook Section B states: 'Field technicians must upload an itemized tax receipt to the Expense Portal within fifteen calendar days; credit-card summary slips are not accepted.' Flowchart blank (NO MORE THAN TWO WORDS): 'Submit an itemized ___ via the Expense Portal within 15 days.' Choose the Band 8.0 answer:",
+            "awkwardBand6Sentence": "tax bill (paraphrased instead of copying verbatim handbook terminology)",
+            "naturalBand8Sentence": "tax receipt (2 words — exact verbatim wording fitting directly after 'itemized')",
+            "why": "Official IELTS completion items require exact words from the policy text ('tax receipt'), never loose synonyms like 'tax bill'."
+          }
+        },
+        "mastery": {
+          "kind": "reading",
+          "timeLimitMin": 16,
+          "passageTitle": "Meridian Logistics & Field Services — Staff & Contractor Operations Handbook (Sections A–E)",
+          "paragraphs": [
+            {
+              "label": "A",
+              "subTextTitle": "Section A — Flexible Hybrid Shift Scheduling & Core Hours",
+              "text": "Salaried operations coordinators who have completed their ninety-day probation period may adopt a flexible hybrid timetable combining three on-site depot days with two remote coordination days each week. Regardless of whether staff start as early as 07:30 or as late as 10:00, all team members must remain reachable during mandatory core hours running from 10:30 to 15:00 so dispatch handovers and client escalations stay synchronized. Requests to alter fixed on-site days require seven calendar days of advance notice logged in the shared rostering platform so warehouse floor supervision remains uninterrupted."
+            },
+            {
+              "label": "B",
+              "subTextTitle": "Section B — Safety Equipment Reimbursement Procedure",
+              "text": "Field inspectors and loading-bay staff are entitled to an annual personal protective footwear and high-visibility apparel allowance of up to two hundred dollars. Before buying replacement boots from an external supplier, employees must verify that the model carries the approved slip-resistant certification stamp listed on the intranet safety register. Within fifteen calendar days of purchase, staff upload an itemized tax receipt to the Expense Portal for payroll verification; simplified bank-card summaries without product codes cannot be reimbursed. Approved claims are paid automatically alongside the next monthly salary transfer."
+            },
+            {
+              "label": "C",
+              "subTextTitle": "Section C — Professional Certification Study Leave",
+              "text": "Permanent staff with at least twelve months of continuous service may apply for up to four paid study-leave days per calendar year to prepare for accredited logistics, workplace-safety, or data-analytics examinations. Applicants must secure written endorsement from their department head at least three weeks prior to the sitting date, attaching official exam registration proof. Where Meridian also sponsors external tuition fees above five hundred dollars, employees sign a twelve-month retention agreement; voluntary resignation before that retention window closes triggers proportional tuition repayment deducted from final settlement pay."
+            },
+            {
+              "label": "D",
+              "subTextTitle": "Section D — Independent Contractor Invoice Verification",
+              "text": "External specialist contractors engaged on short-term fleet or software projects submit consolidated bills at the end of each fortnight through the Supplier Gateway rather than the employee payroll desk. Every invoice must state the assigned purchase order number and attach a signed timesheet countersigned by the sponsoring project coordinator. Invoices missing a valid purchase code are automatically placed on administrative hold until corrected, whereas complete submissions clear electronic settlement within fourteen business days without requiring manual escalation."
+            },
+            {
+              "label": "E",
+              "subTextTitle": "Section E — Ergonomic Home-Desk Allowance & Asset Return",
+              "text": "Upon passing probation, hybrid employees receive a one-time ergonomic workstation grant to purchase an adjustable task chair, external monitor stand, or wrist-support keyboard for their home workspace. All laptops, encrypted security tokens, and docking stations issued directly by Meridian remain company property throughout employment and are tracked under each worker's asset serial record. Should an employee depart the company, all issued hardware must be returned in serviceable condition via prepaid courier kit within five business days of the final shift to avoid replacement deductions."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m2-l9-q1",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which handbook section specifies the conditions under which a departing employee must repay company-funded course fees?",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E"
+              ],
+              "acceptedAnswers": [
+                "Paragraph C"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "Where Meridian also sponsors external tuition fees above five hundred dollars, employees sign a twelve-month retention agreement; voluntary resignation before that retention window closes triggers proportional tuition repayment deducted from final settlement pay.",
+              "explanation": "Section C sets out the twelve-month retention agreement and proportional tuition repayment rule for company-sponsored tuition above $500."
+            },
+            {
+              "id": "m2-l9-q2",
+              "archetype": "matching_paragraph_info",
+              "prompt": "Which handbook section outlines the fixed daily window when all flexible-schedule staff must stay available for team handovers?",
+              "options": [
+                "Paragraph A",
+                "Paragraph B",
+                "Paragraph C",
+                "Paragraph D",
+                "Paragraph E"
+              ],
+              "acceptedAnswers": [
+                "Paragraph A"
+              ],
+              "proofParagraphLabel": "A",
+              "proofQuote": "all team members must remain reachable during mandatory core hours running from 10:30 to 15:00 so dispatch handovers and client escalations stay synchronized.",
+              "explanation": "Section A establishes mandatory core hours from 10:30 to 15:00 for dispatch handovers and client escalations."
+            },
+            {
+              "id": "m2-l9-q3",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Procedure Flowchart — Safety Gear Claim (NO MORE THAN TWO WORDS): Within 15 calendar days of purchasing certified footwear, upload an itemized ___ to the Expense Portal.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "tax receipt"
+              ],
+              "proofParagraphLabel": "B",
+              "proofQuote": "Within fifteen calendar days of purchase, staff upload an itemized tax receipt to the Expense Portal for payroll verification",
+              "explanation": "Section B specifies 'an itemized tax receipt'; since 'an itemized' precedes the blank, 'tax receipt' (2 words) completes the procedure step verbatim."
+            },
+            {
+              "id": "m2-l9-q4",
+              "archetype": "note_table_flowchart_diagram",
+              "prompt": "Procedure Flowchart — Paid Study Leave (NO MORE THAN TWO WORDS): At least three weeks before the examination date, obtain written endorsement from your ___.",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "department head"
+              ],
+              "proofParagraphLabel": "C",
+              "proofQuote": "Applicants must secure written endorsement from their department head at least three weeks prior to the sitting date, attaching official exam registration proof.",
+              "explanation": "Section C names 'department head' (2 words) as the exact approving role for written endorsement."
+            },
+            {
+              "id": "m2-l9-q5",
+              "archetype": "short_answer",
+              "prompt": "Answer using NO MORE THAN TWO WORDS from the handbook: Besides the purchase order number, what document countersigned by a project coordinator must accompany every contractor invoice?",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "signed timesheet"
+              ],
+              "proofParagraphLabel": "D",
+              "proofQuote": "Every invoice must state the assigned purchase order number and attach a signed timesheet countersigned by the sponsoring project coordinator.",
+              "explanation": "Section D specifies 'a signed timesheet'; omitting the article 'a' gives the exact 2-word answer 'signed timesheet'."
+            },
+            {
+              "id": "m2-l9-q6",
+              "archetype": "short_answer",
+              "prompt": "Answer using NO MORE THAN TWO WORDS from the handbook: How must departing employees send back company-issued laptops and security tokens within five business days?",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "courier kit"
+              ],
+              "proofParagraphLabel": "E",
+              "proofQuote": "all issued hardware must be returned in serviceable condition via prepaid courier kit within five business days of the final shift to avoid replacement deductions.",
+              "explanation": "Section E specifies returning hardware via 'prepaid courier kit'; respecting the NO MORE THAN TWO WORDS cap yields the exact 2-word core noun phrase 'courier kit'."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second GT Section 2 Workplace Policy Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m2-l9-r1",
+              "prompt": "What four operational anchors let you extract facts rapidly from any General Training Section 2 workplace handbook?",
+              "expectedKeyPoints": [
+                "Eligibility (who qualifies)",
+                "Document Proof, Approving Authority, and Deadlines/Clawback Caps"
+              ],
+              "options": [
+                "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+                "Author biography, literary metaphors, and emotional tone",
+                "Counting how many sentences appear in each section"
+              ],
+              "answer": "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+              "explanation": "Every workplace policy clause is built around who qualifies, what document is required, who approves it, and what deadline or cap applies."
+            },
+            {
+              "id": "m2-l9-r2",
+              "prompt": "Why do candidates lose marks on GT Section 2 flowchart questions when they paraphrase 'signed timesheet' as 'approved hours sheet'?",
+              "expectedKeyPoints": [
+                "Note, flowchart, and short-answer items require exact verbatim wording from the handbook",
+                "Loose paraphrases fail automated and examiner exact-word marking keys"
+              ],
+              "options": [
+                "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
+                "Because 'approved' is never allowed in English grammar",
+                "Because GT Section 2 only accepts numbers as answers"
+              ],
+              "answer": "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
+              "explanation": "Save paraphrasing for Writing; on Reading completion and short-answer blanks, copy the handbook's exact words verbatim within the word cap."
+            },
+            {
+              "id": "m2-l9-r3",
+              "prompt": "In a workplace policy passage describing both pre-purchase approval and post-purchase payroll processing, what common trap must you guard against?",
+              "expectedKeyPoints": [
+                "Swapping the upfront approver (e.g., department head) with the downstream processing office (e.g., payroll/HR)",
+                "Tracing chronological order prevents role mix-ups"
+              ],
+              "options": [
+                "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
+                "Reading the section title before answering",
+                "Checking whether a rule applies to contractors vs. permanent staff"
+              ],
+              "answer": "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
+              "explanation": "Track each stage of the HR workflow in sequence so initial approvers and final payment offices stay cleanly separated."
+            }
+          ],
+          "errorGenomeTags": [
+            "gt_section2_approver_role_swap",
+            "gt_policy_verbatim_extraction",
+            "gt_eligibility_and_clawback_clause"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
     }
   ]
 }
