@@ -178,6 +178,26 @@ describe('IELTS Phase 3B — Reading Precision Evaluator, Proof-Span Highlighter
     assert.equal(estimateIeltsReadingBand(75, 'general_training'), 6.0);
     assert.equal(estimateIeltsReadingBand(85, 'general_training'), 7.0);
     assert.equal(estimateIeltsReadingBand(88, 'academic'), 8.0);
+
+    // Full Official Cambridge 0.0–9.0 boundary assertions (zero artificial Band 5.5 floor)
+    assert.equal(estimateIeltsReadingBand(0, 'academic'), 0.0);
+    assert.equal(estimateIeltsReadingBand(0, 'general_training'), 0.0);
+    assert.equal(estimateIeltsReadingBand(3, 'academic'), 1.0);
+    assert.equal(estimateIeltsReadingBand(3, 'general_training'), 1.0);
+    assert.equal(estimateIeltsReadingBand(25, 'academic'), 4.0);
+    assert.equal(estimateIeltsReadingBand(38, 'general_training'), 4.0);
+    assert.equal(estimateIeltsReadingBand(100, 'academic'), 9.0);
+    assert.equal(estimateIeltsReadingBand(100, 'general_training'), 9.0);
+
+    const blankEval = evaluateIeltsReadingSet(
+      [tfngGrounded, tfngNotGiven, shortAnswerHyphen, shortAnswerPlural],
+      {},
+      {},
+      'academic'
+    );
+    assert.equal(blankEval.score, 0);
+    assert.equal(blankEval.estimatedBand, 0.0);
+    assert.equal(blankEval.passed, false);
   });
 
   it('splits paragraph text deterministically by verbatim proof spans without losing characters', () => {

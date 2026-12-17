@@ -207,24 +207,44 @@ export function estimateIeltsReadingBand(
     ? Math.min(100, Math.max(0, scorePct))
     : 0;
 
+  if (safePct <= 0) return 0.0;
+
   if (track === 'general_training') {
+    if (safePct >= 100) return 9.0;
     if (safePct >= 97) return 8.5;
     if (safePct >= 92) return 8.0;
     if (safePct >= 88) return 7.5;
     if (safePct >= 85) return 7.0;
-    if (safePct >= 78) return 6.5;
-    if (safePct >= 72) return 6.0;
-    return 5.5;
+    if (safePct >= 80) return 6.5;
+    if (safePct >= 75) return 6.0;
+    if (safePct >= 68) return 5.5;
+    if (safePct >= 58) return 5.0;
+    if (safePct >= 48) return 4.5;
+    if (safePct >= 38) return 4.0;
+    if (safePct >= 30) return 3.5;
+    if (safePct >= 23) return 3.0;
+    if (safePct >= 15) return 2.5;
+    if (safePct >= 8) return 2.0;
+    return 1.0;
   }
 
   // Academic / both
-  if (safePct >= 95) return 8.5;
+  if (safePct >= 98) return 9.0;
+  if (safePct >= 93) return 8.5;
   if (safePct >= 88) return 8.0;
   if (safePct >= 80) return 7.5;
   if (safePct >= 75) return 7.0;
   if (safePct >= 65) return 6.5;
   if (safePct >= 58) return 6.0;
-  return 5.5;
+  if (safePct >= 48) return 5.5;
+  if (safePct >= 38) return 5.0;
+  if (safePct >= 33) return 4.5;
+  if (safePct >= 25) return 4.0;
+  if (safePct >= 20) return 3.5;
+  if (safePct >= 15) return 3.0;
+  if (safePct >= 10) return 2.5;
+  if (safePct >= 5) return 2.0;
+  return 1.0;
 }
 
 export function evaluateIeltsReadingQuestion(
@@ -370,7 +390,8 @@ export function evaluateIeltsReadingSet(
   const total = questions.length;
   const scorePct = total > 0 ? Math.round((score / total) * 100) : 0;
   const passed = scorePct >= 75;
-  const estimatedBand = estimateIeltsReadingBand(scorePct, track);
+  const estimatedBand =
+    score === 0 ? 0.0 : estimateIeltsReadingBand(scorePct, track);
 
   return {
     score,

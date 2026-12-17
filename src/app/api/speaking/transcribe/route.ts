@@ -14,6 +14,7 @@ import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import { authenticateSpeakingApi } from '@/lib/speaking/api-auth';
 import {
   computeVerifiedSpeechSec,
+  isWhisperSilenceHallucination,
   validateAudioUpload,
 } from '@/lib/speaking/helpers';
 
@@ -79,6 +80,37 @@ export async function POST(request: Request) {
     }
   }
 
+  const rawVadPhonationRatio = formData.get('vadPhonationRatio');
+  let vadPhonationRatio: number | undefined;
+  if (
+    typeof rawVadPhonationRatio === 'string' &&
+    rawVadPhonationRatio.trim()
+  ) {
+    const parsedRatio = Number(rawVadPhonationRatio);
+    if (
+      Number.isFinite(parsedRatio) &&
+      parsedRatio >= 0 &&
+      parsedRatio <= 1
+    ) {
+      vadPhonationRatio = parsedRatio;
+    }
+  }
+
+  const rawVadSampledFrames = formData.get('vadSampledFrames');
+  let vadSampledFrames: number | undefined;
+  if (typeof rawVadSampledFrames === 'string' && rawVadSampledFrames.trim()) {
+    const parsedFrames = Number(rawVadSampledFrames);
+    if (Number.isFinite(parsedFrames) && parsedFrames >= 0) {
+      vadSampledFrames = Math.floor(parsedFrames);
+    }
+  }
+
+  const isVerifiedVadSilence =
+    vadSampledFrames !== undefined &&
+    vadSampledFrames >= 12 &&
+    vadPhonationRatio !== undefined &&
+    vadPhonationRatio < 0.02;
+
   if (!process.env.GROQ_API_KEY) {
     if (process.env.NODE_ENV === 'production') {
       return NextResponse.json(
@@ -88,6 +120,14 @@ export async function POST(request: Request) {
         },
         { status: 503 }
       );
+    }
+
+    if (isVerifiedVadSilence) {
+      const silentPayload = transcribeResponseSchema.parse({
+        transcript: '',
+        verifiedDurationSec: 0,
+      });
+      return NextResponse.json(silentPayload, { status: 200 });
     }
 
     const rawPreviewTarget = formData.get('previewTargetText');
@@ -106,6 +146,14 @@ export async function POST(request: Request) {
       verifiedDurationSec,
     });
     return NextResponse.json(payload, { status: 200 });
+  }
+
+  if (isVerifiedVadSilence) {
+    const silentPayload = transcribeResponseSchema.parse({
+      transcript: '',
+      verifiedDurationSec: 0,
+    });
+    return NextResponse.json(silentPayload, { status: 200 });
   }
 
   try {
@@ -138,6 +186,21 @@ export async function POST(request: Request) {
     }
 
     const transcript = parsedWhisper.data.text.trim();
+    if (
+      isWhisperSilenceHallucination({
+        transcript,
+        segments: parsedWhisper.data.segments,
+        vadPhonationRatio,
+        vadSampledFrames,
+      })
+    ) {
+      const silentPayload = transcribeResponseSchema.parse({
+        transcript: '',
+        verifiedDurationSec: 0,
+      });
+      return NextResponse.json(silentPayload, { status: 200 });
+    }
+
     const verifiedDurationSec = computeVerifiedSpeechSec(
       parsedWhisper.data.segments,
       transcript,

@@ -22,10 +22,10 @@ import {
  */
 
 const groqSpeakingRubricSchema = z.object({
-  fcBand: z.number().min(4).max(9),
-  lrBand: z.number().min(4).max(9),
-  graBand: z.number().min(4).max(9),
-  pBand: z.number().min(4).max(9),
+  fcBand: z.number().min(0).max(9),
+  lrBand: z.number().min(0).max(9),
+  graBand: z.number().min(0).max(9),
+  pBand: z.number().min(0).max(9),
   fcNote: z.string().trim().min(10).max(420),
   lrNote: z.string().trim().min(10).max(420),
   graNote: z.string().trim().min(10).max(420),
@@ -82,12 +82,17 @@ export async function gradeIeltsSpeakingSubmission(
     responses: input.responses,
   });
 
+  if (scan.isNonAttemptOrSilence || scan.validWords === 0) {
+    return buildDeterministicIeltsSpeakingEvaluation(input);
+  }
+
   if (!process.env.GROQ_API_KEY?.trim()) {
     return buildDeterministicIeltsSpeakingEvaluation(input);
   }
 
   const systemPrompt = [
-    'You are an official Senior IELTS Speaking Examiner grading strictly on the official 9-Band rubric (0.5 increments from 4.0 to 9.0).',
+    'You are an official Senior IELTS Speaking Examiner grading strictly on the official 9-Band rubric (0.5 increments from 0.0 to 9.0).',
+    'Award Band 0.0 when no assessable spoken English is present (silence, non-attempts, or gibberish), Band 1.0–3.5 for isolated fragments or minimal utterances, and Band 4.0–9.0 strictly per official descriptors.',
     'Grade on exactly four equally weighted criteria: FC (Fluency and Coherence), LR (Lexical Resource), GRA (Grammatical Range and Accuracy), and P (Pronunciation).',
     'Penalize short clipped answers, Part 2 under-runs, and memorized coaching clichés. If voiceRecordedCount is 0 (Quiet-Lab typed mode), keep pBand at or below 6.0 and explain that live voice capture is needed to verify Pronunciation.',
     'Penalize paired correlative double conjunctions ("although ... but", "because ... therefore"), verb-preposition valency errors ("discuss about", "emphasize on", "cope up with"), stative progressives, durational "since + span" slips, and missing singular countable articles under GRA and LR.',

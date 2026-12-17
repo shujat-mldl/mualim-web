@@ -1,6 +1,7 @@
 import type { IeltsSpeakingPartFocus } from '../../types/ielts.ts';
 import { roundIeltsOverallBand } from './band-math.ts';
 import {
+  isPlausibleIeltsWordToken,
   scanIeltsContrastiveGrammar,
   type IeltsContrastiveSlipMatch,
 } from './writing-evaluator.ts';
@@ -46,6 +47,9 @@ export interface IeltsSpeakingPromptResponseInput {
 
 export interface IeltsSpeakingTelemetryScan {
   totalWords: number;
+  validWords: number;
+  gibberishWords: number;
+  isNonAttemptOrSilence: boolean;
   totalDurationSec: number;
   estimatedWpm: number | null;
   promptCount: number;
@@ -78,12 +82,6 @@ export interface IeltsSpeakingEvaluationResult {
 const SUBORDINATE_SIGNAL_REGEX =
   /\b(because|although|though|even though|whereas|while|whenever|unless|if|which|who|whose|since|so that|before|after)\b/gi;
 
-function countWords(text: string): number {
-  const trimmed = text.trim();
-  if (!trimmed) return 0;
-  return trimmed.split(/\s+/u).filter(Boolean).length;
-}
-
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -115,6 +113,8 @@ export function scanIeltsSpeakingSubmission(params: {
   const promptCount = responses.length;
 
   let totalWords = 0;
+  let validWords = 0;
+  let gibberishWords = 0;
   let totalDurationSec = 0;
   let answeredPromptCount = 0;
   let shortClippedAnswerCount = 0;
@@ -124,16 +124,44 @@ export function scanIeltsSpeakingSubmission(params: {
   let totalLongPauses = 0;
 
   const part2Responses: Array<{ words: number; durationSec: number }> = [];
+  const nonSilentTranscripts: string[] = [];
 
   for (const resp of responses) {
-    const words = countWords(resp.transcript);
+    const isSilentVoice =
+      resp.inputMode === 'voice' &&
+      typeof resp.phonationRatio === 'number' &&
+      Number.isFinite(resp.phonationRatio) &&
+      resp.phonationRatio < 0.02;
+
+    const rawTokens = isSilentVoice
+      ? []
+      : resp.transcript.trim()
+        ? resp.transcript.trim().split(/\s+/u).filter(Boolean)
+        : [];
+    const words = rawTokens.length;
+    let respValidWords = 0;
+    let respGibberishWords = 0;
+    for (const tok of rawTokens) {
+      if (isPlausibleIeltsWordToken(tok)) {
+        respValidWords += 1;
+      } else {
+        respGibberishWords += 1;
+      }
+    }
+
     const safeDur =
-      Number.isFinite(resp.durationSec) && resp.durationSec > 0
+      !isSilentVoice &&
+      Number.isFinite(resp.durationSec) &&
+      resp.durationSec > 0
         ? Math.round(resp.durationSec)
         : 0;
 
     totalWords += words;
+    validWords += respValidWords;
+    gibberishWords += respGibberishWords;
+
     if (words > 0) {
+      nonSilentTranscripts.push(resp.transcript);
       answeredPromptCount += 1;
       totalDurationSec += safeDur;
       if (resp.inputMode === 'voice') {
@@ -155,15 +183,21 @@ export function scanIeltsSpeakingSubmission(params: {
           totalLongPauses += Math.floor(resp.longPauseCount);
         }
       }
-      if (words < getClippedWordFloor(resp.partLabel)) {
+      if (respValidWords < getClippedWordFloor(resp.partLabel)) {
         shortClippedAnswerCount += 1;
       }
     }
 
     if (resp.partLabel === 'part2') {
-      part2Responses.push({ words, durationSec: safeDur });
+      part2Responses.push({ words: respValidWords, durationSec: safeDur });
     }
   }
+
+  const isNonAttemptOrSilence =
+    answeredPromptCount === 0 ||
+    validWords === 0 ||
+    (totalWords > 0 && validWords / totalWords < 0.5) ||
+    (validWords < 3 && gibberishWords > 0);
 
   const requiresPart2 =
     partFocus === 'part2_long_turn' || partFocus === 'full_3_part_simulation';
@@ -180,7 +214,7 @@ export function scanIeltsSpeakingSubmission(params: {
     }
   }
 
-  const combinedText = responses.map((r) => r.transcript).join(' ');
+  const combinedText = nonSilentTranscripts.join(' ');
 
   const memorizedClichesFound: string[] = [];
   for (const cliche of MEMORIZED_SPEAKING_CLICHE_WATCHLIST) {
@@ -227,6 +261,9 @@ export function scanIeltsSpeakingSubmission(params: {
 
   return {
     totalWords,
+    validWords,
+    gibberishWords,
+    isNonAttemptOrSilence,
     totalDurationSec,
     estimatedWpm,
     promptCount,
@@ -247,11 +284,15 @@ export function scanIeltsSpeakingSubmission(params: {
 }
 
 /**
- * Clamps a numeric Speaking band to [4.0, 9.0] in 0.5-band increments.
+ * Clamps a numeric Speaking band to [min, max] in 0.5-band increments.
  */
-export function clampSpeakingHalfBand(value: number): number {
-  if (!Number.isFinite(value)) return 4.0;
-  const clamped = Math.min(9.0, Math.max(4.0, value));
+export function clampSpeakingHalfBand(
+  value: number,
+  min = 0.0,
+  max = 9.0
+): number {
+  if (!Number.isFinite(value)) return min;
+  const clamped = Math.min(max, Math.max(min, value));
   return Math.round(clamped * 2) / 2;
 }
 
@@ -286,11 +327,61 @@ export function enforceIeltsSpeakingRubricCeilings(
   overallBand: number;
   ceilingAppliedReasons: string[];
 } {
+  if (
+    scan.isNonAttemptOrSilence ||
+    scan.validWords === 0 ||
+    scan.answeredPromptCount === 0
+  ) {
+    return {
+      criteria: { FC: 0.0, LR: 0.0, GRA: 0.0, P: 0.0 },
+      overallBand: 0.0,
+      ceilingAppliedReasons: [
+        'Official IELTS Speaking Band 0.0: no assessable spoken English was detected (silent recording, unanswered prompts, or unintelligible input).',
+      ],
+    };
+  }
+
   let FC = clampSpeakingHalfBand(rawCriteria.FC);
   let LR = clampSpeakingHalfBand(rawCriteria.LR);
   let GRA = clampSpeakingHalfBand(rawCriteria.GRA);
   let P = clampSpeakingHalfBand(rawCriteria.P);
   const ceilingAppliedReasons: string[] = [];
+
+  if (scan.validWords <= 5) {
+    FC = Math.min(FC, 1.0);
+    LR = Math.min(LR, 1.0);
+    GRA = Math.min(GRA, 1.0);
+    P = Math.min(P, 1.0);
+    ceilingAppliedReasons.push(
+      `Isolated fragment (${scan.validWords} valid word${scan.validWords === 1 ? '' : 's'}): all Speaking criteria are capped at Band 1.0.`
+    );
+  } else if (scan.validWords <= 11) {
+    FC = Math.min(FC, 2.0);
+    LR = Math.min(LR, 2.5);
+    GRA = Math.min(GRA, 2.0);
+    P = Math.min(P, 2.5);
+    ceilingAppliedReasons.push(
+      `Minimal utterance (${scan.validWords} valid words): FC/GRA capped at Band 2.0 and LR/P capped at Band 2.5.`
+    );
+  } else if (scan.validWords <= 24) {
+    FC = Math.min(FC, 3.5);
+    LR = Math.min(LR, 4.0);
+    GRA = Math.min(GRA, 4.0);
+    P = Math.min(P, 4.5);
+    ceilingAppliedReasons.push(
+      `Very brief responses (${scan.validWords} valid words): FC capped at Band 3.5, LR/GRA at Band 4.0, and P at Band 4.5.`
+    );
+  } else if (
+    scan.validWords < 45 &&
+    (scan.promptCount > 1 || scan.shortClippedAnswerCount > 0)
+  ) {
+    FC = Math.min(FC, 4.5);
+    LR = Math.min(LR, 5.0);
+    GRA = Math.min(GRA, 5.0);
+    ceilingAppliedReasons.push(
+      `Under-expanded responses (${scan.validWords} valid words): FC capped at Band 4.5 and LR/GRA capped at Band 5.0.`
+    );
+  }
 
   if (scan.promptCount > 0 && scan.answeredPromptCount < scan.promptCount) {
     FC = Math.min(FC, 5.5);
@@ -301,13 +392,15 @@ export function enforceIeltsSpeakingRubricCeilings(
 
   const mostlyClipped =
     scan.promptCount > 0 && scan.shortClippedAnswerCount > scan.promptCount / 2;
-  if (scan.totalWords < 45 || mostlyClipped) {
+  if (scan.validWords < 45 || mostlyClipped) {
     FC = Math.min(FC, 5.5);
     LR = Math.min(LR, 6.0);
     GRA = Math.min(GRA, 6.0);
-    ceilingAppliedReasons.push(
-      `Under-expanded responses (${scan.totalWords} total words, ${scan.shortClippedAnswerCount} clipped answers): FC capped at Band 5.5 and LR/GRA capped at Band 6.0.`
-    );
+    if (scan.validWords > 24) {
+      ceilingAppliedReasons.push(
+        `Under-expanded responses (${scan.validWords} total words, ${scan.shortClippedAnswerCount} clipped answers): FC capped at Band 5.5 and LR/GRA capped at Band 6.0.`
+      );
+    }
   }
 
   if (scan.part2DurationUnderRun) {
@@ -399,8 +492,59 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
     responses: params.responses,
   });
 
-  const combinedText = params.responses.map((r) => r.transcript).join(' ');
-  const tokens = tokenizeLower(combinedText);
+  if (scan.isNonAttemptOrSilence || scan.validWords === 0) {
+    return {
+      criteria: {
+        FC: {
+          band: 0.0,
+          note: 'No assessable spoken English was captured. Check your microphone and speak full sentences to receive a Fluency & Coherence rating.',
+        },
+        LR: {
+          band: 0.0,
+          note: 'No valid spoken English vocabulary was detected in this submission.',
+        },
+        GRA: {
+          band: 0.0,
+          note: 'No spoken sentence structures were detected for grammatical evaluation.',
+        },
+        P: {
+          band: 0.0,
+          note: 'No voiced speech signal was captured for Pronunciation assessment.',
+        },
+      },
+      overallBand: 0.0,
+      passed: false,
+      graderMode: 'deterministic_fallback',
+      telemetry: scan,
+      strengths: [
+        'No assessable spoken English was captured in this submission.',
+      ],
+      upgradeActions: [
+        'Verify your headset microphone is unmuted and speak clearly in English rather than remaining silent.',
+        'Answer each examiner prompt with 3 connected sentences (Direct Anchor -> Specific Reason -> Concrete Example).',
+        'Review the Band 8.0 spoken exemplar before recording your next attempt.',
+      ],
+      ceilingAppliedReasons: [
+        'Official IELTS Speaking Band 0.0: no assessable spoken English was detected (silent recording, unanswered prompts, or unintelligible input).',
+      ],
+    };
+  }
+
+  const combinedText = params.responses
+    .filter(
+      (r) =>
+        !(
+          r.inputMode === 'voice' &&
+          typeof r.phonationRatio === 'number' &&
+          Number.isFinite(r.phonationRatio) &&
+          r.phonationRatio < 0.02
+        )
+    )
+    .map((r) => r.transcript)
+    .join(' ');
+  const tokens = tokenizeLower(combinedText).filter((t) =>
+    isPlausibleIeltsWordToken(t)
+  );
   const uniqueRatio =
     tokens.length > 0 ? new Set(tokens).size / tokens.length : 0;
   const longerWordsRatio =
@@ -408,9 +552,28 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
       ? tokens.filter((t) => t.length >= 7).length / tokens.length
       : 0;
 
+  const isSingleUnclippedPrompt =
+    scan.promptCount === 1 &&
+    scan.shortClippedAnswerCount === 0 &&
+    scan.validWords >= 25;
+  const baseScale =
+    scan.validWords <= 5
+      ? 1.0
+      : scan.validWords <= 11
+        ? 2.0
+        : scan.validWords <= 24
+          ? 3.5
+          : scan.validWords < 45 && !isSingleUnclippedPrompt
+            ? 4.5
+            : 5.5;
+
   // Baseline FC
-  let rawFC = 5.5;
-  if (scan.answeredPromptCount === scan.promptCount && scan.promptCount > 0) {
+  let rawFC = baseScale;
+  if (
+    scan.validWords >= 25 &&
+    scan.answeredPromptCount === scan.promptCount &&
+    scan.promptCount > 0
+  ) {
     rawFC += 0.5;
   }
   if (scan.averageWordsPerPrompt >= 24 && scan.shortClippedAnswerCount === 0) {
@@ -423,6 +586,7 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
     rawFC += 0.5;
   }
   if (
+    scan.validWords >= 25 &&
     scan.meanPhonationRatio !== null &&
     scan.meanPhonationRatio >= 0.64 &&
     scan.totalLongPauses <= 2
@@ -430,29 +594,41 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
     rawFC += 0.5;
   }
 
-  // Baseline LR
-  let rawLR = 5.5;
-  if (uniqueRatio >= 0.48) rawLR += 0.5;
-  if (uniqueRatio >= 0.56) rawLR += 0.5;
-  if (longerWordsRatio >= 0.16) rawLR += 0.5;
-  if (longerWordsRatio >= 0.24 && scan.memorizedClichesFound.length === 0) {
-    rawLR += 0.5;
+  // Baseline LR (require >= 30 valid words before lexical variety bonuses)
+  let rawLR = baseScale;
+  if (scan.validWords >= 30) {
+    if (uniqueRatio >= 0.48) rawLR += 0.5;
+    if (uniqueRatio >= 0.56) rawLR += 0.5;
+    if (longerWordsRatio >= 0.16) rawLR += 0.5;
+    if (longerWordsRatio >= 0.24 && scan.memorizedClichesFound.length === 0) {
+      rawLR += 0.5;
+    }
   }
 
   // Baseline GRA
-  let rawGRA = 5.5;
-  if (scan.subordinateClauseSignals >= 2) rawGRA += 0.5;
-  if (scan.subordinateClauseSignals >= 5) rawGRA += 0.5;
-  if (scan.subordinateClauseSignals >= 8 && scan.totalWords >= 90) {
-    rawGRA += 0.5;
+  let rawGRA = baseScale;
+  if (scan.validWords >= 20) {
+    if (scan.subordinateClauseSignals >= 2) rawGRA += 0.5;
+    if (scan.subordinateClauseSignals >= 5) rawGRA += 0.5;
+    if (scan.subordinateClauseSignals >= 8 && scan.validWords >= 90) {
+      rawGRA += 0.5;
+    }
   }
 
   // Baseline P
-  let rawP = scan.voiceRecordedCount > 0 ? 6.0 : 5.5;
-  if (scan.voiceRecordedCount === scan.promptCount && scan.promptCount > 0) {
+  let rawP =
+    scan.voiceRecordedCount > 0 && (scan.validWords >= 45 || isSingleUnclippedPrompt)
+      ? 6.0
+      : baseScale;
+  if (
+    scan.validWords >= 25 &&
+    scan.voiceRecordedCount === scan.promptCount &&
+    scan.promptCount > 0
+  ) {
     rawP += 0.5;
   }
   if (
+    scan.validWords >= 25 &&
     scan.voiceRecordedCount > 0 &&
     scan.estimatedWpm !== null &&
     scan.estimatedWpm >= 100 &&
@@ -468,6 +644,7 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
     rawP += 0.5;
   }
   if (
+    scan.validWords >= 25 &&
     scan.meanPhonationRatio !== null &&
     scan.meanPhonationRatio >= 0.64 &&
     scan.totalLongPauses <= 2
@@ -491,7 +668,9 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   const lrNote =
     scan.memorizedClichesFound.length > 0
       ? `Avoid memorized clichés (${scan.memorizedClichesFound.join(', ')}); substitute natural everyday collocations instead.`
-      : `Clean conversational lexical range (${Math.round(uniqueRatio * 100)}% unique tokens) with zero rehearsed clichés detected. ${params.rubricFocusNotes.LR}`;
+      : enforced.overallBand < 5.0
+        ? `Spoken output (${scan.validWords} valid words) is too brief to evidence Band 5.0+ lexical flexibility. Extend each answer with specific topic vocabulary.`
+        : `Clean conversational lexical range (${Math.round(uniqueRatio * 100)}% unique tokens) with zero rehearsed clichés detected. ${params.rubricFocusNotes.LR}`;
 
   const graNote =
     scan.contrastiveSlips.length > 0
@@ -535,7 +714,9 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   }
   if (strengths.length === 0) {
     strengths.push(
-      'Completed an initial speaking rehearsal ready for targeted 3-sentence expansion.'
+      enforced.overallBand < 5.0
+        ? `Captured ${scan.validWords} valid spoken word${scan.validWords === 1 ? '' : 's'} — expand each prompt into 3 full connected sentences to build a Band 6.0+ profile.`
+        : 'Completed an initial speaking rehearsal ready for targeted 3-sentence expansion.'
     );
   }
 

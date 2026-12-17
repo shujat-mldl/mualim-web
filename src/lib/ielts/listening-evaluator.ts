@@ -403,7 +403,9 @@ export function estimateIeltsListeningBand(
 ): number {
   const safeTotal = Math.max(0, totalQuestions);
   const safeCorrect = Math.max(0, Math.min(safeTotal, correctCount));
-  const raw40 = safeTotal > 0 ? Math.round((safeCorrect / safeTotal) * 40) : 0;
+  if (safeTotal === 0 || safeCorrect === 0) return 0.0;
+
+  const raw40 = Math.max(1, Math.round((safeCorrect / safeTotal) * 40));
 
   if (raw40 >= 39) return 9.0;
   if (raw40 >= 37) return 8.5;
@@ -415,7 +417,13 @@ export function estimateIeltsListeningBand(
   if (raw40 >= 18) return 5.5;
   if (raw40 >= 16) return 5.0;
   if (raw40 >= 13) return 4.5;
-  return 4.0;
+  if (raw40 >= 10) return 4.0;
+  if (raw40 >= 8) return 3.5;
+  if (raw40 >= 6) return 3.0;
+  if (raw40 >= 4) return 2.5;
+  if (raw40 >= 2) return 2.0;
+  if (raw40 >= 1) return 1.0;
+  return 0.0;
 }
 
 /**

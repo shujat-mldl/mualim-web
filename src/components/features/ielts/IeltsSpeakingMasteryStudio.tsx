@@ -502,6 +502,24 @@ export function IeltsSpeakingMasteryStudio({
 
       try {
         const recorded = await recorder.stop();
+        if (
+          recorded.vadTelemetry &&
+          recorded.vadTelemetry.sampledFrames >= 12 &&
+          recorded.vadTelemetry.phonationRatio < 0.02
+        ) {
+          const silentMsg =
+            'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
+          setMicError(silentMsg);
+          setDraftsByPromptId((prev) => {
+            if (!prev[slot.promptId]) return prev;
+            const next = { ...prev };
+            delete next[slot.promptId];
+            return next;
+          });
+          showToast(silentMsg, 'warn');
+          return;
+        }
+
         setTranscribingPromptId(slot.promptId);
 
         const extension = recorded.mimeType.includes('mp4')
@@ -519,6 +537,16 @@ export function IeltsSpeakingMasteryStudio({
           'clientDurationSec',
           String(Math.max(1, recorded.durationSec))
         );
+        if (recorded.vadTelemetry) {
+          formData.append(
+            'vadPhonationRatio',
+            String(recorded.vadTelemetry.phonationRatio)
+          );
+          formData.append(
+            'vadSampledFrames',
+            String(recorded.vadTelemetry.sampledFrames)
+          );
+        }
 
         const response = await fetch('/api/speaking/transcribe', {
           method: 'POST',
@@ -544,15 +572,20 @@ export function IeltsSpeakingMasteryStudio({
 
         const transcript = (payload?.transcript ?? '').trim();
         const verifiedDurationSec =
-          typeof payload?.verifiedDurationSec === 'number' &&
-          payload.verifiedDurationSec > 0
+          typeof payload?.verifiedDurationSec === 'number'
             ? payload.verifiedDurationSec
-            : Math.max(1, recorded.durationSec);
+            : 0;
 
-        if (!transcript) {
+        if (!transcript || verifiedDurationSec <= 0) {
           const emptyMsg =
-            'No clear English speech was detected. Check your headset mute switch and try again.';
+            'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
           setMicError(emptyMsg);
+          setDraftsByPromptId((prev) => {
+            if (!prev[slot.promptId]) return prev;
+            const next = { ...prev };
+            delete next[slot.promptId];
+            return next;
+          });
           showToast(emptyMsg, 'warn');
           return;
         }

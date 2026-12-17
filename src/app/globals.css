@@ -14144,6 +14144,18 @@ select.form-select:not(.game-unit-select) {
   gap: 2px;
 }
 
+.ielts-mock-trf-band-plaque.is-developing {
+  background: #FFFBEB;
+  border: 1.5px solid #D97706;
+  color: #92400E;
+}
+
+.ielts-mock-trf-band-plaque.is-low {
+  background: #FEF2F2;
+  border: 1.5px solid #DC2626;
+  color: #991B1B;
+}
+
 .ielts-mock-trf-band-plaque span {
   font-size: 0.72rem;
   letter-spacing: 0.1em;

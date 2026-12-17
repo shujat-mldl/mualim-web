@@ -372,6 +372,10 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await expect(
       scorecard.getByText(/Official IELTS 9-Band Test Report Form/i)
     ).toBeVisible();
-    await expect(scorecard.getByText(/Overall Band/i)).toBeVisible();
+    await expect(scorecard.getByText(/Overall Band 0\.0/i)).toBeVisible();
+    await expect(scorecard).not.toContainText(/\+\d+\s*Fluency XP/i);
+    await expect(
+      scorecard.locator('.ielts-mock-trf-band-plaque')
+    ).toHaveClass(/is-low/);
   });
 });

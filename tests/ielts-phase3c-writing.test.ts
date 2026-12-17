@@ -8,6 +8,7 @@ import { validateIeltsFullPipeline } from '../scripts/validate-ielts.ts';
 import {
   buildDeterministicIeltsWritingEvaluation,
   enforceIeltsWritingRubricCeilings,
+  isPlausibleIeltsWordToken,
   scanIeltsWritingDraft,
 } from '../src/lib/ielts/writing-evaluator.ts';
 
@@ -200,6 +201,82 @@ describe('IELTS Phase 3C — Writing Task 1 & Task 2 Evaluators, Ceiling Rules &
     assert.equal(missingOverviewEval.scan.missingOverviewAlert, true);
     assert.ok(missingOverviewEval.criteriaBands.first <= 5.0);
     assert.equal(missingOverviewEval.passed, false);
+  });
+
+  it('ClickUp z8rctf56mr: grades blank/gibberish non-attempts as Official Band 0.0, caps <=20-word drafts at Band 1.0, and guards valid English words', () => {
+    const prompt =
+      'Some people argue that cities should invest more in public transit than highways. Discuss both views and give your own opinion.';
+
+    // Valid English words containing "erty"/"wert"-like letters must pass token plausibility
+    assert.equal(isPlausibleIeltsWordToken('property'), true);
+    assert.equal(isPlausibleIeltsWordToken('poverty'), true);
+    assert.equal(isPlausibleIeltsWordToken('sdfds'), false);
+    assert.equal(isPlausibleIeltsWordToken('qwerty'), false);
+
+    // 1. Empty draft -> Official Band 0.0 across all 4 criteria
+    const emptyEval = buildDeterministicIeltsWritingEvaluation({
+      kind: 'writing_task2',
+      genre: 'discussion_both_views',
+      promptText: prompt,
+      draftText: '',
+      minWords: 250,
+    });
+    assert.equal(emptyEval.overallBand, 0.0);
+    assert.equal(emptyEval.criteriaBands.first, 0.0);
+    assert.equal(emptyEval.criteriaBands.CC, 0.0);
+    assert.equal(emptyEval.criteriaBands.LR, 0.0);
+    assert.equal(emptyEval.criteriaBands.GRA, 0.0);
+    assert.equal(emptyEval.passed, false);
+
+    // 2. Exact user repro: 1-word gibberish "sdfds" -> Official Band 0.0 and zero false praise
+    const sdfdsEval = buildDeterministicIeltsWritingEvaluation({
+      kind: 'writing_task2',
+      genre: 'discussion_both_views',
+      promptText: prompt,
+      draftText: 'sdfds',
+      minWords: 250,
+    });
+    assert.equal(sdfdsEval.scan.isNonAttemptOrGibberish, true);
+    assert.equal(sdfdsEval.overallBand, 0.0);
+    assert.equal(sdfdsEval.criteriaBands.first, 0.0);
+    assert.equal(sdfdsEval.criteriaBands.CC, 0.0);
+    assert.equal(sdfdsEval.criteriaBands.LR, 0.0);
+    assert.equal(sdfdsEval.criteriaBands.GRA, 0.0);
+    assert.equal(sdfdsEval.passed, false);
+    assert.doesNotMatch(sdfdsEval.criteriaNotes.LR, /Solid lexical variety/i);
+
+    // 3. Multi-word gibberish -> Official Band 0.0
+    const multiGibberishEval = buildDeterministicIeltsWritingEvaluation({
+      kind: 'writing_task2',
+      genre: 'discussion_both_views',
+      promptText: prompt,
+      draftText: 'asdf qwerty sdfd zxcv',
+      minWords: 250,
+    });
+    assert.equal(multiGibberishEval.scan.isNonAttemptOrGibberish, true);
+    assert.equal(multiGibberishEval.overallBand, 0.0);
+    assert.equal(multiGibberishEval.passed, false);
+
+    // 4. Valid 12-word English sentence (<= 20 net words) -> Official 2023 IELTS Band 1.0 ceiling
+    const twelveWordEval = buildDeterministicIeltsWritingEvaluation({
+      kind: 'writing_task2',
+      genre: 'discussion_both_views',
+      promptText: prompt,
+      draftText:
+        'Public buses reduce traffic congestion and help daily commuters save travel time.',
+      minWords: 250,
+    });
+    assert.equal(twelveWordEval.scan.isNonAttemptOrGibberish, false);
+    assert.equal(twelveWordEval.scan.effectiveNetWords, 12);
+    assert.ok(
+      twelveWordEval.overallBand <= 1.0,
+      `Expected <= 20-word response to cap at Band 1.0, got ${twelveWordEval.overallBand}`
+    );
+    assert.ok(twelveWordEval.criteriaBands.first <= 1.0);
+    assert.ok(twelveWordEval.criteriaBands.CC <= 1.0);
+    assert.ok(twelveWordEval.criteriaBands.LR <= 1.0);
+    assert.ok(twelveWordEval.criteriaBands.GRA <= 1.0);
+    assert.equal(twelveWordEval.passed, false);
   });
 
   it('validates authored m3.json (ielts-m3-l1) and m4.json (ielts-m4-l1) through the full pipeline with Nastaliq Urdu, datasets, and watchlists', () => {

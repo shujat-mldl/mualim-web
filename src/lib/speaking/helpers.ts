@@ -13,7 +13,7 @@ const ALLOWED_AUDIO_MIME_PREFIXES = [
   'audio/flac',
 ] as const;
 
-const NOISE_PROBABILITY_THRESHOLD = 0.8;
+const NOISE_PROBABILITY_THRESHOLD = 0.62;
 export const MAX_SINGLE_TURN_SEC = 120;
 
 export interface WhisperSegment {
@@ -125,6 +125,103 @@ export function computeVerifiedSpeechSec(
   }
 
   return Math.min(MAX_SINGLE_TURN_SEC, Math.max(0, seconds));
+}
+
+const WHISPER_SILENCE_HALLUCINATION_PHRASES = new Set([
+  'thank you',
+  'thanks for watching',
+  'thank you for watching',
+  'thanks for listening',
+  'thank you very much',
+  'you',
+  'bye',
+  'goodbye',
+  'okay',
+  'ok',
+  'uh',
+  'um',
+  'hmm',
+  'mm',
+  'ah',
+  'oh',
+  'subtitles by',
+  'amara org',
+  'transcribed by',
+  'music',
+  'silence',
+  'applause',
+]);
+
+const WHISPER_CREDITS_HALLUCINATION_REGEX =
+  /^(?:subtitles by|amara org|transcribed by)\b/;
+
+/**
+ * Detects silent microphone recordings and common Whisper silence hallucinations
+ * ("Thank you.", "Thanks for watching.", "You", filler-only noise, subtitle credits)
+ * using client WebAudio RMS VAD telemetry and Whisper no_speech_prob metadata.
+ */
+export function isWhisperSilenceHallucination(params: {
+  transcript: string;
+  segments?: readonly WhisperSegment[];
+  vadPhonationRatio?: number;
+  vadSampledFrames?: number;
+}): boolean {
+  const lower = params.transcript
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!lower) return true;
+
+  if (
+    typeof params.vadSampledFrames === 'number' &&
+    Number.isFinite(params.vadSampledFrames) &&
+    params.vadSampledFrames >= 12 &&
+    typeof params.vadPhonationRatio === 'number' &&
+    Number.isFinite(params.vadPhonationRatio) &&
+    params.vadPhonationRatio < 0.02
+  ) {
+    return true;
+  }
+
+  const matchesHallucinationPhrase =
+    WHISPER_SILENCE_HALLUCINATION_PHRASES.has(lower) ||
+    WHISPER_CREDITS_HALLUCINATION_REGEX.test(lower);
+
+  if (!matchesHallucinationPhrase) {
+    return false;
+  }
+
+  let noSpeechSum = 0;
+  let noSpeechCount = 0;
+  if (params.segments && params.segments.length > 0) {
+    for (const seg of params.segments) {
+      if (
+        typeof seg.no_speech_prob === 'number' &&
+        Number.isFinite(seg.no_speech_prob)
+      ) {
+        noSpeechSum += seg.no_speech_prob;
+        noSpeechCount += 1;
+      }
+    }
+  }
+  const meanNoSpeechProb =
+    noSpeechCount > 0 ? noSpeechSum / noSpeechCount : 0;
+
+  if (meanNoSpeechProb >= 0.35) {
+    return true;
+  }
+
+  if (
+    typeof params.vadPhonationRatio === 'number' &&
+    Number.isFinite(params.vadPhonationRatio) &&
+    params.vadPhonationRatio < 0.08
+  ) {
+    return true;
+  }
+
+  return false;
 }
 
 export interface OpeningCoachContent {

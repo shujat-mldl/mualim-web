@@ -21,10 +21,10 @@ import {
  */
 
 const groqWritingRubricSchema = z.object({
-  firstBand: z.number().min(4).max(9),
-  ccBand: z.number().min(4).max(9),
-  lrBand: z.number().min(4).max(9),
-  graBand: z.number().min(4).max(9),
+  firstBand: z.number().min(0).max(9),
+  ccBand: z.number().min(0).max(9),
+  lrBand: z.number().min(0).max(9),
+  graBand: z.number().min(0).max(9),
   firstNote: z.string().trim().min(10).max(420),
   ccNote: z.string().trim().min(10).max(420),
   lrNote: z.string().trim().min(10).max(420),
@@ -72,12 +72,17 @@ export async function gradeIeltsWritingSubmission(
   const firstCriterionKey: 'TA' | 'TR' =
     input.kind === 'writing_task1' ? 'TA' : 'TR';
 
+  if (scan.isNonAttemptOrGibberish || scan.validWordCount === 0) {
+    return buildDeterministicIeltsWritingEvaluation(input);
+  }
+
   if (!process.env.GROQ_API_KEY?.trim()) {
     return buildDeterministicIeltsWritingEvaluation(input);
   }
 
   const systemPrompt = [
-    'You are an official Senior IELTS Writing Examiner grading strictly on the official 9-Band rubric (0.5 increments from 4.0 to 9.0).',
+    'You are an official Senior IELTS Writing Examiner grading strictly on the official 9-Band rubric across the full 0.0 to 9.0 scale in 0.5 increments.',
+    'Award Band 0.0 for blank, unintelligible, or gibberish non-attempts; Band 1.0 maximum for responses of 20 net valid words or fewer (or wholly copied prompt text); Band 2.0–3.5 for severely fragmentary or repetitive responses; and Band 4.0–9.0 strictly per official Cambridge/IDP/British Council descriptors.',
     `Grade on exactly four criteria: ${firstCriterionKey} (${firstCriterionKey === 'TA' ? 'Task Achievement' : 'Task Response'}), CC (Coherence and Cohesion), LR (Lexical Resource), and GRA (Grammatical Range and Accuracy).`,
     'Penalize paired correlative double conjunctions (such as "although ... but" or "because ... therefore"), verb-preposition valency errors ("discuss about", "emphasize on", "comprise of", "cope up with"), stative progressives, durational "since + span" slips, and missing singular countable articles under GRA and LR.',
     'Never mention any non-IELTS proficiency scales, grade levels, or school boards. Use only IELTS Band descriptors.',

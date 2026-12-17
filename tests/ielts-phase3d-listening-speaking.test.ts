@@ -23,6 +23,7 @@ import {
   type IeltsSpeakingPromptResponseInput,
 } from '../src/lib/ielts/speaking-evaluator.ts';
 import { gradeIeltsSpeakingSubmission } from '../src/lib/ielts/speaking-groq-grader.ts';
+import { isWhisperSilenceHallucination } from '../src/lib/speaking/helpers.ts';
 import type { IeltsListeningQuestion } from '../src/types/ielts.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -166,13 +167,17 @@ describe('IELTS Phase 3D — M5 Single-Play Listening Lab, M6 3-Part Speaking Ex
     );
     assert.equal(mapPass.isCorrect, true);
 
-    // Official Listening raw-to-band curve
+    // Official Listening raw-to-band curve (full 0.0–9.0 range)
     assert.equal(estimateIeltsListeningBand(39, 40), 9.0);
     assert.equal(estimateIeltsListeningBand(35, 40), 8.0);
     assert.equal(estimateIeltsListeningBand(32, 40), 7.5);
     assert.equal(estimateIeltsListeningBand(30, 40), 7.0);
     assert.equal(estimateIeltsListeningBand(23, 40), 6.0);
     assert.equal(estimateIeltsListeningBand(10, 40), 4.0);
+    assert.equal(estimateIeltsListeningBand(8, 40), 3.5);
+    assert.equal(estimateIeltsListeningBand(5, 40), 2.5);
+    assert.equal(estimateIeltsListeningBand(1, 40), 1.0);
+    assert.equal(estimateIeltsListeningBand(0, 40), 0.0);
 
     // Full attempt check
     const attempt = evaluateIeltsListeningAttempt(
@@ -314,6 +319,94 @@ describe('IELTS Phase 3D — M5 Single-Play Listening Lab, M6 3-Part Speaking Ex
       `Expected strong voice Part 1 submission to score >= 6.5, got ${strongEval.overallBand}`
     );
     assert.ok(strongEval.criteria.P.band >= 6.5);
+
+    // 4. ClickUp z8rctf56mr: Empty/unanswered, silent VAD hallucination, and gibberish Speaking -> Official Band 0.0
+    const emptySpeakingEval = buildDeterministicIeltsSpeakingEvaluation({
+      partFocus: 'part1_interview',
+      responses: [
+        {
+          promptId: 'part1-q1',
+          partLabel: 'part1',
+          promptText: 'Morning or evening?',
+          transcript: '',
+          durationSec: 0,
+          inputMode: 'typed_quiet_lab',
+        },
+      ],
+      rubricFocusNotes: {
+        FC: 'Natural 3-sentence expansion.',
+        LR: 'Natural everyday collocations.',
+        GRA: 'Complex contrastive clauses.',
+        P: 'Clear thought-group chunking.',
+      },
+    });
+    assert.equal(emptySpeakingEval.overallBand, 0.0);
+    assert.equal(emptySpeakingEval.criteria.FC.band, 0.0);
+    assert.equal(emptySpeakingEval.criteria.LR.band, 0.0);
+    assert.equal(emptySpeakingEval.criteria.GRA.band, 0.0);
+    assert.equal(emptySpeakingEval.criteria.P.band, 0.0);
+    assert.equal(emptySpeakingEval.passed, false);
+
+    assert.equal(
+      isWhisperSilenceHallucination({
+        transcript: 'Thank you.',
+        vadPhonationRatio: 0.0,
+        vadSampledFrames: 20,
+      }),
+      true
+    );
+    assert.equal(
+      isWhisperSilenceHallucination({
+        transcript: 'Thank you.',
+        segments: [{ start: 0, end: 2, text: 'Thank you.', no_speech_prob: 0.55 }],
+      }),
+      true
+    );
+
+    const silentVoiceEval = buildDeterministicIeltsSpeakingEvaluation({
+      partFocus: 'part1_interview',
+      responses: [
+        {
+          promptId: 'part1-q1',
+          partLabel: 'part1',
+          promptText: 'Morning or evening?',
+          transcript: 'Thank you.',
+          durationSec: 6,
+          inputMode: 'voice',
+          phonationRatio: 0.0,
+        },
+      ],
+      rubricFocusNotes: {
+        FC: 'Natural 3-sentence expansion.',
+        LR: 'Natural everyday collocations.',
+        GRA: 'Complex contrastive clauses.',
+        P: 'Clear thought-group chunking.',
+      },
+    });
+    assert.equal(silentVoiceEval.overallBand, 0.0);
+    assert.equal(silentVoiceEval.passed, false);
+
+    const gibberishSpeakingEval = buildDeterministicIeltsSpeakingEvaluation({
+      partFocus: 'part1_interview',
+      responses: [
+        {
+          promptId: 'part1-q1',
+          partLabel: 'part1',
+          promptText: 'Morning or evening?',
+          transcript: 'sdfds asdf',
+          durationSec: 5,
+          inputMode: 'typed_quiet_lab',
+        },
+      ],
+      rubricFocusNotes: {
+        FC: 'Natural 3-sentence expansion.',
+        LR: 'Natural everyday collocations.',
+        GRA: 'Complex contrastive clauses.',
+        P: 'Clear thought-group chunking.',
+      },
+    });
+    assert.equal(gibberishSpeakingEval.overallBand, 0.0);
+    assert.equal(gibberishSpeakingEval.passed, false);
   });
 
   it('guards speaking-groq-grader.ts against browser execution, falls back deterministically without GROQ_API_KEY, and maintains zero forbidden terms across all Phase 3D files', async () => {

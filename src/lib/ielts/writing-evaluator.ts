@@ -36,9 +36,14 @@ export interface IeltsWritingDraftScanParams {
 
 export interface IeltsWritingDraftScan {
   rawWordCount: number;
+  validWordCount: number;
+  gibberishWordCount: number;
   copiedWordCount: number;
   matchedCopiedPhrases: string[];
   discountedWordCount: number;
+  effectiveNetWords: number;
+  uniqueValidWordCount: number;
+  isNonAttemptOrGibberish: boolean;
   meetsNetWordMinimum: boolean;
   wordDeficit: number;
   paragraphCount: number;
@@ -293,6 +298,78 @@ export function scanIeltsContrastiveGrammar(
   return matches;
 }
 
+const COMPACT_VALID_ACRONYMS_AND_UNITS = new Set([
+  'a',
+  'i',
+  'tv',
+  'uk',
+  'un',
+  'eu',
+  'us',
+  'pm',
+  'am',
+  'dr',
+  'mr',
+  'ms',
+  'st',
+  'rd',
+  'km',
+  'kg',
+  'hr',
+  'id',
+  'pc',
+  'it',
+  'ai',
+  'co',
+  'ph',
+  'gdp',
+  'ngo',
+  'stem',
+  'ielts',
+  'unesco',
+  'oecd',
+]);
+
+const KEYBOARD_SMASH_REGEX =
+  /(qwerty|asdf|sdfg|dfgh|fghj|ghjk|hjkl|zxcv|xcvb|cvbn|sdfd|fdsa|vcxz)/;
+
+const LEGIT_LONG_CONSONANT_CLUSTER_REGEX =
+  /(strengths|lengths|catchphr|watchstr|postscr|witchcr|birthpl|handstr|latchstr)/;
+
+/**
+ * Pure, deterministic check distinguishing plausible English words / numerals /
+ * acronyms from keyboard smash or vowel-less gibberish (e.g., "sdfds").
+ */
+export function isPlausibleIeltsWordToken(rawToken: string): boolean {
+  const cleaned = rawToken
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/^[^a-zA-Z0-9%]+|[^a-zA-Z0-9%]+$/g, '')
+    .trim();
+  if (!cleaned) return false;
+  if (
+    /^\d+(?:[.,:/-]\d+)*(?:%|st|nd|rd|th|km|kg|ml|mg|cm|mm|hr|hrs|am|pm)?$/i.test(
+      cleaned
+    )
+  ) {
+    return true;
+  }
+
+  const alpha = cleaned.toLowerCase().replace(/[^a-z]/g, '');
+  if (!alpha) return false;
+  if (COMPACT_VALID_ACRONYMS_AND_UNITS.has(alpha)) return true;
+  if (alpha.length === 1 || alpha.length > 28) return false;
+  if (/([a-z])\1\1/.test(alpha)) return false;
+  if (KEYBOARD_SMASH_REGEX.test(alpha)) return false;
+  if (!/[aeiouy]/.test(alpha)) return false;
+  if (
+    /[bcdfghjklmnpqrstvwxz]{6,}/.test(alpha) &&
+    !LEGIT_LONG_CONSONANT_CLUSTER_REGEX.test(alpha)
+  ) {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Counts words cleanly using whitespace separation.
  */
@@ -440,15 +517,41 @@ export function scanIeltsWritingDraft(
     mechanicalLinkerWatchlist = DEFAULT_MECHANICAL_LINKERS,
   } = params;
 
-  const rawWordCount = countIeltsDraftWords(draftText);
+  const rawTokens = draftText.trim()
+    ? draftText.trim().split(/\s+/).filter(Boolean)
+    : [];
+  const rawWordCount = rawTokens.length;
+  let validWordCount = 0;
+  let gibberishWordCount = 0;
+  const uniqueValidSet = new Set<string>();
+  for (const tok of rawTokens) {
+    if (isPlausibleIeltsWordToken(tok)) {
+      validWordCount += 1;
+      const norm = normalizeToken(tok);
+      if (norm) uniqueValidSet.add(norm);
+    } else {
+      gibberishWordCount += 1;
+    }
+  }
+  const uniqueValidWordCount = uniqueValidSet.size;
+
   const { copiedWordCount, matchedCopiedPhrases } = detectCopiedPromptSpans(
     draftText,
     promptText,
     copiedPromptPhrases
   );
   const discountedWordCount = Math.max(0, rawWordCount - copiedWordCount);
-  const meetsNetWordMinimum = discountedWordCount >= minWords;
-  const wordDeficit = Math.max(0, minWords - discountedWordCount);
+  const effectiveNetWords = Math.max(
+    0,
+    Math.min(discountedWordCount, validWordCount)
+  );
+  const isNonAttemptOrGibberish =
+    rawWordCount === 0 ||
+    validWordCount === 0 ||
+    (rawWordCount > 0 && validWordCount / rawWordCount < 0.5) ||
+    (validWordCount < 5 && gibberishWordCount > 0);
+  const meetsNetWordMinimum = effectiveNetWords >= minWords;
+  const wordDeficit = Math.max(0, minWords - effectiveNetWords);
 
   const paragraphs = draftText
     .trim()
@@ -520,6 +623,15 @@ export function scanIeltsWritingDraft(
   ).length;
 
   const ceilingWarnings: string[] = [];
+  if (isNonAttemptOrGibberish && rawWordCount > 0) {
+    ceilingWarnings.push(
+      'Non-assessable or gibberish text detected: official IELTS Writing awards Band 0.0 when no valid English prose is submitted.'
+    );
+  } else if (gibberishWordCount > 0) {
+    ceilingWarnings.push(
+      `${gibberishWordCount} unintelligible or non-word token${gibberishWordCount === 1 ? '' : 's'} excluded from your valid net word count.`
+    );
+  }
   if (copiedWordCount > 0) {
     ceilingWarnings.push(
       `${copiedWordCount} copied prompt words discounted from your net word count.`
@@ -560,9 +672,14 @@ export function scanIeltsWritingDraft(
 
   return {
     rawWordCount,
+    validWordCount,
+    gibberishWordCount,
     copiedWordCount,
     matchedCopiedPhrases,
     discountedWordCount,
+    effectiveNetWords,
+    uniqueValidWordCount,
+    isNonAttemptOrGibberish,
     meetsNetWordMinimum,
     wordDeficit,
     paragraphCount,
@@ -582,7 +699,7 @@ export function scanIeltsWritingDraft(
 /**
  * Clamps a numeric band score to the nearest 0.5 step within [min, max].
  */
-export function clampHalfBand(raw: number, min = 4.0, max = 9.0): number {
+export function clampHalfBand(raw: number, min = 0.0, max = 9.0): number {
   if (!Number.isFinite(raw)) return min;
   const clamped = Math.min(max, Math.max(min, raw));
   return Math.round(clamped * 2) / 2;
@@ -606,6 +723,21 @@ export function enforceIeltsWritingRubricCeilings(params: {
   const { kind, minWords, rawBands, scan } = params;
   const firstLabel = kind === 'writing_task1' ? 'TA' : 'TR';
 
+  if (
+    scan.isNonAttemptOrGibberish ||
+    scan.validWordCount === 0 ||
+    (scan.effectiveNetWords === 0 && scan.copiedWordCount === 0)
+  ) {
+    return {
+      criteriaBands: { first: 0.0, CC: 0.0, LR: 0.0, GRA: 0.0 },
+      overallBand: 0.0,
+      passed: false,
+      ceilingAlerts: [
+        'Official IELTS Band 0.0: no assessable English writing was submitted. Write full original sentences addressing the prompt to receive a band rating.',
+      ],
+    };
+  }
+
   let first = clampHalfBand(rawBands.first);
   let CC = clampHalfBand(rawBands.CC);
   let LR = clampHalfBand(rawBands.LR);
@@ -613,15 +745,49 @@ export function enforceIeltsWritingRubricCeilings(params: {
 
   const ceilingAlerts: string[] = [];
 
-  if (scan.discountedWordCount < minWords * 0.75) {
+  if (scan.effectiveNetWords === 0 && scan.copiedWordCount > 0) {
+    first = Math.min(first, 1.0);
+    CC = Math.min(CC, 1.0);
+    LR = Math.min(LR, 1.0);
+    GRA = Math.min(GRA, 1.0);
+    ceilingAlerts.push(
+      'All criteria capped at Band 1.0: wholly copied prompt text contains zero original language and cannot be rated above Band 1.0.'
+    );
+  } else if (scan.effectiveNetWords <= 20) {
+    first = Math.min(first, 1.0);
+    CC = Math.min(CC, 1.0);
+    LR = Math.min(LR, 1.0);
+    GRA = Math.min(GRA, 1.0);
+    ceilingAlerts.push(
+      'All criteria capped at Band 1.0: under official IELTS Writing descriptors, responses of 20 net words or fewer cannot be rated above Band 1.0.'
+    );
+  } else if (scan.effectiveNetWords < 50) {
+    first = Math.min(first, 3.0);
+    LR = Math.min(LR, 3.5);
+    GRA = Math.min(GRA, 3.5);
+    if (scan.paragraphCount < 2) {
+      CC = Math.min(CC, 3.5);
+    }
+    ceilingAlerts.push(
+      `${firstLabel} capped at Band 3.0: severely fragmentary draft (${scan.effectiveNetWords} net words) falls well below the ${minWords}-word minimum.`
+    );
+  } else if (scan.effectiveNetWords < Math.round(minWords * 0.3)) {
+    first = Math.min(first, 4.0);
+    CC = Math.min(CC, 4.5);
+    LR = Math.min(LR, 4.5);
+    GRA = Math.min(GRA, 4.5);
+    ceilingAlerts.push(
+      `${firstLabel} capped at Band 4.0: net length (${scan.effectiveNetWords} words) is far below the ${minWords}-word minimum.`
+    );
+  } else if (scan.effectiveNetWords < minWords * 0.75) {
     first = Math.min(first, 5.0);
     ceilingAlerts.push(
-      `${firstLabel} capped at Band 5.0: net length (${scan.discountedWordCount} words) is severely below the ${minWords}-word minimum.`
+      `${firstLabel} capped at Band 5.0: net length (${scan.effectiveNetWords} words) is severely below the ${minWords}-word minimum.`
     );
-  } else if (scan.discountedWordCount < minWords) {
+  } else if (scan.effectiveNetWords < minWords) {
     first = Math.min(first, 5.5);
     ceilingAlerts.push(
-      `${firstLabel} capped at Band 5.5: net length (${scan.discountedWordCount} words) falls below the ${minWords}-word minimum.`
+      `${firstLabel} capped at Band 5.5: net length (${scan.effectiveNetWords} words) falls below the ${minWords}-word minimum.`
     );
   }
 
@@ -709,19 +875,66 @@ export function buildDeterministicIeltsWritingEvaluation(
   const firstCriterionKey: 'TA' | 'TR' =
     params.kind === 'writing_task1' ? 'TA' : 'TR';
 
-  const tokens = tokenizeNormalized(params.draftText);
-  const uniqueRatio =
-    tokens.length > 0 ? new Set(tokens).size / tokens.length : 0;
-  const advancedWordCount = tokens.filter((t) => t.length >= 7).length;
+  if (scan.isNonAttemptOrGibberish || scan.validWordCount === 0) {
+    return {
+      firstCriterionKey,
+      criteriaBands: { first: 0.0, CC: 0.0, LR: 0.0, GRA: 0.0 },
+      criteriaNotes: {
+        first: `No assessable English writing was detected (${scan.validWordCount} valid words). Write a complete ${params.minWords}+ word ${params.kind === 'writing_task1' ? 'Task 1 report or letter' : 'Task 2 essay'} addressing the prompt.`,
+        CC: 'No paragraph progression or cohesive structure can be assessed until full English sentences are submitted.',
+        LR: 'No valid English lexical range could be evaluated from this submission.',
+        GRA: 'No grammatical sentence structures were detected for assessment.',
+      },
+      overallBand: 0.0,
+      passed: false,
+      scan,
+      ceilingAlerts: [
+        'Official IELTS Band 0.0: no assessable English writing was submitted. Write full original sentences addressing the prompt to receive a band rating.',
+      ],
+      strengths: [
+        'No assessable English writing was detected in this submission.',
+      ],
+      upgradeActions: [
+        `Write at least ${params.minWords} original English words directly answering every part of the prompt.`,
+        params.kind === 'writing_task1'
+          ? 'Structure your Task 1 response into clear paragraphs: Introduction, Macro Overview (or Opening Purpose), and 2 Body Paragraphs.'
+          : 'Structure your Task 2 essay into 4 clear paragraphs: Introduction with thesis, Body 1, Body 2, and Conclusion.',
+        'Avoid placeholder text, single fragments, or copying the prompt verbatim.',
+      ],
+      evaluatedBy: 'deterministic_rubric',
+    };
+  }
+
+  const validTokens = (params.draftText.trim().split(/\s+/).filter(Boolean))
+    .filter((tok) => isPlausibleIeltsWordToken(tok))
+    .map((tok) => normalizeToken(tok))
+    .filter((tok) => tok.length > 0);
+  const uniqueValidRatio =
+    validTokens.length > 0
+      ? new Set(validTokens).size / validTokens.length
+      : 0;
+  const advancedWordCount = validTokens.filter((t) => t.length >= 7).length;
   const advancedRatio =
-    tokens.length > 0 ? advancedWordCount / tokens.length : 0;
+    validTokens.length > 0 ? advancedWordCount / validTokens.length : 0;
   const avgWordsPerSentence =
-    scan.sentenceCount > 0 ? scan.rawWordCount / scan.sentenceCount : 0;
+    scan.sentenceCount > 0 ? scan.validWordCount / scan.sentenceCount : 0;
+
+  const baseScale =
+    scan.effectiveNetWords <= 20
+      ? 1.0
+      : scan.effectiveNetWords < 50
+        ? 3.0
+        : scan.effectiveNetWords < Math.floor(params.minWords * 0.6)
+          ? 4.0
+          : scan.effectiveNetWords < Math.floor(params.minWords * 0.75)
+            ? 5.0
+            : 5.5;
 
   // Estimate baseline TA / TR
-  let rawFirst = 5.5;
+  let rawFirst = baseScale;
   if (scan.meetsNetWordMinimum) rawFirst += 1.0;
   if (
+    scan.effectiveNetWords >= 50 &&
     params.kind === 'writing_task1' &&
     params.track === 'academic' &&
     scan.hasClearOverview
@@ -732,6 +945,7 @@ export function buildDeterministicIeltsWritingEvaluation(
     rawFirst += 0.5;
   }
   if (
+    scan.effectiveNetWords >= 60 &&
     params.kind === 'writing_task1' &&
     /\d/.test(params.draftText) &&
     scan.paragraphCount >= 3
@@ -741,41 +955,57 @@ export function buildDeterministicIeltsWritingEvaluation(
   if (
     params.kind === 'writing_task2' &&
     scan.paragraphCount >= 4 &&
-    scan.discountedWordCount >= 265
+    scan.effectiveNetWords >= 265
   ) {
     rawFirst += 0.5;
   }
 
   // Estimate baseline CC
-  let rawCC = 5.5;
-  if (scan.paragraphCount >= 3) rawCC += 1.0;
-  if (scan.paragraphCount >= 4) rawCC += 0.5;
-  if (scan.detectedMechanicalLinkers.length === 0 && scan.paragraphCount >= 3) {
+  let rawCC = baseScale;
+  if (scan.effectiveNetWords >= 50 && scan.paragraphCount >= 3) rawCC += 1.0;
+  if (scan.effectiveNetWords >= 80 && scan.paragraphCount >= 4) rawCC += 0.5;
+  if (
+    scan.effectiveNetWords >= 60 &&
+    scan.detectedMechanicalLinkers.length === 0 &&
+    scan.paragraphCount >= 3
+  ) {
     rawCC += 0.5;
   }
 
-  // Estimate baseline LR
-  let rawLR = 5.5;
-  if (uniqueRatio >= 0.48) rawLR += 0.5;
-  if (uniqueRatio >= 0.56) rawLR += 0.5;
-  if (advancedRatio >= 0.24) rawLR += 0.5;
-  if (advancedRatio >= 0.31 && scan.copiedWordCount === 0) rawLR += 0.5;
+  // Estimate baseline LR (only award lexical variety bonuses at >= 60 net words)
+  let rawLR = baseScale;
+  if (scan.effectiveNetWords >= 60) {
+    if (uniqueValidRatio >= 0.48) rawLR += 0.5;
+    if (uniqueValidRatio >= 0.56) rawLR += 0.5;
+    if (advancedRatio >= 0.24) rawLR += 0.5;
+    if (advancedRatio >= 0.31 && scan.copiedWordCount === 0) rawLR += 0.5;
+  }
 
   // Estimate baseline GRA
-  let rawGRA = 5.5;
-  if (scan.subordinationCount >= 3) rawGRA += 0.5;
-  if (scan.subordinationCount >= 6) rawGRA += 0.5;
-  if (avgWordsPerSentence >= 14 && avgWordsPerSentence <= 28) rawGRA += 0.5;
-  if (scan.sentenceCount >= 8 && scan.subordinationCount >= 8) rawGRA += 0.5;
+  let rawGRA = baseScale;
+  if (scan.effectiveNetWords >= 50) {
+    if (scan.subordinationCount >= 3) rawGRA += 0.5;
+    if (scan.subordinationCount >= 6) rawGRA += 0.5;
+    if (avgWordsPerSentence >= 14 && avgWordsPerSentence <= 28) rawGRA += 0.5;
+    if (scan.sentenceCount >= 8 && scan.subordinationCount >= 8) rawGRA += 0.5;
+  }
+
+  // Lexical repetition spam guard (e.g., repeating the same word to pad length)
+  if (validTokens.length >= 20 && uniqueValidRatio < 0.2) {
+    rawFirst = Math.min(rawFirst, 2.0);
+    rawCC = Math.min(rawCC, 2.0);
+    rawLR = Math.min(rawLR, 2.0);
+    rawGRA = Math.min(rawGRA, 2.0);
+  }
 
   const enforced = enforceIeltsWritingRubricCeilings({
     kind: params.kind,
     minWords: params.minWords,
     rawBands: {
-      first: clampHalfBand(rawFirst, 4.5, 8.5),
-      CC: clampHalfBand(rawCC, 4.5, 8.5),
-      LR: clampHalfBand(rawLR, 4.5, 8.5),
-      GRA: clampHalfBand(rawGRA, 4.5, 8.5),
+      first: clampHalfBand(rawFirst, 0.0, 8.5),
+      CC: clampHalfBand(rawCC, 0.0, 8.5),
+      LR: clampHalfBand(rawLR, 0.0, 8.5),
+      GRA: clampHalfBand(rawGRA, 0.0, 8.5),
     },
     scan,
   });
@@ -812,7 +1042,9 @@ export function buildDeterministicIeltsWritingEvaluation(
           }`
         : scan.copiedWordCount > 0
           ? `Rebuild the ${scan.copiedWordCount} copied prompt words in fresh syntactic structures and precise academic collocations to raise Lexical Resource.`
-          : `Solid lexical variety (${Math.round(uniqueRatio * 100)}% unique tokens, ${Math.round(advancedRatio * 100)}% multi-syllable academic words). Keep collocations natural and domain-specific.`,
+          : enforced.overallBand < 5.0
+            ? `Draft length (${scan.effectiveNetWords} net words) is too limited to demonstrate reliable Band 5.0+ lexical range. Expand with precise topic-specific vocabulary and collocations.`
+            : `Solid lexical variety (${Math.round(uniqueValidRatio * 100)}% unique tokens, ${Math.round(advancedRatio * 100)}% multi-syllable academic words). Keep collocations natural and domain-specific.`,
     GRA:
       scan.contrastiveSlips.length > 0
         ? `Detected ${scan.contrastiveSlips.length} contrastive grammar slip(s) including "${scan.contrastiveSlips[0]!.matchedText}". ${scan.contrastiveSlips[0]!.fixHint}`
@@ -848,7 +1080,9 @@ export function buildDeterministicIeltsWritingEvaluation(
   }
   if (strengths.length === 0) {
     strengths.push(
-      'Completed an initial timed draft ready for targeted structural and rubric revision.'
+      enforced.overallBand < 5.0
+        ? `Submitted ${scan.effectiveNetWords} valid original word${scan.effectiveNetWords === 1 ? '' : 's'} — expand to ${params.minWords}+ net words across distinct paragraphs to reach a competitive IELTS band.`
+        : 'Completed an initial timed draft ready for targeted structural and rubric revision.'
     );
   }
 

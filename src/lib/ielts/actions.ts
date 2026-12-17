@@ -29,13 +29,14 @@ import {
 } from '@/lib/ielts/recall-scheduler';
 import {
   buildDeterministicIeltsSpeakingEvaluation,
+  scanIeltsSpeakingSubmission,
   type IeltsSpeakingEvaluationResult,
   type IeltsSpeakingPromptResponseInput,
 } from '@/lib/ielts/speaking-evaluator';
 import { gradeIeltsSpeakingSubmission } from '@/lib/ielts/speaking-groq-grader';
 import {
   buildDeterministicIeltsWritingEvaluation,
-  countIeltsDraftWords,
+  scanIeltsWritingDraft,
   type IeltsWritingEvaluationResult,
 } from '@/lib/ielts/writing-evaluator';
 import { gradeIeltsWritingSubmission } from '@/lib/ielts/writing-groq-grader';
@@ -727,7 +728,7 @@ export async function submitIeltsReadingMasteryAction(
     total: 0,
     scorePct: 0,
     passed: false,
-    estimatedBand: 5.5,
+    estimatedBand: 0,
     missedQuestionIds: [],
     wordLimitViolations: 0,
     spellingMortalityCount: 0,
@@ -908,16 +909,6 @@ export async function submitIeltsWritingMasteryAction(
   }
 
   const { lessonId, draftText, elapsedSec } = parsed.data;
-  const rawWords = countIeltsDraftWords(draftText);
-  if (rawWords < 30) {
-    return {
-      ok: false,
-      error: `Please write at least 30 words before grading your IELTS response (currently ${rawWords} words).`,
-      evaluation: null,
-      completedStages: [],
-    };
-  }
-
   const authored = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
   if (
     !authored ||
@@ -927,6 +918,25 @@ export async function submitIeltsWritingMasteryAction(
     return {
       ok: false,
       error: 'Writing mastery stage not found for this lesson.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const preMastery = authored.content.mastery;
+  const preScan = scanIeltsWritingDraft({
+    kind: preMastery.kind,
+    track: preMastery.kind === 'writing_task1' ? preMastery.track : undefined,
+    genre: preMastery.genre,
+    promptText: preMastery.prompt,
+    draftText,
+    minWords: preMastery.minWords,
+  });
+  if (preScan.validWordCount < 30 || preScan.isNonAttemptOrGibberish) {
+    return {
+      ok: false,
+      error:
+        'Please write at least 30 valid English words addressing the prompt before grading.',
       evaluation: null,
       completedStages: [],
     };
@@ -1322,8 +1332,20 @@ export async function submitIeltsSpeakingMasteryAction(
       transcript: r.transcript.trim(),
       durationSec: Math.max(0, Math.round(r.durationSec)),
       inputMode: r.inputMode,
+      phonationRatio: r.phonationRatio,
+      longPauseCount: r.longPauseCount,
     })
   );
+
+  const preScan = scanIeltsSpeakingSubmission({
+    partFocus: mastery.partFocus,
+    responses: typedResponses,
+  });
+  if (preScan.validWords < 5 || preScan.isNonAttemptOrSilence) {
+    return emptyFail(
+      'No valid English speech was detected — check your microphone and speak full sentences before submitting for Examiner grading.'
+    );
+  }
 
   const evaluation = await gradeIeltsSpeakingSubmission({
     partFocus: mastery.partFocus,
@@ -2168,14 +2190,6 @@ export async function submitIeltsMockSimulationAction(
   ) {
     const t1Draft = (writingTask1Draft ?? '').trim();
     const t2Draft = (writingTask2Draft ?? '').trim();
-    const t1Words = countIeltsDraftWords(t1Draft);
-    const t2Words = countIeltsDraftWords(t2Draft);
-
-    if (slotId === 'ielts-m8-s6' && t1Words < 20 && t2Words < 20) {
-      return emptyError(
-        'Please write at least 20 words in Task 1 or Task 2 before submitting your Writing One-Skill Retake.'
-      );
-    }
 
     const activeTask1 =
       effectiveTrack === 'general_training'
@@ -2193,11 +2207,6 @@ export async function submitIeltsMockSimulationAction(
       rubricFocusNotes: activeTask1.rubricFocusNotes,
     };
 
-    writingTask1Evaluation =
-      t1Words >= 20
-        ? await gradeIeltsWritingSubmission(t1Input)
-        : buildDeterministicIeltsWritingEvaluation(t1Input);
-
     const activeTask2 = bundle.writingTask2.mastery;
     const t2Input = {
       kind: 'writing_task2' as const,
@@ -2210,8 +2219,26 @@ export async function submitIeltsMockSimulationAction(
       rubricFocusNotes: activeTask2.rubricFocusNotes,
     };
 
+    const t1Scan = scanIeltsWritingDraft(t1Input);
+    const t2Scan = scanIeltsWritingDraft(t2Input);
+
+    if (
+      slotId === 'ielts-m8-s6' &&
+      (t1Scan.validWordCount < 20 || t1Scan.isNonAttemptOrGibberish) &&
+      (t2Scan.validWordCount < 20 || t2Scan.isNonAttemptOrGibberish)
+    ) {
+      return emptyError(
+        'Please write at least 20 valid English words in Task 1 or Task 2 before submitting your Writing One-Skill Retake.'
+      );
+    }
+
+    writingTask1Evaluation =
+      t1Scan.validWordCount >= 20 && !t1Scan.isNonAttemptOrGibberish
+        ? await gradeIeltsWritingSubmission(t1Input)
+        : buildDeterministicIeltsWritingEvaluation(t1Input);
+
     writingTask2Evaluation =
-      t2Words >= 20
+      t2Scan.validWordCount >= 20 && !t2Scan.isNonAttemptOrGibberish
         ? await gradeIeltsWritingSubmission(t2Input)
         : buildDeterministicIeltsWritingEvaluation(t2Input);
 
@@ -2285,10 +2312,10 @@ export async function submitIeltsMockSimulationAction(
   let overallMath: SubmitIeltsMockSimulationResult['overallMath'] = null;
 
   if (isFullMock) {
-    const lBand = paperBands.listening ?? 4.0;
-    const rBand = paperBands.reading ?? 4.0;
-    const wBand = paperBands.writing ?? 4.0;
-    const sBand = paperBands.speaking ?? 4.0;
+    const lBand = paperBands.listening ?? 0.0;
+    const rBand = paperBands.reading ?? 0.0;
+    const wBand = paperBands.writing ?? 0.0;
+    const sBand = paperBands.speaking ?? 0.0;
     const rounded = roundIeltsOverallBand([lBand, rBand, wBand, sBand]);
     overallBand = rounded.overallBand;
     overallMath = {
@@ -2303,7 +2330,7 @@ export async function submitIeltsMockSimulationAction(
       paperBands.reading ??
       paperBands.writing ??
       paperBands.speaking ??
-      4.0;
+      0.0;
     overallMath = {
       rawMean: overallBand,
       overallBand,
@@ -2334,7 +2361,9 @@ export async function submitIeltsMockSimulationAction(
             : null;
 
   const completedAt = new Date().toISOString();
-  const isFirstCompletionOfSlot = bundle.latestAttempt === null;
+  const allCoveredPapersAttempted =
+    scoredCorePapers.length > 0 && scoredCorePapers.every(([, b]) => b >= 4.0);
+  const qualifiesForMockXp = allCoveredPapersAttempted && overallBand >= 5.0;
   const milestoneXpAmount = isFullMock ? 60 : 35;
   let xpAwarded = 0;
   let newTotalXp: number | undefined;
@@ -2353,8 +2382,11 @@ export async function submitIeltsMockSimulationAction(
 
   if (auth.mode === 'dev_preview') {
     const store = getDevPreviewIeltsStore();
+    const hasPriorQualifyingAttempt = store.mockAttempts.some(
+      (a) => a.slotId === slotId && a.overallBand >= 5.0
+    );
     store.mockAttempts = [attemptSummary, ...store.mockAttempts];
-    if (isFirstCompletionOfSlot) {
+    if (qualifiesForMockXp && !hasPriorQualifyingAttempt) {
       xpAwarded = milestoneXpAmount;
     }
     revalidatePath('/ielts');
@@ -2377,6 +2409,17 @@ export async function submitIeltsMockSimulationAction(
     };
   }
 
+  const { data: priorQualifying } = await auth.supabase
+    .from('ielts_mock_attempts')
+    .select('id')
+    .eq('user_id', auth.user.id)
+    .eq('slot_id', slotId)
+    .eq('status', 'completed')
+    .gte('overall_band', 5.0)
+    .limit(1)
+    .maybeSingle();
+  const hasPriorQualifyingAttempt = Boolean(priorQualifying?.id);
+
   const { data: insertedRow } = await auth.supabase
     .from('ielts_mock_attempts')
     .insert({
@@ -2397,7 +2440,7 @@ export async function submitIeltsMockSimulationAction(
     attemptSummary.id = attemptId;
   }
 
-  if (isFirstCompletionOfSlot) {
+  if (qualifiesForMockXp && !hasPriorQualifyingAttempt) {
     const xpResult = await awardServerFluencyXp(
       auth.user.id,
       milestoneXpAmount,

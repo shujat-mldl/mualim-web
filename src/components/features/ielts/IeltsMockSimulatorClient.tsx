@@ -823,6 +823,24 @@ export function IeltsMockSimulatorClient({
       setRecordingPromptId(null);
       try {
         const recorded = await recorder.stop();
+        if (
+          recorded.vadTelemetry &&
+          recorded.vadTelemetry.sampledFrames >= 12 &&
+          recorded.vadTelemetry.phonationRatio < 0.02
+        ) {
+          const silentMsg =
+            'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
+          setMicError(silentMsg);
+          setSpeakingDrafts((prev) => {
+            if (!prev[slot.promptId]) return prev;
+            const next = { ...prev };
+            delete next[slot.promptId];
+            return next;
+          });
+          showToast(silentMsg, 'warn');
+          return;
+        }
+
         setTranscribingPromptId(slot.promptId);
         const ext = recorded.mimeType.includes('mp4')
           ? 'm4a'
@@ -838,6 +856,16 @@ export function IeltsMockSimulatorClient({
           'clientDurationSec',
           String(Math.max(1, recorded.durationSec))
         );
+        if (recorded.vadTelemetry) {
+          formData.append(
+            'vadPhonationRatio',
+            String(recorded.vadTelemetry.phonationRatio)
+          );
+          formData.append(
+            'vadSampledFrames',
+            String(recorded.vadTelemetry.sampledFrames)
+          );
+        }
         const resp = await fetch('/api/speaking/transcribe', {
           method: 'POST',
           body: formData,
@@ -847,7 +875,12 @@ export function IeltsMockSimulatorClient({
           transcript?: string;
           verifiedDurationSec?: number;
         };
-        if (!resp.ok || !data.transcript?.trim()) {
+        const transcript = (data.transcript ?? '').trim();
+        const verifiedSec =
+          typeof data.verifiedDurationSec === 'number'
+            ? data.verifiedDurationSec
+            : 0;
+        if (!resp.ok) {
           const msg =
             data.error ??
             'Could not transcribe speech — retry recording or use Quiet-Lab Typed Mode.';
@@ -855,15 +888,23 @@ export function IeltsMockSimulatorClient({
           showToast(msg, 'warn');
           return;
         }
-        const verifiedSec =
-          typeof data.verifiedDurationSec === 'number' &&
-          data.verifiedDurationSec > 0
-            ? data.verifiedDurationSec
-            : Math.max(1, recorded.durationSec);
+        if (!transcript || verifiedSec <= 0) {
+          const silentMsg =
+            'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
+          setMicError(silentMsg);
+          setSpeakingDrafts((prev) => {
+            if (!prev[slot.promptId]) return prev;
+            const next = { ...prev };
+            delete next[slot.promptId];
+            return next;
+          });
+          showToast(silentMsg, 'warn');
+          return;
+        }
         setSpeakingDrafts((prev) => ({
           ...prev,
           [slot.promptId]: {
-            transcript: data.transcript!.trim(),
+            transcript,
             durationSec: verifiedSec,
             inputMode: 'voice',
             phonationRatio: recorded.vadTelemetry?.phonationRatio,
@@ -957,7 +998,7 @@ export function IeltsMockSimulatorClient({
       }
       showToast(
         `Official Band Report Ready — Band ${res.overallBand.toFixed(1)}${res.xpAwarded > 0 ? ` · +${res.xpAwarded} XP` : ''}!`,
-        'success'
+        res.overallBand < 5.0 ? 'warn' : 'success'
       );
     });
   };
@@ -2095,9 +2136,23 @@ export function IeltsMockSimulatorClient({
                     {result.writingWeightMath.writingBand.toFixed(1)}
                   </p>
                 ) : null}
+                {result.xpAwarded === 0 && result.overallBand < 5.0 ? (
+                  <p className="ielts-mock-trf-formula">
+                    Fluency XP requires attempting every covered paper (Band
+                    4.0+ per paper and Overall Band 5.0+).
+                  </p>
+                ) : null}
               </div>
 
-              <div className="ielts-mock-trf-band-plaque mono">
+              <div
+                className={`ielts-mock-trf-band-plaque mono ${
+                  result.overallBand >= 6.5
+                    ? 'is-strong'
+                    : result.overallBand >= 4.5
+                      ? 'is-developing'
+                      : 'is-low'
+                }`}
+              >
                 <span>BAND</span>
                 <strong>{result.overallBand.toFixed(1)}</strong>
               </div>
@@ -2113,11 +2168,13 @@ export function IeltsMockSimulatorClient({
                 >
                   <div className="ielts-mock-trf-paper-top">
                     <span>{entry.label}</span>
-                    {result.weakestPaper === entry.key ? (
-                      <span className="badge badge-amber">Priority Focus</span>
-                    ) : (
+                    {entry.band >= 6.5 ? (
                       <CheckCircle2 size={15} aria-hidden="true" />
-                    )}
+                    ) : entry.band === 0 ? (
+                      <span className="badge badge-crimson">Not Attempted</span>
+                    ) : result.weakestPaper === entry.key ? (
+                      <span className="badge badge-amber">Priority Focus</span>
+                    ) : null}
                   </div>
                   <strong className="mono ielts-mock-trf-paper-band">
                     Band {entry.band.toFixed(1)}
