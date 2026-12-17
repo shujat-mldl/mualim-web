@@ -4240,8 +4240,225 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "pie_chart",
           "data_table"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "Academic Writing Task 1 — Pie Chart & Data Table Comparison (20m · 150+ Net Words)",
+            "timeBudgetLabel": "20m strict ceiling (3m group largest/smallest shares + 14m draft + 3m verify sums)",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Walking clockwise around a pie chart slice by slice ('Housing was 34%, Healthcare was 26%, Food was 19%...') without ranking dominant shares, grouping minor categories, or translating raw percentages into fractional and comparative multiples keeps Lexical Resource and Task Achievement stuck at Band 6.0.",
+            "band75TargetShift": "Rank the largest budget drivers first in a zero-number Macro Overview, group dominant versus minor allocations across two analytical body paragraphs, and vary proportion phrasing ('accounted for just over a third', 'represented a mere twentieth', 'outweighed transport nearly twofold').",
+            "postU24ScopeNote": "Builds on core comparative phrasing from Units 1–24 and targets IELTS Band 7.5+ proportional synthesis across pie slices and demographic tables. Open either Spiral Foundation Bridge below anytime for a rapid refresher.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u13",
+                "coreLessonId": "u13-l4",
+                "prerequisiteSkillLabel": "Grouping contrasting figures cleanly instead of listing raw numbers"
+              },
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l1",
+                "prerequisiteSkillLabel": "Expressing shares, rankings, and proportional gaps accurately"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Sorting Grocery Receipts by Heavyweights vs. Pocket Change",
+            "everydayMentalModel": "Suppose someone hands you two family budget receipts and asks where the money actually goes. A Band 6.0 reader recites every line item in alphabetical order, burying the real story. A Band 8.0 analyst immediately spots the two heavyweight expenses swallowing over half the budget, then bundles the tiny leftover slices together as a crisp contrast and shows how those shares shifted across decades.",
+            "urduMentalModel": "پائی چارٹ اور ڈیٹا ٹیبل میں ہر خانے کا نمبر ترتیب سے گنوانا کمزور انداز ہے جو اسکور کو بینڈ 6.0 پر روک دیتا ہے۔ اس کے بجائے سب سے بڑے دو حصوں کو ایک ساتھ گروپ کریں اور سب سے چھوٹے حصوں کا موازنہ الگ پیراگراف میں کریں۔ فیصد کو صرف اعداد میں دہرانے کے بجائے تناسب کے قدرتی الفاظ استعمال کریں جیسے 'ایک تہائی سے کچھ زیادہ' یا 'دوگنا حصہ'۔",
+            "oneLineTakeaway": "Rank and bundle dominant shares against minor slices, translate key percentages into exact fractional or multiple comparisons, and link the pie chart cleanly to the accompanying table."
+          },
+          "coreConcept": {
+            "principleTitle": "Proportion Lexis, Fractional Equivalence & Rank-Based Grouping",
+            "explanation": "Static pie charts and multi-column demographic tables lack a continuous trend line, which tempts candidates into monotonous 'X was 34%, Y was 26%' listing. Band 8.0 writers reorganize visual data by magnitude rather than clockwise layout: Paragraph 2 delivers a zero-number Macro Overview naming the top spending categories, the smallest allocation, and the sharpest demographic shift across the table; Paragraph 3 analyzes the two or three heavyweight categories that absorb the majority of total expenditure; and Paragraph 4 contrasts the smaller slices and secondary demographic indicators. Upgrade Lexical Resource (LR) by alternating exact percentages with calibrated proportional expressions ('slightly over one-third' for 34%, 'just over a quarter' for 26%, 'roughly one-fifth' for 19%, 'a mere twentieth' for 5%) and comparative multiples ('more than triple', 'outweighed by a factor of five').",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Clockwise Mechanical Listing & Repetitive Verbs)",
+              "excerpt": "In the pie chart, housing and utilities is 34%. Healthcare and elder care is 26%. Food and groceries is 19%. Transport is 16%. Leisure is 5%. In the table, 2005 had less healthcare and more food, because older people need more doctors now.",
+              "weaknessSummary": "Lists slices robotically with repetitive 'is' verbs, lacks comparative multiples or grouping, and injects an unstated external cause ('because older people need more doctors')."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Magnitude Grouping & Proportional Ratios)",
+              "excerpt": "Overall, housing and elder-care expenses dominated household budgets in 2025, absorbing three-fifths of all spending combined, whereas leisure represented by far the smallest share. Over the twenty-year table window, healthcare recorded the sharpest expansion alongside a steady rise in median household age and dependency ratios.",
+              "strengthSummary": "Synthesizes combined heavyweight shares ('three-fifths'), identifies the minimum outlier, and links the pie allocation directly to the table's multi-decade demographic shift objectively."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "Synthesize BOTH the pie chart proportions and the accompanying demographic table in your Macro Overview so no visual component is neglected."
+              },
+              {
+                "criterion": "LR",
+                "note": "Replace repeated 'was X%' structures with varied proportion verbs ('accounted for', 'absorbed', 'comprised', 'constituted') and calibrated fractions ('just over a third', 'a mere twentieth')."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Pair comparative clauses ('whereas', 'compared with', 'while remaining twice as large as') with accurate singular/plural subject-verb agreement ('the proportion of spending... rose')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Identify the top two combined categories and the single smallest slice before drafting, so your grouping follows magnitude rather than visual clockwise order.",
+              "Check whether percentages sum to 100% and note clean fractional anchors (34% = just over a third; 26% = slightly above a quarter; 5% = one-twentieth).",
+              "Cross-reference the accompanying data table to spot which category expanded most sharply between the two benchmark years.",
+              "Keep verb tenses strictly matched to the years shown (past tense for 2005 comparisons and 2025 completed benchmarks) and strip every speculative 'why' explanation."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence demonstrates Band 8.0 proportional comparison for Housing (34%), Transport (16%), and Leisure (5%)?",
+              "awkwardBand6Sentence": "Housing was 34% and transport was 16% and leisure was 5%, so housing was the biggest and leisure was the smallest.",
+              "naturalBand8Sentence": "Housing absorbed just over a third of household expenditure at 34%—more than double the 16% directed to transport and nearly seven times the modest 5% share allotted to leisure.",
+              "why": "Converting raw percentages into accurate fractional and multiplicative comparisons elevates both Lexical Resource and Grammatical Range while keeping figures exact."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "academic",
+            "genre": "pie_chart",
+            "prompt": "The pie chart displays the percentage breakdown of average annual expenditure among retired households in 2025, while the table compares spending shares and demographic indicators across 2005 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+            "visualDataset": {
+              "visualKind": "pie",
+              "chartTitle": "Retired Household Expenditure Breakdown (2025)",
+              "unitLabel": "% of annual budget",
+              "categories": [
+                "Housing & Utilities",
+                "Healthcare & Elder Care",
+                "Food & Groceries",
+                "Transport & Mobility",
+                "Leisure & Community"
+              ],
+              "series": [
+                {
+                  "name": "2025 Budget Share (%)",
+                  "values": [
+                    34,
+                    26,
+                    19,
+                    16,
+                    5
+                  ]
+                }
+              ],
+              "secondaryChart": {
+                "visualKind": "table",
+                "chartTitle": "Retired Household Shifts & Demographic Profile (2005 vs. 2025)",
+                "unitLabel": "% share / benchmark index",
+                "categories": [
+                  "Housing (%)",
+                  "Healthcare (%)",
+                  "Food (%)",
+                  "Transport (%)",
+                  "Leisure (%)",
+                  "Median Age (yrs)"
+                ],
+                "series": [
+                  {
+                    "name": "2005 Cohort",
+                    "values": [
+                      31,
+                      15,
+                      26,
+                      19,
+                      9,
+                      68
+                    ]
+                  },
+                  {
+                    "name": "2025 Cohort",
+                    "values": [
+                      34,
+                      26,
+                      19,
+                      16,
+                      5,
+                      74
+                    ]
+                  }
+                ]
+              }
+            },
+            "requiredOverviewTrends": [
+              "Housing & Utilities and Healthcare & Elder Care dominated 2025 retired household budgets, accounting for three-fifths of total expenditure combined.",
+              "Healthcare & Elder Care registered the sharpest upward shift between 2005 and 2025, whereas Food, Transport, and Leisure all contracted.",
+              "Leisure & Community remained the smallest outlay in both benchmark years while the cohort's median age climbed steadily."
+            ],
+            "band8ModelResponse": "The pie chart illustrates how retired households allocated their annual budgets across five expense categories in 2025, while the accompanying table contrasts those proportions and median cohort age against figures recorded in 2005.\n\nOverall, housing and elder-care costs dominated expenditure in 2025, absorbing three-fifths of all spending together, whereas leisure constituted by far the smallest outlay. Over the twenty-year span, healthcare experienced the most pronounced expansion alongside an aging cohort profile, while shares devoted to food, transport, and leisure all contracted.\n\nIn 2025, housing and utilities represented the single largest commitment at 34%, or slightly over one-third of annual spending—up modestly from 31% in 2005. Healthcare and elder care ranked second at 26%, representing just above a quarter of the total budget after surging by eleven percentage points from 15% two decades earlier. Combined, these two essentials rose from under half of retired expenditure in 2005 to 60% by 2025.\n\nBy contrast, every remaining category declined in relative weight as median age climbed from 68 to 74 years. Food and groceries fell from 26% to 19%, although it still slightly exceeded transport and mobility, which edged down from 19% to 16%. Leisure and community spending contracted nearly by half, dropping from 9% to a mere twentieth (5%), less than one-sixth of the housing share.",
+            "rubricFocusNotes": {
+              "TA": "Cover both the 2025 pie allocation and the 2005-to-2025 table shifts inside your Macro Overview, citing combined shares and rank reversals accurately.",
+              "CC": "Group the two rising heavyweight categories (Housing and Healthcare) in Body 1 and the three shrinking categories plus median age shift in Body 2.",
+              "LR": "Use calibrated proportional expressions ('three-fifths', 'slightly over one-third', 'a mere twentieth', 'contracted nearly by half') without repeating 'was X%'.",
+              "GRA": "Combine contrastive subordination ('whereas', 'although', 'while') with concise participial phrases ('absorbing three-fifths', 'dropping from 9%')."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Proportion Grouping & Table Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l2-r1",
+                "prompt": "What is the strongest way to organize two body paragraphs for a static 5-slice pie chart paired with a historical comparison table?",
+                "expectedKeyPoints": [
+                  "Group by magnitude and direction (dominant/expanding shares vs. smaller/declining shares)",
+                  "Avoid clockwise mechanical listing slice by slice"
+                ],
+                "options": [
+                  "List each slice clockwise in alphabetical order from top to bottom",
+                  "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+                  "Describe only the pie chart in Body 1 and omit the demographic table to save time"
+                ],
+                "answer": "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+                "explanation": "Magnitude and directional grouping creates crisp analytical cohesion and fulfills Task Achievement across both visuals."
+              },
+              {
+                "id": "m3-l2-r2",
+                "prompt": "Which proportional phrasing accurately paraphrases 34% and 5% without distorting the figures?",
+                "expectedKeyPoints": [
+                  "34% = slightly over one-third",
+                  "5% = one-twentieth / a mere twentieth"
+                ],
+                "options": [
+                  "'Almost half' for 34% and 'nearly a quarter' for 5%",
+                  "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
+                  "'Exactly a third' for 34% and 'almost zero' for 5%"
+                ],
+                "answer": "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
+                "explanation": "Precision matters: 33.3% is one-third (so 34% is 'slightly over one-third') and 5% equals exactly one-twentieth."
+              },
+              {
+                "id": "m3-l2-r3",
+                "prompt": "When a chart shows healthcare rising from 15% to 26% while median age climbs from 68 to 74, what keeps your report strictly Band 8.0 objective?",
+                "expectedKeyPoints": [
+                  "Report the co-occurring data shift without inventing medical or policy causes",
+                  "Use neutral correlation language ('alongside', 'as median age climbed')"
+                ],
+                "options": [
+                  "State that rising hospital prices and poor diets forced retirees to spend more",
+                  "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+                  "Recommend that governments subsidize senior insurance in your concluding paragraph"
+                ],
+                "answer": "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+                "explanation": "Academic Task 1 reports observable relationships neutrally and never adds outside explanations or policy recommendations."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_clockwise_pie_listing",
+              "task1_imprecise_fraction_lexis",
+              "task1_dual_visual_omission"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m3-l3",
@@ -4280,8 +4497,226 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask1Genres": [
           "mixed_charts"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "Academic Writing Task 1 — Mixed Charts (Bar Chart + Companion Table · 20m)",
+            "timeBudgetLabel": "20m strict ceiling (3m map cross-visual pattern + 14m write + 3m verify units)",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "CC",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Treating a mixed-chart prompt as two disconnected mini-essays—or attempting to quote every single bar and cell—creates dense, unreadable prose and misses the cross-visual relationship that separates Band 7.5+ Task Achievement from Band 6.0.",
+            "band75TargetShift": "Synthesize the shared pattern linking both visuals inside your Macro Overview, select only the sharpest gaps and highest/lowest extremes, and connect metrics across the bar chart and companion table using objective correlation clauses ('coincided with', 'corresponded to').",
+            "postU24ScopeNote": "Extends your cross-source synthesis skills from Core Units 1–24 directly to dual-visual IELTS Academic tasks with zero speculative assumptions. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u7",
+                "coreLessonId": "u7-l5",
+                "prerequisiteSkillLabel": "Synthesizing relationships across two separate information sources"
+              },
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l5",
+                "prerequisiteSkillLabel": "Reporting data relationships objectively without speculative causes"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Reading Both the Dashboard Speedometer and Fuel Gauge Together",
+            "everydayMentalModel": "When you check a car's dashboard, you do not write one isolated report about the speedometer and a separate report about the fuel gauge—you glance at how the two dials relate to each other. In an IELTS Mixed Chart task, the bar chart and data table are measuring two sides of the exact same population. A Band 8.0 writer spots where the widest gap in Chart 1 lines up with the heaviest workload or lowest grant support in Table 2, reporting that alignment cleanly without guessing students' personal motives.",
+            "urduMentalModel": "مکسڈ چارٹس (بار چارٹ اور ٹیبل) کو دو الگ الگ مضامین کی طرح بیان کرنے سے ربط کمزور ہو جاتا ہے۔ بینڈ 7.5+ کے لیے دونوں گراف کے درمیان واضح تعلق کو Overview میں یکجا بیان کریں—مثلاً جہاں گریجویشن کا فرق سب سے کم ہے وہاں گرانٹ کوریج زیادہ اور کام کے گھنٹے کم ہیں۔ ہر ایک نمبر نقل کرنے کے بجائے سب سے نمایاں فرق اور باہمی تعلق کو غیر جانبدار انداز میں پیش کریں۔",
+            "oneLineTakeaway": "Link both visuals inside your Macro Overview, spotlight the widest and narrowest gaps rather than every cell, and report cross-chart alignments objectively."
+          },
+          "coreConcept": {
+            "principleTitle": "Cross-Visual Alignment, Selective Anchoring & Objective Correlation Syntax",
+            "explanation": "Mixed charts deliberately overload the page with 16–20 numbers across two different units (such as completion percentages in a grouped bar chart plus weekly paid work hours and grant coverage in a companion table). Examiners test selection, not transcription. Structure your report into four disciplined paragraphs: (1) One-sentence introduction naming both visual types and their distinct units cleanly; (2) Two-sentence Macro Overview identifying the universal direction in Visual 1 AND the matching structural pattern across Visual 2; (3) Body Paragraph 1 detailing the bar chart's widest and narrowest gaps across fields; and (4) Body Paragraph 2 tying the companion table's financial/work metrics back to those exact fields using neutral alignment verbs ('corresponded to', 'was accompanied by', 'mirrored') rather than unverified causal claims ('proved that working causes dropouts').",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Disconnected Listing + Unverified Causation)",
+              "excerpt": "In the bar chart, Healthcare has 86% and 82%, Engineering has 81% and 70%, Business has 78% and 66%, Humanities has 74% and 59%. In the table, Humanities students work 22 hours because their families are poor so they fail more exams.",
+              "weaknessSummary": "Dumps every bar mechanically without comparative grouping, separates the two visuals completely, and invents unstated claims about family income and exam failure."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Cross-Visual Synthesis & Neutral Alignment)",
+              "excerpt": "Overall, continuing-generation undergraduates outpaced first-generation peers in completion rates across every discipline, with the narrowest disparity in Healthcare and the widest gap in Humanities. Notably, higher completion parity coincided with broader grant coverage and lighter weekly paid employment in the companion table.",
+              "strengthSummary": "Integrates both visuals effortlessly inside a concise Overview, identifies exact extremes without cluttering raw figures, and describes alignment neutrally ('coincided with')."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "Select the highest, lowest, widest-gap, and narrowest-gap categories across both visuals; leaving out the second chart caps Task Achievement."
+              },
+              {
+                "criterion": "CC",
+                "note": "Use cross-referencing phrases ('echoing this disparity', 'in the companion table', 'the field with the narrowest completion gap') to bind both datasets into one unified analysis."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Control complex relative clauses and unit precision ('students enrolled in Humanities, who averaged 22 hours of paid work weekly and received 38% grant coverage')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Audit the distinct units on Visual 1 (% completion) and Visual 2 (hours/week and % grant coverage) before drafting so you never mix units in one sentence.",
+              "Compute the gap between the two bar series for each discipline and rank them from smallest disparity to largest disparity.",
+              "Check whether the table's highest and lowest rows align directly with those exact disciplines, and capture that cross-visual pattern in your Overview.",
+              "Replace causal assumptions ('forced them to drop out') with objective correlation verbs ('coincided with', 'aligned with', 'was paired with')."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence links a grouped bar chart (completion %) to a companion table (weekly paid hours & grant %) objectively at Band 8.0?",
+              "awkwardBand6Sentence": "Humanities students worked 22 hours per week, which proves that part-time jobs destroy their university graduation rates.",
+              "naturalBand8Sentence": "The widest completion gap—15 percentage points in Humanities—aligned with the heaviest median paid workload (22 hours per week) and the lowest grant coverage (38%) recorded in the companion table.",
+              "why": "Band 8.0 synthesis states the exact numerical alignment across both visuals without asserting unproven causation beyond the data."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "academic",
+            "genre": "mixed_charts",
+            "prompt": "The bar chart compares four-year degree completion rates between continuing-generation and first-generation undergraduates across four academic disciplines in 2024, while the table reports median weekly paid work hours and need-based grant coverage for first-generation students in the same fields. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+            "visualDataset": {
+              "visualKind": "bar",
+              "chartTitle": "Four-Year Degree Completion Rate by Discipline & Background (2024)",
+              "unitLabel": "% completing within 4 years",
+              "categories": [
+                "Healthcare",
+                "Engineering",
+                "Business",
+                "Humanities"
+              ],
+              "series": [
+                {
+                  "name": "Continuing-Generation (%)",
+                  "values": [
+                    86,
+                    81,
+                    78,
+                    74
+                  ]
+                },
+                {
+                  "name": "First-Generation (%)",
+                  "values": [
+                    82,
+                    70,
+                    66,
+                    59
+                  ]
+                }
+              ],
+              "secondaryChart": {
+                "visualKind": "table",
+                "chartTitle": "First-Generation Workload & Grant Support by Field (2024)",
+                "unitLabel": "hours/week & % tuition covered",
+                "categories": [
+                  "Healthcare",
+                  "Engineering",
+                  "Business",
+                  "Humanities"
+                ],
+                "series": [
+                  {
+                    "name": "Median Paid Work (hrs/wk)",
+                    "values": [
+                      9,
+                      14,
+                      18,
+                      22
+                    ]
+                  },
+                  {
+                    "name": "Grant Coverage (%)",
+                    "values": [
+                      78,
+                      64,
+                      51,
+                      38
+                    ]
+                  }
+                ]
+              }
+            },
+            "requiredOverviewTrends": [
+              "Continuing-generation students achieved higher four-year completion rates than first-generation peers across all four academic disciplines.",
+              "Healthcare recorded both the highest overall completion rates and the narrowest background gap, whereas Humanities exhibited the lowest completion figures and widest disparity.",
+              "Across the companion table, narrower completion gaps coincided consistently with stronger need-based grant coverage and fewer weekly paid work hours."
+            ],
+            "band8ModelResponse": "The grouped bar chart contrasts 2024 four-year graduation outcomes across four university faculties by family educational background, whereas the companion table summarizes typical weekly employment hours and financial aid percentages for first-generation entrants in those subjects.\n\nOverall, continuing-generation undergraduates consistently outpaced first-generation peers in every subject, although the width of that disparity varied sharply. Notably, faculties achieving stronger completion parity corresponded closely to broader tuition-grant support and substantially lighter paid employment in the table.\n\nIn the bar chart, Healthcare recorded the strongest completion outcomes for both cohorts, with 86% of continuing-generation and 82% of first-generation enrollees finishing within four years—a narrow gap of just four percentage points. Engineering and Business occupied the middle ground, where continuing-generation rates stood at 81% and 78% respectively, compared with 70% and 66% for first-generation peers. Humanities trailed every field and registered the widest fifteen-point gap, at 74% versus 59%.\n\nThe table mirrored this exact hierarchy across financial and workload measures. First-generation Healthcare students received the highest grant support at 78% alongside a modest 9 hours of weekly paid work, whereas Humanities enrollees—who recorded the lowest completion rate—averaged 22 paid hours weekly while receiving 38% grant coverage. Engineering (64%; 14 hours) and Business (51%; 18 hours) fell neatly between both extremes.",
+            "rubricFocusNotes": {
+              "TA": "Synthesize both the bar chart's gap ranking and the table's aligned grant/work gradient inside your Overview and report exact cross-visual anchors.",
+              "CC": "Dedicate Body 1 to the completion-rate hierarchy and gap magnitudes, then bridge directly into Body 2 ('mirrored this exact ranking') to integrate the companion table.",
+              "LR": "Use precise academic comparison lexis ('magnitude of that disparity', 'narrow gap', 'proportionately between the two extremes', 'completion parity').",
+              "GRA": "Combine non-defining relative clauses ('who recorded the lowest completion rate') and contrastive clauses ('whereas', 'although', 'while') cleanly."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Mixed Charts Synthesis Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l3-r1",
+                "prompt": "What separates a Band 8.0 Mixed Charts Macro Overview from a Band 6.0 Overview?",
+                "expectedKeyPoints": [
+                  "Synthesizes the headline pattern across BOTH visuals",
+                  "Highlights how the ranking or disparity in Visual 1 aligns with Visual 2"
+                ],
+                "options": [
+                  "Describing only the bar chart in the Overview and saving the table for the final line",
+                  "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+                  "Listing all sixteen numerical cells in the Overview so the examiner sees full accuracy"
+                ],
+                "answer": "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+                "explanation": "Both visuals must be represented in the Macro Overview, and noting their shared alignment demonstrates Band 7.5+ synthesis."
+              },
+              {
+                "id": "m3-l3-r2",
+                "prompt": "Which verb phrase reports a cross-visual relationship accurately without crossing into prohibited outside speculation?",
+                "expectedKeyPoints": [
+                  "Use neutral alignment verbs ('coincided with', 'aligned closely with')",
+                  "Avoid unverified causal claims ('proved that jobs ruined grades')"
+                ],
+                "options": [
+                  "'Proved beyond doubt that paid work causes academic failure'",
+                  "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
+                  "'Showed that Humanities departments do not care about student scholarships'"
+                ],
+                "answer": "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
+                "explanation": "Neutral correlation wording reports exact observable alignment while preserving strict Academic Task 1 objectivity."
+              },
+              {
+                "id": "m3-l3-r3",
+                "prompt": "What unit error commonly lowers accuracy on Mixed Charts pairing a percentage bar chart with an hours-per-week table?",
+                "expectedKeyPoints": [
+                  "Confusing raw percentages with percentage points or mixing hours and %",
+                  "State units explicitly whenever switching metrics"
+                ],
+                "options": [
+                  "Comparing Healthcare and Humanities in the same paragraph",
+                  "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+                  "Writing four structured paragraphs instead of two"
+                ],
+                "answer": "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+                "explanation": "Clearly labeling units ('percentage points', 'hours per week', '% grant coverage') protects both TA and LR precision."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_disconnected_mixed_charts",
+              "task1_causal_overreach_speculation",
+              "task1_mixed_unit_confusion"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m3-l4",
@@ -4320,8 +4755,180 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask1Genres": [
           "process_diagram"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "Academic Writing Task 1 — Process Diagram Report (20m · 150+ Net Words)",
+            "timeBudgetLabel": "20m strict ceiling (3m group phases + 14m passive draft + 3m verify stage order)",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "CC",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Skipping an Overview because there are no chart numbers (which still caps TA at Band 5.0!), repeating 'Next, workers do X. Then, workers do Y.' in active voice, or leaving out an intermediate mechanical/chemical step stalls process reports at Band 5.5–6.0.",
+            "band75TargetShift": "Deliver a clear Overview stating the total stage count, starting input, final output, and whether the system is linear or closed-loop, then split the stages into two logical phase paragraphs powered by present-simple passive voice and participle/clause transitions ('Once shredded,', 'Following thermal drying,').",
+            "postU24ScopeNote": "Builds directly on your passive-voice and system-explanation foundation from Units 1–24 and targets IELTS Band 8.0 process sequencing. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u14",
+                "coreLessonId": "u14-l1",
+                "prerequisiteSkillLabel": "Explaining a multi-stage system from initial input to final output"
+              },
+              {
+                "coreUnitId": "u14",
+                "coreLessonId": "u14-l4",
+                "prerequisiteSkillLabel": "Writing clear passive-voice process descriptions with smooth linkers"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Following a Parcel Through an Automated Sorting Hub",
+            "everydayMentalModel": "In an industrial factory or recycling plant, the spotlight is on the material being transformed—not on unnamed factory staff. Instead of saying 'First a worker collects batteries, then a worker discharges them, then a worker shreds them,' a Band 8.0 report keeps the battery material as the grammatical hero using present-simple passive voice ('spent packs are collected, safely discharged, and mechanically shredded') and groups the journey into two clean chapters: Mechanical Disassembly followed by Chemical Recovery & Remanufacturing.",
+            "urduMentalModel": "پروسیس ڈایاگرام میں اعداد و شمار نہیں ہوتے، لیکن واضح Macro Overview پھر بھی لازمی ہے—جس میں کل مراحل کی تعداد، ابتدائی خام مال، آخری مصنوعات اور یہ بتانا ضروری ہے کہ نظام خطی ہے یا بند دائرے (closed-loop) پر مبنی ہے۔ بار بار 'Then, Next' دہرانے کے بجائے Present Simple Passive Voice (مثلاً is shredded, are separated) اور قدرتی سلسلہ وار جملے استعمال کریں۔",
+            "oneLineTakeaway": "State total stages, input, output, and loop structure in your Overview, divide stages into two logical phases, and sustain present-simple passive voice with varied clause linkers."
+          },
+          "coreConcept": {
+            "principleTitle": "Process Overview Architecture, Present-Simple Passive & Non-Mechanical Transitions",
+            "explanation": "A Band 8.0 Process Diagram report still requires a strict four-paragraph layout: (1) Paraphrased Introduction defining what the diagram illustrates; (2) Macro Overview summarizing the total number of stages (7 stages), the initial raw input (retired electric-bus lithium-ion battery packs), the final output (remanufactured cathode material for new transit cells), and the two overarching operational phases (mechanical preparation vs. hydrometallurgical recovery); (3) Body Paragraph 1 narrating Stages 1–3; and (4) Body Paragraph 2 narrating Stages 4–7 seamlessly back into the closed loop. Because industrial processes describe permanent routine procedures where the material—not human operators—is central, use present-simple passive ('are discharged', 'is pulverized', 'are precipitated') paired with varied transitions ('Once safely depleted,', 'Before entering the leaching tanks,', 'At the penultimate purification step,') instead of monotonous 'Firstly, Secondly, Next, Then' chains.",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Missing Overview + Active Repetition + Mechanical Linkers)",
+              "excerpt": "Firstly, technicians collect old bus batteries. Secondly, they discharge the electricity. Next, they shred the modules. Then they sieve the powder. Moreover, they put acid on the powder to take out metals. Finally, factories make new batteries.",
+              "weaknessSummary": "Omits a Macro Overview, overuses active 'they' and mechanical starters ('Firstly, Secondly, Next, Then, Moreover'), and skips crucial separation and purification details."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Closed-Loop Overview + Passive Participle Cohesion)",
+              "excerpt": "Overall, this closed-loop recycling sequence spans seven main stages divided into two distinct phases: initial mechanical dismantling and sorting, followed by hydrometallurgical extraction that feeds purified cathode compounds back into fresh transit battery assembly.",
+              "strengthSummary": "Immediately signals loop geometry, stage count, and two-phase macro grouping without clutter, establishing an authoritative Band 8.0 analytical frame."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "Every stage depicted in the diagram must appear in exact chronological sequence—omitting a stage or reversing order penalizes Task Achievement."
+              },
+              {
+                "criterion": "CC",
+                "note": "Split stages into two natural phase paragraphs (e.g., Mechanical Pre-Processing vs. Chemical Refining & Closed-Loop Return) connected via 'Once + past participle' and 'Before + -ing' clauses."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Sustain accurate present-simple passive voice ('is fed into', 'are recovered', 'undergoes') while switching naturally to active voice only for material-driven verbs ('flows into', 'separates into')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Count every stage from input to output and verify whether an arrow loops the final product back into the cycle (closed-loop vs. linear).",
+              "Write a Macro Overview naming the exact stage count, start material, end output, and two macro phases before describing Stage 1.",
+              "Convert diagram verb labels ('shred', 'sieve', 'leach', 'precipitate') into present-simple passive clauses with varied temporal linkers ('Once...', 'Following...', 'Subsequently,').",
+              "Audit every stage in your final 3 minutes to confirm zero skipped steps, zero past-tense slips, and zero mechanical 'Firstly / Secondly / Moreover' starters."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence transitions smoothly from Stage 2 (shredding) to Stage 3 (magnetic/density sorting) at Band 8.0?",
+              "awkwardBand6Sentence": "Secondly, workers shred the packs. Thirdly, they separate aluminum casings and collect black mass powder.",
+              "naturalBand8Sentence": "Once the discharged modules have been mechanically shredded, magnetic and air-density separators strip away aluminum casings and plastic films to isolate fine mineral-rich black mass.",
+              "why": "Using a present-perfect passive time clause ('Once ... have been mechanically shredded') eliminates mechanical starters and highlights the exact material transformation."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "academic",
+            "genre": "process_diagram",
+            "prompt": "The diagram illustrates the closed-loop industrial process used to recycle retired electric transit bus lithium-ion batteries into remanufactured cathode material. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+            "visualDataset": {
+              "visualKind": "process",
+              "chartTitle": "Closed-Loop Electric Transit Battery Recycling Process (7 Stages)",
+              "unitLabel": "7 sequential stages",
+              "categories": [],
+              "series": [],
+              "processStages": [
+                "Stage 1 — Collection & Diagnostic Discharge: Retired municipal bus battery packs are collected at depots, tested for residual voltage, and fully discharged in brine baths for safe handling.",
+                "Stage 2 — Pack Dismantling & Mechanical Shredding: Exterior steel frames and wiring looms are removed before cells are fed into enclosed low-oxygen shredders.",
+                "Stage 3 — Magnetic & Density Separation: Shredded fragments pass through magnetic and air-density sorters that divert aluminum, copper, and plastics while isolating fine 'black mass' powder.",
+                "Stage 4 — Hydrometallurgical Acid Leaching: Concentrated black mass is dissolved in heated organic acid tanks to suspend lithium, nickel, and manganese ions in liquid solution.",
+                "Stage 5 — Multi-Stage Filtration & Impurity Removal: Insoluble graphite residues are filtered out, while chemical reagents precipitate residual iron and copper impurities.",
+                "Stage 6 — Solvent Extraction & Metal Crystallization: Purified liquid passes through extraction columns where battery-grade lithium carbonate, nickel sulfate, and manganese salts crystallize separately.",
+                "Stage 7 — Cathode Remanufacturing & Closed-Loop Assembly: Recovered mineral salts are blended, sintered in high-temperature kilns into fresh cathode powder, and supplied back to transit battery assembly lines."
+              ]
+            },
+            "requiredOverviewTrends": [
+              "The closed-loop process transforms retired electric-bus battery packs into remanufactured cathode powder across 7 sequential stages.",
+              "The workflow splits into two distinct phases: mechanical dismantling and physical sorting (Stages 1–3), followed by chemical leaching, purification, and remanufacturing (Stages 4–7).",
+              "Rather than terminating in waste disposal, purified battery-grade mineral salts return directly to new transit battery assembly lines."
+            ],
+            "band8ModelResponse": "The diagram outlines the industrial sequence through which spent lithium-ion batteries from electric transit buses are converted into fresh cathode powder.\n\nOverall, this closed-loop recovery workflow spans 7 sequential stages grouped into two main phases: initial mechanical dismantling and physical sorting, followed by chemical refining. Crucially, the recovered minerals are not discarded as waste; instead, they re-enter transit battery assembly as purified cathode material.\n\nMechanical preparation begins when retired packs are gathered from municipal depots, checked for voltage, and safely discharged in conductive brine baths. Once depleted, exterior steel frames and wiring looms are stripped away before cells are fed into sealed, low-oxygen shredders. The crushed fragments then pass through magnetic and air-density separators, which divert aluminum casings, copper, and plastics while isolating fine mineral-rich 'black mass' powder.\n\nChemical refining starts as this black mass is dissolved in heated organic acid tanks, suspending lithium, nickel, and manganese in solution. After insoluble graphite and trace iron or copper impurities are filtered and precipitated out, the clarified liquid flows through extraction columns where battery-grade lithium carbonate, nickel sulfate, and manganese salts crystallize separately. Finally, these purified salts are blended, kiln-sintered into remanufactured cathode powder, and routed back to transit battery assembly lines.",
+            "rubricFocusNotes": {
+              "TA": "Include all 7 stages in exact order and clearly frame the Overview around total stage count, two operational phases, and the closed-loop return.",
+              "CC": "Separate Mechanical Pre-Processing (Stages 1–3) and Chemical Refining & Return (Stages 4–7) into two cohesive paragraphs linked via clause-level transitions.",
+              "LR": "Integrate precise technical collocations accurately ('conductive brine baths', 'low-oxygen shredders', 'solvent extraction columns', 'kiln-sintered').",
+              "GRA": "Maintain consistent present-simple passive voice ('are gathered', 'is submerged', 'are filtered', 'is routed back') blended with subordinate time clauses ('Once...', 'before...', 'After...')."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Process Passive & Cohesion Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l4-r1",
+                "prompt": "Which elements belong inside a Band 8.0 Macro Overview for an Academic Task 1 Process Diagram?",
+                "expectedKeyPoints": [
+                  "Total number of stages, initial input, and final output",
+                  "Whether the process is linear or closed-loop, grouped into macro phases"
+                ],
+                "options": [
+                  "A detailed list of every temperature and chemical name from Stage 1 to Stage 7",
+                  "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+                  "An opinion about why battery recycling helps reduce municipal pollution"
+                ],
+                "answer": "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+                "explanation": "Even without numbers, a Process Overview must synthesize stage count, input/output boundaries, macro phases, and loop structure to unlock Band 7.0+ TA."
+              },
+              {
+                "id": "m3-l4-r2",
+                "prompt": "Which tense and voice should dominate a manufacturing or recycling Process Diagram report?",
+                "expectedKeyPoints": [
+                  "Present-simple passive voice ('is shredded', 'are extracted')",
+                  "Keep focus on materials undergoing transformation rather than unnamed workers"
+                ],
+                "options": [
+                  "Past-simple active voice ('workers shredded the packs yesterday')",
+                  "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+                  "Future continuous voice ('factories will be recycling batteries')"
+                ],
+                "answer": "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+                "explanation": "Industrial processes represent permanent general procedures focused on material transformation, making present-simple passive the authentic Academic standard."
+              },
+              {
+                "id": "m3-l4-r3",
+                "prompt": "Which transition upgrades mechanical 'Next, ... Then, ...' linking in a Process Diagram?",
+                "expectedKeyPoints": [
+                  "Time/participle clauses linking completion of Stage N to onset of Stage N+1",
+                  "Examples: 'Once depleted,', 'Before entering...', 'After impurities are filtered out,'"
+                ],
+                "options": [
+                  "'Firstly... Secondly... Thirdly... Moreover...'",
+                  "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+                  "'In addition to that, another thing happens next'"
+                ],
+                "answer": "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+                "explanation": "Subordinate time clauses elevate both Coherence & Cohesion (CC) and Grammatical Range & Accuracy (GRA) simultaneously."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_missing_process_overview",
+              "task1_active_worker_overuse",
+              "task1_mechanical_process_linkers"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m3-l5",
@@ -4360,8 +4967,187 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask1Genres": [
           "map_transformation"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "Academic Writing Task 1 — Before/After Map Transformation (20m · 150+ Net Words)",
+            "timeBudgetLabel": "20m strict ceiling (3m map compass quadrants + 14m draft + 3m verify tense/locations)",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Using vague directions ('on the left side', 'at the top'), repeating 'was changed to' for every building, or using simple past tense for a past-to-present map ('was built' instead of 'has been constructed') limits Lexical Resource and Grammatical Range to Band 6.0.",
+            "band75TargetShift": "Anchor every feature with cardinal compass bearings ('along the northern quay', 'in the southwestern quadrant'), synthesize the dominant land-use transformation in your Macro Overview, and deploy exact redevelopment verbs in present-perfect passive ('has been demolished to make way for', 'has been repurposed into', 'remains intact').",
+            "postU24ScopeNote": "Builds on passive architectural description and spatial prepositions from Core Units 1–24 and shifts directly into IELTS Map Transformation rubric precision. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u4",
+                "coreLessonId": "u4-l3",
+                "prerequisiteSkillLabel": "Describing architectural structures and redevelopment using passive forms"
+              },
+              {
+                "coreUnitId": "u11",
+                "coreLessonId": "u11-l2",
+                "prerequisiteSkillLabel": "Using exact directional and spatial prepositions unambiguously"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The City Planner's Compass Overlay vs. Pointing With a Finger",
+            "everydayMentalModel": "If you tell an architect 'the big shed at the top left became a park,' they cannot tell which edge you mean if the blueprint rotates. Using cardinal compass bearings (north, south, east, west) locks every landmark to fixed map coordinates. And notice the tense clock: when a map compares 1995 to Today, changes linking the past to the present naturally use Present Perfect Passive ('the freight warehouse has been converted into a public library'), while items that never moved stand out sharply ('the historic stone lighthouse remains unchanged').",
+            "urduMentalModel": "نقشے کی تبدیلی (Map Transformation) میں 'اوپر' یا 'بائیں طرف' لکھنے کے بجائے سمتوں کے درست الفاظ (northern, southeastern, adjacent to) استعمال کریں۔ اگر نقشہ ماضی (مثلاً 1995) اور حال کا موازنہ کر رہا ہو تو تبدیلیوں کے لیے Present Perfect Passive (مثلاً has been demolished, has been repurposed into) کا استعمال گرامر کے بینڈ کو 7.5+ تک لے جاتا ہے، اور جو عمارت برقرار رہے اس کا ذکر بھی ضرور کریں۔",
+            "oneLineTakeaway": "Frame the overarching land-use shift in your Overview, navigate strictly by compass quadrants, and pair Present Perfect Passive transformation verbs with explicit mention of unchanged landmarks."
+          },
+          "coreConcept": {
+            "principleTitle": "Cardinal Quadrant Grouping, Redevelopment Lexis & Tense Calibration",
+            "explanation": "IELTS Map Transformations test three high-value features: (1) Macro Land-Use Verdict in your Overview (for example, shifting from heavy industrial freight handling toward pedestrianized civic, residential, and ecological space while retaining select heritage anchors); (2) Compass-Driven Spatial Organization dividing the map cleanly into two coherent zones (e.g., Northern & Eastern Waterfront in Body 1 vs. Southern & Western Inland Corridor in Body 2) so the examiner can reconstruct the blueprint mentally without looking back at the prompt; and (3) Exact Redevelopment Lexis & Tense Matching. For Past-to-Present maps (1995 to Present), use Past Simple ('stood', 'occupied') for disappeared 1995 features and Present Perfect Passive ('has been cleared to make way for', 'has been repurposed into', 'has been extended eastward') for completed upgrades still visible today, reserving Present Simple ('remains intact') for preserved landmarks.",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Vague Directions + Repetitive 'Changed To')",
+              "excerpt": "At the top of the map, the old cargo sheds were changed to apartments. On the right side, the car park was changed to a tram stop. On the bottom left, the road is now for walking only.",
+              "weaknessSummary": "Relies on vague relative phrasing ('top', 'right side'), repeats 'was changed to' mechanically, uses simple past rather than present perfect passive for past-to-present changes, and omits unchanged features."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Compass Precision + Present Perfect Passive Variety)",
+              "excerpt": "Overall, the waterfront has undergone extensive post-industrial regeneration since 1995, shifting from a freight-handling dock dominated by warehouses and rail sidings into a pedestrianized mixed-use civic district, while retaining its western stone lighthouse as a preserved focal point.",
+              "strengthSummary": "Captures the exact overarching land-use shift plus the preserved landmark in a crisp Overview, setting up clear compass-based body paragraphs."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "Cover every demolished, converted, newly constructed, AND preserved landmark across both maps; ignoring unchanged features is a classic Band 6.0 oversight."
+              },
+              {
+                "criterion": "LR",
+                "note": "Vary transformation verbs precisely: 'demolished / cleared' (removed), 'repurposed / converted into' (shell kept, function changed), 'pedestrianized' (cars removed), 'reclaimed / landscaped' (green space added)."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Match verb tense strictly to the map dates: Past Simple for disappeared 1995 features, Present Perfect Passive ('has been converted') for 1995-to-Present changes, and Present Simple ('remains') for unchanged landmarks."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Check the compass rose and timeline first (Past-to-Past uses Past Simple Passive; Past-to-Present uses Present Perfect Passive; Present-to-Future uses 'is projected/planned to be').",
+              "Split the map into two clear geographic halves (e.g., Waterfront North/East vs. Inland South/West) so your body paragraphs follow a logical visual sweep.",
+              "List every feature under four tags—Demolished, Repurposed, Newly Added, Preserved—so not a single landmark is missed.",
+              "Replace 'on the left/top' with crisp compass prepositions ('along the northern quayside', 'directly opposite', 'adjacent to the southeastern promenade')."
+            ],
+            "microCheck": {
+              "prompt": "A 1995 map shows brick grain silos in the northeast; the Present-Day map keeps the brick structure as an art museum. Which Band 8.0 verb choice is exact?",
+              "awkwardBand6Sentence": "The brick grain silos at the top right were destroyed and changed into an art museum.",
+              "naturalBand8Sentence": "In the northeastern quadrant, the historic brick grain silos have been preserved externally and repurposed into a contemporary maritime art museum.",
+              "why": "'Destroyed' contradicts keeping the brick structure; 'have been repurposed into' uses accurate Present Perfect Passive for a 1995-to-Present adaptive reuse."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "academic",
+            "genre": "map_transformation",
+            "prompt": "The maps illustrate the redevelopment of Northbridge Harbourfront between 1995 and the present day. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+            "visualDataset": {
+              "visualKind": "map",
+              "chartTitle": "Northbridge Harbourfront Redevelopment (1995 vs. Present Day)",
+              "unitLabel": "Spatial layout comparison",
+              "categories": [],
+              "series": [],
+              "mapBeforeAfterNotes": {
+                "before": [
+                  "Northern Quayside (1995): Three corrugated-iron cargo warehouses lined the northern dock edge beside two heavy container cranes.",
+                  "Northeastern Corner (1995): Tall brick grain silos stood next to a fenced asphalt lorry staging yard.",
+                  "Central & Southern Belt (1995): A dual-lane freight highway and single-track industrial rail siding ran east-to-west, dividing the docks from an open-air surface car park in the southeast.",
+                  "Western Spit (1995): A 19th-century stone lighthouse occupied the western breakwater tip beside an unpaved gravel fishing jetty.",
+                  "Southwestern Edge (1995): Disused ship-repair sheds bordered a narrow tidal mudflat."
+                ],
+                "after": [
+                  "Northern Quayside (Present): All three cargo warehouses and cranes have been demolished to make way for low-rise waterfront apartments and a landscaped public promenade.",
+                  "Northeastern Corner (Present): The brick grain silos have been retained and repurposed into a Maritime Heritage Museum, while the adjacent lorry yard has been transformed into a landscaped civic square.",
+                  "Central & Southern Belt (Present): The freight highway has been narrowed and pedestrianized into a tree-lined boulevard, the rail siding has been upgraded into a Light-Rail Transit line with a station in the southeast replacing the old surface car park.",
+                  "Western Spit (Present): The historic stone lighthouse remains intact, while the former gravel jetty has been rebuilt as a timber ferry terminal and public viewing deck.",
+                  "Southwestern Edge (Present): Former ship-repair sheds have been cleared to establish a restored coastal wetland park with elevated boardwalks."
+                ]
+              }
+            },
+            "requiredOverviewTrends": [
+              "Between 1995 and the present day, Northbridge Harbourfront has undergone comprehensive post-industrial regeneration from an active freight port into a pedestrian-friendly residential, cultural, and ecological waterfront.",
+              "Heavy cargo buildings, cranes, lorry yards, and ship-repair sheds have been demolished or converted, while public transit and green spaces have expanded markedly.",
+              "Despite extensive redevelopment, two architectural anchors have been retained: the western stone lighthouse remains intact and the northeastern brick grain silos have been adaptively reused."
+            ],
+            "band8ModelResponse": "The maps compare Northbridge Harbourfront's spatial layout in 1995 with its redeveloped present-day footprint.\n\nOverall, the precinct has undergone sweeping post-industrial regeneration, evolving from a freight port dominated by warehouses, cranes, and lorry yards into a pedestrianized civic and ecological waterfront. While nearly all utilitarian cargo structures have been cleared or converted, the western stone lighthouse remains intact and the northeastern brick silos have been adaptively preserved.\n\nAlong the northern and eastern waterfront, industrial structures made way for housing and cultural spaces. The three cargo warehouses and two cranes that lined the northern quayside have been demolished for low-rise apartments fronted by a landscaped promenade. In the northeastern corner, the brick silos have been retained and repurposed into a Maritime Heritage Museum, whereas the adjacent lorry yard has become a civic square.\n\nComparable modernization reshaped the southern and western zones. The central freight highway has been narrowed into a pedestrian boulevard, while the rail siding has been upgraded into a light-rail line terminating at a southeastern station replacing the former surface car park. To the southwest, disused sheds have been cleared for a restored coastal wetland park, and beside the unchanged lighthouse, the gravel jetty has been rebuilt as a ferry terminal.",
+            "rubricFocusNotes": {
+              "TA": "Report the macro shift from freight port to civic/ecological district in your Overview and account for every demolished, repurposed, newly built, and preserved feature.",
+              "CC": "Sweep systematically across geographic zones—Northern & Eastern Waterfront in Body 1, Southern & Western Zones in Body 2—for effortless spatial tracking.",
+              "LR": "Deploy exact urban redevelopment collocations ('sweeping regeneration', 'demolished to make way for', 'adaptively preserved', 'repurposed into', 'remains intact').",
+              "GRA": "Control Present Perfect Passive ('has been narrowed', 'have been cleared') alongside Past Simple for vanished 1995 structures ('that previously lined')."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Map Transformation & Spatial Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l5-r1",
+                "prompt": "Which verb tense is most accurate when describing completed physical changes on a map comparing 1995 with the Present Day?",
+                "expectedKeyPoints": [
+                  "Present Perfect Passive ('has been demolished', 'have been converted into')",
+                  "Connects past redevelopment directly to current visible state"
+                ],
+                "options": [
+                  "Present continuous active ('they are building a tram line in 1995')",
+                  "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+                  "Future passive ('the warehouses will have been demolished')"
+                ],
+                "answer": "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+                "explanation": "Past-to-Present map transformations link historical changes to the present day, making Present Perfect Passive the gold-standard form."
+              },
+              {
+                "id": "m3-l5-r2",
+                "prompt": "When an existing historic building stays standing on the second map but serves a new purpose (grain silos -> museum), which verb is most accurate?",
+                "expectedKeyPoints": [
+                  "'Repurposed into' or 'converted into' (structure preserved, function updated)",
+                  "Avoid 'demolished' or 'knocked down'"
+                ],
+                "options": [
+                  "'Demolished and flattened into a museum'",
+                  "'Retained and repurposed into a Maritime Heritage Museum'",
+                  "'Relocated completely off the map'"
+                ],
+                "answer": "'Retained and repurposed into a Maritime Heritage Museum'",
+                "explanation": "Distinguishing demolition from adaptive conversion demonstrates Band 8.0 Lexical Resource precision and factual accuracy."
+              },
+              {
+                "id": "m3-l5-r3",
+                "prompt": "Why should you explicitly mention landmarks that did NOT change between the two maps?",
+                "expectedKeyPoints": [
+                  "Preserved features are key visual anchors for Task Achievement",
+                  "Provides contrast against surrounding redevelopment"
+                ],
+                "options": [
+                  "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+                  "Because you must reach 300 words on Academic Task 1",
+                  "Unchanged features should always be ignored so the report stays brief"
+                ],
+                "answer": "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+                "explanation": "Noting preserved landmarks ('remains intact') anchors spatial descriptions cleanly and strengthens Task Achievement."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_vague_spatial_directions",
+              "task1_map_tense_mismatch",
+              "task1_omitted_preserved_landmark"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m3-l6",
@@ -4400,8 +5186,169 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask1Genres": [
           "gt_formal_letter"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "General Training Writing Task 1 — Formal Letter (20m · 150+ Net Words)",
+            "timeBudgetLabel": "20m strict ceiling (2m map 3 bullets + 15m draft + 3m audit contractions/register)",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "CC",
+              "LR"
+            ],
+            "band6CeilingTrap": "Slipping contractions ('I can't attend', 'I'm writing'), conversational slang ('Thanks a lot!'), or mismatched sign-offs ('Yours sincerely' after 'Dear Sir or Madam') breaks formal tone consistency, while glossing over Bullet 3 in one rushed phrase caps Task Achievement at Band 6.0.",
+            "band75TargetShift": "Open with an immediate formal purpose line ('I am writing to formally request...'), give EVERY ONE of the 3 mandatory bullets its own balanced, fully developed paragraph, maintain strict contraction-free diplomatic modals ('I would be grateful if...'), and match 'Dear Sir or Madam,' strictly with 'Yours faithfully,'.",
+            "postU24ScopeNote": "Builds on your formal correspondence and polite-request skills from Core Units 1–24 and shifts directly into IELTS General Training Task 1 scoring rules. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u5",
+                "coreLessonId": "u5-l2",
+                "prerequisiteSkillLabel": "Structuring formal correspondence with clear purpose and sign-off"
+              },
+              {
+                "coreUnitId": "u5",
+                "coreLessonId": "u5-l5",
+                "prerequisiteSkillLabel": "Converting complaints into diplomatic formal requests"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Three-Compartment Diplomatic Briefcase",
+            "everydayMentalModel": "Think of a General Training Formal Letter as a diplomatic briefcase with three numbered compartments—one for each bullet point on the exam card. If you pack Compartments 1 and 2 thoroughly but toss only five words into Compartment 3, or accidentally slip a casual sticky note ('Hey, I can't make it!') inside an official board submission, the examiner immediately caps your Task Achievement. Clean, respectful, contraction-free prose across three balanced compartments wins Band 8.0 every time.",
+            "urduMentalModel": "جنرل ٹریننگ فارمل لیٹر میں دو اصول بینڈ 7.5+ کی ضمانت دیتے ہیں: پہلا یہ کہ سوال کے تینوں بلٹ پوائنٹس کو تین الگ، متوازن اور مکمل پیراگراف میں بیان کریں تاکہ کوئی نقطہ ادھورا نہ رہے؛ اور دوسرا یہ کہ پورے خط میں رسمی لہجہ (بغیر contractions جیسے don't یا can't) برقرار رکھیں۔ اگر خط 'Dear Sir or Madam' سے شروع ہو تو اختتام ہمیشہ 'Yours faithfully' پر کریں۔",
+            "oneLineTakeaway": "Pair 'Dear Sir or Madam,' with 'Yours faithfully,', eliminate every contraction, and dedicate one fully developed paragraph to each of the 3 mandatory bullets."
+          },
+          "coreConcept": {
+            "principleTitle": "Salutation-Signoff Pairing, Contraction-Free Register & 3-Bullet Expansion",
+            "explanation": "General Training Task 1 examiners grade Task Achievement (TA) on three pillars: crystal-clear opening purpose, consistent formal tone from first line to sign-off, and full extension of all 3 prompt bullets. In Formal letters (addressed to an unnamed official, director, or board), follow these non-negotiable conventions: (1) Open with 'Dear Sir or Madam,' and close strictly with 'Yours faithfully,' (reserve 'Yours sincerely,' only when a surname is known, e.g., 'Dear Ms. Malik,'); (2) State your purpose and reference detail in Sentence 1 without small talk ('I am writing with reference to Candidate Registration 4820 to request...'); (3) Dedicate one focused paragraph (~45–55 words) to each bullet point with concrete, realistic details rather than vague placeholders; and (4) Use zero contractions ('cannot', 'would appreciate', 'I am') and polite conditional diplomacy ('I would be grateful if the Board could consider...') instead of blunt imperatives ('Please fix this ASAP').",
+            "band6Specimen": {
+              "label": "Band 6.0 Formal Letter Excerpt (Contractions, Blunt Demand & Rushed Bullet 3)",
+              "excerpt": "Dear Sir or Madam, I'm writing because I can't come to the exam center on 18 November due to my client audit. Please give me an online test instead. Also let me know soon. Yours sincerely, Kamran",
+              "weaknessSummary": "Breaks formal register with contractions ('I'm', 'can't'), uses blunt imperative phrasing ('Please give me'), barely touches Bullet 3, and mismatches 'Dear Sir or Madam' with 'Yours sincerely'."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Formal Letter Excerpt (Diplomatic Modals & Exact Pairing)",
+              "excerpt": "Dear Sir or Madam, I am writing with regard to my upcoming Professional Project Certification examination (Reference 4820), scheduled for 18 November, to explain an unavoidable workplace conflict and formally request an alternative assessment arrangement.",
+              "strengthSummary": "Establishes unambiguous formal register, zero contractions, concrete reference specificity, and immediate alignment with the opening purpose."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "All 3 prompt bullets must be fully extended with concrete supporting details; omitting or under-developing even one bullet caps TA at Band 6.0."
+              },
+              {
+                "criterion": "CC",
+                "note": "Use a crisp one-paragraph-per-bullet structure following your opening purpose line so the reader can scan context, evidence, and requested action effortlessly."
+              },
+              {
+                "criterion": "LR",
+                "note": "Use authentic formal correspondence collocations ('unavoidable scheduling clash', 'supporting documentation', 'remote proctoring accommodation', 'at your earliest convenience') without stiff archaic jargon."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Match your salutation and sign-off before drafting: unnamed recipient -> 'Dear Sir or Madam,' + 'Yours faithfully,'.",
+              "Map each of the 3 bullets to its own dedicated paragraph with at least two concrete details (date, reference code, verification document, proposed alternative).",
+              "Convert blunt requests ('Give me another slot') into diplomatic formal conditionals ('I would be most grateful if the Board could authorize...').",
+              "Spend the final 2 minutes scanning specifically for stray contractions (don't, can't, I'm, won't) and confirming net length comfortably exceeds 150 words."
+            ],
+            "microCheck": {
+              "prompt": "Which closing line and sign-off accurately maintain Band 8.0 Formal GT Letter register after opening with 'Dear Sir or Madam,'?",
+              "awkwardBand6Sentence": "I'm hoping you'll reply soon so I don't miss my certificate. Yours sincerely, Tariq",
+              "naturalBand8Sentence": "I appreciate your time in reviewing this request and look forward to your guidance at your earliest convenience. Yours faithfully, Tariq Mahmood",
+              "why": "Zero contractions, diplomatic formal tone, and the exact official pairing of 'Dear Sir or Madam,' with 'Yours faithfully,'."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "general_training",
+            "genre": "gt_formal_letter",
+            "prompt": "You are registered for a mandatory weekend professional certification exam organized by a Regional Training and Certification Board, but an urgent employer assignment prevents you from attending the physical test center. Write a formal letter to the Director of Examinations covering all three bullet points below.",
+            "letterBullets": [
+              "Explain which certification examination you are registered for and the unexpected work commitment causing the scheduling clash.",
+              "Outline the supporting documentation you can provide from your employer to verify the situation.",
+              "Request a specific accommodation—either a remote proctored sitting or a transfer to the next monthly assessment window."
+            ],
+            "requiredOverviewTrends": [
+              "Open with 'Dear Sir or Madam,' and state the formal examination reference and scheduling conflict unambiguously in Paragraph 1.",
+              "Develop all three bullet points evenly across dedicated paragraphs with concrete dates, employer verification details, and clear requested options.",
+              "Sustain contraction-free formal diplomatic register throughout and close strictly with 'Yours faithfully,'."
+            ],
+            "band8ModelResponse": "Dear Sir or Madam,\n\nI am writing regarding my registration for the Regional Data Analytics Certification examination (Candidate Reference 4820), currently scheduled at the Lahore Testing Centre on 18 November. Regrettably, an urgent scheduling conflict has arisen because my engineering consultancy has assigned me to oversee a mandatory three-day municipal grid inspection in Multan from 17 to 19 November, which cannot be delegated to another analyst.\n\nAlthough I recognize that standard policies require fourteen days of advance notice for timetable adjustments, this client audit was finalized yesterday following an unexpected infrastructure review. To verify these circumstances, I have attached an official letter signed by our Operations Director confirming my deployment dates, together with my travel itinerary and registration receipt.\n\nGiven my thorough preparation over the past six months, I would be most grateful if the Board could authorize either an approved remote proctored examination from my hotel workspace on 18 November or a fee-waived transfer to the 16 December assessment window. I am fully prepared to complete any pre-exam hardware verification checks required.\n\nThank you for considering this request, and I look forward to your reply at your earliest convenience.\n\nYours faithfully,\nTariq Mahmood",
+            "rubricFocusNotes": {
+              "TA": "Extend every one of the 3 mandatory bullets with concrete, realistic particulars (reference number, exact dates, verification documents, two practical options).",
+              "CC": "Maintain clear paragraphing—Opening & Bullet 1, Bullet 2 (Verification), Bullet 3 (Diplomatic Request), and Formal Closing—with smooth cohesive referencing.",
+              "LR": "Use natural formal correspondence lexis ('unavoidable scheduling conflict', 'delegated', 'fee-waived transfer', 'hardware verification checks') with zero contractions.",
+              "GRA": "Combine polite conditional clauses ('I would be most grateful if the Board could authorize...'), concessions ('Although I recognize...'), and relative clauses ('which cannot be delegated')."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second GT Formal Letter Protocol Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l6-r1",
+                "prompt": "When a General Training Formal Letter opens with 'Dear Sir or Madam,', which sign-off obeys official formal correspondence rules?",
+                "expectedKeyPoints": [
+                  "'Yours faithfully,' pairs strictly with unnamed recipients",
+                  "'Yours sincerely,' is reserved for named recipients (e.g., Dear Ms. Khan,)"
+                ],
+                "options": [
+                  "Yours sincerely,",
+                  "Yours faithfully,",
+                  "Best wishes,"
+                ],
+                "answer": "Yours faithfully,",
+                "explanation": "'Dear Sir or Madam,' always pairs with 'Yours faithfully,' in formal British/Commonwealth correspondence."
+              },
+              {
+                "id": "m3-l6-r2",
+                "prompt": "What triggers an immediate tone warning in a General Training Formal Letter?",
+                "expectedKeyPoints": [
+                  "Informal contractions ('I'm', 'can't', 'don't') or casual slang",
+                  "Maintain full uncontracted formal verbs throughout"
+                ],
+                "options": [
+                  "Including a concrete candidate reference number and date",
+                  "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+                  "Writing a dedicated paragraph for each of the three prompt bullets"
+                ],
+                "answer": "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+                "explanation": "Contractions and casual slang break formal register consistency, lowering Task Achievement and Lexical Resource."
+              },
+              {
+                "id": "m3-l6-r3",
+                "prompt": "What happens if a 180-word GT letter develops Bullets 1 and 2 richly but addresses Bullet 3 in only a single vague clause?",
+                "expectedKeyPoints": [
+                  "Under-developing any mandatory bullet caps Task Achievement around Band 6.0",
+                  "Every bullet needs concrete, balanced extension"
+                ],
+                "options": [
+                  "There is no penalty because total length exceeded 150 words",
+                  "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+                  "Only Grammatical Range is affected"
+                ],
+                "answer": "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+                "explanation": "Band 7.0+ Task Achievement requires clear, balanced development of all three bullet points."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_gt_formal_contraction_slip",
+              "task1_gt_salutation_signoff_mismatch",
+              "task1_gt_underdeveloped_bullet"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m3-l7",
@@ -4441,11 +5388,172 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "gt_semi_formal_letter",
           "gt_personal_letter"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "General Training Writing Task 1 — Semi-Formal & Personal Tone Calibration (20m)",
+            "timeBudgetLabel": "20m strict ceiling (2m calibrate recipient tone + 15m draft + 3m check 3 bullets)",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Writing robotic courtroom legalese ('I hereby notify you of my arrival') to a friend or host family—or sliding into text-message slang ('Hey bro, thx!') when addressing a landlord, manager, or exchange coordinator—caps Tone & Task Achievement at Band 6.0.",
+            "band75TargetShift": "Calibrate tone cleanly to the exact social relationship: warm, courteous, approachable professionalism for Semi-Formal recipients ('Dear Mr. Alvarez,' ... 'Kind regards,') versus natural conversational warmth and everyday idiom for Personal friends ('Dear Samira,' ... 'Warm wishes,').",
+            "postU24ScopeNote": "Extends your register-switching and social correspondence fluency from Core Units 1–24 directly to General Training Task 1 Semi-Formal and Personal letters. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u9",
+                "coreLessonId": "u9-l5",
+                "prerequisiteSkillLabel": "Calibrating politeness and register between peers, hosts, and officials"
+              },
+              {
+                "coreUnitId": "u23",
+                "coreLessonId": "u23-l1",
+                "prerequisiteSkillLabel": "Writing warm apologies, invitations, and explanations naturally"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Adjusting the Thermostat Between a Guest Host and a Best Friend",
+            "everydayMentalModel": "You would never walk into a host coordinator's office wearing a formal judge's wig, nor would you text your neighborhood landlord in casual gaming slang. IELTS General Training tests whether your social thermostat is accurate: a Semi-Formal letter (to a host coordinator, colleague, or landlord you know by name) keeps a polite, warm, respectful temperature ('Dear Mr. Alvarez,', 'Kind regards,'), whereas a Personal letter (to a close friend or cousin) turns the warmth up with natural contractions and friendly phrasing ('Dear Samira,', 'It has been ages!', 'Warm wishes,').",
+            "urduMentalModel": "جنرل ٹریننگ میں نیم رسمی (Semi-Formal) اور ذاتی (Personal) خطوط کا سب سے بڑا فرق لہجے کا درست توازن ہے۔ میزبان، منیجر یا مالک مکان کو لکھتے وقت شائستہ اور خوشگوار پیشہ ورانہ انداز ('Dear Mr. Alvarez', 'Kind regards') رکھیں، جبکہ قریبی دوست کو قانونی یا خشک الفاظ ('I hereby inform you') لکھنے سے پرہیز کریں۔ تینوں بلٹ پوائنٹس کو واضح اور فطری تفصیل کے ساتھ مکمل کریں۔",
+            "oneLineTakeaway": "Match salutation, vocabulary warmth, and sign-off strictly to the recipient relationship—never import stiff legalese into personal letters or casual slang into semi-formal correspondence."
+          },
+          "coreConcept": {
+            "principleTitle": "The 3-Band Tone Spectrum: Formal vs. Semi-Formal vs. Personal Letters",
+            "explanation": "IELTS General Training Task 1 tests social register accuracy across three distinct bands of warmth: (1) Formal (unnamed official/board: 'Dear Sir or Madam,' / 'Yours faithfully,', zero contractions, institutional tone); (2) Semi-Formal (named host coordinator, landlord, club secretary, or colleague: 'Dear Mr. Alvarez,' / 'Kind regards,' or 'Yours sincerely,', warm polite phrasing such as 'Thank you again for coordinating...' and 'I would really appreciate any advice on...', avoiding stiff legalisms like 'hereby' as well as overly casual slang); and (3) Personal/Informal (close friend or relative: 'Dear Samira,' / 'Warm wishes,' or 'Take care,', natural everyday idioms like 'catch up over tea', 'count me in', and conversational contractions). Across all three types, every single one of the 3 mandatory bullets must still receive full, balanced paragraph development.",
+            "band6Specimen": {
+              "label": "Band 6.0 Semi-Formal Excerpt (Stiff Bureaucratic Over-Correction)",
+              "excerpt": "Dear Sir or Madam, I hereby formally notify your office that my flight arrives on 12 June. Pursuant to the cultural workshop, I shall present embroidery. Please ensure halal meals are provided immediately. Yours faithfully, Sana",
+              "weaknessSummary": "Uses stiff legal jargon ('hereby', 'pursuant to') and an unnamed formal salutation for a named exchange host coordinator, turning a warm cultural exchange email into a cold bureaucratic demand."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Semi-Formal Excerpt (Warm, Courteous & Specific)",
+              "excerpt": "Dear Mr. Alvarez, Thank you once again for all your help preparing for next month's cultural exchange week in Valencia. I am writing to share my confirmed arrival details, propose a hands-on workshop session, and mention one brief dietary preference ahead of the welcome dinner.",
+              "strengthSummary": "Strikes the exact semi-formal warmth appropriate for a named host coordinator—courteous, natural, well-structured, and free of both legalese and slang."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "Tone consistency is judged directly under Task Achievement in GT Task 1: calibrating accurately to a named host coordinator while extending all 3 bullets unlocks Band 7.5+."
+              },
+              {
+                "criterion": "LR",
+                "note": "Use warm, natural semi-formal collocations ('touch down', 'hands-on showcase', 'welcome reception', 'dietary preference') instead of robotic templates or casual texting abbreviations."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Blend polite indirect questions ('Could you let me know whether...?') with natural complex clauses ('provided that a small table is available', 'so that participants can try...')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Read the recipient line first to classify the exact social distance: Unnamed Official (Formal) vs. Named Host/Landlord/Colleague (Semi-Formal) vs. Close Friend/Relative (Personal).",
+              "Choose the matching opening and sign-off pair immediately (Semi-Formal: 'Dear Mr. Alvarez,' + 'Kind regards,'; Personal: 'Dear Samira,' + 'Warm wishes,').",
+              "Verify that your vocabulary avoids both extremes on a Semi-Formal task—zero bureaucratic legalese ('hereby', 'aforementioned') and zero text slang ('thx', 'gonna').",
+              "Give all 3 mandatory bullets balanced, vivid details and close with a warm forward-looking remark."
+            ],
+            "microCheck": {
+              "prompt": "You are writing to Mr. Alvarez, the named coordinator hosting your upcoming international cultural exchange visit. Which sentence achieves Band 8.0 Semi-Formal tone?",
+              "awkwardBand6Sentence": "Yo Mr. Alvarez, just letting you know I'm landing Tuesday so pick me up, cheers!",
+              "naturalBand8Sentence": "My flight is scheduled to arrive at Valencia Airport at 14:30 on Tuesday, 12 June, and I would be grateful if you could let me know the easiest train route to the residence hall.",
+              "why": "Respectful, warm, specific, and naturally courteous—perfectly calibrated for a named exchange host coordinator."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "general_training",
+            "genre": "gt_semi_formal_letter",
+            "prompt": "You have been invited to join a week-long international student cultural exchange hosted by Mr. Alvarez, the coordinator at a partner university abroad. Write a semi-formal letter to Mr. Alvarez covering all three bullet points below.",
+            "letterBullets": [
+              "Confirm your flight arrival time and ask about local public transport to the guest residence.",
+              "Describe the interactive cultural workshop or presentation you would like to contribute during the exchange week.",
+              "Mention a simple dietary or schedule preference so the host team can plan smoothly."
+            ],
+            "requiredOverviewTrends": [
+              "Open warmly with 'Dear Mr. Alvarez,' and establish an appreciative, courteous semi-formal tone free of both stiff legalese and casual slang.",
+              "Cover all three mandatory bullets in balanced paragraphs with concrete travel times, workshop details, and polite dietary/schedule notes.",
+              "Close naturally with a warm forward-looking line and 'Kind regards,'."
+            ],
+            "band8ModelResponse": "Dear Mr. Alvarez,\n\nThank you for organizing next month's cultural exchange week in Valencia and for sharing the welcome handbook. I am writing to confirm my arrival schedule, outline the workshop I hope to lead, and note one simple dietary preference before our group meals.\n\nMy flight from Islamabad touches down at Valencia Airport at 14:30 on Tuesday, 12 June. Although I am travelling with just one cabin bag, I would really appreciate your advice on whether the metro line or express airport shuttle offers the easiest connection to the North Campus residence ahead of the 17:00 check-in.\n\nFor Thursday afternoon's showcase, I would love to lead a forty-minute interactive workshop introducing traditional Pakistani woodblock textile printing alongside stories of regional craft cooperatives. Provided that a sturdy workbench and table covers are available, I will bring carved wooden stamps and washable dyes so every visiting student can print a keepsake cloth.\n\nFinally, regarding catering for the welcome dinner and excursions, I follow a halal diet and avoid shellfish, although vegetarian options are always a welcome alternative whenever convenient for your kitchen staff.\n\nI look forward to meeting you and the cohort next month.\n\nKind regards,\nSana Qureshi",
+            "rubricFocusNotes": {
+              "TA": "Sustain warm, respectful semi-formal tone throughout and extend all three bullets with specific times, workshop materials, and gracious dietary phrasing.",
+              "CC": "Guide Mr. Alvarez cleanly from warm greeting through Arrival Logistics, Workshop Proposal, Dietary Note, and Courteous Closing.",
+              "LR": "Use natural semi-formal expressions ('touch down', 'keepsake cloth', 'genuinely looking forward to', 'whenever convenient') avoiding both stiff legalese and slang.",
+              "GRA": "Incorporate polite indirect questions ('whether the metro line or... is more convenient') and conditional/concessive structures ('Provided that...', 'Although...')."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second GT Tone Calibration Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l7-r1",
+                "prompt": "Which salutation and sign-off pair fits a Semi-Formal GT letter to a named exchange coordinator (Mr. Alvarez)?",
+                "expectedKeyPoints": [
+                  "'Dear Mr. Alvarez,' paired with 'Kind regards,' or 'Yours sincerely,'",
+                  "Warm yet respectful professional distance"
+                ],
+                "options": [
+                  "Dear Sir or Madam, ... Yours faithfully,",
+                  "Dear Mr. Alvarez, ... Kind regards,",
+                  "Hey Alvarez! ... Catch ya later,"
+                ],
+                "answer": "Dear Mr. Alvarez, ... Kind regards,",
+                "explanation": "Addressing a named coordinator with 'Dear Mr. Alvarez,' and closing with 'Kind regards,' hits the exact semi-formal tone."
+              },
+              {
+                "id": "m3-l7-r2",
+                "prompt": "Why does writing 'I hereby inform you pursuant to your invitation' harm a Personal or Semi-Formal GT letter?",
+                "expectedKeyPoints": [
+                  "Bureaucratic legalese clashes with personal or semi-formal social distance",
+                  "Tone mismatch lowers both Task Achievement and Lexical Resource"
+                ],
+                "options": [
+                  "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+                  "Because formal vocabulary is never allowed in IELTS Writing",
+                  "Because the sentence is too short to meet the word count"
+                ],
+                "answer": "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+                "explanation": "GT Task 1 explicitly assesses appropriate register calibration to the specified reader."
+              },
+              {
+                "id": "m3-l7-r3",
+                "prompt": "How does a Personal letter to a close friend differ cleanly from a Formal letter to an examination board?",
+                "expectedKeyPoints": [
+                  "Personal letters welcome warm everyday idiom, first-name greeting, and natural contractions",
+                  "Formal letters require contraction-free diplomatic language and formal sign-off"
+                ],
+                "options": [
+                  "Personal letters do not need to answer all three bullet points",
+                  "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+                  "Personal letters require only 80 words instead of 150"
+                ],
+                "answer": "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+                "explanation": "Every GT Task 1 letter requires 150+ words and full 3-bullet coverage, while tone adapts authentically to the recipient."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_gt_register_mismatch",
+              "task1_gt_stiff_legalese_trap",
+              "task1_gt_indirect_question_polish"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       }
     ],
-    "authoredLessonCount": 1,
+    "authoredLessonCount": 7,
     "totalSlotCount": 7
   },
   {
@@ -4705,8 +5813,177 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask2Genres": [
           "opinion_agree_disagree"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Qualified Opinion Essay (40m · 250+ Net Words)",
+            "timeBudgetLabel": "40m full window (5m plan thesis + 30m draft + 5m audit extent & hedging)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+            "targetCriteria": [
+              "TR",
+              "CC",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Taking a sweeping, absolutist stance ('Prisons never work and should be abolished completely') makes arguments fragile and over-generalized, whereas switching sides mid-essay ('In Body 1 I agree, in Body 2 I disagree') creates a contradictory position that caps Task Response at Band 6.0.",
+            "band75TargetShift": "Declare an explicit qualified extent ('I largely agree...') in your introduction, acknowledge one legitimate boundary condition via a concise concession-plus-rebuttal structure ('While custodial sanctions remain vital for violent repeat crimes, non-violent first-time offenders...'), and defend two clear causal mechanisms consistently to the conclusion.",
+            "postU24ScopeNote": "Builds on argument paragraphing and qualified hedging from Core Units 1–24 and targets Band 8.0 IELTS Opinion essay consistency. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u8",
+                "coreLessonId": "u8-l4",
+                "prerequisiteSkillLabel": "Developing a focused claim-evidence-explanation argument paragraph"
+              },
+              {
+                "coreUnitId": "u20",
+                "coreLessonId": "u20-l2",
+                "prerequisiteSkillLabel": "Qualifying claims precisely instead of using sweeping generalizations"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Appellate Judge's Calibrated Ruling vs. All-or-Nothing Slogans",
+            "everydayMentalModel": "Imagine a courtroom judge deciding sentencing policy. If the judge bangs the gavel and declares 'Every single person who breaks any law deserves life in prison,' the ruling collapses on obvious exceptions. Yet if the judge says 'Both options are equally fine,' nobody knows what the court actually decided. A Band 8.0 writer sounds like a sharp appellate judge: state a clear majority verdict upfront, carve out the narrow exception honestly ('except in violent offenses'), and then prove why your ruling works better in practice.",
+            "urduMentalModel": "اوپینین مضمون (Agree / Disagree) میں دو انتہاؤں سے بچنا بینڈ 7.5+ کی کنجی ہے: ایک تو بے بنیاد انتہا پسندی (مثلاً تمام جیلوں کو مکمل ختم کر دیا جائے) اور دوسرا مضمون کے درمیان اپنا موقف بدل دینا۔ اپنے تعارف ہی میں واضح اور متوازن پوزیشن بیان کریں (I largely agree)، ایک مختصر استثنیٰ تسلیم کر کے اس کا مضبوط جواب دیں، اور اختتام تک اسی موقف پر قائم رہیں۔",
+            "oneLineTakeaway": "Commit to a clear, qualified extent in Sentence 2, use concession-plus-rebuttal to neutralize obvious counter-examples, and keep your verdict consistent across all four paragraphs."
+          },
+          "coreConcept": {
+            "principleTitle": "Extent Calibration, Concession-Plus-Rebuttal & Non-Contradictory Progression",
+            "explanation": "When a Task 2 prompt asks 'To what extent do you agree or disagree?', examiners check two things under Task Response (TR): clarity of extent and logical consistency from introduction to conclusion. Sweeping claims ('vocational courses always eliminate reoffending') lose credibility immediately because easy counter-examples disprove them, while unguided '50/50 agree-and-disagree' essays often sound confused. Band 8.0 essays deploy Qualified Commitment: state 'I strongly agree' or 'I largely agree' with an explicit scope qualifier (distinguishing non-violent first-time offenders from violent recidivists). Inside Body Paragraph 1, prove your primary mechanism (breaking the economic cycle of reoffending through employable credentials). Inside Body Paragraph 2, open with a brief concession to the opposing view ('Admittedly, public confidence demands proportional accountability...') and immediately pivot via rebuttal ('Yet restorative restitution paired with supervised apprenticeships delivers far more tangible accountability than idle detention').",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Sweeping Absolutism + Contradictory Flip)",
+              "excerpt": "Firstly, longer prison sentences always fail and never stop any crime, so jails should never be used. Secondly, however, prison is actually necessary to punish criminals and keep society safe, so governments must give longer sentences.",
+              "weaknessSummary": "Uses absolutist claims ('always fail', 'never stop') in Paragraph 1, then flatly contradicts its own thesis in Paragraph 2—leaving the examiner unable to discern a consistent position (TR capped at Band 6.0)."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Qualified Scope + Seamless Concession-Rebuttal)",
+              "excerpt": "Although serious violent offenses clearly require secure incarceration to protect public safety, I largely agree that non-violent first-time offenders should receive structured vocational training and restorative community service rather than extended custodial terms.",
+              "strengthSummary": "Establishes a nuanced, authoritative, and unmistakable stance right away, pre-empting the obvious violent-crime counter-argument while staying 100% consistent."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TR",
+                "note": "Answer the exact 'To what extent' question explicitly in the introduction and reaffirm the identical qualified extent in your conclusion without self-contradiction."
+              },
+              {
+                "criterion": "CC",
+                "note": "Build concession-plus-rebuttal smoothly inside a paragraph ('Admittedly... Yet this assumption overlooks...') so the opposing point reinforces rather than derails your central thesis."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Use hedged modal verbs ('tends to reduce', 'can inadvertently expose', 'is more likely to foster') and concessive clauses ('Although', 'While', 'Provided that') for nuanced academic precision."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Spot extreme absolutes in the prompt ('only', 'all', 'always', 'never')—those words are invitations to take a calibrated, qualified stance rather than a blind binary extreme.",
+              "Write a 2-part thesis naming your extent ('largely agree') plus the exact boundary condition ('for non-violent first-time offenders') and two mechanisms.",
+              "Verify that every body paragraph topic sentence unmistakably advances your thesis—even a concession paragraph must pivot back to prove why your verdict still holds.",
+              "Audit your draft for sweeping over-generalizations ('everyone', 'always', '100%') and replace them with calibrated academic hedging ('substantially lowers', 'frequently leads to')."
+            ],
+            "microCheck": {
+              "prompt": "Which thesis statement handles an Opinion prompt on rehabilitation vs. longer prison sentences at Band 8.0?",
+              "awkwardBand6Sentence": "In this essay I will examine both longer prison terms and job training, because prisons never work for anyone and every offender just needs a chance.",
+              "naturalBand8Sentence": "While secure custody remains essential for dangerous repeat offenders, I largely agree that directing non-violent first-time lawbreakers into certified vocational training and restorative restitution reduces recidivism far more effectively than prolonged imprisonment.",
+              "why": "Combines an explicit extent ('largely agree'), realistic scope qualification, and zero hollow announcements or sweeping generalizations."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "opinion_agree_disagree",
+            "prompt": "Some criminal justice reformers argue that non-violent first-time offenders should be placed in mandatory vocational training and restorative community programs instead of serving longer prison sentences. To what extent do you agree or disagree with this approach?",
+            "copiedPromptPhrasesToDiscount": [
+              "non-violent first-time offenders should be placed in mandatory vocational training",
+              "restorative community programs instead of serving longer prison sentences",
+              "criminal justice reformers argue that"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "Every coin has two sides"
+            ],
+            "ideaSupportHints": [
+              "Recidivism & peer-contamination mechanism: confining minor first-time lawbreakers alongside seasoned inmates frequently imparts criminal networks and erodes legitimate employment prospects upon release.",
+              "Restorative accountability mechanism: structured victim restitution and supervised civic labor compel offenders to repair tangible harm directly while retaining family ties and lawful routines.",
+              "Fiscal & public-safety boundary: reserving costly prison cells for violent or persistent offenders allows courts to fund accredited apprenticeships and probation oversight that lower repeat arrests."
+            ],
+            "band8ModelEssay": "Debates over sentencing policy increasingly question whether minor, non-violent lawbreakers benefit more from structured skill-building and civic repair than from extended incarceration. Although secure detention remains indispensable for violent or habitual crimes, I largely agree that diverting first-time non-violent individuals into supervised apprenticeships and community restitution yields far stronger long-term public safety than lengthened jail terms.\n\nExtended custodial sentences for low-risk offenses often intensify the very behaviors courts seek to curb. When an inexperienced offender is housed inside an overcrowded correctional facility alongside entrenched criminal networks, informal peer socialization frequently replaces lawful habits with illicit contacts. Upon release, the resulting criminal record and prolonged absence from the labor market sever access to stable wages, leaving many former inmates economically cornered and vulnerable to repeat offending. By contrast, requiring participants to complete accredited technical trades—such as electrical maintenance, carpentry, or logistics—directly addresses the financial instability that precipitates most property and fraud infractions.\n\nAdmittedly, skeptics worry that non-custodial sanctions may weaken deterrence or leave victims feeling ignored. Yet this criticism conflates rehabilitative supervision with leniency. Well-designed restorative programs impose rigorous obligations, including scheduled wage garnishment for victim compensation, mandatory attendance audits, and visible public-works service, whereas passive imprisonment merely isolates an individual at steep taxpayer expense without repairing local harm. Because municipal budgets are finite, redirecting funds from low-security cell maintenance toward strict probation monitoring and employer placement partnerships delivers both measurable accountability and lower repeat-arrest rates.\n\nIn conclusion, while serious violence must continue to attract firm custodial penalties, lengthening prison terms for minor initial infractions proves counterproductive. Combining compulsory trade certification with enforceable restorative obligations protects communities more effectively and sustainably.",
+            "rubricFocusNotes": {
+              "TR": "Commit to a clear qualified extent ('largely agree') in Paragraph 1, defend two causal mechanisms consistently, and rebut deterrence skepticism without reversing your stance.",
+              "CC": "Use smooth conceptual transitions ('By contrast,', 'Admittedly... Yet this criticism conflates...') rather than mechanical list openers across four clear paragraphs.",
+              "LR": "Deploy accurate justice and policy collocations ('custodial sentences', 'peer socialization', 'victim compensation', 'measurable accountability', 'repeat-arrest rates').",
+              "GRA": "Combine concessive openings ('Although secure detention remains...'), relative clauses ('that precipitates most property infractions'), and hedged precision cleanly."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Qualified Opinion & Rebuttal Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l2-r1",
+                "prompt": "Why does a 'qualified extent' thesis ('While X remains vital for violent cases, I largely agree...') typically outscore an absolutist thesis ('Prisons never work') in Task 2?",
+                "expectedKeyPoints": [
+                  "Pre-empts obvious counter-examples while keeping the writer's position unmistakable",
+                  "Demonstrates nuanced Band 7.5+ critical judgment instead of sweeping over-generalization"
+                ],
+                "options": [
+                  "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+                  "Because examiners deduct marks whenever a student chooses either agree or disagree",
+                  "Because qualified sentences automatically count double toward the 250-word floor"
+                ],
+                "answer": "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+                "explanation": "Nuanced extent qualification shows mature analytical control while keeping your stance completely consistent from start to finish."
+              },
+              {
+                "id": "m4-l2-r2",
+                "prompt": "How should a concession sentence ('Admittedly, critics worry...') function inside Body Paragraph 2 of an Opinion essay?",
+                "expectedKeyPoints": [
+                  "Acknowledge one realistic opposing concern briefly, then immediately rebut it to reinforce your thesis",
+                  "Never abandon or contradict your original stance"
+                ],
+                "options": [
+                  "Spend the entire paragraph proving the opposite side so the essay stays neutral",
+                  "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+                  "Copy the prompt verbatim into the middle of the paragraph"
+                ],
+                "answer": "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+                "explanation": "Concession-plus-rebuttal strengthens persuasion without falling into self-contradiction."
+              },
+              {
+                "id": "m4-l2-r3",
+                "prompt": "Which sentence demonstrates Band 8.0 academic hedging rather than sweeping absolutism?",
+                "expectedKeyPoints": [
+                  "Uses calibrated verbs ('frequently erodes', 'tends to lower') rather than 'always' or 'never'",
+                  "Matches causal strength to realistic evidence"
+                ],
+                "options": [
+                  "Job training always fixes every single criminal forever without exception.",
+                  "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+                  "Nobody in society ever benefits from prison rules."
+                ],
+                "answer": "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+                "explanation": "Calibrated hedging ('tends to reduce', 'among low-risk lawbreakers') reflects authentic academic rigor."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_absolutist_overgeneralization",
+              "task2_mid_essay_stance_flip",
+              "task2_unrebutted_concession"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l3",
@@ -4745,8 +6022,177 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask2Genres": [
           "discussion_both_views"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Discuss Both Views & Give Your Opinion (40m · 250+ Words)",
+            "timeBudgetLabel": "40m full window (5m steelman both views + 30m draft + 5m audit voice clarity)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+            "targetCriteria": [
+              "TR",
+              "CC",
+              "LR"
+            ],
+            "band6CeilingTrap": "Writing a lopsided caricature of the view you reject (strawmanning it in 2 weak lines), OR hiding your own opinion until the final sentence of the conclusion ('Both have good points, so I agree with the second one') caps Task Response at Band 6.0.",
+            "band75TargetShift": "Declare your own verdict directly in the introduction, represent View A fairly in third-person attribution ('Proponents of continuous analytics contend...') inside Body 1 before pinpointing its structural flaw, and defend your endorsed View B with sharper depth in Body 2.",
+            "postU24ScopeNote": "Builds on perspective attribution and synthesis skills from Core Units 1–24 and shifts directly into Band 8.0 Discussion-Essay Task Response mastery. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u8",
+                "coreLessonId": "u8-l5",
+                "prerequisiteSkillLabel": "Representing opposing views fairly before defending your own stance"
+              },
+              {
+                "coreUnitId": "u20",
+                "coreLessonId": "u20-l1",
+                "prerequisiteSkillLabel": "Bridging divergent perspectives into a coherent final conclusion"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Debate Moderator Who Fairly Summarizes Both Sides Then Casts a Clear Vote",
+            "everydayMentalModel": "Suppose two workplace teams debate whether software should track every keystroke or whether managers should judge finished deliverables alone. If you mock Team A with a silly cartoon argument, listeners stop trusting your judgment. Yet if you summarize both teams and walk off stage without ever stating which model works better, you failed the prompt's direct demand to 'give your own opinion.' A Band 8.0 writer steelmans the strongest case for the opposing view in third person—then clearly proves why the stronger model wins.",
+            "urduMentalModel": "'Discuss both views and give your own opinion' مضمون میں دو بنیادی غلطیاں بینڈ 6.0 پر روک دیتی ہیں: پہلی یہ کہ مخالف نقطہ نظر کو بہت کمزور یا ایک جملے میں نمٹا دیا جائے، اور دوسری یہ کہ اپنی رائے صرف آخری پیراگراف تک چھپا کر رکھی جائے۔ تعارف ہی میں اپنا واضح موقف بتائیں، پہلے پیراگراف میں دوسرے فریق کے مضبوط دلائل غیر جانبدار الفاظ میں بیان کریں، اور دوسرے پیراگراف میں اپنے منتخب موقف کو گہرے دلائل سے ثابت کریں۔",
+            "oneLineTakeaway": "State your own opinion upfront in the introduction, attribute the opposing view fairly in third person in Body 1, and defend your preferred view decisively in Body 2."
+          },
+          "coreConcept": {
+            "principleTitle": "Third-Person Steelmanning, Explicit Authorial Voice & Asymmetric Synthesis",
+            "explanation": "Every 'Discuss both views and give your own opinion' prompt carries three distinct Task Response obligations: View A, View B, AND your own clear stance throughout. Never confuse 'balanced discussion' with 'fence-sitting': Band 7.0+ TR explicitly requires a clear position visible from the introduction onward. Use clean four-paragraph architecture: (1) Paraphrase the debate and declare your stance in Sentence 2 ('While algorithmic activity tracking offers rapid operational visibility, I side firmly with outcome-centered evaluation...'); (2) Body Paragraph 1 presents the strongest rational case for the opposing view using clear distancing attribution ('Advocates of automated telemetry argue...', 'From an operational standpoint, managers value...') and ends with a crisp 1-sentence evaluative limit showing where that logic breaks down; (3) Body Paragraph 2 presents your endorsed position with rich causal mechanisms and a concrete workplace example; and (4) Conclusion synthesizes why View B's long-term advantages decisively prevail.",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Delayed Opinion + Unattributed Confusion)",
+              "excerpt": "Some managers use tracking software because they are greedy and lazy. On the other hand, some workers want freedom so they can work better. Both sides have advantages and disadvantages, and in my conclusion I will say which view I prefer.",
+              "weaknessSummary": "Caricatures View A ('greedy and lazy') instead of steelmanning its operational rationale, withholds the writer's own opinion in the introduction, and slips into vague fence-sitting."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Fair Attribution + Unmistakable Authorial Voice)",
+              "excerpt": "Proponents of automated productivity software contend that granular activity metrics help distributed organizations spot workflow bottlenecks and balance heavy workloads objectively. However, reducing knowledge work to keystroke counts and screen-time intervals confuses visible motion with genuine intellectual output.",
+              "strengthSummary": "Presents the strongest operational case for View A via crisp third-person attribution ('Proponents... contend'), then delivers an incisive evaluative critique aligned with the writer's thesis."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TR",
+                "note": "Make sure all three prompt tasks—View A, View B, and your own explicit position—are unmistakably clear and thoroughly developed, with zero last-minute surprises in the conclusion."
+              },
+              {
+                "criterion": "CC",
+                "note": "Use attribution markers ('Advocates of...', 'Supporters point out...') for the view you critique and personal/evaluative stance markers ('In my view,', 'More compellingly,') for your endorsed side so the reader never confuses whose opinion is speaking."
+              },
+              {
+                "criterion": "LR",
+                "note": "Deploy precise workplace and automation vocabulary ('granular telemetry', 'workflow bottlenecks', 'performative busyness', 'psychological autonomy', 'deliverable benchmarks')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Before drafting, identify the SINGLE strongest rational argument for the view you disagree with—never attack a weak caricature.",
+              "State your own preference explicitly in Sentence 2 of the introduction so your position stays transparent throughout.",
+              "Keep clear voice separation in Body 1 by opening with distancing attribution ('Proponents argue...') and closing with a concise evaluative limitation.",
+              "Give your endorsed view in Body 2 concrete causal mechanisms and a real-world workplace example so your final conclusion feels earned."
+            ],
+            "microCheck": {
+              "prompt": "Why does attributing View A with 'Proponents of continuous monitoring argue...' instead of stating it as bare fact protect Band 8.0 Task Response?",
+              "awkwardBand6Sentence": "Continuous monitoring boosts office fairness and improves every employee's performance. However, autonomous grading is better because monitoring ruins trust.",
+              "naturalBand8Sentence": "Advocates of automated monitoring maintain that real-time metrics help managers detect workload bottlenecks fairly; nevertheless, conflating screen activity with analytical value often erodes staff trust.",
+              "why": "Distancing attribution ('Advocates... maintain') prevents the essay from contradicting its own stance when transitioning into your endorsed opinion."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "discussion_both_views",
+            "prompt": "Some companies rely on automated tracking software to monitor remote and office employees' daily computer activity, while others argue that workers should be evaluated solely on completed deliverables and long-term outcomes. Discuss both views and give your own opinion.",
+            "copiedPromptPhrasesToDiscount": [
+              "rely on automated tracking software to monitor",
+              "daily computer activity, while others argue",
+              "evaluated solely on completed deliverables and long-term outcomes"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "Last but not least"
+            ],
+            "ideaSupportHints": [
+              "Steelman View A (activity analytics): large remote customer-support or logistics teams use real-time dashboards to spot stalled queues, identify under-staffed shifts, and allocate support swiftly.",
+              "Structural flaw of View A: in analytical or creative roles, keystroke and cursor monitoring incentivizes performative busyness (keeping screens active) while penalizing deep offline thinking.",
+              "Endorsed View B (outcome-based appraisal): anchoring reviews to transparent milestone quality, client impact, and peer collaboration rewards genuine efficiency and sustains professional trust."
+            ],
+            "band8ModelEssay": "As hybrid and remote arrangements become permanent fixtures of modern commerce, employers are divided between deploying digital surveillance tools to track minute-by-minute workstation activity and judging staff strictly by the quality of finished work. While granular telemetry can aid coordination in high-volume operational teams, I contend that outcome-based assessment fosters far stronger productivity, innovation, and retention.\n\nAdvocates of continuous digital monitoring present a practical operational rationale. In geographically dispersed enterprises—particularly call centers or real-time logistics desks—automated activity logs allow supervisors to identify sudden ticket backlogs, redistribute overloaded shifts, and flag disengaged staff before service standards deteriorate. Proponents also suggest that objective software timestamps reduce favoritism by replacing subjective manager impressions with standardized data. Nevertheless, this approach falters once applied beyond routine clerical tasks, because keystroke frequency and active-window minutes cannot measure strategic judgment, careful research, or quiet problem-solving away from a screen.\n\nA more compelling model evaluates personnel against transparent milestone targets and deliverable quality. When teams are granted autonomy over how they structure their workday, professionals concentrate on solving complex client challenges rather than staging performative busyness simply to satisfy an algorithm. Consider a software engineering squad or policy analyst who spends an hour sketching system architecture on paper before writing concise, defect-free code: under activity surveillance, that vital preparation looks like idle time, whereas outcome-oriented appraisal recognizes its superior end result. Pairing clear quarterly benchmarks with regular coaching check-ins preserves accountability while cultivating the psychological safety required for genuine creativity.\n\nIn conclusion, although automated workflow dashboards retain narrow utility for scheduling time-sensitive service queues, they provide a distorted lens for evaluating broader employee performance. Measuring substantive deliverables rather than continuous screen presence serves both organizational excellence and workforce morale far more effectively.",
+            "rubricFocusNotes": {
+              "TR": "Represent both monitoring advocates and outcome-based proponents thoroughly while keeping your own stance unmistakable from Paragraph 1 through the conclusion.",
+              "CC": "Use clear attribution ('Advocates of...', 'Proponents also suggest...') in Body 1 and smooth evaluative pivots ('Nevertheless, this approach falters...', 'A more compelling model...') into Body 2.",
+              "LR": "Integrate nuanced workplace collocations ('granular telemetry', 'performative busyness', 'psychological safety', 'substantive deliverables', 'ticket backlogs').",
+              "GRA": "Combine non-defining modifiers, conditional/contrastive clauses ('when teams are granted...', 'whereas outcome-oriented appraisal...'), and crisp colon illustrations cleanly."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Discussion & Voice Attribution Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l3-r1",
+                "prompt": "Where must your own opinion appear in a Band 7.5+ 'Discuss both views and give your own opinion' essay?",
+                "expectedKeyPoints": [
+                  "Explicitly declared in the introduction and sustained consistently to the conclusion",
+                  "Never hidden until the final sentence"
+                ],
+                "options": [
+                  "Only in the final sentence of the conclusion so the body stays surprising",
+                  "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+                  "Omitted completely so the essay sounds unbiased"
+                ],
+                "answer": "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+                "explanation": "Band 7.0+ Task Response explicitly demands a clear position throughout the entire essay."
+              },
+              {
+                "id": "m4-l3-r2",
+                "prompt": "What does 'steelmanning' the opposing view in Body Paragraph 1 mean?",
+                "expectedKeyPoints": [
+                  "Presenting the strongest rational argument for the opposing camp using third-person attribution",
+                  "Then exposing its genuine practical boundary or limitation"
+                ],
+                "options": [
+                  "Mocking the opposing side with exaggerated insults to prove your view quickly",
+                  "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+                  "Giving 90% of the essay to the opposing view and only one sentence to your own"
+                ],
+                "answer": "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+                "explanation": "Fair steelmanning fulfills the 'discuss both views' mandate without weakening your own eventual verdict."
+              },
+              {
+                "id": "m4-l3-r3",
+                "prompt": "Which sentence opening prevents voice confusion when discussing the view you ultimately disagree with?",
+                "expectedKeyPoints": [
+                  "Use explicit distancing attribution ('Proponents contend...', 'Advocates maintain...')",
+                  "Separates third-party claims from your own thesis"
+                ],
+                "options": [
+                  "'Software surveillance is the single best way to manage every modern worker.'",
+                  "'Advocates of continuous digital monitoring present a practical operational rationale...'",
+                  "'Everyone knows tracking is right and also wrong at the same time.'"
+                ],
+                "answer": "'Advocates of continuous digital monitoring present a practical operational rationale...'",
+                "explanation": "Clear attribution signals that the claim belongs to proponents of View A, preventing contradiction when you champion View B."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_delayed_opinion_conclusion",
+              "task2_strawman_opposing_view",
+              "task2_unattributed_voice_clash"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l4",
@@ -4785,8 +6231,177 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask2Genres": [
           "problem_causes_solutions"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Causes & Solutions Policy Essay (40m · 250+ Net Words)",
+            "timeBudgetLabel": "40m full window (5m map 1-to-1 cause-solution pairs + 30m draft + 5m audit)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+            "targetCriteria": [
+              "TR",
+              "CC",
+              "LR"
+            ],
+            "band6CeilingTrap": "Cramming four superficial causes into Body 1 ('stress, phones, fast food, traffic') and offering vague, mismatched wish-list advice in Body 2 ('governments should raise awareness and people should sleep earlier') leaves every claim undeveloped and stalls TR at Band 6.0.",
+            "band75TargetShift": "Select strictly TWO deep structural causes in Body 1—explaining the exact physiological or economic mechanism behind each—and pair them 1-to-1 in Body 2 with TWO concrete, enforceable municipal or workplace remedies naming the exact actor, tool, and measurable outcome.",
+            "postU24ScopeNote": "Builds on cause-and-effect precision and policy proposals from Core Units 1–24 and shifts directly into Band 8.0 Problem-Solution architecture. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l4",
+                "prerequisiteSkillLabel": "Writing evidence-backed cause-and-effect chains with hedged precision"
+              },
+              {
+                "coreUnitId": "u5",
+                "coreLessonId": "u5-l4",
+                "prerequisiteSkillLabel": "Linking specific policy remedies directly to root causes"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "A Physician Matching Each Prescription to a Specific Diagnosis",
+            "everydayMentalModel": "Imagine visiting a clinic with chronic exhaustion and receiving a list of six random guesses followed by 'You should try to be healthier.' That is a Band 6.0 Problem-Solution essay. A Band 8.0 doctor identifies the two exact root mechanisms—say, after-hours work emails disrupting circadian rhythm and urban neighborhoods lacking safe evening transit/walkways—and prescribes one targeted treatment directly mapped to each cause: enforceable right-to-disconnect rules plus mixed-use municipal zoning.",
+            "urduMentalModel": "اسباب اور حل (Causes & Solutions) کے مضمون میں چار پانچ سطحی وجوہات گنوانے اور آخر میں محض 'حکومت کو آگاہی پھیلانی چاہیے' لکھ دینے سے Task Response بینڈ 6.0 پر رک جاتا ہے۔ اس کے بجائے صرف دو گہرے بنیادی اسباب منتخب کر کے ان کا مکمل طریقہ کار بیان کریں، اور دوسرے پیراگراف میں ہر سبب کے عین مقابل ایک عملی اور قابلِ نفاذ پالیسی حل پیش کریں۔",
+            "oneLineTakeaway": "Develop two deep root causes with explicit mechanisms in Body 1, then map two targeted, actor-specific policy remedies 1-to-1 against those exact causes in Body 2."
+          },
+          "coreConcept": {
+            "principleTitle": "Depth Over Laundry Lists & 1-to-1 Cause-to-Policy Alignment",
+            "explanation": "Examiners explicitly distinguish 'undeveloped lists of ideas' (Band 6.0) from 'extended and well-supported main ideas' (Band 7.5–8.0). On any Causes & Solutions prompt, discipline yourself to the Two-by-Two Causal Mirror: (1) Introduction paraphrases the public-health trend and previews both root drivers and targeted institutional remedies; (2) Body Paragraph 1 unpacks strictly TWO structural causes (e.g., always-on digital work culture eroding restorative sleep + car-centric urban sprawl pairing long commutes with ultra-processed convenience meals) using multi-step causal chains ('A triggers B, which in turn elevates C'); (3) Body Paragraph 2 mirrors those exact two drivers 1-to-1 with concrete policy levers specifying WHO acts (labor regulators, municipal transit authorities, urban planners), WHAT instrument they deploy (statutory after-hours communication limits, subsidized transit corridors and fresh-food zoning), and HOW it neutralizes the root mechanism; and (4) Conclusion ties both remedies back to sustainable population longevity.",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Laundry List + Vague 'Raise Awareness' Remedy)",
+              "excerpt": "There are many causes of poor sleep and bad health, such as phones, busy jobs, traffic jams, stress, and junk food. To solve this, governments should run TV campaigns to raise awareness and individuals must simply manage their time better.",
+              "weaknessSummary": "Lists five unexplained nouns instead of unpacking causal mechanisms, then falls back on the generic 'raise awareness' cliché without explaining how any structural barrier changes."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Multi-Step Mechanism + Targeted Structural Lever)",
+              "excerpt": "To counter boundaryless evening work expectations, labor ministries can enact statutory right-to-disconnect frameworks that restrict non-emergency managerial messaging outside contracted hours, thereby restoring predictable circadian recovery windows across corporate sectors.",
+              "strengthSummary": "Names the exact actor ('labor ministries'), exact policy instrument ('statutory right-to-disconnect frameworks'), and direct causal link back to Root Cause 1 ('restoring circadian recovery windows')."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TR",
+                "note": "Answer BOTH halves of the prompt (causes AND remedies) with equal analytical depth and direct logical alignment rather than tacking solutions onto a short final paragraph."
+              },
+              {
+                "criterion": "CC",
+                "note": "Reference Cause 1 and Cause 2 explicitly as you introduce Remedy 1 and Remedy 2 ('To curb this after-hours intrusion...', 'Equally vital is reshaping the commuting environment...') to build seamless paragraph-to-paragraph cohesion."
+              },
+              {
+                "criterion": "LR",
+                "note": "Use domain-accurate public health and urban policy collocations ('circadian disruption', 'metabolic disorders', 'ultra-processed convenience foods', 'active transit infrastructure', 'preventive intervention')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Limit yourself to strictly 2 root causes during your 5-minute outline so each receives 2–3 sentences of causal mechanism ('how' and 'why').",
+              "Check that each solution in Body 2 directly resolves one of your two causes from Body 1 (1-to-1 mirror).",
+              "Ban generic filler advice ('governments must raise awareness') unless paired with a concrete regulatory, fiscal, or infrastructural lever.",
+              "Use precise causal verbs ('precipitates', 'compounds', 'erodes', 'alleviates', 'mitigates') instead of repeating 'causes' and 'makes' five times."
+            ],
+            "microCheck": {
+              "prompt": "Which Body 2 remedy directly mirrors the root cause 'car-dependent commutes leaving workers too exhausted to cook nutritious meals' at Band 8.0?",
+              "awkwardBand6Sentence": "Governments should tell people to exercise more and eat vegetables because healthy habits are very important for life.",
+              "naturalBand8Sentence": "To reclaim lost evening hours and curb reliance on ultra-processed takeaways, city authorities should expand rapid public transit alongside zoning incentives that bring affordable fresh-produce markets directly into residential commuter hubs.",
+              "why": "Specifies exact actors ('city authorities'), concrete infrastructural tools ('rapid public transit', 'zoning incentives'), and maps directly onto the commuting/diet root cause."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "problem_causes_solutions",
+            "prompt": "In many rapidly growing metropolitan cities, rising rates of chronic sleep deprivation and metabolic health disorders are increasingly linked to round-the-clock work schedules and modern urban lifestyles. What are the primary causes of this trend, and what practical policy measures can address it effectively?",
+            "copiedPromptPhrasesToDiscount": [
+              "rising rates of chronic sleep deprivation and metabolic health disorders",
+              "round-the-clock work schedules and modern urban lifestyles",
+              "what practical policy measures can address it effectively"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "All in all"
+            ],
+            "ideaSupportHints": [
+              "Cause 1 (Always-on digital labor): late-night emails, rotating shift rosters, and smartphone notifications delay melatonin release and compress restorative sleep below physiological thresholds.",
+              "Cause 2 (Commuter time-poverty & food environment): congested, car-dependent urban sprawl consumes two hours daily, pushing exhausted residents toward sedentary evenings and calorie-dense convenience meals.",
+              "Matched Policy Remedies: enforceable statutory right-to-disconnect labor standards paired with municipal transit investment and neighborhood fresh-food / walkable green-corridor zoning."
+            ],
+            "band8ModelEssay": "Across expanding global metropolises, escalating chronic fatigue and diet-related illnesses have emerged as defining public-health challenges. Rather than stemming merely from weak individual willpower, these conditions are driven chiefly by always-on workplace expectations and time-consuming commuter geography—structural pressures that require coordinated labor regulations and healthier urban design.\n\nTwo interlocking environmental shifts explain why urban populations struggle to maintain restorative biological rhythms. The first driver is the erosion of clear boundaries between employment and personal rest. Because digital messaging platforms and global service schedules normalize late-evening inquiries, employees routinely remain mentally alert long past dusk; prolonged screen exposure suppresses natural sleep hormones, which in turn impairs glucose regulation and elevates long-term cardiovascular risk. Compounding this strain is sprawling, car-dependent urban design. When congested commutes devour two or more hours each day, fatigued households naturally abandon home cooking and evening exercise in favor of sedentary recovery and sodium-heavy convenience takeaways.\n\nReversing these health losses demands targeted institutional remedies aligned directly with both root drivers. To restore nightly circadian recovery, national labor ministries should enact enforceable right-to-disconnect statutes prohibiting non-emergency managerial contact outside contracted shifts, while mandating minimum rest intervals between rotating schedules in logistics and healthcare. Simultaneously, municipal planners can tackle commuter time-poverty by expanding reliable rapid transit lines, protecting illuminated pedestrian corridors, and offering property-tax incentives that place affordable fresh-produce grocers near major residential stations rather than clustering convenience outlets alone. Where such civic investments shorten daily travel and make nutritious staples effortless to obtain, healthier evening routines become the default choice rather than an uphill struggle.\n\nIn conclusion, urban sleep deficits and metabolic illnesses are largely predictable consequences of boundaryless work norms and exhausting city layouts. Enforcing clear after-hours labor protections alongside transit-oriented neighborhood planning offers a practical, durable path toward longer community health.",
+            "rubricFocusNotes": {
+              "TR": "Unpack two structural root causes with clear physiological/economic chains in Body 1 and pair them 1-to-1 with concrete, actor-specific policy measures in Body 2.",
+              "CC": "Mirror the exact order of causes in your remedies ('To restore nightly circadian recovery...', 'Simultaneously, municipal planners can tackle commuter time-poverty...') without mechanical starters.",
+              "LR": "Use authentic medical and civic collocations ('restorative biological rhythms', 'glucose regulation', 'time-poverty', 'right-to-disconnect statutes', 'transit-oriented neighborhood planning').",
+              "GRA": "Combine causal subordination ('Because digital messaging platforms...', 'When congested commutes devour...'), participial modifiers ('prohibiting non-emergency managerial contact'), and concise emphasis clauses."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Cause-to-Policy Mirror Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l4-r1",
+                "prompt": "Why does unpacking TWO deep root causes outperform listing FIVE quick causes in an IELTS Causes & Solutions essay?",
+                "expectedKeyPoints": [
+                  "Band 7.5+ TR rewards extended causal mechanisms ('how' and 'why'), not undeveloped laundry lists",
+                  "Two deep causes allow clear 1-to-1 alignment with two specific solutions"
+                ],
+                "options": [
+                  "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+                  "Because IELTS prohibits mentioning more than two nouns in any body paragraph",
+                  "Because five causes would automatically violate the 250-word ceiling"
+                ],
+                "answer": "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+                "explanation": "Examiners explicitly cap undeveloped laundry lists at Band 6.0; depth and logical chain development unlock Band 7.5–8.0."
+              },
+              {
+                "id": "m4-l4-r2",
+                "prompt": "What transforms a weak Band 6.0 solution ('governments should raise awareness') into a Band 8.0 policy remedy?",
+                "expectedKeyPoints": [
+                  "Specify the concrete actor (ministry/municipality), policy lever (statute, transit investment, tax incentive), and direct link to a stated cause",
+                  "Show how the lever changes real-world behavior"
+                ],
+                "options": [
+                  "Adding 'Firstly' and 'Moreover' at the beginning of the sentence",
+                  "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+                  "Repeating the essay prompt inside the solution paragraph"
+                ],
+                "answer": "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+                "explanation": "Specific institutional mechanisms demonstrate mature policy reasoning and elevate both TR and LR."
+              },
+              {
+                "id": "m4-l4-r3",
+                "prompt": "Which structural check verifies strong paragraph-to-paragraph cohesion in a Causes & Solutions essay?",
+                "expectedKeyPoints": [
+                  "Each solution in Body 2 explicitly references and resolves a matching cause from Body 1",
+                  "Avoids disconnected or mismatched remedies"
+                ],
+                "options": [
+                  "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+                  "Ensure Body 2 introduces completely new unrelated problems to broaden the topic",
+                  "Put all solutions into one short sentence inside the conclusion"
+                ],
+                "answer": "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+                "explanation": "1-to-1 mirroring locks Task Response and Coherence & Cohesion together seamlessly."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_undeveloped_cause_list",
+              "task2_vague_awareness_solution",
+              "task2_mismatched_cause_remedy"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l5",
@@ -4825,8 +6440,177 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask2Genres": [
           "advantages_outweigh_disadvantages"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Advantages Outweigh Disadvantages (40m · 250+ Net Words)",
+            "timeBudgetLabel": "40m full window (5m set weighing criterion + 30m draft + 5m audit verdict)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+            "targetCriteria": [
+              "TR",
+              "CC",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Writing one neutral list of two pros in Body 1 and one neutral list of two cons in Body 2 without EVER applying an explicit weighing criterion ('why X outweighs Y') leaves the word 'outweigh' unanswered and caps Task Response at Band 6.0.",
+            "band75TargetShift": "Declare an explicit comparative verdict in Sentence 2 grounded in a clear criterion (such as permanence vs. short-term revenue), treat the lighter side concisely in Body 1 while flagging its narrow scope, and prove decisively in Body 2 why the heavier side's long-term consequences tip the scale.",
+            "postU24ScopeNote": "Builds on trade-off evaluation and comparative reasoning from Core Units 1–24 and shifts directly into Band 8.0 IELTS Value-Weighting mastery. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u13",
+                "coreLessonId": "u13-l2",
+                "prerequisiteSkillLabel": "Weighing competing benefits and drawbacks explicitly"
+              },
+              {
+                "coreUnitId": "u18",
+                "coreLessonId": "u18-l5",
+                "prerequisiteSkillLabel": "Addressing trade-offs and risks while justifying a clear verdict"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Balance Scale With a Clear Measurement Standard vs. Two Unweighed Shopping Bags",
+            "everydayMentalModel": "Suppose an examiner asks whether the advantages of budget mass tourism to fragile historic towns outweigh the disadvantages. Simply dropping two benefits into Bag A and two drawbacks into Bag B without placing them on a weighing scale never answers 'outweigh.' A Band 8.0 analyst states the exact standard of weight—for instance, irreversible housing displacement and ecological wear versus seasonal, leaky tourist revenue—so the scale visibly tips toward one decisive, justified verdict.",
+            "urduMentalModel": "'Do the advantages outweigh the disadvantages?' مضمون صرف فوائد اور نقصانات کی دو برابر فہرستیں لکھنے کا نام نہیں۔ لفظ 'outweigh' آپ سے واضح تقابلی فیصلہ مانگتا ہے۔ تعارف میں دوٹوک بتائیں کہ کون سا پلڑا بھاری ہے اور کس معیار (مثلاً طویل مدتی اثرات بمقابلہ عارضی منافع) کی بنیاد پر؛ کمزور پہلو پہلے پیراگراف میں اعتراف کے ساتھ بیان کریں اور بھاری پہلو کو دوسرے پیراگراف میں فیصلہ کن دلائل سے ثابت کریں۔",
+            "oneLineTakeaway": "Answer 'outweigh' explicitly with a clear comparative criterion (duration, permanence, or distribution of impact), never leave two unweighed lists."
+          },
+          "coreConcept": {
+            "principleTitle": "Asymmetric Weighing Criteria, Value Comparison Syntax & Irreversibility Framing",
+            "explanation": "Notice the critical verb in every 'Do the advantages outweigh the disadvantages?' prompt: OUTWEIGH demands a value judgment comparing relative significance, NOT merely counting items (having three tiny pros does not outweigh one irreversible catastrophe). Structure a Band 8.0 Outweigh essay cleanly: (1) Introduction paraphrases the phenomenon and commits immediately to which side outweighs the other plus the weighing yardstick ('Although low-cost tourism injects welcome seasonal income, I argue that its structural drawbacks decisively outweigh these gains because housing displacement and ecosystem degradation prove far harder to reverse'); (2) Body Paragraph 1 acknowledges the lighter side's real merit honestly, then exposes why those gains remain fragile or narrowly captured ('revenue leakage'); (3) Body Paragraph 2 establishes the heavier side's deeper, systemic, long-term weight using explicit comparative markers ('far more consequential', 'dwarfs these seasonal gains', 'irreversibly erodes'); and (4) Conclusion synthesizes the net trade-off cleanly without hedging back to 50/50.",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Unweighed Pros/Cons Lists)",
+              "excerpt": "On one hand, cheap flights bring money to local shops and create jobs for guides. On the other hand, tourists create trash and make rents expensive. Overall, tourism has both advantages and disadvantages for historic cities.",
+              "weaknessSummary": "Lists surface-level pros and cons equally without ever arguing why one side outweighs the other, leaving the core prompt question unanswered (TR <= 6.0)."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Explicit Weighing Yardstick & Comparative Verdict)",
+              "excerpt": "While budget travel undoubtedly generates rapid seasonal turnover for local hospitality venues, these short-term inflows are ultimately outweighed by permanent housing inflation and irreversible wear on fragile civic infrastructure.",
+              "strengthSummary": "Applies an explicit comparative standard (short-term seasonal turnover vs. permanent displacement and irreversible wear), directly answering 'outweigh' with Band 8.0 clarity."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TR",
+                "note": "Make the comparative judgment unmistakable in your introduction, body pivot, and conclusion—listing pros and cons neutrally cannot clear Band 6.5 on an Outweigh prompt."
+              },
+              {
+                "criterion": "CC",
+                "note": "Place the lighter side in Body 1 and transition via an explicit weighing bridge ('Yet these seasonal commercial gains pale beside the enduring structural costs...') into Body 2."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Leverage comparative subordination ('While seasonal cash flow fluctuates...', 'far more enduring than...', 'whereas long-term residents face...') to signal relative weight grammatically."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Choose a crisp weighing yardstick during planning—such as short-term vs. long-term permanence, narrow corporate capture vs. broad community cost, or reversible vs. irreversible harm.",
+              "State your explicit Outweigh verdict in Sentence 2 of the introduction (never say 'there are both pros and cons').",
+              "Build Body 1 around the lighter side plus its boundary/limitation, then let Body 2 tip the scale decisively using comparative weighting language.",
+              "Verify your conclusion reaffirms the exact same outweighing verdict without introducing brand-new arguments."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence actively weighs advantages against disadvantages rather than merely listing a drawback?",
+              "awkwardBand6Sentence": "Secondly, another disadvantage of mass tourism is that historic streets become crowded and apartment prices increase for local families.",
+              "naturalBand8Sentence": "Far more consequential than seasonal restaurant revenues is the permanent conversion of residential housing into short-stay rentals, which hollows out working neighborhoods long after peak travel months pass.",
+              "why": "Explicitly compares the weight of permanent neighborhood hollowing against seasonal restaurant revenues, directly fulfilling the 'outweigh' task."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "advantages_outweigh_disadvantages",
+            "prompt": "The expansion of budget airlines and short-stay booking platforms has brought large numbers of international visitors to small historic and ecologically fragile towns. Do the advantages of this development outweigh the disadvantages?",
+            "copiedPromptPhrasesToDiscount": [
+              "expansion of budget airlines and short-stay booking platforms",
+              "large numbers of international visitors to small historic",
+              "advantages of this development outweigh the disadvantages"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "Every coin has two sides"
+            ],
+            "ideaSupportHints": [
+              "Lighter side (benefits + boundary): low-fare access stimulates family guesthouses, artisan crafts, and heritage conservation ticket fees—yet much revenue leaks to external booking platforms and concentrates into peak months.",
+              "Heavier side 1 (permanent housing displacement): investors converting residential flats into holiday lets inflate rents beyond local wages, driving teachers, nurses, and young families out of historic centers.",
+              "Heavier side 2 (irreversible ecological & physical strain): fragile stonework, coastal aquifers, and municipal waste systems built for modest populations degrade rapidly under unchecked visitor surges."
+            ],
+            "band8ModelEssay": "Affordable aviation and digital accommodation apps have opened once-remote heritage towns and delicate natural landscapes to unprecedented global footfall. Although this accessibility delivers visible commercial opportunities for local hospitality providers, I contend that its enduring social and environmental disadvantages decisively outweigh those narrower economic gains unless visitor volumes are strictly capped.\n\nProponents rightly point out that affordable travel can revitalize sluggish regional economies. Small family cafés, traditional craft workshops, and independent guides benefit from steady foreign spending, while entrance receipts sometimes subsidize architectural restoration that cash-strapped municipalities could not finance independently. Even so, the breadth of these advantages is often overstated. Because major booking intermediaries and international carriers capture a sizable share of trip spending—and because visitor arrivals cluster sharply into brief peak seasons—much local employment remains precarious and low-paid rather than generating durable community wealth.\n\nFar heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems. When landlords discover that weekly holiday lets yield triple the return of long-term leases, residential districts rapidly empty of teachers, clinic workers, and young families, hollowing out authentic civic life in favor of souvenir corridors. Equally severe is the physical toll on fragile environments: ancient masonry, coastal freshwater reserves, and municipal sanitation grids engineered for modest local populations deteriorate rapidly under relentless tourist surges—damage that seasonal tax receipts rarely suffice to reverse. Compared with volatile seasonal cash flow, losing affordable housing and ecological integrity represents a far deeper, less reversible trade-off.\n\nIn conclusion, while budget international travel offers tangible short-term revenue for select local businesses, those uneven benefits are clearly outweighed by permanent residential displacement and environmental degradation. Without firm visitor quotas and short-stay rental limits, fragile heritage destinations risk sacrificing their own livability.",
+            "rubricFocusNotes": {
+              "TR": "Commit explicitly to whether advantages or disadvantages outweigh, justify the verdict via a clear weighing yardstick (reversible seasonal cash vs. irreversible displacement/wear), and sustain it throughout.",
+              "CC": "Place the lighter side (with its built-in limitation) in Body 1, then pivot via comparative weighting ('Far heavier and more permanent...') into Body 2.",
+              "LR": "Use precise tourism and urban-impact collocations ('unprecedented global footfall', 'revenue capture', 'holiday lets', 'civic livability', 'municipal sanitation grids').",
+              "GRA": "Leverage comparative inversions ('Far heavier and more permanent are the structural costs...'), concessive clauses ('Although...'), and causal chains cleanly."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Comparative Weighting Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l5-r1",
+                "prompt": "Why does writing two neutral pros in Body 1 and two neutral cons in Body 2 cap Task Response at Band 6.0 on an 'Advantages Outweigh Disadvantages' prompt?",
+                "expectedKeyPoints": [
+                  "Listing both sides neutrally fails to answer the comparative verb 'outweigh'",
+                  "Band 7.0+ requires an explicit weighing judgment supported by a clear standard"
+                ],
+                "options": [
+                  "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+                  "Because you are only allowed to discuss advantages and must ignore disadvantages completely",
+                  "Because Body 1 must always be twice as long as Body 2"
+                ],
+                "answer": "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+                "explanation": "'Outweigh' requires explicit comparative weighting (e.g., permanence, scale, or irreversibility), not neutral listing."
+              },
+              {
+                "id": "m4-l5-r2",
+                "prompt": "Which weighing yardstick makes a Band 8.0 Outweigh argument especially persuasive?",
+                "expectedKeyPoints": [
+                  "Comparing short-term/narrow gains against permanent/irreversible community-wide costs",
+                  "Provides objective criteria for why the scale tips"
+                ],
+                "options": [
+                  "Simply claiming 'There are three pros and only two cons, so pros win'",
+                  "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+                  "Ending with 'Every coin has two sides so both are equal'"
+                ],
+                "answer": "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+                "explanation": "Evaluating relative permanence, scope, and reversibility demonstrates Band 8.0 critical sophistication."
+              },
+              {
+                "id": "m4-l5-r3",
+                "prompt": "Which sentence structure provides the cleanest transition from Body 1 (the lighter side) to Body 2 (the heavier side)?",
+                "expectedKeyPoints": [
+                  "Comparative bridge explicitly contrasting Body 1's weight against Body 2's deeper cost",
+                  "Example: 'Far heavier and more permanent are the structural costs...'"
+                ],
+                "options": [
+                  "'Secondly, here are some disadvantages too.'",
+                  "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+                  "'In a nutshell, I will now list the opposite side.'"
+                ],
+                "answer": "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+                "explanation": "A comparative inverted transition links paragraphs cohesively while reinforcing both GRA and TR."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_unweighed_pros_cons_list",
+              "task2_missing_outweigh_criterion",
+              "task2_fence_sitting_conclusion"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l6",
@@ -4865,8 +6649,177 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "writingTask2Genres": [
           "two_part_direct_question"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Two-Part Direct Question Essay (40m · 250+ Net Words)",
+            "timeBudgetLabel": "40m full window (5m map 50/50 split + 30m draft + 5m audit both sub-answers)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+            "targetCriteria": [
+              "TR",
+              "CC",
+              "LR"
+            ],
+            "band6CeilingTrap": "Spending 180 words on Question 1 (why younger audiences rarely visit museums) and cramming Question 2 (whether public taxes should fund free admission) into two rushed sentences at the end triggers the classic Band 6.0 'unevenly addressed prompt' Task Response cap.",
+            "band75TargetShift": "Preview concise direct answers to BOTH questions in your introduction thesis, allocate strictly 50% of your body space (~95–105 words) to Question 1 in Body 1 and 50% (~95–105 words) to Question 2 in Body 2, and unify both answers smoothly in the conclusion.",
+            "postU24ScopeNote": "Builds on multi-part synthesis and public-value argumentation from Core Units 1–24 and targets Band 8.0 dual-question balance. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u20",
+                "coreLessonId": "u20-l4",
+                "prerequisiteSkillLabel": "Structuring multi-part synthesis essays so no sub-question is under-developed"
+              },
+              {
+                "coreUnitId": "u4",
+                "coreLessonId": "u4-l4",
+                "prerequisiteSkillLabel": "Articulating public-value arguments for heritage and cultural stewardship"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Twin-Engine Aircraft That Needs Equal Thrust From Both Engines",
+            "everydayMentalModel": "A Two-Part Direct Question prompt is a twin-engine plane: Engine 1 answers an analytical 'Why?' question and Engine 2 answers a normative 'Should governments...?' question. If Engine 1 runs at full power for three-quarters of the essay while Engine 2 sputters for two sentences before landing, the aircraft veers off course and stalls at Band 6.0. Giving each sub-question its own full, balanced body paragraph keeps your essay flying straight into Band 8.0.",
+            "urduMentalModel": "دو حصوں والے براہِ راست سوال (Two-Part Direct Question) میں اکثر طلبہ پہلے سوال پر بہت طویل پیراگراف لکھ دیتے ہیں اور دوسرے سوال کو آخر میں دو مختصر جملوں میں نمٹا دیتے ہیں، جس سے Task Response بینڈ 6.0 پر رک جاتا ہے۔ تعارف ہی میں دونوں سوالوں کے واضح اور مختصر جواب دیں، پھر Body 1 مکمل طور پر پہلے سوال اور Body 2 مکمل طور پر دوسرے سوال کے لیے برابر (50/50) مختص کریں۔",
+            "oneLineTakeaway": "Answer BOTH sub-questions explicitly in your thesis, split Body 1 and Body 2 strictly 50/50 (one sub-question per paragraph), and synthesize both conclusions together."
+          },
+          "coreConcept": {
+            "principleTitle": "50/50 Structural Symmetry, Dual-Thesis Framing & Cross-Question Linkage",
+            "explanation": "Two-Part Direct Question prompts combine two distinct cognitive demands—often an explanatory diagnosis ('Why are traditional museums and concert halls struggling to draw younger visitors?') paired with a policy verdict ('Should municipal tax revenues subsidize free admission for everyone?'). Examiners grade whether BOTH parts receive full, clear, well-supported answers. Follow the Twin-Pillar Blueprint: (1) Introduction: Sentence 1 paraphrases the cultural trend without copying prompt strings; Sentence 2 answers BOTH Question 1 (stating the core reasons for low youth attendance) AND Question 2 (declaring your explicit stance on tax-funded free entry); (2) Body Paragraph 1 (~100 words): develops Question 1 cleanly with two concrete explanatory mechanisms (static display formats competing against interactive digital leisure + steep ticket pricing and rigid daytime hours); (3) Body Paragraph 2 (~100 words): pivots smoothly from those exact barriers into Question 2, defending a targeted public-funding verdict (free permanent-collection entry funded through civic budgets, paired with paid special exhibitions and interactive curation); and (4) Conclusion: ties both answers into one unified final statement.",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Thesis Answers Only Q1 + Rushed Q2)",
+              "excerpt": "Young people do not visit museums because smartphones are more fun and tickets cost money. In my essay I will explain why this happens. ... Finally, I also think governments should make museums free because culture is good for society.",
+              "weaknessSummary": "Omits an explicit answer to Question 2 in the introduction and compresses the entire public-funding debate into a single undeveloped closing remark (TR capped at Band 6.0)."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Dual-Answer Thesis Previewing Both Sub-Prompts)",
+              "excerpt": "Declining youth attendance largely stems from passive exhibition design and restrictive pricing; nevertheless, while municipal budgets should guarantee free access to permanent galleries, subsidies must be paired with modernized curation rather than replacing commercial revenue entirely.",
+              "strengthSummary": "Answers BOTH Question 1 and Question 2 concisely in one crisp thesis sentence, telegraphing the exact 50/50 architecture of Body 1 and Body 2."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TR",
+                "note": "Check your two body paragraphs at minute 35: if Body 1 is 135 words and Body 2 is 55 words, rebalance immediately so both sub-prompts receive comparable analytical depth."
+              },
+              {
+                "criterion": "CC",
+                "note": "Bridge Body 1 into Body 2 logically ('Because affordability accounts for only half of this disengagement, public funding alone...') so the two sub-answers feel like one unified essay rather than two unrelated mini-answers."
+              },
+              {
+                "criterion": "LR",
+                "note": "Use refined cultural-policy vocabulary ('passive curation', 'participatory exhibits', 'civic stewardship', 'permanent collections', 'equitable cultural access')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Underline Question 1 and Question 2 separately during planning and write a 1-line direct answer to EACH before drafting Sentence 1.",
+              "Confirm your introduction thesis explicitly answers BOTH questions—never leave Question 2 unmentioned until Body 2.",
+              "Budget roughly 95–105 words for Body 1 (Question 1 exclusively) and 95–105 words for Body 2 (Question 2 exclusively) so neither prompt half is starved.",
+              "Link Body 2 directly back to Body 1's findings in your opening topic sentence so the whole essay reads as a single coherent argument."
+            ],
+            "microCheck": {
+              "prompt": "What is the cleanest way to structure an IELTS Two-Part Direct Question essay asking (1) why youth visit museums less and (2) whether city taxes should fund free entry?",
+              "awkwardBand6Sentence": "Write two body paragraphs about why youth dislike museums, then answer whether taxes should pay for tickets inside the conclusion.",
+              "naturalBand8Sentence": "Answer both sub-questions upfront in the thesis, dedicate Body 1 fully to the causes of declining youth attendance, dedicate Body 2 equally to your public-funding verdict, and unify both in the conclusion.",
+              "why": "Equal 50/50 body allocation and upfront dual-thesis framing satisfy Band 8.0 Task Response across every prompt component."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "two_part_direct_question",
+            "prompt": "In many cities, traditional public museums and performing arts centers struggle to attract younger audiences. Why is this happening, and should local governments use public tax revenues to subsidize free admission for all residents?",
+            "copiedPromptPhrasesToDiscount": [
+              "traditional public museums and performing arts centers struggle to attract",
+              "local governments use public tax revenues to subsidize free admission",
+              "subsidize free admission for all residents"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "Last but not least"
+            ],
+            "ideaSupportHints": [
+              "Q1 Cause 1 (Curatorial & scheduling mismatch): static glass-case displays and strict weekday closing times struggle to compete with on-demand interactive media and evening social venues.",
+              "Q1 Cause 2 (Financial barrier): rising ticket prices deter students and early-career earners from experimenting with unfamiliar art forms or classical performances.",
+              "Q2 Qualified Funding Verdict: municipal budgets should fund free permanent-collection entry and youth passes as civic education, while recovering costs through paid touring blockbusters, private endowments, and evening cultural events."
+            ],
+            "band8ModelEssay": "Historic galleries and live performance venues across numerous urban centers are witnessing steadily shrinking turnout among adolescents and young adults. This disengagement stems primarily from static presentation formats and restrictive admission fees; accordingly, while city budgets should finance free entry to core permanent collections, public support is most defensible when combined with interactive curation and revenue-generating touring shows.\n\nTwo practical barriers explain why younger generations frequently bypass established cultural institutions. The most prominent obstacle is experiential mismatch. Raised on participatory digital media and social evening entertainment, students often perceive silent, glass-cased galleries with rigid daytime hours as distant and uninviting rather than relevant to contemporary civic debates. Compounding this format gap is straightforward price sensitivity. When single theatre tickets or major exhibition passes rival a week of student transport expenses, young residents with modest discretionary incomes are reluctant to gamble on unfamiliar historical or artistic genres, gradually severing the habit of regular cultural attendance.\n\nBecause cost accounts for a substantial portion of that barrier, using municipal taxation to guarantee free general admission represents a sound investment in shared civic stewardship. Just as public libraries and neighborhood parks preserve democratic access to knowledge regardless of household wealth, open permanent galleries allow school cohorts and lower-income families to encounter regional heritage without financial friction. At the same time, blanket subsidies need not burden local taxpayers excessively if cultural boards adopt tiered financing—charging commercial rates for headline touring exhibitions, evening concerts, and venue rentals while channeling those surpluses into hands-on youth workshops and digital storytelling.\n\nIn conclusion, outdated exhibition formats and steep ticket prices together explain declining youth participation in traditional arts venues. Sustaining free baseline admission through municipal funding—paired with dynamic programming and selective commercial fees—best preserves vibrant cultural institutions for future cohorts.",
+            "rubricFocusNotes": {
+              "TR": "Address BOTH direct questions with equal ~100-word analytical depth, previewing both answers in the introduction and unifying them cleanly in the conclusion.",
+              "CC": "Connect Question 1 seamlessly into Question 2 ('Because cost accounts for a substantial portion of that barrier...') with zero mechanical linkers.",
+              "LR": "Deploy nuanced cultural and fiscal collocations ('experiential mismatch', 'discretionary incomes', 'civic stewardship', 'tiered financing', 'financial friction').",
+              "GRA": "Combine participial openers ('Raised on participatory digital media...', 'Compounding this format gap...'), conditional clauses ('if cultural boards adopt...'), and balanced parallel phrases."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Dual-Question Balance Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l6-r1",
+                "prompt": "What is the most frequent Task Response mistake candidates make on an IELTS Two-Part Direct Question essay?",
+                "expectedKeyPoints": [
+                  "Over-developing Question 1 while rushing or neglecting Question 2",
+                  "Uneven prompt coverage caps TR around Band 6.0"
+                ],
+                "options": [
+                  "Dedicating Body 1 equally to Question 1 and Body 2 equally to Question 2",
+                  "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+                  "Stating answers to both sub-questions inside the introduction thesis"
+                ],
+                "answer": "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+                "explanation": "Both sub-questions carry equal weight; starving Question 2 caps Task Response immediately."
+              },
+              {
+                "id": "m4-l6-r2",
+                "prompt": "How should the opening topic sentence of Body Paragraph 2 enhance Cohesion & Coherence on a Two-Part Direct Question essay?",
+                "expectedKeyPoints": [
+                  "Bridge explicitly from Body 1's explanation into Body 2's policy/opinion answer",
+                  "Creates one unified narrative instead of two disconnected mini-essays"
+                ],
+                "options": [
+                  "Start cold with 'Now I will answer the second question of the essay prompt'",
+                  "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+                  "Repeat the exact wording of the prompt question verbatim"
+                ],
+                "answer": "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+                "explanation": "A conceptual bridge binds both sub-prompts into one cohesive Band 8.0 essay."
+              },
+              {
+                "id": "m4-l6-r3",
+                "prompt": "What must your Introduction thesis contain on a Two-Part Direct Question prompt?",
+                "expectedKeyPoints": [
+                  "Clear, concise direct answers to BOTH Question 1 and Question 2",
+                  "Zero hollow announcement sentences"
+                ],
+                "options": [
+                  "Only a paraphrase of the topic with no stance until Body 2",
+                  "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+                  "A rhetorical question copied straight from the prompt"
+                ],
+                "answer": "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+                "explanation": "Previewing both answers establishes immediate Task Response clarity from the opening paragraph."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_uneven_dual_prompt_coverage",
+              "task2_incomplete_dual_thesis",
+              "task2_disconnected_two_part_body"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l7",
@@ -4905,8 +6858,172 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "discussion_both_views",
           "problem_causes_solutions"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Cohesion, Nominalization & Lexical Chains (40m · 250+ Words)",
+            "timeBudgetLabel": "40m full window (5m map lexical chains + 28m draft + 7m de-mechanize linkers)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Targeting Band 8.0 CC & LR)",
+            "targetCriteria": [
+              "CC",
+              "LR"
+            ],
+            "band6CeilingTrap": "Bolting formulaic signpost words onto the front of every sentence ('Firstly, ... Moreover, ... Furthermore, ... In a nutshell, ...') creates 'mechanical cohesion'—the exact descriptor phrase examiners cite when capping Coherence & Cohesion (CC) at Band 6.0.",
+            "band75TargetShift": "Delete repetitive front-loaded linkers and connect sentences seamlessly through Shell-Noun Referencing ('this behavioral profiling', 'such commercial asymmetry'), Academic Nominalization (turning wordy clauses into crisp noun subjects), and domain-wide Lexical Chains.",
+            "postU24ScopeNote": "Upgrades your Core Unit 1–24 clause-linking and nominalization mechanics into Band 8.0 IELTS Writing CC and LR fluency. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u3",
+                "coreLessonId": "u3-l2",
+                "prerequisiteSkillLabel": "Upgrading mechanical transition words into natural clause-level cohesion"
+              },
+              {
+                "coreUnitId": "u17",
+                "coreLessonId": "u17-l4",
+                "prerequisiteSkillLabel": "Replacing repetitive verbs with concise academic noun phrases"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Invisible Dovetail Carpentry vs. Loud Plastic Traffic Cones",
+            "everydayMentalModel": "When a beginner writer links ideas with 'Firstly, ... Secondly, ... Moreover, ... Furthermore, ... All in all,' it feels like placing bright orange plastic traffic cones between every single sentence—loud, repetitive, and clunky. A Band 8.0 writer works like a master carpenter using invisible dovetail joints: the end of Sentence 1 locks straight into the opening noun phrase of Sentence 2 ('platforms harvest teen browsing history' -> 'This continuous behavioral profiling allows advertisers...'), so ideas glide forward without a single mechanical starter.",
+            "urduMentalModel": "ہر جملے کے شروع میں 'Firstly, Secondly, Moreover, Furthermore, In a nutshell' لگانا مشینی ربط (mechanical cohesion) کہلاتا ہے جو Coherence & Cohesion کو بینڈ 6.0 پر روک دیتا ہے۔ بینڈ 8.0 کے لیے پچھلے جملے کے تصور کو اگلے جملے کے آغاز میں ایک جامع اسمی ترکیب (مثلاً This behavioral targeting یا Addressing such asymmetry) کے ذریعے جوڑیں—اس طرح تحریر فطری، علمی اور نہایت رواں ہو جاتی ہے۔",
+            "oneLineTakeaway": "Replace front-loaded 'Firstly / Moreover / Furthermore' signposts with shell-noun callbacks ('this commercial asymmetry'), academic nominalization, and natural lexical chains."
+          },
+          "coreConcept": {
+            "principleTitle": "Shell-Noun Referencing, Academic Nominalization & Zero-Cliché Lexical Chaining",
+            "explanation": "In the official IELTS Band 8.0 Coherence & Cohesion rubric, cohesion is managed 'so that it attracts no attention.' Three techniques deliver invisible Band 8.0 flow: (1) Shell-Noun Referencing (This/Such + Abstract Summary Noun): encapsulate the entire previous sentence in a 2-to-3-word academic noun phrase ('platforms log every scroll pause and search query' -> 'This granular data harvesting enables...'). (2) Academic Nominalization: compress wordy verb clauses ('when companies advertise impulsively to teenagers, teenagers lose trust') into dense, formal subjects ('Persistent algorithmic targeting erodes adolescent consumer trust'). (3) Lexical Chaining: avoid repeating one bare word ('advertising' ten times) by weaving accurate contextual equivalents across paragraphs ('commercial messaging', 'personalized promotions', 'behavioral profiling', 'sponsored endorsements', 'regulatory safeguards').",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Mechanical Linkers + Verb-Heavy Repetition)",
+              "excerpt": "Firstly, online companies advertise too much to teenagers on apps. Secondly, teenagers buy things they do not need. Moreover, they do not know when an ad is fake. Furthermore, governments should stop ads for kids. In a nutshell, advertising is bad.",
+              "weaknessSummary": "Front-loads five mechanical signposts ('Firstly, Secondly, Moreover, Furthermore, In a nutshell'), repeats 'teenagers' and 'ads' monotonously, and uses zero nominalized noun phrases or shell-noun callbacks."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Invisible Shell-Noun Flow + Nominalized Precision)",
+              "excerpt": "By tracking scroll pauses, peer likes, and late-night searches, commercial algorithms assemble detailed psychological profiles of adolescent users. Such behavioral targeting blurs the boundary between genuine peer recommendations and paid endorsements, leaving younger consumers especially vulnerable to impulse spending.",
+              "strengthSummary": "Zero mechanical starters; Sentence 2 locks smoothly onto Sentence 1 via the shell-noun phrase 'Such behavioral targeting', elevating both CC and LR to Band 8.0."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "CC",
+                "note": "Use 'This/Such + abstract noun' callbacks and clause-level bridges so every sentence visibly extends the previous idea without shouting 'Moreover' or 'Furthermore'."
+              },
+              {
+                "criterion": "LR",
+                "note": "Build authentic lexical chains ('algorithmic curation' -> 'behavioral profiling' -> 'sponsored endorsements' -> 'commercial persuasion') instead of awkward thesaurus swaps."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Audit every sentence opener during revision: if more than one sentence starts with 'Firstly / Secondly / Moreover / Furthermore / All in all', delete the starter and replace it with a shell-noun callback ('This imbalance...', 'Addressing that vulnerability...').",
+              "Convert at least three wordy 'when people do X' clauses into crisp nominalized subjects ('Unregulated data collection...', 'Mandatory algorithmic transparency...').",
+              "Check that your key topic noun does not repeat identically across consecutive sentences—rotate accurate domain collocations instead.",
+              "Confirm every pronoun ('it', 'they', 'this') points unambiguously to one crystal-clear noun phrase (prefer 'this incentive' over bare ambiguous 'this')."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence upgrades 'Moreover, companies hide paid posts inside videos, and this makes teens buy useless gadgets' to Band 8.0 Cohesion & Nominalization?",
+              "awkwardBand6Sentence": "Furthermore, companies also disguise advertisements as creator videos, and this causes teenagers to purchase unnecessary items.",
+              "naturalBand8Sentence": "Disguising sponsored placements as organic creator reviews further erodes commercial transparency, nudging impressionable adolescents toward impulsive purchases.",
+              "why": "Deletes the mechanical 'Furthermore' starter, uses a crisp gerund-nominal subject ('Disguising sponsored placements...'), and weaves an authentic lexical chain ('commercial transparency', 'impulsive purchases')."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "problem_causes_solutions",
+            "prompt": "Digital platforms increasingly use personalized algorithmic advertising to target adolescents with tailored product promotions, raising concerns about impulse spending and declining media trust. Why is this practice problematic, and what safeguards should regulators and educators introduce?",
+            "copiedPromptPhrasesToDiscount": [
+              "use personalized algorithmic advertising to target adolescents",
+              "concerns about impulse spending and declining media trust",
+              "what safeguards should regulators and educators introduce"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "All in all"
+            ],
+            "ideaSupportHints": [
+              "Problem 1 (Behavioral asymmetry & impulse triggers): continuous tracking of scroll pauses, mood cues, and peer networks lets platforms time scarcity prompts right when adolescent self-regulation is lowest.",
+              "Problem 2 (Erosion of epistemic trust): blending undisclosed sponsored endorsements into organic creator feeds makes young viewers cynical toward legitimate journalism and public-health information alike.",
+              "Matched Safeguards: statutory bans on profiling minors' personal behavioral data for commercial ad auctions, paired with hands-on media-literacy curricula teaching students to audit persuasive incentives."
+            ],
+            "band8ModelEssay": "Modern social-media ecosystems rely heavily on predictive software to deliver hyper-tailored commercial promotions directly into teenage feeds. Because this automated persuasion exploits developmental vulnerabilities while blurring authentic content with paid influence, curbing its harms requires strict statutory limits on youth data profiling alongside practical classroom media literacy.\n\nThe core danger of hyper-targeted promotion lies in the stark asymmetry between corporate prediction engines and adolescent judgment. By logging micro-signals such as pause duration, late-evening browsing patterns, and peer interactions, commercial platforms infer moments of insecurity or fatigue and trigger scarcity-driven purchase prompts precisely when impulse control is weakest. Compounding this behavioral exploitation is the steady erosion of public credibility across digital media. When paid product placements are woven seamlessly into entertaining creator clips without unmistakable disclosure, young audiences struggle to distinguish independent commentary from covert marketing—an ambiguity that fosters unhealthy spending habits and broad cynicism toward credible civic reporting.\n\nCountering these interlocking risks calls for structural accountability rather than placing the entire burden on busy parents. On the regulatory front, national communications authorities should prohibit platforms from harvesting minors' behavioral histories for commercial ad bidding, restricting youth-facing promotions strictly to non-personalized contextual placement while enforcing prominent, standardized sponsorship labels. Complementing these legal guardrails, secondary schools should embed applied media-literacy workshops into core curricula. Rather than delivering abstract lectures, educators can guide students to dissect live recommendation feeds, inspect hidden affiliate incentives, and verify commercial claims independently—equipping future citizens with durable analytical skepticism.\n\nIn conclusion, algorithmic youth marketing magnifies impulse consumption and weakens trust in shared information spaces because opaque data profiling outpaces adolescent defenses. Pairing enforceable bans on minor-targeted behavioral tracking with hands-on digital literacy offers a proportionate and lasting safeguard.",
+            "rubricFocusNotes": {
+              "TR": "Develop both the behavioral/credibility problems and the paired regulatory + educational safeguards thoroughly without listing shallow points.",
+              "CC": "Demonstrate invisible Band 8.0 cohesion using shell-noun callbacks ('this automated persuasion', 'this behavioral exploitation', 'these interlocking risks', 'these legal guardrails') and zero mechanical linkers.",
+              "LR": "Maintain rich lexical chains ('hyper-tailored promotions', 'micro-signals', 'covert marketing', 'contextual placement', 'analytical skepticism') with zero awkward synonyms.",
+              "GRA": "Combine gerund/nominalized openings ('Compounding this...', 'Countering these...', 'Complementing these...'), relative clauses, and accurate dash emphasis cleanly."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Cohesion & Nominalization Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l7-r1",
+                "prompt": "What does 'Shell-Noun Referencing' look like when upgrading Coherence & Cohesion from Band 6.0 to Band 8.0?",
+                "expectedKeyPoints": [
+                  "Encapsulating the prior sentence in 'This/Such + abstract summary noun'",
+                  "Examples: 'this behavioral exploitation', 'such commercial asymmetry'"
+                ],
+                "options": [
+                  "Starting every sentence with 'Firstly', 'Secondly', 'Moreover', and 'Furthermore'",
+                  "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+                  "Using the bare pronoun 'This' without a noun at the start of every paragraph"
+                ],
+                "answer": "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+                "explanation": "Shell-noun referencing delivers seamless Band 8.0 cohesion that 'attracts no attention' while eliminating ambiguous bare pronouns."
+              },
+              {
+                "id": "m4-l7-r2",
+                "prompt": "How does Academic Nominalization improve both Lexical Resource and Grammatical Range in Task 2?",
+                "expectedKeyPoints": [
+                  "Compresses wordy verb clauses into concise academic noun phrases",
+                  "Enables sophisticated subject-verb structures ('Unregulated data profiling erodes...')"
+                ],
+                "options": [
+                  "By turning every noun into a casual phrasal verb",
+                  "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+                  "By increasing sentence word count through filler phrases"
+                ],
+                "answer": "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+                "explanation": "Nominalization packs analytical clarity into compact, authoritative academic register."
+              },
+              {
+                "id": "m4-l7-r3",
+                "prompt": "Why does overloading an essay with 3+ mechanical linkers ('Firstly', 'Moreover', 'Furthermore', 'In a nutshell') trigger a Band 6.0 CC ceiling?",
+                "expectedKeyPoints": [
+                  "Official IELTS descriptors classify repetitive front-loaded linkers as mechanical cohesion",
+                  "Band 7.5–8.0 relies on natural referencing and logical progression"
+                ],
+                "options": [
+                  "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+                  "Because linking ideas across paragraphs is prohibited in Task 2",
+                  "Because those words are spelled differently in British English"
+                ],
+                "answer": "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+                "explanation": "Replacing formulaic starters with conceptual callbacks immediately lifts Coherence & Cohesion."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_mechanical_linker_overuse",
+              "task2_ambiguous_bare_pronoun",
+              "task2_wordy_unnominalized_clause"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l8",
@@ -4946,11 +7063,180 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "opinion_agree_disagree",
           "advantages_outweigh_disadvantages"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Band 8.0 GRA & Error-Free Editing (40m · 250+ Words)",
+            "timeBudgetLabel": "40m full window (5m plan + 29m draft + 6m dedicated GRA splice/agreement audit)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Targeting Band 8.0 GRA Precision)",
+            "targetCriteria": [
+              "GRA",
+              "CC",
+              "TR"
+            ],
+            "band6CeilingTrap": "Writing either repetitive simple sentences with zero subordination OR tangled 45-word run-on sentences broken by comma splices ('Populations are aging rapidly, governments must raise pensions') keeps Grammatical Range & Accuracy stuck at Band 6.0.",
+            "band75TargetShift": "Weave a deliberate rhythm of controlled complex structures (concessive 'Although / Whereas', participle clauses 'Faced with shrinking tax bases,', hedged conditionals 'Provided that physically demanding trades receive exemptions,') alongside crisp simple emphasis sentences—and run a dedicated 5-minute punctuation, article, and subject-verb agreement audit.",
+            "postU24ScopeNote": "Consolidates your Core Units 1–24 conditional and complex-clause foundations into error-free Band 8.0 IELTS Writing GRA control. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l2",
+                "prerequisiteSkillLabel": "Combining hedged modals, conditionals, and subordinate clauses cleanly"
+              },
+              {
+                "coreUnitId": "u15",
+                "coreLessonId": "u15-l2",
+                "prerequisiteSkillLabel": "Controlling complex conditional clauses without punctuation splices"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "A Conductor Blending Violins, Percussion & Clean Silences vs. One Flat Drumbeat",
+            "everydayMentalModel": "Writing twenty identical 'Subject + Verb + Object' sentences sounds like banging one flat drumbeat—safe, yet stuck at Band 6.0. Conversely, mashing four clauses together with only commas creates musical noise (comma splices) that breaks accuracy. A Band 8.0 writer conducts sentence rhythm with intention: a layered concessive sentence to frame a nuance, a crisp participle clause to carry cause and effect, and occasionally a short ten-word sentence that lands the main point with crystal clarity.",
+            "urduMentalModel": "گرامر (GRA) میں بینڈ 8.0 صرف لمبے جملے لکھنے سے نہیں آتا بلکہ درست، متنوع اور غلطیوں سے پاک جملوں کے توازن سے ملتا ہے۔ دو مکمل جملوں کو صرف کوما سے جوڑنا (comma splice) ایک عام غلطی ہے جو نمبر کاٹتی ہے۔ اس کے بجائے concessive جملے (Although / Whereas)، شرطیہ جملے (Provided that / Were governments to...) اور مختصر واضح جملوں کا حسین امتزاج بنائیں، اور آخر میں 5 منٹ صرف گرامر اور اوقاف کی جانچ کے لیے رکھیں۔",
+            "oneLineTakeaway": "Blend controlled concessive, conditional, and participle clauses with crisp short sentences, and dedicate your final 5 minutes exclusively to eliminating comma splices and agreement slips."
+          },
+          "coreConcept": {
+            "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
+            "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the three highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (joining two independent clauses with a comma instead of a period, semicolon, or subordinator), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+            "band6Specimen": {
+              "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
+              "excerpt": "Life expectancy are rising in many countries, people live longer now. Governments have less pension money, they raise the retirement age. This is good for economy, however old construction workers cannot do heavy job.",
+              "weaknessSummary": "Contains three comma splices (including ', however'), subject-verb disagreement ('expectancy are'), missing articles ('for economy', 'heavy job'), and repetitive basic clause structure."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
+              "excerpt": "Confronted with lengthening lifespans and narrowing taxpayer bases, aging economies gain clear fiscal resilience from gradual increases in statutory retirement ages; however, were policymakers to apply uniform thresholds without flexible exemptions for physically strenuous trades, such reforms would deepen workplace inequity.",
+              "strengthSummary": "Combines participle framing, semicolon + conjunctive adverb punctuation, and an inverted conditional ('were policymakers to apply...') with zero grammatical or punctuation faults."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "GRA",
+                "note": "Aim for 100% clean punctuation around conjunctive adverbs (use '; however,' or '. However,'—NEVER ', however,' between two complete clauses) alongside varied subordinate structures."
+              },
+              {
+                "criterion": "CC",
+                "note": "Sentence variety strengthens paragraph flow when complex clauses unpack relationships and crisp shorter sentences highlight key takeaways."
+              },
+              {
+                "criterion": "TR",
+                "note": "Conditional and concessive grammar directly sharpens Task Response nuance by letting you express exact policy conditions ('provided that', 'unless')."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Never use bare ', however,' or ', therefore,' to join two full clauses—always place a semicolon or full stop before 'however' and 'therefore'.",
+              "Plan at least one concessive opener ('Although / Whereas'), one participle clause ('Confronted with / Paired with'), and one conditional ('Provided that / Were governments to...') naturally across your four paragraphs.",
+              "Keep average sentence length disciplined (around 16–24 words); split any sprawling 40-word sentence into two razor-sharp statements.",
+              "Reserve minutes 35–40 strictly to scan three checkpoints from bottom to top: (1) comma splices, (2) singular/plural verb agreement on long noun subjects, and (3) articles and countability."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence fixes the classic comma splice ('Pension budgets are strained, however raising retirement age abruptly hurts manual laborers') accurately at Band 8.0?",
+              "awkwardBand6Sentence": "Pension budgets are strained, however, raising the retirement age abruptly hurt manual laborers.",
+              "naturalBand8Sentence": "Although pension budgets face mounting demographic strain, raising statutory retirement ages abruptly without exemptions would disproportionately penalize manual laborers.",
+              "why": "Replaces the comma splice with a clean concessive subordinate clause ('Although...'), fixes subject-verb/modal control, and maintains natural Band 8.0 precision."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "advantages_outweigh_disadvantages",
+            "prompt": "Because people are living longer in many aging societies, several governments are raising the official retirement age and encouraging older adults to remain in the workforce. Do the advantages of extending working lives outweigh the disadvantages?",
+            "copiedPromptPhrasesToDiscount": [
+              "several governments are raising the official retirement age",
+              "encouraging older adults to remain in the workforce",
+              "advantages of extending working lives outweigh the disadvantages"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "Furthermore",
+              "In a nutshell",
+              "Every coin has two sides"
+            ],
+            "ideaSupportHints": [
+              "Major advantage 1 (Fiscal solvency & mentorship): longer careers expand income-tax contributions while keeping experienced nurses, engineers, and craft specialists available to mentor junior cohorts.",
+              "Major advantage 2 (Cognitive & social longevity): flexible part-time engagement preserves daily purpose, social networks, and financial independence across healthier later decades.",
+              "Key disadvantage & qualifying condition: uniform mandates harm workers in physically strenuous trades and risk slowing junior promotions—hence benefits outweigh drawbacks PROVIDED THAT governments introduce phased retirement, ergonomic retraining, and occupation-adjusted exemptions."
+            ],
+            "band8ModelEssay": "As medical advances steadily lengthen human lifespans across industrialized nations, public authorities increasingly debate lifting statutory pension thresholds so seasoned citizens can stay economically active. Although uniform mandates risk imposing genuine hardship on workers in physically exhausting occupations, I argue that the societal advantages of lengthened working lives outweigh the drawbacks—provided that reforms prioritize flexible, phased transitions rather than rigid compulsion.\n\nCritics raise valid equity concerns regarding abrupt statutory delays. Workers who have spent four decades in construction, manufacturing, or heavy logistics often experience cumulative musculoskeletal wear that makes full-time labor past sixty-five unsustainable; were governments to postpone pension access uniformly without occupation-specific exemptions, lower-income tradespeople would suffer disproportionately. Some economists also warn that senior staff lingering in top executive posts could temporarily narrow promotion pathways for younger graduates. Yet both obstacles stem from inflexible workforce design rather than from age itself.\n\nFar broader and more enduring are the fiscal and human benefits unlocked when societies enable healthier later-life employment. Confronted with shrinking cohorts of younger taxpayers, national pension and healthcare funds gain vital solvency when experienced professionals contribute even three or four additional years instead of drawing benefits prematurely. Equally valuable is institutional continuity: seasoned teachers, clinicians, and civil engineers possess tacit judgment that cannot be replicated overnight, and phased three-day schedules allow them to mentor incoming recruits rather than blocking advancement. Beyond macroeconomic balance sheets, purposeful part-time work sustains social connection, cognitive sharpness, and personal savings across decades of active longevity.\n\nIn conclusion, while blanket retirement delays without safeguards would unfairly penalize physically demanding careers, the long-term fiscal, institutional, and personal gains of extended working lives clearly prevail whenever paired with flexible hours, retraining grants, and early exemptions for arduous trades.",
+            "rubricFocusNotes": {
+              "TR": "State a clear conditional outweighing verdict upfront, weigh valid equity risks honestly in Body 1, and prove why broader fiscal, mentorship, and wellbeing gains prevail in Body 2.",
+              "CC": "Maintain effortless four-paragraph progression with comparative pivots ('Far broader and more enduring are...') and zero mechanical starters.",
+              "LR": "Use precise demographic and labor collocations ('statutory pension thresholds', 'musculoskeletal wear', 'vital solvency', 'tacit judgment', 'arduous trades').",
+              "GRA": "Showcase error-free syntactic range: inverted conditional ('were governments to postpone...'), participle opener ('Confronted with shrinking cohorts...'), semicolon + subordination, and crisp shorter emphasis sentences."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Band 8.0 GRA & Zero-Splice Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l8-r1",
+                "prompt": "Which punctuation around 'however' avoids a comma splice when joining two complete independent clauses?",
+                "expectedKeyPoints": [
+                  "Use a semicolon ('; however,') or a full stop ('. However,')",
+                  "Never join two full clauses with ', however,'"
+                ],
+                "options": [
+                  "Pension funds are strained, however, older manual workers face heavy physical wear.",
+                  "Pension funds are strained; however, older manual workers face heavy physical wear.",
+                  "Pension funds are strained however older manual workers face heavy physical wear."
+                ],
+                "answer": "Pension funds are strained; however, older manual workers face heavy physical wear.",
+                "explanation": "Conjunctive adverbs like 'however' and 'therefore' require a semicolon or period before them—never a bare comma—when separating two independent clauses."
+              },
+              {
+                "id": "m4-l8-r2",
+                "prompt": "Which sentence demonstrates an accurate Band 8.0 inverted conditional structure?",
+                "expectedKeyPoints": [
+                  "'Were + subject + to-infinitive..., subject + would + base verb'",
+                  "Replaces 'If governments raised...' with crisp formal emphasis"
+                ],
+                "options": [
+                  "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
+                  "Were governments postpone pension access uniformly, lower-income tradespeople will suffered.",
+                  "If were governments postponing pension access, tradespeople suffer."
+                ],
+                "answer": "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
+                "explanation": "The formal inverted conditional ('Were [subject] to [verb]..., [subject] would...') is an authentic Band 8.0 GRA marker when used naturally once per essay."
+              },
+              {
+                "id": "m4-l8-r3",
+                "prompt": "What is the highest-return checklist for your final 5-minute GRA proofread on Writing Task 2?",
+                "expectedKeyPoints": [
+                  "Hunt specifically for comma splices, long-subject verb agreement, and article/countability errors",
+                  "Split sprawling 40-word run-ons into crisp controlled sentences"
+                ],
+                "options": [
+                  "Replace simple words with obscure dictionary words you have never used before",
+                  "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+                  "Add three more mechanical starters ('Firstly', 'Moreover', 'In a nutshell') to boost length"
+                ],
+                "answer": "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+                "explanation": "Eliminating recurring punctuation, agreement, and article slips protects the 'majority of error-free sentences' requirement for Band 8.0 GRA."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_comma_splice_leak",
+              "task2_subject_verb_agreement_slip",
+              "task2_flat_syntactic_range"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       }
     ],
-    "authoredLessonCount": 1,
+    "authoredLessonCount": 8,
     "totalSlotCount": 8
   },
   {
@@ -10309,6 +12595,1350 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       }
     }
   },
+  "ielts-m3-l2": {
+    "id": "ielts-m3-l2",
+    "moduleId": "m3",
+    "orderIndex": 2,
+    "title": "Academic Pie Charts & Data Tables: Proportion Grouping & Comparative Structures",
+    "paper": "writing_task1",
+    "track": "academic",
+    "macroThemeId": "demographics_aging_family",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 33,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u13",
+        "coreLessonId": "u13-l4",
+        "prerequisiteSkillLabel": "Grouping contrasting figures cleanly instead of listing raw numbers"
+      },
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l1",
+        "prerequisiteSkillLabel": "Expressing shares, rankings, and proportional gaps accurately"
+      }
+    ],
+    "writingTask1Genres": [
+      "pie_chart",
+      "data_table"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "Academic Writing Task 1 — Pie Chart & Data Table Comparison (20m · 150+ Net Words)",
+        "timeBudgetLabel": "20m strict ceiling (3m group largest/smallest shares + 14m draft + 3m verify sums)",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Walking clockwise around a pie chart slice by slice ('Housing was 34%, Healthcare was 26%, Food was 19%...') without ranking dominant shares, grouping minor categories, or translating raw percentages into fractional and comparative multiples keeps Lexical Resource and Task Achievement stuck at Band 6.0.",
+        "band75TargetShift": "Rank the largest budget drivers first in a zero-number Macro Overview, group dominant versus minor allocations across two analytical body paragraphs, and vary proportion phrasing ('accounted for just over a third', 'represented a mere twentieth', 'outweighed transport nearly twofold').",
+        "postU24ScopeNote": "Builds on core comparative phrasing from Units 1–24 and targets IELTS Band 7.5+ proportional synthesis across pie slices and demographic tables. Open either Spiral Foundation Bridge below anytime for a rapid refresher.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u13",
+            "coreLessonId": "u13-l4",
+            "prerequisiteSkillLabel": "Grouping contrasting figures cleanly instead of listing raw numbers"
+          },
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l1",
+            "prerequisiteSkillLabel": "Expressing shares, rankings, and proportional gaps accurately"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Sorting Grocery Receipts by Heavyweights vs. Pocket Change",
+        "everydayMentalModel": "Suppose someone hands you two family budget receipts and asks where the money actually goes. A Band 6.0 reader recites every line item in alphabetical order, burying the real story. A Band 8.0 analyst immediately spots the two heavyweight expenses swallowing over half the budget, then bundles the tiny leftover slices together as a crisp contrast and shows how those shares shifted across decades.",
+        "urduMentalModel": "پائی چارٹ اور ڈیٹا ٹیبل میں ہر خانے کا نمبر ترتیب سے گنوانا کمزور انداز ہے جو اسکور کو بینڈ 6.0 پر روک دیتا ہے۔ اس کے بجائے سب سے بڑے دو حصوں کو ایک ساتھ گروپ کریں اور سب سے چھوٹے حصوں کا موازنہ الگ پیراگراف میں کریں۔ فیصد کو صرف اعداد میں دہرانے کے بجائے تناسب کے قدرتی الفاظ استعمال کریں جیسے 'ایک تہائی سے کچھ زیادہ' یا 'دوگنا حصہ'۔",
+        "oneLineTakeaway": "Rank and bundle dominant shares against minor slices, translate key percentages into exact fractional or multiple comparisons, and link the pie chart cleanly to the accompanying table."
+      },
+      "coreConcept": {
+        "principleTitle": "Proportion Lexis, Fractional Equivalence & Rank-Based Grouping",
+        "explanation": "Static pie charts and multi-column demographic tables lack a continuous trend line, which tempts candidates into monotonous 'X was 34%, Y was 26%' listing. Band 8.0 writers reorganize visual data by magnitude rather than clockwise layout: Paragraph 2 delivers a zero-number Macro Overview naming the top spending categories, the smallest allocation, and the sharpest demographic shift across the table; Paragraph 3 analyzes the two or three heavyweight categories that absorb the majority of total expenditure; and Paragraph 4 contrasts the smaller slices and secondary demographic indicators. Upgrade Lexical Resource (LR) by alternating exact percentages with calibrated proportional expressions ('slightly over one-third' for 34%, 'just over a quarter' for 26%, 'roughly one-fifth' for 19%, 'a mere twentieth' for 5%) and comparative multiples ('more than triple', 'outweighed by a factor of five').",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Clockwise Mechanical Listing & Repetitive Verbs)",
+          "excerpt": "In the pie chart, housing and utilities is 34%. Healthcare and elder care is 26%. Food and groceries is 19%. Transport is 16%. Leisure is 5%. In the table, 2005 had less healthcare and more food, because older people need more doctors now.",
+          "weaknessSummary": "Lists slices robotically with repetitive 'is' verbs, lacks comparative multiples or grouping, and injects an unstated external cause ('because older people need more doctors')."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Magnitude Grouping & Proportional Ratios)",
+          "excerpt": "Overall, housing and elder-care expenses dominated household budgets in 2025, absorbing three-fifths of all spending combined, whereas leisure represented by far the smallest share. Over the twenty-year table window, healthcare recorded the sharpest expansion alongside a steady rise in median household age and dependency ratios.",
+          "strengthSummary": "Synthesizes combined heavyweight shares ('three-fifths'), identifies the minimum outlier, and links the pie allocation directly to the table's multi-decade demographic shift objectively."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "Synthesize BOTH the pie chart proportions and the accompanying demographic table in your Macro Overview so no visual component is neglected."
+          },
+          {
+            "criterion": "LR",
+            "note": "Replace repeated 'was X%' structures with varied proportion verbs ('accounted for', 'absorbed', 'comprised', 'constituted') and calibrated fractions ('just over a third', 'a mere twentieth')."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Pair comparative clauses ('whereas', 'compared with', 'while remaining twice as large as') with accurate singular/plural subject-verb agreement ('the proportion of spending... rose')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Identify the top two combined categories and the single smallest slice before drafting, so your grouping follows magnitude rather than visual clockwise order.",
+          "Check whether percentages sum to 100% and note clean fractional anchors (34% = just over a third; 26% = slightly above a quarter; 5% = one-twentieth).",
+          "Cross-reference the accompanying data table to spot which category expanded most sharply between the two benchmark years.",
+          "Keep verb tenses strictly matched to the years shown (past tense for 2005 comparisons and 2025 completed benchmarks) and strip every speculative 'why' explanation."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence demonstrates Band 8.0 proportional comparison for Housing (34%), Transport (16%), and Leisure (5%)?",
+          "awkwardBand6Sentence": "Housing was 34% and transport was 16% and leisure was 5%, so housing was the biggest and leisure was the smallest.",
+          "naturalBand8Sentence": "Housing absorbed just over a third of household expenditure at 34%—more than double the 16% directed to transport and nearly seven times the modest 5% share allotted to leisure.",
+          "why": "Converting raw percentages into accurate fractional and multiplicative comparisons elevates both Lexical Resource and Grammatical Range while keeping figures exact."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "academic",
+        "genre": "pie_chart",
+        "prompt": "The pie chart displays the percentage breakdown of average annual expenditure among retired households in 2025, while the table compares spending shares and demographic indicators across 2005 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "visualDataset": {
+          "visualKind": "pie",
+          "chartTitle": "Retired Household Expenditure Breakdown (2025)",
+          "unitLabel": "% of annual budget",
+          "categories": [
+            "Housing & Utilities",
+            "Healthcare & Elder Care",
+            "Food & Groceries",
+            "Transport & Mobility",
+            "Leisure & Community"
+          ],
+          "series": [
+            {
+              "name": "2025 Budget Share (%)",
+              "values": [
+                34,
+                26,
+                19,
+                16,
+                5
+              ]
+            }
+          ],
+          "secondaryChart": {
+            "visualKind": "table",
+            "chartTitle": "Retired Household Shifts & Demographic Profile (2005 vs. 2025)",
+            "unitLabel": "% share / benchmark index",
+            "categories": [
+              "Housing (%)",
+              "Healthcare (%)",
+              "Food (%)",
+              "Transport (%)",
+              "Leisure (%)",
+              "Median Age (yrs)"
+            ],
+            "series": [
+              {
+                "name": "2005 Cohort",
+                "values": [
+                  31,
+                  15,
+                  26,
+                  19,
+                  9,
+                  68
+                ]
+              },
+              {
+                "name": "2025 Cohort",
+                "values": [
+                  34,
+                  26,
+                  19,
+                  16,
+                  5,
+                  74
+                ]
+              }
+            ]
+          }
+        },
+        "requiredOverviewTrends": [
+          "Housing & Utilities and Healthcare & Elder Care dominated 2025 retired household budgets, accounting for three-fifths of total expenditure combined.",
+          "Healthcare & Elder Care registered the sharpest upward shift between 2005 and 2025, whereas Food, Transport, and Leisure all contracted.",
+          "Leisure & Community remained the smallest outlay in both benchmark years while the cohort's median age climbed steadily."
+        ],
+        "band8ModelResponse": "The pie chart illustrates how retired households allocated their annual budgets across five expense categories in 2025, while the accompanying table contrasts those proportions and median cohort age against figures recorded in 2005.\n\nOverall, housing and elder-care costs dominated expenditure in 2025, absorbing three-fifths of all spending together, whereas leisure constituted by far the smallest outlay. Over the twenty-year span, healthcare experienced the most pronounced expansion alongside an aging cohort profile, while shares devoted to food, transport, and leisure all contracted.\n\nIn 2025, housing and utilities represented the single largest commitment at 34%, or slightly over one-third of annual spending—up modestly from 31% in 2005. Healthcare and elder care ranked second at 26%, representing just above a quarter of the total budget after surging by eleven percentage points from 15% two decades earlier. Combined, these two essentials rose from under half of retired expenditure in 2005 to 60% by 2025.\n\nBy contrast, every remaining category declined in relative weight as median age climbed from 68 to 74 years. Food and groceries fell from 26% to 19%, although it still slightly exceeded transport and mobility, which edged down from 19% to 16%. Leisure and community spending contracted nearly by half, dropping from 9% to a mere twentieth (5%), less than one-sixth of the housing share.",
+        "rubricFocusNotes": {
+          "TA": "Cover both the 2025 pie allocation and the 2005-to-2025 table shifts inside your Macro Overview, citing combined shares and rank reversals accurately.",
+          "CC": "Group the two rising heavyweight categories (Housing and Healthcare) in Body 1 and the three shrinking categories plus median age shift in Body 2.",
+          "LR": "Use calibrated proportional expressions ('three-fifths', 'slightly over one-third', 'a mere twentieth', 'contracted nearly by half') without repeating 'was X%'.",
+          "GRA": "Combine contrastive subordination ('whereas', 'although', 'while') with concise participial phrases ('absorbing three-fifths', 'dropping from 9%')."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Proportion Grouping & Table Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l2-r1",
+            "prompt": "What is the strongest way to organize two body paragraphs for a static 5-slice pie chart paired with a historical comparison table?",
+            "expectedKeyPoints": [
+              "Group by magnitude and direction (dominant/expanding shares vs. smaller/declining shares)",
+              "Avoid clockwise mechanical listing slice by slice"
+            ],
+            "options": [
+              "List each slice clockwise in alphabetical order from top to bottom",
+              "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+              "Describe only the pie chart in Body 1 and omit the demographic table to save time"
+            ],
+            "answer": "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+            "explanation": "Magnitude and directional grouping creates crisp analytical cohesion and fulfills Task Achievement across both visuals."
+          },
+          {
+            "id": "m3-l2-r2",
+            "prompt": "Which proportional phrasing accurately paraphrases 34% and 5% without distorting the figures?",
+            "expectedKeyPoints": [
+              "34% = slightly over one-third",
+              "5% = one-twentieth / a mere twentieth"
+            ],
+            "options": [
+              "'Almost half' for 34% and 'nearly a quarter' for 5%",
+              "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
+              "'Exactly a third' for 34% and 'almost zero' for 5%"
+            ],
+            "answer": "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
+            "explanation": "Precision matters: 33.3% is one-third (so 34% is 'slightly over one-third') and 5% equals exactly one-twentieth."
+          },
+          {
+            "id": "m3-l2-r3",
+            "prompt": "When a chart shows healthcare rising from 15% to 26% while median age climbs from 68 to 74, what keeps your report strictly Band 8.0 objective?",
+            "expectedKeyPoints": [
+              "Report the co-occurring data shift without inventing medical or policy causes",
+              "Use neutral correlation language ('alongside', 'as median age climbed')"
+            ],
+            "options": [
+              "State that rising hospital prices and poor diets forced retirees to spend more",
+              "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+              "Recommend that governments subsidize senior insurance in your concluding paragraph"
+            ],
+            "answer": "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+            "explanation": "Academic Task 1 reports observable relationships neutrally and never adds outside explanations or policy recommendations."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_clockwise_pie_listing",
+          "task1_imprecise_fraction_lexis",
+          "task1_dual_visual_omission"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m3-l3": {
+    "id": "ielts-m3-l3",
+    "moduleId": "m3",
+    "orderIndex": 3,
+    "title": "Academic Mixed Charts: Cross-Visual Synthesis Without Mechanical Listing",
+    "paper": "writing_task1",
+    "track": "academic",
+    "macroThemeId": "higher_education_equity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "CC",
+      "GRA"
+    ],
+    "estimatedTotalMin": 33,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u7",
+        "coreLessonId": "u7-l5",
+        "prerequisiteSkillLabel": "Synthesizing relationships across two separate information sources"
+      },
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l5",
+        "prerequisiteSkillLabel": "Reporting data relationships objectively without speculative causes"
+      }
+    ],
+    "writingTask1Genres": [
+      "mixed_charts"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "Academic Writing Task 1 — Mixed Charts (Bar Chart + Companion Table · 20m)",
+        "timeBudgetLabel": "20m strict ceiling (3m map cross-visual pattern + 14m write + 3m verify units)",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "CC",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Treating a mixed-chart prompt as two disconnected mini-essays—or attempting to quote every single bar and cell—creates dense, unreadable prose and misses the cross-visual relationship that separates Band 7.5+ Task Achievement from Band 6.0.",
+        "band75TargetShift": "Synthesize the shared pattern linking both visuals inside your Macro Overview, select only the sharpest gaps and highest/lowest extremes, and connect metrics across the bar chart and companion table using objective correlation clauses ('coincided with', 'corresponded to').",
+        "postU24ScopeNote": "Extends your cross-source synthesis skills from Core Units 1–24 directly to dual-visual IELTS Academic tasks with zero speculative assumptions. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u7",
+            "coreLessonId": "u7-l5",
+            "prerequisiteSkillLabel": "Synthesizing relationships across two separate information sources"
+          },
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l5",
+            "prerequisiteSkillLabel": "Reporting data relationships objectively without speculative causes"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Reading Both the Dashboard Speedometer and Fuel Gauge Together",
+        "everydayMentalModel": "When you check a car's dashboard, you do not write one isolated report about the speedometer and a separate report about the fuel gauge—you glance at how the two dials relate to each other. In an IELTS Mixed Chart task, the bar chart and data table are measuring two sides of the exact same population. A Band 8.0 writer spots where the widest gap in Chart 1 lines up with the heaviest workload or lowest grant support in Table 2, reporting that alignment cleanly without guessing students' personal motives.",
+        "urduMentalModel": "مکسڈ چارٹس (بار چارٹ اور ٹیبل) کو دو الگ الگ مضامین کی طرح بیان کرنے سے ربط کمزور ہو جاتا ہے۔ بینڈ 7.5+ کے لیے دونوں گراف کے درمیان واضح تعلق کو Overview میں یکجا بیان کریں—مثلاً جہاں گریجویشن کا فرق سب سے کم ہے وہاں گرانٹ کوریج زیادہ اور کام کے گھنٹے کم ہیں۔ ہر ایک نمبر نقل کرنے کے بجائے سب سے نمایاں فرق اور باہمی تعلق کو غیر جانبدار انداز میں پیش کریں۔",
+        "oneLineTakeaway": "Link both visuals inside your Macro Overview, spotlight the widest and narrowest gaps rather than every cell, and report cross-chart alignments objectively."
+      },
+      "coreConcept": {
+        "principleTitle": "Cross-Visual Alignment, Selective Anchoring & Objective Correlation Syntax",
+        "explanation": "Mixed charts deliberately overload the page with 16–20 numbers across two different units (such as completion percentages in a grouped bar chart plus weekly paid work hours and grant coverage in a companion table). Examiners test selection, not transcription. Structure your report into four disciplined paragraphs: (1) One-sentence introduction naming both visual types and their distinct units cleanly; (2) Two-sentence Macro Overview identifying the universal direction in Visual 1 AND the matching structural pattern across Visual 2; (3) Body Paragraph 1 detailing the bar chart's widest and narrowest gaps across fields; and (4) Body Paragraph 2 tying the companion table's financial/work metrics back to those exact fields using neutral alignment verbs ('corresponded to', 'was accompanied by', 'mirrored') rather than unverified causal claims ('proved that working causes dropouts').",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Disconnected Listing + Unverified Causation)",
+          "excerpt": "In the bar chart, Healthcare has 86% and 82%, Engineering has 81% and 70%, Business has 78% and 66%, Humanities has 74% and 59%. In the table, Humanities students work 22 hours because their families are poor so they fail more exams.",
+          "weaknessSummary": "Dumps every bar mechanically without comparative grouping, separates the two visuals completely, and invents unstated claims about family income and exam failure."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Cross-Visual Synthesis & Neutral Alignment)",
+          "excerpt": "Overall, continuing-generation undergraduates outpaced first-generation peers in completion rates across every discipline, with the narrowest disparity in Healthcare and the widest gap in Humanities. Notably, higher completion parity coincided with broader grant coverage and lighter weekly paid employment in the companion table.",
+          "strengthSummary": "Integrates both visuals effortlessly inside a concise Overview, identifies exact extremes without cluttering raw figures, and describes alignment neutrally ('coincided with')."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "Select the highest, lowest, widest-gap, and narrowest-gap categories across both visuals; leaving out the second chart caps Task Achievement."
+          },
+          {
+            "criterion": "CC",
+            "note": "Use cross-referencing phrases ('echoing this disparity', 'in the companion table', 'the field with the narrowest completion gap') to bind both datasets into one unified analysis."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Control complex relative clauses and unit precision ('students enrolled in Humanities, who averaged 22 hours of paid work weekly and received 38% grant coverage')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Audit the distinct units on Visual 1 (% completion) and Visual 2 (hours/week and % grant coverage) before drafting so you never mix units in one sentence.",
+          "Compute the gap between the two bar series for each discipline and rank them from smallest disparity to largest disparity.",
+          "Check whether the table's highest and lowest rows align directly with those exact disciplines, and capture that cross-visual pattern in your Overview.",
+          "Replace causal assumptions ('forced them to drop out') with objective correlation verbs ('coincided with', 'aligned with', 'was paired with')."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence links a grouped bar chart (completion %) to a companion table (weekly paid hours & grant %) objectively at Band 8.0?",
+          "awkwardBand6Sentence": "Humanities students worked 22 hours per week, which proves that part-time jobs destroy their university graduation rates.",
+          "naturalBand8Sentence": "The widest completion gap—15 percentage points in Humanities—aligned with the heaviest median paid workload (22 hours per week) and the lowest grant coverage (38%) recorded in the companion table.",
+          "why": "Band 8.0 synthesis states the exact numerical alignment across both visuals without asserting unproven causation beyond the data."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "academic",
+        "genre": "mixed_charts",
+        "prompt": "The bar chart compares four-year degree completion rates between continuing-generation and first-generation undergraduates across four academic disciplines in 2024, while the table reports median weekly paid work hours and need-based grant coverage for first-generation students in the same fields. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "visualDataset": {
+          "visualKind": "bar",
+          "chartTitle": "Four-Year Degree Completion Rate by Discipline & Background (2024)",
+          "unitLabel": "% completing within 4 years",
+          "categories": [
+            "Healthcare",
+            "Engineering",
+            "Business",
+            "Humanities"
+          ],
+          "series": [
+            {
+              "name": "Continuing-Generation (%)",
+              "values": [
+                86,
+                81,
+                78,
+                74
+              ]
+            },
+            {
+              "name": "First-Generation (%)",
+              "values": [
+                82,
+                70,
+                66,
+                59
+              ]
+            }
+          ],
+          "secondaryChart": {
+            "visualKind": "table",
+            "chartTitle": "First-Generation Workload & Grant Support by Field (2024)",
+            "unitLabel": "hours/week & % tuition covered",
+            "categories": [
+              "Healthcare",
+              "Engineering",
+              "Business",
+              "Humanities"
+            ],
+            "series": [
+              {
+                "name": "Median Paid Work (hrs/wk)",
+                "values": [
+                  9,
+                  14,
+                  18,
+                  22
+                ]
+              },
+              {
+                "name": "Grant Coverage (%)",
+                "values": [
+                  78,
+                  64,
+                  51,
+                  38
+                ]
+              }
+            ]
+          }
+        },
+        "requiredOverviewTrends": [
+          "Continuing-generation students achieved higher four-year completion rates than first-generation peers across all four academic disciplines.",
+          "Healthcare recorded both the highest overall completion rates and the narrowest background gap, whereas Humanities exhibited the lowest completion figures and widest disparity.",
+          "Across the companion table, narrower completion gaps coincided consistently with stronger need-based grant coverage and fewer weekly paid work hours."
+        ],
+        "band8ModelResponse": "The grouped bar chart contrasts 2024 four-year graduation outcomes across four university faculties by family educational background, whereas the companion table summarizes typical weekly employment hours and financial aid percentages for first-generation entrants in those subjects.\n\nOverall, continuing-generation undergraduates consistently outpaced first-generation peers in every subject, although the width of that disparity varied sharply. Notably, faculties achieving stronger completion parity corresponded closely to broader tuition-grant support and substantially lighter paid employment in the table.\n\nIn the bar chart, Healthcare recorded the strongest completion outcomes for both cohorts, with 86% of continuing-generation and 82% of first-generation enrollees finishing within four years—a narrow gap of just four percentage points. Engineering and Business occupied the middle ground, where continuing-generation rates stood at 81% and 78% respectively, compared with 70% and 66% for first-generation peers. Humanities trailed every field and registered the widest fifteen-point gap, at 74% versus 59%.\n\nThe table mirrored this exact hierarchy across financial and workload measures. First-generation Healthcare students received the highest grant support at 78% alongside a modest 9 hours of weekly paid work, whereas Humanities enrollees—who recorded the lowest completion rate—averaged 22 paid hours weekly while receiving 38% grant coverage. Engineering (64%; 14 hours) and Business (51%; 18 hours) fell neatly between both extremes.",
+        "rubricFocusNotes": {
+          "TA": "Synthesize both the bar chart's gap ranking and the table's aligned grant/work gradient inside your Overview and report exact cross-visual anchors.",
+          "CC": "Dedicate Body 1 to the completion-rate hierarchy and gap magnitudes, then bridge directly into Body 2 ('mirrored this exact ranking') to integrate the companion table.",
+          "LR": "Use precise academic comparison lexis ('magnitude of that disparity', 'narrow gap', 'proportionately between the two extremes', 'completion parity').",
+          "GRA": "Combine non-defining relative clauses ('who recorded the lowest completion rate') and contrastive clauses ('whereas', 'although', 'while') cleanly."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Mixed Charts Synthesis Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l3-r1",
+            "prompt": "What separates a Band 8.0 Mixed Charts Macro Overview from a Band 6.0 Overview?",
+            "expectedKeyPoints": [
+              "Synthesizes the headline pattern across BOTH visuals",
+              "Highlights how the ranking or disparity in Visual 1 aligns with Visual 2"
+            ],
+            "options": [
+              "Describing only the bar chart in the Overview and saving the table for the final line",
+              "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+              "Listing all sixteen numerical cells in the Overview so the examiner sees full accuracy"
+            ],
+            "answer": "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+            "explanation": "Both visuals must be represented in the Macro Overview, and noting their shared alignment demonstrates Band 7.5+ synthesis."
+          },
+          {
+            "id": "m3-l3-r2",
+            "prompt": "Which verb phrase reports a cross-visual relationship accurately without crossing into prohibited outside speculation?",
+            "expectedKeyPoints": [
+              "Use neutral alignment verbs ('coincided with', 'aligned closely with')",
+              "Avoid unverified causal claims ('proved that jobs ruined grades')"
+            ],
+            "options": [
+              "'Proved beyond doubt that paid work causes academic failure'",
+              "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
+              "'Showed that Humanities departments do not care about student scholarships'"
+            ],
+            "answer": "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
+            "explanation": "Neutral correlation wording reports exact observable alignment while preserving strict Academic Task 1 objectivity."
+          },
+          {
+            "id": "m3-l3-r3",
+            "prompt": "What unit error commonly lowers accuracy on Mixed Charts pairing a percentage bar chart with an hours-per-week table?",
+            "expectedKeyPoints": [
+              "Confusing raw percentages with percentage points or mixing hours and %",
+              "State units explicitly whenever switching metrics"
+            ],
+            "options": [
+              "Comparing Healthcare and Humanities in the same paragraph",
+              "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+              "Writing four structured paragraphs instead of two"
+            ],
+            "answer": "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+            "explanation": "Clearly labeling units ('percentage points', 'hours per week', '% grant coverage') protects both TA and LR precision."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_disconnected_mixed_charts",
+          "task1_causal_overreach_speculation",
+          "task1_mixed_unit_confusion"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m3-l4": {
+    "id": "ielts-m3-l4",
+    "moduleId": "m3",
+    "orderIndex": 4,
+    "title": "Academic Process Diagrams: Passive Voice Sequencing & Stage Cohesion",
+    "paper": "writing_task1",
+    "track": "academic",
+    "macroThemeId": "transport_infrastructure",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "CC",
+      "GRA"
+    ],
+    "estimatedTotalMin": 33,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u14",
+        "coreLessonId": "u14-l1",
+        "prerequisiteSkillLabel": "Explaining a multi-stage system from initial input to final output"
+      },
+      {
+        "coreUnitId": "u14",
+        "coreLessonId": "u14-l4",
+        "prerequisiteSkillLabel": "Writing clear passive-voice process descriptions with smooth linkers"
+      }
+    ],
+    "writingTask1Genres": [
+      "process_diagram"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "Academic Writing Task 1 — Process Diagram Report (20m · 150+ Net Words)",
+        "timeBudgetLabel": "20m strict ceiling (3m group phases + 14m passive draft + 3m verify stage order)",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "CC",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Skipping an Overview because there are no chart numbers (which still caps TA at Band 5.0!), repeating 'Next, workers do X. Then, workers do Y.' in active voice, or leaving out an intermediate mechanical/chemical step stalls process reports at Band 5.5–6.0.",
+        "band75TargetShift": "Deliver a clear Overview stating the total stage count, starting input, final output, and whether the system is linear or closed-loop, then split the stages into two logical phase paragraphs powered by present-simple passive voice and participle/clause transitions ('Once shredded,', 'Following thermal drying,').",
+        "postU24ScopeNote": "Builds directly on your passive-voice and system-explanation foundation from Units 1–24 and targets IELTS Band 8.0 process sequencing. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u14",
+            "coreLessonId": "u14-l1",
+            "prerequisiteSkillLabel": "Explaining a multi-stage system from initial input to final output"
+          },
+          {
+            "coreUnitId": "u14",
+            "coreLessonId": "u14-l4",
+            "prerequisiteSkillLabel": "Writing clear passive-voice process descriptions with smooth linkers"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Following a Parcel Through an Automated Sorting Hub",
+        "everydayMentalModel": "In an industrial factory or recycling plant, the spotlight is on the material being transformed—not on unnamed factory staff. Instead of saying 'First a worker collects batteries, then a worker discharges them, then a worker shreds them,' a Band 8.0 report keeps the battery material as the grammatical hero using present-simple passive voice ('spent packs are collected, safely discharged, and mechanically shredded') and groups the journey into two clean chapters: Mechanical Disassembly followed by Chemical Recovery & Remanufacturing.",
+        "urduMentalModel": "پروسیس ڈایاگرام میں اعداد و شمار نہیں ہوتے، لیکن واضح Macro Overview پھر بھی لازمی ہے—جس میں کل مراحل کی تعداد، ابتدائی خام مال، آخری مصنوعات اور یہ بتانا ضروری ہے کہ نظام خطی ہے یا بند دائرے (closed-loop) پر مبنی ہے۔ بار بار 'Then, Next' دہرانے کے بجائے Present Simple Passive Voice (مثلاً is shredded, are separated) اور قدرتی سلسلہ وار جملے استعمال کریں۔",
+        "oneLineTakeaway": "State total stages, input, output, and loop structure in your Overview, divide stages into two logical phases, and sustain present-simple passive voice with varied clause linkers."
+      },
+      "coreConcept": {
+        "principleTitle": "Process Overview Architecture, Present-Simple Passive & Non-Mechanical Transitions",
+        "explanation": "A Band 8.0 Process Diagram report still requires a strict four-paragraph layout: (1) Paraphrased Introduction defining what the diagram illustrates; (2) Macro Overview summarizing the total number of stages (7 stages), the initial raw input (retired electric-bus lithium-ion battery packs), the final output (remanufactured cathode material for new transit cells), and the two overarching operational phases (mechanical preparation vs. hydrometallurgical recovery); (3) Body Paragraph 1 narrating Stages 1–3; and (4) Body Paragraph 2 narrating Stages 4–7 seamlessly back into the closed loop. Because industrial processes describe permanent routine procedures where the material—not human operators—is central, use present-simple passive ('are discharged', 'is pulverized', 'are precipitated') paired with varied transitions ('Once safely depleted,', 'Before entering the leaching tanks,', 'At the penultimate purification step,') instead of monotonous 'Firstly, Secondly, Next, Then' chains.",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Missing Overview + Active Repetition + Mechanical Linkers)",
+          "excerpt": "Firstly, technicians collect old bus batteries. Secondly, they discharge the electricity. Next, they shred the modules. Then they sieve the powder. Moreover, they put acid on the powder to take out metals. Finally, factories make new batteries.",
+          "weaknessSummary": "Omits a Macro Overview, overuses active 'they' and mechanical starters ('Firstly, Secondly, Next, Then, Moreover'), and skips crucial separation and purification details."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Closed-Loop Overview + Passive Participle Cohesion)",
+          "excerpt": "Overall, this closed-loop recycling sequence spans seven main stages divided into two distinct phases: initial mechanical dismantling and sorting, followed by hydrometallurgical extraction that feeds purified cathode compounds back into fresh transit battery assembly.",
+          "strengthSummary": "Immediately signals loop geometry, stage count, and two-phase macro grouping without clutter, establishing an authoritative Band 8.0 analytical frame."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "Every stage depicted in the diagram must appear in exact chronological sequence—omitting a stage or reversing order penalizes Task Achievement."
+          },
+          {
+            "criterion": "CC",
+            "note": "Split stages into two natural phase paragraphs (e.g., Mechanical Pre-Processing vs. Chemical Refining & Closed-Loop Return) connected via 'Once + past participle' and 'Before + -ing' clauses."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Sustain accurate present-simple passive voice ('is fed into', 'are recovered', 'undergoes') while switching naturally to active voice only for material-driven verbs ('flows into', 'separates into')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Count every stage from input to output and verify whether an arrow loops the final product back into the cycle (closed-loop vs. linear).",
+          "Write a Macro Overview naming the exact stage count, start material, end output, and two macro phases before describing Stage 1.",
+          "Convert diagram verb labels ('shred', 'sieve', 'leach', 'precipitate') into present-simple passive clauses with varied temporal linkers ('Once...', 'Following...', 'Subsequently,').",
+          "Audit every stage in your final 3 minutes to confirm zero skipped steps, zero past-tense slips, and zero mechanical 'Firstly / Secondly / Moreover' starters."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence transitions smoothly from Stage 2 (shredding) to Stage 3 (magnetic/density sorting) at Band 8.0?",
+          "awkwardBand6Sentence": "Secondly, workers shred the packs. Thirdly, they separate aluminum casings and collect black mass powder.",
+          "naturalBand8Sentence": "Once the discharged modules have been mechanically shredded, magnetic and air-density separators strip away aluminum casings and plastic films to isolate fine mineral-rich black mass.",
+          "why": "Using a present-perfect passive time clause ('Once ... have been mechanically shredded') eliminates mechanical starters and highlights the exact material transformation."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "academic",
+        "genre": "process_diagram",
+        "prompt": "The diagram illustrates the closed-loop industrial process used to recycle retired electric transit bus lithium-ion batteries into remanufactured cathode material. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "visualDataset": {
+          "visualKind": "process",
+          "chartTitle": "Closed-Loop Electric Transit Battery Recycling Process (7 Stages)",
+          "unitLabel": "7 sequential stages",
+          "categories": [],
+          "series": [],
+          "processStages": [
+            "Stage 1 — Collection & Diagnostic Discharge: Retired municipal bus battery packs are collected at depots, tested for residual voltage, and fully discharged in brine baths for safe handling.",
+            "Stage 2 — Pack Dismantling & Mechanical Shredding: Exterior steel frames and wiring looms are removed before cells are fed into enclosed low-oxygen shredders.",
+            "Stage 3 — Magnetic & Density Separation: Shredded fragments pass through magnetic and air-density sorters that divert aluminum, copper, and plastics while isolating fine 'black mass' powder.",
+            "Stage 4 — Hydrometallurgical Acid Leaching: Concentrated black mass is dissolved in heated organic acid tanks to suspend lithium, nickel, and manganese ions in liquid solution.",
+            "Stage 5 — Multi-Stage Filtration & Impurity Removal: Insoluble graphite residues are filtered out, while chemical reagents precipitate residual iron and copper impurities.",
+            "Stage 6 — Solvent Extraction & Metal Crystallization: Purified liquid passes through extraction columns where battery-grade lithium carbonate, nickel sulfate, and manganese salts crystallize separately.",
+            "Stage 7 — Cathode Remanufacturing & Closed-Loop Assembly: Recovered mineral salts are blended, sintered in high-temperature kilns into fresh cathode powder, and supplied back to transit battery assembly lines."
+          ]
+        },
+        "requiredOverviewTrends": [
+          "The closed-loop process transforms retired electric-bus battery packs into remanufactured cathode powder across 7 sequential stages.",
+          "The workflow splits into two distinct phases: mechanical dismantling and physical sorting (Stages 1–3), followed by chemical leaching, purification, and remanufacturing (Stages 4–7).",
+          "Rather than terminating in waste disposal, purified battery-grade mineral salts return directly to new transit battery assembly lines."
+        ],
+        "band8ModelResponse": "The diagram outlines the industrial sequence through which spent lithium-ion batteries from electric transit buses are converted into fresh cathode powder.\n\nOverall, this closed-loop recovery workflow spans 7 sequential stages grouped into two main phases: initial mechanical dismantling and physical sorting, followed by chemical refining. Crucially, the recovered minerals are not discarded as waste; instead, they re-enter transit battery assembly as purified cathode material.\n\nMechanical preparation begins when retired packs are gathered from municipal depots, checked for voltage, and safely discharged in conductive brine baths. Once depleted, exterior steel frames and wiring looms are stripped away before cells are fed into sealed, low-oxygen shredders. The crushed fragments then pass through magnetic and air-density separators, which divert aluminum casings, copper, and plastics while isolating fine mineral-rich 'black mass' powder.\n\nChemical refining starts as this black mass is dissolved in heated organic acid tanks, suspending lithium, nickel, and manganese in solution. After insoluble graphite and trace iron or copper impurities are filtered and precipitated out, the clarified liquid flows through extraction columns where battery-grade lithium carbonate, nickel sulfate, and manganese salts crystallize separately. Finally, these purified salts are blended, kiln-sintered into remanufactured cathode powder, and routed back to transit battery assembly lines.",
+        "rubricFocusNotes": {
+          "TA": "Include all 7 stages in exact order and clearly frame the Overview around total stage count, two operational phases, and the closed-loop return.",
+          "CC": "Separate Mechanical Pre-Processing (Stages 1–3) and Chemical Refining & Return (Stages 4–7) into two cohesive paragraphs linked via clause-level transitions.",
+          "LR": "Integrate precise technical collocations accurately ('conductive brine baths', 'low-oxygen shredders', 'solvent extraction columns', 'kiln-sintered').",
+          "GRA": "Maintain consistent present-simple passive voice ('are gathered', 'is submerged', 'are filtered', 'is routed back') blended with subordinate time clauses ('Once...', 'before...', 'After...')."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Process Passive & Cohesion Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l4-r1",
+            "prompt": "Which elements belong inside a Band 8.0 Macro Overview for an Academic Task 1 Process Diagram?",
+            "expectedKeyPoints": [
+              "Total number of stages, initial input, and final output",
+              "Whether the process is linear or closed-loop, grouped into macro phases"
+            ],
+            "options": [
+              "A detailed list of every temperature and chemical name from Stage 1 to Stage 7",
+              "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+              "An opinion about why battery recycling helps reduce municipal pollution"
+            ],
+            "answer": "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+            "explanation": "Even without numbers, a Process Overview must synthesize stage count, input/output boundaries, macro phases, and loop structure to unlock Band 7.0+ TA."
+          },
+          {
+            "id": "m3-l4-r2",
+            "prompt": "Which tense and voice should dominate a manufacturing or recycling Process Diagram report?",
+            "expectedKeyPoints": [
+              "Present-simple passive voice ('is shredded', 'are extracted')",
+              "Keep focus on materials undergoing transformation rather than unnamed workers"
+            ],
+            "options": [
+              "Past-simple active voice ('workers shredded the packs yesterday')",
+              "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+              "Future continuous voice ('factories will be recycling batteries')"
+            ],
+            "answer": "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+            "explanation": "Industrial processes represent permanent general procedures focused on material transformation, making present-simple passive the authentic Academic standard."
+          },
+          {
+            "id": "m3-l4-r3",
+            "prompt": "Which transition upgrades mechanical 'Next, ... Then, ...' linking in a Process Diagram?",
+            "expectedKeyPoints": [
+              "Time/participle clauses linking completion of Stage N to onset of Stage N+1",
+              "Examples: 'Once depleted,', 'Before entering...', 'After impurities are filtered out,'"
+            ],
+            "options": [
+              "'Firstly... Secondly... Thirdly... Moreover...'",
+              "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+              "'In addition to that, another thing happens next'"
+            ],
+            "answer": "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+            "explanation": "Subordinate time clauses elevate both Coherence & Cohesion (CC) and Grammatical Range & Accuracy (GRA) simultaneously."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_missing_process_overview",
+          "task1_active_worker_overuse",
+          "task1_mechanical_process_linkers"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m3-l5": {
+    "id": "ielts-m3-l5",
+    "moduleId": "m3",
+    "orderIndex": 5,
+    "title": "Academic Map Transformations: Spatial Lexis & Present Perfect Passive Changes",
+    "paper": "writing_task1",
+    "track": "academic",
+    "macroThemeId": "urbanization_housing",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 33,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u4",
+        "coreLessonId": "u4-l3",
+        "prerequisiteSkillLabel": "Describing architectural structures and redevelopment using passive forms"
+      },
+      {
+        "coreUnitId": "u11",
+        "coreLessonId": "u11-l2",
+        "prerequisiteSkillLabel": "Using exact directional and spatial prepositions unambiguously"
+      }
+    ],
+    "writingTask1Genres": [
+      "map_transformation"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "Academic Writing Task 1 — Before/After Map Transformation (20m · 150+ Net Words)",
+        "timeBudgetLabel": "20m strict ceiling (3m map compass quadrants + 14m draft + 3m verify tense/locations)",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Using vague directions ('on the left side', 'at the top'), repeating 'was changed to' for every building, or using simple past tense for a past-to-present map ('was built' instead of 'has been constructed') limits Lexical Resource and Grammatical Range to Band 6.0.",
+        "band75TargetShift": "Anchor every feature with cardinal compass bearings ('along the northern quay', 'in the southwestern quadrant'), synthesize the dominant land-use transformation in your Macro Overview, and deploy exact redevelopment verbs in present-perfect passive ('has been demolished to make way for', 'has been repurposed into', 'remains intact').",
+        "postU24ScopeNote": "Builds on passive architectural description and spatial prepositions from Core Units 1–24 and shifts directly into IELTS Map Transformation rubric precision. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u4",
+            "coreLessonId": "u4-l3",
+            "prerequisiteSkillLabel": "Describing architectural structures and redevelopment using passive forms"
+          },
+          {
+            "coreUnitId": "u11",
+            "coreLessonId": "u11-l2",
+            "prerequisiteSkillLabel": "Using exact directional and spatial prepositions unambiguously"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The City Planner's Compass Overlay vs. Pointing With a Finger",
+        "everydayMentalModel": "If you tell an architect 'the big shed at the top left became a park,' they cannot tell which edge you mean if the blueprint rotates. Using cardinal compass bearings (north, south, east, west) locks every landmark to fixed map coordinates. And notice the tense clock: when a map compares 1995 to Today, changes linking the past to the present naturally use Present Perfect Passive ('the freight warehouse has been converted into a public library'), while items that never moved stand out sharply ('the historic stone lighthouse remains unchanged').",
+        "urduMentalModel": "نقشے کی تبدیلی (Map Transformation) میں 'اوپر' یا 'بائیں طرف' لکھنے کے بجائے سمتوں کے درست الفاظ (northern, southeastern, adjacent to) استعمال کریں۔ اگر نقشہ ماضی (مثلاً 1995) اور حال کا موازنہ کر رہا ہو تو تبدیلیوں کے لیے Present Perfect Passive (مثلاً has been demolished, has been repurposed into) کا استعمال گرامر کے بینڈ کو 7.5+ تک لے جاتا ہے، اور جو عمارت برقرار رہے اس کا ذکر بھی ضرور کریں۔",
+        "oneLineTakeaway": "Frame the overarching land-use shift in your Overview, navigate strictly by compass quadrants, and pair Present Perfect Passive transformation verbs with explicit mention of unchanged landmarks."
+      },
+      "coreConcept": {
+        "principleTitle": "Cardinal Quadrant Grouping, Redevelopment Lexis & Tense Calibration",
+        "explanation": "IELTS Map Transformations test three high-value features: (1) Macro Land-Use Verdict in your Overview (for example, shifting from heavy industrial freight handling toward pedestrianized civic, residential, and ecological space while retaining select heritage anchors); (2) Compass-Driven Spatial Organization dividing the map cleanly into two coherent zones (e.g., Northern & Eastern Waterfront in Body 1 vs. Southern & Western Inland Corridor in Body 2) so the examiner can reconstruct the blueprint mentally without looking back at the prompt; and (3) Exact Redevelopment Lexis & Tense Matching. For Past-to-Present maps (1995 to Present), use Past Simple ('stood', 'occupied') for disappeared 1995 features and Present Perfect Passive ('has been cleared to make way for', 'has been repurposed into', 'has been extended eastward') for completed upgrades still visible today, reserving Present Simple ('remains intact') for preserved landmarks.",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Vague Directions + Repetitive 'Changed To')",
+          "excerpt": "At the top of the map, the old cargo sheds were changed to apartments. On the right side, the car park was changed to a tram stop. On the bottom left, the road is now for walking only.",
+          "weaknessSummary": "Relies on vague relative phrasing ('top', 'right side'), repeats 'was changed to' mechanically, uses simple past rather than present perfect passive for past-to-present changes, and omits unchanged features."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Compass Precision + Present Perfect Passive Variety)",
+          "excerpt": "Overall, the waterfront has undergone extensive post-industrial regeneration since 1995, shifting from a freight-handling dock dominated by warehouses and rail sidings into a pedestrianized mixed-use civic district, while retaining its western stone lighthouse as a preserved focal point.",
+          "strengthSummary": "Captures the exact overarching land-use shift plus the preserved landmark in a crisp Overview, setting up clear compass-based body paragraphs."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "Cover every demolished, converted, newly constructed, AND preserved landmark across both maps; ignoring unchanged features is a classic Band 6.0 oversight."
+          },
+          {
+            "criterion": "LR",
+            "note": "Vary transformation verbs precisely: 'demolished / cleared' (removed), 'repurposed / converted into' (shell kept, function changed), 'pedestrianized' (cars removed), 'reclaimed / landscaped' (green space added)."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Match verb tense strictly to the map dates: Past Simple for disappeared 1995 features, Present Perfect Passive ('has been converted') for 1995-to-Present changes, and Present Simple ('remains') for unchanged landmarks."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Check the compass rose and timeline first (Past-to-Past uses Past Simple Passive; Past-to-Present uses Present Perfect Passive; Present-to-Future uses 'is projected/planned to be').",
+          "Split the map into two clear geographic halves (e.g., Waterfront North/East vs. Inland South/West) so your body paragraphs follow a logical visual sweep.",
+          "List every feature under four tags—Demolished, Repurposed, Newly Added, Preserved—so not a single landmark is missed.",
+          "Replace 'on the left/top' with crisp compass prepositions ('along the northern quayside', 'directly opposite', 'adjacent to the southeastern promenade')."
+        ],
+        "microCheck": {
+          "prompt": "A 1995 map shows brick grain silos in the northeast; the Present-Day map keeps the brick structure as an art museum. Which Band 8.0 verb choice is exact?",
+          "awkwardBand6Sentence": "The brick grain silos at the top right were destroyed and changed into an art museum.",
+          "naturalBand8Sentence": "In the northeastern quadrant, the historic brick grain silos have been preserved externally and repurposed into a contemporary maritime art museum.",
+          "why": "'Destroyed' contradicts keeping the brick structure; 'have been repurposed into' uses accurate Present Perfect Passive for a 1995-to-Present adaptive reuse."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "academic",
+        "genre": "map_transformation",
+        "prompt": "The maps illustrate the redevelopment of Northbridge Harbourfront between 1995 and the present day. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "visualDataset": {
+          "visualKind": "map",
+          "chartTitle": "Northbridge Harbourfront Redevelopment (1995 vs. Present Day)",
+          "unitLabel": "Spatial layout comparison",
+          "categories": [],
+          "series": [],
+          "mapBeforeAfterNotes": {
+            "before": [
+              "Northern Quayside (1995): Three corrugated-iron cargo warehouses lined the northern dock edge beside two heavy container cranes.",
+              "Northeastern Corner (1995): Tall brick grain silos stood next to a fenced asphalt lorry staging yard.",
+              "Central & Southern Belt (1995): A dual-lane freight highway and single-track industrial rail siding ran east-to-west, dividing the docks from an open-air surface car park in the southeast.",
+              "Western Spit (1995): A 19th-century stone lighthouse occupied the western breakwater tip beside an unpaved gravel fishing jetty.",
+              "Southwestern Edge (1995): Disused ship-repair sheds bordered a narrow tidal mudflat."
+            ],
+            "after": [
+              "Northern Quayside (Present): All three cargo warehouses and cranes have been demolished to make way for low-rise waterfront apartments and a landscaped public promenade.",
+              "Northeastern Corner (Present): The brick grain silos have been retained and repurposed into a Maritime Heritage Museum, while the adjacent lorry yard has been transformed into a landscaped civic square.",
+              "Central & Southern Belt (Present): The freight highway has been narrowed and pedestrianized into a tree-lined boulevard, the rail siding has been upgraded into a Light-Rail Transit line with a station in the southeast replacing the old surface car park.",
+              "Western Spit (Present): The historic stone lighthouse remains intact, while the former gravel jetty has been rebuilt as a timber ferry terminal and public viewing deck.",
+              "Southwestern Edge (Present): Former ship-repair sheds have been cleared to establish a restored coastal wetland park with elevated boardwalks."
+            ]
+          }
+        },
+        "requiredOverviewTrends": [
+          "Between 1995 and the present day, Northbridge Harbourfront has undergone comprehensive post-industrial regeneration from an active freight port into a pedestrian-friendly residential, cultural, and ecological waterfront.",
+          "Heavy cargo buildings, cranes, lorry yards, and ship-repair sheds have been demolished or converted, while public transit and green spaces have expanded markedly.",
+          "Despite extensive redevelopment, two architectural anchors have been retained: the western stone lighthouse remains intact and the northeastern brick grain silos have been adaptively reused."
+        ],
+        "band8ModelResponse": "The maps compare Northbridge Harbourfront's spatial layout in 1995 with its redeveloped present-day footprint.\n\nOverall, the precinct has undergone sweeping post-industrial regeneration, evolving from a freight port dominated by warehouses, cranes, and lorry yards into a pedestrianized civic and ecological waterfront. While nearly all utilitarian cargo structures have been cleared or converted, the western stone lighthouse remains intact and the northeastern brick silos have been adaptively preserved.\n\nAlong the northern and eastern waterfront, industrial structures made way for housing and cultural spaces. The three cargo warehouses and two cranes that lined the northern quayside have been demolished for low-rise apartments fronted by a landscaped promenade. In the northeastern corner, the brick silos have been retained and repurposed into a Maritime Heritage Museum, whereas the adjacent lorry yard has become a civic square.\n\nComparable modernization reshaped the southern and western zones. The central freight highway has been narrowed into a pedestrian boulevard, while the rail siding has been upgraded into a light-rail line terminating at a southeastern station replacing the former surface car park. To the southwest, disused sheds have been cleared for a restored coastal wetland park, and beside the unchanged lighthouse, the gravel jetty has been rebuilt as a ferry terminal.",
+        "rubricFocusNotes": {
+          "TA": "Report the macro shift from freight port to civic/ecological district in your Overview and account for every demolished, repurposed, newly built, and preserved feature.",
+          "CC": "Sweep systematically across geographic zones—Northern & Eastern Waterfront in Body 1, Southern & Western Zones in Body 2—for effortless spatial tracking.",
+          "LR": "Deploy exact urban redevelopment collocations ('sweeping regeneration', 'demolished to make way for', 'adaptively preserved', 'repurposed into', 'remains intact').",
+          "GRA": "Control Present Perfect Passive ('has been narrowed', 'have been cleared') alongside Past Simple for vanished 1995 structures ('that previously lined')."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Map Transformation & Spatial Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l5-r1",
+            "prompt": "Which verb tense is most accurate when describing completed physical changes on a map comparing 1995 with the Present Day?",
+            "expectedKeyPoints": [
+              "Present Perfect Passive ('has been demolished', 'have been converted into')",
+              "Connects past redevelopment directly to current visible state"
+            ],
+            "options": [
+              "Present continuous active ('they are building a tram line in 1995')",
+              "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+              "Future passive ('the warehouses will have been demolished')"
+            ],
+            "answer": "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+            "explanation": "Past-to-Present map transformations link historical changes to the present day, making Present Perfect Passive the gold-standard form."
+          },
+          {
+            "id": "m3-l5-r2",
+            "prompt": "When an existing historic building stays standing on the second map but serves a new purpose (grain silos -> museum), which verb is most accurate?",
+            "expectedKeyPoints": [
+              "'Repurposed into' or 'converted into' (structure preserved, function updated)",
+              "Avoid 'demolished' or 'knocked down'"
+            ],
+            "options": [
+              "'Demolished and flattened into a museum'",
+              "'Retained and repurposed into a Maritime Heritage Museum'",
+              "'Relocated completely off the map'"
+            ],
+            "answer": "'Retained and repurposed into a Maritime Heritage Museum'",
+            "explanation": "Distinguishing demolition from adaptive conversion demonstrates Band 8.0 Lexical Resource precision and factual accuracy."
+          },
+          {
+            "id": "m3-l5-r3",
+            "prompt": "Why should you explicitly mention landmarks that did NOT change between the two maps?",
+            "expectedKeyPoints": [
+              "Preserved features are key visual anchors for Task Achievement",
+              "Provides contrast against surrounding redevelopment"
+            ],
+            "options": [
+              "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+              "Because you must reach 300 words on Academic Task 1",
+              "Unchanged features should always be ignored so the report stays brief"
+            ],
+            "answer": "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+            "explanation": "Noting preserved landmarks ('remains intact') anchors spatial descriptions cleanly and strengthens Task Achievement."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_vague_spatial_directions",
+          "task1_map_tense_mismatch",
+          "task1_omitted_preserved_landmark"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m3-l6": {
+    "id": "ielts-m3-l6",
+    "moduleId": "m3",
+    "orderIndex": 6,
+    "title": "General Training Formal Letters: Consistent Register & Full 3-Bullet Coverage",
+    "paper": "writing_task1",
+    "track": "general_training",
+    "macroThemeId": "work_life_gig_economy",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "CC",
+      "LR"
+    ],
+    "estimatedTotalMin": 32,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u5",
+        "coreLessonId": "u5-l2",
+        "prerequisiteSkillLabel": "Structuring formal correspondence with clear purpose and sign-off"
+      },
+      {
+        "coreUnitId": "u5",
+        "coreLessonId": "u5-l5",
+        "prerequisiteSkillLabel": "Converting complaints into diplomatic formal requests"
+      }
+    ],
+    "writingTask1Genres": [
+      "gt_formal_letter"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "General Training Writing Task 1 — Formal Letter (20m · 150+ Net Words)",
+        "timeBudgetLabel": "20m strict ceiling (2m map 3 bullets + 15m draft + 3m audit contractions/register)",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "CC",
+          "LR"
+        ],
+        "band6CeilingTrap": "Slipping contractions ('I can't attend', 'I'm writing'), conversational slang ('Thanks a lot!'), or mismatched sign-offs ('Yours sincerely' after 'Dear Sir or Madam') breaks formal tone consistency, while glossing over Bullet 3 in one rushed phrase caps Task Achievement at Band 6.0.",
+        "band75TargetShift": "Open with an immediate formal purpose line ('I am writing to formally request...'), give EVERY ONE of the 3 mandatory bullets its own balanced, fully developed paragraph, maintain strict contraction-free diplomatic modals ('I would be grateful if...'), and match 'Dear Sir or Madam,' strictly with 'Yours faithfully,'.",
+        "postU24ScopeNote": "Builds on your formal correspondence and polite-request skills from Core Units 1–24 and shifts directly into IELTS General Training Task 1 scoring rules. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u5",
+            "coreLessonId": "u5-l2",
+            "prerequisiteSkillLabel": "Structuring formal correspondence with clear purpose and sign-off"
+          },
+          {
+            "coreUnitId": "u5",
+            "coreLessonId": "u5-l5",
+            "prerequisiteSkillLabel": "Converting complaints into diplomatic formal requests"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Three-Compartment Diplomatic Briefcase",
+        "everydayMentalModel": "Think of a General Training Formal Letter as a diplomatic briefcase with three numbered compartments—one for each bullet point on the exam card. If you pack Compartments 1 and 2 thoroughly but toss only five words into Compartment 3, or accidentally slip a casual sticky note ('Hey, I can't make it!') inside an official board submission, the examiner immediately caps your Task Achievement. Clean, respectful, contraction-free prose across three balanced compartments wins Band 8.0 every time.",
+        "urduMentalModel": "جنرل ٹریننگ فارمل لیٹر میں دو اصول بینڈ 7.5+ کی ضمانت دیتے ہیں: پہلا یہ کہ سوال کے تینوں بلٹ پوائنٹس کو تین الگ، متوازن اور مکمل پیراگراف میں بیان کریں تاکہ کوئی نقطہ ادھورا نہ رہے؛ اور دوسرا یہ کہ پورے خط میں رسمی لہجہ (بغیر contractions جیسے don't یا can't) برقرار رکھیں۔ اگر خط 'Dear Sir or Madam' سے شروع ہو تو اختتام ہمیشہ 'Yours faithfully' پر کریں۔",
+        "oneLineTakeaway": "Pair 'Dear Sir or Madam,' with 'Yours faithfully,', eliminate every contraction, and dedicate one fully developed paragraph to each of the 3 mandatory bullets."
+      },
+      "coreConcept": {
+        "principleTitle": "Salutation-Signoff Pairing, Contraction-Free Register & 3-Bullet Expansion",
+        "explanation": "General Training Task 1 examiners grade Task Achievement (TA) on three pillars: crystal-clear opening purpose, consistent formal tone from first line to sign-off, and full extension of all 3 prompt bullets. In Formal letters (addressed to an unnamed official, director, or board), follow these non-negotiable conventions: (1) Open with 'Dear Sir or Madam,' and close strictly with 'Yours faithfully,' (reserve 'Yours sincerely,' only when a surname is known, e.g., 'Dear Ms. Malik,'); (2) State your purpose and reference detail in Sentence 1 without small talk ('I am writing with reference to Candidate Registration 4820 to request...'); (3) Dedicate one focused paragraph (~45–55 words) to each bullet point with concrete, realistic details rather than vague placeholders; and (4) Use zero contractions ('cannot', 'would appreciate', 'I am') and polite conditional diplomacy ('I would be grateful if the Board could consider...') instead of blunt imperatives ('Please fix this ASAP').",
+        "band6Specimen": {
+          "label": "Band 6.0 Formal Letter Excerpt (Contractions, Blunt Demand & Rushed Bullet 3)",
+          "excerpt": "Dear Sir or Madam, I'm writing because I can't come to the exam center on 18 November due to my client audit. Please give me an online test instead. Also let me know soon. Yours sincerely, Kamran",
+          "weaknessSummary": "Breaks formal register with contractions ('I'm', 'can't'), uses blunt imperative phrasing ('Please give me'), barely touches Bullet 3, and mismatches 'Dear Sir or Madam' with 'Yours sincerely'."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Formal Letter Excerpt (Diplomatic Modals & Exact Pairing)",
+          "excerpt": "Dear Sir or Madam, I am writing with regard to my upcoming Professional Project Certification examination (Reference 4820), scheduled for 18 November, to explain an unavoidable workplace conflict and formally request an alternative assessment arrangement.",
+          "strengthSummary": "Establishes unambiguous formal register, zero contractions, concrete reference specificity, and immediate alignment with the opening purpose."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "All 3 prompt bullets must be fully extended with concrete supporting details; omitting or under-developing even one bullet caps TA at Band 6.0."
+          },
+          {
+            "criterion": "CC",
+            "note": "Use a crisp one-paragraph-per-bullet structure following your opening purpose line so the reader can scan context, evidence, and requested action effortlessly."
+          },
+          {
+            "criterion": "LR",
+            "note": "Use authentic formal correspondence collocations ('unavoidable scheduling clash', 'supporting documentation', 'remote proctoring accommodation', 'at your earliest convenience') without stiff archaic jargon."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Match your salutation and sign-off before drafting: unnamed recipient -> 'Dear Sir or Madam,' + 'Yours faithfully,'.",
+          "Map each of the 3 bullets to its own dedicated paragraph with at least two concrete details (date, reference code, verification document, proposed alternative).",
+          "Convert blunt requests ('Give me another slot') into diplomatic formal conditionals ('I would be most grateful if the Board could authorize...').",
+          "Spend the final 2 minutes scanning specifically for stray contractions (don't, can't, I'm, won't) and confirming net length comfortably exceeds 150 words."
+        ],
+        "microCheck": {
+          "prompt": "Which closing line and sign-off accurately maintain Band 8.0 Formal GT Letter register after opening with 'Dear Sir or Madam,'?",
+          "awkwardBand6Sentence": "I'm hoping you'll reply soon so I don't miss my certificate. Yours sincerely, Tariq",
+          "naturalBand8Sentence": "I appreciate your time in reviewing this request and look forward to your guidance at your earliest convenience. Yours faithfully, Tariq Mahmood",
+          "why": "Zero contractions, diplomatic formal tone, and the exact official pairing of 'Dear Sir or Madam,' with 'Yours faithfully,'."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "general_training",
+        "genre": "gt_formal_letter",
+        "prompt": "You are registered for a mandatory weekend professional certification exam organized by a Regional Training and Certification Board, but an urgent employer assignment prevents you from attending the physical test center. Write a formal letter to the Director of Examinations covering all three bullet points below.",
+        "letterBullets": [
+          "Explain which certification examination you are registered for and the unexpected work commitment causing the scheduling clash.",
+          "Outline the supporting documentation you can provide from your employer to verify the situation.",
+          "Request a specific accommodation—either a remote proctored sitting or a transfer to the next monthly assessment window."
+        ],
+        "requiredOverviewTrends": [
+          "Open with 'Dear Sir or Madam,' and state the formal examination reference and scheduling conflict unambiguously in Paragraph 1.",
+          "Develop all three bullet points evenly across dedicated paragraphs with concrete dates, employer verification details, and clear requested options.",
+          "Sustain contraction-free formal diplomatic register throughout and close strictly with 'Yours faithfully,'."
+        ],
+        "band8ModelResponse": "Dear Sir or Madam,\n\nI am writing regarding my registration for the Regional Data Analytics Certification examination (Candidate Reference 4820), currently scheduled at the Lahore Testing Centre on 18 November. Regrettably, an urgent scheduling conflict has arisen because my engineering consultancy has assigned me to oversee a mandatory three-day municipal grid inspection in Multan from 17 to 19 November, which cannot be delegated to another analyst.\n\nAlthough I recognize that standard policies require fourteen days of advance notice for timetable adjustments, this client audit was finalized yesterday following an unexpected infrastructure review. To verify these circumstances, I have attached an official letter signed by our Operations Director confirming my deployment dates, together with my travel itinerary and registration receipt.\n\nGiven my thorough preparation over the past six months, I would be most grateful if the Board could authorize either an approved remote proctored examination from my hotel workspace on 18 November or a fee-waived transfer to the 16 December assessment window. I am fully prepared to complete any pre-exam hardware verification checks required.\n\nThank you for considering this request, and I look forward to your reply at your earliest convenience.\n\nYours faithfully,\nTariq Mahmood",
+        "rubricFocusNotes": {
+          "TA": "Extend every one of the 3 mandatory bullets with concrete, realistic particulars (reference number, exact dates, verification documents, two practical options).",
+          "CC": "Maintain clear paragraphing—Opening & Bullet 1, Bullet 2 (Verification), Bullet 3 (Diplomatic Request), and Formal Closing—with smooth cohesive referencing.",
+          "LR": "Use natural formal correspondence lexis ('unavoidable scheduling conflict', 'delegated', 'fee-waived transfer', 'hardware verification checks') with zero contractions.",
+          "GRA": "Combine polite conditional clauses ('I would be most grateful if the Board could authorize...'), concessions ('Although I recognize...'), and relative clauses ('which cannot be delegated')."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second GT Formal Letter Protocol Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l6-r1",
+            "prompt": "When a General Training Formal Letter opens with 'Dear Sir or Madam,', which sign-off obeys official formal correspondence rules?",
+            "expectedKeyPoints": [
+              "'Yours faithfully,' pairs strictly with unnamed recipients",
+              "'Yours sincerely,' is reserved for named recipients (e.g., Dear Ms. Khan,)"
+            ],
+            "options": [
+              "Yours sincerely,",
+              "Yours faithfully,",
+              "Best wishes,"
+            ],
+            "answer": "Yours faithfully,",
+            "explanation": "'Dear Sir or Madam,' always pairs with 'Yours faithfully,' in formal British/Commonwealth correspondence."
+          },
+          {
+            "id": "m3-l6-r2",
+            "prompt": "What triggers an immediate tone warning in a General Training Formal Letter?",
+            "expectedKeyPoints": [
+              "Informal contractions ('I'm', 'can't', 'don't') or casual slang",
+              "Maintain full uncontracted formal verbs throughout"
+            ],
+            "options": [
+              "Including a concrete candidate reference number and date",
+              "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+              "Writing a dedicated paragraph for each of the three prompt bullets"
+            ],
+            "answer": "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+            "explanation": "Contractions and casual slang break formal register consistency, lowering Task Achievement and Lexical Resource."
+          },
+          {
+            "id": "m3-l6-r3",
+            "prompt": "What happens if a 180-word GT letter develops Bullets 1 and 2 richly but addresses Bullet 3 in only a single vague clause?",
+            "expectedKeyPoints": [
+              "Under-developing any mandatory bullet caps Task Achievement around Band 6.0",
+              "Every bullet needs concrete, balanced extension"
+            ],
+            "options": [
+              "There is no penalty because total length exceeded 150 words",
+              "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+              "Only Grammatical Range is affected"
+            ],
+            "answer": "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+            "explanation": "Band 7.0+ Task Achievement requires clear, balanced development of all three bullet points."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_gt_formal_contraction_slip",
+          "task1_gt_salutation_signoff_mismatch",
+          "task1_gt_underdeveloped_bullet"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m3-l7": {
+    "id": "ielts-m3-l7",
+    "moduleId": "m3",
+    "orderIndex": 7,
+    "title": "General Training Semi-Formal & Personal Letters: Tone Calibration & Natural Idiom",
+    "paper": "writing_task1",
+    "track": "general_training",
+    "macroThemeId": "globalization_culture_tourism",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 32,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u9",
+        "coreLessonId": "u9-l5",
+        "prerequisiteSkillLabel": "Calibrating politeness and register between peers, hosts, and officials"
+      },
+      {
+        "coreUnitId": "u23",
+        "coreLessonId": "u23-l1",
+        "prerequisiteSkillLabel": "Writing warm apologies, invitations, and explanations naturally"
+      }
+    ],
+    "writingTask1Genres": [
+      "gt_semi_formal_letter",
+      "gt_personal_letter"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "General Training Writing Task 1 — Semi-Formal & Personal Tone Calibration (20m)",
+        "timeBudgetLabel": "20m strict ceiling (2m calibrate recipient tone + 15m draft + 3m check 3 bullets)",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Writing robotic courtroom legalese ('I hereby notify you of my arrival') to a friend or host family—or sliding into text-message slang ('Hey bro, thx!') when addressing a landlord, manager, or exchange coordinator—caps Tone & Task Achievement at Band 6.0.",
+        "band75TargetShift": "Calibrate tone cleanly to the exact social relationship: warm, courteous, approachable professionalism for Semi-Formal recipients ('Dear Mr. Alvarez,' ... 'Kind regards,') versus natural conversational warmth and everyday idiom for Personal friends ('Dear Samira,' ... 'Warm wishes,').",
+        "postU24ScopeNote": "Extends your register-switching and social correspondence fluency from Core Units 1–24 directly to General Training Task 1 Semi-Formal and Personal letters. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u9",
+            "coreLessonId": "u9-l5",
+            "prerequisiteSkillLabel": "Calibrating politeness and register between peers, hosts, and officials"
+          },
+          {
+            "coreUnitId": "u23",
+            "coreLessonId": "u23-l1",
+            "prerequisiteSkillLabel": "Writing warm apologies, invitations, and explanations naturally"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Adjusting the Thermostat Between a Guest Host and a Best Friend",
+        "everydayMentalModel": "You would never walk into a host coordinator's office wearing a formal judge's wig, nor would you text your neighborhood landlord in casual gaming slang. IELTS General Training tests whether your social thermostat is accurate: a Semi-Formal letter (to a host coordinator, colleague, or landlord you know by name) keeps a polite, warm, respectful temperature ('Dear Mr. Alvarez,', 'Kind regards,'), whereas a Personal letter (to a close friend or cousin) turns the warmth up with natural contractions and friendly phrasing ('Dear Samira,', 'It has been ages!', 'Warm wishes,').",
+        "urduMentalModel": "جنرل ٹریننگ میں نیم رسمی (Semi-Formal) اور ذاتی (Personal) خطوط کا سب سے بڑا فرق لہجے کا درست توازن ہے۔ میزبان، منیجر یا مالک مکان کو لکھتے وقت شائستہ اور خوشگوار پیشہ ورانہ انداز ('Dear Mr. Alvarez', 'Kind regards') رکھیں، جبکہ قریبی دوست کو قانونی یا خشک الفاظ ('I hereby inform you') لکھنے سے پرہیز کریں۔ تینوں بلٹ پوائنٹس کو واضح اور فطری تفصیل کے ساتھ مکمل کریں۔",
+        "oneLineTakeaway": "Match salutation, vocabulary warmth, and sign-off strictly to the recipient relationship—never import stiff legalese into personal letters or casual slang into semi-formal correspondence."
+      },
+      "coreConcept": {
+        "principleTitle": "The 3-Band Tone Spectrum: Formal vs. Semi-Formal vs. Personal Letters",
+        "explanation": "IELTS General Training Task 1 tests social register accuracy across three distinct bands of warmth: (1) Formal (unnamed official/board: 'Dear Sir or Madam,' / 'Yours faithfully,', zero contractions, institutional tone); (2) Semi-Formal (named host coordinator, landlord, club secretary, or colleague: 'Dear Mr. Alvarez,' / 'Kind regards,' or 'Yours sincerely,', warm polite phrasing such as 'Thank you again for coordinating...' and 'I would really appreciate any advice on...', avoiding stiff legalisms like 'hereby' as well as overly casual slang); and (3) Personal/Informal (close friend or relative: 'Dear Samira,' / 'Warm wishes,' or 'Take care,', natural everyday idioms like 'catch up over tea', 'count me in', and conversational contractions). Across all three types, every single one of the 3 mandatory bullets must still receive full, balanced paragraph development.",
+        "band6Specimen": {
+          "label": "Band 6.0 Semi-Formal Excerpt (Stiff Bureaucratic Over-Correction)",
+          "excerpt": "Dear Sir or Madam, I hereby formally notify your office that my flight arrives on 12 June. Pursuant to the cultural workshop, I shall present embroidery. Please ensure halal meals are provided immediately. Yours faithfully, Sana",
+          "weaknessSummary": "Uses stiff legal jargon ('hereby', 'pursuant to') and an unnamed formal salutation for a named exchange host coordinator, turning a warm cultural exchange email into a cold bureaucratic demand."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Semi-Formal Excerpt (Warm, Courteous & Specific)",
+          "excerpt": "Dear Mr. Alvarez, Thank you once again for all your help preparing for next month's cultural exchange week in Valencia. I am writing to share my confirmed arrival details, propose a hands-on workshop session, and mention one brief dietary preference ahead of the welcome dinner.",
+          "strengthSummary": "Strikes the exact semi-formal warmth appropriate for a named host coordinator—courteous, natural, well-structured, and free of both legalese and slang."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "Tone consistency is judged directly under Task Achievement in GT Task 1: calibrating accurately to a named host coordinator while extending all 3 bullets unlocks Band 7.5+."
+          },
+          {
+            "criterion": "LR",
+            "note": "Use warm, natural semi-formal collocations ('touch down', 'hands-on showcase', 'welcome reception', 'dietary preference') instead of robotic templates or casual texting abbreviations."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Blend polite indirect questions ('Could you let me know whether...?') with natural complex clauses ('provided that a small table is available', 'so that participants can try...')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Read the recipient line first to classify the exact social distance: Unnamed Official (Formal) vs. Named Host/Landlord/Colleague (Semi-Formal) vs. Close Friend/Relative (Personal).",
+          "Choose the matching opening and sign-off pair immediately (Semi-Formal: 'Dear Mr. Alvarez,' + 'Kind regards,'; Personal: 'Dear Samira,' + 'Warm wishes,').",
+          "Verify that your vocabulary avoids both extremes on a Semi-Formal task—zero bureaucratic legalese ('hereby', 'aforementioned') and zero text slang ('thx', 'gonna').",
+          "Give all 3 mandatory bullets balanced, vivid details and close with a warm forward-looking remark."
+        ],
+        "microCheck": {
+          "prompt": "You are writing to Mr. Alvarez, the named coordinator hosting your upcoming international cultural exchange visit. Which sentence achieves Band 8.0 Semi-Formal tone?",
+          "awkwardBand6Sentence": "Yo Mr. Alvarez, just letting you know I'm landing Tuesday so pick me up, cheers!",
+          "naturalBand8Sentence": "My flight is scheduled to arrive at Valencia Airport at 14:30 on Tuesday, 12 June, and I would be grateful if you could let me know the easiest train route to the residence hall.",
+          "why": "Respectful, warm, specific, and naturally courteous—perfectly calibrated for a named exchange host coordinator."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "general_training",
+        "genre": "gt_semi_formal_letter",
+        "prompt": "You have been invited to join a week-long international student cultural exchange hosted by Mr. Alvarez, the coordinator at a partner university abroad. Write a semi-formal letter to Mr. Alvarez covering all three bullet points below.",
+        "letterBullets": [
+          "Confirm your flight arrival time and ask about local public transport to the guest residence.",
+          "Describe the interactive cultural workshop or presentation you would like to contribute during the exchange week.",
+          "Mention a simple dietary or schedule preference so the host team can plan smoothly."
+        ],
+        "requiredOverviewTrends": [
+          "Open warmly with 'Dear Mr. Alvarez,' and establish an appreciative, courteous semi-formal tone free of both stiff legalese and casual slang.",
+          "Cover all three mandatory bullets in balanced paragraphs with concrete travel times, workshop details, and polite dietary/schedule notes.",
+          "Close naturally with a warm forward-looking line and 'Kind regards,'."
+        ],
+        "band8ModelResponse": "Dear Mr. Alvarez,\n\nThank you for organizing next month's cultural exchange week in Valencia and for sharing the welcome handbook. I am writing to confirm my arrival schedule, outline the workshop I hope to lead, and note one simple dietary preference before our group meals.\n\nMy flight from Islamabad touches down at Valencia Airport at 14:30 on Tuesday, 12 June. Although I am travelling with just one cabin bag, I would really appreciate your advice on whether the metro line or express airport shuttle offers the easiest connection to the North Campus residence ahead of the 17:00 check-in.\n\nFor Thursday afternoon's showcase, I would love to lead a forty-minute interactive workshop introducing traditional Pakistani woodblock textile printing alongside stories of regional craft cooperatives. Provided that a sturdy workbench and table covers are available, I will bring carved wooden stamps and washable dyes so every visiting student can print a keepsake cloth.\n\nFinally, regarding catering for the welcome dinner and excursions, I follow a halal diet and avoid shellfish, although vegetarian options are always a welcome alternative whenever convenient for your kitchen staff.\n\nI look forward to meeting you and the cohort next month.\n\nKind regards,\nSana Qureshi",
+        "rubricFocusNotes": {
+          "TA": "Sustain warm, respectful semi-formal tone throughout and extend all three bullets with specific times, workshop materials, and gracious dietary phrasing.",
+          "CC": "Guide Mr. Alvarez cleanly from warm greeting through Arrival Logistics, Workshop Proposal, Dietary Note, and Courteous Closing.",
+          "LR": "Use natural semi-formal expressions ('touch down', 'keepsake cloth', 'genuinely looking forward to', 'whenever convenient') avoiding both stiff legalese and slang.",
+          "GRA": "Incorporate polite indirect questions ('whether the metro line or... is more convenient') and conditional/concessive structures ('Provided that...', 'Although...')."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second GT Tone Calibration Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l7-r1",
+            "prompt": "Which salutation and sign-off pair fits a Semi-Formal GT letter to a named exchange coordinator (Mr. Alvarez)?",
+            "expectedKeyPoints": [
+              "'Dear Mr. Alvarez,' paired with 'Kind regards,' or 'Yours sincerely,'",
+              "Warm yet respectful professional distance"
+            ],
+            "options": [
+              "Dear Sir or Madam, ... Yours faithfully,",
+              "Dear Mr. Alvarez, ... Kind regards,",
+              "Hey Alvarez! ... Catch ya later,"
+            ],
+            "answer": "Dear Mr. Alvarez, ... Kind regards,",
+            "explanation": "Addressing a named coordinator with 'Dear Mr. Alvarez,' and closing with 'Kind regards,' hits the exact semi-formal tone."
+          },
+          {
+            "id": "m3-l7-r2",
+            "prompt": "Why does writing 'I hereby inform you pursuant to your invitation' harm a Personal or Semi-Formal GT letter?",
+            "expectedKeyPoints": [
+              "Bureaucratic legalese clashes with personal or semi-formal social distance",
+              "Tone mismatch lowers both Task Achievement and Lexical Resource"
+            ],
+            "options": [
+              "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+              "Because formal vocabulary is never allowed in IELTS Writing",
+              "Because the sentence is too short to meet the word count"
+            ],
+            "answer": "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+            "explanation": "GT Task 1 explicitly assesses appropriate register calibration to the specified reader."
+          },
+          {
+            "id": "m3-l7-r3",
+            "prompt": "How does a Personal letter to a close friend differ cleanly from a Formal letter to an examination board?",
+            "expectedKeyPoints": [
+              "Personal letters welcome warm everyday idiom, first-name greeting, and natural contractions",
+              "Formal letters require contraction-free diplomatic language and formal sign-off"
+            ],
+            "options": [
+              "Personal letters do not need to answer all three bullet points",
+              "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+              "Personal letters require only 80 words instead of 150"
+            ],
+            "answer": "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+            "explanation": "Every GT Task 1 letter requires 150+ words and full 3-bullet coverage, while tone adapts authentically to the recipient."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_gt_register_mismatch",
+          "task1_gt_stiff_legalese_trap",
+          "task1_gt_indirect_question_polish"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
   "ielts-m4-l1": {
     "id": "ielts-m4-l1",
     "moduleId": "m4",
@@ -10509,6 +14139,1458 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "task2_copied_prompt_discount",
           "task2_hollow_thesis_ceiling",
           "task2_mechanical_linker_overuse"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l2": {
+    "id": "ielts-m4-l2",
+    "moduleId": "m4",
+    "orderIndex": 2,
+    "title": "Qualified Opinion Essays (Agree / Disagree): Consistent Position Without Extremism",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "crime_law_rehabilitation",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TR",
+      "CC",
+      "GRA"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u8",
+        "coreLessonId": "u8-l4",
+        "prerequisiteSkillLabel": "Developing a focused claim-evidence-explanation argument paragraph"
+      },
+      {
+        "coreUnitId": "u20",
+        "coreLessonId": "u20-l2",
+        "prerequisiteSkillLabel": "Qualifying claims precisely instead of using sweeping generalizations"
+      }
+    ],
+    "writingTask2Genres": [
+      "opinion_agree_disagree"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Qualified Opinion Essay (40m · 250+ Net Words)",
+        "timeBudgetLabel": "40m full window (5m plan thesis + 30m draft + 5m audit extent & hedging)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+        "targetCriteria": [
+          "TR",
+          "CC",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Taking a sweeping, absolutist stance ('Prisons never work and should be abolished completely') makes arguments fragile and over-generalized, whereas switching sides mid-essay ('In Body 1 I agree, in Body 2 I disagree') creates a contradictory position that caps Task Response at Band 6.0.",
+        "band75TargetShift": "Declare an explicit qualified extent ('I largely agree...') in your introduction, acknowledge one legitimate boundary condition via a concise concession-plus-rebuttal structure ('While custodial sanctions remain vital for violent repeat crimes, non-violent first-time offenders...'), and defend two clear causal mechanisms consistently to the conclusion.",
+        "postU24ScopeNote": "Builds on argument paragraphing and qualified hedging from Core Units 1–24 and targets Band 8.0 IELTS Opinion essay consistency. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u8",
+            "coreLessonId": "u8-l4",
+            "prerequisiteSkillLabel": "Developing a focused claim-evidence-explanation argument paragraph"
+          },
+          {
+            "coreUnitId": "u20",
+            "coreLessonId": "u20-l2",
+            "prerequisiteSkillLabel": "Qualifying claims precisely instead of using sweeping generalizations"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Appellate Judge's Calibrated Ruling vs. All-or-Nothing Slogans",
+        "everydayMentalModel": "Imagine a courtroom judge deciding sentencing policy. If the judge bangs the gavel and declares 'Every single person who breaks any law deserves life in prison,' the ruling collapses on obvious exceptions. Yet if the judge says 'Both options are equally fine,' nobody knows what the court actually decided. A Band 8.0 writer sounds like a sharp appellate judge: state a clear majority verdict upfront, carve out the narrow exception honestly ('except in violent offenses'), and then prove why your ruling works better in practice.",
+        "urduMentalModel": "اوپینین مضمون (Agree / Disagree) میں دو انتہاؤں سے بچنا بینڈ 7.5+ کی کنجی ہے: ایک تو بے بنیاد انتہا پسندی (مثلاً تمام جیلوں کو مکمل ختم کر دیا جائے) اور دوسرا مضمون کے درمیان اپنا موقف بدل دینا۔ اپنے تعارف ہی میں واضح اور متوازن پوزیشن بیان کریں (I largely agree)، ایک مختصر استثنیٰ تسلیم کر کے اس کا مضبوط جواب دیں، اور اختتام تک اسی موقف پر قائم رہیں۔",
+        "oneLineTakeaway": "Commit to a clear, qualified extent in Sentence 2, use concession-plus-rebuttal to neutralize obvious counter-examples, and keep your verdict consistent across all four paragraphs."
+      },
+      "coreConcept": {
+        "principleTitle": "Extent Calibration, Concession-Plus-Rebuttal & Non-Contradictory Progression",
+        "explanation": "When a Task 2 prompt asks 'To what extent do you agree or disagree?', examiners check two things under Task Response (TR): clarity of extent and logical consistency from introduction to conclusion. Sweeping claims ('vocational courses always eliminate reoffending') lose credibility immediately because easy counter-examples disprove them, while unguided '50/50 agree-and-disagree' essays often sound confused. Band 8.0 essays deploy Qualified Commitment: state 'I strongly agree' or 'I largely agree' with an explicit scope qualifier (distinguishing non-violent first-time offenders from violent recidivists). Inside Body Paragraph 1, prove your primary mechanism (breaking the economic cycle of reoffending through employable credentials). Inside Body Paragraph 2, open with a brief concession to the opposing view ('Admittedly, public confidence demands proportional accountability...') and immediately pivot via rebuttal ('Yet restorative restitution paired with supervised apprenticeships delivers far more tangible accountability than idle detention').",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Sweeping Absolutism + Contradictory Flip)",
+          "excerpt": "Firstly, longer prison sentences always fail and never stop any crime, so jails should never be used. Secondly, however, prison is actually necessary to punish criminals and keep society safe, so governments must give longer sentences.",
+          "weaknessSummary": "Uses absolutist claims ('always fail', 'never stop') in Paragraph 1, then flatly contradicts its own thesis in Paragraph 2—leaving the examiner unable to discern a consistent position (TR capped at Band 6.0)."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Qualified Scope + Seamless Concession-Rebuttal)",
+          "excerpt": "Although serious violent offenses clearly require secure incarceration to protect public safety, I largely agree that non-violent first-time offenders should receive structured vocational training and restorative community service rather than extended custodial terms.",
+          "strengthSummary": "Establishes a nuanced, authoritative, and unmistakable stance right away, pre-empting the obvious violent-crime counter-argument while staying 100% consistent."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TR",
+            "note": "Answer the exact 'To what extent' question explicitly in the introduction and reaffirm the identical qualified extent in your conclusion without self-contradiction."
+          },
+          {
+            "criterion": "CC",
+            "note": "Build concession-plus-rebuttal smoothly inside a paragraph ('Admittedly... Yet this assumption overlooks...') so the opposing point reinforces rather than derails your central thesis."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Use hedged modal verbs ('tends to reduce', 'can inadvertently expose', 'is more likely to foster') and concessive clauses ('Although', 'While', 'Provided that') for nuanced academic precision."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Spot extreme absolutes in the prompt ('only', 'all', 'always', 'never')—those words are invitations to take a calibrated, qualified stance rather than a blind binary extreme.",
+          "Write a 2-part thesis naming your extent ('largely agree') plus the exact boundary condition ('for non-violent first-time offenders') and two mechanisms.",
+          "Verify that every body paragraph topic sentence unmistakably advances your thesis—even a concession paragraph must pivot back to prove why your verdict still holds.",
+          "Audit your draft for sweeping over-generalizations ('everyone', 'always', '100%') and replace them with calibrated academic hedging ('substantially lowers', 'frequently leads to')."
+        ],
+        "microCheck": {
+          "prompt": "Which thesis statement handles an Opinion prompt on rehabilitation vs. longer prison sentences at Band 8.0?",
+          "awkwardBand6Sentence": "In this essay I will examine both longer prison terms and job training, because prisons never work for anyone and every offender just needs a chance.",
+          "naturalBand8Sentence": "While secure custody remains essential for dangerous repeat offenders, I largely agree that directing non-violent first-time lawbreakers into certified vocational training and restorative restitution reduces recidivism far more effectively than prolonged imprisonment.",
+          "why": "Combines an explicit extent ('largely agree'), realistic scope qualification, and zero hollow announcements or sweeping generalizations."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "opinion_agree_disagree",
+        "prompt": "Some criminal justice reformers argue that non-violent first-time offenders should be placed in mandatory vocational training and restorative community programs instead of serving longer prison sentences. To what extent do you agree or disagree with this approach?",
+        "copiedPromptPhrasesToDiscount": [
+          "non-violent first-time offenders should be placed in mandatory vocational training",
+          "restorative community programs instead of serving longer prison sentences",
+          "criminal justice reformers argue that"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "Every coin has two sides"
+        ],
+        "ideaSupportHints": [
+          "Recidivism & peer-contamination mechanism: confining minor first-time lawbreakers alongside seasoned inmates frequently imparts criminal networks and erodes legitimate employment prospects upon release.",
+          "Restorative accountability mechanism: structured victim restitution and supervised civic labor compel offenders to repair tangible harm directly while retaining family ties and lawful routines.",
+          "Fiscal & public-safety boundary: reserving costly prison cells for violent or persistent offenders allows courts to fund accredited apprenticeships and probation oversight that lower repeat arrests."
+        ],
+        "band8ModelEssay": "Debates over sentencing policy increasingly question whether minor, non-violent lawbreakers benefit more from structured skill-building and civic repair than from extended incarceration. Although secure detention remains indispensable for violent or habitual crimes, I largely agree that diverting first-time non-violent individuals into supervised apprenticeships and community restitution yields far stronger long-term public safety than lengthened jail terms.\n\nExtended custodial sentences for low-risk offenses often intensify the very behaviors courts seek to curb. When an inexperienced offender is housed inside an overcrowded correctional facility alongside entrenched criminal networks, informal peer socialization frequently replaces lawful habits with illicit contacts. Upon release, the resulting criminal record and prolonged absence from the labor market sever access to stable wages, leaving many former inmates economically cornered and vulnerable to repeat offending. By contrast, requiring participants to complete accredited technical trades—such as electrical maintenance, carpentry, or logistics—directly addresses the financial instability that precipitates most property and fraud infractions.\n\nAdmittedly, skeptics worry that non-custodial sanctions may weaken deterrence or leave victims feeling ignored. Yet this criticism conflates rehabilitative supervision with leniency. Well-designed restorative programs impose rigorous obligations, including scheduled wage garnishment for victim compensation, mandatory attendance audits, and visible public-works service, whereas passive imprisonment merely isolates an individual at steep taxpayer expense without repairing local harm. Because municipal budgets are finite, redirecting funds from low-security cell maintenance toward strict probation monitoring and employer placement partnerships delivers both measurable accountability and lower repeat-arrest rates.\n\nIn conclusion, while serious violence must continue to attract firm custodial penalties, lengthening prison terms for minor initial infractions proves counterproductive. Combining compulsory trade certification with enforceable restorative obligations protects communities more effectively and sustainably.",
+        "rubricFocusNotes": {
+          "TR": "Commit to a clear qualified extent ('largely agree') in Paragraph 1, defend two causal mechanisms consistently, and rebut deterrence skepticism without reversing your stance.",
+          "CC": "Use smooth conceptual transitions ('By contrast,', 'Admittedly... Yet this criticism conflates...') rather than mechanical list openers across four clear paragraphs.",
+          "LR": "Deploy accurate justice and policy collocations ('custodial sentences', 'peer socialization', 'victim compensation', 'measurable accountability', 'repeat-arrest rates').",
+          "GRA": "Combine concessive openings ('Although secure detention remains...'), relative clauses ('that precipitates most property infractions'), and hedged precision cleanly."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Qualified Opinion & Rebuttal Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l2-r1",
+            "prompt": "Why does a 'qualified extent' thesis ('While X remains vital for violent cases, I largely agree...') typically outscore an absolutist thesis ('Prisons never work') in Task 2?",
+            "expectedKeyPoints": [
+              "Pre-empts obvious counter-examples while keeping the writer's position unmistakable",
+              "Demonstrates nuanced Band 7.5+ critical judgment instead of sweeping over-generalization"
+            ],
+            "options": [
+              "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+              "Because examiners deduct marks whenever a student chooses either agree or disagree",
+              "Because qualified sentences automatically count double toward the 250-word floor"
+            ],
+            "answer": "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+            "explanation": "Nuanced extent qualification shows mature analytical control while keeping your stance completely consistent from start to finish."
+          },
+          {
+            "id": "m4-l2-r2",
+            "prompt": "How should a concession sentence ('Admittedly, critics worry...') function inside Body Paragraph 2 of an Opinion essay?",
+            "expectedKeyPoints": [
+              "Acknowledge one realistic opposing concern briefly, then immediately rebut it to reinforce your thesis",
+              "Never abandon or contradict your original stance"
+            ],
+            "options": [
+              "Spend the entire paragraph proving the opposite side so the essay stays neutral",
+              "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+              "Copy the prompt verbatim into the middle of the paragraph"
+            ],
+            "answer": "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+            "explanation": "Concession-plus-rebuttal strengthens persuasion without falling into self-contradiction."
+          },
+          {
+            "id": "m4-l2-r3",
+            "prompt": "Which sentence demonstrates Band 8.0 academic hedging rather than sweeping absolutism?",
+            "expectedKeyPoints": [
+              "Uses calibrated verbs ('frequently erodes', 'tends to lower') rather than 'always' or 'never'",
+              "Matches causal strength to realistic evidence"
+            ],
+            "options": [
+              "Job training always fixes every single criminal forever without exception.",
+              "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+              "Nobody in society ever benefits from prison rules."
+            ],
+            "answer": "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+            "explanation": "Calibrated hedging ('tends to reduce', 'among low-risk lawbreakers') reflects authentic academic rigor."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_absolutist_overgeneralization",
+          "task2_mid_essay_stance_flip",
+          "task2_unrebutted_concession"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l3": {
+    "id": "ielts-m4-l3",
+    "moduleId": "m4",
+    "orderIndex": 3,
+    "title": "Discussion & Own View Essays: Balanced Steelmanning Without Fence-Sitting",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "ai_automation_future_work",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TR",
+      "CC",
+      "LR"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u8",
+        "coreLessonId": "u8-l5",
+        "prerequisiteSkillLabel": "Representing opposing views fairly before defending your own stance"
+      },
+      {
+        "coreUnitId": "u20",
+        "coreLessonId": "u20-l1",
+        "prerequisiteSkillLabel": "Bridging divergent perspectives into a coherent final conclusion"
+      }
+    ],
+    "writingTask2Genres": [
+      "discussion_both_views"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Discuss Both Views & Give Your Opinion (40m · 250+ Words)",
+        "timeBudgetLabel": "40m full window (5m steelman both views + 30m draft + 5m audit voice clarity)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+        "targetCriteria": [
+          "TR",
+          "CC",
+          "LR"
+        ],
+        "band6CeilingTrap": "Writing a lopsided caricature of the view you reject (strawmanning it in 2 weak lines), OR hiding your own opinion until the final sentence of the conclusion ('Both have good points, so I agree with the second one') caps Task Response at Band 6.0.",
+        "band75TargetShift": "Declare your own verdict directly in the introduction, represent View A fairly in third-person attribution ('Proponents of continuous analytics contend...') inside Body 1 before pinpointing its structural flaw, and defend your endorsed View B with sharper depth in Body 2.",
+        "postU24ScopeNote": "Builds on perspective attribution and synthesis skills from Core Units 1–24 and shifts directly into Band 8.0 Discussion-Essay Task Response mastery. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u8",
+            "coreLessonId": "u8-l5",
+            "prerequisiteSkillLabel": "Representing opposing views fairly before defending your own stance"
+          },
+          {
+            "coreUnitId": "u20",
+            "coreLessonId": "u20-l1",
+            "prerequisiteSkillLabel": "Bridging divergent perspectives into a coherent final conclusion"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Debate Moderator Who Fairly Summarizes Both Sides Then Casts a Clear Vote",
+        "everydayMentalModel": "Suppose two workplace teams debate whether software should track every keystroke or whether managers should judge finished deliverables alone. If you mock Team A with a silly cartoon argument, listeners stop trusting your judgment. Yet if you summarize both teams and walk off stage without ever stating which model works better, you failed the prompt's direct demand to 'give your own opinion.' A Band 8.0 writer steelmans the strongest case for the opposing view in third person—then clearly proves why the stronger model wins.",
+        "urduMentalModel": "'Discuss both views and give your own opinion' مضمون میں دو بنیادی غلطیاں بینڈ 6.0 پر روک دیتی ہیں: پہلی یہ کہ مخالف نقطہ نظر کو بہت کمزور یا ایک جملے میں نمٹا دیا جائے، اور دوسری یہ کہ اپنی رائے صرف آخری پیراگراف تک چھپا کر رکھی جائے۔ تعارف ہی میں اپنا واضح موقف بتائیں، پہلے پیراگراف میں دوسرے فریق کے مضبوط دلائل غیر جانبدار الفاظ میں بیان کریں، اور دوسرے پیراگراف میں اپنے منتخب موقف کو گہرے دلائل سے ثابت کریں۔",
+        "oneLineTakeaway": "State your own opinion upfront in the introduction, attribute the opposing view fairly in third person in Body 1, and defend your preferred view decisively in Body 2."
+      },
+      "coreConcept": {
+        "principleTitle": "Third-Person Steelmanning, Explicit Authorial Voice & Asymmetric Synthesis",
+        "explanation": "Every 'Discuss both views and give your own opinion' prompt carries three distinct Task Response obligations: View A, View B, AND your own clear stance throughout. Never confuse 'balanced discussion' with 'fence-sitting': Band 7.0+ TR explicitly requires a clear position visible from the introduction onward. Use clean four-paragraph architecture: (1) Paraphrase the debate and declare your stance in Sentence 2 ('While algorithmic activity tracking offers rapid operational visibility, I side firmly with outcome-centered evaluation...'); (2) Body Paragraph 1 presents the strongest rational case for the opposing view using clear distancing attribution ('Advocates of automated telemetry argue...', 'From an operational standpoint, managers value...') and ends with a crisp 1-sentence evaluative limit showing where that logic breaks down; (3) Body Paragraph 2 presents your endorsed position with rich causal mechanisms and a concrete workplace example; and (4) Conclusion synthesizes why View B's long-term advantages decisively prevail.",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Delayed Opinion + Unattributed Confusion)",
+          "excerpt": "Some managers use tracking software because they are greedy and lazy. On the other hand, some workers want freedom so they can work better. Both sides have advantages and disadvantages, and in my conclusion I will say which view I prefer.",
+          "weaknessSummary": "Caricatures View A ('greedy and lazy') instead of steelmanning its operational rationale, withholds the writer's own opinion in the introduction, and slips into vague fence-sitting."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Fair Attribution + Unmistakable Authorial Voice)",
+          "excerpt": "Proponents of automated productivity software contend that granular activity metrics help distributed organizations spot workflow bottlenecks and balance heavy workloads objectively. However, reducing knowledge work to keystroke counts and screen-time intervals confuses visible motion with genuine intellectual output.",
+          "strengthSummary": "Presents the strongest operational case for View A via crisp third-person attribution ('Proponents... contend'), then delivers an incisive evaluative critique aligned with the writer's thesis."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TR",
+            "note": "Make sure all three prompt tasks—View A, View B, and your own explicit position—are unmistakably clear and thoroughly developed, with zero last-minute surprises in the conclusion."
+          },
+          {
+            "criterion": "CC",
+            "note": "Use attribution markers ('Advocates of...', 'Supporters point out...') for the view you critique and personal/evaluative stance markers ('In my view,', 'More compellingly,') for your endorsed side so the reader never confuses whose opinion is speaking."
+          },
+          {
+            "criterion": "LR",
+            "note": "Deploy precise workplace and automation vocabulary ('granular telemetry', 'workflow bottlenecks', 'performative busyness', 'psychological autonomy', 'deliverable benchmarks')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Before drafting, identify the SINGLE strongest rational argument for the view you disagree with—never attack a weak caricature.",
+          "State your own preference explicitly in Sentence 2 of the introduction so your position stays transparent throughout.",
+          "Keep clear voice separation in Body 1 by opening with distancing attribution ('Proponents argue...') and closing with a concise evaluative limitation.",
+          "Give your endorsed view in Body 2 concrete causal mechanisms and a real-world workplace example so your final conclusion feels earned."
+        ],
+        "microCheck": {
+          "prompt": "Why does attributing View A with 'Proponents of continuous monitoring argue...' instead of stating it as bare fact protect Band 8.0 Task Response?",
+          "awkwardBand6Sentence": "Continuous monitoring boosts office fairness and improves every employee's performance. However, autonomous grading is better because monitoring ruins trust.",
+          "naturalBand8Sentence": "Advocates of automated monitoring maintain that real-time metrics help managers detect workload bottlenecks fairly; nevertheless, conflating screen activity with analytical value often erodes staff trust.",
+          "why": "Distancing attribution ('Advocates... maintain') prevents the essay from contradicting its own stance when transitioning into your endorsed opinion."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "discussion_both_views",
+        "prompt": "Some companies rely on automated tracking software to monitor remote and office employees' daily computer activity, while others argue that workers should be evaluated solely on completed deliverables and long-term outcomes. Discuss both views and give your own opinion.",
+        "copiedPromptPhrasesToDiscount": [
+          "rely on automated tracking software to monitor",
+          "daily computer activity, while others argue",
+          "evaluated solely on completed deliverables and long-term outcomes"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "Last but not least"
+        ],
+        "ideaSupportHints": [
+          "Steelman View A (activity analytics): large remote customer-support or logistics teams use real-time dashboards to spot stalled queues, identify under-staffed shifts, and allocate support swiftly.",
+          "Structural flaw of View A: in analytical or creative roles, keystroke and cursor monitoring incentivizes performative busyness (keeping screens active) while penalizing deep offline thinking.",
+          "Endorsed View B (outcome-based appraisal): anchoring reviews to transparent milestone quality, client impact, and peer collaboration rewards genuine efficiency and sustains professional trust."
+        ],
+        "band8ModelEssay": "As hybrid and remote arrangements become permanent fixtures of modern commerce, employers are divided between deploying digital surveillance tools to track minute-by-minute workstation activity and judging staff strictly by the quality of finished work. While granular telemetry can aid coordination in high-volume operational teams, I contend that outcome-based assessment fosters far stronger productivity, innovation, and retention.\n\nAdvocates of continuous digital monitoring present a practical operational rationale. In geographically dispersed enterprises—particularly call centers or real-time logistics desks—automated activity logs allow supervisors to identify sudden ticket backlogs, redistribute overloaded shifts, and flag disengaged staff before service standards deteriorate. Proponents also suggest that objective software timestamps reduce favoritism by replacing subjective manager impressions with standardized data. Nevertheless, this approach falters once applied beyond routine clerical tasks, because keystroke frequency and active-window minutes cannot measure strategic judgment, careful research, or quiet problem-solving away from a screen.\n\nA more compelling model evaluates personnel against transparent milestone targets and deliverable quality. When teams are granted autonomy over how they structure their workday, professionals concentrate on solving complex client challenges rather than staging performative busyness simply to satisfy an algorithm. Consider a software engineering squad or policy analyst who spends an hour sketching system architecture on paper before writing concise, defect-free code: under activity surveillance, that vital preparation looks like idle time, whereas outcome-oriented appraisal recognizes its superior end result. Pairing clear quarterly benchmarks with regular coaching check-ins preserves accountability while cultivating the psychological safety required for genuine creativity.\n\nIn conclusion, although automated workflow dashboards retain narrow utility for scheduling time-sensitive service queues, they provide a distorted lens for evaluating broader employee performance. Measuring substantive deliverables rather than continuous screen presence serves both organizational excellence and workforce morale far more effectively.",
+        "rubricFocusNotes": {
+          "TR": "Represent both monitoring advocates and outcome-based proponents thoroughly while keeping your own stance unmistakable from Paragraph 1 through the conclusion.",
+          "CC": "Use clear attribution ('Advocates of...', 'Proponents also suggest...') in Body 1 and smooth evaluative pivots ('Nevertheless, this approach falters...', 'A more compelling model...') into Body 2.",
+          "LR": "Integrate nuanced workplace collocations ('granular telemetry', 'performative busyness', 'psychological safety', 'substantive deliverables', 'ticket backlogs').",
+          "GRA": "Combine non-defining modifiers, conditional/contrastive clauses ('when teams are granted...', 'whereas outcome-oriented appraisal...'), and crisp colon illustrations cleanly."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Discussion & Voice Attribution Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l3-r1",
+            "prompt": "Where must your own opinion appear in a Band 7.5+ 'Discuss both views and give your own opinion' essay?",
+            "expectedKeyPoints": [
+              "Explicitly declared in the introduction and sustained consistently to the conclusion",
+              "Never hidden until the final sentence"
+            ],
+            "options": [
+              "Only in the final sentence of the conclusion so the body stays surprising",
+              "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+              "Omitted completely so the essay sounds unbiased"
+            ],
+            "answer": "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+            "explanation": "Band 7.0+ Task Response explicitly demands a clear position throughout the entire essay."
+          },
+          {
+            "id": "m4-l3-r2",
+            "prompt": "What does 'steelmanning' the opposing view in Body Paragraph 1 mean?",
+            "expectedKeyPoints": [
+              "Presenting the strongest rational argument for the opposing camp using third-person attribution",
+              "Then exposing its genuine practical boundary or limitation"
+            ],
+            "options": [
+              "Mocking the opposing side with exaggerated insults to prove your view quickly",
+              "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+              "Giving 90% of the essay to the opposing view and only one sentence to your own"
+            ],
+            "answer": "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+            "explanation": "Fair steelmanning fulfills the 'discuss both views' mandate without weakening your own eventual verdict."
+          },
+          {
+            "id": "m4-l3-r3",
+            "prompt": "Which sentence opening prevents voice confusion when discussing the view you ultimately disagree with?",
+            "expectedKeyPoints": [
+              "Use explicit distancing attribution ('Proponents contend...', 'Advocates maintain...')",
+              "Separates third-party claims from your own thesis"
+            ],
+            "options": [
+              "'Software surveillance is the single best way to manage every modern worker.'",
+              "'Advocates of continuous digital monitoring present a practical operational rationale...'",
+              "'Everyone knows tracking is right and also wrong at the same time.'"
+            ],
+            "answer": "'Advocates of continuous digital monitoring present a practical operational rationale...'",
+            "explanation": "Clear attribution signals that the claim belongs to proponents of View A, preventing contradiction when you champion View B."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_delayed_opinion_conclusion",
+          "task2_strawman_opposing_view",
+          "task2_unattributed_voice_clash"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l4": {
+    "id": "ielts-m4-l4",
+    "moduleId": "m4",
+    "orderIndex": 4,
+    "title": "Problem, Causes & Policy Solutions: Logical Causal Chains Over Generic Lists",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "public_health_longevity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TR",
+      "CC",
+      "LR"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l4",
+        "prerequisiteSkillLabel": "Writing evidence-backed cause-and-effect chains with hedged precision"
+      },
+      {
+        "coreUnitId": "u5",
+        "coreLessonId": "u5-l4",
+        "prerequisiteSkillLabel": "Linking specific policy remedies directly to root causes"
+      }
+    ],
+    "writingTask2Genres": [
+      "problem_causes_solutions"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Causes & Solutions Policy Essay (40m · 250+ Net Words)",
+        "timeBudgetLabel": "40m full window (5m map 1-to-1 cause-solution pairs + 30m draft + 5m audit)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+        "targetCriteria": [
+          "TR",
+          "CC",
+          "LR"
+        ],
+        "band6CeilingTrap": "Cramming four superficial causes into Body 1 ('stress, phones, fast food, traffic') and offering vague, mismatched wish-list advice in Body 2 ('governments should raise awareness and people should sleep earlier') leaves every claim undeveloped and stalls TR at Band 6.0.",
+        "band75TargetShift": "Select strictly TWO deep structural causes in Body 1—explaining the exact physiological or economic mechanism behind each—and pair them 1-to-1 in Body 2 with TWO concrete, enforceable municipal or workplace remedies naming the exact actor, tool, and measurable outcome.",
+        "postU24ScopeNote": "Builds on cause-and-effect precision and policy proposals from Core Units 1–24 and shifts directly into Band 8.0 Problem-Solution architecture. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l4",
+            "prerequisiteSkillLabel": "Writing evidence-backed cause-and-effect chains with hedged precision"
+          },
+          {
+            "coreUnitId": "u5",
+            "coreLessonId": "u5-l4",
+            "prerequisiteSkillLabel": "Linking specific policy remedies directly to root causes"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "A Physician Matching Each Prescription to a Specific Diagnosis",
+        "everydayMentalModel": "Imagine visiting a clinic with chronic exhaustion and receiving a list of six random guesses followed by 'You should try to be healthier.' That is a Band 6.0 Problem-Solution essay. A Band 8.0 doctor identifies the two exact root mechanisms—say, after-hours work emails disrupting circadian rhythm and urban neighborhoods lacking safe evening transit/walkways—and prescribes one targeted treatment directly mapped to each cause: enforceable right-to-disconnect rules plus mixed-use municipal zoning.",
+        "urduMentalModel": "اسباب اور حل (Causes & Solutions) کے مضمون میں چار پانچ سطحی وجوہات گنوانے اور آخر میں محض 'حکومت کو آگاہی پھیلانی چاہیے' لکھ دینے سے Task Response بینڈ 6.0 پر رک جاتا ہے۔ اس کے بجائے صرف دو گہرے بنیادی اسباب منتخب کر کے ان کا مکمل طریقہ کار بیان کریں، اور دوسرے پیراگراف میں ہر سبب کے عین مقابل ایک عملی اور قابلِ نفاذ پالیسی حل پیش کریں۔",
+        "oneLineTakeaway": "Develop two deep root causes with explicit mechanisms in Body 1, then map two targeted, actor-specific policy remedies 1-to-1 against those exact causes in Body 2."
+      },
+      "coreConcept": {
+        "principleTitle": "Depth Over Laundry Lists & 1-to-1 Cause-to-Policy Alignment",
+        "explanation": "Examiners explicitly distinguish 'undeveloped lists of ideas' (Band 6.0) from 'extended and well-supported main ideas' (Band 7.5–8.0). On any Causes & Solutions prompt, discipline yourself to the Two-by-Two Causal Mirror: (1) Introduction paraphrases the public-health trend and previews both root drivers and targeted institutional remedies; (2) Body Paragraph 1 unpacks strictly TWO structural causes (e.g., always-on digital work culture eroding restorative sleep + car-centric urban sprawl pairing long commutes with ultra-processed convenience meals) using multi-step causal chains ('A triggers B, which in turn elevates C'); (3) Body Paragraph 2 mirrors those exact two drivers 1-to-1 with concrete policy levers specifying WHO acts (labor regulators, municipal transit authorities, urban planners), WHAT instrument they deploy (statutory after-hours communication limits, subsidized transit corridors and fresh-food zoning), and HOW it neutralizes the root mechanism; and (4) Conclusion ties both remedies back to sustainable population longevity.",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Laundry List + Vague 'Raise Awareness' Remedy)",
+          "excerpt": "There are many causes of poor sleep and bad health, such as phones, busy jobs, traffic jams, stress, and junk food. To solve this, governments should run TV campaigns to raise awareness and individuals must simply manage their time better.",
+          "weaknessSummary": "Lists five unexplained nouns instead of unpacking causal mechanisms, then falls back on the generic 'raise awareness' cliché without explaining how any structural barrier changes."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Multi-Step Mechanism + Targeted Structural Lever)",
+          "excerpt": "To counter boundaryless evening work expectations, labor ministries can enact statutory right-to-disconnect frameworks that restrict non-emergency managerial messaging outside contracted hours, thereby restoring predictable circadian recovery windows across corporate sectors.",
+          "strengthSummary": "Names the exact actor ('labor ministries'), exact policy instrument ('statutory right-to-disconnect frameworks'), and direct causal link back to Root Cause 1 ('restoring circadian recovery windows')."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TR",
+            "note": "Answer BOTH halves of the prompt (causes AND remedies) with equal analytical depth and direct logical alignment rather than tacking solutions onto a short final paragraph."
+          },
+          {
+            "criterion": "CC",
+            "note": "Reference Cause 1 and Cause 2 explicitly as you introduce Remedy 1 and Remedy 2 ('To curb this after-hours intrusion...', 'Equally vital is reshaping the commuting environment...') to build seamless paragraph-to-paragraph cohesion."
+          },
+          {
+            "criterion": "LR",
+            "note": "Use domain-accurate public health and urban policy collocations ('circadian disruption', 'metabolic disorders', 'ultra-processed convenience foods', 'active transit infrastructure', 'preventive intervention')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Limit yourself to strictly 2 root causes during your 5-minute outline so each receives 2–3 sentences of causal mechanism ('how' and 'why').",
+          "Check that each solution in Body 2 directly resolves one of your two causes from Body 1 (1-to-1 mirror).",
+          "Ban generic filler advice ('governments must raise awareness') unless paired with a concrete regulatory, fiscal, or infrastructural lever.",
+          "Use precise causal verbs ('precipitates', 'compounds', 'erodes', 'alleviates', 'mitigates') instead of repeating 'causes' and 'makes' five times."
+        ],
+        "microCheck": {
+          "prompt": "Which Body 2 remedy directly mirrors the root cause 'car-dependent commutes leaving workers too exhausted to cook nutritious meals' at Band 8.0?",
+          "awkwardBand6Sentence": "Governments should tell people to exercise more and eat vegetables because healthy habits are very important for life.",
+          "naturalBand8Sentence": "To reclaim lost evening hours and curb reliance on ultra-processed takeaways, city authorities should expand rapid public transit alongside zoning incentives that bring affordable fresh-produce markets directly into residential commuter hubs.",
+          "why": "Specifies exact actors ('city authorities'), concrete infrastructural tools ('rapid public transit', 'zoning incentives'), and maps directly onto the commuting/diet root cause."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "problem_causes_solutions",
+        "prompt": "In many rapidly growing metropolitan cities, rising rates of chronic sleep deprivation and metabolic health disorders are increasingly linked to round-the-clock work schedules and modern urban lifestyles. What are the primary causes of this trend, and what practical policy measures can address it effectively?",
+        "copiedPromptPhrasesToDiscount": [
+          "rising rates of chronic sleep deprivation and metabolic health disorders",
+          "round-the-clock work schedules and modern urban lifestyles",
+          "what practical policy measures can address it effectively"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "All in all"
+        ],
+        "ideaSupportHints": [
+          "Cause 1 (Always-on digital labor): late-night emails, rotating shift rosters, and smartphone notifications delay melatonin release and compress restorative sleep below physiological thresholds.",
+          "Cause 2 (Commuter time-poverty & food environment): congested, car-dependent urban sprawl consumes two hours daily, pushing exhausted residents toward sedentary evenings and calorie-dense convenience meals.",
+          "Matched Policy Remedies: enforceable statutory right-to-disconnect labor standards paired with municipal transit investment and neighborhood fresh-food / walkable green-corridor zoning."
+        ],
+        "band8ModelEssay": "Across expanding global metropolises, escalating chronic fatigue and diet-related illnesses have emerged as defining public-health challenges. Rather than stemming merely from weak individual willpower, these conditions are driven chiefly by always-on workplace expectations and time-consuming commuter geography—structural pressures that require coordinated labor regulations and healthier urban design.\n\nTwo interlocking environmental shifts explain why urban populations struggle to maintain restorative biological rhythms. The first driver is the erosion of clear boundaries between employment and personal rest. Because digital messaging platforms and global service schedules normalize late-evening inquiries, employees routinely remain mentally alert long past dusk; prolonged screen exposure suppresses natural sleep hormones, which in turn impairs glucose regulation and elevates long-term cardiovascular risk. Compounding this strain is sprawling, car-dependent urban design. When congested commutes devour two or more hours each day, fatigued households naturally abandon home cooking and evening exercise in favor of sedentary recovery and sodium-heavy convenience takeaways.\n\nReversing these health losses demands targeted institutional remedies aligned directly with both root drivers. To restore nightly circadian recovery, national labor ministries should enact enforceable right-to-disconnect statutes prohibiting non-emergency managerial contact outside contracted shifts, while mandating minimum rest intervals between rotating schedules in logistics and healthcare. Simultaneously, municipal planners can tackle commuter time-poverty by expanding reliable rapid transit lines, protecting illuminated pedestrian corridors, and offering property-tax incentives that place affordable fresh-produce grocers near major residential stations rather than clustering convenience outlets alone. Where such civic investments shorten daily travel and make nutritious staples effortless to obtain, healthier evening routines become the default choice rather than an uphill struggle.\n\nIn conclusion, urban sleep deficits and metabolic illnesses are largely predictable consequences of boundaryless work norms and exhausting city layouts. Enforcing clear after-hours labor protections alongside transit-oriented neighborhood planning offers a practical, durable path toward longer community health.",
+        "rubricFocusNotes": {
+          "TR": "Unpack two structural root causes with clear physiological/economic chains in Body 1 and pair them 1-to-1 with concrete, actor-specific policy measures in Body 2.",
+          "CC": "Mirror the exact order of causes in your remedies ('To restore nightly circadian recovery...', 'Simultaneously, municipal planners can tackle commuter time-poverty...') without mechanical starters.",
+          "LR": "Use authentic medical and civic collocations ('restorative biological rhythms', 'glucose regulation', 'time-poverty', 'right-to-disconnect statutes', 'transit-oriented neighborhood planning').",
+          "GRA": "Combine causal subordination ('Because digital messaging platforms...', 'When congested commutes devour...'), participial modifiers ('prohibiting non-emergency managerial contact'), and concise emphasis clauses."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Cause-to-Policy Mirror Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l4-r1",
+            "prompt": "Why does unpacking TWO deep root causes outperform listing FIVE quick causes in an IELTS Causes & Solutions essay?",
+            "expectedKeyPoints": [
+              "Band 7.5+ TR rewards extended causal mechanisms ('how' and 'why'), not undeveloped laundry lists",
+              "Two deep causes allow clear 1-to-1 alignment with two specific solutions"
+            ],
+            "options": [
+              "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+              "Because IELTS prohibits mentioning more than two nouns in any body paragraph",
+              "Because five causes would automatically violate the 250-word ceiling"
+            ],
+            "answer": "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+            "explanation": "Examiners explicitly cap undeveloped laundry lists at Band 6.0; depth and logical chain development unlock Band 7.5–8.0."
+          },
+          {
+            "id": "m4-l4-r2",
+            "prompt": "What transforms a weak Band 6.0 solution ('governments should raise awareness') into a Band 8.0 policy remedy?",
+            "expectedKeyPoints": [
+              "Specify the concrete actor (ministry/municipality), policy lever (statute, transit investment, tax incentive), and direct link to a stated cause",
+              "Show how the lever changes real-world behavior"
+            ],
+            "options": [
+              "Adding 'Firstly' and 'Moreover' at the beginning of the sentence",
+              "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+              "Repeating the essay prompt inside the solution paragraph"
+            ],
+            "answer": "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+            "explanation": "Specific institutional mechanisms demonstrate mature policy reasoning and elevate both TR and LR."
+          },
+          {
+            "id": "m4-l4-r3",
+            "prompt": "Which structural check verifies strong paragraph-to-paragraph cohesion in a Causes & Solutions essay?",
+            "expectedKeyPoints": [
+              "Each solution in Body 2 explicitly references and resolves a matching cause from Body 1",
+              "Avoids disconnected or mismatched remedies"
+            ],
+            "options": [
+              "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+              "Ensure Body 2 introduces completely new unrelated problems to broaden the topic",
+              "Put all solutions into one short sentence inside the conclusion"
+            ],
+            "answer": "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+            "explanation": "1-to-1 mirroring locks Task Response and Coherence & Cohesion together seamlessly."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_undeveloped_cause_list",
+          "task2_vague_awareness_solution",
+          "task2_mismatched_cause_remedy"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l5": {
+    "id": "ielts-m4-l5",
+    "moduleId": "m4",
+    "orderIndex": 5,
+    "title": "Advantages Outweigh Disadvantages: Comparative Value Weighting & Trade-Offs",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "globalization_culture_tourism",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TR",
+      "CC",
+      "GRA"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u13",
+        "coreLessonId": "u13-l2",
+        "prerequisiteSkillLabel": "Weighing competing benefits and drawbacks explicitly"
+      },
+      {
+        "coreUnitId": "u18",
+        "coreLessonId": "u18-l5",
+        "prerequisiteSkillLabel": "Addressing trade-offs and risks while justifying a clear verdict"
+      }
+    ],
+    "writingTask2Genres": [
+      "advantages_outweigh_disadvantages"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Advantages Outweigh Disadvantages (40m · 250+ Net Words)",
+        "timeBudgetLabel": "40m full window (5m set weighing criterion + 30m draft + 5m audit verdict)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+        "targetCriteria": [
+          "TR",
+          "CC",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Writing one neutral list of two pros in Body 1 and one neutral list of two cons in Body 2 without EVER applying an explicit weighing criterion ('why X outweighs Y') leaves the word 'outweigh' unanswered and caps Task Response at Band 6.0.",
+        "band75TargetShift": "Declare an explicit comparative verdict in Sentence 2 grounded in a clear criterion (such as permanence vs. short-term revenue), treat the lighter side concisely in Body 1 while flagging its narrow scope, and prove decisively in Body 2 why the heavier side's long-term consequences tip the scale.",
+        "postU24ScopeNote": "Builds on trade-off evaluation and comparative reasoning from Core Units 1–24 and shifts directly into Band 8.0 IELTS Value-Weighting mastery. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u13",
+            "coreLessonId": "u13-l2",
+            "prerequisiteSkillLabel": "Weighing competing benefits and drawbacks explicitly"
+          },
+          {
+            "coreUnitId": "u18",
+            "coreLessonId": "u18-l5",
+            "prerequisiteSkillLabel": "Addressing trade-offs and risks while justifying a clear verdict"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Balance Scale With a Clear Measurement Standard vs. Two Unweighed Shopping Bags",
+        "everydayMentalModel": "Suppose an examiner asks whether the advantages of budget mass tourism to fragile historic towns outweigh the disadvantages. Simply dropping two benefits into Bag A and two drawbacks into Bag B without placing them on a weighing scale never answers 'outweigh.' A Band 8.0 analyst states the exact standard of weight—for instance, irreversible housing displacement and ecological wear versus seasonal, leaky tourist revenue—so the scale visibly tips toward one decisive, justified verdict.",
+        "urduMentalModel": "'Do the advantages outweigh the disadvantages?' مضمون صرف فوائد اور نقصانات کی دو برابر فہرستیں لکھنے کا نام نہیں۔ لفظ 'outweigh' آپ سے واضح تقابلی فیصلہ مانگتا ہے۔ تعارف میں دوٹوک بتائیں کہ کون سا پلڑا بھاری ہے اور کس معیار (مثلاً طویل مدتی اثرات بمقابلہ عارضی منافع) کی بنیاد پر؛ کمزور پہلو پہلے پیراگراف میں اعتراف کے ساتھ بیان کریں اور بھاری پہلو کو دوسرے پیراگراف میں فیصلہ کن دلائل سے ثابت کریں۔",
+        "oneLineTakeaway": "Answer 'outweigh' explicitly with a clear comparative criterion (duration, permanence, or distribution of impact), never leave two unweighed lists."
+      },
+      "coreConcept": {
+        "principleTitle": "Asymmetric Weighing Criteria, Value Comparison Syntax & Irreversibility Framing",
+        "explanation": "Notice the critical verb in every 'Do the advantages outweigh the disadvantages?' prompt: OUTWEIGH demands a value judgment comparing relative significance, NOT merely counting items (having three tiny pros does not outweigh one irreversible catastrophe). Structure a Band 8.0 Outweigh essay cleanly: (1) Introduction paraphrases the phenomenon and commits immediately to which side outweighs the other plus the weighing yardstick ('Although low-cost tourism injects welcome seasonal income, I argue that its structural drawbacks decisively outweigh these gains because housing displacement and ecosystem degradation prove far harder to reverse'); (2) Body Paragraph 1 acknowledges the lighter side's real merit honestly, then exposes why those gains remain fragile or narrowly captured ('revenue leakage'); (3) Body Paragraph 2 establishes the heavier side's deeper, systemic, long-term weight using explicit comparative markers ('far more consequential', 'dwarfs these seasonal gains', 'irreversibly erodes'); and (4) Conclusion synthesizes the net trade-off cleanly without hedging back to 50/50.",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Unweighed Pros/Cons Lists)",
+          "excerpt": "On one hand, cheap flights bring money to local shops and create jobs for guides. On the other hand, tourists create trash and make rents expensive. Overall, tourism has both advantages and disadvantages for historic cities.",
+          "weaknessSummary": "Lists surface-level pros and cons equally without ever arguing why one side outweighs the other, leaving the core prompt question unanswered (TR <= 6.0)."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Explicit Weighing Yardstick & Comparative Verdict)",
+          "excerpt": "While budget travel undoubtedly generates rapid seasonal turnover for local hospitality venues, these short-term inflows are ultimately outweighed by permanent housing inflation and irreversible wear on fragile civic infrastructure.",
+          "strengthSummary": "Applies an explicit comparative standard (short-term seasonal turnover vs. permanent displacement and irreversible wear), directly answering 'outweigh' with Band 8.0 clarity."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TR",
+            "note": "Make the comparative judgment unmistakable in your introduction, body pivot, and conclusion—listing pros and cons neutrally cannot clear Band 6.5 on an Outweigh prompt."
+          },
+          {
+            "criterion": "CC",
+            "note": "Place the lighter side in Body 1 and transition via an explicit weighing bridge ('Yet these seasonal commercial gains pale beside the enduring structural costs...') into Body 2."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Leverage comparative subordination ('While seasonal cash flow fluctuates...', 'far more enduring than...', 'whereas long-term residents face...') to signal relative weight grammatically."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Choose a crisp weighing yardstick during planning—such as short-term vs. long-term permanence, narrow corporate capture vs. broad community cost, or reversible vs. irreversible harm.",
+          "State your explicit Outweigh verdict in Sentence 2 of the introduction (never say 'there are both pros and cons').",
+          "Build Body 1 around the lighter side plus its boundary/limitation, then let Body 2 tip the scale decisively using comparative weighting language.",
+          "Verify your conclusion reaffirms the exact same outweighing verdict without introducing brand-new arguments."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence actively weighs advantages against disadvantages rather than merely listing a drawback?",
+          "awkwardBand6Sentence": "Secondly, another disadvantage of mass tourism is that historic streets become crowded and apartment prices increase for local families.",
+          "naturalBand8Sentence": "Far more consequential than seasonal restaurant revenues is the permanent conversion of residential housing into short-stay rentals, which hollows out working neighborhoods long after peak travel months pass.",
+          "why": "Explicitly compares the weight of permanent neighborhood hollowing against seasonal restaurant revenues, directly fulfilling the 'outweigh' task."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "advantages_outweigh_disadvantages",
+        "prompt": "The expansion of budget airlines and short-stay booking platforms has brought large numbers of international visitors to small historic and ecologically fragile towns. Do the advantages of this development outweigh the disadvantages?",
+        "copiedPromptPhrasesToDiscount": [
+          "expansion of budget airlines and short-stay booking platforms",
+          "large numbers of international visitors to small historic",
+          "advantages of this development outweigh the disadvantages"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "Every coin has two sides"
+        ],
+        "ideaSupportHints": [
+          "Lighter side (benefits + boundary): low-fare access stimulates family guesthouses, artisan crafts, and heritage conservation ticket fees—yet much revenue leaks to external booking platforms and concentrates into peak months.",
+          "Heavier side 1 (permanent housing displacement): investors converting residential flats into holiday lets inflate rents beyond local wages, driving teachers, nurses, and young families out of historic centers.",
+          "Heavier side 2 (irreversible ecological & physical strain): fragile stonework, coastal aquifers, and municipal waste systems built for modest populations degrade rapidly under unchecked visitor surges."
+        ],
+        "band8ModelEssay": "Affordable aviation and digital accommodation apps have opened once-remote heritage towns and delicate natural landscapes to unprecedented global footfall. Although this accessibility delivers visible commercial opportunities for local hospitality providers, I contend that its enduring social and environmental disadvantages decisively outweigh those narrower economic gains unless visitor volumes are strictly capped.\n\nProponents rightly point out that affordable travel can revitalize sluggish regional economies. Small family cafés, traditional craft workshops, and independent guides benefit from steady foreign spending, while entrance receipts sometimes subsidize architectural restoration that cash-strapped municipalities could not finance independently. Even so, the breadth of these advantages is often overstated. Because major booking intermediaries and international carriers capture a sizable share of trip spending—and because visitor arrivals cluster sharply into brief peak seasons—much local employment remains precarious and low-paid rather than generating durable community wealth.\n\nFar heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems. When landlords discover that weekly holiday lets yield triple the return of long-term leases, residential districts rapidly empty of teachers, clinic workers, and young families, hollowing out authentic civic life in favor of souvenir corridors. Equally severe is the physical toll on fragile environments: ancient masonry, coastal freshwater reserves, and municipal sanitation grids engineered for modest local populations deteriorate rapidly under relentless tourist surges—damage that seasonal tax receipts rarely suffice to reverse. Compared with volatile seasonal cash flow, losing affordable housing and ecological integrity represents a far deeper, less reversible trade-off.\n\nIn conclusion, while budget international travel offers tangible short-term revenue for select local businesses, those uneven benefits are clearly outweighed by permanent residential displacement and environmental degradation. Without firm visitor quotas and short-stay rental limits, fragile heritage destinations risk sacrificing their own livability.",
+        "rubricFocusNotes": {
+          "TR": "Commit explicitly to whether advantages or disadvantages outweigh, justify the verdict via a clear weighing yardstick (reversible seasonal cash vs. irreversible displacement/wear), and sustain it throughout.",
+          "CC": "Place the lighter side (with its built-in limitation) in Body 1, then pivot via comparative weighting ('Far heavier and more permanent...') into Body 2.",
+          "LR": "Use precise tourism and urban-impact collocations ('unprecedented global footfall', 'revenue capture', 'holiday lets', 'civic livability', 'municipal sanitation grids').",
+          "GRA": "Leverage comparative inversions ('Far heavier and more permanent are the structural costs...'), concessive clauses ('Although...'), and causal chains cleanly."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Comparative Weighting Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l5-r1",
+            "prompt": "Why does writing two neutral pros in Body 1 and two neutral cons in Body 2 cap Task Response at Band 6.0 on an 'Advantages Outweigh Disadvantages' prompt?",
+            "expectedKeyPoints": [
+              "Listing both sides neutrally fails to answer the comparative verb 'outweigh'",
+              "Band 7.0+ requires an explicit weighing judgment supported by a clear standard"
+            ],
+            "options": [
+              "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+              "Because you are only allowed to discuss advantages and must ignore disadvantages completely",
+              "Because Body 1 must always be twice as long as Body 2"
+            ],
+            "answer": "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+            "explanation": "'Outweigh' requires explicit comparative weighting (e.g., permanence, scale, or irreversibility), not neutral listing."
+          },
+          {
+            "id": "m4-l5-r2",
+            "prompt": "Which weighing yardstick makes a Band 8.0 Outweigh argument especially persuasive?",
+            "expectedKeyPoints": [
+              "Comparing short-term/narrow gains against permanent/irreversible community-wide costs",
+              "Provides objective criteria for why the scale tips"
+            ],
+            "options": [
+              "Simply claiming 'There are three pros and only two cons, so pros win'",
+              "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+              "Ending with 'Every coin has two sides so both are equal'"
+            ],
+            "answer": "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+            "explanation": "Evaluating relative permanence, scope, and reversibility demonstrates Band 8.0 critical sophistication."
+          },
+          {
+            "id": "m4-l5-r3",
+            "prompt": "Which sentence structure provides the cleanest transition from Body 1 (the lighter side) to Body 2 (the heavier side)?",
+            "expectedKeyPoints": [
+              "Comparative bridge explicitly contrasting Body 1's weight against Body 2's deeper cost",
+              "Example: 'Far heavier and more permanent are the structural costs...'"
+            ],
+            "options": [
+              "'Secondly, here are some disadvantages too.'",
+              "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+              "'In a nutshell, I will now list the opposite side.'"
+            ],
+            "answer": "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+            "explanation": "A comparative inverted transition links paragraphs cohesively while reinforcing both GRA and TR."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_unweighed_pros_cons_list",
+          "task2_missing_outweigh_criterion",
+          "task2_fence_sitting_conclusion"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l6": {
+    "id": "ielts-m4-l6",
+    "moduleId": "m4",
+    "orderIndex": 6,
+    "title": "Two-Part Direct Questions: Equal Task Response Across Dual Sub-Prompts",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "arts_heritage_funding",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TR",
+      "CC",
+      "LR"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u20",
+        "coreLessonId": "u20-l4",
+        "prerequisiteSkillLabel": "Structuring multi-part synthesis essays so no sub-question is under-developed"
+      },
+      {
+        "coreUnitId": "u4",
+        "coreLessonId": "u4-l4",
+        "prerequisiteSkillLabel": "Articulating public-value arguments for heritage and cultural stewardship"
+      }
+    ],
+    "writingTask2Genres": [
+      "two_part_direct_question"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Two-Part Direct Question Essay (40m · 250+ Net Words)",
+        "timeBudgetLabel": "40m full window (5m map 50/50 split + 30m draft + 5m audit both sub-answers)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+        "targetCriteria": [
+          "TR",
+          "CC",
+          "LR"
+        ],
+        "band6CeilingTrap": "Spending 180 words on Question 1 (why younger audiences rarely visit museums) and cramming Question 2 (whether public taxes should fund free admission) into two rushed sentences at the end triggers the classic Band 6.0 'unevenly addressed prompt' Task Response cap.",
+        "band75TargetShift": "Preview concise direct answers to BOTH questions in your introduction thesis, allocate strictly 50% of your body space (~95–105 words) to Question 1 in Body 1 and 50% (~95–105 words) to Question 2 in Body 2, and unify both answers smoothly in the conclusion.",
+        "postU24ScopeNote": "Builds on multi-part synthesis and public-value argumentation from Core Units 1–24 and targets Band 8.0 dual-question balance. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u20",
+            "coreLessonId": "u20-l4",
+            "prerequisiteSkillLabel": "Structuring multi-part synthesis essays so no sub-question is under-developed"
+          },
+          {
+            "coreUnitId": "u4",
+            "coreLessonId": "u4-l4",
+            "prerequisiteSkillLabel": "Articulating public-value arguments for heritage and cultural stewardship"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Twin-Engine Aircraft That Needs Equal Thrust From Both Engines",
+        "everydayMentalModel": "A Two-Part Direct Question prompt is a twin-engine plane: Engine 1 answers an analytical 'Why?' question and Engine 2 answers a normative 'Should governments...?' question. If Engine 1 runs at full power for three-quarters of the essay while Engine 2 sputters for two sentences before landing, the aircraft veers off course and stalls at Band 6.0. Giving each sub-question its own full, balanced body paragraph keeps your essay flying straight into Band 8.0.",
+        "urduMentalModel": "دو حصوں والے براہِ راست سوال (Two-Part Direct Question) میں اکثر طلبہ پہلے سوال پر بہت طویل پیراگراف لکھ دیتے ہیں اور دوسرے سوال کو آخر میں دو مختصر جملوں میں نمٹا دیتے ہیں، جس سے Task Response بینڈ 6.0 پر رک جاتا ہے۔ تعارف ہی میں دونوں سوالوں کے واضح اور مختصر جواب دیں، پھر Body 1 مکمل طور پر پہلے سوال اور Body 2 مکمل طور پر دوسرے سوال کے لیے برابر (50/50) مختص کریں۔",
+        "oneLineTakeaway": "Answer BOTH sub-questions explicitly in your thesis, split Body 1 and Body 2 strictly 50/50 (one sub-question per paragraph), and synthesize both conclusions together."
+      },
+      "coreConcept": {
+        "principleTitle": "50/50 Structural Symmetry, Dual-Thesis Framing & Cross-Question Linkage",
+        "explanation": "Two-Part Direct Question prompts combine two distinct cognitive demands—often an explanatory diagnosis ('Why are traditional museums and concert halls struggling to draw younger visitors?') paired with a policy verdict ('Should municipal tax revenues subsidize free admission for everyone?'). Examiners grade whether BOTH parts receive full, clear, well-supported answers. Follow the Twin-Pillar Blueprint: (1) Introduction: Sentence 1 paraphrases the cultural trend without copying prompt strings; Sentence 2 answers BOTH Question 1 (stating the core reasons for low youth attendance) AND Question 2 (declaring your explicit stance on tax-funded free entry); (2) Body Paragraph 1 (~100 words): develops Question 1 cleanly with two concrete explanatory mechanisms (static display formats competing against interactive digital leisure + steep ticket pricing and rigid daytime hours); (3) Body Paragraph 2 (~100 words): pivots smoothly from those exact barriers into Question 2, defending a targeted public-funding verdict (free permanent-collection entry funded through civic budgets, paired with paid special exhibitions and interactive curation); and (4) Conclusion: ties both answers into one unified final statement.",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Thesis Answers Only Q1 + Rushed Q2)",
+          "excerpt": "Young people do not visit museums because smartphones are more fun and tickets cost money. In my essay I will explain why this happens. ... Finally, I also think governments should make museums free because culture is good for society.",
+          "weaknessSummary": "Omits an explicit answer to Question 2 in the introduction and compresses the entire public-funding debate into a single undeveloped closing remark (TR capped at Band 6.0)."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Dual-Answer Thesis Previewing Both Sub-Prompts)",
+          "excerpt": "Declining youth attendance largely stems from passive exhibition design and restrictive pricing; nevertheless, while municipal budgets should guarantee free access to permanent galleries, subsidies must be paired with modernized curation rather than replacing commercial revenue entirely.",
+          "strengthSummary": "Answers BOTH Question 1 and Question 2 concisely in one crisp thesis sentence, telegraphing the exact 50/50 architecture of Body 1 and Body 2."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TR",
+            "note": "Check your two body paragraphs at minute 35: if Body 1 is 135 words and Body 2 is 55 words, rebalance immediately so both sub-prompts receive comparable analytical depth."
+          },
+          {
+            "criterion": "CC",
+            "note": "Bridge Body 1 into Body 2 logically ('Because affordability accounts for only half of this disengagement, public funding alone...') so the two sub-answers feel like one unified essay rather than two unrelated mini-answers."
+          },
+          {
+            "criterion": "LR",
+            "note": "Use refined cultural-policy vocabulary ('passive curation', 'participatory exhibits', 'civic stewardship', 'permanent collections', 'equitable cultural access')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Underline Question 1 and Question 2 separately during planning and write a 1-line direct answer to EACH before drafting Sentence 1.",
+          "Confirm your introduction thesis explicitly answers BOTH questions—never leave Question 2 unmentioned until Body 2.",
+          "Budget roughly 95–105 words for Body 1 (Question 1 exclusively) and 95–105 words for Body 2 (Question 2 exclusively) so neither prompt half is starved.",
+          "Link Body 2 directly back to Body 1's findings in your opening topic sentence so the whole essay reads as a single coherent argument."
+        ],
+        "microCheck": {
+          "prompt": "What is the cleanest way to structure an IELTS Two-Part Direct Question essay asking (1) why youth visit museums less and (2) whether city taxes should fund free entry?",
+          "awkwardBand6Sentence": "Write two body paragraphs about why youth dislike museums, then answer whether taxes should pay for tickets inside the conclusion.",
+          "naturalBand8Sentence": "Answer both sub-questions upfront in the thesis, dedicate Body 1 fully to the causes of declining youth attendance, dedicate Body 2 equally to your public-funding verdict, and unify both in the conclusion.",
+          "why": "Equal 50/50 body allocation and upfront dual-thesis framing satisfy Band 8.0 Task Response across every prompt component."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "two_part_direct_question",
+        "prompt": "In many cities, traditional public museums and performing arts centers struggle to attract younger audiences. Why is this happening, and should local governments use public tax revenues to subsidize free admission for all residents?",
+        "copiedPromptPhrasesToDiscount": [
+          "traditional public museums and performing arts centers struggle to attract",
+          "local governments use public tax revenues to subsidize free admission",
+          "subsidize free admission for all residents"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "Last but not least"
+        ],
+        "ideaSupportHints": [
+          "Q1 Cause 1 (Curatorial & scheduling mismatch): static glass-case displays and strict weekday closing times struggle to compete with on-demand interactive media and evening social venues.",
+          "Q1 Cause 2 (Financial barrier): rising ticket prices deter students and early-career earners from experimenting with unfamiliar art forms or classical performances.",
+          "Q2 Qualified Funding Verdict: municipal budgets should fund free permanent-collection entry and youth passes as civic education, while recovering costs through paid touring blockbusters, private endowments, and evening cultural events."
+        ],
+        "band8ModelEssay": "Historic galleries and live performance venues across numerous urban centers are witnessing steadily shrinking turnout among adolescents and young adults. This disengagement stems primarily from static presentation formats and restrictive admission fees; accordingly, while city budgets should finance free entry to core permanent collections, public support is most defensible when combined with interactive curation and revenue-generating touring shows.\n\nTwo practical barriers explain why younger generations frequently bypass established cultural institutions. The most prominent obstacle is experiential mismatch. Raised on participatory digital media and social evening entertainment, students often perceive silent, glass-cased galleries with rigid daytime hours as distant and uninviting rather than relevant to contemporary civic debates. Compounding this format gap is straightforward price sensitivity. When single theatre tickets or major exhibition passes rival a week of student transport expenses, young residents with modest discretionary incomes are reluctant to gamble on unfamiliar historical or artistic genres, gradually severing the habit of regular cultural attendance.\n\nBecause cost accounts for a substantial portion of that barrier, using municipal taxation to guarantee free general admission represents a sound investment in shared civic stewardship. Just as public libraries and neighborhood parks preserve democratic access to knowledge regardless of household wealth, open permanent galleries allow school cohorts and lower-income families to encounter regional heritage without financial friction. At the same time, blanket subsidies need not burden local taxpayers excessively if cultural boards adopt tiered financing—charging commercial rates for headline touring exhibitions, evening concerts, and venue rentals while channeling those surpluses into hands-on youth workshops and digital storytelling.\n\nIn conclusion, outdated exhibition formats and steep ticket prices together explain declining youth participation in traditional arts venues. Sustaining free baseline admission through municipal funding—paired with dynamic programming and selective commercial fees—best preserves vibrant cultural institutions for future cohorts.",
+        "rubricFocusNotes": {
+          "TR": "Address BOTH direct questions with equal ~100-word analytical depth, previewing both answers in the introduction and unifying them cleanly in the conclusion.",
+          "CC": "Connect Question 1 seamlessly into Question 2 ('Because cost accounts for a substantial portion of that barrier...') with zero mechanical linkers.",
+          "LR": "Deploy nuanced cultural and fiscal collocations ('experiential mismatch', 'discretionary incomes', 'civic stewardship', 'tiered financing', 'financial friction').",
+          "GRA": "Combine participial openers ('Raised on participatory digital media...', 'Compounding this format gap...'), conditional clauses ('if cultural boards adopt...'), and balanced parallel phrases."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Dual-Question Balance Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l6-r1",
+            "prompt": "What is the most frequent Task Response mistake candidates make on an IELTS Two-Part Direct Question essay?",
+            "expectedKeyPoints": [
+              "Over-developing Question 1 while rushing or neglecting Question 2",
+              "Uneven prompt coverage caps TR around Band 6.0"
+            ],
+            "options": [
+              "Dedicating Body 1 equally to Question 1 and Body 2 equally to Question 2",
+              "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+              "Stating answers to both sub-questions inside the introduction thesis"
+            ],
+            "answer": "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+            "explanation": "Both sub-questions carry equal weight; starving Question 2 caps Task Response immediately."
+          },
+          {
+            "id": "m4-l6-r2",
+            "prompt": "How should the opening topic sentence of Body Paragraph 2 enhance Cohesion & Coherence on a Two-Part Direct Question essay?",
+            "expectedKeyPoints": [
+              "Bridge explicitly from Body 1's explanation into Body 2's policy/opinion answer",
+              "Creates one unified narrative instead of two disconnected mini-essays"
+            ],
+            "options": [
+              "Start cold with 'Now I will answer the second question of the essay prompt'",
+              "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+              "Repeat the exact wording of the prompt question verbatim"
+            ],
+            "answer": "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+            "explanation": "A conceptual bridge binds both sub-prompts into one cohesive Band 8.0 essay."
+          },
+          {
+            "id": "m4-l6-r3",
+            "prompt": "What must your Introduction thesis contain on a Two-Part Direct Question prompt?",
+            "expectedKeyPoints": [
+              "Clear, concise direct answers to BOTH Question 1 and Question 2",
+              "Zero hollow announcement sentences"
+            ],
+            "options": [
+              "Only a paraphrase of the topic with no stance until Body 2",
+              "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+              "A rhetorical question copied straight from the prompt"
+            ],
+            "answer": "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+            "explanation": "Previewing both answers establishes immediate Task Response clarity from the opening paragraph."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_uneven_dual_prompt_coverage",
+          "task2_incomplete_dual_thesis",
+          "task2_disconnected_two_part_body"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l7": {
+    "id": "ielts-m4-l7",
+    "moduleId": "m4",
+    "orderIndex": 7,
+    "title": "Band 7.5+ Lexical Chaining, Nominalization & Eliminating Mechanical Linkers",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "media_advertising_trust",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "CC",
+      "LR"
+    ],
+    "estimatedTotalMin": 42,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 28,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u3",
+        "coreLessonId": "u3-l2",
+        "prerequisiteSkillLabel": "Upgrading mechanical transition words into natural clause-level cohesion"
+      },
+      {
+        "coreUnitId": "u17",
+        "coreLessonId": "u17-l4",
+        "prerequisiteSkillLabel": "Replacing repetitive verbs with concise academic noun phrases"
+      }
+    ],
+    "writingTask2Genres": [
+      "discussion_both_views",
+      "problem_causes_solutions"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Cohesion, Nominalization & Lexical Chains (40m · 250+ Words)",
+        "timeBudgetLabel": "40m full window (5m map lexical chains + 28m draft + 7m de-mechanize linkers)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Targeting Band 8.0 CC & LR)",
+        "targetCriteria": [
+          "CC",
+          "LR"
+        ],
+        "band6CeilingTrap": "Bolting formulaic signpost words onto the front of every sentence ('Firstly, ... Moreover, ... Furthermore, ... In a nutshell, ...') creates 'mechanical cohesion'—the exact descriptor phrase examiners cite when capping Coherence & Cohesion (CC) at Band 6.0.",
+        "band75TargetShift": "Delete repetitive front-loaded linkers and connect sentences seamlessly through Shell-Noun Referencing ('this behavioral profiling', 'such commercial asymmetry'), Academic Nominalization (turning wordy clauses into crisp noun subjects), and domain-wide Lexical Chains.",
+        "postU24ScopeNote": "Upgrades your Core Unit 1–24 clause-linking and nominalization mechanics into Band 8.0 IELTS Writing CC and LR fluency. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u3",
+            "coreLessonId": "u3-l2",
+            "prerequisiteSkillLabel": "Upgrading mechanical transition words into natural clause-level cohesion"
+          },
+          {
+            "coreUnitId": "u17",
+            "coreLessonId": "u17-l4",
+            "prerequisiteSkillLabel": "Replacing repetitive verbs with concise academic noun phrases"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Invisible Dovetail Carpentry vs. Loud Plastic Traffic Cones",
+        "everydayMentalModel": "When a beginner writer links ideas with 'Firstly, ... Secondly, ... Moreover, ... Furthermore, ... All in all,' it feels like placing bright orange plastic traffic cones between every single sentence—loud, repetitive, and clunky. A Band 8.0 writer works like a master carpenter using invisible dovetail joints: the end of Sentence 1 locks straight into the opening noun phrase of Sentence 2 ('platforms harvest teen browsing history' -> 'This continuous behavioral profiling allows advertisers...'), so ideas glide forward without a single mechanical starter.",
+        "urduMentalModel": "ہر جملے کے شروع میں 'Firstly, Secondly, Moreover, Furthermore, In a nutshell' لگانا مشینی ربط (mechanical cohesion) کہلاتا ہے جو Coherence & Cohesion کو بینڈ 6.0 پر روک دیتا ہے۔ بینڈ 8.0 کے لیے پچھلے جملے کے تصور کو اگلے جملے کے آغاز میں ایک جامع اسمی ترکیب (مثلاً This behavioral targeting یا Addressing such asymmetry) کے ذریعے جوڑیں—اس طرح تحریر فطری، علمی اور نہایت رواں ہو جاتی ہے۔",
+        "oneLineTakeaway": "Replace front-loaded 'Firstly / Moreover / Furthermore' signposts with shell-noun callbacks ('this commercial asymmetry'), academic nominalization, and natural lexical chains."
+      },
+      "coreConcept": {
+        "principleTitle": "Shell-Noun Referencing, Academic Nominalization & Zero-Cliché Lexical Chaining",
+        "explanation": "In the official IELTS Band 8.0 Coherence & Cohesion rubric, cohesion is managed 'so that it attracts no attention.' Three techniques deliver invisible Band 8.0 flow: (1) Shell-Noun Referencing (This/Such + Abstract Summary Noun): encapsulate the entire previous sentence in a 2-to-3-word academic noun phrase ('platforms log every scroll pause and search query' -> 'This granular data harvesting enables...'). (2) Academic Nominalization: compress wordy verb clauses ('when companies advertise impulsively to teenagers, teenagers lose trust') into dense, formal subjects ('Persistent algorithmic targeting erodes adolescent consumer trust'). (3) Lexical Chaining: avoid repeating one bare word ('advertising' ten times) by weaving accurate contextual equivalents across paragraphs ('commercial messaging', 'personalized promotions', 'behavioral profiling', 'sponsored endorsements', 'regulatory safeguards').",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Mechanical Linkers + Verb-Heavy Repetition)",
+          "excerpt": "Firstly, online companies advertise too much to teenagers on apps. Secondly, teenagers buy things they do not need. Moreover, they do not know when an ad is fake. Furthermore, governments should stop ads for kids. In a nutshell, advertising is bad.",
+          "weaknessSummary": "Front-loads five mechanical signposts ('Firstly, Secondly, Moreover, Furthermore, In a nutshell'), repeats 'teenagers' and 'ads' monotonously, and uses zero nominalized noun phrases or shell-noun callbacks."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Invisible Shell-Noun Flow + Nominalized Precision)",
+          "excerpt": "By tracking scroll pauses, peer likes, and late-night searches, commercial algorithms assemble detailed psychological profiles of adolescent users. Such behavioral targeting blurs the boundary between genuine peer recommendations and paid endorsements, leaving younger consumers especially vulnerable to impulse spending.",
+          "strengthSummary": "Zero mechanical starters; Sentence 2 locks smoothly onto Sentence 1 via the shell-noun phrase 'Such behavioral targeting', elevating both CC and LR to Band 8.0."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "CC",
+            "note": "Use 'This/Such + abstract noun' callbacks and clause-level bridges so every sentence visibly extends the previous idea without shouting 'Moreover' or 'Furthermore'."
+          },
+          {
+            "criterion": "LR",
+            "note": "Build authentic lexical chains ('algorithmic curation' -> 'behavioral profiling' -> 'sponsored endorsements' -> 'commercial persuasion') instead of awkward thesaurus swaps."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Audit every sentence opener during revision: if more than one sentence starts with 'Firstly / Secondly / Moreover / Furthermore / All in all', delete the starter and replace it with a shell-noun callback ('This imbalance...', 'Addressing that vulnerability...').",
+          "Convert at least three wordy 'when people do X' clauses into crisp nominalized subjects ('Unregulated data collection...', 'Mandatory algorithmic transparency...').",
+          "Check that your key topic noun does not repeat identically across consecutive sentences—rotate accurate domain collocations instead.",
+          "Confirm every pronoun ('it', 'they', 'this') points unambiguously to one crystal-clear noun phrase (prefer 'this incentive' over bare ambiguous 'this')."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence upgrades 'Moreover, companies hide paid posts inside videos, and this makes teens buy useless gadgets' to Band 8.0 Cohesion & Nominalization?",
+          "awkwardBand6Sentence": "Furthermore, companies also disguise advertisements as creator videos, and this causes teenagers to purchase unnecessary items.",
+          "naturalBand8Sentence": "Disguising sponsored placements as organic creator reviews further erodes commercial transparency, nudging impressionable adolescents toward impulsive purchases.",
+          "why": "Deletes the mechanical 'Furthermore' starter, uses a crisp gerund-nominal subject ('Disguising sponsored placements...'), and weaves an authentic lexical chain ('commercial transparency', 'impulsive purchases')."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "problem_causes_solutions",
+        "prompt": "Digital platforms increasingly use personalized algorithmic advertising to target adolescents with tailored product promotions, raising concerns about impulse spending and declining media trust. Why is this practice problematic, and what safeguards should regulators and educators introduce?",
+        "copiedPromptPhrasesToDiscount": [
+          "use personalized algorithmic advertising to target adolescents",
+          "concerns about impulse spending and declining media trust",
+          "what safeguards should regulators and educators introduce"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "All in all"
+        ],
+        "ideaSupportHints": [
+          "Problem 1 (Behavioral asymmetry & impulse triggers): continuous tracking of scroll pauses, mood cues, and peer networks lets platforms time scarcity prompts right when adolescent self-regulation is lowest.",
+          "Problem 2 (Erosion of epistemic trust): blending undisclosed sponsored endorsements into organic creator feeds makes young viewers cynical toward legitimate journalism and public-health information alike.",
+          "Matched Safeguards: statutory bans on profiling minors' personal behavioral data for commercial ad auctions, paired with hands-on media-literacy curricula teaching students to audit persuasive incentives."
+        ],
+        "band8ModelEssay": "Modern social-media ecosystems rely heavily on predictive software to deliver hyper-tailored commercial promotions directly into teenage feeds. Because this automated persuasion exploits developmental vulnerabilities while blurring authentic content with paid influence, curbing its harms requires strict statutory limits on youth data profiling alongside practical classroom media literacy.\n\nThe core danger of hyper-targeted promotion lies in the stark asymmetry between corporate prediction engines and adolescent judgment. By logging micro-signals such as pause duration, late-evening browsing patterns, and peer interactions, commercial platforms infer moments of insecurity or fatigue and trigger scarcity-driven purchase prompts precisely when impulse control is weakest. Compounding this behavioral exploitation is the steady erosion of public credibility across digital media. When paid product placements are woven seamlessly into entertaining creator clips without unmistakable disclosure, young audiences struggle to distinguish independent commentary from covert marketing—an ambiguity that fosters unhealthy spending habits and broad cynicism toward credible civic reporting.\n\nCountering these interlocking risks calls for structural accountability rather than placing the entire burden on busy parents. On the regulatory front, national communications authorities should prohibit platforms from harvesting minors' behavioral histories for commercial ad bidding, restricting youth-facing promotions strictly to non-personalized contextual placement while enforcing prominent, standardized sponsorship labels. Complementing these legal guardrails, secondary schools should embed applied media-literacy workshops into core curricula. Rather than delivering abstract lectures, educators can guide students to dissect live recommendation feeds, inspect hidden affiliate incentives, and verify commercial claims independently—equipping future citizens with durable analytical skepticism.\n\nIn conclusion, algorithmic youth marketing magnifies impulse consumption and weakens trust in shared information spaces because opaque data profiling outpaces adolescent defenses. Pairing enforceable bans on minor-targeted behavioral tracking with hands-on digital literacy offers a proportionate and lasting safeguard.",
+        "rubricFocusNotes": {
+          "TR": "Develop both the behavioral/credibility problems and the paired regulatory + educational safeguards thoroughly without listing shallow points.",
+          "CC": "Demonstrate invisible Band 8.0 cohesion using shell-noun callbacks ('this automated persuasion', 'this behavioral exploitation', 'these interlocking risks', 'these legal guardrails') and zero mechanical linkers.",
+          "LR": "Maintain rich lexical chains ('hyper-tailored promotions', 'micro-signals', 'covert marketing', 'contextual placement', 'analytical skepticism') with zero awkward synonyms.",
+          "GRA": "Combine gerund/nominalized openings ('Compounding this...', 'Countering these...', 'Complementing these...'), relative clauses, and accurate dash emphasis cleanly."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Cohesion & Nominalization Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l7-r1",
+            "prompt": "What does 'Shell-Noun Referencing' look like when upgrading Coherence & Cohesion from Band 6.0 to Band 8.0?",
+            "expectedKeyPoints": [
+              "Encapsulating the prior sentence in 'This/Such + abstract summary noun'",
+              "Examples: 'this behavioral exploitation', 'such commercial asymmetry'"
+            ],
+            "options": [
+              "Starting every sentence with 'Firstly', 'Secondly', 'Moreover', and 'Furthermore'",
+              "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+              "Using the bare pronoun 'This' without a noun at the start of every paragraph"
+            ],
+            "answer": "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+            "explanation": "Shell-noun referencing delivers seamless Band 8.0 cohesion that 'attracts no attention' while eliminating ambiguous bare pronouns."
+          },
+          {
+            "id": "m4-l7-r2",
+            "prompt": "How does Academic Nominalization improve both Lexical Resource and Grammatical Range in Task 2?",
+            "expectedKeyPoints": [
+              "Compresses wordy verb clauses into concise academic noun phrases",
+              "Enables sophisticated subject-verb structures ('Unregulated data profiling erodes...')"
+            ],
+            "options": [
+              "By turning every noun into a casual phrasal verb",
+              "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+              "By increasing sentence word count through filler phrases"
+            ],
+            "answer": "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+            "explanation": "Nominalization packs analytical clarity into compact, authoritative academic register."
+          },
+          {
+            "id": "m4-l7-r3",
+            "prompt": "Why does overloading an essay with 3+ mechanical linkers ('Firstly', 'Moreover', 'Furthermore', 'In a nutshell') trigger a Band 6.0 CC ceiling?",
+            "expectedKeyPoints": [
+              "Official IELTS descriptors classify repetitive front-loaded linkers as mechanical cohesion",
+              "Band 7.5–8.0 relies on natural referencing and logical progression"
+            ],
+            "options": [
+              "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+              "Because linking ideas across paragraphs is prohibited in Task 2",
+              "Because those words are spelled differently in British English"
+            ],
+            "answer": "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+            "explanation": "Replacing formulaic starters with conceptual callbacks immediately lifts Coherence & Cohesion."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_mechanical_linker_overuse",
+          "task2_ambiguous_bare_pronoun",
+          "task2_wordy_unnominalized_clause"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l8": {
+    "id": "ielts-m4-l8",
+    "moduleId": "m4",
+    "orderIndex": 8,
+    "title": "Band 8.0 Grammatical Range: Complex Clauses, Concession & Error-Free Editing",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "demographics_aging_family",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "GRA",
+      "CC",
+      "TR"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l2",
+        "prerequisiteSkillLabel": "Combining hedged modals, conditionals, and subordinate clauses cleanly"
+      },
+      {
+        "coreUnitId": "u15",
+        "coreLessonId": "u15-l2",
+        "prerequisiteSkillLabel": "Controlling complex conditional clauses without punctuation splices"
+      }
+    ],
+    "writingTask2Genres": [
+      "opinion_agree_disagree",
+      "advantages_outweigh_disadvantages"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Band 8.0 GRA & Error-Free Editing (40m · 250+ Words)",
+        "timeBudgetLabel": "40m full window (5m plan + 29m draft + 6m dedicated GRA splice/agreement audit)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Targeting Band 8.0 GRA Precision)",
+        "targetCriteria": [
+          "GRA",
+          "CC",
+          "TR"
+        ],
+        "band6CeilingTrap": "Writing either repetitive simple sentences with zero subordination OR tangled 45-word run-on sentences broken by comma splices ('Populations are aging rapidly, governments must raise pensions') keeps Grammatical Range & Accuracy stuck at Band 6.0.",
+        "band75TargetShift": "Weave a deliberate rhythm of controlled complex structures (concessive 'Although / Whereas', participle clauses 'Faced with shrinking tax bases,', hedged conditionals 'Provided that physically demanding trades receive exemptions,') alongside crisp simple emphasis sentences—and run a dedicated 5-minute punctuation, article, and subject-verb agreement audit.",
+        "postU24ScopeNote": "Consolidates your Core Units 1–24 conditional and complex-clause foundations into error-free Band 8.0 IELTS Writing GRA control. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l2",
+            "prerequisiteSkillLabel": "Combining hedged modals, conditionals, and subordinate clauses cleanly"
+          },
+          {
+            "coreUnitId": "u15",
+            "coreLessonId": "u15-l2",
+            "prerequisiteSkillLabel": "Controlling complex conditional clauses without punctuation splices"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "A Conductor Blending Violins, Percussion & Clean Silences vs. One Flat Drumbeat",
+        "everydayMentalModel": "Writing twenty identical 'Subject + Verb + Object' sentences sounds like banging one flat drumbeat—safe, yet stuck at Band 6.0. Conversely, mashing four clauses together with only commas creates musical noise (comma splices) that breaks accuracy. A Band 8.0 writer conducts sentence rhythm with intention: a layered concessive sentence to frame a nuance, a crisp participle clause to carry cause and effect, and occasionally a short ten-word sentence that lands the main point with crystal clarity.",
+        "urduMentalModel": "گرامر (GRA) میں بینڈ 8.0 صرف لمبے جملے لکھنے سے نہیں آتا بلکہ درست، متنوع اور غلطیوں سے پاک جملوں کے توازن سے ملتا ہے۔ دو مکمل جملوں کو صرف کوما سے جوڑنا (comma splice) ایک عام غلطی ہے جو نمبر کاٹتی ہے۔ اس کے بجائے concessive جملے (Although / Whereas)، شرطیہ جملے (Provided that / Were governments to...) اور مختصر واضح جملوں کا حسین امتزاج بنائیں، اور آخر میں 5 منٹ صرف گرامر اور اوقاف کی جانچ کے لیے رکھیں۔",
+        "oneLineTakeaway": "Blend controlled concessive, conditional, and participle clauses with crisp short sentences, and dedicate your final 5 minutes exclusively to eliminating comma splices and agreement slips."
+      },
+      "coreConcept": {
+        "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
+        "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the three highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (joining two independent clauses with a comma instead of a period, semicolon, or subordinator), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+        "band6Specimen": {
+          "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
+          "excerpt": "Life expectancy are rising in many countries, people live longer now. Governments have less pension money, they raise the retirement age. This is good for economy, however old construction workers cannot do heavy job.",
+          "weaknessSummary": "Contains three comma splices (including ', however'), subject-verb disagreement ('expectancy are'), missing articles ('for economy', 'heavy job'), and repetitive basic clause structure."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
+          "excerpt": "Confronted with lengthening lifespans and narrowing taxpayer bases, aging economies gain clear fiscal resilience from gradual increases in statutory retirement ages; however, were policymakers to apply uniform thresholds without flexible exemptions for physically strenuous trades, such reforms would deepen workplace inequity.",
+          "strengthSummary": "Combines participle framing, semicolon + conjunctive adverb punctuation, and an inverted conditional ('were policymakers to apply...') with zero grammatical or punctuation faults."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "GRA",
+            "note": "Aim for 100% clean punctuation around conjunctive adverbs (use '; however,' or '. However,'—NEVER ', however,' between two complete clauses) alongside varied subordinate structures."
+          },
+          {
+            "criterion": "CC",
+            "note": "Sentence variety strengthens paragraph flow when complex clauses unpack relationships and crisp shorter sentences highlight key takeaways."
+          },
+          {
+            "criterion": "TR",
+            "note": "Conditional and concessive grammar directly sharpens Task Response nuance by letting you express exact policy conditions ('provided that', 'unless')."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Never use bare ', however,' or ', therefore,' to join two full clauses—always place a semicolon or full stop before 'however' and 'therefore'.",
+          "Plan at least one concessive opener ('Although / Whereas'), one participle clause ('Confronted with / Paired with'), and one conditional ('Provided that / Were governments to...') naturally across your four paragraphs.",
+          "Keep average sentence length disciplined (around 16–24 words); split any sprawling 40-word sentence into two razor-sharp statements.",
+          "Reserve minutes 35–40 strictly to scan three checkpoints from bottom to top: (1) comma splices, (2) singular/plural verb agreement on long noun subjects, and (3) articles and countability."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence fixes the classic comma splice ('Pension budgets are strained, however raising retirement age abruptly hurts manual laborers') accurately at Band 8.0?",
+          "awkwardBand6Sentence": "Pension budgets are strained, however, raising the retirement age abruptly hurt manual laborers.",
+          "naturalBand8Sentence": "Although pension budgets face mounting demographic strain, raising statutory retirement ages abruptly without exemptions would disproportionately penalize manual laborers.",
+          "why": "Replaces the comma splice with a clean concessive subordinate clause ('Although...'), fixes subject-verb/modal control, and maintains natural Band 8.0 precision."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "advantages_outweigh_disadvantages",
+        "prompt": "Because people are living longer in many aging societies, several governments are raising the official retirement age and encouraging older adults to remain in the workforce. Do the advantages of extending working lives outweigh the disadvantages?",
+        "copiedPromptPhrasesToDiscount": [
+          "several governments are raising the official retirement age",
+          "encouraging older adults to remain in the workforce",
+          "advantages of extending working lives outweigh the disadvantages"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "Furthermore",
+          "In a nutshell",
+          "Every coin has two sides"
+        ],
+        "ideaSupportHints": [
+          "Major advantage 1 (Fiscal solvency & mentorship): longer careers expand income-tax contributions while keeping experienced nurses, engineers, and craft specialists available to mentor junior cohorts.",
+          "Major advantage 2 (Cognitive & social longevity): flexible part-time engagement preserves daily purpose, social networks, and financial independence across healthier later decades.",
+          "Key disadvantage & qualifying condition: uniform mandates harm workers in physically strenuous trades and risk slowing junior promotions—hence benefits outweigh drawbacks PROVIDED THAT governments introduce phased retirement, ergonomic retraining, and occupation-adjusted exemptions."
+        ],
+        "band8ModelEssay": "As medical advances steadily lengthen human lifespans across industrialized nations, public authorities increasingly debate lifting statutory pension thresholds so seasoned citizens can stay economically active. Although uniform mandates risk imposing genuine hardship on workers in physically exhausting occupations, I argue that the societal advantages of lengthened working lives outweigh the drawbacks—provided that reforms prioritize flexible, phased transitions rather than rigid compulsion.\n\nCritics raise valid equity concerns regarding abrupt statutory delays. Workers who have spent four decades in construction, manufacturing, or heavy logistics often experience cumulative musculoskeletal wear that makes full-time labor past sixty-five unsustainable; were governments to postpone pension access uniformly without occupation-specific exemptions, lower-income tradespeople would suffer disproportionately. Some economists also warn that senior staff lingering in top executive posts could temporarily narrow promotion pathways for younger graduates. Yet both obstacles stem from inflexible workforce design rather than from age itself.\n\nFar broader and more enduring are the fiscal and human benefits unlocked when societies enable healthier later-life employment. Confronted with shrinking cohorts of younger taxpayers, national pension and healthcare funds gain vital solvency when experienced professionals contribute even three or four additional years instead of drawing benefits prematurely. Equally valuable is institutional continuity: seasoned teachers, clinicians, and civil engineers possess tacit judgment that cannot be replicated overnight, and phased three-day schedules allow them to mentor incoming recruits rather than blocking advancement. Beyond macroeconomic balance sheets, purposeful part-time work sustains social connection, cognitive sharpness, and personal savings across decades of active longevity.\n\nIn conclusion, while blanket retirement delays without safeguards would unfairly penalize physically demanding careers, the long-term fiscal, institutional, and personal gains of extended working lives clearly prevail whenever paired with flexible hours, retraining grants, and early exemptions for arduous trades.",
+        "rubricFocusNotes": {
+          "TR": "State a clear conditional outweighing verdict upfront, weigh valid equity risks honestly in Body 1, and prove why broader fiscal, mentorship, and wellbeing gains prevail in Body 2.",
+          "CC": "Maintain effortless four-paragraph progression with comparative pivots ('Far broader and more enduring are...') and zero mechanical starters.",
+          "LR": "Use precise demographic and labor collocations ('statutory pension thresholds', 'musculoskeletal wear', 'vital solvency', 'tacit judgment', 'arduous trades').",
+          "GRA": "Showcase error-free syntactic range: inverted conditional ('were governments to postpone...'), participle opener ('Confronted with shrinking cohorts...'), semicolon + subordination, and crisp shorter emphasis sentences."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Band 8.0 GRA & Zero-Splice Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l8-r1",
+            "prompt": "Which punctuation around 'however' avoids a comma splice when joining two complete independent clauses?",
+            "expectedKeyPoints": [
+              "Use a semicolon ('; however,') or a full stop ('. However,')",
+              "Never join two full clauses with ', however,'"
+            ],
+            "options": [
+              "Pension funds are strained, however, older manual workers face heavy physical wear.",
+              "Pension funds are strained; however, older manual workers face heavy physical wear.",
+              "Pension funds are strained however older manual workers face heavy physical wear."
+            ],
+            "answer": "Pension funds are strained; however, older manual workers face heavy physical wear.",
+            "explanation": "Conjunctive adverbs like 'however' and 'therefore' require a semicolon or period before them—never a bare comma—when separating two independent clauses."
+          },
+          {
+            "id": "m4-l8-r2",
+            "prompt": "Which sentence demonstrates an accurate Band 8.0 inverted conditional structure?",
+            "expectedKeyPoints": [
+              "'Were + subject + to-infinitive..., subject + would + base verb'",
+              "Replaces 'If governments raised...' with crisp formal emphasis"
+            ],
+            "options": [
+              "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
+              "Were governments postpone pension access uniformly, lower-income tradespeople will suffered.",
+              "If were governments postponing pension access, tradespeople suffer."
+            ],
+            "answer": "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
+            "explanation": "The formal inverted conditional ('Were [subject] to [verb]..., [subject] would...') is an authentic Band 8.0 GRA marker when used naturally once per essay."
+          },
+          {
+            "id": "m4-l8-r3",
+            "prompt": "What is the highest-return checklist for your final 5-minute GRA proofread on Writing Task 2?",
+            "expectedKeyPoints": [
+              "Hunt specifically for comma splices, long-subject verb agreement, and article/countability errors",
+              "Split sprawling 40-word run-ons into crisp controlled sentences"
+            ],
+            "options": [
+              "Replace simple words with obscure dictionary words you have never used before",
+              "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+              "Add three more mechanical starters ('Firstly', 'Moreover', 'In a nutshell') to boost length"
+            ],
+            "answer": "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+            "explanation": "Eliminating recurring punctuation, agreement, and article slips protects the 'majority of error-free sentences' requirement for Band 8.0 GRA."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_comma_splice_leak",
+          "task2_subject_verb_agreement_slip",
+          "task2_flat_syntactic_range"
         ],
         "spacedIntervalsDays": [
           1,
