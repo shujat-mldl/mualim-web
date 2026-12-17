@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  BookOpen,
   Calculator,
   CheckCircle2,
   Clock,
@@ -26,7 +25,9 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import { IeltsListeningMasteryStudio } from '@/components/features/ielts/IeltsListeningMasteryStudio';
 import { IeltsReadingMasteryStudio } from '@/components/features/ielts/IeltsReadingMasteryStudio';
+import { IeltsSpeakingMasteryStudio } from '@/components/features/ielts/IeltsSpeakingMasteryStudio';
 import { IeltsWritingMasteryStudio } from '@/components/features/ielts/IeltsWritingMasteryStudio';
 import {
   dispatchFluencyXpUpdate,
@@ -1052,7 +1053,11 @@ export function IeltsLessonWorkspaceClient({
                     ? 'Writing Task 1 Visual Report Workstation (TA · CC · LR · GRA)'
                     : content.mastery.kind === 'writing_task2'
                       ? 'Writing Task 2 Essay Workstation (TR · CC · LR · GRA)'
-                      : 'Exam Mechanics Simulator & Readiness Check'}
+                      : content.mastery.kind === 'listening'
+                        ? 'Single-Play Listening Lab & Distractor Audit'
+                        : content.mastery.kind === 'speaking'
+                          ? 'IELTS Speaking Examiner Studio (FC · LR · GRA · P)'
+                          : 'Exam Mechanics Simulator & Readiness Check'}
               </h2>
             </div>
           </div>
@@ -1393,27 +1398,34 @@ export function IeltsLessonWorkspaceClient({
               }
               onAdvanceToRecall={() => setActiveStageIndex(4)}
             />
+          ) : content.mastery.kind === 'listening' ? (
+            <IeltsListeningMasteryStudio
+              lessonId={slot.id}
+              mastery={content.mastery}
+              spiralBridges={content.overview.spiralBridges}
+              spiralBridgeLookup={spiralBridgeLookup}
+              initialPayload={initialProgress.masteryPayload}
+              isStageCompleted={completedStages.includes(3)}
+              onBackToCore={() => setActiveStageIndex(2)}
+              onMasterySaved={(stages) =>
+                setCompletedStages(normalizeIeltsCompletedStages(stages))
+              }
+              onAdvanceToRecall={() => setActiveStageIndex(4)}
+            />
           ) : (
-            <div className="ielts-blueprint-preview-card">
-              <div className="ielts-contrast-head">
-                <BookOpen size={18} aria-hidden="true" />
-                <h3>Paper-Specific Mastery Engine ({content.mastery.kind})</h3>
-              </div>
-              <p>
-                This paper&apos;s interactive mastery simulator is wired for the
-                upcoming module wave. You can proceed to Stage 5: Closed-Book
-                Recall or return to the IELTS Hub.
-              </p>
-              <div className="ielts-stage-footer">
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => setActiveStageIndex(4)}
-                >
-                  <span>Go to Stage 5: Recall →</span>
-                </button>
-              </div>
-            </div>
+            <IeltsSpeakingMasteryStudio
+              lessonId={slot.id}
+              mastery={content.mastery}
+              spiralBridges={content.overview.spiralBridges}
+              spiralBridgeLookup={spiralBridgeLookup}
+              initialPayload={initialProgress.masteryPayload}
+              isStageCompleted={completedStages.includes(3)}
+              onBackToCore={() => setActiveStageIndex(2)}
+              onMasterySaved={(stages) =>
+                setCompletedStages(normalizeIeltsCompletedStages(stages))
+              }
+              onAdvanceToRecall={() => setActiveStageIndex(4)}
+            />
           )}
         </section>
       ) : null}

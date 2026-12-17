@@ -54,6 +54,9 @@ const PHASE3A_RUNTIME_FILES_TO_SCAN = [
   'src/lib/ielts/reading-evaluator.ts',
   'src/lib/ielts/writing-evaluator.ts',
   'src/lib/ielts/writing-groq-grader.ts',
+  'src/lib/ielts/listening-evaluator.ts',
+  'src/lib/ielts/speaking-evaluator.ts',
+  'src/lib/ielts/speaking-groq-grader.ts',
   'src/lib/ielts/queries.ts',
   'src/lib/ielts/actions.ts',
   'src/app/(student)/ielts/page.tsx',
@@ -63,6 +66,8 @@ const PHASE3A_RUNTIME_FILES_TO_SCAN = [
   'src/components/features/ielts/IeltsReadingMasteryStudio.tsx',
   'src/components/features/ielts/IeltsTask1VisualCanvas.tsx',
   'src/components/features/ielts/IeltsWritingMasteryStudio.tsx',
+  'src/components/features/ielts/IeltsListeningMasteryStudio.tsx',
+  'src/components/features/ielts/IeltsSpeakingMasteryStudio.tsx',
 ] as const;
 
 export interface IeltsBlueprintValidationReport {

@@ -1,0 +1,210 @@
+{
+  "id": "m6",
+  "orderIndex": 6,
+  "code": "M6",
+  "title": "IELTS Speaking Mastery: Interview Expansion, Cue Cards & Pushback",
+  "paperFocus": "speaking",
+  "track": "both",
+  "deliveryWave": 5,
+  "lessons": [
+    {
+      "id": "ielts-m6-l1",
+      "moduleId": "m6",
+      "orderIndex": 1,
+      "title": "Part 1 Interview Fluency: Natural 3-Sentence Expansion Without Memorized Scripts",
+      "paper": "speaking",
+      "track": "both",
+      "macroThemeId": "work_life_gig_economy",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "FC",
+        "LR",
+        "P"
+      ],
+      "estimatedTotalMin": 24,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 12,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u16",
+          "coreLessonId": "u16-l1",
+          "prerequisiteSkillLabel": "Delivering natural personal introductions without robotic phrasing"
+        },
+        {
+          "coreUnitId": "u8",
+          "coreLessonId": "u8-l1",
+          "prerequisiteSkillLabel": "Using natural everyday expressions smoothly in live conversation"
+        },
+        {
+          "coreUnitId": "u10",
+          "coreLessonId": "u10-l2",
+          "prerequisiteSkillLabel": "Describing people, habits, and community roles naturally without rehearsed clichés"
+        }
+      ],
+      "speakingPartFocus": "part1_interview",
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Speaking — Part 1 Everyday Interview (4–5m Live Warm-Up)",
+          "timeBudgetLabel": "11–14m Live 1-on-1 Interview · Part 1 Covers 2–3 Familiar Topics",
+          "scoreWeightLabel": "25% of Overall Band · Equal 4-Criterion Split (FC 25% · LR 25% · GRA 25% · P 25%)",
+          "targetCriteria": [
+            "FC",
+            "LR",
+            "P"
+          ],
+          "band6CeilingTrap": "Either clipping Part 1 responses down to bare 4-word facts ('Yes, I prefer mornings.') that force the examiner to keep probing 'Why?', or reciting memorized coaching clichés ('burn the midnight oil', 'every coin has two sides') with stiff, robotic intonation that caps Fluency & Coherence and Lexical Resource around Band 6.0.",
+          "band75TargetShift": "Delivering a relaxed, spontaneous 3-Sentence Arc—Direct Conversational Anchor -> Specific Reason or Contrast -> Concrete Personal Micro-Example—spoken in smooth thought-group chunks with natural stress timing.",
+          "postU24ScopeNote": "IELTS Speaking builds on everyday oral fluency from Core Units 1–24 and shifts directly into examiner-rated Band 7.5+ turn expansion, natural collocations, and rhythmic delivery. Open any of the three Spiral Foundation Bridges below anytime for a rapid refresher.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u16",
+              "coreLessonId": "u16-l1",
+              "prerequisiteSkillLabel": "Delivering natural personal introductions without robotic phrasing"
+            },
+            {
+              "coreUnitId": "u8",
+              "coreLessonId": "u8-l1",
+              "prerequisiteSkillLabel": "Using natural everyday expressions smoothly in live conversation"
+            },
+            {
+              "coreUnitId": "u10",
+              "coreLessonId": "u10-l2",
+              "prerequisiteSkillLabel": "Describing people, habits, and community roles naturally without rehearsed clichés"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Conversational Tennis Rally vs. Brick Wall or Voice-Mail Script",
+          "everydayMentalModel": "Picture Part 1 as a relaxed tennis rally with an examiner across the net. If you reply 'Yes, I work from home,' the ball drops dead against a brick wall and the examiner has to keep throwing follow-up prompts just to hear enough English to grade. At the opposite extreme, if you recite a memorized speech packed with dramatic idioms like 'burning the midnight oil', it sounds like an automated voice-mail recording rather than a live human conversation. A Band 8.0 speaker returns every prompt cleanly with three connected sentences: a direct answer, a clear reason, and one real-life snapshot.",
+          "urduMentalModel": "آئیلٹس اسپیکنگ پارٹ 1 ایک قدرتی گفتگو ہے—نہ کہ چار لفظوں کا مختصر جواب اور نہ ہی رٹا ہوا اسکرپٹ۔ اگر آپ صرف 'Yes, I like mornings' کہہ کر خاموش ہو جائیں تو ممتحن کو بار بار 'Why?' پوچھنا پڑتا ہے۔ اور اگر رٹے ہوئے محاورے بولیں تو لہجہ مصنوعی لگتا ہے۔ بینڈ 7.5+ کے لیے تین قدرتی جملوں کا اصول اپنائیں: پہلے سیدھا جواب، پھر اس کی وجہ، اور آخر میں اپنی روزمرہ زندگی کی ایک سچی مثال۔",
+          "oneLineTakeaway": "Answer every Part 1 question with 3 natural sentences—Direct Anchor, Specific Reason, and Personal Micro-Example—with zero memorized clichés."
+        },
+        "coreConcept": {
+          "principleTitle": "The 3-Sentence Part 1 Expansion Formula, Natural Collocations & Thought-Group Chunking",
+          "explanation": "In IELTS Speaking Part 1, examiners evaluate how effortlessly you develop everyday answers without unnatural hesitation or scripted templates. Target roughly 25–45 words (12–20 seconds) per question using the 3-Sentence Arc: (1) Direct Conversational Anchor—answer straight away using natural conversational framing ('Actually, I tend to...', 'Mostly at home, although...'); (2) Specific Mechanism or Contrast—explain why with organic connectors ('because', 'whereas', 'especially when') rather than essay linkers like 'Furthermore'; and (3) Concrete Personal Micro-Snapshot—ground the claim in one brief real habit ('For instance, last week when I had two project deadlines...'). For Lexical Resource (LR), examiners reward idiomatic collocations that genuinely fit spoken English ('uninterrupted stretch', 'mental reset', 'juggling deadlines') and penalize forced, over-rehearsed clichés ('burn the midnight oil', 'every coin has two sides'). For Pronunciation (P), group words into meaningful thought-group chunks separated by brief natural pauses instead of pausing after every single word.",
+          "band6Specimen": {
+            "label": "Band 6.0 Part 1 Response (Clipped / Memorized Cliché)",
+            "excerpt": "Yes, I prefer morning. Nowadays in this modern era, every coin has two sides and students burn the midnight oil, so morning is good for study.",
+            "weaknessSummary": "Mixes a clipped opener with two heavily memorized essay clichés ('nowadays in this modern era', 'every coin has two sides', 'burn the midnight oil'), lacks a specific personal example, and sounds rehearsed rather than conversational."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Part 1 Response (Natural 3-Sentence Arc + Thought-Group Flow)",
+            "excerpt": "Honestly, I tend to tackle my toughest work first thing in the morning. My concentration is much sharper before messages and notifications start piling up, whereas by late evening I usually feel mentally drained. For example, last Tuesday I drafted my entire lab report before nine o'clock in one quiet, uninterrupted stretch.",
+            "strengthSummary": "Direct conversational anchor ('Honestly, I tend to...'), contrastive reasoning ('whereas'), vivid everyday collocations ('piling up', 'mentally drained', 'uninterrupted stretch'), and a natural personal micro-example."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "FC",
+              "note": "Fluency & Coherence Band 7.5+ requires speaking at length without noticeable effort, linking ideas smoothly with conversational discourse markers ('honestly', 'whereas', 'for instance') rather than stalling after one short clause."
+            },
+            {
+              "criterion": "LR",
+              "note": "Lexical Resource rises when you use flexible, natural everyday collocations ('juggling deadlines', 'switch off', 'background chatter') accurately rather than inserting memorized idioms out of context."
+            },
+            {
+              "criterion": "P",
+              "note": "Pronunciation Band 7.5+ depends on clear chunking into thought groups, natural word/sentence stress, and falling-rising intonation—not on imitating any specific accent."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Open within one beat using a natural conversational anchor ('Generally, yes...', 'Actually, it depends...') so you never freeze or echo the prompt word-for-word.",
+            "Attach one clear causal or contrastive clause ('because...', 'whereas...') immediately after your opening sentence to extend your turn organically.",
+            "Close with a brief personal micro-example from the past week or typical routine so your answer finishes around 3 crisp sentences without rambling.",
+            "Drop rehearsed clichés ('burn the midnight oil', 'every coin has two sides', 'in a nutshell') and pause only at natural phrase boundaries so your speech rhythm stays relaxed."
+          ],
+          "microCheck": {
+            "prompt": "The examiner asks: 'Do you work better at home or in a shared study space?' Choose the Band 8.0 Part 1 delivery:",
+            "awkwardBand6Sentence": "In a nutshell, every coin has two sides, so I like both home and library because studying is very important in this modern era.",
+            "naturalBand8Sentence": "Mostly in a shared library, actually, because seeing other people focused keeps me off my phone. Whenever I study alone in my bedroom, I tend to take too many unplanned breaks—for instance, yesterday a ten-minute tea break turned into forty minutes.",
+            "why": "The Band 8.0 response uses a direct anchor, a clear personal mechanism, natural everyday collocations ('unplanned breaks'), and a concrete micro-example with zero memorized clichés."
+          }
+        },
+        "mastery": {
+          "kind": "speaking",
+          "partFocus": "part1_interview",
+          "part1Questions": [
+            "Do you prefer tackling your most demanding study or work tasks early in the morning or later in the evening?",
+            "When you need deep focus, do you get more done at home or in a shared study space or workplace?",
+            "How do you usually organize your schedule when several deadlines land in the same week?",
+            "What do you like to do to unwind after a particularly exhausting day of classes or work?"
+          ],
+          "rubricFocusNotes": {
+            "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
+            "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
+            "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent.",
+            "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Part 1 Fluency & Anti-Cliché Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m6-l1-r1",
+              "prompt": "What is the optimal structure for a Band 7.5+ IELTS Speaking Part 1 answer?",
+              "expectedKeyPoints": [
+                "3-Sentence Arc: Direct Conversational Anchor -> Specific Reason/Contrast -> Concrete Personal Micro-Example",
+                "Natural conversational length (~25–45 words) without needing examiner follow-up prodding"
+              ],
+              "options": [
+                "A concise 4-word factual answer so you avoid making grammar slips",
+                "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+                "A 2-minute formal monologue opening with 'Firstly' and ending with 'In conclusion'"
+              ],
+              "answer": "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+              "explanation": "A natural 3-sentence expansion demonstrates effortless fluency and coherence without sounding clipped or turning Part 1 into a stiff monologue."
+            },
+            {
+              "id": "m6-l1-r2",
+              "prompt": "Why do phrases like 'every coin has two sides' and 'burn the midnight oil' often cap Lexical Resource (LR) at Band 6.0 in IELTS Speaking?",
+              "expectedKeyPoints": [
+                "Examiners recognize over-rehearsed memorized scripts immediately",
+                "Natural everyday collocations fit live conversation far better than forced idioms"
+              ],
+              "options": [
+                "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+                "Because idioms are strictly forbidden in every part of the IELTS Speaking exam",
+                "Because those phrases are too short to meet the minimum speaking word limit"
+              ],
+              "answer": "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+              "explanation": "Examiners reward authentic, context-appropriate collocations and natural idiomatic expressions—never rehearsed textbook templates."
+            },
+            {
+              "id": "m6-l1-r3",
+              "prompt": "How is Pronunciation (P) weighted in the official IELTS Speaking score, and what separates Band 7.5+ from Band 6.0?",
+              "expectedKeyPoints": [
+                "Pronunciation carries 25% of the Speaking Band",
+                "Chunking into natural thought groups, stress timing, and clear intonation—not imitating a foreign accent"
+              ],
+              "options": [
+                "It counts for 10% and requires adopting a specific British or American accent",
+                "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+                "It is only evaluated during Part 2 Cue Card monologues"
+              ],
+              "answer": "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+              "explanation": "All four IELTS Speaking criteria (FC, LR, GRA, P) carry equal 25% weight across the entire interview, and clear rhythm/chunking matters far more than regional accent."
+            }
+          ],
+          "errorGenomeTags": [
+            "speaking_part1_clipped_reply",
+            "speaking_memorized_cliche_ceiling",
+            "speaking_thought_group_chunking"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

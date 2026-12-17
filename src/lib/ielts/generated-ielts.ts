@@ -2208,8 +2208,292 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "form_note_table_completion",
           "short_answer"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Listening — Section 1 Everyday Transactional Form & Short Answer",
+            "timeBudgetLabel": "~30m Audio (Played ONCE Only) + 10m Paper Transfer / 2m Computer Check",
+            "scoreWeightLabel": "40 Questions · 25% of Overall Band (Section 1 = 10 High-Yield Marks)",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "SPELLING_WORD_LIMIT"
+            ],
+            "band6CeilingTrap": "Writing down the very first date, postcode, or fee mentioned before the speaker self-corrects mid-sentence ('Oh, sorry—actually...'), confusing acoustic pairs such as 15/50 or B/P or M/N, or forfeiting earned marks to single-letter spelling slips and word-limit violations.",
+            "band75TargetShift": "Holding a disciplined 2-second mental buffer until the conversational partner echoes or confirms the revised figure, predicting word class and unit during the pre-audio preview window, and auditing exact spelling plus hyphenated single-word counting.",
+            "postU24ScopeNote": "IELTS Listening assumes everyday conversational comprehension from Core Units 1–24 and trains exam-specific single-play distractor immunity, alphanumeric capture, and zero-slip spelling. Open either Spiral Foundation Bridge below anytime for a fast core refresher.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u22",
+                "coreLessonId": "u22-l5",
+                "prerequisiteSkillLabel": "Confirming booking codes, dates, and spoken revisions accurately"
+              },
+              {
+                "coreUnitId": "u21",
+                "coreLessonId": "u21-l5",
+                "prerequisiteSkillLabel": "Capturing appointment times and rescheduled details on first listen"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Pencil-Hover Buffer vs. Instant Ink",
+            "everydayMentalModel": "Imagine a receptionist taking a tenant's flat booking using an indelible ink stamp. The moment the caller says 'Tuesday the twelfth', the receptionist slams the ink stamp onto the form—only for the caller to add two seconds later, 'Oh, sorry, actually the keys come back on Tuesday, so make that the fourteenth.' Because IELTS audio plays strictly ONCE, committing immediately turns bait into a permanent mistake. Band 8.0 listeners keep a 'pencil-hover buffer': they track the first detail lightly in working memory and only lock in the answer once the speaker finishes pivoting or the partner echoes the confirmed detail back.",
+            "urduMentalModel": "آئیلٹس لسننگ میں آڈیو صرف ایک بار چلتی ہے، اس لیے پہلی سنتے ہی کوئی تاریخ یا کوڈ فوراً پکا نہ لکھیں۔ سیکشن 1 میں بولنے والے اکثر جملے کے بیچ میں 'actually' یا 'sorry, make that' کہہ کر اپنی بات درست کرتے ہیں۔ دو سیکنڈ صبر کریں جب تک دوسرا شخص درست تفصیل کی تصدیق نہ کر دے، اور آخر میں ہجے اور الفاظ کی حد ضرور چیک کریں کیونکہ ایک حرف کی غلطی سے بھی پورا نمبر کٹ جاتا ہے۔",
+            "oneLineTakeaway": "Hover for 2 seconds past the first detail until the speaker finishes self-correcting or the partner echoes confirmation, then verify exact spelling and word count."
+          },
+          "coreConcept": {
+            "principleTitle": "Self-Correction Pivots, Alphanumeric Acoustics & Hyphen Word-Count Rules",
+            "explanation": "Section 1 is an everyday two-speaker transactional dialogue (such as housing registration, clinic booking, or library membership) worth 10 of your 40 Listening marks—meaning dropping 3 careless Section 1 marks can push a Band 7.5 candidate down to Band 6.5. Examiners engineer three recurring traps: (1) Mid-Sentence Self-Corrections signaled by pivot markers ('actually', 'wait, no', 'sorry, make that', 'my mistake') followed by partner confirmation read-backs; (2) UK and Commonwealth Alphanumeric Conventions where zero is spoken as 'oh', repeated digits as 'double seven', and acoustically close consonants ('B' vs 'P', 'M' vs 'N', '15' vs '50') test careful ear-tracking; and (3) Strict Spelling & Word-Limit Mortality, where 'accomodation' or 'maintanance' scores zero marks and exceeding 'ONE WORD ONLY' scores zero even if the target noun is present. Crucially, under official IELTS Listening rules, hyphenated compounds such as 'check-in' or 'ground-floor' count as ONE single word.",
+            "band6Specimen": {
+              "label": "Band 6.0 Answer Sheet (Instant Bait Commit + Spelling & Limit Slips)",
+              "excerpt": "Q1: 12 October | Q2: GH4 8BM | Q3: accomodation | Q6: the check-in",
+              "weaknessSummary": "Locked onto the unrevised distractor date and postcode, dropped one 'm' in 'accommodation', and added an unnecessary article ('the check-in' = 2 words) on a ONE WORD ONLY prompt—losing 4 full marks from preventable habits."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Answer Sheet (Buffered Confirmation + Exact Spelling & Limit Audit)",
+              "excerpt": "Q1: 14 October | Q2: GH4 8PN | Q3: accommodation | Q6: check-in",
+              "strengthSummary": "Waited through every pivot cue ('Oh, sorry—actually', 'Wait, no—my mistake'), captured the partner read-back accurately, spelled double consonants cleanly, and respected hyphenated single-word counting."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "Listening bands map directly from raw score out of 40 (30/40 = Band 7.0, 32/40 = Band 7.5, 35/40 = Band 8.0). Securing 9–10/10 in Section 1 builds a vital margin before fast Section 3–4 items."
+              },
+              {
+                "criterion": "SPELLING_WORD_LIMIT",
+                "note": "Exact British or American spelling is required—missing a double letter ('accommodation') or exceeding maxWords by adding 'a/the' results in zero marks, whereas hyphenated compounds ('check-in') count as 1 word."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Use the 30-second pre-audio preview window to underline the word limit (ONE WORD vs. TWO WORDS) and predict the exact answer type (date, postcode, department noun, or hyphenated term) before pressing Play.",
+              "Treat every first-spoken date, postcode, or option as provisional until you hear whether a pivot ('actually', 'wait, no', 'make that') replaces it.",
+              "Listen specifically for partner echo-backs ('Let me read that back: GH4 8PN') because Section 1 receptionists and officers almost always confirm the true answer aloud.",
+              "During your post-audio check window, audit every answer for high-mortality spelling traps ('accommodation', 'maintenance') and strip stray articles so your word count stays strictly inside maxWords."
+            ],
+            "microCheck": {
+              "prompt": "A Section 1 question states 'ONE WORD ONLY'. The caller first says 'walk-through' and immediately adds, 'Sorry, we log key handover as a check-in.' Which entry earns the mark?",
+              "awkwardBand6Sentence": "Write 'the check-in' so the grammar matches the form, or keep 'walk-through' because it appeared first.",
+              "naturalBand8Sentence": "Ignore the withdrawn 'walk-through' distractor and write 'check-in' without an article, because a hyphenated compound counts as exactly ONE word.",
+              "why": "'Walk-through' was explicitly withdrawn by 'Sorry', and 'the check-in' contains 2 words—breaking the ONE WORD ONLY limit—whereas 'check-in' counts as 1 single hyphenated word."
+            }
+          },
+          "mastery": {
+            "kind": "listening",
+            "playedOnce": true,
+            "previewSeconds": 30,
+            "section": 1,
+            "contextSummary": "A relocating postgraduate tenant (Tariq) calls a municipal housing officer to register a short-lease flat inspection and log a pre-move maintenance check.",
+            "scriptTurns": [
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Good morning, Westgate Municipal Housing Office. How can I help you today?"
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October."
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Let me check our handover log. Oh, sorry—actually, the outgoing tenant returns the keys on the twelfth, so make that 14 October instead.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "Understood, 14 October works nicely for me. Should I confirm the property postcode on your register?"
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block."
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "Wait, no—my mistake on the draft form. The last two letters are P-N, not B-M. It is G-H-4, 8-P-N.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Let me read that back so it is exact: GH4 8PN. Thank you for catching that."
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?"
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "Great, I will print the accommodation form. Earlier I ticked second floor, but actually I carry heavy lab cases, so could I request a ground-floor flat?",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Good news—Unit 3 is indeed ground-floor, and it opens straight onto the courtyard."
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?"
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Housing Officer",
+                "voiceHint": "female",
+                "line": "And I initially booked this as a walk-through, sorry—make that a check-in appointment at 9:30 a.m. so we can issue your keys immediately.",
+                "isDistractorTurn": true
+              }
+            ],
+            "questions": [
+              {
+                "id": "m5-l1-q1",
+                "archetype": "form_note_table_completion",
+                "prompt": "Confirmed flat inspection date (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "14 October",
+                  "14th October",
+                  "October 14"
+                ],
+                "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth."
+              },
+              {
+                "id": "m5-l1-q2",
+                "archetype": "form_note_table_completion",
+                "prompt": "Confirmed property postcode for the register (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "GH4 8PN",
+                  "GH48PN"
+                ],
+                "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'."
+              },
+              {
+                "id": "m5-l1-q3",
+                "archetype": "form_note_table_completion",
+                "prompt": "Name of the specific paperwork form Tariq must bring (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "accommodation"
+                ],
+                "distractorTrapNote": "'Deposit' is a decoy mentioned by Tariq; the Officer pivots with 'Actually' and spells out 'accommodation' (double c, double m).",
+                "highMortalitySpellingWord": "accommodation"
+              },
+              {
+                "id": "m5-l1-q4",
+                "archetype": "form_note_table_completion",
+                "prompt": "Preferred apartment floor location requested by Tariq (NO MORE THAN TWO WORDS):",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "ground-floor",
+                  "ground floor"
+                ],
+                "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases."
+              },
+              {
+                "id": "m5-l1-q5",
+                "archetype": "short_answer",
+                "prompt": "Which municipal department will inspect the kitchen radiator before move-in? (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "maintenance"
+                ],
+                "distractorTrapNote": "Tariq asks about the 'cleaning' team, which the Officer explicitly rejects ('Actually... maintenance department, not cleaning'). Watch the '-ten-' spelling in 'maintenance'.",
+                "highMortalitySpellingWord": "maintenance"
+              },
+              {
+                "id": "m5-l1-q6",
+                "archetype": "short_answer",
+                "prompt": "What final appointment type is logged for the 9:30 a.m. key handover? (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "check-in"
+                ],
+                "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Single-Play Distractor & Spelling Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m5-l1-r1",
+                "prompt": "In IELTS Listening Section 1, a caller states a booking date and immediately says 'Oh, sorry—actually, make that the 14th.' What protects your raw accuracy under single-play conditions?",
+                "expectedKeyPoints": [
+                  "Hold a 2-second mental buffer past the first-mentioned figure",
+                  "Wait for self-correction pivots and partner confirmation read-backs before locking your answer"
+                ],
+                "options": [
+                  "Lock in the first number immediately because early answers are rarely changed",
+                  "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+                  "Replay the audio clip twice to verify whether a correction occurred"
+                ],
+                "answer": "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+                "explanation": "Official IELTS Listening audio plays strictly once; waiting through self-correction cues ('actually', 'make that') and listening for the read-back prevents distractor traps."
+              },
+              {
+                "id": "m5-l1-r2",
+                "prompt": "A question states 'ONE WORD ONLY'. Which candidate entry obeys official IELTS Listening word-counting rules and earns the mark?",
+                "expectedKeyPoints": [
+                  "Hyphenated compounds count as 1 single word",
+                  "Adding an article ('the check-in') pushes the answer to 2 words and scores zero"
+                ],
+                "options": [
+                  "the check-in",
+                  "check-in",
+                  "a check-in"
+                ],
+                "answer": "check-in",
+                "explanation": "Hyphenated compounds like 'check-in' count as ONE word in IELTS Listening, whereas adding 'the' or 'a' creates 2 words and triggers an automatic word-limit penalty."
+              },
+              {
+                "id": "m5-l1-r3",
+                "prompt": "What happens if a student hears the exact right noun in Section 1 but writes 'accomodation' (missing one 'm') on the answer sheet?",
+                "expectedKeyPoints": [
+                  "Spelling mortality: single-letter slips score 0 marks",
+                  "High-mortality words like accommodation and maintenance require exact double-letter auditing"
+                ],
+                "options": [
+                  "Examiners award half a mark when the word is phonetically recognizable",
+                  "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+                  "Spelling is only graded in Section 4 academic lectures, not Section 1"
+                ],
+                "answer": "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+                "explanation": "IELTS Listening awards zero marks for any misspelled word across all four sections, making post-audio spelling verification essential."
+              }
+            ],
+            "errorGenomeTags": [
+              "listening_early_commit_distractor",
+              "listening_hyphen_word_limit",
+              "listening_high_mortality_spelling"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m5-l2",
@@ -2433,7 +2717,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "isAuthored": false
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 1,
     "totalSlotCount": 6
   },
   {
@@ -2485,8 +2769,165 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           }
         ],
         "speakingPartFocus": "part1_interview",
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Speaking — Part 1 Everyday Interview (4–5m Live Warm-Up)",
+            "timeBudgetLabel": "11–14m Live 1-on-1 Interview · Part 1 Covers 2–3 Familiar Topics",
+            "scoreWeightLabel": "25% of Overall Band · Equal 4-Criterion Split (FC 25% · LR 25% · GRA 25% · P 25%)",
+            "targetCriteria": [
+              "FC",
+              "LR",
+              "P"
+            ],
+            "band6CeilingTrap": "Either clipping Part 1 responses down to bare 4-word facts ('Yes, I prefer mornings.') that force the examiner to keep probing 'Why?', or reciting memorized coaching clichés ('burn the midnight oil', 'every coin has two sides') with stiff, robotic intonation that caps Fluency & Coherence and Lexical Resource around Band 6.0.",
+            "band75TargetShift": "Delivering a relaxed, spontaneous 3-Sentence Arc—Direct Conversational Anchor -> Specific Reason or Contrast -> Concrete Personal Micro-Example—spoken in smooth thought-group chunks with natural stress timing.",
+            "postU24ScopeNote": "IELTS Speaking builds on everyday oral fluency from Core Units 1–24 and shifts directly into examiner-rated Band 7.5+ turn expansion, natural collocations, and rhythmic delivery. Open any of the three Spiral Foundation Bridges below anytime for a rapid refresher.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u16",
+                "coreLessonId": "u16-l1",
+                "prerequisiteSkillLabel": "Delivering natural personal introductions without robotic phrasing"
+              },
+              {
+                "coreUnitId": "u8",
+                "coreLessonId": "u8-l1",
+                "prerequisiteSkillLabel": "Using natural everyday expressions smoothly in live conversation"
+              },
+              {
+                "coreUnitId": "u10",
+                "coreLessonId": "u10-l2",
+                "prerequisiteSkillLabel": "Describing people, habits, and community roles naturally without rehearsed clichés"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Conversational Tennis Rally vs. Brick Wall or Voice-Mail Script",
+            "everydayMentalModel": "Picture Part 1 as a relaxed tennis rally with an examiner across the net. If you reply 'Yes, I work from home,' the ball drops dead against a brick wall and the examiner has to keep throwing follow-up prompts just to hear enough English to grade. At the opposite extreme, if you recite a memorized speech packed with dramatic idioms like 'burning the midnight oil', it sounds like an automated voice-mail recording rather than a live human conversation. A Band 8.0 speaker returns every prompt cleanly with three connected sentences: a direct answer, a clear reason, and one real-life snapshot.",
+            "urduMentalModel": "آئیلٹس اسپیکنگ پارٹ 1 ایک قدرتی گفتگو ہے—نہ کہ چار لفظوں کا مختصر جواب اور نہ ہی رٹا ہوا اسکرپٹ۔ اگر آپ صرف 'Yes, I like mornings' کہہ کر خاموش ہو جائیں تو ممتحن کو بار بار 'Why?' پوچھنا پڑتا ہے۔ اور اگر رٹے ہوئے محاورے بولیں تو لہجہ مصنوعی لگتا ہے۔ بینڈ 7.5+ کے لیے تین قدرتی جملوں کا اصول اپنائیں: پہلے سیدھا جواب، پھر اس کی وجہ، اور آخر میں اپنی روزمرہ زندگی کی ایک سچی مثال۔",
+            "oneLineTakeaway": "Answer every Part 1 question with 3 natural sentences—Direct Anchor, Specific Reason, and Personal Micro-Example—with zero memorized clichés."
+          },
+          "coreConcept": {
+            "principleTitle": "The 3-Sentence Part 1 Expansion Formula, Natural Collocations & Thought-Group Chunking",
+            "explanation": "In IELTS Speaking Part 1, examiners evaluate how effortlessly you develop everyday answers without unnatural hesitation or scripted templates. Target roughly 25–45 words (12–20 seconds) per question using the 3-Sentence Arc: (1) Direct Conversational Anchor—answer straight away using natural conversational framing ('Actually, I tend to...', 'Mostly at home, although...'); (2) Specific Mechanism or Contrast—explain why with organic connectors ('because', 'whereas', 'especially when') rather than essay linkers like 'Furthermore'; and (3) Concrete Personal Micro-Snapshot—ground the claim in one brief real habit ('For instance, last week when I had two project deadlines...'). For Lexical Resource (LR), examiners reward idiomatic collocations that genuinely fit spoken English ('uninterrupted stretch', 'mental reset', 'juggling deadlines') and penalize forced, over-rehearsed clichés ('burn the midnight oil', 'every coin has two sides'). For Pronunciation (P), group words into meaningful thought-group chunks separated by brief natural pauses instead of pausing after every single word.",
+            "band6Specimen": {
+              "label": "Band 6.0 Part 1 Response (Clipped / Memorized Cliché)",
+              "excerpt": "Yes, I prefer morning. Nowadays in this modern era, every coin has two sides and students burn the midnight oil, so morning is good for study.",
+              "weaknessSummary": "Mixes a clipped opener with two heavily memorized essay clichés ('nowadays in this modern era', 'every coin has two sides', 'burn the midnight oil'), lacks a specific personal example, and sounds rehearsed rather than conversational."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Part 1 Response (Natural 3-Sentence Arc + Thought-Group Flow)",
+              "excerpt": "Honestly, I tend to tackle my toughest work first thing in the morning. My concentration is much sharper before messages and notifications start piling up, whereas by late evening I usually feel mentally drained. For example, last Tuesday I drafted my entire lab report before nine o'clock in one quiet, uninterrupted stretch.",
+              "strengthSummary": "Direct conversational anchor ('Honestly, I tend to...'), contrastive reasoning ('whereas'), vivid everyday collocations ('piling up', 'mentally drained', 'uninterrupted stretch'), and a natural personal micro-example."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "FC",
+                "note": "Fluency & Coherence Band 7.5+ requires speaking at length without noticeable effort, linking ideas smoothly with conversational discourse markers ('honestly', 'whereas', 'for instance') rather than stalling after one short clause."
+              },
+              {
+                "criterion": "LR",
+                "note": "Lexical Resource rises when you use flexible, natural everyday collocations ('juggling deadlines', 'switch off', 'background chatter') accurately rather than inserting memorized idioms out of context."
+              },
+              {
+                "criterion": "P",
+                "note": "Pronunciation Band 7.5+ depends on clear chunking into thought groups, natural word/sentence stress, and falling-rising intonation—not on imitating any specific accent."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Open within one beat using a natural conversational anchor ('Generally, yes...', 'Actually, it depends...') so you never freeze or echo the prompt word-for-word.",
+              "Attach one clear causal or contrastive clause ('because...', 'whereas...') immediately after your opening sentence to extend your turn organically.",
+              "Close with a brief personal micro-example from the past week or typical routine so your answer finishes around 3 crisp sentences without rambling.",
+              "Drop rehearsed clichés ('burn the midnight oil', 'every coin has two sides', 'in a nutshell') and pause only at natural phrase boundaries so your speech rhythm stays relaxed."
+            ],
+            "microCheck": {
+              "prompt": "The examiner asks: 'Do you work better at home or in a shared study space?' Choose the Band 8.0 Part 1 delivery:",
+              "awkwardBand6Sentence": "In a nutshell, every coin has two sides, so I like both home and library because studying is very important in this modern era.",
+              "naturalBand8Sentence": "Mostly in a shared library, actually, because seeing other people focused keeps me off my phone. Whenever I study alone in my bedroom, I tend to take too many unplanned breaks—for instance, yesterday a ten-minute tea break turned into forty minutes.",
+              "why": "The Band 8.0 response uses a direct anchor, a clear personal mechanism, natural everyday collocations ('unplanned breaks'), and a concrete micro-example with zero memorized clichés."
+            }
+          },
+          "mastery": {
+            "kind": "speaking",
+            "partFocus": "part1_interview",
+            "part1Questions": [
+              "Do you prefer tackling your most demanding study or work tasks early in the morning or later in the evening?",
+              "When you need deep focus, do you get more done at home or in a shared study space or workplace?",
+              "How do you usually organize your schedule when several deadlines land in the same week?",
+              "What do you like to do to unwind after a particularly exhausting day of classes or work?"
+            ],
+            "rubricFocusNotes": {
+              "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
+              "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
+              "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent.",
+              "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Part 1 Fluency & Anti-Cliché Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m6-l1-r1",
+                "prompt": "What is the optimal structure for a Band 7.5+ IELTS Speaking Part 1 answer?",
+                "expectedKeyPoints": [
+                  "3-Sentence Arc: Direct Conversational Anchor -> Specific Reason/Contrast -> Concrete Personal Micro-Example",
+                  "Natural conversational length (~25–45 words) without needing examiner follow-up prodding"
+                ],
+                "options": [
+                  "A concise 4-word factual answer so you avoid making grammar slips",
+                  "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+                  "A 2-minute formal monologue opening with 'Firstly' and ending with 'In conclusion'"
+                ],
+                "answer": "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+                "explanation": "A natural 3-sentence expansion demonstrates effortless fluency and coherence without sounding clipped or turning Part 1 into a stiff monologue."
+              },
+              {
+                "id": "m6-l1-r2",
+                "prompt": "Why do phrases like 'every coin has two sides' and 'burn the midnight oil' often cap Lexical Resource (LR) at Band 6.0 in IELTS Speaking?",
+                "expectedKeyPoints": [
+                  "Examiners recognize over-rehearsed memorized scripts immediately",
+                  "Natural everyday collocations fit live conversation far better than forced idioms"
+                ],
+                "options": [
+                  "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+                  "Because idioms are strictly forbidden in every part of the IELTS Speaking exam",
+                  "Because those phrases are too short to meet the minimum speaking word limit"
+                ],
+                "answer": "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+                "explanation": "Examiners reward authentic, context-appropriate collocations and natural idiomatic expressions—never rehearsed textbook templates."
+              },
+              {
+                "id": "m6-l1-r3",
+                "prompt": "How is Pronunciation (P) weighted in the official IELTS Speaking score, and what separates Band 7.5+ from Band 6.0?",
+                "expectedKeyPoints": [
+                  "Pronunciation carries 25% of the Speaking Band",
+                  "Chunking into natural thought groups, stress timing, and clear intonation—not imitating a foreign accent"
+                ],
+                "options": [
+                  "It counts for 10% and requires adopting a specific British or American accent",
+                  "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+                  "It is only evaluated during Part 2 Cue Card monologues"
+                ],
+                "answer": "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+                "explanation": "All four IELTS Speaking criteria (FC, LR, GRA, P) carry equal 25% weight across the entire interview, and clear rhythm/chunking matters far more than regional accent."
+              }
+            ],
+            "errorGenomeTags": [
+              "speaking_part1_clipped_reply",
+              "speaking_memorized_cliche_ceiling",
+              "speaking_thought_group_chunking"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m6-l2",
@@ -2679,7 +3120,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "isAuthored": false
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 1,
     "totalSlotCount": 6
   },
   {
@@ -4055,6 +4496,531 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "task2_copied_prompt_discount",
           "task2_hollow_thesis_ceiling",
           "task2_mechanical_linker_overuse"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m5-l1": {
+    "id": "ielts-m5-l1",
+    "moduleId": "m5",
+    "orderIndex": 1,
+    "title": "Section 1 Transactional Forms: Mid-Sentence Self-Corrections & Alphanumerics",
+    "paper": "listening",
+    "track": "both",
+    "macroThemeId": "urbanization_housing",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "SPELLING_WORD_LIMIT"
+    ],
+    "estimatedTotalMin": 27,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 15,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u22",
+        "coreLessonId": "u22-l5",
+        "prerequisiteSkillLabel": "Confirming booking codes, dates, and spoken revisions accurately"
+      },
+      {
+        "coreUnitId": "u21",
+        "coreLessonId": "u21-l5",
+        "prerequisiteSkillLabel": "Capturing appointment times and rescheduled details on first listen"
+      }
+    ],
+    "listeningSections": [
+      1
+    ],
+    "listeningArchetypes": [
+      "form_note_table_completion",
+      "short_answer"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Listening — Section 1 Everyday Transactional Form & Short Answer",
+        "timeBudgetLabel": "~30m Audio (Played ONCE Only) + 10m Paper Transfer / 2m Computer Check",
+        "scoreWeightLabel": "40 Questions · 25% of Overall Band (Section 1 = 10 High-Yield Marks)",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "SPELLING_WORD_LIMIT"
+        ],
+        "band6CeilingTrap": "Writing down the very first date, postcode, or fee mentioned before the speaker self-corrects mid-sentence ('Oh, sorry—actually...'), confusing acoustic pairs such as 15/50 or B/P or M/N, or forfeiting earned marks to single-letter spelling slips and word-limit violations.",
+        "band75TargetShift": "Holding a disciplined 2-second mental buffer until the conversational partner echoes or confirms the revised figure, predicting word class and unit during the pre-audio preview window, and auditing exact spelling plus hyphenated single-word counting.",
+        "postU24ScopeNote": "IELTS Listening assumes everyday conversational comprehension from Core Units 1–24 and trains exam-specific single-play distractor immunity, alphanumeric capture, and zero-slip spelling. Open either Spiral Foundation Bridge below anytime for a fast core refresher.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u22",
+            "coreLessonId": "u22-l5",
+            "prerequisiteSkillLabel": "Confirming booking codes, dates, and spoken revisions accurately"
+          },
+          {
+            "coreUnitId": "u21",
+            "coreLessonId": "u21-l5",
+            "prerequisiteSkillLabel": "Capturing appointment times and rescheduled details on first listen"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Pencil-Hover Buffer vs. Instant Ink",
+        "everydayMentalModel": "Imagine a receptionist taking a tenant's flat booking using an indelible ink stamp. The moment the caller says 'Tuesday the twelfth', the receptionist slams the ink stamp onto the form—only for the caller to add two seconds later, 'Oh, sorry, actually the keys come back on Tuesday, so make that the fourteenth.' Because IELTS audio plays strictly ONCE, committing immediately turns bait into a permanent mistake. Band 8.0 listeners keep a 'pencil-hover buffer': they track the first detail lightly in working memory and only lock in the answer once the speaker finishes pivoting or the partner echoes the confirmed detail back.",
+        "urduMentalModel": "آئیلٹس لسننگ میں آڈیو صرف ایک بار چلتی ہے، اس لیے پہلی سنتے ہی کوئی تاریخ یا کوڈ فوراً پکا نہ لکھیں۔ سیکشن 1 میں بولنے والے اکثر جملے کے بیچ میں 'actually' یا 'sorry, make that' کہہ کر اپنی بات درست کرتے ہیں۔ دو سیکنڈ صبر کریں جب تک دوسرا شخص درست تفصیل کی تصدیق نہ کر دے، اور آخر میں ہجے اور الفاظ کی حد ضرور چیک کریں کیونکہ ایک حرف کی غلطی سے بھی پورا نمبر کٹ جاتا ہے۔",
+        "oneLineTakeaway": "Hover for 2 seconds past the first detail until the speaker finishes self-correcting or the partner echoes confirmation, then verify exact spelling and word count."
+      },
+      "coreConcept": {
+        "principleTitle": "Self-Correction Pivots, Alphanumeric Acoustics & Hyphen Word-Count Rules",
+        "explanation": "Section 1 is an everyday two-speaker transactional dialogue (such as housing registration, clinic booking, or library membership) worth 10 of your 40 Listening marks—meaning dropping 3 careless Section 1 marks can push a Band 7.5 candidate down to Band 6.5. Examiners engineer three recurring traps: (1) Mid-Sentence Self-Corrections signaled by pivot markers ('actually', 'wait, no', 'sorry, make that', 'my mistake') followed by partner confirmation read-backs; (2) UK and Commonwealth Alphanumeric Conventions where zero is spoken as 'oh', repeated digits as 'double seven', and acoustically close consonants ('B' vs 'P', 'M' vs 'N', '15' vs '50') test careful ear-tracking; and (3) Strict Spelling & Word-Limit Mortality, where 'accomodation' or 'maintanance' scores zero marks and exceeding 'ONE WORD ONLY' scores zero even if the target noun is present. Crucially, under official IELTS Listening rules, hyphenated compounds such as 'check-in' or 'ground-floor' count as ONE single word.",
+        "band6Specimen": {
+          "label": "Band 6.0 Answer Sheet (Instant Bait Commit + Spelling & Limit Slips)",
+          "excerpt": "Q1: 12 October | Q2: GH4 8BM | Q3: accomodation | Q6: the check-in",
+          "weaknessSummary": "Locked onto the unrevised distractor date and postcode, dropped one 'm' in 'accommodation', and added an unnecessary article ('the check-in' = 2 words) on a ONE WORD ONLY prompt—losing 4 full marks from preventable habits."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Answer Sheet (Buffered Confirmation + Exact Spelling & Limit Audit)",
+          "excerpt": "Q1: 14 October | Q2: GH4 8PN | Q3: accommodation | Q6: check-in",
+          "strengthSummary": "Waited through every pivot cue ('Oh, sorry—actually', 'Wait, no—my mistake'), captured the partner read-back accurately, spelled double consonants cleanly, and respected hyphenated single-word counting."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "Listening bands map directly from raw score out of 40 (30/40 = Band 7.0, 32/40 = Band 7.5, 35/40 = Band 8.0). Securing 9–10/10 in Section 1 builds a vital margin before fast Section 3–4 items."
+          },
+          {
+            "criterion": "SPELLING_WORD_LIMIT",
+            "note": "Exact British or American spelling is required—missing a double letter ('accommodation') or exceeding maxWords by adding 'a/the' results in zero marks, whereas hyphenated compounds ('check-in') count as 1 word."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Use the 30-second pre-audio preview window to underline the word limit (ONE WORD vs. TWO WORDS) and predict the exact answer type (date, postcode, department noun, or hyphenated term) before pressing Play.",
+          "Treat every first-spoken date, postcode, or option as provisional until you hear whether a pivot ('actually', 'wait, no', 'make that') replaces it.",
+          "Listen specifically for partner echo-backs ('Let me read that back: GH4 8PN') because Section 1 receptionists and officers almost always confirm the true answer aloud.",
+          "During your post-audio check window, audit every answer for high-mortality spelling traps ('accommodation', 'maintenance') and strip stray articles so your word count stays strictly inside maxWords."
+        ],
+        "microCheck": {
+          "prompt": "A Section 1 question states 'ONE WORD ONLY'. The caller first says 'walk-through' and immediately adds, 'Sorry, we log key handover as a check-in.' Which entry earns the mark?",
+          "awkwardBand6Sentence": "Write 'the check-in' so the grammar matches the form, or keep 'walk-through' because it appeared first.",
+          "naturalBand8Sentence": "Ignore the withdrawn 'walk-through' distractor and write 'check-in' without an article, because a hyphenated compound counts as exactly ONE word.",
+          "why": "'Walk-through' was explicitly withdrawn by 'Sorry', and 'the check-in' contains 2 words—breaking the ONE WORD ONLY limit—whereas 'check-in' counts as 1 single hyphenated word."
+        }
+      },
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 30,
+        "section": 1,
+        "contextSummary": "A relocating postgraduate tenant (Tariq) calls a municipal housing officer to register a short-lease flat inspection and log a pre-move maintenance check.",
+        "scriptTurns": [
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Good morning, Westgate Municipal Housing Office. How can I help you today?"
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October."
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Let me check our handover log. Oh, sorry—actually, the outgoing tenant returns the keys on the twelfth, so make that 14 October instead.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "Understood, 14 October works nicely for me. Should I confirm the property postcode on your register?"
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block."
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "Wait, no—my mistake on the draft form. The last two letters are P-N, not B-M. It is G-H-4, 8-P-N.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Let me read that back so it is exact: GH4 8PN. Thank you for catching that."
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?"
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "Great, I will print the accommodation form. Earlier I ticked second floor, but actually I carry heavy lab cases, so could I request a ground-floor flat?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Good news—Unit 3 is indeed ground-floor, and it opens straight onto the courtyard."
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?"
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Housing Officer",
+            "voiceHint": "female",
+            "line": "And I initially booked this as a walk-through, sorry—make that a check-in appointment at 9:30 a.m. so we can issue your keys immediately.",
+            "isDistractorTurn": true
+          }
+        ],
+        "questions": [
+          {
+            "id": "m5-l1-q1",
+            "archetype": "form_note_table_completion",
+            "prompt": "Confirmed flat inspection date (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "14 October",
+              "14th October",
+              "October 14"
+            ],
+            "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth."
+          },
+          {
+            "id": "m5-l1-q2",
+            "archetype": "form_note_table_completion",
+            "prompt": "Confirmed property postcode for the register (NO MORE THAN TWO WORDS AND/OR A NUMBER):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "GH4 8PN",
+              "GH48PN"
+            ],
+            "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'."
+          },
+          {
+            "id": "m5-l1-q3",
+            "archetype": "form_note_table_completion",
+            "prompt": "Name of the specific paperwork form Tariq must bring (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "accommodation"
+            ],
+            "distractorTrapNote": "'Deposit' is a decoy mentioned by Tariq; the Officer pivots with 'Actually' and spells out 'accommodation' (double c, double m).",
+            "highMortalitySpellingWord": "accommodation"
+          },
+          {
+            "id": "m5-l1-q4",
+            "archetype": "form_note_table_completion",
+            "prompt": "Preferred apartment floor location requested by Tariq (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "ground-floor",
+              "ground floor"
+            ],
+            "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases."
+          },
+          {
+            "id": "m5-l1-q5",
+            "archetype": "short_answer",
+            "prompt": "Which municipal department will inspect the kitchen radiator before move-in? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "maintenance"
+            ],
+            "distractorTrapNote": "Tariq asks about the 'cleaning' team, which the Officer explicitly rejects ('Actually... maintenance department, not cleaning'). Watch the '-ten-' spelling in 'maintenance'.",
+            "highMortalitySpellingWord": "maintenance"
+          },
+          {
+            "id": "m5-l1-q6",
+            "archetype": "short_answer",
+            "prompt": "What final appointment type is logged for the 9:30 a.m. key handover? (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "check-in"
+            ],
+            "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Single-Play Distractor & Spelling Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m5-l1-r1",
+            "prompt": "In IELTS Listening Section 1, a caller states a booking date and immediately says 'Oh, sorry—actually, make that the 14th.' What protects your raw accuracy under single-play conditions?",
+            "expectedKeyPoints": [
+              "Hold a 2-second mental buffer past the first-mentioned figure",
+              "Wait for self-correction pivots and partner confirmation read-backs before locking your answer"
+            ],
+            "options": [
+              "Lock in the first number immediately because early answers are rarely changed",
+              "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+              "Replay the audio clip twice to verify whether a correction occurred"
+            ],
+            "answer": "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+            "explanation": "Official IELTS Listening audio plays strictly once; waiting through self-correction cues ('actually', 'make that') and listening for the read-back prevents distractor traps."
+          },
+          {
+            "id": "m5-l1-r2",
+            "prompt": "A question states 'ONE WORD ONLY'. Which candidate entry obeys official IELTS Listening word-counting rules and earns the mark?",
+            "expectedKeyPoints": [
+              "Hyphenated compounds count as 1 single word",
+              "Adding an article ('the check-in') pushes the answer to 2 words and scores zero"
+            ],
+            "options": [
+              "the check-in",
+              "check-in",
+              "a check-in"
+            ],
+            "answer": "check-in",
+            "explanation": "Hyphenated compounds like 'check-in' count as ONE word in IELTS Listening, whereas adding 'the' or 'a' creates 2 words and triggers an automatic word-limit penalty."
+          },
+          {
+            "id": "m5-l1-r3",
+            "prompt": "What happens if a student hears the exact right noun in Section 1 but writes 'accomodation' (missing one 'm') on the answer sheet?",
+            "expectedKeyPoints": [
+              "Spelling mortality: single-letter slips score 0 marks",
+              "High-mortality words like accommodation and maintenance require exact double-letter auditing"
+            ],
+            "options": [
+              "Examiners award half a mark when the word is phonetically recognizable",
+              "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+              "Spelling is only graded in Section 4 academic lectures, not Section 1"
+            ],
+            "answer": "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+            "explanation": "IELTS Listening awards zero marks for any misspelled word across all four sections, making post-audio spelling verification essential."
+          }
+        ],
+        "errorGenomeTags": [
+          "listening_early_commit_distractor",
+          "listening_hyphen_word_limit",
+          "listening_high_mortality_spelling"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m6-l1": {
+    "id": "ielts-m6-l1",
+    "moduleId": "m6",
+    "orderIndex": 1,
+    "title": "Part 1 Interview Fluency: Natural 3-Sentence Expansion Without Memorized Scripts",
+    "paper": "speaking",
+    "track": "both",
+    "macroThemeId": "work_life_gig_economy",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "FC",
+      "LR",
+      "P"
+    ],
+    "estimatedTotalMin": 24,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 12,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u16",
+        "coreLessonId": "u16-l1",
+        "prerequisiteSkillLabel": "Delivering natural personal introductions without robotic phrasing"
+      },
+      {
+        "coreUnitId": "u8",
+        "coreLessonId": "u8-l1",
+        "prerequisiteSkillLabel": "Using natural everyday expressions smoothly in live conversation"
+      },
+      {
+        "coreUnitId": "u10",
+        "coreLessonId": "u10-l2",
+        "prerequisiteSkillLabel": "Describing people, habits, and community roles naturally without rehearsed clichés"
+      }
+    ],
+    "speakingPartFocus": "part1_interview",
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Speaking — Part 1 Everyday Interview (4–5m Live Warm-Up)",
+        "timeBudgetLabel": "11–14m Live 1-on-1 Interview · Part 1 Covers 2–3 Familiar Topics",
+        "scoreWeightLabel": "25% of Overall Band · Equal 4-Criterion Split (FC 25% · LR 25% · GRA 25% · P 25%)",
+        "targetCriteria": [
+          "FC",
+          "LR",
+          "P"
+        ],
+        "band6CeilingTrap": "Either clipping Part 1 responses down to bare 4-word facts ('Yes, I prefer mornings.') that force the examiner to keep probing 'Why?', or reciting memorized coaching clichés ('burn the midnight oil', 'every coin has two sides') with stiff, robotic intonation that caps Fluency & Coherence and Lexical Resource around Band 6.0.",
+        "band75TargetShift": "Delivering a relaxed, spontaneous 3-Sentence Arc—Direct Conversational Anchor -> Specific Reason or Contrast -> Concrete Personal Micro-Example—spoken in smooth thought-group chunks with natural stress timing.",
+        "postU24ScopeNote": "IELTS Speaking builds on everyday oral fluency from Core Units 1–24 and shifts directly into examiner-rated Band 7.5+ turn expansion, natural collocations, and rhythmic delivery. Open any of the three Spiral Foundation Bridges below anytime for a rapid refresher.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u16",
+            "coreLessonId": "u16-l1",
+            "prerequisiteSkillLabel": "Delivering natural personal introductions without robotic phrasing"
+          },
+          {
+            "coreUnitId": "u8",
+            "coreLessonId": "u8-l1",
+            "prerequisiteSkillLabel": "Using natural everyday expressions smoothly in live conversation"
+          },
+          {
+            "coreUnitId": "u10",
+            "coreLessonId": "u10-l2",
+            "prerequisiteSkillLabel": "Describing people, habits, and community roles naturally without rehearsed clichés"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Conversational Tennis Rally vs. Brick Wall or Voice-Mail Script",
+        "everydayMentalModel": "Picture Part 1 as a relaxed tennis rally with an examiner across the net. If you reply 'Yes, I work from home,' the ball drops dead against a brick wall and the examiner has to keep throwing follow-up prompts just to hear enough English to grade. At the opposite extreme, if you recite a memorized speech packed with dramatic idioms like 'burning the midnight oil', it sounds like an automated voice-mail recording rather than a live human conversation. A Band 8.0 speaker returns every prompt cleanly with three connected sentences: a direct answer, a clear reason, and one real-life snapshot.",
+        "urduMentalModel": "آئیلٹس اسپیکنگ پارٹ 1 ایک قدرتی گفتگو ہے—نہ کہ چار لفظوں کا مختصر جواب اور نہ ہی رٹا ہوا اسکرپٹ۔ اگر آپ صرف 'Yes, I like mornings' کہہ کر خاموش ہو جائیں تو ممتحن کو بار بار 'Why?' پوچھنا پڑتا ہے۔ اور اگر رٹے ہوئے محاورے بولیں تو لہجہ مصنوعی لگتا ہے۔ بینڈ 7.5+ کے لیے تین قدرتی جملوں کا اصول اپنائیں: پہلے سیدھا جواب، پھر اس کی وجہ، اور آخر میں اپنی روزمرہ زندگی کی ایک سچی مثال۔",
+        "oneLineTakeaway": "Answer every Part 1 question with 3 natural sentences—Direct Anchor, Specific Reason, and Personal Micro-Example—with zero memorized clichés."
+      },
+      "coreConcept": {
+        "principleTitle": "The 3-Sentence Part 1 Expansion Formula, Natural Collocations & Thought-Group Chunking",
+        "explanation": "In IELTS Speaking Part 1, examiners evaluate how effortlessly you develop everyday answers without unnatural hesitation or scripted templates. Target roughly 25–45 words (12–20 seconds) per question using the 3-Sentence Arc: (1) Direct Conversational Anchor—answer straight away using natural conversational framing ('Actually, I tend to...', 'Mostly at home, although...'); (2) Specific Mechanism or Contrast—explain why with organic connectors ('because', 'whereas', 'especially when') rather than essay linkers like 'Furthermore'; and (3) Concrete Personal Micro-Snapshot—ground the claim in one brief real habit ('For instance, last week when I had two project deadlines...'). For Lexical Resource (LR), examiners reward idiomatic collocations that genuinely fit spoken English ('uninterrupted stretch', 'mental reset', 'juggling deadlines') and penalize forced, over-rehearsed clichés ('burn the midnight oil', 'every coin has two sides'). For Pronunciation (P), group words into meaningful thought-group chunks separated by brief natural pauses instead of pausing after every single word.",
+        "band6Specimen": {
+          "label": "Band 6.0 Part 1 Response (Clipped / Memorized Cliché)",
+          "excerpt": "Yes, I prefer morning. Nowadays in this modern era, every coin has two sides and students burn the midnight oil, so morning is good for study.",
+          "weaknessSummary": "Mixes a clipped opener with two heavily memorized essay clichés ('nowadays in this modern era', 'every coin has two sides', 'burn the midnight oil'), lacks a specific personal example, and sounds rehearsed rather than conversational."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Part 1 Response (Natural 3-Sentence Arc + Thought-Group Flow)",
+          "excerpt": "Honestly, I tend to tackle my toughest work first thing in the morning. My concentration is much sharper before messages and notifications start piling up, whereas by late evening I usually feel mentally drained. For example, last Tuesday I drafted my entire lab report before nine o'clock in one quiet, uninterrupted stretch.",
+          "strengthSummary": "Direct conversational anchor ('Honestly, I tend to...'), contrastive reasoning ('whereas'), vivid everyday collocations ('piling up', 'mentally drained', 'uninterrupted stretch'), and a natural personal micro-example."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "FC",
+            "note": "Fluency & Coherence Band 7.5+ requires speaking at length without noticeable effort, linking ideas smoothly with conversational discourse markers ('honestly', 'whereas', 'for instance') rather than stalling after one short clause."
+          },
+          {
+            "criterion": "LR",
+            "note": "Lexical Resource rises when you use flexible, natural everyday collocations ('juggling deadlines', 'switch off', 'background chatter') accurately rather than inserting memorized idioms out of context."
+          },
+          {
+            "criterion": "P",
+            "note": "Pronunciation Band 7.5+ depends on clear chunking into thought groups, natural word/sentence stress, and falling-rising intonation—not on imitating any specific accent."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Open within one beat using a natural conversational anchor ('Generally, yes...', 'Actually, it depends...') so you never freeze or echo the prompt word-for-word.",
+          "Attach one clear causal or contrastive clause ('because...', 'whereas...') immediately after your opening sentence to extend your turn organically.",
+          "Close with a brief personal micro-example from the past week or typical routine so your answer finishes around 3 crisp sentences without rambling.",
+          "Drop rehearsed clichés ('burn the midnight oil', 'every coin has two sides', 'in a nutshell') and pause only at natural phrase boundaries so your speech rhythm stays relaxed."
+        ],
+        "microCheck": {
+          "prompt": "The examiner asks: 'Do you work better at home or in a shared study space?' Choose the Band 8.0 Part 1 delivery:",
+          "awkwardBand6Sentence": "In a nutshell, every coin has two sides, so I like both home and library because studying is very important in this modern era.",
+          "naturalBand8Sentence": "Mostly in a shared library, actually, because seeing other people focused keeps me off my phone. Whenever I study alone in my bedroom, I tend to take too many unplanned breaks—for instance, yesterday a ten-minute tea break turned into forty minutes.",
+          "why": "The Band 8.0 response uses a direct anchor, a clear personal mechanism, natural everyday collocations ('unplanned breaks'), and a concrete micro-example with zero memorized clichés."
+        }
+      },
+      "mastery": {
+        "kind": "speaking",
+        "partFocus": "part1_interview",
+        "part1Questions": [
+          "Do you prefer tackling your most demanding study or work tasks early in the morning or later in the evening?",
+          "When you need deep focus, do you get more done at home or in a shared study space or workplace?",
+          "How do you usually organize your schedule when several deadlines land in the same week?",
+          "What do you like to do to unwind after a particularly exhausting day of classes or work?"
+        ],
+        "rubricFocusNotes": {
+          "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
+          "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
+          "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent.",
+          "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Part 1 Fluency & Anti-Cliché Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m6-l1-r1",
+            "prompt": "What is the optimal structure for a Band 7.5+ IELTS Speaking Part 1 answer?",
+            "expectedKeyPoints": [
+              "3-Sentence Arc: Direct Conversational Anchor -> Specific Reason/Contrast -> Concrete Personal Micro-Example",
+              "Natural conversational length (~25–45 words) without needing examiner follow-up prodding"
+            ],
+            "options": [
+              "A concise 4-word factual answer so you avoid making grammar slips",
+              "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+              "A 2-minute formal monologue opening with 'Firstly' and ending with 'In conclusion'"
+            ],
+            "answer": "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+            "explanation": "A natural 3-sentence expansion demonstrates effortless fluency and coherence without sounding clipped or turning Part 1 into a stiff monologue."
+          },
+          {
+            "id": "m6-l1-r2",
+            "prompt": "Why do phrases like 'every coin has two sides' and 'burn the midnight oil' often cap Lexical Resource (LR) at Band 6.0 in IELTS Speaking?",
+            "expectedKeyPoints": [
+              "Examiners recognize over-rehearsed memorized scripts immediately",
+              "Natural everyday collocations fit live conversation far better than forced idioms"
+            ],
+            "options": [
+              "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+              "Because idioms are strictly forbidden in every part of the IELTS Speaking exam",
+              "Because those phrases are too short to meet the minimum speaking word limit"
+            ],
+            "answer": "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+            "explanation": "Examiners reward authentic, context-appropriate collocations and natural idiomatic expressions—never rehearsed textbook templates."
+          },
+          {
+            "id": "m6-l1-r3",
+            "prompt": "How is Pronunciation (P) weighted in the official IELTS Speaking score, and what separates Band 7.5+ from Band 6.0?",
+            "expectedKeyPoints": [
+              "Pronunciation carries 25% of the Speaking Band",
+              "Chunking into natural thought groups, stress timing, and clear intonation—not imitating a foreign accent"
+            ],
+            "options": [
+              "It counts for 10% and requires adopting a specific British or American accent",
+              "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+              "It is only evaluated during Part 2 Cue Card monologues"
+            ],
+            "answer": "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+            "explanation": "All four IELTS Speaking criteria (FC, LR, GRA, P) carry equal 25% weight across the entire interview, and clear rhythm/chunking matters far more than regional accent."
+          }
+        ],
+        "errorGenomeTags": [
+          "speaking_part1_clipped_reply",
+          "speaking_memorized_cliche_ceiling",
+          "speaking_thought_group_chunking"
         ],
         "spacedIntervalsDays": [
           1,

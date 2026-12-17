@@ -9,9 +9,18 @@ import {
   getDevPreviewIeltsStore,
 } from '@/lib/ielts/queries';
 import {
+  evaluateIeltsListeningAttempt,
+  type IeltsListeningEvaluationResult,
+} from '@/lib/ielts/listening-evaluator';
+import {
   evaluateIeltsReadingSet,
   type IeltsReadingQuestionEvaluation,
 } from '@/lib/ielts/reading-evaluator';
+import type {
+  IeltsSpeakingEvaluationResult,
+  IeltsSpeakingPromptResponseInput,
+} from '@/lib/ielts/speaking-evaluator';
+import { gradeIeltsSpeakingSubmission } from '@/lib/ielts/speaking-groq-grader';
 import {
   countIeltsDraftWords,
   type IeltsWritingEvaluationResult,
@@ -57,6 +66,27 @@ const submitWritingMasterySchema = z.object({
   lessonId: z.string().trim().min(1).max(40),
   draftText: z.string().trim().min(1).max(12_000),
   elapsedSec: z.number().int().min(0).max(7200).optional(),
+});
+
+const submitListeningMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  answersByQuestionId: z.record(z.string().min(1), z.string().max(120)),
+  usedTranscriptFallback: z.boolean().optional(),
+});
+
+const speakingPromptResponseSchema = z.object({
+  promptId: z.string().trim().min(1).max(64),
+  partLabel: z.enum(['part1', 'part2', 'part3']),
+  promptText: z.string().trim().min(1).max(600),
+  transcript: z.string().max(4500),
+  durationSec: z.number().min(0).max(600),
+  inputMode: z.enum(['voice', 'typed_quiet_lab']),
+});
+
+const submitSpeakingMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  responses: z.array(speakingPromptResponseSchema).min(1).max(10),
+  part2NotepadNotes: z.string().max(2500).optional(),
 });
 
 const submitRecallSprintSchema = z.object({
@@ -115,6 +145,26 @@ export interface SubmitIeltsWritingMasteryResult {
   error?: string;
   evaluation: IeltsWritingEvaluationResult | null;
   completedStages: number[];
+}
+
+export interface SubmitIeltsListeningMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: IeltsListeningEvaluationResult | null;
+  completedStages: number[];
+  milestoneAwarded: boolean;
+  xpAwarded: number;
+  newTotalXp?: number;
+}
+
+export interface SubmitIeltsSpeakingMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: IeltsSpeakingEvaluationResult | null;
+  completedStages: number[];
+  milestoneAwarded: boolean;
+  xpAwarded: number;
+  newTotalXp?: number;
 }
 
 export interface SubmitIeltsRecallSprintResult {
@@ -970,6 +1020,395 @@ export async function submitIeltsWritingMasteryAction(
     ok: true,
     evaluation,
     completedStages: finalStages,
+  };
+}
+
+export async function submitIeltsListeningMasteryAction(
+  input: z.input<typeof submitListeningMasterySchema>
+): Promise<SubmitIeltsListeningMasteryResult> {
+  const emptyFail = (error: string): SubmitIeltsListeningMasteryResult => ({
+    ok: false,
+    error,
+    evaluation: null,
+    completedStages: [],
+    milestoneAwarded: false,
+    xpAwarded: 0,
+  });
+
+  const parsed = submitListeningMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return emptyFail(
+      parsed.error.issues[0]?.message ?? 'Invalid listening mastery submission.'
+    );
+  }
+
+  const { lessonId, answersByQuestionId, usedTranscriptFallback } = parsed.data;
+  const authored = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
+  if (!authored || authored.content.mastery.kind !== 'listening') {
+    return emptyFail('Listening mastery stage not found for this lesson.');
+  }
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return emptyFail('Please sign in to save your IELTS Listening score.');
+  }
+
+  const mastery = authored.content.mastery;
+  const evaluation = evaluateIeltsListeningAttempt(
+    mastery.questions,
+    answersByQuestionId
+  );
+
+  const safeFallbackFlag = Boolean(usedTranscriptFallback);
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    const current =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyIeltsLessonProgress(lessonId, authored.moduleId);
+    const nextStages = new Set(current.completedStages);
+    if (evaluation.passed) {
+      nextStages.add(3);
+    }
+    const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+    const allFiveComplete = finalStages.length === 5;
+    let xpAwarded = 0;
+    let nextMilestoneAwarded = current.milestoneAwarded;
+    if (allFiveComplete && !nextMilestoneAwarded) {
+      nextMilestoneAwarded = true;
+      xpAwarded = 40;
+    }
+
+    store.progressByLessonId[lessonId] = {
+      ...current,
+      completedStages: finalStages,
+      masteryPassed: Boolean(current.masteryPassed || evaluation.passed),
+      masteryScorePct: Math.max(
+        current.masteryScorePct ?? 0,
+        evaluation.scorePct
+      ),
+      estimatedBand: Math.max(
+        current.estimatedBand ?? 0,
+        evaluation.estimatedBand
+      ),
+      masteryPayload: {
+        kind: 'listening',
+        answersByQuestionId,
+        usedTranscriptFallback: safeFallbackFlag,
+        evaluation,
+      },
+      milestoneAwarded: nextMilestoneAwarded,
+      updatedAt: new Date().toISOString(),
+    };
+
+    revalidatePath(`/ielts/lessons/${lessonId}`);
+    revalidatePath('/ielts');
+    return {
+      ok: true,
+      evaluation,
+      completedStages: finalStages,
+      milestoneAwarded: nextMilestoneAwarded,
+      xpAwarded,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const rate = checkRateLimit(
+    `ielts-listening-mastery:${user.id}:${lessonId}`,
+    25,
+    60_000
+  );
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      error: 'Please wait a moment before checking Listening answers again.',
+      evaluation,
+      completedStages: [],
+      milestoneAwarded: false,
+      xpAwarded: 0,
+    };
+  }
+
+  const { data: existing } = await supabase
+    .from('ielts_lesson_progress')
+    .select(
+      'completed_stages, mastery_passed, mastery_score_pct, estimated_band, milestone_awarded'
+    )
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  const nextStages = new Set<number>(
+    normalizeIeltsCompletedStages(existing?.completed_stages ?? [])
+  );
+  const nextMasteryPassed = Boolean(
+    existing?.mastery_passed || evaluation.passed
+  );
+  if (nextMasteryPassed) {
+    nextStages.add(3);
+  }
+  const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+  const allFiveComplete = finalStages.length === 5;
+  const alreadyAwarded = Boolean(existing?.milestone_awarded);
+  const shouldAwardMilestone = allFiveComplete && !alreadyAwarded;
+  const nextMilestoneAwarded = alreadyAwarded || shouldAwardMilestone;
+
+  await supabase.from('ielts_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: authored.moduleId,
+      completed_stages: finalStages,
+      mastery_passed: nextMasteryPassed,
+      mastery_score_pct: Math.max(
+        existing?.mastery_score_pct ?? 0,
+        evaluation.scorePct
+      ),
+      estimated_band: Math.max(
+        existing?.estimated_band ?? 0,
+        evaluation.estimatedBand
+      ),
+      mastery_payload: {
+        kind: 'listening',
+        answersByQuestionId,
+        usedTranscriptFallback: safeFallbackFlag,
+        evaluation,
+      } as unknown as Json,
+      milestone_awarded: nextMilestoneAwarded,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  let xpAwarded = 0;
+  let newTotalXp: number | undefined;
+  if (shouldAwardMilestone) {
+    const xpResult = await awardServerFluencyXp(
+      user.id,
+      40,
+      `ielts_lesson_milestone:${lessonId}`
+    );
+    if (xpResult.awarded) {
+      xpAwarded = 40;
+      newTotalXp = xpResult.newTotalXp;
+    }
+  }
+
+  await recordServerDailyStreak(user.id);
+  revalidatePath(`/ielts/lessons/${lessonId}`);
+  revalidatePath('/ielts');
+  if (shouldAwardMilestone) {
+    revalidatePath('/dashboard');
+    revalidatePath('/progress');
+  }
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages: finalStages,
+    milestoneAwarded: nextMilestoneAwarded,
+    xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
+  };
+}
+
+export async function submitIeltsSpeakingMasteryAction(
+  input: z.input<typeof submitSpeakingMasterySchema>
+): Promise<SubmitIeltsSpeakingMasteryResult> {
+  const emptyFail = (error: string): SubmitIeltsSpeakingMasteryResult => ({
+    ok: false,
+    error,
+    evaluation: null,
+    completedStages: [],
+    milestoneAwarded: false,
+    xpAwarded: 0,
+  });
+
+  const parsed = submitSpeakingMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return emptyFail(
+      parsed.error.issues[0]?.message ?? 'Invalid speaking mastery submission.'
+    );
+  }
+
+  const { lessonId, responses, part2NotepadNotes } = parsed.data;
+  const hasAnySpeech = responses.some((r) => r.transcript.trim().length > 0);
+  if (!hasAnySpeech) {
+    return emptyFail(
+      'Please record or enter at least one response before submitting for Examiner grading.'
+    );
+  }
+
+  const authored = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
+  if (!authored || authored.content.mastery.kind !== 'speaking') {
+    return emptyFail('Speaking mastery stage not found for this lesson.');
+  }
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return emptyFail('Please sign in to grade and save your Speaking session.');
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = await checkDistributedRateLimit(
+      `ielts-speaking:${auth.user.id}`,
+      20,
+      15 * 60_000
+    );
+    if (!rate.allowed) {
+      return emptyFail(
+        `Examiner evaluation limit reached. Please wait ${rate.retryAfterSec}s before submitting again.`
+      );
+    }
+  }
+
+  const mastery = authored.content.mastery;
+  const typedResponses: IeltsSpeakingPromptResponseInput[] = responses.map(
+    (r) => ({
+      promptId: r.promptId,
+      partLabel: r.partLabel,
+      promptText: r.promptText,
+      transcript: r.transcript.trim(),
+      durationSec: Math.max(0, Math.round(r.durationSec)),
+      inputMode: r.inputMode,
+    })
+  );
+
+  const evaluation = await gradeIeltsSpeakingSubmission({
+    partFocus: mastery.partFocus,
+    responses: typedResponses,
+    rubricFocusNotes: mastery.rubricFocusNotes,
+  });
+
+  const scorePct = Math.round((evaluation.overallBand / 9) * 100);
+  const safeNotepad = part2NotepadNotes ?? '';
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    const current =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyIeltsLessonProgress(lessonId, authored.moduleId);
+    const nextStages = new Set(current.completedStages);
+    if (evaluation.passed) {
+      nextStages.add(3);
+    }
+    const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+    const allFiveComplete = finalStages.length === 5;
+    let xpAwarded = 0;
+    let nextMilestoneAwarded = current.milestoneAwarded;
+    if (allFiveComplete && !nextMilestoneAwarded) {
+      nextMilestoneAwarded = true;
+      xpAwarded = 40;
+    }
+
+    store.progressByLessonId[lessonId] = {
+      ...current,
+      completedStages: finalStages,
+      masteryPassed: Boolean(current.masteryPassed || evaluation.passed),
+      masteryScorePct: Math.max(current.masteryScorePct ?? 0, scorePct),
+      estimatedBand: Math.max(
+        current.estimatedBand ?? 0,
+        evaluation.overallBand
+      ),
+      masteryPayload: {
+        kind: 'speaking',
+        responses: typedResponses,
+        part2NotepadNotes: safeNotepad,
+        evaluation,
+      },
+      milestoneAwarded: nextMilestoneAwarded,
+      updatedAt: new Date().toISOString(),
+    };
+
+    revalidatePath(`/ielts/lessons/${lessonId}`);
+    revalidatePath('/ielts');
+    return {
+      ok: true,
+      evaluation,
+      completedStages: finalStages,
+      milestoneAwarded: nextMilestoneAwarded,
+      xpAwarded,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const { data: existing } = await supabase
+    .from('ielts_lesson_progress')
+    .select(
+      'completed_stages, mastery_passed, mastery_score_pct, estimated_band, milestone_awarded'
+    )
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  const nextStages = new Set<number>(
+    normalizeIeltsCompletedStages(existing?.completed_stages ?? [])
+  );
+  const nextMasteryPassed = Boolean(
+    existing?.mastery_passed || evaluation.passed
+  );
+  if (nextMasteryPassed) {
+    nextStages.add(3);
+  }
+  const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+  const allFiveComplete = finalStages.length === 5;
+  const alreadyAwarded = Boolean(existing?.milestone_awarded);
+  const shouldAwardMilestone = allFiveComplete && !alreadyAwarded;
+  const nextMilestoneAwarded = alreadyAwarded || shouldAwardMilestone;
+
+  await supabase.from('ielts_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: authored.moduleId,
+      completed_stages: finalStages,
+      mastery_passed: nextMasteryPassed,
+      mastery_score_pct: Math.max(existing?.mastery_score_pct ?? 0, scorePct),
+      estimated_band: Math.max(
+        existing?.estimated_band ?? 0,
+        evaluation.overallBand
+      ),
+      mastery_payload: {
+        kind: 'speaking',
+        responses: typedResponses,
+        part2NotepadNotes: safeNotepad,
+        evaluation,
+      } as unknown as Json,
+      milestone_awarded: nextMilestoneAwarded,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  let xpAwarded = 0;
+  let newTotalXp: number | undefined;
+  if (shouldAwardMilestone) {
+    const xpResult = await awardServerFluencyXp(
+      user.id,
+      40,
+      `ielts_lesson_milestone:${lessonId}`
+    );
+    if (xpResult.awarded) {
+      xpAwarded = 40;
+      newTotalXp = xpResult.newTotalXp;
+    }
+  }
+
+  await recordServerDailyStreak(user.id);
+  revalidatePath(`/ielts/lessons/${lessonId}`);
+  revalidatePath('/ielts');
+  if (shouldAwardMilestone) {
+    revalidatePath('/dashboard');
+    revalidatePath('/progress');
+  }
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages: finalStages,
+    milestoneAwarded: nextMilestoneAwarded,
+    xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
   };
 }
 

@@ -1,0 +1,483 @@
+import type { IeltsSpeakingPartFocus } from '../../types/ielts.ts';
+import { roundIeltsOverallBand } from './band-math.ts';
+
+/**
+ * Pure, zero-corpus, client-safe IELTS Speaking telemetry scanner, official
+ * 4-criterion (FC · LR · GRA · P) ceiling enforcer, and deterministic rubric
+ * fallback scorer.
+ */
+
+export const MEMORIZED_SPEAKING_CLICHE_WATCHLIST = [
+  'every coin has two sides',
+  'burn the midnight oil',
+  'sword of damocles',
+  'double-edged sword',
+  'in a nutshell',
+  'last but not least',
+  'nowadays in this modern era',
+  'from the bottom of my heart',
+] as const;
+
+export const SPEAKING_DISCOURSE_MARKERS = [
+  'because',
+  'although',
+  'whereas',
+  'for instance',
+  'specifically',
+  'however',
+  'actually',
+  'tend to',
+] as const;
+
+export interface IeltsSpeakingPromptResponseInput {
+  promptId: string;
+  partLabel: 'part1' | 'part2' | 'part3';
+  promptText: string;
+  transcript: string;
+  durationSec: number;
+  inputMode: 'voice' | 'typed_quiet_lab';
+}
+
+export interface IeltsSpeakingTelemetryScan {
+  totalWords: number;
+  totalDurationSec: number;
+  estimatedWpm: number | null;
+  promptCount: number;
+  answeredPromptCount: number;
+  averageWordsPerPrompt: number;
+  shortClippedAnswerCount: number;
+  part2DurationUnderRun: boolean;
+  memorizedClichesFound: string[];
+  discourseMarkersFound: string[];
+  subordinateClauseSignals: number;
+  voiceRecordedCount: number;
+}
+
+export interface IeltsSpeakingEvaluationResult {
+  criteria: Record<'FC' | 'LR' | 'GRA' | 'P', { band: number; note: string }>;
+  overallBand: number;
+  passed: boolean;
+  graderMode: 'groq_rubric' | 'deterministic_fallback';
+  telemetry: IeltsSpeakingTelemetryScan;
+  strengths: string[];
+  upgradeActions: string[];
+  ceilingAppliedReasons: string[];
+}
+
+const SUBORDINATE_SIGNAL_REGEX =
+  /\b(because|although|though|even though|whereas|while|whenever|unless|if|which|who|whose|since|so that|before|after)\b/gi;
+
+function countWords(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/u).filter(Boolean).length;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function getClippedWordFloor(partLabel: 'part1' | 'part2' | 'part3'): number {
+  if (partLabel === 'part2') return 110;
+  if (partLabel === 'part3') return 28;
+  return 18;
+}
+
+function tokenizeLower(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9'\s-]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/**
+ * Scans all Speaking prompt responses for expansion length, speaking rate (WPM),
+ * Part 2 duration compliance, memorized cliché traps, natural discourse markers,
+ * subordination range, and live voice recording verification.
+ */
+export function scanIeltsSpeakingSubmission(params: {
+  partFocus: IeltsSpeakingPartFocus;
+  responses: readonly IeltsSpeakingPromptResponseInput[];
+}): IeltsSpeakingTelemetryScan {
+  const { partFocus, responses } = params;
+  const promptCount = responses.length;
+
+  let totalWords = 0;
+  let totalDurationSec = 0;
+  let answeredPromptCount = 0;
+  let shortClippedAnswerCount = 0;
+  let voiceRecordedCount = 0;
+
+  const part2Responses: Array<{ words: number; durationSec: number }> = [];
+
+  for (const resp of responses) {
+    const words = countWords(resp.transcript);
+    const safeDur =
+      Number.isFinite(resp.durationSec) && resp.durationSec > 0
+        ? Math.round(resp.durationSec)
+        : 0;
+
+    totalWords += words;
+    if (words > 0) {
+      answeredPromptCount += 1;
+      totalDurationSec += safeDur;
+      if (resp.inputMode === 'voice') {
+        voiceRecordedCount += 1;
+      }
+      if (words < getClippedWordFloor(resp.partLabel)) {
+        shortClippedAnswerCount += 1;
+      }
+    }
+
+    if (resp.partLabel === 'part2') {
+      part2Responses.push({ words, durationSec: safeDur });
+    }
+  }
+
+  const requiresPart2 =
+    partFocus === 'part2_long_turn' || partFocus === 'full_3_part_simulation';
+  let part2DurationUnderRun = false;
+  if (requiresPart2) {
+    if (part2Responses.length === 0) {
+      part2DurationUnderRun = true;
+    } else {
+      part2DurationUnderRun = part2Responses.some(
+        (entry) =>
+          (entry.durationSec > 0 && entry.durationSec < 75) ||
+          entry.words < 110
+      );
+    }
+  }
+
+  const combinedText = responses.map((r) => r.transcript).join(' ');
+
+  const memorizedClichesFound: string[] = [];
+  for (const cliche of MEMORIZED_SPEAKING_CLICHE_WATCHLIST) {
+    const pattern =
+      cliche === 'burn the midnight oil'
+        ? /\bburn(?:s|ed|ing)?\s+the\s+midnight\s+oil\b/i
+        : new RegExp(`\\b${escapeRegExp(cliche)}\\b`, 'i');
+    if (pattern.test(combinedText)) {
+      memorizedClichesFound.push(cliche);
+    }
+  }
+
+  const discourseMarkersFound: string[] = [];
+  for (const marker of SPEAKING_DISCOURSE_MARKERS) {
+    const pattern = new RegExp(`\\b${escapeRegExp(marker)}\\b`, 'i');
+    if (pattern.test(combinedText)) {
+      discourseMarkersFound.push(marker);
+    }
+  }
+
+  const subordinateMatches = combinedText.match(SUBORDINATE_SIGNAL_REGEX) ?? [];
+  const subordinateClauseSignals = subordinateMatches.length;
+
+  const estimatedWpm =
+    totalDurationSec >= 8 && totalWords > 0
+      ? Math.round((totalWords / totalDurationSec) * 60)
+      : null;
+
+  const averageWordsPerPrompt =
+    promptCount > 0 ? Math.round(totalWords / promptCount) : 0;
+
+  return {
+    totalWords,
+    totalDurationSec,
+    estimatedWpm,
+    promptCount,
+    answeredPromptCount,
+    averageWordsPerPrompt,
+    shortClippedAnswerCount,
+    part2DurationUnderRun,
+    memorizedClichesFound,
+    discourseMarkersFound,
+    subordinateClauseSignals,
+    voiceRecordedCount,
+  };
+}
+
+/**
+ * Clamps a numeric Speaking band to [4.0, 9.0] in 0.5-band increments.
+ */
+export function clampSpeakingHalfBand(value: number): number {
+  if (!Number.isFinite(value)) return 4.0;
+  const clamped = Math.min(9.0, Math.max(4.0, value));
+  return Math.round(clamped * 2) / 2;
+}
+
+/**
+ * Computes official IELTS Speaking overall band from the 4 equal criteria
+ * (FC, LR, GRA, P) rounded to the nearest 0.5 step.
+ */
+export function computeIeltsSpeakingCriterionBand(
+  fc: number,
+  lr: number,
+  gra: number,
+  p: number
+): number {
+  const safeFc = clampSpeakingHalfBand(fc);
+  const safeLr = clampSpeakingHalfBand(lr);
+  const safeGra = clampSpeakingHalfBand(gra);
+  const safeP = clampSpeakingHalfBand(p);
+  return clampSpeakingHalfBand(
+    roundIeltsOverallBand([safeFc, safeLr, safeGra, safeP]).overallBand
+  );
+}
+
+/**
+ * Authoritatively enforces official IELTS Speaking ceilings on top of raw
+ * deterministic or Groq LLM 4-criterion bands.
+ */
+export function enforceIeltsSpeakingRubricCeilings(
+  rawCriteria: { FC: number; LR: number; GRA: number; P: number },
+  scan: IeltsSpeakingTelemetryScan
+): {
+  criteria: { FC: number; LR: number; GRA: number; P: number };
+  overallBand: number;
+  ceilingAppliedReasons: string[];
+} {
+  let FC = clampSpeakingHalfBand(rawCriteria.FC);
+  let LR = clampSpeakingHalfBand(rawCriteria.LR);
+  let GRA = clampSpeakingHalfBand(rawCriteria.GRA);
+  let P = clampSpeakingHalfBand(rawCriteria.P);
+  const ceilingAppliedReasons: string[] = [];
+
+  if (scan.promptCount > 0 && scan.answeredPromptCount < scan.promptCount) {
+    FC = Math.min(FC, 5.5);
+    ceilingAppliedReasons.push(
+      `Unanswered prompts (${scan.answeredPromptCount}/${scan.promptCount} completed): Fluency & Coherence (FC) is capped at Band 5.5.`
+    );
+  }
+
+  const mostlyClipped =
+    scan.promptCount > 0 && scan.shortClippedAnswerCount > scan.promptCount / 2;
+  if (scan.totalWords < 45 || mostlyClipped) {
+    FC = Math.min(FC, 5.5);
+    LR = Math.min(LR, 6.0);
+    GRA = Math.min(GRA, 6.0);
+    ceilingAppliedReasons.push(
+      `Under-expanded responses (${scan.totalWords} total words, ${scan.shortClippedAnswerCount} clipped answers): FC capped at Band 5.5 and LR/GRA capped at Band 6.0.`
+    );
+  }
+
+  if (scan.part2DurationUnderRun) {
+    FC = Math.min(FC, 6.0);
+    ceilingAppliedReasons.push(
+      'Part 2 Long Turn under-run (below 75 seconds or 110 words): Fluency & Coherence (FC) is capped at Band 6.0.'
+    );
+  }
+
+  if (scan.memorizedClichesFound.length >= 2) {
+    LR = Math.min(LR, 6.0);
+    ceilingAppliedReasons.push(
+      `Memorized cliché overuse (${scan.memorizedClichesFound.join(', ')}): Lexical Resource (LR) is capped at Band 6.0.`
+    );
+  }
+
+  if (scan.voiceRecordedCount === 0) {
+    P = Math.min(P, 6.0);
+    ceilingAppliedReasons.push(
+      'Quiet-Lab typed mode: Pronunciation (P) is provisionally capped at Band 6.0 until a live voice recording is submitted.'
+    );
+  }
+
+  const overallBand = computeIeltsSpeakingCriterionBand(FC, LR, GRA, P);
+
+  return {
+    criteria: { FC, LR, GRA, P },
+    overallBand,
+    ceilingAppliedReasons,
+  };
+}
+
+/**
+ * Deterministic 4-criterion IELTS Speaking fallback scorer used offline or when
+ * Groq LLM failover is unavailable.
+ */
+export function buildDeterministicIeltsSpeakingEvaluation(params: {
+  partFocus: IeltsSpeakingPartFocus;
+  responses: readonly IeltsSpeakingPromptResponseInput[];
+  rubricFocusNotes: Record<'FC' | 'LR' | 'GRA' | 'P', string>;
+}): IeltsSpeakingEvaluationResult {
+  const scan = scanIeltsSpeakingSubmission({
+    partFocus: params.partFocus,
+    responses: params.responses,
+  });
+
+  const combinedText = params.responses.map((r) => r.transcript).join(' ');
+  const tokens = tokenizeLower(combinedText);
+  const uniqueRatio =
+    tokens.length > 0 ? new Set(tokens).size / tokens.length : 0;
+  const longerWordsRatio =
+    tokens.length > 0
+      ? tokens.filter((t) => t.length >= 7).length / tokens.length
+      : 0;
+
+  // Baseline FC
+  let rawFC = 5.5;
+  if (scan.answeredPromptCount === scan.promptCount && scan.promptCount > 0) {
+    rawFC += 0.5;
+  }
+  if (scan.averageWordsPerPrompt >= 24 && scan.shortClippedAnswerCount === 0) {
+    rawFC += 0.5;
+  }
+  if (scan.averageWordsPerPrompt >= 36 && scan.discourseMarkersFound.length >= 2) {
+    rawFC += 0.5;
+  }
+  if (scan.discourseMarkersFound.length >= 4 && !scan.part2DurationUnderRun) {
+    rawFC += 0.5;
+  }
+
+  // Baseline LR
+  let rawLR = 5.5;
+  if (uniqueRatio >= 0.48) rawLR += 0.5;
+  if (uniqueRatio >= 0.56) rawLR += 0.5;
+  if (longerWordsRatio >= 0.16) rawLR += 0.5;
+  if (longerWordsRatio >= 0.24 && scan.memorizedClichesFound.length === 0) {
+    rawLR += 0.5;
+  }
+
+  // Baseline GRA
+  let rawGRA = 5.5;
+  if (scan.subordinateClauseSignals >= 2) rawGRA += 0.5;
+  if (scan.subordinateClauseSignals >= 5) rawGRA += 0.5;
+  if (scan.subordinateClauseSignals >= 8 && scan.totalWords >= 90) {
+    rawGRA += 0.5;
+  }
+
+  // Baseline P
+  let rawP = scan.voiceRecordedCount > 0 ? 6.0 : 5.5;
+  if (scan.voiceRecordedCount === scan.promptCount && scan.promptCount > 0) {
+    rawP += 0.5;
+  }
+  if (
+    scan.voiceRecordedCount > 0 &&
+    scan.estimatedWpm !== null &&
+    scan.estimatedWpm >= 100 &&
+    scan.estimatedWpm <= 175
+  ) {
+    rawP += 0.5;
+  }
+  if (
+    scan.voiceRecordedCount > 0 &&
+    scan.totalDurationSec >= 35 &&
+    scan.shortClippedAnswerCount === 0
+  ) {
+    rawP += 0.5;
+  }
+
+  const enforced = enforceIeltsSpeakingRubricCeilings(
+    { FC: rawFC, LR: rawLR, GRA: rawGRA, P: rawP },
+    scan
+  );
+  const { FC, LR, GRA, P } = enforced.criteria;
+
+  const fcNote =
+    scan.answeredPromptCount < scan.promptCount
+      ? `Complete all ${scan.promptCount} prompts (${scan.answeredPromptCount} answered) to unlock full Fluency & Coherence credit.`
+      : scan.shortClippedAnswerCount > 0
+        ? `${scan.shortClippedAnswerCount} response(s) were short/clipped. Expand each answer using the 3-Sentence Arc (Direct Anchor -> Reason -> Micro-Example).`
+        : `Consistent turn development (${scan.averageWordsPerPrompt} words/prompt avg, ${scan.discourseMarkersFound.length} natural discourse signals). ${params.rubricFocusNotes.FC}`;
+
+  const lrNote =
+    scan.memorizedClichesFound.length > 0
+      ? `Avoid memorized clichés (${scan.memorizedClichesFound.join(', ')}); substitute natural everyday collocations instead.`
+      : `Clean conversational lexical range (${Math.round(uniqueRatio * 100)}% unique tokens) with zero rehearsed clichés detected. ${params.rubricFocusNotes.LR}`;
+
+  const graNote =
+    scan.subordinateClauseSignals >= 4
+      ? `Good mix of complex clauses (${scan.subordinateClauseSignals} subordination signals detected). Keep verb tenses consistent across personal examples.`
+      : `Blend more contrastive and causal clauses ("whereas", "whenever", "although", "because") into your spoken explanations. ${params.rubricFocusNotes.GRA}`;
+
+  const pNote =
+    scan.voiceRecordedCount === 0
+      ? 'Quiet-Lab typed fallback used: Pronunciation (P) is provisionally capped at Band 6.0. Record live voice responses with your headset to unlock Band 6.5+ Pronunciation evaluation.'
+      : scan.estimatedWpm !== null
+        ? `Live voice responses captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded, ~${scan.estimatedWpm} WPM). Keep grouping phrases into natural thought chunks with clear word stress.`
+        : `Live voice responses captured (${scan.voiceRecordedCount}/${scan.promptCount} recorded). Sustain smooth thought-group chunking and natural rising-falling intonation.`;
+
+  const strengths: string[] = [];
+  if (scan.answeredPromptCount === scan.promptCount && scan.promptCount > 0) {
+    strengths.push(
+      `Answered all ${scan.promptCount} examiner prompts (${scan.totalWords} total spoken words).`
+    );
+  }
+  if (scan.memorizedClichesFound.length === 0 && scan.totalWords >= 30) {
+    strengths.push(
+      'Kept phrasing natural and authentic with zero memorized coaching clichés.'
+    );
+  }
+  if (scan.discourseMarkersFound.length >= 2) {
+    strengths.push(
+      `Used natural conversational connectors (${scan.discourseMarkersFound.slice(0, 4).join(', ')}) to link ideas.`
+    );
+  }
+  if (scan.voiceRecordedCount > 0) {
+    strengths.push(
+      `Recorded ${scan.voiceRecordedCount} live voice response(s) for active pronunciation practice.`
+    );
+  }
+  if (strengths.length === 0) {
+    strengths.push(
+      'Completed an initial speaking rehearsal ready for targeted 3-sentence expansion.'
+    );
+  }
+
+  const upgradeActions: string[] = [];
+  if (scan.shortClippedAnswerCount > 0 || scan.totalWords < 60) {
+    upgradeActions.push(
+      'Extend every Part 1 answer to 3 connected sentences (25–45 words): Direct Anchor -> Specific Reason -> Concrete Personal Micro-Example.'
+    );
+  }
+  if (scan.memorizedClichesFound.length > 0) {
+    upgradeActions.push(
+      `Replace flagged clichés (${scan.memorizedClichesFound.join(', ')}) with natural spoken collocations like "uninterrupted stretch" or "mental reset".`
+    );
+  }
+  if (scan.voiceRecordedCount === 0) {
+    upgradeActions.push(
+      'Switch from Quiet-Lab typed mode to live microphone capture on at least one prompt so Pronunciation (P) can rise above Band 6.0.'
+    );
+  }
+  if (scan.part2DurationUnderRun) {
+    upgradeActions.push(
+      'Use all 4 temporal spine beats during your Part 2 Cue Card so your uninterrupted monologue sustains 90–120 seconds (130+ words).'
+    );
+  }
+  if (scan.subordinateClauseSignals < 4) {
+    upgradeActions.push(
+      'Add contrastive connectors ("whereas", "although", "whenever") between your reason and example to lift Grammatical Range (GRA).'
+    );
+  }
+  while (upgradeActions.length < 3) {
+    const defaults = [
+      'Pause briefly at natural clause boundaries (thought groups) rather than mid-phrase to sharpen Pronunciation rhythm.',
+      'Ground abstract habits with one brief concrete time anchor ("last Tuesday", "during exam week") to make answers sound effortless.',
+      'Re-listen to the examiner prompt audio and practice starting your direct answer within one calm beat.',
+    ];
+    upgradeActions.push(defaults[upgradeActions.length] ?? defaults[0]!);
+  }
+
+  const passed =
+    enforced.overallBand >= 6.0 &&
+    scan.promptCount > 0 &&
+    scan.answeredPromptCount === scan.promptCount;
+
+  return {
+    criteria: {
+      FC: { band: FC, note: fcNote },
+      LR: { band: LR, note: lrNote },
+      GRA: { band: GRA, note: graNote },
+      P: { band: P, note: pNote },
+    },
+    overallBand: enforced.overallBand,
+    passed,
+    graderMode: 'deterministic_fallback',
+    telemetry: scan,
+    strengths: strengths.slice(0, 3),
+    upgradeActions: upgradeActions.slice(0, 3),
+    ceilingAppliedReasons: enforced.ceilingAppliedReasons,
+  };
+}

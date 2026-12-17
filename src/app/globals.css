@@ -12260,3 +12260,810 @@ select.form-select:not(.game-unit-select) {
     padding: 14px;
   }
 }
+
+/* ==========================================================================
+   IELTS PHASE 3D — M5 SINGLE-PLAY LISTENING LAB & M6 3-PART SPEAKING EXAMINER
+   Daylight Game Studio High-Contrast Scoped Styles
+   ========================================================================== */
+
+.ielts-listening-studio,
+.ielts-speaking-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ielts-listening-hud,
+.ielts-speaking-hud {
+  background: #FBFDFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-listening-hud-top,
+.ielts-speaking-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-hud-badges,
+.ielts-speaking-hud-title-group,
+.ielts-listening-preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-context {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #0F291E;
+  font-weight: 600;
+}
+
+.ielts-listening-audio-deck {
+  background: #F2FAF5;
+  border: 1.5px solid #86EFAC;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-audio-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.ielts-listening-audio-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0D6930;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ielts-listening-audio-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ielts-listening-audio-copy strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0F291E;
+}
+
+.ielts-listening-audio-copy span {
+  font-size: 0.84rem;
+  color: #436255;
+  line-height: 1.45;
+}
+
+.ielts-listening-audio-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-play-btn {
+  min-height: 44px;
+  background: #13853E;
+  border-color: #0D6930;
+  color: #FFFFFF;
+}
+
+.ielts-listening-play-btn:hover:not(:disabled) {
+  background: #0D6930;
+}
+
+.ielts-listening-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FEF9C3;
+  border: 1.5px solid #EAB308;
+  color: #0F291E;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.ielts-listening-captions-box {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-listening-captions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #0F291E;
+}
+
+.ielts-listening-captions-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-listening-caption-line {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FBFDFC;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #0F291E;
+}
+
+.ielts-listening-caption-line.is-speaking {
+  background: #F2FAF5;
+  border-left: 3px solid #13853E;
+}
+
+/* Conditional North-Up Map / Floor-Plan SVG Canvas */
+.ielts-listening-map-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-listening-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-map-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0D6930;
+}
+
+.ielts-listening-map-title-row h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0F291E;
+}
+
+.ielts-listening-map-svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Listening Question Workbench */
+.ielts-listening-questions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ielts-listening-question-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-listening-question-card.is-correct {
+  border-color: #13853E;
+  background: #F2FAF5;
+}
+
+.ielts-listening-question-card.is-missed {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.ielts-listening-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-q-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-listening-text-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.ielts-listening-text-input.is-over-limit {
+  border-color: #B91C1C;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.ielts-listening-word-gauge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FBFDFC;
+  border: 1px solid #CBD5E1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #436255;
+}
+
+.ielts-listening-word-gauge.is-over-limit {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.ielts-listening-hyphen-note {
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.ielts-listening-zone-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-zone-pill {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ielts-listening-zone-pill.is-selected {
+  background: #0D6930;
+  border-color: #0D6930;
+  color: #FFFFFF;
+}
+
+.ielts-listening-item-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #CBD5E1;
+}
+
+.ielts-listening-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: #0F291E;
+}
+
+.ielts-listening-spelling-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FEF9C3;
+  border: 1.5px solid #EAB308;
+  color: #0F291E;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ielts-listening-trap-note {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #436255;
+}
+
+.ielts-listening-submit-row,
+.ielts-speaking-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-postcheck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ielts-listening-transcript-panel {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-listening-transcript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-transcript-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0F291E;
+}
+
+.ielts-listening-transcript-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-listening-turn-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FBFDFC;
+  border: 1px solid #E2E8F0;
+}
+
+.ielts-listening-turn-row.is-distractor {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+}
+
+.ielts-listening-turn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ielts-listening-turn-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-listening-speaker-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #0D6930;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.ielts-listening-distractor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FEF9C3;
+  border: 1px solid #EAB308;
+  color: #0F291E;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.ielts-listening-turn-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #0F291E;
+}
+
+.ielts-listening-replay-btn {
+  flex-shrink: 0;
+  min-height: 38px;
+}
+
+/* M6 Speaking Examiner Studio */
+.ielts-speaking-telemetry-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-speaking-telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #0F291E;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ielts-speaking-telemetry-pill.is-good {
+  background: #F2FAF5;
+  border-color: #86EFAC;
+  color: #0D6930;
+}
+
+.ielts-speaking-telemetry-pill.is-warn {
+  background: #FEF9C3;
+  border-color: #EAB308;
+  color: #0F291E;
+}
+
+.ielts-speaking-telemetry-pill.is-alert {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.ielts-speaking-prompts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ielts-speaking-prompt-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-speaking-prompt-card.is-answered {
+  border-color: #86EFAC;
+  background: #FBFDFC;
+}
+
+.ielts-speaking-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-speaking-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-speaking-prompt-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #0F291E;
+}
+
+.ielts-speaking-cuecard-box {
+  background: #F2FAF5;
+  border: 1.5px solid #86EFAC;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-speaking-cuecard-bullets ul,
+.ielts-speaking-spine-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.88rem;
+  color: #0F291E;
+}
+
+.ielts-speaking-timers-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ielts-speaking-timer-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-speaking-notepad-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-speaking-notepad,
+.ielts-speaking-textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.ielts-speaking-capture-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Primary Speaking Mic Button: Daylight Emerald when idle, Cobalt STRICTLY on active recording */
+.ielts-speaking-mic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 2px solid #0D6930;
+  background: #13853E;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ielts-speaking-mic-btn:hover:not(:disabled) {
+  background: #0D6930;
+}
+
+.ielts-speaking-mic-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ielts-speaking-mic-btn.is-recording {
+  background: #1D4ED8;
+  border-color: #1E3A8A;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.22);
+}
+
+.ielts-speaking-eq-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FBFDFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.ielts-speaking-eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 30px;
+  flex: 1;
+}
+
+.ielts-speaking-eq-bar {
+  flex: 1;
+  min-height: 4px;
+  border-radius: 999px;
+  background: #13853E;
+  transition: height 0.08s ease;
+}
+
+.ielts-speaking-eq-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0F291E;
+  white-space: nowrap;
+}
+
+.ielts-speaking-typed-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-speaking-typed-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #436255;
+}
+
+.ielts-speaking-quiet-note {
+  font-weight: 600;
+  color: #0F291E;
+}
+
+.ielts-speaking-transcript-preview {
+  background: #F2FAF5;
+  border: 1px solid #86EFAC;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ielts-speaking-transcript-preview p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #0F291E;
+}
+
+.ielts-speaking-part3-extras,
+.ielts-speaking-model-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ielts-speaking-probe-card {
+  width: 100%;
+  background: #FEF9C3;
+  border: 1.5px solid #EAB308;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #0F291E;
+}
+
+.ielts-speaking-probe-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+}
+
+.ielts-speaking-probe-card p,
+.ielts-speaking-sample-angle {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #0F291E;
+}
+
+.ielts-speaking-sample-angle {
+  background: #F2FAF5;
+  border: 1px solid #86EFAC;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ielts-speaking-rubric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-speaking-scorecard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1.5px solid #E2E8F0;
+}
+
+@media (max-width: 860px) {
+  .ielts-listening-questions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-listening-turn-row {
+    flex-direction: column;
+  }
+
+  .ielts-speaking-eq-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
