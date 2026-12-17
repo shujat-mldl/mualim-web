@@ -1,47 +1,100 @@
 import { cache } from 'react';
-import { normalizeIeltsCompletedStages } from '@/lib/ielts/band-math';
+import { normalizeIeltsCompletedStages } from './band-math.ts';
 import {
   GENERATED_IELTS_ADVISORY_CONFIG,
   GENERATED_IELTS_LESSONS_BY_ID,
   GENERATED_IELTS_MACRO_THEMES,
   GENERATED_IELTS_MODULES,
   GENERATED_IELTS_SPIRAL_BRIDGE_LOOKUP,
-} from '@/lib/ielts/generated-ielts';
+} from './generated-ielts.ts';
 import {
-  createSupabaseServerClient,
-  getAuthenticatedUser,
-  isSupabaseServerConfigured,
-} from '@/lib/supabase/server';
+  clampRecallIntervalIndex,
+  partitionIeltsRecallQueue,
+  SPACED_RECALL_INTERVALS_DAYS,
+} from './recall-scheduler.ts';
 import type {
   CoreSpiralBridgeTarget,
   IeltsActiveTrack,
+  IeltsAssembledListeningSection,
+  IeltsAssembledMockSimulationBundle,
+  IeltsAssembledReadingPassage,
+  IeltsAssembledSpeakingSection,
+  IeltsAssembledWritingTask1,
+  IeltsAssembledWritingTask2,
   IeltsAuthoredLessonEntry,
   IeltsBandCriterion,
   IeltsCatalogLessonItem,
   IeltsCompiledModule,
   IeltsHubCatalogData,
   IeltsLessonProgressRecord,
+  IeltsM8HubSummary,
+  IeltsMockAttemptSummary,
+  IeltsMockPaperBandKey,
+  IeltsRecallMockMode,
+  IeltsRecallVaultCardItem,
   IeltsSkillModuleId,
+  IeltsSpiralBridgeRef,
   IeltsStudentPreferences,
-} from '@/types/ielts';
+  IeltsTrack,
+} from '../../types/ielts.ts';
+
+export interface DevPreviewRecallRecord {
+  lessonId: string;
+  itemKey: string;
+  errorGenomeTag: string;
+  intervalIndex: 0 | 1 | 2 | 3;
+  intervalDays: 1 | 3 | 7 | 14;
+  nextDueAt: string;
+  lastReviewedAt: string | null;
+  mastered: boolean;
+}
 
 interface DevPreviewIeltsMemoryStore {
   preferences: IeltsStudentPreferences;
   progressByLessonId: Record<string, IeltsLessonProgressRecord>;
+  recallItemsByKey: Record<string, DevPreviewRecallRecord>;
+  mockAttempts: IeltsMockAttemptSummary[];
 }
 
 const DEV_PREVIEW_GLOBAL_KEY = '__mualim_dev_ielts_store_v1__';
 
+function isSupabaseServerConfiguredEnv(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
+async function loadSupabaseServerHelpers() {
+  return import('../supabase/server');
+}
+
 export function getDevPreviewIeltsStore(): DevPreviewIeltsMemoryStore {
   const g = globalThis as Record<string, unknown>;
   const existing = g[DEV_PREVIEW_GLOBAL_KEY] as
-    | DevPreviewIeltsMemoryStore
+    | Partial<DevPreviewIeltsMemoryStore>
     | undefined;
-  if (existing) return existing;
+  if (existing) {
+    if (!existing.preferences) {
+      existing.preferences = buildDefaultIeltsPreferences();
+    }
+    if (!existing.progressByLessonId) {
+      existing.progressByLessonId = {};
+    }
+    if (!existing.recallItemsByKey) {
+      existing.recallItemsByKey = {};
+    }
+    if (!Array.isArray(existing.mockAttempts)) {
+      existing.mockAttempts = [];
+    }
+    return existing as DevPreviewIeltsMemoryStore;
+  }
 
   const initial: DevPreviewIeltsMemoryStore = {
     preferences: buildDefaultIeltsPreferences(),
     progressByLessonId: {},
+    recallItemsByKey: {},
+    mockAttempts: [],
   };
   g[DEV_PREVIEW_GLOBAL_KEY] = initial;
   return initial;
@@ -86,6 +139,7 @@ function isMissingIeltsTableError(
     lower.includes('ielts_preferences') ||
     lower.includes('ielts_lesson_progress') ||
     lower.includes('ielts_recall_items') ||
+    lower.includes('ielts_mock_attempts') ||
     lower.includes('does not exist') ||
     lower.includes('schema cache')
   );
@@ -116,6 +170,31 @@ function parseMasteryPayload(raw: unknown): Record<string, unknown> {
     return raw as Record<string, unknown>;
   }
   return {};
+}
+
+function parsePaperBands(
+  raw: unknown
+): Partial<Record<IeltsMockPaperBandKey, number>> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return {};
+  }
+  const allowedKeys: readonly IeltsMockPaperBandKey[] = [
+    'listening',
+    'reading',
+    'writing',
+    'writing_task1',
+    'writing_task2',
+    'speaking',
+  ];
+  const obj = raw as Record<string, unknown>;
+  const result: Partial<Record<IeltsMockPaperBandKey, number>> = {};
+  for (const key of allowedKeys) {
+    const val = obj[key];
+    if (typeof val === 'number' && Number.isFinite(val)) {
+      result[key] = val;
+    }
+  }
+  return result;
 }
 
 /**
@@ -222,13 +301,15 @@ export const getIeltsAuthoredLessonById = cache(
 
 export const getStudentIeltsPreferences = cache(
   async (): Promise<IeltsStudentPreferences> => {
-    if (!isSupabaseServerConfigured()) {
+    if (!isSupabaseServerConfiguredEnv()) {
       if (process.env.NODE_ENV !== 'production') {
         return { ...getDevPreviewIeltsStore().preferences };
       }
       throw new Error('Supabase configuration is required in production.');
     }
 
+    const { createSupabaseServerClient, getAuthenticatedUser } =
+      await loadSupabaseServerHelpers();
     const user = await getAuthenticatedUser();
     if (!user) {
       return buildDefaultIeltsPreferences();
@@ -271,13 +352,15 @@ export const getStudentIeltsPreferences = cache(
 
 export const getStudentIeltsProgressMap = cache(
   async (): Promise<Record<string, IeltsLessonProgressRecord>> => {
-    if (!isSupabaseServerConfigured()) {
+    if (!isSupabaseServerConfiguredEnv()) {
       if (process.env.NODE_ENV !== 'production') {
         return { ...getDevPreviewIeltsStore().progressByLessonId };
       }
       throw new Error('Supabase configuration is required in production.');
     }
 
+    const { createSupabaseServerClient, getAuthenticatedUser } =
+      await loadSupabaseServerHelpers();
     const user = await getAuthenticatedUser();
     if (!user) {
       return {};
@@ -329,3 +412,516 @@ export const getStudentIeltsLessonProgress = cache(
     return map[lessonId] ?? buildEmptyIeltsLessonProgress(lessonId, moduleId);
   }
 );
+
+/* ============================================================================
+ * Phase 6 — Module M8 Spaced Recall Vault & Mock Simulation Server Loaders
+ * ========================================================================== */
+
+const DIAGNOSTIC_SEED_LESSON_IDS = [
+  'ielts-m1-l1',
+  'ielts-m1-l3',
+  'ielts-m2-l1',
+  'ielts-m2-l8',
+  'ielts-m3-l1',
+  'ielts-m3-l6',
+  'ielts-m4-l1',
+  'ielts-m4-l4',
+  'ielts-m5-l1',
+  'ielts-m5-l2',
+  'ielts-m6-l1',
+  'ielts-m6-l5',
+] as const;
+
+async function getStudentIeltsRecallRecords(): Promise<
+  DevPreviewRecallRecord[]
+> {
+  if (!isSupabaseServerConfiguredEnv()) {
+    if (process.env.NODE_ENV !== 'production') {
+      return Object.values(getDevPreviewIeltsStore().recallItemsByKey);
+    }
+    throw new Error('Supabase configuration is required in production.');
+  }
+
+  const { createSupabaseServerClient, getAuthenticatedUser } =
+    await loadSupabaseServerHelpers();
+  const user = await getAuthenticatedUser();
+  if (!user) return [];
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from('ielts_recall_items')
+    .select(
+      'lesson_id, item_key, error_genome_tag, interval_index, interval_days, next_due_at, last_reviewed_at, mastered'
+    )
+    .eq('user_id', user.id);
+
+  if (error || !data) {
+    if (isMissingIeltsTableError(error)) {
+      return [];
+    }
+    return [];
+  }
+
+  return data.map((row) => {
+    const idx = clampRecallIntervalIndex(row.interval_index);
+    const days = SPACED_RECALL_INTERVALS_DAYS[idx];
+    return {
+      lessonId: row.lesson_id,
+      itemKey: row.item_key,
+      errorGenomeTag: row.error_genome_tag,
+      intervalIndex: idx,
+      intervalDays: days,
+      nextDueAt: row.next_due_at,
+      lastReviewedAt: row.last_reviewed_at ?? null,
+      mastered: Boolean(row.mastered),
+    };
+  });
+}
+
+async function getStudentIeltsMockAttempts(): Promise<
+  IeltsMockAttemptSummary[]
+> {
+  if (!isSupabaseServerConfiguredEnv()) {
+    if (process.env.NODE_ENV !== 'production') {
+      return [...getDevPreviewIeltsStore().mockAttempts];
+    }
+    throw new Error('Supabase configuration is required in production.');
+  }
+
+  const { createSupabaseServerClient, getAuthenticatedUser } =
+    await loadSupabaseServerHelpers();
+  const user = await getAuthenticatedUser();
+  if (!user) return [];
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from('ielts_mock_attempts')
+    .select(
+      'id, slot_id, mode, track, overall_band, paper_bands_json, status, completed_at'
+    )
+    .eq('user_id', user.id)
+    .order('completed_at', { ascending: false });
+
+  if (error || !data) {
+    if (isMissingIeltsTableError(error)) {
+      return [];
+    }
+    return [];
+  }
+
+  return data.map((row) => ({
+    id: row.id,
+    slotId: row.slot_id,
+    mode: row.mode as IeltsRecallMockMode,
+    track: row.track as IeltsTrack,
+    overallBand:
+      typeof row.overall_band === 'number' && Number.isFinite(row.overall_band)
+        ? row.overall_band
+        : 0,
+    paperBands: parsePaperBands(row.paper_bands_json),
+    status: row.status === 'completed' ? 'completed' : 'in_progress',
+    completedAt: row.completed_at ?? null,
+  }));
+}
+
+export const getStudentIeltsM8HubSummary = cache(
+  async (): Promise<IeltsM8HubSummary> => {
+    const [recallRecords, mockAttempts] = await Promise.all([
+      getStudentIeltsRecallRecords(),
+      getStudentIeltsMockAttempts(),
+    ]);
+
+    const partitioned = partitionIeltsRecallQueue(recallRecords);
+    const latestAttemptBySlotId: Record<string, IeltsMockAttemptSummary> = {};
+
+    for (const attempt of mockAttempts) {
+      if (attempt.status !== 'completed') continue;
+      if (!latestAttemptBySlotId[attempt.slotId]) {
+        latestAttemptBySlotId[attempt.slotId] = attempt;
+      }
+    }
+
+    return {
+      dueRecallCount: partitioned.dueNow.length,
+      scheduledRecallCount:
+        partitioned.dueNow.length + partitioned.upcoming.length,
+      masteredRecallCount: partitioned.mastered.length,
+      latestAttemptBySlotId,
+    };
+  }
+);
+
+function resolveModuleCode(
+  moduleId: IeltsSkillModuleId
+): 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' {
+  return moduleId.toUpperCase() as 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6';
+}
+
+function hydrateRecallCardFromLesson(
+  lesson: IeltsAuthoredLessonEntry,
+  itemKey: string,
+  meta: {
+    errorGenomeTag: string;
+    intervalIndex: 0 | 1 | 2 | 3;
+    intervalDays: 1 | 3 | 7 | 14;
+    nextDueAt: string;
+    lastReviewedAt: string | null;
+    mastered: boolean;
+    isDiagnosticSeed: boolean;
+  }
+): IeltsRecallVaultCardItem | null {
+  const recallItems = lesson.content.recall.retrievalItems;
+  const item =
+    recallItems.find((entry) => entry.id === itemKey) ?? recallItems[0];
+  if (!item) return null;
+
+  const options =
+    item.options && item.options.length >= 2
+      ? [...item.options]
+      : [item.answer ?? item.expectedKeyPoints[0] ?? 'Confirm rule'];
+  const answer = item.answer ?? item.expectedKeyPoints[0] ?? options[0] ?? '';
+
+  return {
+    lessonId: lesson.id,
+    lessonTitle: lesson.title,
+    moduleCode: resolveModuleCode(lesson.moduleId),
+    itemKey: item.id,
+    errorGenomeTag: meta.errorGenomeTag,
+    intervalIndex: meta.intervalIndex,
+    intervalDays: meta.intervalDays,
+    nextDueAt: meta.nextDueAt,
+    lastReviewedAt: meta.lastReviewedAt,
+    mastered: meta.mastered,
+    isDiagnosticSeed: meta.isDiagnosticSeed,
+    prompt: item.prompt,
+    options,
+    answer,
+    explanation: item.explanation,
+    spiralBridges: lesson.spiralBridges,
+  };
+}
+
+function assembleListeningSections(
+  lessonIds: readonly string[]
+): IeltsAssembledListeningSection[] {
+  const sections: IeltsAssembledListeningSection[] = [];
+  for (const lid of lessonIds) {
+    const lesson = GENERATED_IELTS_LESSONS_BY_ID[lid];
+    if (lesson && lesson.content.mastery.kind === 'listening') {
+      sections.push({
+        lessonId: lesson.id,
+        title: lesson.title,
+        mastery: lesson.content.mastery,
+        spiralBridges: lesson.spiralBridges,
+      });
+    }
+  }
+  return sections;
+}
+
+function assembleReadingPassages(
+  lessonIds: readonly string[]
+): IeltsAssembledReadingPassage[] {
+  const passages: IeltsAssembledReadingPassage[] = [];
+  for (const lid of lessonIds) {
+    const lesson = GENERATED_IELTS_LESSONS_BY_ID[lid];
+    if (lesson && lesson.content.mastery.kind === 'reading') {
+      passages.push({
+        lessonId: lesson.id,
+        title: lesson.title,
+        track: lesson.track,
+        mastery: lesson.content.mastery,
+        spiralBridges: lesson.spiralBridges,
+      });
+    }
+  }
+  return passages;
+}
+
+function assembleWritingTask1(
+  academicLessonId: string,
+  gtLessonId: string
+): IeltsAssembledWritingTask1 | undefined {
+  const acad = GENERATED_IELTS_LESSONS_BY_ID[academicLessonId];
+  const gt = GENERATED_IELTS_LESSONS_BY_ID[gtLessonId];
+  if (
+    !acad ||
+    acad.content.mastery.kind !== 'writing_task1' ||
+    !gt ||
+    gt.content.mastery.kind !== 'writing_task1'
+  ) {
+    return undefined;
+  }
+
+  const seenBridgeKeys = new Set<string>();
+  const mergedBridges: IeltsSpiralBridgeRef[] = [];
+  for (const b of [...acad.spiralBridges, ...gt.spiralBridges]) {
+    if (!seenBridgeKeys.has(b.coreLessonId)) {
+      seenBridgeKeys.add(b.coreLessonId);
+      mergedBridges.push(b);
+    }
+  }
+
+  return {
+    academicLessonId: acad.id,
+    academicMastery: acad.content.mastery,
+    gtLessonId: gt.id,
+    gtMastery: gt.content.mastery,
+    spiralBridges: mergedBridges,
+  };
+}
+
+function assembleWritingTask2(
+  lessonId: string
+): IeltsAssembledWritingTask2 | undefined {
+  const lesson = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
+  if (!lesson || lesson.content.mastery.kind !== 'writing_task2') {
+    return undefined;
+  }
+  return {
+    lessonId: lesson.id,
+    mastery: lesson.content.mastery,
+    spiralBridges: lesson.spiralBridges,
+  };
+}
+
+function assembleSpeakingSection(
+  lessonId: string
+): IeltsAssembledSpeakingSection | undefined {
+  const lesson = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
+  if (!lesson || lesson.content.mastery.kind !== 'speaking') {
+    return undefined;
+  }
+  return {
+    lessonId: lesson.id,
+    mastery: lesson.content.mastery,
+    spiralBridges: lesson.spiralBridges,
+  };
+}
+
+function collectSpiralBridgesForBundle(
+  bundleParts: {
+    queuedVaultItems?: IeltsRecallVaultCardItem[];
+    diagnosticSeedItems?: IeltsRecallVaultCardItem[];
+    listeningSections?: IeltsAssembledListeningSection[];
+    readingPassages?: IeltsAssembledReadingPassage[];
+    gtReadingPassages?: IeltsAssembledReadingPassage[];
+    writingTask1?: IeltsAssembledWritingTask1;
+    writingTask2?: IeltsAssembledWritingTask2;
+    speakingSection?: IeltsAssembledSpeakingSection;
+  }
+): Record<string, CoreSpiralBridgeTarget> {
+  const lookup: Record<string, CoreSpiralBridgeTarget> = {};
+  const addList = (bridges?: readonly IeltsSpiralBridgeRef[]) => {
+    if (!bridges) return;
+    for (const b of bridges) {
+      const target = GENERATED_IELTS_SPIRAL_BRIDGE_LOOKUP[b.coreLessonId];
+      if (target) {
+        lookup[b.coreLessonId] = target;
+      }
+    }
+  };
+
+  for (const item of bundleParts.queuedVaultItems ?? []) {
+    addList(item.spiralBridges);
+  }
+  for (const item of bundleParts.diagnosticSeedItems ?? []) {
+    addList(item.spiralBridges);
+  }
+  for (const sec of bundleParts.listeningSections ?? []) {
+    addList(sec.spiralBridges);
+  }
+  for (const p of bundleParts.readingPassages ?? []) {
+    addList(p.spiralBridges);
+  }
+  for (const p of bundleParts.gtReadingPassages ?? []) {
+    addList(p.spiralBridges);
+  }
+  addList(bundleParts.writingTask1?.spiralBridges);
+  addList(bundleParts.writingTask2?.spiralBridges);
+  addList(bundleParts.speakingSection?.spiralBridges);
+
+  return lookup;
+}
+
+/**
+ * Server-only M8 simulation assembler for all 7 blueprint slots (ielts-m8-s1..s7).
+ * Keeps generated-ielts.ts strictly on the server while sending a serializable
+ * bundle down to IeltsRecallVaultClient or IeltsMockSimulatorClient.
+ */
+export async function getIeltsSimulationBundleBySlotId(
+  slotId: string,
+  preferredTrack?: IeltsActiveTrack
+): Promise<IeltsAssembledMockSimulationBundle | null> {
+  const m8Module = GENERATED_IELTS_MODULES.find((mod) => mod.id === 'm8');
+  const slot = m8Module?.mockSimulations?.find((sim) => sim.id === slotId);
+  if (!slot) return null;
+
+  const [prefs, m8Summary] = await Promise.all([
+    preferredTrack ? Promise.resolve(null) : getStudentIeltsPreferences(),
+    getStudentIeltsM8HubSummary(),
+  ]);
+
+  const effectiveTrack: IeltsActiveTrack =
+    slot.track === 'academic'
+      ? 'academic'
+      : slot.track === 'general_training'
+        ? 'general_training'
+        : (preferredTrack ?? prefs?.selectedTrack ?? 'academic');
+
+  const latestAttempt = m8Summary.latestAttemptBySlotId[slotId] ?? null;
+
+  if (slotId === 'ielts-m8-s1') {
+    const rawRecallRecords = await getStudentIeltsRecallRecords();
+    const queuedVaultItems: IeltsRecallVaultCardItem[] = [];
+    for (const rec of rawRecallRecords) {
+      const lesson = GENERATED_IELTS_LESSONS_BY_ID[rec.lessonId];
+      if (!lesson) continue;
+      const card = hydrateRecallCardFromLesson(lesson, rec.itemKey, {
+        errorGenomeTag: rec.errorGenomeTag,
+        intervalIndex: rec.intervalIndex,
+        intervalDays: rec.intervalDays,
+        nextDueAt: rec.nextDueAt,
+        lastReviewedAt: rec.lastReviewedAt,
+        mastered: rec.mastered,
+        isDiagnosticSeed: false,
+      });
+      if (card) queuedVaultItems.push(card);
+    }
+
+    const diagnosticSeedItems: IeltsRecallVaultCardItem[] = [];
+    for (const lid of DIAGNOSTIC_SEED_LESSON_IDS) {
+      const lesson = GENERATED_IELTS_LESSONS_BY_ID[lid];
+      if (!lesson) continue;
+      const firstMcq =
+        lesson.content.recall.retrievalItems.find(
+          (item) => item.options && item.options.length >= 2 && item.answer
+        ) ?? lesson.content.recall.retrievalItems[0];
+      if (!firstMcq) continue;
+      const card = hydrateRecallCardFromLesson(lesson, firstMcq.id, {
+        errorGenomeTag:
+          lesson.content.recall.errorGenomeTags[0] ?? 'ielts_core_rule',
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: new Date(0).toISOString(),
+        lastReviewedAt: null,
+        mastered: false,
+        isDiagnosticSeed: true,
+      });
+      if (card) diagnosticSeedItems.push(card);
+    }
+
+    const spiralBridgeLookup = collectSpiralBridgesForBundle({
+      queuedVaultItems,
+      diagnosticSeedItems,
+    });
+
+    return {
+      slot,
+      effectiveTrack,
+      spiralBridgeLookup,
+      latestAttempt,
+      queuedVaultItems,
+      diagnosticSeedItems,
+    };
+  }
+
+  let listeningSections: IeltsAssembledListeningSection[] | undefined;
+  let readingPassages: IeltsAssembledReadingPassage[] | undefined;
+  let gtReadingPassages: IeltsAssembledReadingPassage[] | undefined;
+  let writingTask1: IeltsAssembledWritingTask1 | undefined;
+  let writingTask2: IeltsAssembledWritingTask2 | undefined;
+  let speakingSection: IeltsAssembledSpeakingSection | undefined;
+
+  switch (slotId) {
+    case 'ielts-m8-s2':
+      listeningSections = assembleListeningSections([
+        'ielts-m5-l1',
+        'ielts-m5-l2',
+        'ielts-m5-l3',
+        'ielts-m5-l5',
+      ]);
+      readingPassages = assembleReadingPassages([
+        'ielts-m2-l1',
+        'ielts-m2-l3',
+        'ielts-m2-l5',
+      ]);
+      writingTask1 = assembleWritingTask1('ielts-m3-l3', 'ielts-m3-l6');
+      writingTask2 = assembleWritingTask2('ielts-m4-l3');
+      speakingSection = assembleSpeakingSection('ielts-m6-l6');
+      break;
+
+    case 'ielts-m8-s3':
+      listeningSections = assembleListeningSections([
+        'ielts-m5-l1',
+        'ielts-m5-l2',
+        'ielts-m5-l3',
+        'ielts-m5-l5',
+      ]);
+      readingPassages = assembleReadingPassages([
+        'ielts-m2-l8',
+        'ielts-m2-l9',
+        'ielts-m2-l4',
+      ]);
+      writingTask1 = assembleWritingTask1('ielts-m3-l3', 'ielts-m3-l6');
+      writingTask2 = assembleWritingTask2('ielts-m4-l4');
+      speakingSection = assembleSpeakingSection('ielts-m6-l6');
+      break;
+
+    case 'ielts-m8-s4':
+      listeningSections = assembleListeningSections([
+        'ielts-m5-l1',
+        'ielts-m5-l2',
+        'ielts-m5-l4',
+        'ielts-m5-l5',
+      ]);
+      break;
+
+    case 'ielts-m8-s5':
+      readingPassages = assembleReadingPassages([
+        'ielts-m2-l2',
+        'ielts-m2-l5',
+        'ielts-m2-l7',
+      ]);
+      gtReadingPassages = assembleReadingPassages([
+        'ielts-m2-l8',
+        'ielts-m2-l9',
+        'ielts-m2-l7',
+      ]);
+      break;
+
+    case 'ielts-m8-s6':
+      writingTask1 = assembleWritingTask1('ielts-m3-l2', 'ielts-m3-l7');
+      writingTask2 = assembleWritingTask2('ielts-m4-l5');
+      break;
+
+    case 'ielts-m8-s7':
+      speakingSection = assembleSpeakingSection('ielts-m6-l6');
+      break;
+
+    default:
+      return null;
+  }
+
+  const spiralBridgeLookup = collectSpiralBridgesForBundle({
+    listeningSections,
+    readingPassages,
+    gtReadingPassages,
+    writingTask1,
+    writingTask2,
+    speakingSection,
+  });
+
+  return {
+    slot,
+    effectiveTrack,
+    spiralBridgeLookup,
+    latestAttempt,
+    listeningSections,
+    readingPassages,
+    gtReadingPassages,
+    writingTask1,
+    writingTask2,
+    speakingSection,
+  };
+}

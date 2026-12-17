@@ -42,6 +42,7 @@ import type {
   IeltsAuthoredThemeDossierEntry,
   IeltsHubCatalogData,
   IeltsLessonProgressRecord,
+  IeltsM8HubSummary,
   IeltsPaper,
   IeltsStudentPreferences,
 } from '@/types/ielts';
@@ -55,6 +56,7 @@ interface IeltsHubClientProps {
   catalog: IeltsHubCatalogData;
   initialPreferences: IeltsStudentPreferences;
   progressByLessonId: Record<string, IeltsLessonProgressRecord>;
+  m8Summary: IeltsM8HubSummary;
 }
 
 const PAPER_LABELS: Record<IeltsPaper, string> = {
@@ -103,6 +105,7 @@ export function IeltsHubClient({
   catalog,
   initialPreferences,
   progressByLessonId,
+  m8Summary,
 }: IeltsHubClientProps) {
   const { showToast } = useToast();
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
@@ -863,36 +866,83 @@ export function IeltsHubClient({
                 </header>
 
                 <div className="ielts-mocks-grid">
-                  {mod.mockSimulations.map((sim) => (
-                    <div key={sim.id} className="ielts-mock-card">
-                      <div className="ielts-lesson-card-top">
-                        <span className="mono ielts-lesson-code">
-                          {sim.mode === 'spaced_recall_vault'
-                            ? 'Spaced Vault'
-                            : sim.mode === 'one_skill_retake'
-                              ? 'One-Skill Retake'
-                              : 'Full Exam Mock'}
-                        </span>
-                        <span className="ielts-time-chip mono">
-                          <Clock size={12} aria-hidden="true" />
-                          <span>{sim.durationMin}m</span>
-                        </span>
-                      </div>
-                      <h3 className="ielts-dossier-title">{sim.title}</h3>
-                      <div className="ielts-criteria-row">
-                        {sim.coveredPapers.map((p) => (
-                          <span key={p} className="ielts-criterion-chip mono">
-                            {p.replace(/_/g, ' ')}
+                  {mod.mockSimulations.map((sim) => {
+                    const latestAttempt =
+                      m8Summary.latestAttemptBySlotId[sim.id] ?? null;
+                    const isVault = sim.mode === 'spaced_recall_vault';
+                    const launchLabel = isVault
+                      ? 'Open Spaced Recall Vault →'
+                      : sim.mode === 'one_skill_retake'
+                        ? 'Launch One-Skill Retake →'
+                        : 'Start Full Mock Exam →';
+
+                    return (
+                      <div
+                        key={sim.id}
+                        className="ielts-mock-card is-live-m8"
+                      >
+                        <div className="ielts-lesson-card-top">
+                          <span className="mono ielts-lesson-code">
+                            {isVault
+                              ? 'Spaced Vault'
+                              : sim.mode === 'one_skill_retake'
+                                ? 'One-Skill Retake'
+                                : 'Full Exam Mock'}
                           </span>
-                        ))}
-                        {sim.spacedIntervalsDays ? (
-                          <span className="badge badge-emerald mono">
-                            {sim.spacedIntervalsDays.join('d → ')}d
+                          <span className="ielts-time-chip mono">
+                            <Clock size={12} aria-hidden="true" />
+                            <span>{sim.durationMin}m</span>
                           </span>
-                        ) : null}
+                        </div>
+                        <h3 className="ielts-dossier-title">{sim.title}</h3>
+                        <div className="ielts-criteria-row">
+                          {sim.coveredPapers.map((p) => (
+                            <span key={p} className="ielts-criterion-chip mono">
+                              {p.replace(/_/g, ' ')}
+                            </span>
+                          ))}
+                          {sim.spacedIntervalsDays ? (
+                            <span className="badge badge-emerald mono">
+                              {sim.spacedIntervalsDays.join('d → ')}d
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <div className="ielts-mock-card-status-row">
+                          {isVault ? (
+                            <span
+                              className={`badge mono ${
+                                m8Summary.dueRecallCount > 0
+                                  ? 'badge-amber'
+                                  : 'badge-emerald'
+                              }`}
+                            >
+                              {m8Summary.dueRecallCount} Due ·{' '}
+                              {m8Summary.masteredRecallCount} Mastered
+                            </span>
+                          ) : latestAttempt ? (
+                            <span className="badge badge-gold mono">
+                              Best / Latest: Band{' '}
+                              {latestAttempt.overallBand.toFixed(1)}
+                            </span>
+                          ) : (
+                            <span className="badge badge-neutral">
+                              Ready to Launch · Open Access
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="ielts-dossier-card-footer">
+                          <Link
+                            href={`/ielts/simulations/${sim.id}`}
+                            className="btn btn-primary btn-sm"
+                          >
+                            <span>{launchLabel}</span>
+                          </Link>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </article>
             );

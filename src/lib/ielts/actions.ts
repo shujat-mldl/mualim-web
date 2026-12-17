@@ -2,11 +2,16 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { normalizeIeltsCompletedStages } from '@/lib/ielts/band-math';
+import {
+  computeIeltsWritingPaperBand,
+  normalizeIeltsCompletedStages,
+  roundIeltsOverallBand,
+} from '@/lib/ielts/band-math';
 import { GENERATED_IELTS_LESSONS_BY_ID } from '@/lib/ielts/generated-ielts';
 import {
   buildEmptyIeltsLessonProgress,
   getDevPreviewIeltsStore,
+  getIeltsSimulationBundleBySlotId,
 } from '@/lib/ielts/queries';
 import {
   evaluateIeltsListeningAttempt,
@@ -15,13 +20,20 @@ import {
 import {
   evaluateIeltsReadingSet,
   type IeltsReadingQuestionEvaluation,
+  type IeltsReadingSetEvaluation,
 } from '@/lib/ielts/reading-evaluator';
-import type {
-  IeltsSpeakingEvaluationResult,
-  IeltsSpeakingPromptResponseInput,
+import {
+  clampRecallIntervalIndex,
+  computeNextRecallSchedule,
+} from '@/lib/ielts/recall-scheduler';
+import {
+  buildDeterministicIeltsSpeakingEvaluation,
+  type IeltsSpeakingEvaluationResult,
+  type IeltsSpeakingPromptResponseInput,
 } from '@/lib/ielts/speaking-evaluator';
 import { gradeIeltsSpeakingSubmission } from '@/lib/ielts/speaking-groq-grader';
 import {
+  buildDeterministicIeltsWritingEvaluation,
   countIeltsDraftWords,
   type IeltsWritingEvaluationResult,
 } from '@/lib/ielts/writing-evaluator';
@@ -36,6 +48,8 @@ import type { Json } from '@/types/database';
 import type {
   IeltsActiveTrack,
   IeltsLessonProgressRecord,
+  IeltsMockAttemptSummary,
+  IeltsMockPaperBandKey,
   IeltsSpiralBridgeRef,
 } from '@/types/ielts';
 
@@ -92,6 +106,40 @@ const submitSpeakingMasterySchema = z.object({
 const submitRecallSprintSchema = z.object({
   lessonId: z.string().trim().min(1).max(40),
   answers: z.record(z.string().min(1), z.string().min(1)),
+});
+
+const reviewSpacedRecallBatchSchema = z.object({
+  reviews: z
+    .array(
+      z.object({
+        lessonId: z.string().trim().min(1).max(40),
+        itemKey: z.string().trim().min(1).max(64),
+        selectedAnswer: z.string().trim().min(1).max(400),
+      })
+    )
+    .min(1)
+    .max(20),
+});
+
+const submitMockSimulationSchema = z.object({
+  slotId: z.enum([
+    'ielts-m8-s2',
+    'ielts-m8-s3',
+    'ielts-m8-s4',
+    'ielts-m8-s5',
+    'ielts-m8-s6',
+    'ielts-m8-s7',
+  ]),
+  track: z.enum(['academic', 'general_training']),
+  elapsedSec: z.number().int().min(0).max(14_400).optional(),
+  listeningAnswers: z.record(z.string().min(1), z.string().max(120)).optional(),
+  readingAnswers: z.record(z.string().min(1), z.string().max(120)).optional(),
+  readingProofPicks: z
+    .record(z.string().min(1), z.string().nullable())
+    .optional(),
+  writingTask1Draft: z.string().max(12_000).optional(),
+  writingTask2Draft: z.string().max(12_000).optional(),
+  speakingResponses: z.array(speakingPromptResponseSchema).max(12).optional(),
 });
 
 export interface UpdateIeltsTrackPreferenceResult {
@@ -1539,8 +1587,26 @@ export async function submitIeltsRecallSprintAction(
       milestoneAwarded: nextMilestoneAwarded,
       updatedAt: new Date().toISOString(),
     };
+    if (missedItemIds.length > 0) {
+      const immediateDueAt = new Date(Date.now() - 1000).toISOString();
+      const defaultTag = recall.errorGenomeTags[0] ?? 'ielts_recall_review';
+      missedItemIds.forEach((itemKey, idx) => {
+        const compositeKey = `${lessonId}::${itemKey}`;
+        store.recallItemsByKey[compositeKey] = {
+          lessonId,
+          itemKey,
+          errorGenomeTag: recall.errorGenomeTags[idx] ?? defaultTag,
+          intervalIndex: 0,
+          intervalDays: 1,
+          nextDueAt: immediateDueAt,
+          lastReviewedAt: new Date().toISOString(),
+          mastered: false,
+        };
+      });
+    }
     revalidatePath(`/ielts/lessons/${lessonId}`);
     revalidatePath('/ielts');
+    revalidatePath('/ielts/simulations/ielts-m8-s1');
     return {
       ok: true,
       score,
@@ -1652,6 +1718,7 @@ export async function submitIeltsRecallSprintAction(
   await recordServerDailyStreak(user.id);
   revalidatePath(`/ielts/lessons/${lessonId}`);
   revalidatePath('/ielts');
+  revalidatePath('/ielts/simulations/ielts-m8-s1');
   revalidatePath('/dashboard');
   revalidatePath('/progress');
 
@@ -1668,5 +1735,674 @@ export async function submitIeltsRecallSprintAction(
     xpAwarded,
     ...(newTotalXp !== undefined ? { newTotalXp } : {}),
     scheduledRecallTags,
+  };
+}
+
+/* ============================================================================
+ * Phase 6 — M8 Spaced Recall Vault Batch Review & Mock Simulation Actions
+ * ========================================================================== */
+
+export interface IeltsSpacedRecallReviewItemOutcome {
+  lessonId: string;
+  itemKey: string;
+  errorGenomeTag: string;
+  isCorrect: boolean;
+  selectedAnswer: string;
+  expectedAnswer: string;
+  explanation: string;
+  nextIntervalIndex: 0 | 1 | 2 | 3;
+  nextIntervalDays: 1 | 3 | 7 | 14;
+  mastered: boolean;
+  nextDueAt: string;
+  transitionLabel: string;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export interface ReviewIeltsSpacedRecallBatchResult {
+  ok: boolean;
+  error?: string;
+  score: number;
+  total: number;
+  scorePct: number;
+  passed: boolean;
+  outcomes: IeltsSpacedRecallReviewItemOutcome[];
+  xpAwarded: number;
+  newTotalXp?: number;
+}
+
+export async function reviewIeltsSpacedRecallBatchAction(
+  input: z.input<typeof reviewSpacedRecallBatchSchema>
+): Promise<ReviewIeltsSpacedRecallBatchResult> {
+  const parsed = reviewSpacedRecallBatchSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid spaced recall batch.',
+      score: 0,
+      total: 0,
+      scorePct: 0,
+      passed: false,
+      outcomes: [],
+      xpAwarded: 0,
+    };
+  }
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to save your Spaced Recall Vault progress.',
+      score: 0,
+      total: 0,
+      scorePct: 0,
+      passed: false,
+      outcomes: [],
+      xpAwarded: 0,
+    };
+  }
+
+  const nowMs = Date.now();
+  const existingIndexMap = new Map<string, number>();
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    for (const [k, rec] of Object.entries(store.recallItemsByKey)) {
+      existingIndexMap.set(k, rec.intervalIndex);
+    }
+  } else {
+    const rate = checkRateLimit(`ielts-vault:${auth.user.id}`, 30, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before submitting another recall batch.',
+        score: 0,
+        total: 0,
+        scorePct: 0,
+        passed: false,
+        outcomes: [],
+        xpAwarded: 0,
+      };
+    }
+
+    const { data: existingRows } = await auth.supabase
+      .from('ielts_recall_items')
+      .select('lesson_id, item_key, interval_index')
+      .eq('user_id', auth.user.id);
+
+    for (const row of existingRows ?? []) {
+      existingIndexMap.set(
+        `${row.lesson_id}::${row.item_key}`,
+        clampRecallIntervalIndex(row.interval_index)
+      );
+    }
+  }
+
+  const outcomes: IeltsSpacedRecallReviewItemOutcome[] = [];
+  let score = 0;
+
+  for (const review of parsed.data.reviews) {
+    const lesson = GENERATED_IELTS_LESSONS_BY_ID[review.lessonId];
+    if (!lesson) continue;
+
+    const retrievalItems = lesson.content.recall.retrievalItems;
+    const itemIdx = retrievalItems.findIndex(
+      (entry) => entry.id === review.itemKey
+    );
+    const item = itemIdx >= 0 ? retrievalItems[itemIdx] : retrievalItems[0];
+    if (!item) continue;
+
+    const expectedAnswer = item.answer ?? item.expectedKeyPoints[0] ?? '';
+    const isCorrect =
+      review.selectedAnswer.trim().toLowerCase() ===
+      expectedAnswer.trim().toLowerCase();
+    if (isCorrect) score += 1;
+
+    const compositeKey = `${lesson.id}::${item.id}`;
+    const currentIndex = existingIndexMap.get(compositeKey) ?? 0;
+    const nextSchedule = computeNextRecallSchedule({
+      currentIntervalIndex: currentIndex,
+      wasCorrect: isCorrect,
+      nowMs,
+    });
+    const errorGenomeTag =
+      lesson.content.recall.errorGenomeTags[Math.max(0, itemIdx)] ??
+      lesson.content.recall.errorGenomeTags[0] ??
+      'ielts_recall_review';
+
+    outcomes.push({
+      lessonId: lesson.id,
+      itemKey: item.id,
+      errorGenomeTag,
+      isCorrect,
+      selectedAnswer: review.selectedAnswer,
+      expectedAnswer,
+      explanation: item.explanation,
+      nextIntervalIndex: nextSchedule.nextIntervalIndex,
+      nextIntervalDays: nextSchedule.nextIntervalDays,
+      mastered: nextSchedule.mastered,
+      nextDueAt: nextSchedule.nextDueAt,
+      transitionLabel: nextSchedule.transitionLabel,
+      spiralBridges: lesson.spiralBridges,
+    });
+  }
+
+  if (outcomes.length === 0) {
+    return {
+      ok: false,
+      error: 'No valid recall items were matched in this batch.',
+      score: 0,
+      total: 0,
+      scorePct: 0,
+      passed: false,
+      outcomes: [],
+      xpAwarded: 0,
+    };
+  }
+
+  const total = outcomes.length;
+  const scorePct = Math.round((score / total) * 100);
+  const passed = scorePct >= 70;
+  let xpAwarded = 0;
+  let newTotalXp: number | undefined;
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    const reviewedAt = new Date(nowMs).toISOString();
+    for (const outcome of outcomes) {
+      store.recallItemsByKey[`${outcome.lessonId}::${outcome.itemKey}`] = {
+        lessonId: outcome.lessonId,
+        itemKey: outcome.itemKey,
+        errorGenomeTag: outcome.errorGenomeTag,
+        intervalIndex: outcome.nextIntervalIndex,
+        intervalDays: outcome.nextIntervalDays,
+        nextDueAt: outcome.nextDueAt,
+        lastReviewedAt: reviewedAt,
+        mastered: outcome.mastered,
+      };
+    }
+    if (passed) {
+      xpAwarded = 25;
+    }
+    revalidatePath('/ielts');
+    revalidatePath('/ielts/simulations/ielts-m8-s1');
+    return {
+      ok: true,
+      score,
+      total,
+      scorePct,
+      passed,
+      outcomes,
+      xpAwarded,
+    };
+  }
+
+  const reviewedAt = new Date(nowMs).toISOString();
+  const upsertRows = outcomes.map((outcome) => ({
+    user_id: auth.user.id,
+    lesson_id: outcome.lessonId,
+    item_key: outcome.itemKey,
+    error_genome_tag: outcome.errorGenomeTag,
+    interval_index: outcome.nextIntervalIndex,
+    interval_days: outcome.nextIntervalDays,
+    next_due_at: outcome.nextDueAt,
+    last_reviewed_at: reviewedAt,
+    mastered: outcome.mastered,
+  }));
+
+  await auth.supabase
+    .from('ielts_recall_items')
+    .upsert(upsertRows, { onConflict: 'user_id,lesson_id,item_key' });
+
+  if (passed) {
+    const xpResult = await awardServerFluencyXp(
+      auth.user.id,
+      25,
+      `ielts_spaced_vault_batch:${total}`
+    );
+    if (xpResult.awarded) {
+      xpAwarded = 25;
+      newTotalXp = xpResult.newTotalXp;
+    }
+  }
+
+  await recordServerDailyStreak(auth.user.id);
+  revalidatePath('/ielts');
+  revalidatePath('/ielts/simulations/ielts-m8-s1');
+  revalidatePath('/dashboard');
+  revalidatePath('/progress');
+
+  return {
+    ok: true,
+    score,
+    total,
+    scorePct,
+    passed,
+    outcomes,
+    xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
+  };
+}
+
+export interface SubmitIeltsMockSimulationResult {
+  ok: boolean;
+  error?: string;
+  attempt: IeltsMockAttemptSummary | null;
+  overallBand: number;
+  overallMath: {
+    rawMean: number;
+    overallBand: number;
+    nextHalfBandGap: number;
+    formulaSummary: string;
+  } | null;
+  paperBands: Partial<Record<IeltsMockPaperBandKey, number>>;
+  writingWeightMath: {
+    task1Band: number;
+    task2Band: number;
+    weightedRaw: number;
+    writingBand: number;
+  } | null;
+  listeningEvaluation: IeltsListeningEvaluationResult | null;
+  readingEvaluation: IeltsReadingSetEvaluation | null;
+  writingTask1Evaluation: IeltsWritingEvaluationResult | null;
+  writingTask2Evaluation: IeltsWritingEvaluationResult | null;
+  speakingEvaluation: IeltsSpeakingEvaluationResult | null;
+  weakestPaper: IeltsMockPaperBandKey | null;
+  weakestPaperAdvice: string | null;
+  xpAwarded: number;
+  newTotalXp?: number;
+}
+
+export async function submitIeltsMockSimulationAction(
+  input: z.input<typeof submitMockSimulationSchema>
+): Promise<SubmitIeltsMockSimulationResult> {
+  const emptyError = (error: string): SubmitIeltsMockSimulationResult => ({
+    ok: false,
+    error,
+    attempt: null,
+    overallBand: 0,
+    overallMath: null,
+    paperBands: {},
+    writingWeightMath: null,
+    listeningEvaluation: null,
+    readingEvaluation: null,
+    writingTask1Evaluation: null,
+    writingTask2Evaluation: null,
+    speakingEvaluation: null,
+    weakestPaper: null,
+    weakestPaperAdvice: null,
+    xpAwarded: 0,
+  });
+
+  const parsed = submitMockSimulationSchema.safeParse(input);
+  if (!parsed.success) {
+    return emptyError(
+      parsed.error.issues[0]?.message ?? 'Invalid IELTS mock simulation payload.'
+    );
+  }
+
+  const {
+    slotId,
+    track,
+    listeningAnswers,
+    readingAnswers,
+    readingProofPicks,
+    writingTask1Draft,
+    writingTask2Draft,
+    speakingResponses,
+  } = parsed.data;
+
+  const bundle = await getIeltsSimulationBundleBySlotId(slotId, track);
+  if (!bundle) {
+    return emptyError('IELTS simulation slot not found.');
+  }
+
+  const effectiveTrack: IeltsActiveTrack =
+    bundle.slot.track === 'academic'
+      ? 'academic'
+      : bundle.slot.track === 'general_training'
+        ? 'general_training'
+        : track;
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return emptyError(
+      'Please sign in to submit your IELTS simulation and save your Band Report.'
+    );
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = await checkDistributedRateLimit(
+      `ielts-mock:${auth.user.id}:${slotId}`,
+      12,
+      10 * 60_000
+    );
+    if (!rate.allowed) {
+      return emptyError(
+        'Too many rapid simulation submissions. Please wait a few minutes.'
+      );
+    }
+  }
+
+  const covered = new Set(bundle.slot.coveredPapers);
+  const paperBands: Partial<Record<IeltsMockPaperBandKey, number>> = {};
+
+  // 1. Listening Paper Evaluation
+  let listeningEvaluation: IeltsListeningEvaluationResult | null = null;
+  if (covered.has('listening') && bundle.listeningSections) {
+    const allListeningQuestions = bundle.listeningSections.flatMap(
+      (sec) => sec.mastery.questions
+    );
+    listeningEvaluation = evaluateIeltsListeningAttempt(
+      allListeningQuestions,
+      listeningAnswers ?? {}
+    );
+    paperBands.listening = listeningEvaluation.estimatedBand;
+  }
+
+  // 2. Reading Paper Evaluation
+  let readingEvaluation: IeltsReadingSetEvaluation | null = null;
+  if (covered.has('reading')) {
+    const activePassages =
+      slotId === 'ielts-m8-s5' && effectiveTrack === 'general_training'
+        ? (bundle.gtReadingPassages ?? bundle.readingPassages ?? [])
+        : (bundle.readingPassages ?? []);
+    const allReadingQuestions = activePassages.flatMap(
+      (p) => p.mastery.questions
+    );
+    const readingCurveTrack =
+      slotId === 'ielts-m8-s3' ||
+      (slotId === 'ielts-m8-s5' && effectiveTrack === 'general_training')
+        ? 'general_training'
+        : 'academic';
+
+    readingEvaluation = evaluateIeltsReadingSet(
+      allReadingQuestions,
+      readingAnswers ?? {},
+      readingProofPicks ?? {},
+      readingCurveTrack
+    );
+    paperBands.reading = readingEvaluation.estimatedBand;
+  }
+
+  // 3. Writing Task 1 + Task 2 Evaluation (1:2 Official Double Weighting)
+  let writingTask1Evaluation: IeltsWritingEvaluationResult | null = null;
+  let writingTask2Evaluation: IeltsWritingEvaluationResult | null = null;
+  let writingWeightMath: {
+    task1Band: number;
+    task2Band: number;
+    weightedRaw: number;
+    writingBand: number;
+  } | null = null;
+
+  if (
+    (covered.has('writing_task1') || covered.has('writing_task2')) &&
+    bundle.writingTask1 &&
+    bundle.writingTask2
+  ) {
+    const t1Draft = (writingTask1Draft ?? '').trim();
+    const t2Draft = (writingTask2Draft ?? '').trim();
+    const t1Words = countIeltsDraftWords(t1Draft);
+    const t2Words = countIeltsDraftWords(t2Draft);
+
+    if (slotId === 'ielts-m8-s6' && t1Words < 20 && t2Words < 20) {
+      return emptyError(
+        'Please write at least 20 words in Task 1 or Task 2 before submitting your Writing One-Skill Retake.'
+      );
+    }
+
+    const activeTask1 =
+      effectiveTrack === 'general_training'
+        ? bundle.writingTask1.gtMastery
+        : bundle.writingTask1.academicMastery;
+
+    const t1Input = {
+      kind: 'writing_task1' as const,
+      track: activeTask1.track,
+      genre: activeTask1.genre,
+      promptText: activeTask1.prompt,
+      draftText: t1Draft,
+      minWords: activeTask1.minWords,
+      requiredOverviewTrends: activeTask1.requiredOverviewTrends,
+      rubricFocusNotes: activeTask1.rubricFocusNotes,
+    };
+
+    writingTask1Evaluation =
+      t1Words >= 20
+        ? await gradeIeltsWritingSubmission(t1Input)
+        : buildDeterministicIeltsWritingEvaluation(t1Input);
+
+    const activeTask2 = bundle.writingTask2.mastery;
+    const t2Input = {
+      kind: 'writing_task2' as const,
+      genre: activeTask2.genre,
+      promptText: activeTask2.prompt,
+      draftText: t2Draft,
+      minWords: activeTask2.minWords,
+      copiedPromptPhrases: activeTask2.copiedPromptPhrasesToDiscount,
+      mechanicalLinkerWatchlist: activeTask2.mechanicalLinkerWatchlist,
+      rubricFocusNotes: activeTask2.rubricFocusNotes,
+    };
+
+    writingTask2Evaluation =
+      t2Words >= 20
+        ? await gradeIeltsWritingSubmission(t2Input)
+        : buildDeterministicIeltsWritingEvaluation(t2Input);
+
+    const combined = computeIeltsWritingPaperBand(
+      writingTask1Evaluation.overallBand,
+      writingTask2Evaluation.overallBand
+    );
+    paperBands.writing_task1 = writingTask1Evaluation.overallBand;
+    paperBands.writing_task2 = writingTask2Evaluation.overallBand;
+    paperBands.writing = combined.writingBand;
+    writingWeightMath = {
+      task1Band: writingTask1Evaluation.overallBand,
+      task2Band: writingTask2Evaluation.overallBand,
+      weightedRaw: combined.weightedRaw,
+      writingBand: combined.writingBand,
+    };
+  }
+
+  // 4. Speaking Paper Evaluation (FC · LR · GRA · P)
+  let speakingEvaluation: IeltsSpeakingEvaluationResult | null = null;
+  if (covered.has('speaking') && bundle.speakingSection) {
+    const mastery = bundle.speakingSection.mastery;
+    const submittedResponses: IeltsSpeakingPromptResponseInput[] =
+      speakingResponses ?? [];
+    const nonEmptyCount = submittedResponses.filter(
+      (r) => r.transcript.trim().length > 0
+    ).length;
+
+    if (slotId === 'ielts-m8-s7' && nonEmptyCount === 0) {
+      return emptyError(
+        'Please record or enter at least one Speaking response before submitting your One-Skill Retake.'
+      );
+    }
+
+    const fallbackResponses: IeltsSpeakingPromptResponseInput[] =
+      submittedResponses.length > 0
+        ? submittedResponses
+        : [
+            {
+              promptId: 'sim-part1-q1',
+              partLabel: 'part1',
+              promptText:
+                mastery.part1Questions?.[0] ?? 'Part 1 Interview Prompt',
+              transcript: '',
+              durationSec: 0,
+              inputMode: 'typed_quiet_lab',
+            },
+          ];
+
+    speakingEvaluation =
+      nonEmptyCount > 0
+        ? await gradeIeltsSpeakingSubmission({
+            partFocus: mastery.partFocus,
+            responses: fallbackResponses,
+            rubricFocusNotes: mastery.rubricFocusNotes,
+          })
+        : buildDeterministicIeltsSpeakingEvaluation({
+            partFocus: mastery.partFocus,
+            responses: fallbackResponses,
+            rubricFocusNotes: mastery.rubricFocusNotes,
+          });
+    paperBands.speaking = speakingEvaluation.overallBand;
+  }
+
+  // 5. Compute Official Overall Band & Diagnostic Weakest Paper
+  const isFullMock =
+    bundle.slot.mode === 'full_mock_academic' ||
+    bundle.slot.mode === 'full_mock_general_training';
+
+  let overallBand = 0;
+  let overallMath: SubmitIeltsMockSimulationResult['overallMath'] = null;
+
+  if (isFullMock) {
+    const lBand = paperBands.listening ?? 4.0;
+    const rBand = paperBands.reading ?? 4.0;
+    const wBand = paperBands.writing ?? 4.0;
+    const sBand = paperBands.speaking ?? 4.0;
+    const rounded = roundIeltsOverallBand([lBand, rBand, wBand, sBand]);
+    overallBand = rounded.overallBand;
+    overallMath = {
+      rawMean: rounded.rawMean,
+      overallBand: rounded.overallBand,
+      nextHalfBandGap: rounded.nextHalfBandGap,
+      formulaSummary: `(${lBand.toFixed(1)} L + ${rBand.toFixed(1)} R + ${wBand.toFixed(1)} W + ${sBand.toFixed(1)} S) ÷ 4 = ${rounded.rawMean.toFixed(2)} → Official Band ${rounded.overallBand.toFixed(1)}`,
+    };
+  } else {
+    overallBand =
+      paperBands.listening ??
+      paperBands.reading ??
+      paperBands.writing ??
+      paperBands.speaking ??
+      4.0;
+    overallMath = {
+      rawMean: overallBand,
+      overallBand,
+      nextHalfBandGap: overallBand >= 9 ? 0 : 0.5,
+      formulaSummary: `One-Skill Retake Paper Band = ${overallBand.toFixed(1)}`,
+    };
+  }
+
+  const scoredCorePapers: Array<[IeltsMockPaperBandKey, number]> = [];
+  for (const key of ['listening', 'reading', 'writing', 'speaking'] as const) {
+    const val = paperBands[key];
+    if (typeof val === 'number') {
+      scoredCorePapers.push([key, val]);
+    }
+  }
+  scoredCorePapers.sort((a, b) => a[1] - b[1]);
+  const weakestEntry = scoredCorePapers[0];
+  const weakestPaper = weakestEntry ? weakestEntry[0] : null;
+  const weakestPaperAdvice =
+    weakestPaper === 'listening'
+      ? 'Target M5 single-play self-correction buffering, North-Up spatial orientation, and hyphen-aware spelling checks.'
+      : weakestPaper === 'reading'
+        ? 'Target M2 20-minute passage pacing, verbatim proof-span pinning, and strict FALSE vs. NOT GIVEN verification.'
+        : weakestPaper === 'writing'
+          ? 'Protect Task 2 double weighting (2/3 of Writing), include an explicit Task 1 macro overview, and eliminate mechanical linkers.'
+          : weakestPaper === 'speaking'
+            ? 'Sustain 3-sentence Part 1 arcs, 120s Part 2 temporal spines, Part 3 Societal Zoom-Out, and live microphone recordings for full Pronunciation credit.'
+            : null;
+
+  const completedAt = new Date().toISOString();
+  const isFirstCompletionOfSlot = bundle.latestAttempt === null;
+  const milestoneXpAmount = isFullMock ? 60 : 35;
+  let xpAwarded = 0;
+  let newTotalXp: number | undefined;
+  let attemptId = `sim-${slotId}-${Date.now()}`;
+
+  const attemptSummary: IeltsMockAttemptSummary = {
+    id: attemptId,
+    slotId,
+    mode: bundle.slot.mode,
+    track: effectiveTrack,
+    overallBand,
+    paperBands,
+    status: 'completed',
+    completedAt,
+  };
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    store.mockAttempts = [attemptSummary, ...store.mockAttempts];
+    if (isFirstCompletionOfSlot) {
+      xpAwarded = milestoneXpAmount;
+    }
+    revalidatePath('/ielts');
+    revalidatePath(`/ielts/simulations/${slotId}`);
+    return {
+      ok: true,
+      attempt: attemptSummary,
+      overallBand,
+      overallMath,
+      paperBands,
+      writingWeightMath,
+      listeningEvaluation,
+      readingEvaluation,
+      writingTask1Evaluation,
+      writingTask2Evaluation,
+      speakingEvaluation,
+      weakestPaper,
+      weakestPaperAdvice,
+      xpAwarded,
+    };
+  }
+
+  const { data: insertedRow } = await auth.supabase
+    .from('ielts_mock_attempts')
+    .insert({
+      user_id: auth.user.id,
+      slot_id: slotId,
+      mode: bundle.slot.mode,
+      track: effectiveTrack,
+      overall_band: overallBand,
+      paper_bands_json: paperBands as unknown as Json,
+      status: 'completed',
+      completed_at: completedAt,
+    })
+    .select('id')
+    .maybeSingle();
+
+  if (insertedRow?.id) {
+    attemptId = insertedRow.id;
+    attemptSummary.id = attemptId;
+  }
+
+  if (isFirstCompletionOfSlot) {
+    const xpResult = await awardServerFluencyXp(
+      auth.user.id,
+      milestoneXpAmount,
+      `ielts_m8_simulation:${slotId}`
+    );
+    if (xpResult.awarded) {
+      xpAwarded = milestoneXpAmount;
+      newTotalXp = xpResult.newTotalXp;
+    }
+  }
+
+  await recordServerDailyStreak(auth.user.id);
+  revalidatePath('/ielts');
+  revalidatePath(`/ielts/simulations/${slotId}`);
+  revalidatePath('/dashboard');
+  revalidatePath('/progress');
+
+  return {
+    ok: true,
+    attempt: attemptSummary,
+    overallBand,
+    overallMath,
+    paperBands,
+    writingWeightMath,
+    listeningEvaluation,
+    readingEvaluation,
+    writingTask1Evaluation,
+    writingTask2Evaluation,
+    speakingEvaluation,
+    weakestPaper,
+    weakestPaperAdvice,
+    xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
   };
 }

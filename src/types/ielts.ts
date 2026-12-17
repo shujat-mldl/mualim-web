@@ -598,3 +598,102 @@ export interface IeltsHubCatalogData {
   totalSkillLessons: number;
   authoredSkillLessons: number;
 }
+
+/* ============================================================================
+ * Phase 6 — Module M8 Spaced Recall Vault, Mock Exam & Test Report Form Types
+ * ========================================================================== */
+
+export interface IeltsRecallVaultCardItem {
+  lessonId: string;
+  lessonTitle: string;
+  moduleCode: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6';
+  itemKey: string;
+  errorGenomeTag: string;
+  intervalIndex: 0 | 1 | 2 | 3;
+  intervalDays: 1 | 3 | 7 | 14;
+  nextDueAt: string;
+  lastReviewedAt: string | null;
+  mastered: boolean;
+  isDiagnosticSeed: boolean;
+  prompt: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export type IeltsMockPaperBandKey =
+  | 'listening'
+  | 'reading'
+  | 'writing'
+  | 'writing_task1'
+  | 'writing_task2'
+  | 'speaking';
+
+export interface IeltsMockAttemptSummary {
+  id: string;
+  slotId: string;
+  mode: IeltsRecallMockMode;
+  track: IeltsTrack;
+  overallBand: number;
+  paperBands: Partial<Record<IeltsMockPaperBandKey, number>>;
+  status: 'in_progress' | 'completed';
+  completedAt: string | null;
+}
+
+export interface IeltsM8HubSummary {
+  dueRecallCount: number;
+  scheduledRecallCount: number;
+  masteredRecallCount: number;
+  latestAttemptBySlotId: Record<string, IeltsMockAttemptSummary>;
+}
+
+export interface IeltsAssembledListeningSection {
+  lessonId: string;
+  title: string;
+  mastery: Extract<IeltsMasteryStage, { kind: 'listening' }>;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export interface IeltsAssembledReadingPassage {
+  lessonId: string;
+  title: string;
+  track: IeltsTrack;
+  mastery: Extract<IeltsMasteryStage, { kind: 'reading' }>;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export interface IeltsAssembledWritingTask1 {
+  academicLessonId: string;
+  academicMastery: Extract<IeltsMasteryStage, { kind: 'writing_task1' }>;
+  gtLessonId: string;
+  gtMastery: Extract<IeltsMasteryStage, { kind: 'writing_task1' }>;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export interface IeltsAssembledWritingTask2 {
+  lessonId: string;
+  mastery: Extract<IeltsMasteryStage, { kind: 'writing_task2' }>;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export interface IeltsAssembledSpeakingSection {
+  lessonId: string;
+  mastery: Extract<IeltsMasteryStage, { kind: 'speaking' }>;
+  spiralBridges: IeltsSpiralBridgeRef[];
+}
+
+export interface IeltsAssembledMockSimulationBundle {
+  slot: IeltsRecallMockBlueprintSlot;
+  effectiveTrack: IeltsActiveTrack;
+  spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
+  latestAttempt: IeltsMockAttemptSummary | null;
+  queuedVaultItems?: IeltsRecallVaultCardItem[];
+  diagnosticSeedItems?: IeltsRecallVaultCardItem[];
+  listeningSections?: IeltsAssembledListeningSection[];
+  readingPassages?: IeltsAssembledReadingPassage[];
+  gtReadingPassages?: IeltsAssembledReadingPassage[];
+  writingTask1?: IeltsAssembledWritingTask1;
+  writingTask2?: IeltsAssembledWritingTask2;
+  speakingSection?: IeltsAssembledSpeakingSection;
+}

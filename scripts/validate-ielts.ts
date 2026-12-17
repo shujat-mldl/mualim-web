@@ -57,17 +57,21 @@ const PHASE3A_RUNTIME_FILES_TO_SCAN = [
   'src/lib/ielts/listening-evaluator.ts',
   'src/lib/ielts/speaking-evaluator.ts',
   'src/lib/ielts/speaking-groq-grader.ts',
+  'src/lib/ielts/recall-scheduler.ts',
   'src/lib/ielts/queries.ts',
   'src/lib/ielts/actions.ts',
   'src/app/(student)/ielts/page.tsx',
   'src/components/features/ielts/IeltsHubClient.tsx',
   'src/app/(student)/ielts/lessons/[lessonId]/page.tsx',
+  'src/app/(student)/ielts/simulations/[slotId]/page.tsx',
   'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx',
   'src/components/features/ielts/IeltsReadingMasteryStudio.tsx',
   'src/components/features/ielts/IeltsTask1VisualCanvas.tsx',
   'src/components/features/ielts/IeltsWritingMasteryStudio.tsx',
   'src/components/features/ielts/IeltsListeningMasteryStudio.tsx',
   'src/components/features/ielts/IeltsSpeakingMasteryStudio.tsx',
+  'src/components/features/ielts/IeltsRecallVaultClient.tsx',
+  'src/components/features/ielts/IeltsMockSimulatorClient.tsx',
 ] as const;
 
 export interface IeltsBlueprintValidationReport {

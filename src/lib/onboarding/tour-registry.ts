@@ -18,7 +18,8 @@ export type OnboardingRouteKey =
   | 'progress'
   | 'placement'
   | 'ielts-hub'
-  | 'ielts-lesson';
+  | 'ielts-lesson'
+  | 'ielts-simulation';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -41,6 +42,7 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'placement',
   'ielts-hub',
   'ielts-lesson',
+  'ielts-simulation',
 ];
 
 export interface OnboardingTourStep {
@@ -313,6 +315,9 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath.startsWith('/ielts/lessons/')) {
     return 'ielts-lesson';
+  }
+  if (cleanPath.startsWith('/ielts/simulations/')) {
+    return 'ielts-simulation';
   }
   return null;
 }
@@ -2053,6 +2058,78 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'When ready, open Stage 5 and click Start Closed-Book Recall Sprint to lock in mastery.',
         targetSelector: '[data-tour="ielts-recall-stage"]',
         fallbackSelector: '.ielts-stage-panel',
+      },
+    ],
+  },
+
+  'ielts-simulation': {
+    routeKey: 'ielts-simulation',
+    tourTitle: 'IELTS Mock & Spaced Vault Guide',
+    tourBadge: 'Exam & Recall Lab',
+    steps: [
+      {
+        id: 'ielts-sim-clock',
+        eyebrow: 'Official Exam Pacing',
+        title: 'Track Your Countdown Clock, Track & Session Status',
+        body: 'Manage the official timed exam clock or closed-book recall countdown right from the top bar, and switch Academic vs. General Training on dual-track One-Skill Retakes before submitting.',
+        highlights: [
+          'Live Pacing Clock: start or pause your simulation timer anytime while rehearsing exam rhythm',
+          'Track Parity: dual-track Reading and Writing retakes swap Academic visuals and General Training prompts cleanly',
+        ],
+        urduBody:
+          'اوپر موجود بار سے امتحان کا اصل ٹائمر شروع یا روک سکتے ہیں اور دوہرے ٹریک والے ری ٹیک میں اکیڈمک یا جنرل ٹریننگ منتخب کر سکتے ہیں۔',
+        tryItHint:
+          'Start the exam clock here before working through your questions to build real test-day pacing.',
+        targetSelector: '[data-tour="ielts-sim-header"]',
+        fallbackSelector: '.ielts-mock-header',
+      },
+      {
+        id: 'ielts-sim-navigation',
+        eyebrow: 'Paper & Queue Tabs',
+        title: 'Switch Smoothly Across Exam Papers or Recall Queues',
+        body: 'Jump between Listening, Reading, Writing Task 1, Writing Task 2 (double weighted), and Speaking—or toggle between Due Now, Active Queue, and the 12-Item Diagnostic Vault.',
+        highlights: [
+          'Live Progress Badges: see exact answered counts and net word gauges on every paper tab',
+          'Zero-Friction Switching: review all included papers before locking in your final band report',
+        ],
+        urduBody:
+          'اس بار کے ذریعے لسنگ، ریڈنگ، رائٹنگ اور اسپیکنگ کے پرچوں یا اسپیسڈ ریکال کے مختلف حصوں کے درمیان آسانی سے منتقل ہو سکتے ہیں۔',
+        tryItHint:
+          'Click across the paper or queue tabs above to inspect every section included in this simulation.',
+        targetSelector: '[data-tour="ielts-sim-papers"]',
+        fallbackSelector: '.ielts-mock-paper-bar',
+      },
+      {
+        id: 'ielts-sim-engine',
+        eyebrow: 'Authentic Exam Engine',
+        title: 'Execute Single-Play Audio, Proof Reading, Writing & Speaking',
+        body: 'Practice under real IELTS rules: single-play Listening with North-Up floor plans, split-pane Reading passages, Task 1 visual synthesis, Task 2 net word tracking, and 3-part Speaking capture.',
+        highlights: [
+          'Real Rubric Guardrails: hyphen-aware word-limit badges and copied-prompt discounting stay live as you work',
+          'Quiet-Lab Friendly: captions and typed speaking fallback remain available for shared school computer labs',
+        ],
+        urduBody:
+          'یہاں اصل آئی ایل ٹی ایس اصولوں کے مطابق سنگل پلے لسنگ، ریڈنگ عبارات، رائٹنگ اور اسپیکنگ کی مکمل مشق ایک ہی جگہ دستیاب ہے۔',
+        tryItHint:
+          'Work through the active section below—watch the live word-limit and word-count indicators as you answer.',
+        targetSelector: '[data-tour="ielts-sim-workspace"]',
+        fallbackSelector: '.ielts-mock-workspace',
+      },
+      {
+        id: 'ielts-sim-trf',
+        eyebrow: 'Official 9-Band Scorecard',
+        title: 'Generate Your Test Report Form & 1-Click Spiral Bridges',
+        body: 'Submit to compute your official 9-band Test Report Form with transparent 2:1 Writing weighting and .25/.75 rounding, or promote verified recall items up the 1d → 3d → 7d → 14d ladder.',
+        highlights: [
+          'Transparent Band Math: inspect exact paper bands, raw averages, and weakest-paper examiner diagnostics',
+          'Targeted Repair Links: jump straight into matched Core Units 1–24 lessons for any skill gap',
+        ],
+        urduBody:
+          'جمع کرانے پر آپ کا مکمل 9-بینڈ اسکور کارڈ، کمزور ترین پرچے کی تشخیص اور بنیادی اصلاحی لنکس فوری سامنے آ جاتے ہیں۔',
+        tryItHint:
+          'Review your readiness summary here and submit when finished to generate your saved Band Report.',
+        targetSelector: '[data-tour="ielts-sim-scorecard"]',
+        fallbackSelector: '.ielts-mock-trf',
       },
     ],
   },

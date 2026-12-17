@@ -7,6 +7,7 @@ import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getIeltsHubCatalogData,
+  getStudentIeltsM8HubSummary,
   getStudentIeltsPreferences,
   getStudentIeltsProgressMap,
 } from '@/lib/ielts/queries';
@@ -22,6 +23,7 @@ export default async function IeltsHubPage() {
     catalog,
     preferences,
     ieltsProgressMap,
+    m8Summary,
   ] = await Promise.all([
     loadStudentShellProfile(),
     getAllUnitsMetadata(),
@@ -29,6 +31,7 @@ export default async function IeltsHubPage() {
     getIeltsHubCatalogData(),
     getStudentIeltsPreferences(),
     getStudentIeltsProgressMap(),
+    getStudentIeltsM8HubSummary(),
   ]);
 
   const unitStatuses = deriveUnitStatuses(
@@ -53,6 +56,7 @@ export default async function IeltsHubPage() {
       catalog={catalog}
       initialPreferences={preferences}
       progressByLessonId={ieltsProgressMap}
+      m8Summary={m8Summary}
     />
   );
 }

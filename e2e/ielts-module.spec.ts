@@ -1,0 +1,234 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/**
+ * Valid 60-byte silent PCM WAV buffer so intercepted `/api/speech/tts` calls
+ * resolve instantaneously in Chromium without touching external TTS APIs.
+ */
+function createSilentWavBuffer(): Buffer {
+  const dataSize = 16;
+  const buffer = Buffer.alloc(44 + dataSize);
+  buffer.write('RIFF', 0, 'ascii');
+  buffer.writeUInt32LE(36 + dataSize, 4);
+  buffer.write('WAVE', 8, 'ascii');
+  buffer.write('fmt ', 12, 'ascii');
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20);
+  buffer.writeUInt16LE(1, 22);
+  buffer.writeUInt32LE(8000, 24);
+  buffer.writeUInt32LE(16000, 28);
+  buffer.writeUInt16LE(2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write('data', 36, 'ascii');
+  buffer.writeUInt32LE(dataSize, 40);
+  return buffer;
+}
+
+const SILENT_WAV = createSilentWavBuffer();
+
+async function stubTts(page: Page): Promise<void> {
+  await page.route('**/api/speech/tts', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'audio/wav',
+      body: SILENT_WAV,
+    });
+  });
+}
+
+async function dismissTourIfVisible(page: Page): Promise<void> {
+  const dismissBtn = page.getByRole('button', { name: /Close page guide/i });
+  if (await dismissBtn.isVisible({ timeout: 1200 }).catch(() => false)) {
+    await dismissBtn.click();
+  }
+}
+
+test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Journeys', () => {
+  test('1. Unlocked /ielts Hub, Track Switcher & Interactive M7 Theme Dossier Reader Modal', async ({
+    page,
+  }) => {
+    await stubTts(page);
+    await page.goto('/ielts');
+    await dismissTourIfVisible(page);
+
+    // Advisory Readiness Banner & 100% open access with 40 live lessons
+    await expect(
+      page.locator('[data-tour="ielts-advisory-banner"]')
+    ).toBeVisible();
+    await expect(
+      page.getByText(/100% Open Access — Nothing Is Locked/i)
+    ).toBeVisible();
+    await expect(page.getByText(/40 live 5-stage lessons/i)).toBeVisible();
+
+    // Toggle General Training & Academic Track Switcher
+    const gtBtn = page.getByRole('button', { name: 'General Training Track' });
+    const acadBtn = page.getByRole('button', { name: 'Academic Track' });
+    await gtBtn.click();
+    await expect(gtBtn).toHaveAttribute('aria-pressed', 'true');
+    await acadBtn.click();
+    await expect(acadBtn).toHaveAttribute('aria-pressed', 'true');
+
+    // Open Theme 1 interactive M7 Dossier Reader Modal
+    const openDossierBtns = page.getByRole('button', {
+      name: /Open Idea & Collocation Dossier/i,
+    });
+    await expect(openDossierBtns.first()).toBeVisible();
+    await openDossierBtns.first().click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.ielts-dossier-modal-urdu')).toBeVisible();
+
+    // Switch through Collocations, Thesis Debate Vault, and Speaking Part 3 tabs
+    await dialog
+      .getByRole('tab', { name: /Thesis Debate Vault/i })
+      .click();
+    await expect(
+      dialog.getByText(/Band 8\.0 Qualified Synthesis/i).first()
+    ).toBeVisible();
+
+    await dialog
+      .getByRole('tab', { name: /Speaking Part 3 Prompts/i })
+      .click();
+    await expect(
+      dialog.getByRole('button', { name: /Listen to Prompt/i }).first()
+    ).toBeVisible();
+
+    // Close modal cleanly via Escape
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
+  test('2. 5-Stage IELTS Lesson Workspace & Closed-Book Stage 5 Recall Lock (/ielts/lessons/ielts-m1-l1)', async ({
+    page,
+  }) => {
+    await stubTts(page);
+    await page.goto('/ielts/lessons/ielts-m1-l1');
+    await dismissTourIfVisible(page);
+
+    const stepper = page.locator('[data-tour="ielts-five-stage-stepper"]');
+    await expect(stepper).toBeVisible();
+
+    // Navigate freely through Stages 1 -> 2 -> 3 -> 4 -> 5 prior to starting Recall
+    await stepper.getByRole('tab', { name: /ELI5/i }).click();
+    await expect(page.locator('[data-tour="ielts-eli5-card"]')).toBeVisible();
+
+    await stepper.getByRole('tab', { name: /Core/i }).click();
+    await expect(
+      page.getByText(/Stage 3 of 5 · Core Concept/i)
+    ).toBeVisible();
+    await expect(page.locator('.ielts-contrast-grid')).toBeVisible();
+
+    await stepper.getByRole('tab', { name: /Mastery/i }).click();
+    await expect(
+      page.locator('[data-tour="ielts-mastery-stage"]')
+    ).toBeVisible();
+
+    await stepper.getByRole('tab', { name: /Recall/i }).click();
+    await expect(
+      page.locator('[data-tour="ielts-recall-stage"]')
+    ).toBeVisible();
+
+    // Start Closed-Book Recall Sprint and verify Stages 1–4 stepper tabs lock (disabled)
+    await page
+      .getByRole('button', { name: /Start Closed-Book Recall Sprint/i })
+      .click();
+
+    await expect(
+      page.getByText(/Closed-Book Sprint Active:/i)
+    ).toBeVisible();
+
+    const overviewTab = stepper.getByRole('tab', { name: /Overview/i });
+    const eli5Tab = stepper.getByRole('tab', { name: /ELI5/i });
+    const coreTab = stepper.getByRole('tab', { name: /Core/i });
+    const masteryTab = stepper.getByRole('tab', { name: /Mastery/i });
+    await expect(overviewTab).toBeDisabled();
+    await expect(eli5Tab).toBeDisabled();
+    await expect(coreTab).toBeDisabled();
+    await expect(masteryTab).toBeDisabled();
+
+    // Select an option on each closed-book recall card and submit
+    const recallCards = page.locator(
+      '[data-tour="ielts-recall-stage"] article.ielts-question-card'
+    );
+    const cardCount = await recallCards.count();
+    expect(cardCount).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < cardCount; i += 1) {
+      await recallCards.nth(i).locator('button.ielts-option-btn').first().click();
+    }
+
+    await page
+      .getByRole('button', { name: /Submit Closed-Book Recall/i })
+      .click();
+
+    await expect(page.getByText(/Recall Sprint Score:/i)).toBeVisible();
+  });
+
+  test('3. M8 Spaced Recall Vault (1d/3d/7d/14d) & Listening One-Skill Retake Simulator with North-Up Map & Band Report', async ({
+    page,
+  }) => {
+    await stubTts(page);
+
+    // Part A: Spaced Recall Vault (/ielts/simulations/ielts-m8-s1)
+    await page.goto('/ielts/simulations/ielts-m8-s1');
+    await dismissTourIfVisible(page);
+
+    await expect(page.locator('[data-tour="ielts-sim-header"]')).toBeVisible();
+    await expect(page.locator('[data-tour="ielts-sim-papers"]')).toBeVisible();
+    await expect(
+      page.locator('[data-tour="ielts-sim-workspace"]')
+    ).toBeVisible();
+
+    // Switch to the 12-Item Cross-Paper Diagnostic Vault to guarantee deterministic cards
+    await page
+      .getByRole('tab', { name: /12-Item Cross-Paper Diagnostic Vault/i })
+      .click();
+
+    const firstCard = page.locator('article.ielts-vault-card').first();
+    await expect(firstCard).toBeVisible();
+    // Pick the first 3 cards (selecting their options) and submit a batch
+    const cards = page.locator('article.ielts-vault-card');
+    for (let i = 0; i < 3; i += 1) {
+      await cards.nth(i).locator('button.ielts-vault-option-btn').first().click();
+    }
+
+    await page
+      .getByRole('button', { name: /Submit Closed-Book Batch/i })
+      .click();
+
+    await expect(
+      page.getByText(/Promoted to Day 3|Reset to Day 1/i).first()
+    ).toBeVisible();
+
+    // Part B: Listening One-Skill Retake Simulator (/ielts/simulations/ielts-m8-s4)
+    await page.goto('/ielts/simulations/ielts-m8-s4');
+    await dismissTourIfVisible(page);
+
+    await expect(page.locator('[data-tour="ielts-sim-header"]')).toBeVisible();
+
+    // Switch to Section 2 and verify North-Up Floor Plan SVG canvas renders
+    await page.getByRole('tab', { name: /Section 2/i }).click();
+    const mapSvg = page.locator('svg.ielts-listening-map-svg');
+    await expect(mapSvg).toBeVisible();
+    await expect(
+      page.getByText(/North-Up Floor Plan/i)
+    ).toBeVisible();
+
+    // Pick a zone letter on Section 2 map labelling question
+    const firstZoneBtn = page.locator('button.ielts-listening-zone-btn').first();
+    await firstZoneBtn.click();
+
+    // Submit Exam & Generate Official Band Report
+    await page
+      .locator('[data-tour="ielts-sim-scorecard"]')
+      .getByRole('button', {
+        name: /Submit Exam & Generate Official Band Report/i,
+      })
+      .click();
+
+    const scorecard = page.locator('[data-tour="ielts-sim-scorecard"]');
+    await expect(
+      scorecard.getByText(/Official IELTS 9-Band Test Report Form/i)
+    ).toBeVisible();
+    await expect(scorecard.getByText(/Overall Band/i)).toBeVisible();
+  });
+});

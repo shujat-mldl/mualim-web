@@ -13494,3 +13494,576 @@ select.form-select:not(.game-unit-select) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+ * Phase 6 — M8 Spaced Recall Vault, Mock Exam Simulator & 9-Band TRF Styles
+ * Daylight Game Studio Palette (Warm Surfaces · Emerald #0D6930 · Gold · Slate)
+ * ========================================================================== */
+
+.ielts-mock-card.is-live-m8 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-color: rgba(19, 133, 62, 0.24);
+  background: #FFFFFF;
+}
+
+.ielts-mock-card-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ielts-vault-header,
+.ielts-vault-controls,
+.ielts-vault-workspace,
+.ielts-vault-scorecard,
+.ielts-mock-header,
+.ielts-mock-paper-bar,
+.ielts-mock-workspace,
+.ielts-mock-trf {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ielts-vault-header-top,
+.ielts-mock-header-main,
+.ielts-vault-workspace-head,
+.ielts-vault-submit-bar,
+.ielts-vault-result-top,
+.ielts-mock-writing-head,
+.ielts-mock-readiness-bar,
+.ielts-mock-listening-deck {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ielts-vault-clock-box,
+.ielts-mock-header-controls,
+.ielts-mock-deck-actions,
+.ielts-vault-result-actions,
+.ielts-mock-speaking-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-vault-clock-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #F2FAF5;
+  border: 1.5px solid rgba(19, 133, 62, 0.3);
+  color: #0D6930;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.ielts-vault-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ielts-vault-kpi-card {
+  background: #FBFDFC;
+  border: 1.5px solid rgba(15, 41, 30, 0.12);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ielts-vault-kpi-card.is-due {
+  background: #FFFDF2;
+  border-color: rgba(202, 138, 4, 0.38);
+}
+
+.ielts-vault-kpi-card.is-mastered {
+  background: #F2FAF5;
+  border-color: rgba(19, 133, 62, 0.34);
+}
+
+.ielts-vault-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #436255;
+}
+
+.ielts-vault-kpi-val {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #0F291E;
+}
+
+.ielts-vault-kpi-sub,
+.ielts-vault-sub,
+.ielts-vault-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #436255;
+}
+
+.ielts-vault-mode-tabs,
+.ielts-mock-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-vault-tag-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-vault-empty {
+  background: #F2FAF5;
+  border: 1.5px dashed rgba(19, 133, 62, 0.35);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  color: #0F291E;
+}
+
+.ielts-vault-empty h3,
+.ielts-vault-empty p {
+  margin: 0;
+}
+
+.ielts-vault-cards-list,
+.ielts-mock-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ielts-vault-card {
+  background: #FBFDFC;
+  border: 1.5px solid rgba(15, 41, 30, 0.14);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-vault-card.is-correct {
+  border-color: #13853E;
+  background: #F2FAF5;
+}
+
+.ielts-vault-card.is-wrong {
+  border-color: #CA8A04;
+  background: #FFFDF2;
+}
+
+.ielts-vault-card-meta,
+.ielts-vault-card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-vault-card-lesson {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #436255;
+}
+
+.ielts-vault-card-prompt {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: #0F291E;
+}
+
+.ielts-vault-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-vault-option-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(15, 41, 30, 0.16);
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.89rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.ielts-vault-option-btn:hover:not(:disabled) {
+  border-color: #13853E;
+  background: #F2FAF5;
+}
+
+.ielts-vault-option-btn.is-selected {
+  border-color: #0D6930;
+  background: #E8F8EE;
+  font-weight: 700;
+}
+
+.ielts-vault-option-btn.is-answer {
+  border-color: #0D6930;
+  background: #DCFCE7;
+}
+
+.ielts-vault-option-btn.is-incorrect {
+  border-color: #CA8A04;
+  background: #FEF9C3;
+}
+
+.ielts-vault-option-dot {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 999px;
+  border: 2px solid #436255;
+  background: #FFFFFF;
+}
+
+.ielts-vault-option-btn.is-selected .ielts-vault-option-dot {
+  border-color: #0D6930;
+  background: #0D6930;
+}
+
+.ielts-vault-outcome-box {
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #0F291E;
+}
+
+.ielts-vault-outcome-box.is-correct {
+  background: #DCFCE7;
+  border: 1px solid rgba(13, 105, 48, 0.35);
+}
+
+.ielts-vault-outcome-box.is-wrong {
+  background: #FEF9C3;
+  border: 1px solid rgba(202, 138, 4, 0.42);
+}
+
+.ielts-vault-outcome-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ielts-vault-outcome-box p {
+  margin: 0;
+}
+
+.ielts-vault-result-summary,
+.ielts-mock-trf-content,
+.ielts-mock-readiness-copy,
+.ielts-mock-deck-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-mock-paper-bar {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px;
+}
+
+.ielts-mock-paper-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(15, 41, 30, 0.16);
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.ielts-mock-paper-tab:hover {
+  background: #F2FAF5;
+  border-color: #13853E;
+}
+
+.ielts-mock-paper-tab.active {
+  background: #0D6930;
+  border-color: #0D6930;
+  color: #FFFFFF;
+}
+
+.ielts-mock-tab-count {
+  font-size: 0.76rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 41, 30, 0.08);
+  color: inherit;
+}
+
+.ielts-mock-paper-tab.active .ielts-mock-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ielts-mock-captions-box {
+  background: #FBFDFC;
+  border: 1.5px solid rgba(15, 41, 30, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.ielts-mock-caption-line {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #0F291E;
+  padding: 4px 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-mock-caption-line.is-active {
+  background: #DCFCE7;
+}
+
+.ielts-mock-item-feedback {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(15, 41, 30, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #0F291E;
+}
+
+.ielts-mock-reading-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ielts-mock-reading-passage {
+  background: #FBFDFC;
+  border: 1.5px solid rgba(15, 41, 30, 0.12);
+  border-radius: 14px;
+  padding: 16px 18px;
+  max-height: 620px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-mock-reading-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.ielts-mock-textarea {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  min-height: 220px;
+}
+
+.ielts-mock-hint-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ielts-mock-cue-bullets {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: #2E4B3E;
+}
+
+.ielts-mock-probe-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-mock-alert {
+  background: #FEF9C3;
+  border: 1px solid #CA8A04;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  color: #0F291E;
+}
+
+.ielts-mock-trf-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #F2FAF5 0%, #FFFDF2 100%);
+  border: 1.5px solid rgba(19, 133, 62, 0.32);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.ielts-mock-trf-title {
+  margin: 6px 0 4px;
+  font-size: 1.48rem;
+  color: #0F291E;
+}
+
+.ielts-mock-trf-formula {
+  margin: 2px 0;
+  font-size: 0.82rem;
+  color: #2E4B3E;
+}
+
+.ielts-mock-trf-band-plaque {
+  min-width: 112px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #0D6930;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ielts-mock-trf-band-plaque span {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
+}
+
+.ielts-mock-trf-band-plaque strong {
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.ielts-mock-trf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.ielts-mock-trf-paper-card {
+  background: #FBFDFC;
+  border: 1.5px solid rgba(15, 41, 30, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-mock-trf-paper-card.is-weakest {
+  background: #FFFDF2;
+  border-color: rgba(202, 138, 4, 0.45);
+}
+
+.ielts-mock-trf-paper-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #2E4B3E;
+}
+
+.ielts-mock-trf-paper-band {
+  font-size: 1.28rem;
+  color: #0D6930;
+}
+
+.ielts-mock-trf-advice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FEF9C3;
+  border: 1px solid rgba(202, 138, 4, 0.42);
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: #0F291E;
+}
+
+@media (max-width: 860px) {
+  .ielts-vault-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ielts-mock-reading-split {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-mock-reading-passage,
+  .ielts-mock-reading-questions {
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .ielts-vault-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
