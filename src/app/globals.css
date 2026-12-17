@@ -14664,14 +14664,15 @@ select.form-select:not(.game-unit-select) {
   color: #78350F;
 }
 
-.ielts-m8-vault-hero {
+.ielts-mock-card.is-live-m8.ielts-m8-vault-hero {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 20px;
   flex-wrap: wrap;
-  padding: 20px 22px;
+  width: 100%;
+  padding: 20px 24px;
   background: linear-gradient(135deg, #F2FAF5 0%, #FFFBEB 100%);
   border: 2px solid #13853E;
   border-radius: 16px;
@@ -14679,10 +14680,17 @@ select.form-select:not(.game-unit-select) {
 }
 
 .ielts-m8-vault-hero-copy {
-  flex: 1 1 420px;
+  flex: 1 1 320px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 9px;
+}
+
+.ielts-m8-vault-hero-cta {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
 }
 
 .ielts-m8-vault-kicker {
@@ -14706,11 +14714,12 @@ select.form-select:not(.game-unit-select) {
   gap: 16px;
 }
 
-.ielts-m8-full-mock-card {
+.ielts-mock-card.is-live-m8.ielts-m8-full-mock-card {
   padding: 20px;
   border-radius: 16px;
   border: 2px solid #F59E0B;
   background: linear-gradient(180deg, #FFFDF2 0%, #FFFFFF 100%);
+  justify-content: space-between;
   box-shadow: 0 4px 0 rgba(217, 119, 6, 0.14), 0 8px 20px rgba(15, 41, 30, 0.06);
 }
 
@@ -14733,11 +14742,12 @@ select.form-select:not(.game-unit-select) {
   gap: 12px;
 }
 
-.ielts-m8-retake-card {
+.ielts-mock-card.is-live-m8.ielts-m8-retake-card {
   padding: 15px;
   border-radius: 14px;
-  border: 1.5px solid rgba(15, 41, 30, 0.16);
+  border: 1.5px solid rgba(15, 41, 30, 0.18);
   background: #FFFFFF;
+  justify-content: space-between;
 }
 
 .ielts-m8-retake-icon-badge {
@@ -14767,6 +14777,15 @@ select.form-select:not(.game-unit-select) {
 
   .ielts-m8-capstone-stats {
     align-items: flex-start;
+  }
+
+  .ielts-mock-card.is-live-m8.ielts-m8-vault-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ielts-m8-vault-hero-copy {
+    flex: 0 0 auto;
   }
 }
 
