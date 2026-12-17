@@ -1,5 +1,9 @@
 import type { IeltsSpeakingPartFocus } from '../../types/ielts.ts';
 import { roundIeltsOverallBand } from './band-math.ts';
+import {
+  scanIeltsContrastiveGrammar,
+  type IeltsContrastiveSlipMatch,
+} from './writing-evaluator.ts';
 
 /**
  * Pure, zero-corpus, client-safe IELTS Speaking telemetry scanner, official
@@ -51,6 +55,9 @@ export interface IeltsSpeakingTelemetryScan {
   discourseMarkersFound: string[];
   subordinateClauseSignals: number;
   voiceRecordedCount: number;
+  contrastiveSlips: IeltsContrastiveSlipMatch[];
+  doubleConjunctionCount: number;
+  valencySlipCount: number;
 }
 
 export interface IeltsSpeakingEvaluationResult {
@@ -174,6 +181,14 @@ export function scanIeltsSpeakingSubmission(params: {
   const subordinateMatches = combinedText.match(SUBORDINATE_SIGNAL_REGEX) ?? [];
   const subordinateClauseSignals = subordinateMatches.length;
 
+  const contrastiveSlips = scanIeltsContrastiveGrammar(combinedText);
+  const doubleConjunctionCount = contrastiveSlips.filter(
+    (s) => s.category === 'double_conjunction'
+  ).length;
+  const valencySlipCount = contrastiveSlips.filter(
+    (s) => s.category === 'verb_preposition_valency'
+  ).length;
+
   const estimatedWpm =
     totalDurationSec >= 8 && totalWords > 0
       ? Math.round((totalWords / totalDurationSec) * 60)
@@ -195,6 +210,9 @@ export function scanIeltsSpeakingSubmission(params: {
     discourseMarkersFound,
     subordinateClauseSignals,
     voiceRecordedCount,
+    contrastiveSlips,
+    doubleConjunctionCount,
+    valencySlipCount,
   };
 }
 
@@ -280,6 +298,38 @@ export function enforceIeltsSpeakingRubricCeilings(
     P = Math.min(P, 6.0);
     ceilingAppliedReasons.push(
       'Quiet-Lab typed mode: Pronunciation (P) is provisionally capped at Band 6.0 until a live voice recording is submitted.'
+    );
+  }
+
+  if (scan.doubleConjunctionCount >= 2 || scan.contrastiveSlips.length >= 3) {
+    GRA = Math.min(GRA, 6.0);
+    ceilingAppliedReasons.push(
+      `Recurring spoken clause-conjunction or contrastive grammar slips (${scan.contrastiveSlips
+        .slice(0, 3)
+        .map((s) => `"${s.matchedText}"`)
+        .join(', ')}): Grammatical Range & Accuracy (GRA) is capped at Band 6.0.`
+    );
+  } else if (
+    scan.doubleConjunctionCount >= 1 ||
+    scan.contrastiveSlips.length >= 2
+  ) {
+    GRA = Math.min(GRA, 6.5);
+    ceilingAppliedReasons.push(
+      `Spoken contrastive grammar slips (${scan.contrastiveSlips
+        .slice(0, 2)
+        .map((s) => `"${s.matchedText}"`)
+        .join(', ')}): Grammatical Range & Accuracy (GRA) is capped at Band 6.5 until error-free complex clauses predominate.`
+    );
+  }
+
+  if (scan.valencySlipCount >= 2) {
+    LR = Math.min(LR, 6.5);
+    ceilingAppliedReasons.push(
+      `Repeated verb-preposition collocation slips (${scan.contrastiveSlips
+        .filter((s) => s.category === 'verb_preposition_valency')
+        .slice(0, 2)
+        .map((s) => `"${s.matchedText}"`)
+        .join(', ')}): Lexical Resource (LR) is capped at Band 6.5.`
     );
   }
 
@@ -387,9 +437,11 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
       : `Clean conversational lexical range (${Math.round(uniqueRatio * 100)}% unique tokens) with zero rehearsed clichés detected. ${params.rubricFocusNotes.LR}`;
 
   const graNote =
-    scan.subordinateClauseSignals >= 4
-      ? `Good mix of complex clauses (${scan.subordinateClauseSignals} subordination signals detected). Keep verb tenses consistent across personal examples.`
-      : `Blend more contrastive and causal clauses ("whereas", "whenever", "although", "because") into your spoken explanations. ${params.rubricFocusNotes.GRA}`;
+    scan.contrastiveSlips.length > 0
+      ? `Spoken contrastive grammar fix needed for "${scan.contrastiveSlips[0]!.matchedText}": ${scan.contrastiveSlips[0]!.fixHint}`
+      : scan.subordinateClauseSignals >= 4
+        ? `Good mix of complex clauses (${scan.subordinateClauseSignals} subordination signals detected). Keep verb tenses consistent across personal examples.`
+        : `Blend more contrastive and causal clauses ("whereas", "whenever", "although", "because") into your spoken explanations. ${params.rubricFocusNotes.GRA}`;
 
   const pNote =
     scan.voiceRecordedCount === 0
@@ -426,6 +478,13 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   }
 
   const upgradeActions: string[] = [];
+  if (scan.contrastiveSlips.length > 0) {
+    for (const slip of scan.contrastiveSlips.slice(0, 2)) {
+      upgradeActions.push(
+        `Repair spoken phrasing "${slip.matchedText}": ${slip.fixHint}`
+      );
+    }
+  }
   if (scan.shortClippedAnswerCount > 0 || scan.totalWords < 60) {
     upgradeActions.push(
       'Extend every Part 1 answer to 3 connected sentences (25–45 words): Direct Anchor -> Specific Reason -> Concrete Personal Micro-Example.'

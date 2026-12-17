@@ -137,7 +137,7 @@
           "rubricFocusNotes": {
             "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
             "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
-            "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent.",
+            "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent and avoiding stative progressives ('I am agreeing' -> 'I agree') or durational 'since ten years' ('for ten years').",
             "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
           }
         },
@@ -154,11 +154,11 @@
                 "Natural conversational length (~25–45 words) without needing examiner follow-up prodding"
               ],
               "options": [
-                "A concise 4-word factual answer so you avoid making grammar slips",
-                "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
-                "A 2-minute formal monologue opening with 'Firstly' and ending with 'In conclusion'"
+                "3-sentence arc: Direct Anchor, Reason/Contrast, and Personal Micro-Example",
+                "A clipped 4-word answer to avoid grammar slips",
+                "A 2-minute formal speech with \"Firstly\" and \"Finally\""
               ],
-              "answer": "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+              "answer": "3-sentence arc: Direct Anchor, Reason/Contrast, and Personal Micro-Example",
               "explanation": "A natural 3-sentence expansion demonstrates effortless fluency and coherence without sounding clipped or turning Part 1 into a stiff monologue."
             },
             {
@@ -169,11 +169,11 @@
                 "Natural everyday collocations fit live conversation far better than forced idioms"
               ],
               "options": [
-                "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
-                "Because idioms are strictly forbidden in every part of the IELTS Speaking exam",
-                "Because those phrases are too short to meet the minimum speaking word limit"
+                "Idiomatic phrases are strictly banned across every stage of IELTS Speaking",
+                "Examiners spot them as rehearsed clichés that sound unnatural in Part 1",
+                "Short everyday idioms fail to satisfy a strict Part 1 minimum word count"
               ],
-              "answer": "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+              "answer": "Examiners spot them as rehearsed clichés that sound unnatural in Part 1",
               "explanation": "Examiners reward authentic, context-appropriate collocations and natural idiomatic expressions—never rehearsed textbook templates."
             },
             {
@@ -184,18 +184,18 @@
                 "Chunking into natural thought groups, stress timing, and clear intonation—not imitating a foreign accent"
               ],
               "options": [
-                "It counts for 10% and requires adopting a specific British or American accent",
-                "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
-                "It is only evaluated during Part 2 Cue Card monologues"
+                "10% weight — requires imitating a British or American accent",
+                "Evaluated strictly during the Part 2 Cue Card monologue",
+                "25% weight — rewards thought-group chunking, stress, and clear intelligibility"
               ],
-              "answer": "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+              "answer": "25% weight — rewards thought-group chunking, stress, and clear intelligibility",
               "explanation": "All four IELTS Speaking criteria (FC, LR, GRA, P) carry equal 25% weight across the entire interview, and clear rhythm/chunking matters far more than regional accent."
             }
           ],
           "errorGenomeTags": [
-            "speaking_part1_clipped_reply",
-            "speaking_memorized_cliche_ceiling",
-            "speaking_thought_group_chunking"
+            "eg_syllable_prosody_hesitation",
+            "eg_memorized_cliche_register",
+            "eg_pacing_weight_misallocation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -348,11 +348,11 @@
                 "Plan Past Context -> Turning Point -> Present Impact -> Future Reflection"
               ],
               "options": [
-                "Write full introductory sentences word for word so you can read them aloud accurately",
-                "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
-                "Ignore the notepad and try to memorize ten advanced idioms before speaking"
+                "Jot 2–3 keywords in four temporal quadrants (Past, Turning Point, Present, Future)",
+                "Draft complete full-sentence opening paragraphs so you can read them aloud verbatim",
+                "Leave the notepad blank and spend the minute memorizing ten rare idioms silently"
               ],
-              "answer": "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+              "answer": "Jot 2–3 keywords in four temporal quadrants (Past, Turning Point, Present, Future)",
               "explanation": "Keyword triggers keep eye contact natural, prevent mechanical reading, and guarantee enough narrative material to fill a full 120 seconds."
             },
             {
@@ -363,11 +363,11 @@
                 "Avoids staying locked in repetitive simple-past clauses"
               ],
               "options": [
-                "Because the examiner awards bonus points whenever a candidate mentions the future tense twice",
-                "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
-                "Because IELTS Part 2 requires candidates to speak only in the present tense"
+                "Examiners award automatic bonus marks whenever a speaker repeats future-tense modals twice",
+                "Each phase naturally elicits varied verb tenses and conditionals without forcing grammar",
+                "Official Part 2 Cue Card rules require narrating every bullet strictly in present simple"
               ],
-              "answer": "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+              "answer": "Each phase naturally elicits varied verb tenses and conditionals without forcing grammar",
               "explanation": "Authentic multi-tense shifting proves grammatical flexibility far better than memorizing isolated complex structures."
             },
             {
@@ -378,18 +378,18 @@
                 "Examiner may prompt for more or record limited length of turn"
               ],
               "options": [
-                "Nothing—finishing early is rewarded as conciseness",
-                "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
-                "The examiner automatically skips Part 3 to save time"
+                "Earns higher Fluency credit because finishing early demonstrates concise time efficiency",
+                "Prompts the examiner to skip Part 3 discussion questions to save interview minutes",
+                "Signals inability to sustain extended speech and caps FC near Band 5.5–6.0"
               ],
-              "answer": "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+              "answer": "Signals inability to sustain extended speech and caps FC near Band 5.5–6.0",
               "explanation": "Part 2 specifically tests whether you can sustain coherent, extended speech for close to 2 minutes without stalling."
             }
           ],
           "errorGenomeTags": [
-            "speaking_part2_under_run_stall",
-            "speaking_part2_over_scripted_notes",
-            "speaking_single_tense_narration"
+            "eg_memorized_cliche_register",
+            "eg_aspect_article_clause_monotony",
+            "eg_syllable_prosody_hesitation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -548,11 +548,11 @@
                 "Avoid apologizing or pausing silently to search for the missing word"
               ],
               "options": [
-                "Pause silently for five seconds until the exact word comes back",
-                "Apologize to the examiner and switch to a simpler unrelated point",
-                "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted"
+                "Paraphrase smoothly by function/appearance ('a shaded stone archway') without stalling",
+                "Pause silently for five seconds until the noun returns",
+                "Apologize to the examiner and abandon the topic"
               ],
-              "answer": "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted",
+              "answer": "Paraphrase smoothly by function/appearance ('a shaded stone archway') without stalling",
               "explanation": "Examiners explicitly credit skillful paraphrase under Lexical Resource and unbroken rhythm under Fluency & Coherence."
             },
             {
@@ -578,18 +578,18 @@
                 "Language-search hesitation signals lower Fluency & Coherence"
               ],
               "options": [
-                "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
-                "Because any pause longer than half a second automatically caps a candidate at Band 6.0",
-                "Because examiners only count pauses during Part 1"
+                "Any pause over half a second automatically caps FC at 6.0",
+                "Examiners log hesitation counts strictly during Part 1 warm-ups",
+                "Clause-boundary thinking pauses stay natural, whereas mid-clause grammar/word stalls lower FC"
               ],
-              "answer": "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+              "answer": "Clause-boundary thinking pauses stay natural, whereas mid-clause grammar/word stalls lower FC",
               "explanation": "Calm, rhythmic phrasing with brief idea pauses at thought-group boundaries sounds poised and fluent."
             }
           ],
           "errorGenomeTags": [
-            "speaking_generic_intensifier_overuse",
-            "speaking_language_search_dead_air",
-            "speaking_circumlocution_gap"
+            "eg_syllable_prosody_hesitation",
+            "eg_memorized_cliche_register",
+            "eg_pacing_weight_misallocation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -753,11 +753,11 @@
                 "Explain broader cause-effect mechanisms rather than personal daily habits"
               ],
               "options": [
-                "Keep sharing longer personal stories about friends and relatives to sound friendly",
-                "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
-                "Deliver memorized 3-minute speeches without responding to the examiner's follow-up questions"
+                "Shift from personal anecdotes to societal analysis with causal mechanisms",
+                "Share longer family stories to keep Part 3 informal",
+                "Deliver rehearsed speeches ignoring examiner follow-up probes"
               ],
-              "answer": "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+              "answer": "Shift from personal anecdotes to societal analysis with causal mechanisms",
               "explanation": "Part 3 specifically assesses abstract analytical speech across societal topics rather than personal narrative."
             },
             {
@@ -768,11 +768,11 @@
                 "Naturally opens space for concessive grammar ('While...', 'Whereas...')"
               ],
               "options": [
-                "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
-                "It allows you to avoid answering the examiner's question altogether",
-                "It reduces the answer down to a single short sentence"
+                "Lets you avoid taking any clear analytical position",
+                "Replaces sweeping absolutes with realistic nuance and natural concessive grammar",
+                "Shortens your Part 3 response to one sentence"
               ],
-              "answer": "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+              "answer": "Replaces sweeping absolutes with realistic nuance and natural concessive grammar",
               "explanation": "Nuanced distinction shows mature analytical reasoning and effortlessly unlocks Band 7.5+ grammatical and lexical precision."
             },
             {
@@ -783,18 +783,18 @@
                 "Uses hedged academic-conversational phrasing"
               ],
               "options": [
-                "Community programs are good because crime is very bad for every country.",
-                "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
-                "My cousin worked in a shop once and he told me training is nice."
+                "Community programs are good because crime hurts every country.",
+                "My cousin worked in a shop and liked training.",
+                "Pairing accountability with trade training builds employable skills, curbing repeat offending."
               ],
-              "answer": "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+              "answer": "Pairing accountability with trade training builds employable skills, curbing repeat offending.",
               "explanation": "It traces the exact intermediate mechanism (accredited training -> employable skills -> reduced repeat offending) with calm, hedged phrasing."
             }
           ],
           "errorGenomeTags": [
-            "speaking_part3_personal_anecdote_trap",
-            "speaking_part3_unhedged_absolute",
-            "speaking_missing_causal_mechanism"
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach",
+            "eg_mechanical_linker_reference"
           ],
           "spacedIntervalsDays": [
             1,
@@ -958,11 +958,11 @@
                 "Pushback is a Band 7.5–8.5 calibration probe, not a sign your opinion is wrong"
               ],
               "options": [
-                "Because the examiner personally disagrees with your viewpoint and wants you to change sides",
-                "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
-                "Because you exceeded the allowed word limit in Part 2"
+                "To test poised, spontaneous, nuanced reasoning under challenge (Band 7.5–8.5)",
+                "Because the examiner personally disagrees and wants you to switch",
+                "Because your Part 2 Cue Card talk ran too long"
               ],
-              "answer": "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+              "answer": "To test poised, spontaneous, nuanced reasoning under challenge (Band 7.5–8.5)",
               "explanation": "IELTS grades language control, never political or personal opinions—pushback probes let strong speakers prove authentic conversational agility."
             },
             {
@@ -973,11 +973,11 @@
                 "Pivot smoothly with contrast ('yet', 'still', 'however') and explain your deeper mechanism"
               ],
               "options": [
-                "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
-                "Ignore the examiner's point and repeat your original sentence louder",
-                "Immediately abandon your opinion and say 'Yes, you are right' with no further explanation"
+                "Ignore the examiner’s challenge completely and repeat your previous sentence slightly louder",
+                "Concede the grain of truth ('Admittedly...'), then pivot ('yet...') to the deeper condition",
+                "Abandon your stance immediately and say 'Yes, you are right' without adding reasoning"
               ],
-              "answer": "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+              "answer": "Concede the grain of truth ('Admittedly...'), then pivot ('yet...') to the deeper condition",
               "explanation": "Concede-and-Pivot demonstrates listening comprehension, lexical nuance, and complex concessive grammar in a single move."
             },
             {
@@ -988,18 +988,18 @@
                 "Avoids absolute 'will completely' certainty"
               ],
               "options": [
-                "In ten years, traditional journalism will 100 percent vanish forever.",
-                "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
-                "Future news is very uncertain and nobody can say anything about it."
+                "Within ten years, traditional printed journalism will 100 percent vanish forever across every nation.",
+                "Future news media is extremely uncertain and nobody alive can predict anything meaningful about it.",
+                "Print circulation is likely to shrink further, though independent outlets could thrive with verification."
               ],
-              "answer": "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+              "answer": "Print circulation is likely to shrink further, though independent outlets could thrive with verification.",
               "explanation": "Graded probability ('is likely to', 'could still') combined with a conditional clause ('provided they build...') reflects mature Band 8.0 control."
             }
           ],
           "errorGenomeTags": [
-            "speaking_pushback_collapse",
-            "speaking_stock_filler_repetition",
-            "speaking_unhedged_future_will"
+            "eg_macro_overview_prompt_omission",
+            "eg_contrastive_valency_conjunction",
+            "eg_qualifier_scope_overreach"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1187,11 +1187,11 @@
                 "Scores depend on chunking, stress timing, intonation, and effortless intelligibility"
               ],
               "options": [
-                "Candidates must imitate a standardized British or North American accent to score above Band 7.0",
-                "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
-                "Speaking as fast as possible automatically earns a higher Pronunciation band"
+                "Natural accents are welcome; Band 7.5+ rewards chunking, stress, and intelligibility",
+                "Candidates must imitate a standardized British or North American accent to clear Band 7.0",
+                "Speaking at maximum speed without pausing automatically earns Band 8.0 Pronunciation"
               ],
-              "answer": "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+              "answer": "Natural accents are welcome; Band 7.5+ rewards chunking, stress, and intelligibility",
               "explanation": "IELTS Pronunciation evaluates intelligibility and prosodic features—chunking, stress, and intonation—never accent imitation."
             },
             {
@@ -1202,11 +1202,11 @@
                 "Part 2: 120s temporal narrative spine; Part 3: societal Zoom-Out + Concede-and-Pivot"
               ],
               "options": [
-                "Keep the exact same 4-word answer style across all three parts for consistency",
-                "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
-                "Use formal academic essays in Part 1 and short personal jokes in Part 3"
+                "Maintain the exact same brief 4-word answer length across all three sections for consistency",
+                "Part 1: 3-sentence personal arc -> Part 2: 120s temporal story -> Part 3: societal analysis",
+                "Speak in formal essay paragraphs during Part 1 and switch to casual jokes in Part 3"
               ],
-              "answer": "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+              "answer": "Part 1: 3-sentence personal arc -> Part 2: 120s temporal story -> Part 3: societal analysis",
               "explanation": "Each of the three Speaking parts tests a distinct real-world discourse mode, and adapting smoothly across them unlocks top bands."
             },
             {
@@ -1217,18 +1217,18 @@
                 "Helps the examiner track nuanced analytical distinctions instantly"
               ],
               "options": [
-                "Shouting every syllable in a sentence at the exact same volume",
-                "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
-                "Pausing after every single word to avoid pronunciation slips"
+                "Pronouncing every single syllable in a sentence at identical loudness and even duration",
+                "Inserting a full silent pause after every word to prevent minor consonant slips",
+                "Stressing contrasting meaning words ('SHORT-term' vs. 'LONG-term') while keeping glue words light"
               ],
-              "answer": "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+              "answer": "Stressing contrasting meaning words ('SHORT-term' vs. 'LONG-term') while keeping glue words light",
               "explanation": "Contrastive nuclear stress makes complex arguments immediately transparent and natural to listen to."
             }
           ],
           "errorGenomeTags": [
-            "speaking_flat_syllable_monotone",
-            "speaking_part3_stamina_drop",
-            "speaking_missing_nuclear_stress"
+            "eg_syllable_prosody_hesitation",
+            "eg_pacing_weight_misallocation",
+            "eg_memorized_cliche_register"
           ],
           "spacedIntervalsDays": [
             1,

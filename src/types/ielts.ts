@@ -137,6 +137,20 @@ export type IeltsTask1VisualKind =
   | 'process'
   | 'map';
 
+export type IeltsErrorGenomeFamilyId =
+  | 'eg_qualifier_scope_overreach'
+  | 'eg_absence_vs_contradiction'
+  | 'eg_pre_correction_pivot_bait'
+  | 'eg_spatial_map_process_drift'
+  | 'eg_word_cap_orthography'
+  | 'eg_macro_overview_prompt_omission'
+  | 'eg_mechanical_linker_reference'
+  | 'eg_memorized_cliche_register'
+  | 'eg_contrastive_valency_conjunction'
+  | 'eg_aspect_article_clause_monotony'
+  | 'eg_syllable_prosody_hesitation'
+  | 'eg_pacing_weight_misallocation';
+
 export interface IeltsAdvisoryPrerequisiteConfig {
   recommendedCoreUnitCount: 24;
   hardLocked: false;
@@ -376,6 +390,7 @@ export interface IeltsListeningQuestion {
   acceptedAnswers: string[];
   distractorTrapNote: string;
   highMortalitySpellingWord?: string;
+  evidenceTurnIndex?: number;
 }
 
 export interface IeltsSpeakingCueCard {

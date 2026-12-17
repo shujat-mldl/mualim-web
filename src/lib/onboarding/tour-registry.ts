@@ -2047,10 +2047,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-lesson-recall',
         eyebrow: 'Stage 5 · Closed-Book Sprint',
         title: 'Prove Retention Under the Clock & Earn +40 Fluency XP',
-        body: 'Start the timed closed-book retrieval sprint to verify you can recall exam rules without notes and unlock your +40 Fluency XP lesson milestone.',
+        body: 'Start the timed closed-book retrieval sprint to verify you can recall exam rules without notes, route missed rules into the 12-Family Error-Genome Vault, and unlock your +40 Fluency XP milestone.',
         highlights: [
           '67%+ Retention Pass: verifies durable recall while Stages 1–4 notes stay locked',
-          'Error-Genome Spaced Vault: queues any missed rule for 1d, 3d, 7d, and 14d spaced review',
+          '12-Family Error-Genome Vault: clusters missed rules into canonical cross-paper families for 1d, 3d, 7d, and 14d spaced review',
         ],
         urduBody:
           'اسٹیج 5 میں وقت کی پابندی کے ساتھ بغیر نوٹس کے جوابات دے کر اپنی یادداشت ثابت کریں اور تمام 5 مراحل مکمل ہونے پر +40 XP حاصل کریں۔',
@@ -2087,15 +2087,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-sim-navigation',
         eyebrow: 'Paper & Queue Tabs',
         title: 'Switch Smoothly Across Exam Papers or Recall Queues',
-        body: 'Jump between Listening, Reading, Writing Task 1, Writing Task 2 (double weighted), and Speaking—or toggle between Due Now, Active Queue, and the 12-Item Diagnostic Vault.',
+        body: 'Jump between Listening, Reading, Writing Task 1, Writing Task 2 (double weighted), and Speaking—or toggle Due Now, Active Queue, the 12-Item Diagnostic Vault, and 12-Family Error-Genome filter pills.',
         highlights: [
           'Live Progress Badges: see exact answered counts and net word gauges on every paper tab',
-          'Zero-Friction Switching: review all included papers before locking in your final band report',
+          '12-Family Error-Genome Filter Pills: isolate recurring cross-paper weakness families and launch Spiral Bridge repairs',
         ],
         urduBody:
           'اس بار کے ذریعے لسنگ، ریڈنگ، رائٹنگ اور اسپیکنگ کے پرچوں یا اسپیسڈ ریکال کے مختلف حصوں کے درمیان آسانی سے منتقل ہو سکتے ہیں۔',
         tryItHint:
-          'Click across the paper or queue tabs above to inspect every section included in this simulation.',
+          'Click across the paper, queue, or family filter controls above to inspect every section included in this simulation.',
         targetSelector: '[data-tour="ielts-sim-papers"]',
         fallbackSelector: '.ielts-mock-paper-bar',
       },
@@ -2119,10 +2119,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-sim-trf',
         eyebrow: 'Official 9-Band Scorecard',
         title: 'Generate Your Test Report Form & 1-Click Spiral Bridges',
-        body: 'Submit to compute your official 9-band Test Report Form with transparent 2:1 Writing weighting and .25/.75 rounding, or promote verified recall items up the 1d → 3d → 7d → 14d ladder.',
+        body: 'Submit to compute your official 9-band Test Report Form with transparent 2:1 Writing weighting and .25/.75 rounding, or promote verified 12-Family Error-Genome Vault items up the 1d → 3d → 7d → 14d ladder.',
         highlights: [
           'Transparent Band Math: inspect exact paper bands, raw averages, and weakest-paper examiner diagnostics',
-          'Targeted Repair Links: jump straight into matched Core Units 1–24 lessons for any skill gap',
+          'Targeted Family & Spiral Repair Links: spot recurring Error-Genome clusters and jump straight into matched Core Units 1–24 lessons',
         ],
         urduBody:
           'جمع کرانے پر آپ کا مکمل 9-بینڈ اسکور کارڈ، کمزور ترین پرچے کی تشخیص اور بنیادی اصلاحی لنکس فوری سامنے آ جاتے ہیں۔',

@@ -25,6 +25,7 @@ import {
 import {
   clampRecallIntervalIndex,
   computeNextRecallSchedule,
+  normalizeIeltsErrorGenomeFamily,
 } from '@/lib/ielts/recall-scheduler';
 import {
   buildDeterministicIeltsSpeakingEvaluation,
@@ -1560,7 +1561,20 @@ export async function submitIeltsRecallSprintAction(
   }
 
   const scheduledRecallTags =
-    missedItemIds.length > 0 ? recall.errorGenomeTags : [];
+    missedItemIds.length > 0
+      ? Array.from(
+          new Set(
+            missedItemIds.map((itemKey) => {
+              const idx = items.findIndex((entry) => entry.id === itemKey);
+              const rawTag =
+                recall.errorGenomeTags[Math.max(0, idx)] ??
+                recall.errorGenomeTags[0] ??
+                'eg_pacing_weight_misallocation';
+              return normalizeIeltsErrorGenomeFamily(rawTag);
+            })
+          )
+        )
+      : [];
 
   if (auth.mode === 'dev_preview') {
     const store = getDevPreviewIeltsStore();
@@ -1589,13 +1603,17 @@ export async function submitIeltsRecallSprintAction(
     };
     if (missedItemIds.length > 0) {
       const immediateDueAt = new Date(Date.now() - 1000).toISOString();
-      const defaultTag = recall.errorGenomeTags[0] ?? 'ielts_recall_review';
-      missedItemIds.forEach((itemKey, idx) => {
+      const defaultTag =
+        recall.errorGenomeTags[0] ?? 'eg_pacing_weight_misallocation';
+      missedItemIds.forEach((itemKey) => {
+        const itemIdx = items.findIndex((entry) => entry.id === itemKey);
         const compositeKey = `${lessonId}::${itemKey}`;
         store.recallItemsByKey[compositeKey] = {
           lessonId,
           itemKey,
-          errorGenomeTag: recall.errorGenomeTags[idx] ?? defaultTag,
+          errorGenomeTag: normalizeIeltsErrorGenomeFamily(
+            recall.errorGenomeTags[Math.max(0, itemIdx)] ?? defaultTag
+          ),
           intervalIndex: 0,
           intervalDays: 1,
           nextDueAt: immediateDueAt,
@@ -1684,18 +1702,24 @@ export async function submitIeltsRecallSprintAction(
   // Upsert any missed retrieval items into ielts_recall_items (Day 1 interval)
   if (missedItemIds.length > 0) {
     const nextDueAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-    const defaultTag = recall.errorGenomeTags[0] ?? 'ielts_recall_review';
-    const recallRows = missedItemIds.map((itemKey, idx) => ({
-      user_id: user.id,
-      lesson_id: lessonId,
-      item_key: itemKey,
-      error_genome_tag: recall.errorGenomeTags[idx] ?? defaultTag,
-      interval_index: 0,
-      interval_days: 1,
-      next_due_at: nextDueAt,
-      last_reviewed_at: new Date().toISOString(),
-      mastered: false,
-    }));
+    const defaultTag =
+      recall.errorGenomeTags[0] ?? 'eg_pacing_weight_misallocation';
+    const recallRows = missedItemIds.map((itemKey) => {
+      const itemIdx = items.findIndex((entry) => entry.id === itemKey);
+      return {
+        user_id: user.id,
+        lesson_id: lessonId,
+        item_key: itemKey,
+        error_genome_tag: normalizeIeltsErrorGenomeFamily(
+          recall.errorGenomeTags[Math.max(0, itemIdx)] ?? defaultTag
+        ),
+        interval_index: 0,
+        interval_days: 1,
+        next_due_at: nextDueAt,
+        last_reviewed_at: new Date().toISOString(),
+        mastered: false,
+      };
+    });
     await supabase
       .from('ielts_recall_items')
       .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
@@ -1864,10 +1888,11 @@ export async function reviewIeltsSpacedRecallBatchAction(
       wasCorrect: isCorrect,
       nowMs,
     });
-    const errorGenomeTag =
+    const errorGenomeTag = normalizeIeltsErrorGenomeFamily(
       lesson.content.recall.errorGenomeTags[Math.max(0, itemIdx)] ??
-      lesson.content.recall.errorGenomeTags[0] ??
-      'ielts_recall_review';
+        lesson.content.recall.errorGenomeTags[0] ??
+        'eg_pacing_weight_misallocation'
+    );
 
     outcomes.push({
       lessonId: lesson.id,

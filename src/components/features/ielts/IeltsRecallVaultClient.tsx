@@ -26,7 +26,9 @@ import {
   type ReviewIeltsSpacedRecallBatchResult,
 } from '@/lib/ielts/actions';
 import {
+  formatIeltsErrorGenomeFamilyLabel,
   partitionIeltsRecallQueue,
+  permuteRecallOptionsDeterministic,
   SPACED_RECALL_INTERVALS_DAYS,
 } from '@/lib/ielts/recall-scheduler';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
@@ -48,10 +50,6 @@ function formatClock(totalSeconds: number): string {
   const mins = Math.floor(safe / 60);
   const secs = safe % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-}
-
-function formatErrorTagLabel(tag: string): string {
-  return tag.replace(/_/g, ' ');
 }
 
 export function IeltsRecallVaultClient({
@@ -81,6 +79,9 @@ export function IeltsRecallVaultClient({
     return 'diagnostic';
   });
 
+  const [selectedFamilyFilter, setSelectedFamilyFilter] =
+    useState<string>('ALL');
+  const [retryCycle, setRetryCycle] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<
     Record<string, string>
   >({});
@@ -93,6 +94,8 @@ export function IeltsRecallVaultClient({
   useEffect(() => {
     const unsub = subscribeLabSignOut(() => {
       stopSpeechPlayback();
+      setSelectedFamilyFilter('ALL');
+      setRetryCycle(0);
       setSelectedAnswers({});
       setBatchResult(null);
       setIsClockRunning(false);
@@ -120,7 +123,7 @@ export function IeltsRecallVaultClient({
     };
   }, [isClockRunning]);
 
-  const activeDeck = useMemo<IeltsRecallVaultCardItem[]>(() => {
+  const baseDeck = useMemo<IeltsRecallVaultCardItem[]>(() => {
     if (deckMode === 'due_now') {
       return partitioned.dueNow;
     }
@@ -129,6 +132,56 @@ export function IeltsRecallVaultClient({
     }
     return diagnosticItems;
   }, [deckMode, diagnosticItems, partitioned.dueNow, partitioned.upcoming]);
+
+  const modeFamilyEntries = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const card of baseDeck) {
+      counts.set(card.errorGenomeTag, (counts.get(card.errorGenomeTag) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).sort(
+      (a, b) =>
+        b[1] - a[1] ||
+        formatIeltsErrorGenomeFamilyLabel(a[0]).localeCompare(
+          formatIeltsErrorGenomeFamilyLabel(b[0])
+        )
+    );
+  }, [baseDeck]);
+
+  const activeDeck = useMemo<IeltsRecallVaultCardItem[]>(() => {
+    if (selectedFamilyFilter === 'ALL') {
+      return baseDeck;
+    }
+    const filtered = baseDeck.filter(
+      (card) => card.errorGenomeTag === selectedFamilyFilter
+    );
+    return filtered.length > 0 ? filtered : baseDeck;
+  }, [baseDeck, selectedFamilyFilter]);
+
+  const recurringDay1Patterns = useMemo(() => {
+    const byFamily = new Map<
+      string,
+      { count: number; bridges: Map<string, IeltsSpiralBridgeRef> }
+    >();
+    for (const item of vaultItems) {
+      if (item.mastered || item.intervalIndex !== 0) continue;
+      const entry = byFamily.get(item.errorGenomeTag) ?? {
+        count: 0,
+        bridges: new Map<string, IeltsSpiralBridgeRef>(),
+      };
+      entry.count += 1;
+      for (const b of item.spiralBridges) {
+        entry.bridges.set(b.coreLessonId, b);
+      }
+      byFamily.set(item.errorGenomeTag, entry);
+    }
+    return Array.from(byFamily.entries())
+      .filter(([, info]) => info.count >= 2)
+      .map(([familyId, info]) => ({
+        familyId,
+        count: info.count,
+        bridges: Array.from(info.bridges.values()),
+      }));
+  }, [vaultItems]);
 
   const answeredCount = useMemo(
     () =>
@@ -164,6 +217,7 @@ export function IeltsRecallVaultClient({
   const handleSwitchMode = (nextMode: VaultDeckMode) => {
     stopSpeechPlayback();
     setDeckMode(nextMode);
+    setSelectedFamilyFilter('ALL');
     setSelectedAnswers({});
     setBatchResult(null);
     setIsClockRunning(false);
@@ -263,6 +317,7 @@ export function IeltsRecallVaultClient({
 
   const handleResetBatch = () => {
     stopSpeechPlayback();
+    setRetryCycle((prev) => prev + 1);
     setSelectedAnswers({});
     setBatchResult(null);
     setSecondsLeft(deckMode === 'diagnostic' ? 300 : 180);
@@ -282,7 +337,7 @@ export function IeltsRecallVaultClient({
   }, [batchResult]);
 
   return (
-    <div className="ielts-shell">
+    <div className="ielts-shell" style={{ gap: '12px' }}>
       {/* Top Bar & Vault Header */}
       <div className="ielts-lesson-top-bar">
         <Link href="/ielts" className="btn btn-secondary btn-sm">
@@ -305,6 +360,7 @@ export function IeltsRecallVaultClient({
       <section
         className="mualim-card ielts-vault-header"
         data-tour="ielts-sim-header"
+        style={{ padding: '14px 18px', gap: '10px' }}
       >
         <div className="ielts-vault-header-top">
           <div>
@@ -365,6 +421,7 @@ export function IeltsRecallVaultClient({
         className="mualim-card ielts-vault-controls"
         data-tour="ielts-sim-papers"
         aria-label="Spaced Recall Queue Selector"
+        style={{ padding: '10px 14px', gap: '6px' }}
       >
         <div className="ielts-vault-mode-tabs" role="tablist">
           <button
@@ -372,6 +429,7 @@ export function IeltsRecallVaultClient({
             role="tab"
             aria-selected={deckMode === 'due_now'}
             className={`ielts-dossier-tab-btn ${deckMode === 'due_now' ? 'active' : ''}`}
+            style={{ padding: '5px 12px', fontSize: '0.82rem' }}
             onClick={() => handleSwitchMode('due_now')}
           >
             Due Now ({partitioned.dueNow.length})
@@ -381,6 +439,7 @@ export function IeltsRecallVaultClient({
             role="tab"
             aria-selected={deckMode === 'all_active'}
             className={`ielts-dossier-tab-btn ${deckMode === 'all_active' ? 'active' : ''}`}
+            style={{ padding: '5px 12px', fontSize: '0.82rem' }}
             onClick={() => handleSwitchMode('all_active')}
           >
             Practice All Active Queue Early (
@@ -391,21 +450,60 @@ export function IeltsRecallVaultClient({
             role="tab"
             aria-selected={deckMode === 'diagnostic'}
             className={`ielts-dossier-tab-btn ${deckMode === 'diagnostic' ? 'active' : ''}`}
+            style={{ padding: '5px 12px', fontSize: '0.82rem' }}
             onClick={() => handleSwitchMode('diagnostic')}
           >
             12-Item Cross-Paper Diagnostic Vault ({diagnosticItems.length})
           </button>
         </div>
 
-        {errorTagEntries.length > 0 ? (
-          <div className="ielts-vault-tag-row">
-            <span className="ielts-spiral-label">Active Error-Genome Tags:</span>
-            <div className="ielts-criteria-row">
-              {errorTagEntries.map(([tag, count]) => (
-                <span key={tag} className="badge badge-amber mono">
-                  {formatErrorTagLabel(tag)} ({count})
-                </span>
-              ))}
+        {modeFamilyEntries.length >= 2 || errorTagEntries.length > 0 ? (
+          <div className="ielts-vault-tag-row" style={{ gap: '4px' }}>
+            <div
+              className="ielts-criteria-row"
+              role="group"
+              aria-label="Filter recall cards by Error-Genome family"
+              style={{ gap: '4px', flexWrap: 'wrap' }}
+            >
+              <button
+                type="button"
+                aria-pressed={selectedFamilyFilter === 'ALL'}
+                className={`ielts-dossier-tab-btn ${selectedFamilyFilter === 'ALL' ? 'active' : ''}`}
+                style={{
+                  padding: '2px 8px',
+                  fontSize: '0.7rem',
+                  lineHeight: 1.2,
+                }}
+                onClick={() => setSelectedFamilyFilter('ALL')}
+              >
+                All Families ({baseDeck.length})
+              </button>
+              {(modeFamilyEntries.length > 0
+                ? modeFamilyEntries
+                : errorTagEntries
+              ).map(([tag, count]) => {
+                const isSelected = selectedFamilyFilter === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={isSelected}
+                    className={`ielts-dossier-tab-btn ${isSelected ? 'active' : ''}`}
+                    style={{
+                      padding: '2px 8px',
+                      fontSize: '0.7rem',
+                      lineHeight: 1.2,
+                    }}
+                    onClick={() =>
+                      setSelectedFamilyFilter((prev) =>
+                        prev === tag ? 'ALL' : tag
+                      )
+                    }
+                  >
+                    {formatIeltsErrorGenomeFamilyLabel(tag)} ({count})
+                  </button>
+                );
+              })}
             </div>
           </div>
         ) : (
@@ -415,6 +513,34 @@ export function IeltsRecallVaultClient({
             Cross-Paper Diagnostic Vault anytime to seed and verify every paper.
           </p>
         )}
+
+        {recurringDay1Patterns.length > 0 ? (
+          <div className="ielts-spiral-bridges-wrap">
+            <span className="ielts-spiral-label">
+              Recurring Error-Genome Pattern Detected (2+ Active Day-1 Items —
+              Repair Root Foundation):
+            </span>
+            <div className="ielts-spiral-chips">
+              {recurringDay1Patterns.flatMap((pattern) =>
+                pattern.bridges.slice(0, 2).map((bridge) => (
+                  <Link
+                    key={`${pattern.familyId}::${bridge.coreLessonId}`}
+                    href={`/lessons/${bridge.coreLessonId}`}
+                    className="ielts-spiral-chip"
+                    title={`${formatIeltsErrorGenomeFamilyLabel(pattern.familyId)} (${pattern.count} active): ${bridge.prerequisiteSkillLabel}`}
+                  >
+                    <Layers size={12} aria-hidden="true" />
+                    <span>
+                      {formatIeltsErrorGenomeFamilyLabel(pattern.familyId)} ·{' '}
+                      {resolveBridgeLabel(bridge)}
+                    </span>
+                    <ArrowRight size={12} aria-hidden="true" />
+                  </Link>
+                ))
+              )}
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {/* Closed-Book Recall Workspace */}
@@ -422,6 +548,7 @@ export function IeltsRecallVaultClient({
         className="mualim-card ielts-vault-workspace"
         data-tour="ielts-sim-workspace"
         aria-label="Closed-Book Spaced Recall Cards"
+        style={{ padding: '12px 16px', gap: '10px' }}
       >
         <div className="ielts-vault-workspace-head">
           <div>
@@ -464,6 +591,10 @@ export function IeltsRecallVaultClient({
               const compositeKey = `${card.lessonId}::${card.itemKey}`;
               const chosen = selectedAnswers[compositeKey] ?? '';
               const outcome = outcomesByCompositeKey[compositeKey];
+              const displayOptions = permuteRecallOptionsDeterministic(
+                card.options,
+                `${card.lessonId}::${card.itemKey}::${card.intervalIndex}::${retryCycle}`
+              );
 
               return (
                 <article
@@ -485,7 +616,7 @@ export function IeltsRecallVaultClient({
                         Day {card.intervalDays} Rung
                       </span>
                       <span className="badge badge-amber mono">
-                        {formatErrorTagLabel(card.errorGenomeTag)}
+                        {formatIeltsErrorGenomeFamilyLabel(card.errorGenomeTag)}
                       </span>
                     </div>
 
@@ -505,7 +636,7 @@ export function IeltsRecallVaultClient({
                   <h3 className="ielts-vault-card-prompt">{card.prompt}</h3>
 
                   <div className="ielts-vault-options">
-                    {card.options.map((opt) => {
+                    {displayOptions.map((opt) => {
                       const isSelected = chosen === opt;
                       const isCorrectOpt =
                         outcome &&

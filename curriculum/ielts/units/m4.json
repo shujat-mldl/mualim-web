@@ -165,11 +165,11 @@
                 "Net count drops to 242 words—below the 250-word minimum"
               ],
               "options": [
-                "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
-                "Copied prompt words count normally as long as they appear inside the introduction",
-                "Copied words only affect Pronunciation and Speaking, never Writing"
+                "Copied strings are discounted to 242 net words, triggering an under-length penalty",
+                "Copied strings count normally whenever placed inside the introduction",
+                "Verbatim repetition only lowers Speaking scores, never Writing counts"
               ],
-              "answer": "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+              "answer": "Copied strings are discounted to 242 net words, triggering an under-length penalty",
               "explanation": "Official IELTS examiners exclude copied rubric/prompt strings from your net word count, which can push borderline drafts under the 250-word floor."
             },
             {
@@ -180,11 +180,11 @@
                 "Preserve natural domain collocations rather than unnatural thesaurus swaps"
               ],
               "options": [
-                "Replacing every single noun with a rare dictionary synonym regardless of collocation",
-                "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
-                "Copying the prompt verbatim and adding 'In modern society' at the start"
+                "Swapping every noun for an obscure thesaurus word",
+                "Restructuring clause syntax and nominalizing concepts with natural collocations",
+                "Copying prompt text verbatim after \"In modern society\""
               ],
-              "answer": "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+              "answer": "Restructuring clause syntax and nominalizing concepts with natural collocations",
               "explanation": "Syntactic paraphrasing eliminates copied strings cleanly while protecting naturalness and lexical precision."
             },
             {
@@ -195,18 +195,18 @@
                 "Band 7.0+ requires a clear position throughout the response"
               ],
               "options": [
-                "Because it exceeds the two-sentence introduction limit",
-                "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
-                "Because personal pronouns are banned in IELTS Writing Task 2"
+                "It breaks an official examiner rule limiting Task 2 introductions strictly to one sentence",
+                "First-person pronouns such as \"I\" and \"my\" are banned inside IELTS Opinion essays",
+                "It hides your actual thesis stance instead of keeping your position clear throughout"
               ],
-              "answer": "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+              "answer": "It hides your actual thesis stance instead of keeping your position clear throughout",
               "explanation": "Band 7.0+ Task Response requires a clear position throughout the response, starting with an explicit thesis in the introduction."
             }
           ],
           "errorGenomeTags": [
-            "task2_copied_prompt_discount",
-            "task2_hollow_thesis_ceiling",
-            "task2_mechanical_linker_overuse"
+            "eg_word_cap_orthography",
+            "eg_memorized_cliche_register",
+            "eg_macro_overview_prompt_omission"
           ],
           "spacedIntervalsDays": [
             1,
@@ -322,7 +322,7 @@
           ],
           "microCheck": {
             "prompt": "Which thesis statement handles an Opinion prompt on rehabilitation vs. longer prison sentences at Band 8.0?",
-            "awkwardBand6Sentence": "In this essay I will examine both longer prison terms and job training, because prisons never work for anyone and every offender just needs a chance.",
+            "awkwardBand6Sentence": "In this essay I will discuss about both longer prison terms and job training programmes, because prisons never really work for any offender anywhere in society and every single person just deserves another free chance.",
             "naturalBand8Sentence": "While secure custody remains essential for dangerous repeat offenders, I largely agree that directing non-violent first-time lawbreakers into certified vocational training and restorative restitution reduces recidivism far more effectively than prolonged imprisonment.",
             "why": "Combines an explicit extent ('largely agree'), realistic scope qualification, and zero hollow announcements or sweeping generalizations."
           }
@@ -373,11 +373,11 @@
                 "Demonstrates nuanced Band 7.5+ critical judgment instead of sweeping over-generalization"
               ],
               "options": [
-                "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
-                "Because examiners deduct marks whenever a student chooses either agree or disagree",
-                "Because qualified sentences automatically count double toward the 250-word floor"
+                "It avoids easy counter-examples while keeping your stance clear and defensible",
+                "Examiners penalize essays that commit clearly to either agreeing or disagreeing",
+                "Qualified concessive clauses automatically count double toward the 250-word floor"
               ],
-              "answer": "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+              "answer": "It avoids easy counter-examples while keeping your stance clear and defensible",
               "explanation": "Nuanced extent qualification shows mature analytical control while keeping your stance completely consistent from start to finish."
             },
             {
@@ -388,11 +388,11 @@
                 "Never abandon or contradict your original stance"
               ],
               "options": [
-                "Spend the entire paragraph proving the opposite side so the essay stays neutral",
-                "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
-                "Copy the prompt verbatim into the middle of the paragraph"
+                "Devote all of Body 2 to proving the opposite side",
+                "Concede one plausible concern briefly, then pivot immediately to your rebuttal",
+                "Repeat the exact prompt wording midway through Body 2"
               ],
-              "answer": "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+              "answer": "Concede one plausible concern briefly, then pivot immediately to your rebuttal",
               "explanation": "Concession-plus-rebuttal strengthens persuasion without falling into self-contradiction."
             },
             {
@@ -403,18 +403,18 @@
                 "Matches causal strength to realistic evidence"
               ],
               "options": [
-                "Job training always fixes every single criminal forever without exception.",
-                "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
-                "Nobody in society ever benefits from prison rules."
+                "Compulsory job training programs always fix every single criminal completely forever without a single exception.",
+                "Nobody across modern society ever gains any meaningful safety benefit from custodial prison sentences.",
+                "Structured trade certification paired with probation tends to lower repeat offending among low-risk offenders."
               ],
-              "answer": "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+              "answer": "Structured trade certification paired with probation tends to lower repeat offending among low-risk offenders.",
               "explanation": "Calibrated hedging ('tends to reduce', 'among low-risk lawbreakers') reflects authentic academic rigor."
             }
           ],
           "errorGenomeTags": [
-            "task2_absolutist_overgeneralization",
-            "task2_mid_essay_stance_flip",
-            "task2_unrebutted_concession"
+            "eg_qualifier_scope_overreach",
+            "eg_macro_overview_prompt_omission",
+            "eg_aspect_article_clause_monotony"
           ],
           "spacedIntervalsDays": [
             1,
@@ -530,7 +530,7 @@
           ],
           "microCheck": {
             "prompt": "Why does attributing View A with 'Proponents of continuous monitoring argue...' instead of stating it as bare fact protect Band 8.0 Task Response?",
-            "awkwardBand6Sentence": "Continuous monitoring boosts office fairness and improves every employee's performance. However, autonomous grading is better because monitoring ruins trust.",
+            "awkwardBand6Sentence": "Firstly, continuous digital monitoring always boosts office fairness and improves every single employee performance metric immediately. However, on the other hand, autonomous grading is obviously much better because workplace monitoring completely destroys staff trust.",
             "naturalBand8Sentence": "Advocates of automated monitoring maintain that real-time metrics help managers detect workload bottlenecks fairly; nevertheless, conflating screen activity with analytical value often erodes staff trust.",
             "why": "Distancing attribution ('Advocates... maintain') prevents the essay from contradicting its own stance when transitioning into your endorsed opinion."
           }
@@ -581,11 +581,11 @@
                 "Never hidden until the final sentence"
               ],
               "options": [
-                "Only in the final sentence of the conclusion so the body stays surprising",
-                "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
-                "Omitted completely so the essay sounds unbiased"
+                "Stated in the intro, reinforced in body evaluation, and synthesized in the conclusion",
+                "Withheld strictly until the closing sentence of the conclusion so the body sounds neutral",
+                "Omitted throughout the entire essay so both opposing viewpoints receive identical endorsement"
               ],
-              "answer": "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+              "answer": "Stated in the intro, reinforced in body evaluation, and synthesized in the conclusion",
               "explanation": "Band 7.0+ Task Response explicitly demands a clear position throughout the entire essay."
             },
             {
@@ -596,11 +596,11 @@
                 "Then exposing its genuine practical boundary or limitation"
               ],
               "options": [
-                "Mocking the opposing side with exaggerated insults to prove your view quickly",
-                "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
-                "Giving 90% of the essay to the opposing view and only one sentence to your own"
+                "Dismissing the opposing view with exaggerated caricatures so your preferred side looks stronger",
+                "Presenting the opposing view’s strongest rationale in third-person before showing its limit",
+                "Devoting 90% of the essay to the opposing view and one line to your own stance"
               ],
-              "answer": "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+              "answer": "Presenting the opposing view’s strongest rationale in third-person before showing its limit",
               "explanation": "Fair steelmanning fulfills the 'discuss both views' mandate without weakening your own eventual verdict."
             },
             {
@@ -612,17 +612,17 @@
               ],
               "options": [
                 "'Software surveillance is the single best way to manage every modern worker.'",
-                "'Advocates of continuous digital monitoring present a practical operational rationale...'",
-                "'Everyone knows tracking is right and also wrong at the same time.'"
+                "'Everyone knows tracking is right and also wrong at the same time.'",
+                "'Advocates of continuous digital monitoring present a practical operational rationale...'"
               ],
               "answer": "'Advocates of continuous digital monitoring present a practical operational rationale...'",
               "explanation": "Clear attribution signals that the claim belongs to proponents of View A, preventing contradiction when you champion View B."
             }
           ],
           "errorGenomeTags": [
-            "task2_delayed_opinion_conclusion",
-            "task2_strawman_opposing_view",
-            "task2_unattributed_voice_clash"
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach",
+            "eg_absence_vs_contradiction"
           ],
           "spacedIntervalsDays": [
             1,
@@ -789,11 +789,11 @@
                 "Two deep causes allow clear 1-to-1 alignment with two specific solutions"
               ],
               "options": [
-                "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
-                "Because IELTS prohibits mentioning more than two nouns in any body paragraph",
-                "Because five causes would automatically violate the 250-word ceiling"
+                "Two deep causes permit multi-step mechanisms and 1-to-1 pairing with remedies",
+                "Official IELTS rules prohibit citing more than two nouns inside any body paragraph",
+                "Listing five separate causes automatically breaches a strict 250-word upper ceiling"
               ],
-              "answer": "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+              "answer": "Two deep causes permit multi-step mechanisms and 1-to-1 pairing with remedies",
               "explanation": "Examiners explicitly cap undeveloped laundry lists at Band 6.0; depth and logical chain development unlock Band 7.5–8.0."
             },
             {
@@ -804,11 +804,11 @@
                 "Show how the lever changes real-world behavior"
               ],
               "options": [
-                "Adding 'Firstly' and 'Moreover' at the beginning of the sentence",
-                "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
-                "Repeating the essay prompt inside the solution paragraph"
+                "Inserting formulaic signposts like \"Firstly\" and \"Moreover\" ahead of every recommendation",
+                "Naming the actor, enforceable lever, and how it neutralizes a stated root cause",
+                "Copying the prompt wording verbatim inside the opening line of the solution paragraph"
               ],
-              "answer": "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+              "answer": "Naming the actor, enforceable lever, and how it neutralizes a stated root cause",
               "explanation": "Specific institutional mechanisms demonstrate mature policy reasoning and elevate both TR and LR."
             },
             {
@@ -819,18 +819,18 @@
                 "Avoids disconnected or mismatched remedies"
               ],
               "options": [
-                "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
-                "Ensure Body 2 introduces completely new unrelated problems to broaden the topic",
-                "Put all solutions into one short sentence inside the conclusion"
+                "Introduce fresh unrelated social issues in Body 2 to showcase wider topic vocabulary",
+                "Compress every policy remedy into one closing sentence at the end of the conclusion",
+                "Map Solution 1 and Solution 2 1-to-1 onto Cause 1 and Cause 2 via callbacks"
               ],
-              "answer": "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+              "answer": "Map Solution 1 and Solution 2 1-to-1 onto Cause 1 and Cause 2 via callbacks",
               "explanation": "1-to-1 mirroring locks Task Response and Coherence & Cohesion together seamlessly."
             }
           ],
           "errorGenomeTags": [
-            "task2_undeveloped_cause_list",
-            "task2_vague_awareness_solution",
-            "task2_mismatched_cause_remedy"
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach",
+            "eg_mechanical_linker_reference"
           ],
           "spacedIntervalsDays": [
             1,
@@ -997,11 +997,11 @@
                 "Band 7.0+ requires an explicit weighing judgment supported by a clear standard"
               ],
               "options": [
-                "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
-                "Because you are only allowed to discuss advantages and must ignore disadvantages completely",
-                "Because Body 1 must always be twice as long as Body 2"
+                "The prompt demands an explicit value verdict proving why one side outweighs the other",
+                "You must argue exclusively for advantages while omitting all disadvantages from the essay",
+                "Official Task Response rules mandate that Body 1 be twice the length of Body 2"
               ],
-              "answer": "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+              "answer": "The prompt demands an explicit value verdict proving why one side outweighs the other",
               "explanation": "'Outweigh' requires explicit comparative weighting (e.g., permanence, scale, or irreversibility), not neutral listing."
             },
             {
@@ -1012,11 +1012,11 @@
                 "Provides objective criteria for why the scale tips"
               ],
               "options": [
-                "Simply claiming 'There are three pros and only two cons, so pros win'",
-                "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
-                "Ending with 'Every coin has two sides so both are equal'"
+                "Claiming \"three pros beat two cons, so pros win\"",
+                "Weighing short-term seasonal inflows against permanent housing displacement and ecological loss",
+                "Closing with \"every coin has two equal sides\""
               ],
-              "answer": "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+              "answer": "Weighing short-term seasonal inflows against permanent housing displacement and ecological loss",
               "explanation": "Evaluating relative permanence, scope, and reversibility demonstrates Band 8.0 critical sophistication."
             },
             {
@@ -1027,18 +1027,18 @@
                 "Example: 'Far heavier and more permanent are the structural costs...'"
               ],
               "options": [
-                "'Secondly, here are some disadvantages too.'",
-                "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
-                "'In a nutshell, I will now list the opposite side.'"
+                "'Secondly, moreover, here are several major disadvantages that also exist in tourist cities.'",
+                "'In a nutshell, I will now list the opposite negative side of mass tourism.'",
+                "'Far heavier are the permanent structural costs borne by year-round residents and ecosystems.'"
               ],
-              "answer": "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+              "answer": "'Far heavier are the permanent structural costs borne by year-round residents and ecosystems.'",
               "explanation": "A comparative inverted transition links paragraphs cohesively while reinforcing both GRA and TR."
             }
           ],
           "errorGenomeTags": [
-            "task2_unweighed_pros_cons_list",
-            "task2_missing_outweigh_criterion",
-            "task2_fence_sitting_conclusion"
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach",
+            "eg_mechanical_linker_reference"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1205,11 +1205,11 @@
                 "Uneven prompt coverage caps TR around Band 6.0"
               ],
               "options": [
-                "Dedicating Body 1 equally to Question 1 and Body 2 equally to Question 2",
-                "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
-                "Stating answers to both sub-questions inside the introduction thesis"
+                "Over-investing in Question 1 and squeezing Question 2 into one brief remark",
+                "Allocating Body Paragraph 1 to Question 1 and Body Paragraph 2 equally to Question 2",
+                "Previewing direct answers to both sub-questions upfront inside the introduction thesis"
               ],
-              "answer": "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+              "answer": "Over-investing in Question 1 and squeezing Question 2 into one brief remark",
               "explanation": "Both sub-questions carry equal weight; starving Question 2 caps Task Response immediately."
             },
             {
@@ -1220,11 +1220,11 @@
                 "Creates one unified narrative instead of two disconnected mini-essays"
               ],
               "options": [
-                "Start cold with 'Now I will answer the second question of the essay prompt'",
-                "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
-                "Repeat the exact wording of the prompt question verbatim"
+                "Open cold with \"Now I will answer question two\"",
+                "Bridge back to Body 1 ('Because cost drives that barrier, municipal funding...')",
+                "Copy the second prompt question verbatim as a header"
               ],
-              "answer": "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+              "answer": "Bridge back to Body 1 ('Because cost drives that barrier, municipal funding...')",
               "explanation": "A conceptual bridge binds both sub-prompts into one cohesive Band 8.0 essay."
             },
             {
@@ -1235,18 +1235,18 @@
                 "Zero hollow announcement sentences"
               ],
               "options": [
-                "Only a paraphrase of the topic with no stance until Body 2",
-                "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
-                "A rhetorical question copied straight from the prompt"
+                "Only a broad topic paraphrase while withholding any answer until Body Paragraph 2",
+                "A rhetorical question lifted directly from the prompt to create dramatic suspense",
+                "Direct preview answers to both Question 1 and Question 2 in fresh syntax"
               ],
-              "answer": "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+              "answer": "Direct preview answers to both Question 1 and Question 2 in fresh syntax",
               "explanation": "Previewing both answers establishes immediate Task Response clarity from the opening paragraph."
             }
           ],
           "errorGenomeTags": [
-            "task2_uneven_dual_prompt_coverage",
-            "task2_incomplete_dual_thesis",
-            "task2_disconnected_two_part_body"
+            "eg_macro_overview_prompt_omission",
+            "eg_mechanical_linker_reference",
+            "eg_pacing_weight_misallocation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1357,7 +1357,7 @@
           ],
           "microCheck": {
             "prompt": "Which sentence upgrades 'Moreover, companies hide paid posts inside videos, and this makes teens buy useless gadgets' to Band 8.0 Cohesion & Nominalization?",
-            "awkwardBand6Sentence": "Furthermore, companies also disguise advertisements as creator videos, and this causes teenagers to purchase unnecessary items.",
+            "awkwardBand6Sentence": "Furthermore, moreover, large social media companies also constantly disguise paid promotional advertisements as ordinary creator videos, and this common marketing practice directly causes impressionable teenagers to purchase many unnecessary consumer items.",
             "naturalBand8Sentence": "Disguising sponsored placements as organic creator reviews further erodes commercial transparency, nudging impressionable adolescents toward impulsive purchases.",
             "why": "Deletes the mechanical 'Furthermore' starter, uses a crisp gerund-nominal subject ('Disguising sponsored placements...'), and weaves an authentic lexical chain ('commercial transparency', 'impulsive purchases')."
           }
@@ -1408,11 +1408,11 @@
                 "Examples: 'this behavioral exploitation', 'such commercial asymmetry'"
               ],
               "options": [
-                "Starting every sentence with 'Firstly', 'Secondly', 'Moreover', and 'Furthermore'",
-                "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
-                "Using the bare pronoun 'This' without a noun at the start of every paragraph"
+                "Opening Sentence 2 with 'This/Such + summary noun' ('This asymmetry...') to lock onto Sentence 1",
+                "Front-loading every sentence with mechanical linkers ('Firstly', 'Secondly', 'Moreover', 'Furthermore')",
+                "Starting each new paragraph with a bare pronoun 'This' without naming the referent noun"
               ],
-              "answer": "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+              "answer": "Opening Sentence 2 with 'This/Such + summary noun' ('This asymmetry...') to lock onto Sentence 1",
               "explanation": "Shell-noun referencing delivers seamless Band 8.0 cohesion that 'attracts no attention' while eliminating ambiguous bare pronouns."
             },
             {
@@ -1423,11 +1423,11 @@
                 "Enables sophisticated subject-verb structures ('Unregulated data profiling erodes...')"
               ],
               "options": [
-                "By turning every noun into a casual phrasal verb",
-                "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
-                "By increasing sentence word count through filler phrases"
+                "Replacing formal academic nouns with casual phrasal verbs",
+                "Condensing wordy spoken clauses into precise noun phrases as crisp subjects",
+                "Inflating essay word count through extra filler clauses"
               ],
-              "answer": "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+              "answer": "Condensing wordy spoken clauses into precise noun phrases as crisp subjects",
               "explanation": "Nominalization packs analytical clarity into compact, authoritative academic register."
             },
             {
@@ -1438,18 +1438,18 @@
                 "Band 7.5–8.0 relies on natural referencing and logical progression"
               ],
               "options": [
-                "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
-                "Because linking ideas across paragraphs is prohibited in Task 2",
-                "Because those words are spelled differently in British English"
+                "Connecting analytical claims across paragraphs is discouraged in Writing",
+                "Transition adverbs follow different British versus American spelling rules",
+                "Front-loaded mechanical linkers signal template writing rather than organic flow"
               ],
-              "answer": "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+              "answer": "Front-loaded mechanical linkers signal template writing rather than organic flow",
               "explanation": "Replacing formulaic starters with conceptual callbacks immediately lifts Coherence & Cohesion."
             }
           ],
           "errorGenomeTags": [
-            "task2_mechanical_linker_overuse",
-            "task2_ambiguous_bare_pronoun",
-            "task2_wordy_unnominalized_clause"
+            "eg_mechanical_linker_reference",
+            "eg_aspect_article_clause_monotony",
+            "eg_memorized_cliche_register"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1533,11 +1533,11 @@
         },
         "coreConcept": {
           "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
-          "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the three highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (joining two independent clauses with a comma instead of a period, semicolon, or subordinator), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+          "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (', however,'), Paired Correlative Double Conjunctions ('Although public transit subsidies widen access, but they strain municipal budgets' — drop 'but'!), Verb-Preposition Valency Slips ('planners discuss about fares and emphasize on road widening' -> 'discuss fares and emphasize road widening'), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
           "band6Specimen": {
             "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
-            "excerpt": "Life expectancy are rising in many countries, people live longer now. Governments have less pension money, they raise the retirement age. This is good for economy, however old construction workers cannot do heavy job.",
-            "weaknessSummary": "Contains three comma splices (including ', however'), subject-verb disagreement ('expectancy are'), missing articles ('for economy', 'heavy job'), and repetitive basic clause structure."
+            "excerpt": "Although public transit subsidies widen access, but they strain municipal budgets, planners discuss about fares and emphasize on road widening. Life expectancy are rising in many countries, however old construction workers cannot do heavy job.",
+            "weaknessSummary": "Contains a paired correlative double conjunction ('Although ..., but'), redundant verb-preposition valency calques ('discuss about', 'emphasize on'), a comma splice (', however'), subject-verb disagreement ('expectancy are'), and a missing countable article ('heavy job')."
           },
           "band8Specimen": {
             "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
@@ -1559,14 +1559,14 @@
             }
           ],
           "trapEliminationSteps": [
+            "Never pair two conjunctions across one sentence ('Although ..., but' or 'Because ..., therefore') — one subordinator already links both clauses.",
+            "Strip redundant prepositions from transitive academic verbs ('discuss about' -> 'discuss', 'emphasize on' -> 'emphasize', 'cope up with' -> 'cope with', active 'comprise of' -> 'comprise').",
             "Never use bare ', however,' or ', therefore,' to join two full clauses—always place a semicolon or full stop before 'however' and 'therefore'.",
-            "Plan at least one concessive opener ('Although / Whereas'), one participle clause ('Confronted with / Paired with'), and one conditional ('Provided that / Were governments to...') naturally across your four paragraphs.",
-            "Keep average sentence length disciplined (around 16–24 words); split any sprawling 40-word sentence into two razor-sharp statements.",
-            "Reserve minutes 35–40 strictly to scan three checkpoints from bottom to top: (1) comma splices, (2) singular/plural verb agreement on long noun subjects, and (3) articles and countability."
+            "Reserve minutes 35–40 strictly to audit from bottom to top: (1) comma splices & double conjunctions, (2) verb-preposition valency, (3) long-subject verb agreement, and (4) singular countable articles."
           ],
           "microCheck": {
             "prompt": "Which sentence fixes the classic comma splice ('Pension budgets are strained, however raising retirement age abruptly hurts manual laborers') accurately at Band 8.0?",
-            "awkwardBand6Sentence": "Pension budgets are strained, however, raising the retirement age abruptly hurt manual laborers.",
+            "awkwardBand6Sentence": "Although pension budgets are severely strained across aging countries, but raising the statutory retirement age abruptly without exemptions still hurt older manual construction workers in every physical trade.",
             "naturalBand8Sentence": "Although pension budgets face mounting demographic strain, raising statutory retirement ages abruptly without exemptions would disproportionately penalize manual laborers.",
             "why": "Replaces the comma splice with a clean concessive subordinate clause ('Although...'), fixes subject-verb/modal control, and maintains natural Band 8.0 precision."
           }
@@ -1617,8 +1617,8 @@
                 "Never join two full clauses with ', however,'"
               ],
               "options": [
-                "Pension funds are strained, however, older manual workers face heavy physical wear.",
                 "Pension funds are strained; however, older manual workers face heavy physical wear.",
+                "Pension funds are strained, however, older manual workers face heavy physical wear.",
                 "Pension funds are strained however older manual workers face heavy physical wear."
               ],
               "answer": "Pension funds are strained; however, older manual workers face heavy physical wear.",
@@ -1632,9 +1632,9 @@
                 "Replaces 'If governments raised...' with crisp formal emphasis"
               ],
               "options": [
+                "Were governments postpone pension access uniformly, lower-income tradespeople will have suffered disproportionately.",
                 "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
-                "Were governments postpone pension access uniformly, lower-income tradespeople will suffered.",
-                "If were governments postponing pension access, tradespeople suffer."
+                "If were governments postponing pension access uniformly, lower-income tradespeople suffer very disproportionately."
               ],
               "answer": "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
               "explanation": "The formal inverted conditional ('Were [subject] to [verb]..., [subject] would...') is an authentic Band 8.0 GRA marker when used naturally once per essay."
@@ -1647,18 +1647,18 @@
                 "Split sprawling 40-word run-ons into crisp controlled sentences"
               ],
               "options": [
-                "Replace simple words with obscure dictionary words you have never used before",
-                "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
-                "Add three more mechanical starters ('Firstly', 'Moreover', 'In a nutshell') to boost length"
+                "Swap clear nouns for obscure unpracticed dictionary words",
+                "Insert three extra mechanical linkers to boost length",
+                "Scan for comma splices, double conjunctions, verb-preposition valency, agreement, and articles"
               ],
-              "answer": "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+              "answer": "Scan for comma splices, double conjunctions, verb-preposition valency, agreement, and articles",
               "explanation": "Eliminating recurring punctuation, agreement, and article slips protects the 'majority of error-free sentences' requirement for Band 8.0 GRA."
             }
           ],
           "errorGenomeTags": [
-            "task2_comma_splice_leak",
-            "task2_subject_verb_agreement_slip",
-            "task2_flat_syntactic_range"
+            "eg_contrastive_valency_conjunction",
+            "eg_aspect_article_clause_monotony",
+            "eg_word_cap_orthography"
           ],
           "spacedIntervalsDays": [
             1,

@@ -6,6 +6,7 @@ import type {
   IeltsAuthoredThemeModuleFile,
   IeltsBandCriterion,
   IeltsBlueprintCatalog,
+  IeltsErrorGenomeFamilyId,
   IeltsListeningQuestionArchetype,
   IeltsListeningSectionNumber,
   IeltsMacroThemeId,
@@ -206,6 +207,21 @@ export const IELTS_RECALL_MOCK_MODES = [
   'one_skill_retake',
 ] as const satisfies readonly IeltsRecallMockMode[];
 
+export const IELTS_ERROR_GENOME_FAMILY_IDS = [
+  'eg_qualifier_scope_overreach',
+  'eg_absence_vs_contradiction',
+  'eg_pre_correction_pivot_bait',
+  'eg_spatial_map_process_drift',
+  'eg_word_cap_orthography',
+  'eg_macro_overview_prompt_omission',
+  'eg_mechanical_linker_reference',
+  'eg_memorized_cliche_register',
+  'eg_contrastive_valency_conjunction',
+  'eg_aspect_article_clause_monotony',
+  'eg_syllable_prosody_hesitation',
+  'eg_pacing_weight_misallocation',
+] as const satisfies readonly IeltsErrorGenomeFamilyId[];
+
 const ACADEMIC_TASK1_GENRE_SET = new Set<string>(
   IELTS_WRITING_TASK1_ACADEMIC_GENRES
 );
@@ -291,6 +307,9 @@ export const ieltsListeningQuestionArchetypeSchema = z.enum(
 );
 export const ieltsSpeakingPartFocusSchema = z.enum(IELTS_SPEAKING_PART_FOCUSES);
 export const ieltsRecallMockModeSchema = z.enum(IELTS_RECALL_MOCK_MODES);
+export const ieltsErrorGenomeFamilyIdSchema = z.enum(
+  IELTS_ERROR_GENOME_FAMILY_IDS
+);
 export const ieltsDeliveryWaveSchema = z.union([
   z.literal(1),
   z.literal(2),
@@ -1449,6 +1468,7 @@ export const ieltsListeningMasteryStageSchema = z
           acceptedAnswers: z.array(z.string().trim().min(1)).min(1),
           distractorTrapNote: z.string().trim().min(10),
           highMortalitySpellingWord: z.string().trim().min(3).optional(),
+          evidenceTurnIndex: z.number().int().min(0).optional(),
         })
       )
       .min(1),
@@ -1486,6 +1506,22 @@ export const ieltsListeningMasteryStageSchema = z
               message: `Listening question ${q.id} accepted answer "${ans}" has ${wordCount} words, exceeding maxWords=${q.maxWords}`,
             });
           }
+        }
+      }
+
+      if (q.evidenceTurnIndex !== undefined) {
+        if (q.evidenceTurnIndex >= stage.scriptTurns.length) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['questions', idx, 'evidenceTurnIndex'],
+            message: `Listening question ${q.id} evidenceTurnIndex=${q.evidenceTurnIndex} is out of bounds for scriptTurns.length=${stage.scriptTurns.length}`,
+          });
+        } else if (stage.scriptTurns[q.evidenceTurnIndex]?.isDistractorTurn === true) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['questions', idx, 'evidenceTurnIndex'],
+            message: `Listening question ${q.id} evidenceTurnIndex=${q.evidenceTurnIndex} points to a turn marked isDistractorTurn=true`,
+          });
         }
       }
     });

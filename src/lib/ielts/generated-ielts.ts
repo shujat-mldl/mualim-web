@@ -210,12 +210,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "reading",
                 "prompt": "A candidate earns Listening 7.5, Reading 7.0, Writing 6.5, and Speaking 8.0. What is their official IELTS Overall Band score?",
                 "options": [
-                  "Band 7.0 (rounds down from 7.25)",
-                  "Band 7.5 (7.25 rounds up to the nearest half band)",
-                  "Band 7.25 (reported to two decimal places)",
-                  "Band 8.0 (rounds up to the highest paper)"
+                  "Band 7.5 (mean 7.25 rounds up to the nearest half band)",
+                  "Band 7.0 (official IELTS rounds 7.25 down to whole bands)",
+                  "Band 7.25 (reported directly to two decimal places)",
+                  "Band 8.0 (rounds up to the highest paper band)"
                 ],
-                "answer": "Band 7.5 (7.25 rounds up to the nearest half band)",
+                "answer": "Band 7.5 (mean 7.25 rounds up to the nearest half band)",
                 "explanation": "The four-paper mean is (7.5 + 7.0 + 6.5 + 8.0) / 4 = 29.0 / 4 = 7.25. Under official IELTS rounding rules, .25 always rounds upward to .5, producing an Overall Band of 7.5.",
                 "fallbackBridge": {
                   "coreUnitId": "u19",
@@ -228,10 +228,10 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "On the 60-minute Writing paper, a student scores Band 6.0 on Task 1 and Band 7.5 on Task 2. Applying official 1:2 weighting, what is their Writing paper band?",
                 "options": [
-                  "Band 6.5 (simple unweighted mean of 6.0 and 7.5)",
+                  "Band 6.5 (calculated by taking the simple unweighted mean of both tasks)",
                   "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
-                  "Band 7.5 (only Task 2 counts toward the Writing score)",
-                  "Band 6.0 (the lower task caps the entire paper)"
+                  "Band 7.5 (only the longer Task 2 essay determines the Writing band)",
+                  "Band 6.0 (whichever writing task scores lower automatically caps the paper)"
                 ],
                 "answer": "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
                 "explanation": "Task 2 carries double the weight of Task 1: (6.0 + 7.5 + 7.5) ÷ 3 = 21.0 ÷ 3 = Band 7.0. Protecting 40 full minutes for Task 2 directly maximizes your Writing band.",
@@ -246,12 +246,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "reading",
                 "prompt": "How much extra transfer time is granted after the 60-minute IELTS Reading clock expires to copy answers onto the answer sheet?",
                 "options": [
-                  "10 extra minutes, identical to paper-based Listening",
-                  "5 extra minutes for checking spelling and word limits",
-                  "0 extra minutes — all answers must be entered within the 60 minutes",
-                  "15 extra minutes for General Training candidates only"
+                  "10 extra transfer minutes, matching paper-based Listening rules",
+                  "5 extra minutes reserved strictly for auditing spelling caps",
+                  "0 extra minutes — every answer must be entered inside the 60 minutes",
+                  "15 extra transfer minutes granted exclusively to General Training candidates"
                 ],
-                "answer": "0 extra minutes — all answers must be entered within the 60 minutes",
+                "answer": "0 extra minutes — every answer must be entered inside the 60 minutes",
                 "explanation": "Unlike paper-based Listening, IELTS Reading gives strictly 60 total minutes with zero extra transfer time. Always enter each answer immediately once you confirm its proof span.",
                 "fallbackBridge": {
                   "coreUnitId": "u15",
@@ -264,12 +264,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "listening",
                 "prompt": "In IELTS Listening, the recording plays once and a prompt states 'ONE WORD ONLY'. Which statement about official marking is accurate?",
                 "options": [
-                  "You can replay each section once if a speaker self-corrects mid-sentence",
-                  "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
-                  "Hyphenated compounds count as 2 words and are automatically marked wrong",
-                  "Minor spelling slips are ignored if the intended meaning is clear"
+                  "Candidates may replay each recording section once whenever a speaker self-corrects mid-sentence",
+                  "Hyphenated compounds always count as two separate words and automatically lose the mark",
+                  "Minor phonetic spelling mistakes still earn full credit whenever the intended noun is clear",
+                  "Hyphenated words like 'check-in' count as 1 word, and speakers often revise initial bait"
                 ],
-                "answer": "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
+                "answer": "Hyphenated words like 'check-in' count as 1 word, and speakers often revise initial bait",
                 "explanation": "IELTS Listening audio is strictly single-play, exact spelling is mandatory, speakers routinely plant an early distractor before self-correcting, and official IELTS rules count hyphenated words such as 'check-in' as one word.",
                 "fallbackBridge": {
                   "coreUnitId": "u7",
@@ -282,12 +282,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "speaking",
                 "prompt": "How is the 11–14 minute IELTS Speaking interview graded across its four rubric criteria?",
                 "options": [
-                  "Pronunciation counts for 50% and requires adopting a specific foreign accent",
-                  "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
-                  "Only Part 2 long-turn monologue counts toward Band 7.0 and above",
-                  "Speaking is scored solely on how fast you talk without pausing"
+                  "FC, LR, GRA, and P each carry 25%, and memorized speeches trigger topic switches",
+                  "Pronunciation carries 50% of the score and requires adopting a standardized British or American accent",
+                  "Only the two-minute Part 2 Cue Card monologue determines whether you reach Band 7.0+",
+                  "Examiners grade Speaking primarily on speaking speed and total words produced without brief pauses"
                 ],
-                "answer": "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
+                "answer": "FC, LR, GRA, and P each carry 25%, and memorized speeches trigger topic switches",
                 "explanation": "All four Speaking criteria (FC, LR, GRA, P) carry equal 25% weight. Examiners are trained to detect recited scripts and immediately pivot to spontaneous Part 3 pushback questions.",
                 "fallbackBridge": {
                   "coreUnitId": "u16",
@@ -310,8 +310,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Official score is Band 7.0"
                 ],
                 "options": [
-                  "Band 6.5",
                   "Band 7.0",
+                  "Band 6.5",
                   "Band 6.75"
                 ],
                 "answer": "Band 7.0",
@@ -325,7 +325,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "20 minutes Task 1 / 40 minutes Task 2"
                 ],
                 "options": [
-                  "50% of Writing · 30m Task 1 / 30m Task 2",
+                  "Half (50%) of Writing · 30m Task 1 / 30m Task 2",
                   "Two-thirds (2/3) of Writing · 20m Task 1 / 40m Task 2",
                   "One-third (1/3) of Writing · 40m Task 1 / 20m Task 2"
                 ],
@@ -340,18 +340,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Enter Reading answers live during the 60 minutes"
                 ],
                 "options": [
-                  "0 extra minutes (enter answers live)",
-                  "10 extra minutes at the end",
-                  "5 extra minutes for Section 3 only"
+                  "10 extra transfer minutes after the clock",
+                  "5 extra minutes for Section 3 only",
+                  "0 extra minutes (enter answers live)"
                 ],
                 "answer": "0 extra minutes (enter answers live)",
                 "explanation": "Reading provides strictly 60 minutes total with zero extra transfer period."
               }
             ],
             "errorGenomeTags": [
-              "band_rounding_math",
-              "task2_double_weight",
-              "reading_zero_transfer_clock"
+              "eg_pacing_weight_misallocation",
+              "eg_macro_overview_prompt_omission",
+              "eg_word_cap_orthography"
             ],
             "spacedIntervalsDays": [
               1,
@@ -484,10 +484,10 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "An essay uses 'Firstly', 'Secondly', 'Moreover', 'Furthermore', and 'Last but not least' at the start of nearly every sentence. Which official criterion ceiling does this habit most directly trigger?",
                 "options": [
+                  "Task Response (TR) — insufficient net essay length falling under the 250-word floor",
                   "Coherence and Cohesion (CC) — mechanical or overused cohesive devices",
-                  "Task Response (TR) — insufficient word count under 250 words",
-                  "Pronunciation (P) — flat sentence intonation",
-                  "Raw Accuracy — exceeding a three-word completion cap"
+                  "Pronunciation (P) — syllable-timed monotone rhythm across multi-clause spoken sentences",
+                  "Raw Accuracy — exceeding a printed three-word ceiling on Reading completion gaps"
                 ],
                 "answer": "Coherence and Cohesion (CC) — mechanical or overused cohesive devices",
                 "explanation": "The official CC Band 6.0 descriptor specifically flags cohesive devices used 'faultily or mechanically'. Natural referencing ('this shift', 'such policies') replaces robotic front-loaded signposts.",
@@ -502,12 +502,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "A candidate replaces 'serious job losses' with 'cataclysmic employment annihilation' and writes 'do a research on automation'. Why does this cap Lexical Resource at Band 6.0?",
                 "options": [
-                  "Examiners penalize essays that discuss employment statistics",
-                  "Unnatural collocations and forced register mismatches outweigh rare vocabulary words",
-                  "Academic Writing forbids all adjectives before plural nouns",
-                  "Lexical Resource only measures spelling of single-syllable words"
+                  "Examiners penalize Task 2 essays that cite labor-market or employment statistics in body paragraphs",
+                  "Academic Writing style guidelines strictly forbid placing evaluative adjectives before plural nouns",
+                  "Unnatural collocations and forced register mismatches outweigh rare thesaurus words",
+                  "Lexical Resource evaluates only exact orthography on single-syllable function words"
                 ],
-                "answer": "Unnatural collocations and forced register mismatches outweigh rare vocabulary words",
+                "answer": "Unnatural collocations and forced register mismatches outweigh rare thesaurus words",
                 "explanation": "Band 7.0+ LR requires awareness of style and collocation ('conduct research', 'widespread job displacement'). Forced thesaurus substitutions and broken verb-noun pairs ('do a research') signal Band 6.0 control.",
                 "fallbackBridge": {
                   "coreUnitId": "u20",
@@ -520,12 +520,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "In a Discussion + Opinion Task 2 prompt, a writer writes two detailed paragraphs on View A, two brief sentences on View B, and forgets to state their own opinion until one vague closing clause. What caps Task Response?",
                 "options": [
-                  "Using complex sentences in the introduction",
-                  "Uneven coverage of prompt parts and an unclear position across the essay",
-                  "Writing 285 words instead of 400 words",
-                  "Including a concrete workplace retraining example"
+                  "Using concessive subordinate clauses inside the opening introduction",
+                  "Submitting a developed 285-word essay instead of 400 words",
+                  "Supporting a body paragraph with a concrete retraining example",
+                  "Uneven coverage of both views and an unclear position across the essay"
                 ],
-                "answer": "Uneven coverage of prompt parts and an unclear position across the essay",
+                "answer": "Uneven coverage of both views and an unclear position across the essay",
                 "explanation": "Band 7.0+ Task Response requires addressing ALL parts of the prompt evenly and presenting a clear, consistent position from the thesis through the conclusion.",
                 "fallbackBridge": {
                   "coreUnitId": "u18",
@@ -538,12 +538,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "speaking",
                 "prompt": "During Speaking Part 3, a candidate pauses repeatedly to search for an obscure dictionary word instead of paraphrasing naturally, causing hesitant speech. Which two criteria suffer simultaneously?",
                 "options": [
-                  "Task Achievement and Word-Limit Compliance",
-                  "Fluency & Coherence (FC) due to language-related hesitation and Lexical Resource (LR) due to weak circumlocution",
-                  "Only Pronunciation (P) because pauses erase vowel length",
-                  "Neither criterion, because long pauses prove deep reflection"
+                  "FC due to language-search hesitation and LR due to weak circumlocution",
+                  "Task Achievement and Word-Limit Compliance across written summary completion paragraphs",
+                  "Only Pronunciation (P) because brief thinking pauses erase stressed vowel duration",
+                  "Neither Speaking criterion, because long silent searches signal thoughtful academic reflection"
                 ],
-                "answer": "Fluency & Coherence (FC) due to language-related hesitation and Lexical Resource (LR) due to weak circumlocution",
+                "answer": "FC due to language-search hesitation and LR due to weak circumlocution",
                 "explanation": "Band 7.5+ speakers pause occasionally for ideas (content hesitation) rather than hunting for English words (language-related hesitation) and use smooth paraphrasing whenever an exact term slips their mind.",
                 "fallbackBridge": {
                   "coreUnitId": "u16",
@@ -556,12 +556,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "reading",
                 "prompt": "Why does reading an IELTS passage by hunting only for identical surface keywords rather than conceptual paraphrases keep candidates stuck near Band 6.0?",
                 "options": [
-                  "IELTS passages are never organized into paragraphs",
-                  "Examiners systematically paraphrase key claims and plant exact surface keywords inside distractor sentences",
-                  "Keywords are always removed from the question booklet",
-                  "Reading questions never follow chronological text order"
+                  "Academic IELTS reading passages are intentionally printed without paragraph labels or headings",
+                  "Examiners paraphrase core claims and plant exact surface words in distractors",
+                  "Key topic nouns are routinely deleted from printed IELTS reading question booklets",
+                  "IELTS reading questions never follow chronological order inside any passage section"
                 ],
-                "answer": "Examiners systematically paraphrase key claims and plant exact surface keywords inside distractor sentences",
+                "answer": "Examiners paraphrase core claims and plant exact surface words in distractors",
                 "explanation": "IELTS Reading and Listening items test semantic equivalence, not visual word matching; surface-word mirrors frequently sit inside opposite-polarity distractors.",
                 "fallbackBridge": {
                   "coreUnitId": "u17",
@@ -584,11 +584,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Controlled complex structures rather than tangled error-heavy clauses"
                 ],
                 "options": [
-                  "Writing 50-word multi-clause sentences even if every sentence contains verb or article errors",
-                  "Combining clean simple sentences with controlled, predominantly error-free complex clauses and reserving editing time",
-                  "Avoiding all subordinate clauses so zero errors occur"
+                  "Blending clear simple sentences with error-free complex clauses and editing",
+                  "Writing 50-word clauses even when verb errors occur",
+                  "Avoiding all subordinate clauses so short lines stay error-free"
                 ],
-                "answer": "Combining clean simple sentences with controlled, predominantly error-free complex clauses and reserving editing time",
+                "answer": "Blending clear simple sentences with error-free complex clauses and editing",
                 "explanation": "Band 7.0+ GRA requires both variety of complex structures and frequent error-free sentences; neither error-heavy run-ons nor exclusively simple sentences reach Band 7.5."
               },
               {
@@ -599,11 +599,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Unnatural combinations trigger Band 6.0 inaccuracy penalties"
                 ],
                 "options": [
-                  "Examiners grade collocation precision and natural academic register, penalizing forced or mismatched synonyms",
-                  "Examiners automatically reject any word longer than eight letters",
-                  "Lexical Resource only applies to Reading passages"
+                  "Examiners reject uncommon academic words over eight letters",
+                  "Examiners reward natural collocations and penalize forced synonyms",
+                  "Lexical Resource applies strictly to Reading comprehension tasks"
                 ],
-                "answer": "Examiners grade collocation precision and natural academic register, penalizing forced or mismatched synonyms",
+                "answer": "Examiners reward natural collocations and penalize forced synonyms",
                 "explanation": "Accurate collocation and appropriate register define Band 7.5–8.0 Lexical Resource, whereas awkward thesaurus swaps reveal lexical guesswork."
               },
               {
@@ -614,18 +614,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoid stacking 'Firstly / Moreover / Furthermore' at every sentence start"
                 ],
                 "options": [
-                  "Start every sentence with a different memorized three-word transition phrase",
-                  "Chain sentences logically using pronoun and demonstrative noun referencing ('this policy', 'such training') with restrained, purposeful linkers",
-                  "Remove all paragraph breaks to create one continuous block of text"
+                  "Open every consecutive sentence with memorized transition phrases",
+                  "Merge all supporting examples into one unbroken paragraph block",
+                  "Chain sentences via demonstrative references ('this policy') with restrained linkers"
                 ],
-                "answer": "Chain sentences logically using pronoun and demonstrative noun referencing ('this policy', 'such training') with restrained, purposeful linkers",
+                "answer": "Chain sentences via demonstrative references ('this policy') with restrained linkers",
                 "explanation": "Referencing and clear thematic progression make cohesion invisible and natural, clearing the mechanical-linker Band 6.0 ceiling."
               }
             ],
             "errorGenomeTags": [
-              "mechanical_linkers_cc",
-              "thesaurus_collocation_mismatch",
-              "underdeveloped_tr_claim"
+              "eg_aspect_article_clause_monotony",
+              "eg_memorized_cliche_register",
+              "eg_mechanical_linker_reference"
             ],
             "spacedIntervalsDays": [
               1,
@@ -733,7 +733,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "You are 18 minutes into IELTS Reading and still torn between FALSE and NOT GIVEN on Question 12 of Section 1. What is the Band 8.0 pacing move?",
-              "awkwardBand6Sentence": "Stay on Question 12 for another five minutes until you feel 100% certain, because finishing Section 1 cleanly matters most.",
+              "awkwardBand6Sentence": "Stay carefully on Question 12 for another five full minutes until you feel completely certain of the wording, because finishing Section 1 with perfect accuracy matters much more than starting Section 2 on time.",
               "naturalBand8Sentence": "Enter your best evidence-based choice for Question 12, note its number in the margin to revisit if spare minutes remain, and start Section 2 immediately.",
               "why": "Every question is worth 1 raw mark; spending five extra minutes on a single ambiguous Section 1 item starves Section 3 of time needed to collect 4–6 straightforward marks."
             }
@@ -747,8 +747,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "prompt": "What progressive 60-minute time budget best matches the rising difficulty of the three IELTS Reading sections while leaving zero transfer buffer?",
                 "options": [
                   "25 minutes Section 1 · 20 minutes Section 2 · 15 minutes Section 3",
-                  "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
                   "15 minutes Section 1 · 15 minutes Section 2 · 15 minutes Section 3 · 15 minutes copying",
+                  "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
                   "10 minutes Section 1 · 10 minutes Section 2 · 40 minutes Section 3"
                 ],
                 "answer": "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
@@ -764,12 +764,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "reading",
                 "prompt": "A General Training candidate scores 31/40 on a timed Reading practice test and assumes they have safely passed Band 7.0. Why is that assumption risky?",
                 "options": [
-                  "General Training Reading uses 50 questions instead of 40",
-                  "Because GT Sections 1–2 use everyday notices and workplace texts, Band 7.0 typically requires roughly 34–35/40 rather than Academic's ~30/40",
-                  "General Training candidates lose 1 point for every wrong guess",
-                  "Only Section 3 counts toward Band 7.0 on General Training"
+                  "General Training Reading contains 50 graded questions instead of the standard 40-item sheet",
+                  "General Training Reading deducts one penalty point for every incorrect guess left on the sheet",
+                  "Only the final long Section 3 passage counts toward Band 7.0 on General Training",
+                  "GT Band 7.0 typically requires ~34–35/40 versus Academic ~30/40"
                 ],
-                "answer": "Because GT Sections 1–2 use everyday notices and workplace texts, Band 7.0 typically requires roughly 34–35/40 rather than Academic's ~30/40",
+                "answer": "GT Band 7.0 typically requires ~34–35/40 versus Academic ~30/40",
                 "explanation": "GT Reading has a steeper raw-score conversion curve: 31/40 typically maps near Band 6.0–6.5 on General Training, whereas ~34–35/40 is required to lock in Band 7.0.",
                 "fallbackBridge": {
                   "coreUnitId": "u22",
@@ -782,12 +782,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "How do Academic and General Training Writing papers compare in format and time management?",
                 "options": [
-                  "Academic Task 1 is a 150-word visual/process/map summary and GT Task 1 is a 150-word letter, while both tracks share the 20m Task 1 / 40m Task 2 split and double-weighted Task 2 essay",
-                  "General Training has no Task 2 essay and gives 60 minutes to write two letters",
-                  "Academic Task 1 requires 250 words and carries twice the weight of Task 2",
-                  "General Training Task 1 requires formal footnotes and statistical citations"
+                  "Academic Task 1 summarizes visuals and GT writes a letter; both share 20m/40m and 2x Task 2 weight",
+                  "General Training removes the Task 2 essay entirely and allocates all 60 minutes to writing two contrasting letters",
+                  "Academic Task 1 mandates a 250-word minimum and carries double the score weight of the Task 2 essay",
+                  "General Training Task 1 requires formal academic citations, numbered footnotes, and statistical regression tables"
                 ],
-                "answer": "Academic Task 1 is a 150-word visual/process/map summary and GT Task 1 is a 150-word letter, while both tracks share the 20m Task 1 / 40m Task 2 split and double-weighted Task 2 essay",
+                "answer": "Academic Task 1 summarizes visuals and GT writes a letter; both share 20m/40m and 2x Task 2 weight",
                 "explanation": "Only Writing Task 1 differs between tracks (visual report vs. letter with three required bullets); Task 2 weighting (2/3 of Writing) and the 20m / 40m clock split stay identical.",
                 "fallbackBridge": {
                   "coreUnitId": "u5",
@@ -800,12 +800,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "listening",
                 "prompt": "Before Listening Section 3 begins, the announcer grants a 35-second preview window for Questions 21–26. What is the highest-value action during those 35 seconds?",
                 "options": [
-                  "Go back to double-check Section 1 spelling from ten minutes earlier",
-                  "Check the exact word-limit cap, underline anchor nouns and contrasting stem words, and predict the grammatical class of each blank",
-                  "Close your eyes to rest your ears until the speakers begin talking",
-                  "Write full sentences summarizing Section 2 from memory"
+                  "Flip back immediately to re-check Section 1 spelling entries from ten minutes earlier in the test",
+                  "Check word caps, underline stem anchors, and predict each blank’s word class",
+                  "Close the test booklet completely to rest your eyes until the speakers finish introducing the topic",
+                  "Draft full-sentence summaries of Section 2 from memory along the bottom margin of the booklet"
                 ],
-                "answer": "Check the exact word-limit cap, underline anchor nouns and contrasting stem words, and predict the grammatical class of each blank",
+                "answer": "Check word caps, underline stem anchors, and predict each blank’s word class",
                 "explanation": "Because Listening audio plays strictly once, active pre-reading locks in word-limit rules and primes your ear to catch speaker agreements, revisions, and exact noun/number slots.",
                 "fallbackBridge": {
                   "coreUnitId": "u24",
@@ -818,12 +818,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "speaking",
                 "prompt": "During Speaking Part 2, you have exactly 60 seconds of preparation before a 2-minute monologue. How should you spend that single minute?",
                 "options": [
-                  "Write out full word-for-word sentences to read aloud from the note card",
-                  "Jot 6–8 rapid keywords along a past -> present -> reflection spine plus 2 topic-specific collocations",
-                  "Spend 45 seconds rewriting the cue card title neatly",
-                  "Skip taking notes entirely so the examiner thinks you are spontaneous"
+                  "Write complete word-for-word introductory paragraphs so you can read directly from the note card",
+                  "Spend 45 seconds copying the printed cue card title and all four bullet prompts neatly",
+                  "Jot 6–8 keywords along a past -> present -> reflection spine plus 2 collocations",
+                  "Skip taking notes completely so the examiner assumes your two-minute talk is fully spontaneous"
                 ],
-                "answer": "Jot 6–8 rapid keywords along a past -> present -> reflection spine plus 2 topic-specific collocations",
+                "answer": "Jot 6–8 keywords along a past -> present -> reflection spine plus 2 collocations",
                 "explanation": "Full-sentence scripting wastes the 60 seconds and produces robotic reading; compact keyword triggers keep your 2-minute monologue fluent, structured, and rich in lexical precision.",
                 "fallbackBridge": {
                   "coreUnitId": "u19",
@@ -846,9 +846,9 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "20 minutes for Section 2 and 23 minutes for Section 3"
                 ],
                 "options": [
-                  "20m / 20m / 20m plus 10m transfer",
                   "17m / 20m / 23m with live answer entry",
-                  "25m / 20m / 15m"
+                  "20m / 20m / 20m plus 10m transfer time",
+                  "25m / 20m / 15m front-loaded on Section 1"
                 ],
                 "answer": "17m / 20m / 23m with live answer entry",
                 "explanation": "17m + 20m + 23m = 60m respects rising passage complexity and removes end-of-exam rush."
@@ -861,9 +861,9 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Academic Band 7.0 requires roughly 30/40"
                 ],
                 "options": [
+                  "General Training ~24–25/40 vs. Academic ~34/40",
                   "General Training ~34–35/40 vs. Academic ~30/40",
-                  "General Training ~24/40 vs. Academic ~34/40",
-                  "Both tracks require exactly 28/40"
+                  "Both tracks require exactly 28/40 raw marks"
                 ],
                 "answer": "General Training ~34–35/40 vs. Academic ~30/40",
                 "explanation": "Because GT Sections 1 and 2 feature everyday survival and workplace notices, the Band 7.0 threshold demands roughly 4–5 more raw correct items than Academic."
@@ -876,18 +876,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Flag and move forward to protect easier 1-mark items"
                 ],
                 "options": [
-                  "Leave it blank and stay for 4 more minutes until certain",
-                  "Enter your best provisional pick, flag it, and move forward immediately to protect remaining 1-mark questions",
-                  "Restart reading the whole passage from Paragraph A"
+                  "Leave it blank and spend four extra minutes re-reading",
+                  "Restart scanning the entire passage slowly from Paragraph A",
+                  "Enter your best pick, flag it, and move forward immediately"
                 ],
-                "answer": "Enter your best provisional pick, flag it, and move forward immediately to protect remaining 1-mark questions",
+                "answer": "Enter your best pick, flag it, and move forward immediately",
                 "explanation": "There is zero negative marking in IELTS, and every question carries 1 identical mark—protecting downstream points always outscores stalling on one stubborn item."
               }
             ],
             "errorGenomeTags": [
-              "reading_progressive_pacing",
-              "gt_vs_academic_raw_curve",
-              "listening_preview_triage"
+              "eg_pacing_weight_misallocation",
+              "eg_word_cap_orthography",
+              "eg_absence_vs_contradiction"
             ],
             "spacedIntervalsDays": [
               1,
@@ -1020,12 +1020,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "A candidate has Listening 7.5, Reading 7.5, Writing 6.0, Speaking 6.5 (mean 6.875 -> Overall 7.0). What is the smallest combined sub-paper gain that pushes their Overall Band to 7.5?",
                 "options": [
-                  "+0.5 on Listening alone (mean 7.00 -> Overall 7.0)",
-                  "+1.0 on Writing and +0.5 on Speaking (total +1.5 -> mean 7.25 -> rounds up to Overall 7.5)",
-                  "+0.5 on Reading alone (mean 7.00 -> Overall 7.0)",
-                  "+4.0 across all four papers combined"
+                  "+0.5 on Listening alone, raising the four-paper mean from 6.875 to exactly 7.00 (Overall 7.0)",
+                  "+0.5 on Reading alone, raising the four-paper mean from 6.875 to exactly 7.00 (Overall 7.0)",
+                  "+4.0 combined across all four papers, which is required before the overall band can shift upward",
+                  "+1.0 on Writing and +0.5 on Speaking (mean 7.25 -> Band 7.5)"
                 ],
-                "answer": "+1.0 on Writing and +0.5 on Speaking (total +1.5 -> mean 7.25 -> rounds up to Overall 7.5)",
+                "answer": "+1.0 on Writing and +0.5 on Speaking (mean 7.25 -> Band 7.5)",
                 "explanation": "Starting from 27.5/4 = 6.875, reaching 29.0/4 = 7.25 requires +1.5 total paper points across the four papers; targeting lagging Writing (+1.0) and Speaking (+0.5) delivers Band 7.5 with the highest ROI.",
                 "fallbackBridge": {
                   "coreUnitId": "u13",
@@ -1038,12 +1038,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "reading",
                 "prompt": "A student understands the main topic of Reading passages yet loses 7–8 marks per test to marking unstated comparisons as FALSE and exceeding 'NO MORE THAN TWO WORDS'. Which diagnostic category is their primary bottleneck?",
                 "options": [
-                  "Receptive Precision Leaks (proof-span polarity & word-limit discipline)",
-                  "Pronunciation & connected-speech stress",
-                  "Lack of basic conversational fluency",
-                  "Insufficient Speaking Part 2 monologue length"
+                  "Receptive Precision Leaks (proof polarity & word caps)",
+                  "Pronunciation stress patterns and connected-speech vowel reduction errors",
+                  "Lack of baseline conversational fluency during Part 1 warm-up",
+                  "Insufficient Speaking Part 2 monologue length under two minutes"
                 ],
-                "answer": "Receptive Precision Leaks (proof-span polarity & word-limit discipline)",
+                "answer": "Receptive Precision Leaks (proof polarity & word caps)",
                 "explanation": "General comprehension is already intact; targeted M2 proof-span polarity drills and strict hyphen-aware word counting recover those 7–8 raw marks far faster than general reading.",
                 "fallbackBridge": {
                   "coreUnitId": "u17",
@@ -1056,12 +1056,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "writing",
                 "prompt": "A writer completes both Writing tasks on time with good grammar, yet stays stuck at Band 6.0 because Task 1 lacks a clear Overview paragraph and Task 2 lists four ideas without developing any mechanism. Which modules should anchor Weeks 1–2?",
                 "options": [
-                  "Only M5 Listening Section 1 form-filling drills",
-                  "M3 Task 1 Overview synthesis + M4 Task 2 Claim-Mechanism-Consequence development paired with M7 Theme Dossiers",
-                  "Memorizing 200 rare single adjectives without example sentences",
+                  "Exclusive repetition of M5 Listening Section 1 form-filling drills",
+                  "M3 Task 1 Overview synthesis + M4 Task 2 mechanism depth with M7 Dossiers",
+                  "Memorizing 200 rare standalone adjectives without contextual collocations",
                   "Skipping Writing Task 1 to spend all 60 minutes on Task 2"
                 ],
-                "answer": "M3 Task 1 Overview synthesis + M4 Task 2 Claim-Mechanism-Consequence development paired with M7 Theme Dossiers",
+                "answer": "M3 Task 1 Overview synthesis + M4 Task 2 mechanism depth with M7 Dossiers",
                 "explanation": "Missing a Task 1 overview caps TA at Band 5.0–6.0, and underdeveloped lists cap TR at Band 6.0; M3, M4, and M7 debate pairs directly remove both structural ceilings.",
                 "fallbackBridge": {
                   "coreUnitId": "u8",
@@ -1074,12 +1074,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "speaking",
                 "prompt": "In Speaking, a candidate answers Part 1 fluently but freezes after 75 seconds in Part 2 and gives one-sentence answers in Part 3. Which targeted routine fixes this fastest?",
                 "options": [
-                  "Reading Academic Reading passages silently for two hours",
-                  "Practicing 60s temporal-spine note cards (past -> present -> reflection) for Part 2 plus Claim -> Mechanism -> Counter-angle frameworks for Part 3 in M6",
-                  "Memorizing a single generic speech and forcing it onto every cue card",
-                  "Speaking twice as fast to finish before the examiner interrupts"
+                  "Reading Academic Reading passages silently for two uninterrupted hours before every speaking session",
+                  "Memorizing a single generic biography speech and forcing it onto every Part 2 cue card",
+                  "60s temporal-spine cards for Part 2 plus Claim -> Mechanism -> Counter-angle in M6",
+                  "Speaking twice as fast from the opening second to finish before the examiner interrupts"
                 ],
-                "answer": "Practicing 60s temporal-spine note cards (past -> present -> reflection) for Part 2 plus Claim -> Mechanism -> Counter-angle frameworks for Part 3 in M6",
+                "answer": "60s temporal-spine cards for Part 2 plus Claim -> Mechanism -> Counter-angle in M6",
                 "explanation": "Structural scaffolds eliminate mid-monologue stalls in Part 2 and expand Part 3 discussion answers cleanly without triggering memorized-script flags.",
                 "fallbackBridge": {
                   "coreUnitId": "u6",
@@ -1092,12 +1092,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "skill": "listening",
                 "prompt": "Why does the 4-week IELTS study loop schedule missed error tags for M8 Spaced Recall on Days 1, 3, 7, and 14 instead of reviewing them only once?",
                 "options": [
-                  "Because single-session cramming fades quickly, whereas spaced closed-book retrieval makes distractor-spotting and grammar checks automatic under exam pressure",
-                  "Because IELTS requires candidates to wait 14 days between Listening and Reading",
-                  "Because error tags expire if not printed on paper",
-                  "Because spaced recall replaces the need to practice timed writing"
+                  "Because official IELTS rules mandate a 14-day waiting period between Listening and Reading papers",
+                  "Because digital error tags automatically expire if they are not printed out onto revision cards",
+                  "Because spaced closed-book recall replaces the need to complete any timed full-length essays",
+                  "Single cramming fades, whereas spaced closed-book recall automates distractor checks"
                 ],
-                "answer": "Because single-session cramming fades quickly, whereas spaced closed-book retrieval makes distractor-spotting and grammar checks automatic under exam pressure",
+                "answer": "Single cramming fades, whereas spaced closed-book recall automates distractor checks",
                 "explanation": "Testing yourself closed-book across expanding intervals (1, 3, 7, and 14 days) locks trap-detection rules into automatic exam-day recall.",
                 "fallbackBridge": {
                   "coreUnitId": "u16",
@@ -1120,11 +1120,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Productive Rubric Ceilings (Writing TA/TR/CC/LR/GRA and Speaking FC/LR/GRA/P)"
                 ],
                 "options": [
-                  "Handwriting neatness vs. pen colour",
-                  "Receptive Precision Leaks (Reading/Listening proof, distractors, word limits) vs. Productive Rubric Ceilings (Writing/Speaking criteria)",
-                  "Morning test slots vs. afternoon test slots"
+                  "Receptive Precision Leaks vs. Productive Rubric Ceilings",
+                  "Handwriting neatness vs. pen ink rules",
+                  "Morning exam sessions vs. afternoon speaking slots"
                 ],
-                "answer": "Receptive Precision Leaks (Reading/Listening proof, distractors, word limits) vs. Productive Rubric Ceilings (Writing/Speaking criteria)",
+                "answer": "Receptive Precision Leaks vs. Productive Rubric Ceilings",
                 "explanation": "Separating receptive precision leaks from productive rubric ceilings prevents wasting study time on unfocused general English drills."
               },
               {
@@ -1135,11 +1135,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "M8 re-tests missed error tags closed-book at Days 1, 3, 7, and 14"
                 ],
                 "options": [
-                  "M7 supplies reusable topic collocations and debate angles while M8 cements missed error tags via Day 1, 3, 7, and 14 spaced retrieval",
-                  "M7 replaces Reading passages and M8 removes the 60-minute Writing timer",
-                  "Both modules are used only after taking the official exam"
+                  "M7 replaces Reading passages completely while M8 removes the 60-minute Writing countdown timer",
+                  "M7 builds topic collocations/debates while M8 drills missed tags on Days 1, 3, 7, 14",
+                  "Both companion modules stay locked until after you receive your official exam Test Report Form"
                 ],
-                "answer": "M7 supplies reusable topic collocations and debate angles while M8 cements missed error tags via Day 1, 3, 7, and 14 spaced retrieval",
+                "answer": "M7 builds topic collocations/debates while M8 drills missed tags on Days 1, 3, 7, 14",
                 "explanation": "Combining M2–M6 skill precision, M7 cross-paper lexical/idea depth, and M8 spaced retrieval creates compounding score gains."
               },
               {
@@ -1150,18 +1150,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "+2.0 combined points across lagging papers (for example +1.0 Writing and +1.0 Speaking)"
                 ],
                 "options": [
-                  "+0.5 total across one paper",
-                  "+2.0 combined across your lagging papers (raising the 4-paper sum from 27.0 to 29.0, mean 7.25 -> Band 7.5)",
-                  "+4.0 combined across all four papers"
+                  "+0.5 on a single strong paper (sum 27.0 -> 27.5, mean 6.875)",
+                  "+4.0 combined across all four papers (sum 27.0 -> 31.0, mean 7.75)",
+                  "+2.0 combined across lagging papers (sum 27.0 -> 29.0, mean 7.25)"
                 ],
-                "answer": "+2.0 combined across your lagging papers (raising the 4-paper sum from 27.0 to 29.0, mean 7.25 -> Band 7.5)",
+                "answer": "+2.0 combined across lagging papers (sum 27.0 -> 29.0, mean 7.25)",
                 "explanation": "27.0 + 2.0 = 29.0; 29.0 ÷ 4 = 7.25, which rounds upward to Overall Band 7.5—and targeting your two lowest papers makes that +2.0 far more achievable."
               }
             ],
             "errorGenomeTags": [
-              "weakest_criterion_roi_triage",
-              "receptive_vs_productive_gap",
-              "spaced_recall_error_loop"
+              "eg_word_cap_orthography",
+              "eg_memorized_cliche_register",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -1292,7 +1292,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "A passage states: 'Researchers tested acoustic mapping across three estuaries to locate buried seagrass roots.' The prompt asks: 'Acoustic mapping proved more affordable than satellite imaging.' Choose the Band 8.0 decision:",
-              "awkwardBand6Sentence": "Mark FALSE because satellite imaging is clearly cheaper than underwater sonar surveys in modern marine research.",
+              "awkwardBand6Sentence": "Mark FALSE right away because satellite imaging is obviously much cheaper than underwater sonar surveys in modern marine research, even if the passage itself never directly mentions any cost comparison.",
               "naturalBand8Sentence": "Mark NOT GIVEN because the passage confirms researchers used acoustic mapping, yet never compares its financial cost against satellite imaging.",
               "why": "Outside background assumptions cannot create a FALSE verdict. Without a verbatim statement comparing affordability between acoustic mapping and satellite imaging, the text is silent—making NOT GIVEN the only evidence-grounded answer."
             }
@@ -1459,11 +1459,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "NOT GIVEN means the passage neither confirms nor contradicts the specific claim or comparison"
                 ],
                 "options": [
-                  "FALSE means the statement sounds unlikely in real life; NOT GIVEN means you ran out of time to locate it",
-                  "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
-                  "FALSE is only used for dates and numbers; NOT GIVEN is used for all opinion statements"
+                  "FALSE requires an explicit textual contradiction; NOT GIVEN means no evidence confirms or refutes it",
+                  "FALSE means the claim sounds unlikely; NOT GIVEN means time expired",
+                  "FALSE applies only to mismatched dates; NOT GIVEN covers author opinions"
                 ],
-                "answer": "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+                "answer": "FALSE requires an explicit textual contradiction; NOT GIVEN means no evidence confirms or refutes it",
                 "explanation": "Never confuse outside knowledge with textual contradiction. FALSE always pairs with a verbatim opposing quote; NOT GIVEN has zero confirming or opposing proof span."
               },
               {
@@ -1474,11 +1474,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "'salt-tolerant shoots' counts as 2 words and obeys the limit"
                 ],
                 "options": [
-                  "3 words — exceeds the limit and scores 0 marks",
-                  "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
-                  "1 word — all two-word noun phrases count as a single lexical unit"
+                  "3 words — hyphenated adjectives split into two words",
+                  "2 words — hyphenated 'salt-tolerant' counts as 1 word",
+                  "1 word — short noun pairs count as one unit"
                 ],
-                "answer": "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+                "answer": "2 words — hyphenated 'salt-tolerant' counts as 1 word",
                 "explanation": "Official IELTS marking counts every hyphenated compound as one word. Adding an article ('the salt-tolerant shoots') pushes the count to 3 words and triggers an automatic 0."
               },
               {
@@ -1489,18 +1489,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "0 extra transfer minutes after the 60-minute clock"
                 ],
                 "options": [
-                  "30/40 (75%) with 0 extra transfer minutes",
                   "24/40 (60%) with 10 extra transfer minutes",
-                  "34/40 (85%) with 5 extra transfer minutes"
+                  "34/40 (85%) with 5 extra transfer minutes",
+                  "30/40 (75%) with 0 extra transfer minutes"
                 ],
                 "answer": "30/40 (75%) with 0 extra transfer minutes",
                 "explanation": "Academic Reading Band 7.0 aligns with approximately 30/40 (75% raw accuracy), whereas General Training requires roughly 34/40 (85%), and neither track provides extra answer-transfer minutes."
               }
             ],
             "errorGenomeTags": [
-              "tfng_false_vs_not_given",
-              "short_answer_word_limit",
-              "reading_proof_span_grounding"
+              "eg_absence_vs_contradiction",
+              "eg_word_cap_orthography",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -1717,10 +1717,10 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "archetype": "multiple_choice_single",
                 "prompt": "According to Paragraph E, what long-term risk do executives overlook when they automate routine entry-level tasks?",
                 "options": [
-                  "A — Senior specialists will refuse to collaborate with junior colleagues on strategic planning.",
+                  "A — Senior specialists will refuse to collaborate with junior colleagues on long-term strategic planning or internal mentorship.",
                   "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later.",
-                  "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years.",
-                  "D — Entry-level staff will abandon simulation drills because automated coding eliminates all errors."
+                  "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years of initial deployment.",
+                  "D — Entry-level staff will abandon structured simulation drills because automated coding tools eliminate all production software errors."
                 ],
                 "acceptedAnswers": [
                   "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later."
@@ -1734,10 +1734,10 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "archetype": "multiple_choice_single",
                 "prompt": "What is the writer's main explanation in Paragraph F for the slow initial rise in national productivity statistics after heavy AI investment?",
                 "options": [
-                  "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like electricity.",
-                  "B — Official national statistics refuse to record software-generated output from private companies.",
+                  "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like steam power and grid electricity.",
+                  "B — Official national statistics bureaus refuse to record software-generated output produced inside private service companies.",
                   "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff.",
-                  "D — Corporate spending has been too small to produce measurable efficiency improvements."
+                  "D — Corporate capital spending on new software platforms has remained too small to produce measurable efficiency gains."
                 ],
                 "acceptedAnswers": [
                   "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff."
@@ -1761,11 +1761,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "The writer counters it with a concessive pivot ('yet', 'however', 'misreads')"
                 ],
                 "options": [
-                  "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
-                  "Because every Yes/No/Not Given question has NO as the default answer",
-                  "Because paraphrased claims are automatically marked NO"
+                  "The claim belongs to an outside group later refuted by the writer",
+                  "Every Yes/No/Not Given question uses NO as the statistical default whenever names appear",
+                  "Any paraphrased claim that changes original sentence wording is automatically marked NO"
                 ],
-                "answer": "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
+                "answer": "The claim belongs to an outside group later refuted by the writer",
                 "explanation": "Y/N/NG tracks the writer's own view; always check attribution verbs and concessive turns before deciding."
               },
               {
@@ -1776,11 +1776,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Compare against options A–D and eliminate extreme qualifiers or lexical echoes"
                 ],
                 "options": [
-                  "Pick whichever option contains the highest number of repeated words from the passage",
-                  "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
-                  "Always select the longest option without checking the passage"
+                  "Pick whichever printed option repeats the highest number of surface nouns from the paragraph",
+                  "Read the stem, verify the proof span first, then eliminate distractors by logic",
+                  "Select the longest option with the most qualifying clauses without re-checking the passage text"
                 ],
-                "answer": "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
+                "answer": "Read the stem, verify the proof span first, then eliminate distractors by logic",
                 "explanation": "Forming your own text-grounded mental answer before evaluating A–D immunizes you against lexical-echo distractors."
               },
               {
@@ -1791,18 +1791,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Y/N/NG verifies alignment with the writer's opinions, claims, or attitude"
                 ],
                 "options": [
-                  "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
-                  "Y/N/NG never uses NOT GIVEN as an answer",
-                  "Y/N/NG appears only in General Training Section 1"
+                  "Y/N/NG omits NOT GIVEN completely and forces a binary choice",
+                  "Y/N/NG appears exclusively inside General Training Section 1 notices",
+                  "Y/N/NG tests the writer's views; T/F/NG tests factual statements"
                 ],
-                "answer": "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
+                "answer": "Y/N/NG tests the writer's views; T/F/NG tests factual statements",
                 "explanation": "Y/N/NG evaluates whether a statement agrees with, contradicts, or is absent from the writer's stated opinions and claims."
               }
             ],
             "errorGenomeTags": [
-              "ynng_attribution_confusion",
-              "mcq_lexical_echo_distractor",
-              "concessive_pivot_tracking"
+              "eg_absence_vs_contradiction",
+              "eg_pre_correction_pivot_bait",
+              "eg_qualifier_scope_overreach"
             ],
             "spacedIntervalsDays": [
               1,
@@ -1914,7 +1914,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "A paragraph spends four sentences explaining why converting deep glass office towers into apartments fails daylight and plumbing standards, and briefly mentions in one clause that construction cranes block nearby bus lanes. Which heading fits?",
-              "awkwardBand6Sentence": "Heading ii — Traffic disruption caused by urban construction equipment.",
+              "awkwardBand6Sentence": "Heading ii — Heavy daytime traffic disruption caused across central city avenues by noisy urban construction equipment and delivery trucks.",
               "naturalBand8Sentence": "Heading iv — Physical design barriers that complicate residential conversion of commercial towers.",
               "why": "The crane comment is a single-sentence minor detail; the governing claim of the entire paragraph is the architectural barrier to converting commercial offices into housing."
             }
@@ -2082,11 +2082,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Synthesize the governing argument rather than the opening setup"
                 ],
                 "options": [
-                  "Always exclusively in the first five words of sentence 1",
-                  "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
-                  "Inside the smallest numerical example mentioned once"
+                  "After the contrast pivot, reflecting the paragraph’s governing claim",
+                  "Strictly inside the opening words of sentence one",
+                  "Inside the smallest numerical example near the end"
                 ],
-                "answer": "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
+                "answer": "After the contrast pivot, reflecting the paragraph’s governing claim",
                 "explanation": "Examiners routinely plant setup sentences at the start of a paragraph before pivoting to the paragraph's real claim; always weigh the full arc after the pivot."
               },
               {
@@ -2097,11 +2097,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Paragraph Information lookups then jump directly to likely paragraphs without re-reading the entire passage"
                 ],
                 "options": [
-                  "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
-                  "Matching Paragraph Information is worth zero marks unless Headings are solved first",
-                  "Paragraph Information answers always follow alphabetical order A through F"
+                  "Matching Paragraph Information scores zero marks unless Matching Headings is completed first",
+                  "Headings build a full paragraph map that speeds up Paragraph Info lookups",
+                  "Matching Paragraph Information answers always align alphabetically from Paragraph A through Paragraph F"
                 ],
-                "answer": "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
+                "answer": "Headings build a full paragraph map that speeds up Paragraph Info lookups",
                 "explanation": "Because Paragraph Information questions are scrambled out of passage order, mapping each paragraph during Headings eliminates redundant full-text scans."
               },
               {
@@ -2112,18 +2112,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "It fails to summarize the paragraph's overall purpose"
                 ],
                 "options": [
-                  "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
-                  "A heading that contains fewer than six words",
-                  "A heading written using Roman numerals instead of Arabic digits"
+                  "A concise heading written in under six words",
+                  "A heading labeled with Roman instead of Arabic digits",
+                  "A distractor echoes one minor detail rather than the paragraph’s purpose"
                 ],
-                "answer": "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
+                "answer": "A distractor echoes one minor detail rather than the paragraph’s purpose",
                 "explanation": "Verify that your chosen heading accounts for the majority of the paragraph's argument rather than a single illustration."
               }
             ],
             "errorGenomeTags": [
-              "headings_single_detail_trap",
-              "paragraph_info_abstract_nouns",
-              "mid_paragraph_contrast_pivot"
+              "eg_pre_correction_pivot_bait",
+              "eg_pacing_weight_misallocation",
+              "eg_macro_overview_prompt_omission"
             ],
             "spacedIntervalsDays": [
               1,
@@ -2394,11 +2394,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Stopping at a researcher's first mention misses second-half arguments"
                 ],
                 "options": [
-                  "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
-                  "Because Matching Features questions always appear in strict chronological order",
-                  "Because each researcher can only ever be selected once"
+                  "Researchers often reappear later with a second claim answering another item",
+                  "Matching Features items always follow strict chronological passage order",
+                  "Each named researcher can strictly be selected once only"
                 ],
-                "answer": "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
+                "answer": "Researchers often reappear later with a second claim answering another item",
                 "explanation": "Mapping all appearances of each name up front prevents missing a crucial Paragraph E or F claim tied to a scholar introduced earlier."
               },
               {
@@ -2409,11 +2409,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Exact factual/logical verification against the passage proof span"
                 ],
                 "options": [
-                  "Word length symmetry and alphabetical order",
-                  "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
-                  "Choosing whichever ending shares the most repeated nouns with the stem"
+                  "Matching option word-length symmetry and alphabetical ending letter sequence",
+                  "Grammatical fit with the stem first, then proof-span verification",
+                  "Selecting whichever printed ending shares the most repeated nouns with the stem"
                 ],
-                "answer": "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
+                "answer": "Grammatical fit with the stem first, then proof-span verification",
                 "explanation": "Grammar rapidly cuts the candidate pool, while verbatim proof-span verification blocks grammatically smooth but factually false distractors."
               },
               {
@@ -2424,18 +2424,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "The list of endings (A–F) is scrambled and contains extra distractors"
                 ],
                 "options": [
-                  "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
-                  "No — neither the stems nor the endings follow any passage order",
-                  "Every single lettered ending is always used exactly once"
+                  "No — neither the stems nor the lettered endings follow passage order",
+                  "Every lettered ending in the box must be used exactly once",
+                  "Yes — stems follow passage order while lettered endings are scrambled"
                 ],
-                "answer": "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
+                "answer": "Yes — stems follow passage order while lettered endings are scrambled",
                 "explanation": "Tracking chronological stem progression lets you bracket each search cleanly between the previous and next proof spans."
               }
             ],
             "errorGenomeTags": [
-              "matching_features_multi_mention",
-              "sentence_endings_two_key_filter",
-              "attribution_ownership_check"
+              "eg_absence_vs_contradiction",
+              "eg_aspect_article_clause_monotony",
+              "eg_macro_overview_prompt_omission"
             ],
             "spacedIntervalsDays": [
               1,
@@ -2553,7 +2553,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Summary sentence: 'Exposure to bright overhead lamps late at night delays the body's release of ___ (NO MORE THAN TWO WORDS).' Passage: 'Intense short-wavelength indoor lighting after dusk delays the pineal release of nocturnal melatonin.' Choose the Band 8.0 answer:",
-              "awkwardBand6Sentence": "of nocturnal melatonin (3 words — repeats 'of' and exceeds maxWords)",
+              "awkwardBand6Sentence": "of nocturnal melatonin (3 words — mistakenly repeats the boundary preposition \"of\" printed right before the summary blank and breaks maxWords)",
               "naturalBand8Sentence": "nocturnal melatonin (2 words — exact verbatim noun phrase fitting cleanly after 'of')",
               "why": "'of' is already printed before the blank, so lifting 'nocturnal melatonin' (or 'melatonin') preserves grammatical flow and strictly respects the TWO WORDS cap."
             }
@@ -2700,11 +2700,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Word Box requires selecting a lettered contextual synonym/paraphrase from the supplied list"
                 ],
                 "options": [
-                  "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
-                  "Passage Words allows you to invent your own synonyms freely",
-                  "Word Box always copies exact words verbatim from Paragraph A"
+                  "Passage Words require exact verbatim text; Word Box matches contextual synonyms",
+                  "Passage Words let you invent fresh synonyms within maxWords",
+                  "Word Box options copy exact phrases verbatim from Paragraph A"
                 ],
-                "answer": "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
+                "answer": "Passage Words require exact verbatim text; Word Box matches contextual synonyms",
                 "explanation": "Never paraphrase in Passage-Word gaps, and never expect literal surface copies in Word-Box options—test synonym fit and grammar."
               },
               {
@@ -2715,11 +2715,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Boundary articles/prepositions ('a', 'an', 'of', 'in') so you do not duplicate them"
                 ],
                 "options": [
-                  "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
-                  "Only the title of the passage",
-                  "How many paragraphs follow the summary box"
+                  "Only the passage title to predict general theme vocabulary",
+                  "Required word class plus adjacent articles/prepositions to prevent boundary duplication",
+                  "Total paragraph count remaining below the printed summary box"
                 ],
-                "answer": "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
+                "answer": "Required word class plus adjacent articles/prepositions to prevent boundary duplication",
                 "explanation": "Diagnosing the grammatical socket prevents both wrong-form answers and accidental maxWords violations from duplicated prepositions."
               },
               {
@@ -2730,18 +2730,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Verify directional polarity (positive vs. negative meaning) against the proof span"
                 ],
                 "options": [
-                  "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
-                  "Pick the longest word in the box",
-                  "Avoid any word starting with the same letter as the previous answer"
+                  "Choose the longest academic noun in the box regardless of sentence syntax",
+                  "Rule out any word starting with the same letter as the prior answer",
+                  "Cut wrong word classes first, then check polarity against the proof span"
                 ],
-                "answer": "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
+                "answer": "Cut wrong word classes first, then check polarity against the proof span",
                 "explanation": "Grammar plus semantic polarity eliminates distractors systematically in seconds."
               }
             ],
             "errorGenomeTags": [
-              "summary_boundary_word_duplication",
-              "word_box_synonym_polarity",
-              "grammatical_slot_prediction"
+              "eg_word_cap_orthography",
+              "eg_aspect_article_clause_monotony",
+              "eg_qualifier_scope_overreach"
             ],
             "spacedIntervalsDays": [
               1,
@@ -2852,7 +2852,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Flowchart box (NO MORE THAN TWO WORDS): 'During braking, ___ route electrical energy back to the substation busbar.' Passage: 'When a train decelerates approaching a platform, trackside solid-state inverters route surplus direct current back into the substation busbar.' Choose the Band 8.0 answer:",
-              "awkwardBand6Sentence": "trackside solid-state inverters (3 words — exceeds the TWO WORDS cap)",
+              "awkwardBand6Sentence": "trackside solid-state inverters (3 words — mistakenly repeats \"trackside\" from the printed label before the gap and exceeds the TWO WORDS limit)",
               "naturalBand8Sentence": "solid-state inverters (2 words — 'solid-state' counts as 1 word, matching plural verb 'route')",
               "why": "Official IELTS word counting treats 'solid-state' as one hyphenated word, so 'solid-state inverters' is exactly 2 words and agrees cleanly with the plural verb 'route'."
             }
@@ -2990,11 +2990,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Directional verbs prevent swapping input and output components"
                 ],
                 "options": [
-                  "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
-                  "They tell you which paragraph is longest",
-                  "They allow you to paraphrase component names freely"
+                  "They reveal which single paragraph in the passage contains the longest explanation",
+                  "They separate opposite phases (charging vs. discharging) to prevent swapped parts",
+                  "They signal that you may paraphrase technical component names freely within limits"
                 ],
-                "answer": "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
+                "answer": "They separate opposite phases (charging vs. discharging) to prevent swapped parts",
                 "explanation": "Reversible engineering systems reuse pipes or turbines in opposing directions; verifying flow direction locks the exact stage component."
               },
               {
@@ -3006,17 +3006,17 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 ],
                 "options": [
                   "trackside solid-state inverters",
-                  "solid-state inverters",
-                  "solid state inverter"
+                  "solid state inverter",
+                  "solid-state inverters"
                 ],
                 "answer": "solid-state inverters",
                 "explanation": "Dropping the already-printed word 'trackside' keeps the count strictly at 2 words and preserves the required plural noun 'inverters'."
               }
             ],
             "errorGenomeTags": [
-              "diagram_direction_swap",
-              "hyphenated_word_count_rule",
-              "plural_agreement_diagram_note"
+              "eg_word_cap_orthography",
+              "eg_spatial_map_process_drift",
+              "eg_aspect_article_clause_monotony"
             ],
             "spacedIntervalsDays": [
               1,
@@ -3169,11 +3169,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "archetype": "multiple_choice_multi",
                 "prompt": "Choose TWO letters, A–E: Which TWO real-world vulnerabilities of cryptographic provenance manifests are identified in Paragraph B?",
                 "options": [
-                  "A — Camera manufacturers have refused to support open cryptographic standards inside new studio hardware.",
+                  "A — Major camera manufacturers have universally refused to support open cryptographic standards inside new professional studio hardware.",
                   "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.",
-                  "C — Cryptographic manifests cannot record minor edits such as color adjustments inside closed newsroom workflows.",
+                  "C — Cryptographic manifests cannot record routine newsroom edits such as color adjustments or cropping inside closed editorial workflows.",
                   "D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata.",
-                  "E — Maintaining external lookup registries has been declared illegal under international consumer privacy statutes."
+                  "E — Maintaining external perceptual lookup registries has been declared illegal under international consumer data privacy statutes."
                 ],
                 "acceptedAnswers": [
                   "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.|D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata."
@@ -3188,10 +3188,10 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "prompt": "Choose TWO letters, A–E: Which TWO behavioral patterns emerged from the four-thousand-shopper field experiment described in Paragraph E?",
                 "options": [
                   "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.",
-                  "B — Participants stopped purchasing products entirely from platforms that displayed any verification icon.",
+                  "B — Participants stopped purchasing everyday consumer products entirely from digital platforms that displayed any verification icon or badge.",
                   "C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts.",
-                  "D — Older shoppers understood cryptographic lookup registries significantly faster than younger participants.",
-                  "E — News publishers voluntarily removed all thumbnail images after receiving negative reader feedback."
+                  "D — Older shoppers navigated external cryptographic lookup registries significantly faster and more accurately than younger study participants.",
+                  "E — News publishers voluntarily removed all promotional thumbnail images from their homepages after receiving critical reader survey feedback."
                 ],
                 "acceptedAnswers": [
                   "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.|C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts."
@@ -3279,11 +3279,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Second clause invents an unstated consequence, exaggerates scope, or reverses causality"
                 ],
                 "options": [
-                  "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
-                  "An option written in fewer than six words",
-                  "An option that uses a synonym instead of copying the exact passage word"
+                  "An option whose opening fits the text while its tail adds an unsupported claim",
+                  "A brief distractor option written in fewer than six total words without punctuation",
+                  "Any option that expresses a passage fact using a natural synonym instead of verbatim wording"
                 ],
-                "answer": "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
+                "answer": "An option whose opening fits the text while its tail adds an unsupported claim",
                 "explanation": "Always verify BOTH halves of every option before selecting it—one corrupted tail disqualifies the whole choice."
               },
               {
@@ -3294,11 +3294,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Extreme qualifiers in the prompt often create a direct FALSE contradiction against a hedged passage sentence"
                 ],
                 "options": [
-                  "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
-                  "Because every sentence containing 'every' is automatically NOT GIVEN",
-                  "Because extreme words never appear in IELTS questions"
+                  "Every statement containing extreme quantifiers like \"every\" is automatically graded as NOT GIVEN",
+                  "Academic texts hedge claims, so absolute prompt words often contradict proof spans (FALSE)",
+                  "Official IELTS examiners never place extreme qualifiers inside genuine Reading prompt items"
                 ],
-                "answer": "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
+                "answer": "Academic texts hedge claims, so absolute prompt words often contradict proof spans (FALSE)",
                 "explanation": "Compare the prompt's certainty level directly against the passage's hedging level before locking TRUE or FALSE."
               },
               {
@@ -3309,18 +3309,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Checking all five A–E options inside the prompt's exact scope prevents missing the stronger verbatim match in D or E"
                 ],
                 "options": [
-                  "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
-                  "Options D and E are always the two correct answers",
-                  "Multi-select questions allow selecting three letters if unsure"
+                  "Options D and E are statistically designed to be the two winning answers in multi-select sets",
+                  "Multi-select questions permit shading three letters on the sheet whenever two choices feel uncertain",
+                  "You risk picking a half-true A/B trap and missing a verified match in D/E"
                 ],
-                "answer": "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
+                "answer": "You risk picking a half-true A/B trap and missing a verified match in D/E",
                 "explanation": "Auditing all five choices against the prompt's exact scope takes only 20 extra seconds and safeguards both marks."
               }
             ],
             "errorGenomeTags": [
-              "multi_select_half_true_tail",
-              "extreme_qualifier_contradiction",
-              "prompt_scope_bracket_slip"
+              "eg_qualifier_scope_overreach",
+              "eg_absence_vs_contradiction",
+              "eg_pre_correction_pivot_bait"
             ],
             "spacedIntervalsDays": [
               1,
@@ -3583,11 +3583,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Every careless miss in Section 1 puts unsustainable pressure on the harder Section 3 passage"
                 ],
                 "options": [
-                  "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
-                  "Because Section 1 questions are worth double points compared with Section 3",
-                  "Because GT Reading only grades Section 1"
+                  "GT Band 7.0 needs ~34–35/40, so Section 1 precision cushions harder Section 3 items",
+                  "Section 1 everyday notice questions carry double credit compared with Section 3 workplace passages",
+                  "General Training Reading grades Section 1 separately before deciding whether to score Section 3"
                 ],
-                "answer": "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
+                "answer": "GT Band 7.0 needs ~34–35/40, so Section 1 precision cushions harder Section 3 items",
                 "explanation": "Section 1 carries equal 1-mark items with transparent text, making it the highest-certainty foundation for clearing GT's 34/40 bar."
               },
               {
@@ -3598,11 +3598,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Jump directly to the relevant notice for each question instead of reading all five linearly"
                 ],
                 "options": [
-                  "Read all five notices slowly word-for-word twice before looking at Question 1",
-                  "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
-                  "Guess the notice letter by length of the prompt"
+                  "Read all five notices slowly word-for-word twice from start to finish before viewing Question 1",
+                  "Index the five bold notice titles in 10 seconds, then audit fine-print exceptions per item",
+                  "Predict each matching notice letter from prompt word length before scanning the printed headings"
                 ],
-                "answer": "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
+                "answer": "Index the five bold notice titles in 10 seconds, then audit fine-print exceptions per item",
                 "explanation": "Title indexing turns a 5-text page into an instant lookup directory and protects your 15-minute Section 1 target."
               },
               {
@@ -3613,18 +3613,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Statements that copy a general policy while contradicting its restriction"
                 ],
                 "options": [
-                  "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
-                  "Notices that contain bullet points instead of paragraphs",
-                  "Using British instead of American spelling in the notice title"
+                  "Everyday public notices formatted with short bulleted lists instead of continuous prose paragraphs",
+                  "Workplace advertisements using British spelling conventions rather than American spelling inside notice headings",
+                  "A general permission claim that breaks a fine-print time, fee, or exception clause"
                 ],
-                "answer": "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
+                "answer": "A general permission claim that breaks a fine-print time, fee, or exception clause",
                 "explanation": "Always read right through to 'however', 'provided that', 'except', and time-window boundaries before deciding."
               }
             ],
             "errorGenomeTags": [
-              "gt_section1_exception_clause",
-              "gt_multi_notice_indexing",
-              "gt_short_answer_word_cap"
+              "eg_pacing_weight_misallocation",
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach"
             ],
             "spacedIntervalsDays": [
               1,
@@ -3743,7 +3743,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Handbook Section B states: 'Field technicians must upload an itemized tax receipt to the Expense Portal within fifteen calendar days; credit-card summary slips are not accepted.' Flowchart blank (NO MORE THAN TWO WORDS): 'Submit an itemized ___ via the Expense Portal within 15 days.' Choose the Band 8.0 answer:",
-              "awkwardBand6Sentence": "tax bill (paraphrased instead of copying verbatim handbook terminology)",
+              "awkwardBand6Sentence": "itemized tax bill (paraphrases the handbook phrase instead of copying the exact verbatim noun phrase from the policy text)",
               "naturalBand8Sentence": "tax receipt (2 words — exact verbatim wording fitting directly after 'itemized')",
               "why": "Official IELTS completion items require exact words from the policy text ('tax receipt'), never loose synonyms like 'tax bill'."
             }
@@ -3879,11 +3879,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Document Proof, Approving Authority, and Deadlines/Clawback Caps"
                 ],
                 "options": [
-                  "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+                  "Eligibility, Required Proof, Approving Authority, and Deadlines/Caps",
                   "Author biography, literary metaphors, and emotional tone",
-                  "Counting how many sentences appear in each section"
+                  "Total sentence counts inside each handbook section"
                 ],
-                "answer": "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+                "answer": "Eligibility, Required Proof, Approving Authority, and Deadlines/Caps",
                 "explanation": "Every workplace policy clause is built around who qualifies, what document is required, who approves it, and what deadline or cap applies."
               },
               {
@@ -3894,11 +3894,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Loose paraphrases fail automated and examiner exact-word marking keys"
                 ],
                 "options": [
-                  "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
-                  "Because 'approved' is never allowed in English grammar",
-                  "Because GT Section 2 only accepts numbers as answers"
+                  "Past-participle adjectives are barred from IELTS sheets",
+                  "Completion tasks require exact verbatim passage wording within maxWords",
+                  "GT Section 2 flowcharts accept only numeric dates"
                 ],
-                "answer": "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
+                "answer": "Completion tasks require exact verbatim passage wording within maxWords",
                 "explanation": "Save paraphrasing for Writing; on Reading completion and short-answer blanks, copy the handbook's exact words verbatim within the word cap."
               },
               {
@@ -3909,18 +3909,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Tracing chronological order prevents role mix-ups"
                 ],
                 "options": [
-                  "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
-                  "Reading the section title before answering",
-                  "Checking whether a rule applies to contractors vs. permanent staff"
+                  "Skimming the printed section heading before locating the employee reimbursement clause",
+                  "Checking whether a handbook benefit distinguishes contractors from permanent salaried staff",
+                  "Swapping the initial pre-approver with the downstream payroll or archive office"
                 ],
-                "answer": "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
+                "answer": "Swapping the initial pre-approver with the downstream payroll or archive office",
                 "explanation": "Track each stage of the HR workflow in sequence so initial approvers and final payment offices stay cleanly separated."
               }
             ],
             "errorGenomeTags": [
-              "gt_section2_approver_role_swap",
-              "gt_policy_verbatim_extraction",
-              "gt_eligibility_and_clawback_clause"
+              "eg_macro_overview_prompt_omission",
+              "eg_word_cap_orthography",
+              "eg_absence_vs_contradiction"
             ],
             "spacedIntervalsDays": [
               1,
@@ -4057,7 +4057,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Which sentence belongs inside a Band 8.0 Academic Task 1 Macro Overview paragraph?",
-              "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which shows people cared less about climate change back then.",
+              "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which clearly shows that ordinary citizens and local governments cared much less about climate change policies back then.",
               "naturalBand8Sentence": "Overall, renewable generation expanded sharply enough to displace coal as the leading electricity source by 2025, whereas hydroelectric power held steady across the entire two-decade span.",
               "why": "A Band 8.0 Overview synthesizes macro trends and rank changes without cramming raw year-by-year numbers or speculating about unstated public attitudes."
             }
@@ -4133,7 +4133,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               "TA": "Include a dedicated zero-number Macro Overview capturing both the renewable surge/crossover and coal's decline, and report accurate key benchmarks without external speculation.",
               "CC": "Organize logically into 4 paragraphs: Introduction, Overview, Major Reversals (Solar & Wind vs. Coal), and Moderate/Stable Sources (Natural Gas & Hydroelectric).",
               "LR": "Use precise data-movement collocations ('climbed sixfold', 'commanding share', 'inverse path', 'hovered tightly') rather than repeating 'went up' or 'went down'.",
-              "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily')."
+              "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily'), while avoiding stative progressives ('is consisting of' -> 'consists of') and durational 'since ten years' ('for ten years')."
             }
           },
           "recall": {
@@ -4150,8 +4150,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 ],
                 "options": [
                   "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
-                  "It reduces TA by only 0.5 bands if every data point is listed accurately",
-                  "There is no penalty as long as the essay exceeds 150 words"
+                  "It lowers Task Achievement by only 0.5 bands if every data point is listed accurately",
+                  "There is no score ceiling provided your report exceeds the 150-word floor cleanly"
                 ],
                 "answer": "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
                 "explanation": "A clear Macro Overview summarizing major trends and comparisons is an explicit prerequisite for Band 6.0+ and Band 7.0+ Task Achievement."
@@ -4164,11 +4164,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Report strictly observable chart features and comparisons"
                 ],
                 "options": [
-                  "Comparative ratios between two categories in the final year",
-                  "Speculative outside causes or personal opinions explaining why a trend occurred",
-                  "A zero-number Macro Overview positioned right after the introduction"
+                  "Comparative ratios contrasting two leading categories in the final charted year",
+                  "Speculative outside causes or personal opinions explaining why trends occurred",
+                  "A zero-number Macro Overview placed immediately after the opening paraphrase"
                 ],
-                "answer": "Speculative outside causes or personal opinions explaining why a trend occurred",
+                "answer": "Speculative outside causes or personal opinions explaining why trends occurred",
                 "explanation": "Academic Task 1 is strictly objective data synthesis; unstated causes or opinions hurt Task Achievement."
               },
               {
@@ -4179,18 +4179,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Minimum 150 net original words"
                 ],
                 "options": [
-                  "20 minutes maximum · 150+ net words (1/3 of Writing score)",
                   "30 minutes maximum · 200+ net words (50% of Writing score)",
-                  "15 minutes maximum · 100+ net words (1/4 of Writing score)"
+                  "15 minutes maximum · 100+ net words (1/4 of Writing score)",
+                  "20 minutes maximum · 150+ net words (1/3 of Writing score)"
                 ],
                 "answer": "20 minutes maximum · 150+ net words (1/3 of Writing score)",
                 "explanation": "Task 1 carries 1/3 of the Writing paper score, requires at least 150 net words, and must stop at 20 minutes so Task 2 retains its full 40 minutes."
               }
             ],
             "errorGenomeTags": [
-              "task1_missing_overview_cap",
-              "task1_no_outside_speculation",
-              "task1_comparative_grouping"
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -4407,11 +4407,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoid clockwise mechanical listing slice by slice"
                 ],
                 "options": [
-                  "List each slice clockwise in alphabetical order from top to bottom",
-                  "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
-                  "Describe only the pie chart in Body 1 and omit the demographic table to save time"
+                  "Group dominant/expanding slices in Body 1 and smaller/shrinking slices in Body 2",
+                  "List every pie slice clockwise in strict alphabetical order",
+                  "Summarize only the pie chart and omit the companion table"
                 ],
-                "answer": "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+                "answer": "Group dominant/expanding slices in Body 1 and smaller/shrinking slices in Body 2",
                 "explanation": "Magnitude and directional grouping creates crisp analytical cohesion and fulfills Task Achievement across both visuals."
               },
               {
@@ -4424,7 +4424,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "options": [
                   "'Almost half' for 34% and 'nearly a quarter' for 5%",
                   "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
-                  "'Exactly a third' for 34% and 'almost zero' for 5%"
+                  "'Exactly one-third' for 34% and 'virtually zero' for 5%"
                 ],
                 "answer": "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
                 "explanation": "Precision matters: 33.3% is one-third (so 34% is 'slightly over one-third') and 5% equals exactly one-twentieth."
@@ -4437,18 +4437,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Use neutral correlation language ('alongside', 'as median age climbed')"
                 ],
                 "options": [
-                  "State that rising hospital prices and poor diets forced retirees to spend more",
-                  "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
-                  "Recommend that governments subsidize senior insurance in your concluding paragraph"
+                  "Explain that hospital prices and diets forced higher spending",
+                  "Recommend government senior medical subsidies inside your closing paragraph",
+                  "Report healthcare rising alongside median age without speculating on causes"
                 ],
-                "answer": "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+                "answer": "Report healthcare rising alongside median age without speculating on causes",
                 "explanation": "Academic Task 1 reports observable relationships neutrally and never adds outside explanations or policy recommendations."
               }
             ],
             "errorGenomeTags": [
-              "task1_clockwise_pie_listing",
-              "task1_imprecise_fraction_lexis",
-              "task1_dual_visual_omission"
+              "eg_macro_overview_prompt_omission",
+              "eg_memorized_cliche_register",
+              "eg_qualifier_scope_overreach"
             ],
             "spacedIntervalsDays": [
               1,
@@ -4665,11 +4665,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Highlights how the ranking or disparity in Visual 1 aligns with Visual 2"
                 ],
                 "options": [
-                  "Describing only the bar chart in the Overview and saving the table for the final line",
-                  "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
-                  "Listing all sixteen numerical cells in the Overview so the examiner sees full accuracy"
+                  "Integrating Visual 1’s main trend with its aligned pattern in Visual 2 without numbers",
+                  "Summarizing only the bar chart while saving the table for last",
+                  "Listing all sixteen numerical cells inside the opening Overview paragraph"
                 ],
-                "answer": "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+                "answer": "Integrating Visual 1’s main trend with its aligned pattern in Visual 2 without numbers",
                 "explanation": "Both visuals must be represented in the Macro Overview, and noting their shared alignment demonstrates Band 7.5+ synthesis."
               },
               {
@@ -4680,9 +4680,9 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoid unverified causal claims ('proved that jobs ruined grades')"
                 ],
                 "options": [
-                  "'Proved beyond doubt that paid work causes academic failure'",
+                  "'Proved beyond any doubt that student part-time jobs directly cause academic failure'",
                   "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
-                  "'Showed that Humanities departments do not care about student scholarships'"
+                  "'Demonstrated that Humanities university departments neglect their undergraduate scholarship recipients'"
                 ],
                 "answer": "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
                 "explanation": "Neutral correlation wording reports exact observable alignment while preserving strict Academic Task 1 objectivity."
@@ -4695,18 +4695,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "State units explicitly whenever switching metrics"
                 ],
                 "options": [
-                  "Comparing Healthcare and Humanities in the same paragraph",
-                  "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
-                  "Writing four structured paragraphs instead of two"
+                  "Comparing Healthcare and Humanities completion rates side by side inside the same body paragraph",
+                  "Structuring the report across four focused paragraphs rather than merging into two dense blocks",
+                  "Mixing percentage-point gaps with percentages or dropping unit shifts (% vs. hrs/wk)"
                 ],
-                "answer": "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+                "answer": "Mixing percentage-point gaps with percentages or dropping unit shifts (% vs. hrs/wk)",
                 "explanation": "Clearly labeling units ('percentage points', 'hours per week', '% grant coverage') protects both TA and LR precision."
               }
             ],
             "errorGenomeTags": [
-              "task1_disconnected_mixed_charts",
-              "task1_causal_overreach_speculation",
-              "task1_mixed_unit_confusion"
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach",
+              "eg_word_cap_orthography"
             ],
             "spacedIntervalsDays": [
               1,
@@ -4823,7 +4823,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Which sentence transitions smoothly from Stage 2 (shredding) to Stage 3 (magnetic/density sorting) at Band 8.0?",
-              "awkwardBand6Sentence": "Secondly, workers shred the packs. Thirdly, they separate aluminum casings and collect black mass powder.",
+              "awkwardBand6Sentence": "Firstly, factory workers collect the old packs. Secondly, they shred every single battery pack into tiny bits. Thirdly, they separate aluminum casings and collect black mass powder in large storage containers.",
               "naturalBand8Sentence": "Once the discharged modules have been mechanically shredded, magnetic and air-density separators strip away aluminum casings and plastic films to isolate fine mineral-rich black mass.",
               "why": "Using a present-perfect passive time clause ('Once ... have been mechanically shredded') eliminates mechanical starters and highlights the exact material transformation."
             }
@@ -4877,11 +4877,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Whether the process is linear or closed-loop, grouped into macro phases"
                 ],
                 "options": [
-                  "A detailed list of every temperature and chemical name from Stage 1 to Stage 7",
-                  "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
-                  "An opinion about why battery recycling helps reduce municipal pollution"
+                  "Stage count, initial input, final output, macro phases, and linear vs. closed-loop flow",
+                  "An exhaustive list of every furnace temperature and chemical reagent from Stage 1 to Stage 7",
+                  "A personal evaluation arguing why lithium battery recycling lowers municipal landfill pollution levels"
                 ],
-                "answer": "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+                "answer": "Stage count, initial input, final output, macro phases, and linear vs. closed-loop flow",
                 "explanation": "Even without numbers, a Process Overview must synthesize stage count, input/output boundaries, macro phases, and loop structure to unlock Band 7.0+ TA."
               },
               {
@@ -4892,11 +4892,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Keep focus on materials undergoing transformation rather than unnamed workers"
                 ],
                 "options": [
-                  "Past-simple active voice ('workers shredded the packs yesterday')",
-                  "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
-                  "Future continuous voice ('factories will be recycling batteries')"
+                  "Past-simple active voice ('factory workers shredded all battery packs yesterday afternoon')",
+                  "Present-simple passive ('cells are fed into shredders and metals are extracted')",
+                  "Future continuous active ('modern recycling plants will be processing used battery packs')"
                 ],
-                "answer": "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+                "answer": "Present-simple passive ('cells are fed into shredders and metals are extracted')",
                 "explanation": "Industrial processes represent permanent general procedures focused on material transformation, making present-simple passive the authentic Academic standard."
               },
               {
@@ -4907,18 +4907,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Examples: 'Once depleted,', 'Before entering...', 'After impurities are filtered out,'"
                 ],
                 "options": [
-                  "'Firstly... Secondly... Thirdly... Moreover...'",
-                  "'Once completely depleted, ... before the cells are fed into sealed shredders'",
-                  "'In addition to that, another thing happens next'"
+                  "'Firstly, ... Secondly, ... Thirdly, ... Moreover, ... Finally, ...'",
+                  "'In addition to that earlier step, another factory machine works right next'",
+                  "'Once depleted, ... before the cells are fed into sealed shredders'"
                 ],
-                "answer": "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+                "answer": "'Once depleted, ... before the cells are fed into sealed shredders'",
                 "explanation": "Subordinate time clauses elevate both Coherence & Cohesion (CC) and Grammatical Range & Accuracy (GRA) simultaneously."
               }
             ],
             "errorGenomeTags": [
-              "task1_missing_process_overview",
-              "task1_active_worker_overuse",
-              "task1_mechanical_process_linkers"
+              "eg_spatial_map_process_drift",
+              "eg_aspect_article_clause_monotony",
+              "eg_mechanical_linker_reference"
             ],
             "spacedIntervalsDays": [
               1,
@@ -5035,7 +5035,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "A 1995 map shows brick grain silos in the northeast; the Present-Day map keeps the brick structure as an art museum. Which Band 8.0 verb choice is exact?",
-              "awkwardBand6Sentence": "The brick grain silos at the top right were destroyed and changed into an art museum.",
+              "awkwardBand6Sentence": "The old red brick grain silos located over at the top right side of the harbour map were completely destroyed and changed into a brand-new modern maritime art museum building.",
               "naturalBand8Sentence": "In the northeastern quadrant, the historic brick grain silos have been preserved externally and repurposed into a contemporary maritime art museum.",
               "why": "'Destroyed' contradicts keeping the brick structure; 'have been repurposed into' uses accurate Present Perfect Passive for a 1995-to-Present adaptive reuse."
             }
@@ -5096,11 +5096,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Connects past redevelopment directly to current visible state"
                 ],
                 "options": [
-                  "Present continuous active ('they are building a tram line in 1995')",
-                  "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
-                  "Future passive ('the warehouses will have been demolished')"
+                  "Present Perfect Passive ('warehouses have been demolished for apartments')",
+                  "Present continuous active ('crews are demolishing warehouses in 1995')",
+                  "Future perfect passive ('warehouses will have been demolished')"
                 ],
-                "answer": "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+                "answer": "Present Perfect Passive ('warehouses have been demolished for apartments')",
                 "explanation": "Past-to-Present map transformations link historical changes to the present day, making Present Perfect Passive the gold-standard form."
               },
               {
@@ -5111,9 +5111,9 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoid 'demolished' or 'knocked down'"
                 ],
                 "options": [
-                  "'Demolished and flattened into a museum'",
+                  "'Completely demolished and flattened into a brand-new museum'",
                   "'Retained and repurposed into a Maritime Heritage Museum'",
-                  "'Relocated completely off the map'"
+                  "'Relocated entirely off the harbour map toward the south'"
                 ],
                 "answer": "'Retained and repurposed into a Maritime Heritage Museum'",
                 "explanation": "Distinguishing demolition from adaptive conversion demonstrates Band 8.0 Lexical Resource precision and factual accuracy."
@@ -5126,18 +5126,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Provides contrast against surrounding redevelopment"
                 ],
                 "options": [
-                  "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
-                  "Because you must reach 300 words on Academic Task 1",
-                  "Unchanged features should always be ignored so the report stays brief"
+                  "Unchanged landmarks are required strictly to reach 300 words",
+                  "Unchanged features should be omitted to keep reports brief",
+                  "Unchanged landmarks act as spatial anchors and complete the comparison"
                 ],
-                "answer": "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+                "answer": "Unchanged landmarks act as spatial anchors and complete the comparison",
                 "explanation": "Noting preserved landmarks ('remains intact') anchors spatial descriptions cleanly and strengthens Task Achievement."
               }
             ],
             "errorGenomeTags": [
-              "task1_vague_spatial_directions",
-              "task1_map_tense_mismatch",
-              "task1_omitted_preserved_landmark"
+              "eg_aspect_article_clause_monotony",
+              "eg_spatial_map_process_drift",
+              "eg_macro_overview_prompt_omission"
             ],
             "spacedIntervalsDays": [
               1,
@@ -5297,8 +5297,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "'Yours sincerely,' is reserved for named recipients (e.g., Dear Ms. Khan,)"
                 ],
                 "options": [
-                  "Yours sincerely,",
                   "Yours faithfully,",
+                  "Yours sincerely,",
                   "Best wishes,"
                 ],
                 "answer": "Yours faithfully,",
@@ -5312,11 +5312,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Maintain full uncontracted formal verbs throughout"
                 ],
                 "options": [
-                  "Including a concrete candidate reference number and date",
-                  "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
-                  "Writing a dedicated paragraph for each of the three prompt bullets"
+                  "Including an exact candidate reference number and formal examination date",
+                  "Using contractions ('I can't attend') or casual openings ('Hi there')",
+                  "Organizing a clear dedicated paragraph for each of the three prompt bullets"
                 ],
-                "answer": "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+                "answer": "Using contractions ('I can't attend') or casual openings ('Hi there')",
                 "explanation": "Contractions and casual slang break formal register consistency, lowering Task Achievement and Lexical Resource."
               },
               {
@@ -5327,18 +5327,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Every bullet needs concrete, balanced extension"
                 ],
                 "options": [
-                  "There is no penalty because total length exceeded 150 words",
-                  "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
-                  "Only Grammatical Range is affected"
+                  "There is zero rubric penalty provided total letter length clears 150 words",
+                  "Only Grammatical Range & Accuracy is reduced while Task Achievement stays Band 8.0",
+                  "Task Achievement caps near Band 6.0 because one bullet lacks extension"
                 ],
-                "answer": "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+                "answer": "Task Achievement caps near Band 6.0 because one bullet lacks extension",
                 "explanation": "Band 7.0+ Task Achievement requires clear, balanced development of all three bullet points."
               }
             ],
             "errorGenomeTags": [
-              "task1_gt_formal_contraction_slip",
-              "task1_gt_salutation_signoff_mismatch",
-              "task1_gt_underdeveloped_bullet"
+              "eg_mechanical_linker_reference",
+              "eg_memorized_cliche_register",
+              "eg_macro_overview_prompt_omission"
             ],
             "spacedIntervalsDays": [
               1,
@@ -5499,9 +5499,9 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Warm yet respectful professional distance"
                 ],
                 "options": [
-                  "Dear Sir or Madam, ... Yours faithfully,",
                   "Dear Mr. Alvarez, ... Kind regards,",
-                  "Hey Alvarez! ... Catch ya later,"
+                  "Dear Sir or Madam, ... Yours faithfully,",
+                  "Hey Alvarez! ... Catch you later,"
                 ],
                 "answer": "Dear Mr. Alvarez, ... Kind regards,",
                 "explanation": "Addressing a named coordinator with 'Dear Mr. Alvarez,' and closing with 'Kind regards,' hits the exact semi-formal tone."
@@ -5514,11 +5514,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Tone mismatch lowers both Task Achievement and Lexical Resource"
                 ],
                 "options": [
-                  "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
-                  "Because formal vocabulary is never allowed in IELTS Writing",
-                  "Because the sentence is too short to meet the word count"
+                  "Formal vocabulary and polite indirect requests are strictly banned across GT Writing",
+                  "Stiff bureaucratic legalese clashes with a named host or friend register",
+                  "Opening with legal phrasing leaves too few words to pass the 150-word floor"
                 ],
-                "answer": "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+                "answer": "Stiff bureaucratic legalese clashes with a named host or friend register",
                 "explanation": "GT Task 1 explicitly assesses appropriate register calibration to the specified reader."
               },
               {
@@ -5529,18 +5529,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Formal letters require contraction-free diplomatic language and formal sign-off"
                 ],
                 "options": [
-                  "Personal letters do not need to answer all three bullet points",
-                  "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
-                  "Personal letters require only 80 words instead of 150"
+                  "Personal letters to friends skip the third prompt bullet whenever total length passes 150 words",
+                  "Personal letters require only an 80-word note rather than the standard 150-word minimum",
+                  "Personal letters use first-name tone and natural contractions while covering all 3 bullets"
                 ],
-                "answer": "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+                "answer": "Personal letters use first-name tone and natural contractions while covering all 3 bullets",
                 "explanation": "Every GT Task 1 letter requires 150+ words and full 3-bullet coverage, while tone adapts authentically to the recipient."
               }
             ],
             "errorGenomeTags": [
-              "task1_gt_register_mismatch",
-              "task1_gt_stiff_legalese_trap",
-              "task1_gt_indirect_question_polish"
+              "eg_memorized_cliche_register",
+              "eg_mechanical_linker_reference",
+              "eg_macro_overview_prompt_omission"
             ],
             "spacedIntervalsDays": [
               1,
@@ -5723,11 +5723,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Net count drops to 242 words—below the 250-word minimum"
                 ],
                 "options": [
-                  "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
-                  "Copied prompt words count normally as long as they appear inside the introduction",
-                  "Copied words only affect Pronunciation and Speaking, never Writing"
+                  "Copied strings are discounted to 242 net words, triggering an under-length penalty",
+                  "Copied strings count normally whenever placed inside the introduction",
+                  "Verbatim repetition only lowers Speaking scores, never Writing counts"
                 ],
-                "answer": "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+                "answer": "Copied strings are discounted to 242 net words, triggering an under-length penalty",
                 "explanation": "Official IELTS examiners exclude copied rubric/prompt strings from your net word count, which can push borderline drafts under the 250-word floor."
               },
               {
@@ -5738,11 +5738,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Preserve natural domain collocations rather than unnatural thesaurus swaps"
                 ],
                 "options": [
-                  "Replacing every single noun with a rare dictionary synonym regardless of collocation",
-                  "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
-                  "Copying the prompt verbatim and adding 'In modern society' at the start"
+                  "Swapping every noun for an obscure thesaurus word",
+                  "Restructuring clause syntax and nominalizing concepts with natural collocations",
+                  "Copying prompt text verbatim after \"In modern society\""
                 ],
-                "answer": "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+                "answer": "Restructuring clause syntax and nominalizing concepts with natural collocations",
                 "explanation": "Syntactic paraphrasing eliminates copied strings cleanly while protecting naturalness and lexical precision."
               },
               {
@@ -5753,18 +5753,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Band 7.0+ requires a clear position throughout the response"
                 ],
                 "options": [
-                  "Because it exceeds the two-sentence introduction limit",
-                  "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
-                  "Because personal pronouns are banned in IELTS Writing Task 2"
+                  "It breaks an official examiner rule limiting Task 2 introductions strictly to one sentence",
+                  "First-person pronouns such as \"I\" and \"my\" are banned inside IELTS Opinion essays",
+                  "It hides your actual thesis stance instead of keeping your position clear throughout"
                 ],
-                "answer": "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+                "answer": "It hides your actual thesis stance instead of keeping your position clear throughout",
                 "explanation": "Band 7.0+ Task Response requires a clear position throughout the response, starting with an explicit thesis in the introduction."
               }
             ],
             "errorGenomeTags": [
-              "task2_copied_prompt_discount",
-              "task2_hollow_thesis_ceiling",
-              "task2_mechanical_linker_overuse"
+              "eg_word_cap_orthography",
+              "eg_memorized_cliche_register",
+              "eg_macro_overview_prompt_omission"
             ],
             "spacedIntervalsDays": [
               1,
@@ -5881,7 +5881,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Which thesis statement handles an Opinion prompt on rehabilitation vs. longer prison sentences at Band 8.0?",
-              "awkwardBand6Sentence": "In this essay I will examine both longer prison terms and job training, because prisons never work for anyone and every offender just needs a chance.",
+              "awkwardBand6Sentence": "In this essay I will discuss about both longer prison terms and job training programmes, because prisons never really work for any offender anywhere in society and every single person just deserves another free chance.",
               "naturalBand8Sentence": "While secure custody remains essential for dangerous repeat offenders, I largely agree that directing non-violent first-time lawbreakers into certified vocational training and restorative restitution reduces recidivism far more effectively than prolonged imprisonment.",
               "why": "Combines an explicit extent ('largely agree'), realistic scope qualification, and zero hollow announcements or sweeping generalizations."
             }
@@ -5932,11 +5932,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Demonstrates nuanced Band 7.5+ critical judgment instead of sweeping over-generalization"
                 ],
                 "options": [
-                  "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
-                  "Because examiners deduct marks whenever a student chooses either agree or disagree",
-                  "Because qualified sentences automatically count double toward the 250-word floor"
+                  "It avoids easy counter-examples while keeping your stance clear and defensible",
+                  "Examiners penalize essays that commit clearly to either agreeing or disagreeing",
+                  "Qualified concessive clauses automatically count double toward the 250-word floor"
                 ],
-                "answer": "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+                "answer": "It avoids easy counter-examples while keeping your stance clear and defensible",
                 "explanation": "Nuanced extent qualification shows mature analytical control while keeping your stance completely consistent from start to finish."
               },
               {
@@ -5947,11 +5947,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Never abandon or contradict your original stance"
                 ],
                 "options": [
-                  "Spend the entire paragraph proving the opposite side so the essay stays neutral",
-                  "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
-                  "Copy the prompt verbatim into the middle of the paragraph"
+                  "Devote all of Body 2 to proving the opposite side",
+                  "Concede one plausible concern briefly, then pivot immediately to your rebuttal",
+                  "Repeat the exact prompt wording midway through Body 2"
                 ],
-                "answer": "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+                "answer": "Concede one plausible concern briefly, then pivot immediately to your rebuttal",
                 "explanation": "Concession-plus-rebuttal strengthens persuasion without falling into self-contradiction."
               },
               {
@@ -5962,18 +5962,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Matches causal strength to realistic evidence"
                 ],
                 "options": [
-                  "Job training always fixes every single criminal forever without exception.",
-                  "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
-                  "Nobody in society ever benefits from prison rules."
+                  "Compulsory job training programs always fix every single criminal completely forever without a single exception.",
+                  "Nobody across modern society ever gains any meaningful safety benefit from custodial prison sentences.",
+                  "Structured trade certification paired with probation tends to lower repeat offending among low-risk offenders."
                 ],
-                "answer": "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+                "answer": "Structured trade certification paired with probation tends to lower repeat offending among low-risk offenders.",
                 "explanation": "Calibrated hedging ('tends to reduce', 'among low-risk lawbreakers') reflects authentic academic rigor."
               }
             ],
             "errorGenomeTags": [
-              "task2_absolutist_overgeneralization",
-              "task2_mid_essay_stance_flip",
-              "task2_unrebutted_concession"
+              "eg_qualifier_scope_overreach",
+              "eg_macro_overview_prompt_omission",
+              "eg_aspect_article_clause_monotony"
             ],
             "spacedIntervalsDays": [
               1,
@@ -6090,7 +6090,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Why does attributing View A with 'Proponents of continuous monitoring argue...' instead of stating it as bare fact protect Band 8.0 Task Response?",
-              "awkwardBand6Sentence": "Continuous monitoring boosts office fairness and improves every employee's performance. However, autonomous grading is better because monitoring ruins trust.",
+              "awkwardBand6Sentence": "Firstly, continuous digital monitoring always boosts office fairness and improves every single employee performance metric immediately. However, on the other hand, autonomous grading is obviously much better because workplace monitoring completely destroys staff trust.",
               "naturalBand8Sentence": "Advocates of automated monitoring maintain that real-time metrics help managers detect workload bottlenecks fairly; nevertheless, conflating screen activity with analytical value often erodes staff trust.",
               "why": "Distancing attribution ('Advocates... maintain') prevents the essay from contradicting its own stance when transitioning into your endorsed opinion."
             }
@@ -6141,11 +6141,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Never hidden until the final sentence"
                 ],
                 "options": [
-                  "Only in the final sentence of the conclusion so the body stays surprising",
-                  "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
-                  "Omitted completely so the essay sounds unbiased"
+                  "Stated in the intro, reinforced in body evaluation, and synthesized in the conclusion",
+                  "Withheld strictly until the closing sentence of the conclusion so the body sounds neutral",
+                  "Omitted throughout the entire essay so both opposing viewpoints receive identical endorsement"
                 ],
-                "answer": "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+                "answer": "Stated in the intro, reinforced in body evaluation, and synthesized in the conclusion",
                 "explanation": "Band 7.0+ Task Response explicitly demands a clear position throughout the entire essay."
               },
               {
@@ -6156,11 +6156,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Then exposing its genuine practical boundary or limitation"
                 ],
                 "options": [
-                  "Mocking the opposing side with exaggerated insults to prove your view quickly",
-                  "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
-                  "Giving 90% of the essay to the opposing view and only one sentence to your own"
+                  "Dismissing the opposing view with exaggerated caricatures so your preferred side looks stronger",
+                  "Presenting the opposing view’s strongest rationale in third-person before showing its limit",
+                  "Devoting 90% of the essay to the opposing view and one line to your own stance"
                 ],
-                "answer": "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+                "answer": "Presenting the opposing view’s strongest rationale in third-person before showing its limit",
                 "explanation": "Fair steelmanning fulfills the 'discuss both views' mandate without weakening your own eventual verdict."
               },
               {
@@ -6172,17 +6172,17 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 ],
                 "options": [
                   "'Software surveillance is the single best way to manage every modern worker.'",
-                  "'Advocates of continuous digital monitoring present a practical operational rationale...'",
-                  "'Everyone knows tracking is right and also wrong at the same time.'"
+                  "'Everyone knows tracking is right and also wrong at the same time.'",
+                  "'Advocates of continuous digital monitoring present a practical operational rationale...'"
                 ],
                 "answer": "'Advocates of continuous digital monitoring present a practical operational rationale...'",
                 "explanation": "Clear attribution signals that the claim belongs to proponents of View A, preventing contradiction when you champion View B."
               }
             ],
             "errorGenomeTags": [
-              "task2_delayed_opinion_conclusion",
-              "task2_strawman_opposing_view",
-              "task2_unattributed_voice_clash"
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach",
+              "eg_absence_vs_contradiction"
             ],
             "spacedIntervalsDays": [
               1,
@@ -6350,11 +6350,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Two deep causes allow clear 1-to-1 alignment with two specific solutions"
                 ],
                 "options": [
-                  "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
-                  "Because IELTS prohibits mentioning more than two nouns in any body paragraph",
-                  "Because five causes would automatically violate the 250-word ceiling"
+                  "Two deep causes permit multi-step mechanisms and 1-to-1 pairing with remedies",
+                  "Official IELTS rules prohibit citing more than two nouns inside any body paragraph",
+                  "Listing five separate causes automatically breaches a strict 250-word upper ceiling"
                 ],
-                "answer": "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+                "answer": "Two deep causes permit multi-step mechanisms and 1-to-1 pairing with remedies",
                 "explanation": "Examiners explicitly cap undeveloped laundry lists at Band 6.0; depth and logical chain development unlock Band 7.5–8.0."
               },
               {
@@ -6365,11 +6365,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Show how the lever changes real-world behavior"
                 ],
                 "options": [
-                  "Adding 'Firstly' and 'Moreover' at the beginning of the sentence",
-                  "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
-                  "Repeating the essay prompt inside the solution paragraph"
+                  "Inserting formulaic signposts like \"Firstly\" and \"Moreover\" ahead of every recommendation",
+                  "Naming the actor, enforceable lever, and how it neutralizes a stated root cause",
+                  "Copying the prompt wording verbatim inside the opening line of the solution paragraph"
                 ],
-                "answer": "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+                "answer": "Naming the actor, enforceable lever, and how it neutralizes a stated root cause",
                 "explanation": "Specific institutional mechanisms demonstrate mature policy reasoning and elevate both TR and LR."
               },
               {
@@ -6380,18 +6380,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoids disconnected or mismatched remedies"
                 ],
                 "options": [
-                  "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
-                  "Ensure Body 2 introduces completely new unrelated problems to broaden the topic",
-                  "Put all solutions into one short sentence inside the conclusion"
+                  "Introduce fresh unrelated social issues in Body 2 to showcase wider topic vocabulary",
+                  "Compress every policy remedy into one closing sentence at the end of the conclusion",
+                  "Map Solution 1 and Solution 2 1-to-1 onto Cause 1 and Cause 2 via callbacks"
                 ],
-                "answer": "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+                "answer": "Map Solution 1 and Solution 2 1-to-1 onto Cause 1 and Cause 2 via callbacks",
                 "explanation": "1-to-1 mirroring locks Task Response and Coherence & Cohesion together seamlessly."
               }
             ],
             "errorGenomeTags": [
-              "task2_undeveloped_cause_list",
-              "task2_vague_awareness_solution",
-              "task2_mismatched_cause_remedy"
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach",
+              "eg_mechanical_linker_reference"
             ],
             "spacedIntervalsDays": [
               1,
@@ -6559,11 +6559,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Band 7.0+ requires an explicit weighing judgment supported by a clear standard"
                 ],
                 "options": [
-                  "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
-                  "Because you are only allowed to discuss advantages and must ignore disadvantages completely",
-                  "Because Body 1 must always be twice as long as Body 2"
+                  "The prompt demands an explicit value verdict proving why one side outweighs the other",
+                  "You must argue exclusively for advantages while omitting all disadvantages from the essay",
+                  "Official Task Response rules mandate that Body 1 be twice the length of Body 2"
                 ],
-                "answer": "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+                "answer": "The prompt demands an explicit value verdict proving why one side outweighs the other",
                 "explanation": "'Outweigh' requires explicit comparative weighting (e.g., permanence, scale, or irreversibility), not neutral listing."
               },
               {
@@ -6574,11 +6574,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Provides objective criteria for why the scale tips"
                 ],
                 "options": [
-                  "Simply claiming 'There are three pros and only two cons, so pros win'",
-                  "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
-                  "Ending with 'Every coin has two sides so both are equal'"
+                  "Claiming \"three pros beat two cons, so pros win\"",
+                  "Weighing short-term seasonal inflows against permanent housing displacement and ecological loss",
+                  "Closing with \"every coin has two equal sides\""
                 ],
-                "answer": "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+                "answer": "Weighing short-term seasonal inflows against permanent housing displacement and ecological loss",
                 "explanation": "Evaluating relative permanence, scope, and reversibility demonstrates Band 8.0 critical sophistication."
               },
               {
@@ -6589,18 +6589,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Example: 'Far heavier and more permanent are the structural costs...'"
                 ],
                 "options": [
-                  "'Secondly, here are some disadvantages too.'",
-                  "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
-                  "'In a nutshell, I will now list the opposite side.'"
+                  "'Secondly, moreover, here are several major disadvantages that also exist in tourist cities.'",
+                  "'In a nutshell, I will now list the opposite negative side of mass tourism.'",
+                  "'Far heavier are the permanent structural costs borne by year-round residents and ecosystems.'"
                 ],
-                "answer": "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+                "answer": "'Far heavier are the permanent structural costs borne by year-round residents and ecosystems.'",
                 "explanation": "A comparative inverted transition links paragraphs cohesively while reinforcing both GRA and TR."
               }
             ],
             "errorGenomeTags": [
-              "task2_unweighed_pros_cons_list",
-              "task2_missing_outweigh_criterion",
-              "task2_fence_sitting_conclusion"
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach",
+              "eg_mechanical_linker_reference"
             ],
             "spacedIntervalsDays": [
               1,
@@ -6768,11 +6768,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Uneven prompt coverage caps TR around Band 6.0"
                 ],
                 "options": [
-                  "Dedicating Body 1 equally to Question 1 and Body 2 equally to Question 2",
-                  "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
-                  "Stating answers to both sub-questions inside the introduction thesis"
+                  "Over-investing in Question 1 and squeezing Question 2 into one brief remark",
+                  "Allocating Body Paragraph 1 to Question 1 and Body Paragraph 2 equally to Question 2",
+                  "Previewing direct answers to both sub-questions upfront inside the introduction thesis"
                 ],
-                "answer": "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+                "answer": "Over-investing in Question 1 and squeezing Question 2 into one brief remark",
                 "explanation": "Both sub-questions carry equal weight; starving Question 2 caps Task Response immediately."
               },
               {
@@ -6783,11 +6783,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Creates one unified narrative instead of two disconnected mini-essays"
                 ],
                 "options": [
-                  "Start cold with 'Now I will answer the second question of the essay prompt'",
-                  "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
-                  "Repeat the exact wording of the prompt question verbatim"
+                  "Open cold with \"Now I will answer question two\"",
+                  "Bridge back to Body 1 ('Because cost drives that barrier, municipal funding...')",
+                  "Copy the second prompt question verbatim as a header"
                 ],
-                "answer": "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+                "answer": "Bridge back to Body 1 ('Because cost drives that barrier, municipal funding...')",
                 "explanation": "A conceptual bridge binds both sub-prompts into one cohesive Band 8.0 essay."
               },
               {
@@ -6798,18 +6798,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Zero hollow announcement sentences"
                 ],
                 "options": [
-                  "Only a paraphrase of the topic with no stance until Body 2",
-                  "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
-                  "A rhetorical question copied straight from the prompt"
+                  "Only a broad topic paraphrase while withholding any answer until Body Paragraph 2",
+                  "A rhetorical question lifted directly from the prompt to create dramatic suspense",
+                  "Direct preview answers to both Question 1 and Question 2 in fresh syntax"
                 ],
-                "answer": "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+                "answer": "Direct preview answers to both Question 1 and Question 2 in fresh syntax",
                 "explanation": "Previewing both answers establishes immediate Task Response clarity from the opening paragraph."
               }
             ],
             "errorGenomeTags": [
-              "task2_uneven_dual_prompt_coverage",
-              "task2_incomplete_dual_thesis",
-              "task2_disconnected_two_part_body"
+              "eg_macro_overview_prompt_omission",
+              "eg_mechanical_linker_reference",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -6921,7 +6921,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "Which sentence upgrades 'Moreover, companies hide paid posts inside videos, and this makes teens buy useless gadgets' to Band 8.0 Cohesion & Nominalization?",
-              "awkwardBand6Sentence": "Furthermore, companies also disguise advertisements as creator videos, and this causes teenagers to purchase unnecessary items.",
+              "awkwardBand6Sentence": "Furthermore, moreover, large social media companies also constantly disguise paid promotional advertisements as ordinary creator videos, and this common marketing practice directly causes impressionable teenagers to purchase many unnecessary consumer items.",
               "naturalBand8Sentence": "Disguising sponsored placements as organic creator reviews further erodes commercial transparency, nudging impressionable adolescents toward impulsive purchases.",
               "why": "Deletes the mechanical 'Furthermore' starter, uses a crisp gerund-nominal subject ('Disguising sponsored placements...'), and weaves an authentic lexical chain ('commercial transparency', 'impulsive purchases')."
             }
@@ -6972,11 +6972,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Examples: 'this behavioral exploitation', 'such commercial asymmetry'"
                 ],
                 "options": [
-                  "Starting every sentence with 'Firstly', 'Secondly', 'Moreover', and 'Furthermore'",
-                  "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
-                  "Using the bare pronoun 'This' without a noun at the start of every paragraph"
+                  "Opening Sentence 2 with 'This/Such + summary noun' ('This asymmetry...') to lock onto Sentence 1",
+                  "Front-loading every sentence with mechanical linkers ('Firstly', 'Secondly', 'Moreover', 'Furthermore')",
+                  "Starting each new paragraph with a bare pronoun 'This' without naming the referent noun"
                 ],
-                "answer": "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+                "answer": "Opening Sentence 2 with 'This/Such + summary noun' ('This asymmetry...') to lock onto Sentence 1",
                 "explanation": "Shell-noun referencing delivers seamless Band 8.0 cohesion that 'attracts no attention' while eliminating ambiguous bare pronouns."
               },
               {
@@ -6987,11 +6987,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Enables sophisticated subject-verb structures ('Unregulated data profiling erodes...')"
                 ],
                 "options": [
-                  "By turning every noun into a casual phrasal verb",
-                  "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
-                  "By increasing sentence word count through filler phrases"
+                  "Replacing formal academic nouns with casual phrasal verbs",
+                  "Condensing wordy spoken clauses into precise noun phrases as crisp subjects",
+                  "Inflating essay word count through extra filler clauses"
                 ],
-                "answer": "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+                "answer": "Condensing wordy spoken clauses into precise noun phrases as crisp subjects",
                 "explanation": "Nominalization packs analytical clarity into compact, authoritative academic register."
               },
               {
@@ -7002,18 +7002,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Band 7.5–8.0 relies on natural referencing and logical progression"
                 ],
                 "options": [
-                  "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
-                  "Because linking ideas across paragraphs is prohibited in Task 2",
-                  "Because those words are spelled differently in British English"
+                  "Connecting analytical claims across paragraphs is discouraged in Writing",
+                  "Transition adverbs follow different British versus American spelling rules",
+                  "Front-loaded mechanical linkers signal template writing rather than organic flow"
                 ],
-                "answer": "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+                "answer": "Front-loaded mechanical linkers signal template writing rather than organic flow",
                 "explanation": "Replacing formulaic starters with conceptual callbacks immediately lifts Coherence & Cohesion."
               }
             ],
             "errorGenomeTags": [
-              "task2_mechanical_linker_overuse",
-              "task2_ambiguous_bare_pronoun",
-              "task2_wordy_unnominalized_clause"
+              "eg_mechanical_linker_reference",
+              "eg_aspect_article_clause_monotony",
+              "eg_memorized_cliche_register"
             ],
             "spacedIntervalsDays": [
               1,
@@ -7098,11 +7098,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           },
           "coreConcept": {
             "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
-            "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the three highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (joining two independent clauses with a comma instead of a period, semicolon, or subordinator), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+            "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (', however,'), Paired Correlative Double Conjunctions ('Although public transit subsidies widen access, but they strain municipal budgets' — drop 'but'!), Verb-Preposition Valency Slips ('planners discuss about fares and emphasize on road widening' -> 'discuss fares and emphasize road widening'), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
             "band6Specimen": {
               "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
-              "excerpt": "Life expectancy are rising in many countries, people live longer now. Governments have less pension money, they raise the retirement age. This is good for economy, however old construction workers cannot do heavy job.",
-              "weaknessSummary": "Contains three comma splices (including ', however'), subject-verb disagreement ('expectancy are'), missing articles ('for economy', 'heavy job'), and repetitive basic clause structure."
+              "excerpt": "Although public transit subsidies widen access, but they strain municipal budgets, planners discuss about fares and emphasize on road widening. Life expectancy are rising in many countries, however old construction workers cannot do heavy job.",
+              "weaknessSummary": "Contains a paired correlative double conjunction ('Although ..., but'), redundant verb-preposition valency calques ('discuss about', 'emphasize on'), a comma splice (', however'), subject-verb disagreement ('expectancy are'), and a missing countable article ('heavy job')."
             },
             "band8Specimen": {
               "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
@@ -7124,14 +7124,14 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               }
             ],
             "trapEliminationSteps": [
+              "Never pair two conjunctions across one sentence ('Although ..., but' or 'Because ..., therefore') — one subordinator already links both clauses.",
+              "Strip redundant prepositions from transitive academic verbs ('discuss about' -> 'discuss', 'emphasize on' -> 'emphasize', 'cope up with' -> 'cope with', active 'comprise of' -> 'comprise').",
               "Never use bare ', however,' or ', therefore,' to join two full clauses—always place a semicolon or full stop before 'however' and 'therefore'.",
-              "Plan at least one concessive opener ('Although / Whereas'), one participle clause ('Confronted with / Paired with'), and one conditional ('Provided that / Were governments to...') naturally across your four paragraphs.",
-              "Keep average sentence length disciplined (around 16–24 words); split any sprawling 40-word sentence into two razor-sharp statements.",
-              "Reserve minutes 35–40 strictly to scan three checkpoints from bottom to top: (1) comma splices, (2) singular/plural verb agreement on long noun subjects, and (3) articles and countability."
+              "Reserve minutes 35–40 strictly to audit from bottom to top: (1) comma splices & double conjunctions, (2) verb-preposition valency, (3) long-subject verb agreement, and (4) singular countable articles."
             ],
             "microCheck": {
               "prompt": "Which sentence fixes the classic comma splice ('Pension budgets are strained, however raising retirement age abruptly hurts manual laborers') accurately at Band 8.0?",
-              "awkwardBand6Sentence": "Pension budgets are strained, however, raising the retirement age abruptly hurt manual laborers.",
+              "awkwardBand6Sentence": "Although pension budgets are severely strained across aging countries, but raising the statutory retirement age abruptly without exemptions still hurt older manual construction workers in every physical trade.",
               "naturalBand8Sentence": "Although pension budgets face mounting demographic strain, raising statutory retirement ages abruptly without exemptions would disproportionately penalize manual laborers.",
               "why": "Replaces the comma splice with a clean concessive subordinate clause ('Although...'), fixes subject-verb/modal control, and maintains natural Band 8.0 precision."
             }
@@ -7182,8 +7182,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Never join two full clauses with ', however,'"
                 ],
                 "options": [
-                  "Pension funds are strained, however, older manual workers face heavy physical wear.",
                   "Pension funds are strained; however, older manual workers face heavy physical wear.",
+                  "Pension funds are strained, however, older manual workers face heavy physical wear.",
                   "Pension funds are strained however older manual workers face heavy physical wear."
                 ],
                 "answer": "Pension funds are strained; however, older manual workers face heavy physical wear.",
@@ -7197,9 +7197,9 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Replaces 'If governments raised...' with crisp formal emphasis"
                 ],
                 "options": [
+                  "Were governments postpone pension access uniformly, lower-income tradespeople will have suffered disproportionately.",
                   "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
-                  "Were governments postpone pension access uniformly, lower-income tradespeople will suffered.",
-                  "If were governments postponing pension access, tradespeople suffer."
+                  "If were governments postponing pension access uniformly, lower-income tradespeople suffer very disproportionately."
                 ],
                 "answer": "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
                 "explanation": "The formal inverted conditional ('Were [subject] to [verb]..., [subject] would...') is an authentic Band 8.0 GRA marker when used naturally once per essay."
@@ -7212,18 +7212,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Split sprawling 40-word run-ons into crisp controlled sentences"
                 ],
                 "options": [
-                  "Replace simple words with obscure dictionary words you have never used before",
-                  "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
-                  "Add three more mechanical starters ('Firstly', 'Moreover', 'In a nutshell') to boost length"
+                  "Swap clear nouns for obscure unpracticed dictionary words",
+                  "Insert three extra mechanical linkers to boost length",
+                  "Scan for comma splices, double conjunctions, verb-preposition valency, agreement, and articles"
                 ],
-                "answer": "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+                "answer": "Scan for comma splices, double conjunctions, verb-preposition valency, agreement, and articles",
                 "explanation": "Eliminating recurring punctuation, agreement, and article slips protects the 'majority of error-free sentences' requirement for Band 8.0 GRA."
               }
             ],
             "errorGenomeTags": [
-              "task2_comma_splice_leak",
-              "task2_subject_verb_agreement_slip",
-              "task2_flat_syntactic_range"
+              "eg_contrastive_valency_conjunction",
+              "eg_aspect_article_clause_monotony",
+              "eg_word_cap_orthography"
             ],
             "spacedIntervalsDays": [
               1,
@@ -7351,7 +7351,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "A Section 1 question states 'ONE WORD ONLY'. The caller first says 'walk-through' and immediately adds, 'Sorry, we log key handover as a check-in.' Which entry earns the mark?",
-              "awkwardBand6Sentence": "Write 'the check-in' so the grammar matches the form, or keep 'walk-through' because it appeared first.",
+              "awkwardBand6Sentence": "Write \"the check-in\" so the article matches the printed booking form grammatically, or keep \"walk-through\" on the sheet simply because the housing officer spoke that earlier term first.",
               "naturalBand8Sentence": "Ignore the withdrawn 'walk-through' distractor and write 'check-in' without an article, because a hyphenated compound counts as exactly ONE word.",
               "why": "'Walk-through' was explicitly withdrawn by 'Sorry', and 'the check-in' contains 2 words—breaking the ONE WORD ONLY limit—whereas 'check-in' counts as 1 single hyphenated word."
             }
@@ -7371,7 +7371,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Tariq",
                 "voiceHint": "male",
-                "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October."
+                "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October.",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Housing Officer",
@@ -7387,7 +7388,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Housing Officer",
                 "voiceHint": "female",
-                "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block."
+                "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block.",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Tariq",
@@ -7403,13 +7405,13 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Tariq",
                 "voiceHint": "male",
-                "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?"
+                "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Housing Officer",
                 "voiceHint": "female",
-                "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N.",
-                "isDistractorTurn": true
+                "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N."
               },
               {
                 "speaker": "Tariq",
@@ -7425,19 +7427,24 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Tariq",
                 "voiceHint": "male",
-                "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?"
+                "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Housing Officer",
                 "voiceHint": "female",
-                "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive.",
-                "isDistractorTurn": true
+                "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive."
               },
               {
                 "speaker": "Housing Officer",
                 "voiceHint": "female",
                 "line": "And I initially booked this as a walk-through, sorry—make that a check-in appointment at 9:30 a.m. so we can issue your keys immediately.",
                 "isDistractorTurn": true
+              },
+              {
+                "speaker": "Tariq",
+                "voiceHint": "male",
+                "line": "Thank you—I have logged our 9:30 a.m. check-in appointment and will see you on 14 October."
               }
             ],
             "questions": [
@@ -7451,7 +7458,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "14th October",
                   "October 14"
                 ],
-                "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth."
+                "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth.",
+                "evidenceTurnIndex": 3
               },
               {
                 "id": "m5-l1-q2",
@@ -7462,7 +7470,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "GH4 8PN",
                   "GH48PN"
                 ],
-                "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'."
+                "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'.",
+                "evidenceTurnIndex": 6
               },
               {
                 "id": "m5-l1-q3",
@@ -7473,7 +7482,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "accommodation"
                 ],
                 "distractorTrapNote": "'Deposit' is a decoy mentioned by Tariq; the Officer pivots with 'Actually' and spells out 'accommodation' (double c, double m).",
-                "highMortalitySpellingWord": "accommodation"
+                "highMortalitySpellingWord": "accommodation",
+                "evidenceTurnIndex": 8
               },
               {
                 "id": "m5-l1-q4",
@@ -7484,7 +7494,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "ground-floor",
                   "ground floor"
                 ],
-                "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases."
+                "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases.",
+                "evidenceTurnIndex": 10
               },
               {
                 "id": "m5-l1-q5",
@@ -7495,7 +7506,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "maintenance"
                 ],
                 "distractorTrapNote": "Tariq asks about the 'cleaning' team, which the Officer explicitly rejects ('Actually... maintenance department, not cleaning'). Watch the '-ten-' spelling in 'maintenance'.",
-                "highMortalitySpellingWord": "maintenance"
+                "highMortalitySpellingWord": "maintenance",
+                "evidenceTurnIndex": 12
               },
               {
                 "id": "m5-l1-q6",
@@ -7505,7 +7517,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "check-in"
                 ],
-                "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word."
+                "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word.",
+                "evidenceTurnIndex": 14
               }
             ]
           },
@@ -7522,11 +7535,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Wait for self-correction pivots and partner confirmation read-backs before locking your answer"
                 ],
                 "options": [
-                  "Lock in the first number immediately because early answers are rarely changed",
-                  "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
-                  "Replay the audio clip twice to verify whether a correction occurred"
+                  "Hold a 2-second buffer until pivot cues settle and the partner echoes confirmation",
+                  "Lock the first spoken number because figures rarely change",
+                  "Replay the Section 1 clip twice to check revisions"
                 ],
-                "answer": "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+                "answer": "Hold a 2-second buffer until pivot cues settle and the partner echoes confirmation",
                 "explanation": "Official IELTS Listening audio plays strictly once; waiting through self-correction cues ('actually', 'make that') and listening for the read-back prevents distractor traps."
               },
               {
@@ -7552,18 +7565,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "High-mortality words like accommodation and maintenance require exact double-letter auditing"
                 ],
                 "options": [
-                  "Examiners award half a mark when the word is phonetically recognizable",
-                  "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
-                  "Spelling is only graded in Section 4 academic lectures, not Section 1"
+                  "Half a mark whenever the misspelled noun stays phonetically recognizable",
+                  "Full marks because strict spelling applies only inside Section 4 lectures",
+                  "Zero marks — IELTS Listening enforces exact spelling accuracy"
                 ],
-                "answer": "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+                "answer": "Zero marks — IELTS Listening enforces exact spelling accuracy",
                 "explanation": "IELTS Listening awards zero marks for any misspelled word across all four sections, making post-audio spelling verification essential."
               }
             ],
             "errorGenomeTags": [
-              "listening_early_commit_distractor",
-              "listening_hyphen_word_limit",
-              "listening_high_mortality_spelling"
+              "eg_pre_correction_pivot_bait",
+              "eg_aspect_article_clause_monotony",
+              "eg_word_cap_orthography"
             ],
             "spacedIntervalsDays": [
               1,
@@ -7756,7 +7769,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             "scriptTurns": [
               {
                 "speaker": "Visitor Host",
-                "voiceHint": "female",
+                "voiceHint": "male",
                 "line": "Welcome to the reopening of the Civic Heritage Wing. Senior Curator Elena will now walk you through our renovated ground floor layout and visitor updates."
               },
               {
@@ -7800,20 +7813,29 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Curator Elena",
                 "voiceHint": "female",
-                "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda, before we moved it to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden.",
+                "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda during winter previews.",
                 "isDistractorTurn": true
               },
               {
                 "speaker": "Curator Elena",
                 "voiceHint": "female",
-                "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses.",
+                "line": "However, we moved the Tactile Bronze Alcove permanently to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Regarding evening opening hours, we initially considered staying open late on Mondays.",
                 "isDistractorTurn": true
               },
               {
                 "speaker": "Curator Elena",
                 "voiceHint": "female",
-                "line": "Regarding evening opening hours, we considered staying open late on Mondays, yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults.",
-                "isDistractorTurn": true
+                "line": "Yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults, so Thursday is our official late evening."
               }
             ],
             "questions": [
@@ -7833,7 +7855,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "B"
                 ],
-                "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B)."
+                "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B).",
+                "evidenceTurnIndex": 3
               },
               {
                 "id": "m5-l2-q2",
@@ -7851,7 +7874,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "C"
                 ],
-                "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C)."
+                "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C).",
+                "evidenceTurnIndex": 5
               },
               {
                 "id": "m5-l2-q3",
@@ -7869,7 +7893,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "D"
                 ],
-                "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage)."
+                "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage).",
+                "evidenceTurnIndex": 6
               },
               {
                 "id": "m5-l2-q4",
@@ -7887,37 +7912,40 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "G"
                 ],
-                "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G)."
+                "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G).",
+                "evidenceTurnIndex": 9
               },
               {
                 "id": "m5-l2-q5",
                 "archetype": "multiple_choice",
                 "prompt": "Why does the Civic Heritage Wing charge a modest ticket fee for touring international exhibitions?",
                 "options": [
-                  "A — Because municipal grants were cancelled for the entire building",
-                  "B — To help cover the specialized insurance costs of loaned collections",
-                  "C — To limit attendance exclusively to art university faculty"
+                  "A — To help cover specialized insurance costs for loaned collections",
+                  "B — Because city municipal grants were permanently cancelled for the entire heritage building",
+                  "C — To restrict weekday gallery attendance strictly to accredited art university faculty members"
                 ],
                 "acceptedAnswers": [
-                  "B",
-                  "B — To help cover the specialized insurance costs of loaned collections"
+                  "A",
+                  "A — To help cover specialized insurance costs for loaned collections"
                 ],
-                "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B)."
+                "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B).",
+                "evidenceTurnIndex": 10
               },
               {
                 "id": "m5-l2-q6",
                 "archetype": "multiple_choice",
                 "prompt": "Why did the gallery select Thursday evenings for extended opening until 9:00 p.m.?",
                 "options": [
-                  "A — Because Monday staff schedules prevented evening maintenance",
-                  "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays",
-                  "C — Because the East Garden closes permanently on Mondays"
+                  "A — Because Monday maintenance staff rosters prevented safe late-evening gallery supervision",
+                  "B — Because the adjoining East Garden closes permanently every Monday afternoon for pruning",
+                  "C — Because commuter surveys showed far higher working-adult attendance on Thursdays"
                 ],
                 "acceptedAnswers": [
-                  "B",
-                  "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays"
+                  "C",
+                  "C — Because commuter surveys showed far higher working-adult attendance on Thursdays"
                 ],
-                "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B)."
+                "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B).",
+                "evidenceTurnIndex": 12
               }
             ]
           },
@@ -7934,11 +7962,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "All printed fixed landmarks that act as spoken signposts"
                 ],
                 "options": [
-                  "Memorize every MCQ distractor option before glancing at the diagram",
-                  "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
-                  "Guess which letter zones look most symmetrical before audio starts"
+                  "Entrance starting point, North compass bearing, and printed fixed landmarks",
+                  "Memorizing every MCQ distractor before viewing the map",
+                  "Guessing which map zones appear most visually symmetrical"
                 ],
-                "answer": "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+                "answer": "Entrance starting point, North compass bearing, and printed fixed landmarks",
                 "explanation": "Anchoring your eyes on the Entrance, North arrow, and fixed landmarks prevents spatial disorientation on first play."
               },
               {
@@ -7949,11 +7977,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Ignore 'originally stood' and lock the current renovated position"
                 ],
                 "options": [
-                  "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
-                  "A hyphenated word-limit trap",
-                  "An academic lecture signpost"
+                  "A hyphenated word-limit trap testing compound adjective counts",
+                  "A former-location distractor catching listeners before the present-state relocation clause",
+                  "A Section 4 academic signpost marking the summary"
                 ],
-                "answer": "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+                "answer": "A former-location distractor catching listeners before the present-state relocation clause",
                 "explanation": "Past-tense markers ('used to occupy', 'originally sketched') signal withdrawn bait locations."
               },
               {
@@ -7964,18 +7992,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Prevent a 1-mark miss from cascading into 4 blank items"
                 ],
                 "options": [
-                  "Pause mentally for ten seconds trying to reconstruct the missed corner",
-                  "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
-                  "Write the same zone letter for every remaining question"
+                  "Pause mentally for ten full seconds trying to reconstruct the missed corner from memory",
+                  "Shade the same single zone letter for every remaining unanswered floor-plan item",
+                  "Release the missed item immediately and re-anchor on the next fixed landmark"
                 ],
-                "answer": "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+                "answer": "Release the missed item immediately and re-anchor on the next fixed landmark",
                 "explanation": "Rapid landmark re-anchoring stops domino losses under strict single-play pacing."
               }
             ],
             "errorGenomeTags": [
-              "listening_map_former_location_trap",
-              "listening_compass_orientation_slip",
-              "listening_domino_cursor_loss"
+              "eg_spatial_map_process_drift",
+              "eg_pre_correction_pivot_bait",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -8158,14 +8186,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Mei",
                 "voiceHint": "female",
-                "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused.",
-                "isDistractorTurn": true
+                "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused."
               },
               {
                 "speaker": "Liam",
                 "voiceHint": "male",
-                "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendices, yet sharing a single summary slide on screen keeps everyone looking up.",
+                "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendix booklets to every seat.",
                 "isDistractorTurn": true
+              },
+              {
+                "speaker": "Mei",
+                "voiceHint": "female",
+                "line": "Instead of booklets, let us show one clean summary slide on screen so everyone keeps looking up and stays engaged."
               },
               {
                 "speaker": "Dr. Farah",
@@ -8189,7 +8221,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "A",
                   "A — Remove the section entirely because the older material is outdated"
                 ],
-                "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A)."
+                "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A).",
+                "evidenceTurnIndex": 3
               },
               {
                 "id": "m5-l3-q2",
@@ -8206,7 +8239,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "B",
                   "B — Gather additional responses from more rural regions"
                 ],
-                "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B)."
+                "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B).",
+                "evidenceTurnIndex": 6
               },
               {
                 "id": "m5-l3-q3",
@@ -8223,7 +8257,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "C",
                   "C — Keep the data intact but rewrite unclear column headings"
                 ],
-                "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C)."
+                "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C).",
+                "evidenceTurnIndex": 8
               },
               {
                 "id": "m5-l3-q4",
@@ -8240,37 +8275,40 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "D",
                   "D — Reduce the number of examples to stay concise"
                 ],
-                "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D)."
+                "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D).",
+                "evidenceTurnIndex": 10
               },
               {
                 "id": "m5-l3-q5",
                 "archetype": "multiple_choice",
                 "prompt": "How does Liam decide to present supporting evidence during Friday's seminar Q&A?",
                 "options": [
-                  "A — Distribute printed appendix booklets to every seat",
-                  "B — Display one clean summary slide on screen to maintain audience engagement",
-                  "C — Read raw interview transcripts aloud without visuals"
+                  "A — Show one clean summary slide on screen to keep listeners engaged",
+                  "B — Distribute printed appendix booklets to every seat beforehand",
+                  "C — Read raw interview transcripts aloud without using slides"
                 ],
                 "acceptedAnswers": [
-                  "B",
-                  "B — Display one clean summary slide on screen to maintain audience engagement"
+                  "A",
+                  "A — Show one clean summary slide on screen to keep listeners engaged"
                 ],
-                "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B)."
+                "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B).",
+                "evidenceTurnIndex": 12
               },
               {
                 "id": "m5-l3-q6",
                 "archetype": "multiple_choice",
                 "prompt": "According to Dr. Farah, what should the students prioritize most while rehearsing for the external examiners?",
                 "options": [
-                  "A — Polishing graphic animations and color layouts on their slides",
+                  "A — Polishing graphic animations and color layouts across their presentation slides",
                   "B — Defending their research sampling methodology critically",
-                  "C — Memorizing exact dates from the 2008 policy archive"
+                  "C — Memorizing exact calendar dates from the retired 2008 policy archive"
                 ],
                 "acceptedAnswers": [
                   "B",
                   "B — Defending their research sampling methodology critically"
                 ],
-                "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B)."
+                "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B).",
+                "evidenceTurnIndex": 13
               }
             ]
           },
@@ -8287,11 +8325,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Initial ideas are frequently modified or overruled by the partner or supervisor"
                 ],
                 "options": [
-                  "Because the first speaker is always wrong on every IELTS question",
-                  "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
-                  "Because Section 3 only grades monologue lectures"
+                  "Speakers negotiate, cushion disagreements, and revise early ideas before consensus",
+                  "The very first speaker in every IELTS tutorial is deliberately scripted to be wrong",
+                  "Section 3 recordings consist solely of uninterrupted solo academic monologues"
                 ],
-                "answer": "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+                "answer": "Speakers negotiate, cushion disagreements, and revise early ideas before consensus",
                 "explanation": "Listening through the full negotiation turn ensures you capture the agreed final verdict rather than discarded drafts."
               },
               {
@@ -8302,11 +8340,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Listen for conceptual equivalence"
                 ],
                 "options": [
-                  "They quote the spoken sentences word-for-word in exact order",
-                  "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
-                  "Each option can only ever match a single number"
+                  "They reproduce spoken tutorial lines verbatim in strict turn-by-turn sequence",
+                  "They match evaluative meaning via concise paraphrases rather than exact words",
+                  "Each lettered matching box corresponds strictly to a single calendar date or price"
                 ],
-                "answer": "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+                "answer": "They match evaluative meaning via concise paraphrases rather than exact words",
                 "explanation": "Paraphrase mapping ('expand the sample geographically' -> 'Gather additional responses from more rural regions') is the heart of Section 3 Band 8.0 accuracy."
               },
               {
@@ -8317,18 +8355,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "The true decision comes AFTER the contrastive pivot"
                 ],
                 "options": [
-                  "'Your draft is lively, yet six full profiles push us well past the word limit...'",
-                  "'Good morning everyone, please take a seat.'",
-                  "'Let us check the spelling of that postcode.'"
+                  "'Good morning everyone, please take a seat and open your folders.'",
+                  "'Let us verify the exact spelling of that new residential postcode.'",
+                  "'Your draft is lively, yet six profiles push us past the cap...'"
                 ],
-                "answer": "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+                "answer": "'Your draft is lively, yet six profiles push us past the cap...'",
                 "explanation": "Recognizing 'praise + yet/though + critique' keeps you immune to partial-agreement traps."
               }
             ],
             "errorGenomeTags": [
-              "listening_sec3_polite_cushion_trap",
-              "listening_sec3_surface_word_bias",
-              "listening_sec3_early_proposal_commit"
+              "eg_pre_correction_pivot_bait",
+              "eg_absence_vs_contradiction",
+              "eg_memorized_cliche_register"
             ],
             "spacedIntervalsDays": [
               1,
@@ -8443,7 +8481,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "In a research table asking for ONE WORD ONLY ('Water samples frozen and sent to the marine ___'), Nadia says 'coastal laboratory'. Which entry scores full marks?",
-              "awkwardBand6Sentence": "Write 'coastal labratory' so you include the adjective even if it adds a word.",
+              "awkwardBand6Sentence": "Write \"coastal labratory\" in the table cell so you keep the full descriptive adjective from the audio even when it adds an extra word and drops the second \"o\" in spelling.",
               "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
               "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
             }
@@ -8463,7 +8501,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Nadia",
                 "voiceHint": "female",
-                "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics."
+                "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics.",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Owen",
@@ -8479,8 +8518,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Nadia",
                 "voiceHint": "female",
-                "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor.",
-                "isDistractorTurn": true
+                "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor."
               },
               {
                 "speaker": "Owen",
@@ -8507,19 +8545,24 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Owen",
                 "voiceHint": "male",
-                "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there; North Inlet matches our restoration site's depth and salinity without boat traffic.",
+                "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there.",
                 "isDistractorTurn": true
               },
               {
                 "speaker": "Nadia",
                 "voiceHint": "female",
-                "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?"
+                "line": "So we selected North Inlet instead—it mirrors our restoration site's depth and salinity cleanly without ferry traffic."
+              },
+              {
+                "speaker": "Nadia",
+                "voiceHint": "female",
+                "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Dr. Hassan",
                 "voiceHint": "male",
-                "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally.",
-                "isDistractorTurn": true
+                "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally."
               }
             ],
             "questions": [
@@ -8532,7 +8575,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "hemp rope",
                   "hemp"
                 ],
-                "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'."
+                "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'.",
+                "evidenceTurnIndex": 3
               },
               {
                 "id": "m5-l4-q2",
@@ -8543,7 +8587,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "thermometer"
                 ],
                 "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling).",
-                "highMortalitySpellingWord": "thermometer"
+                "highMortalitySpellingWord": "thermometer",
+                "evidenceTurnIndex": 4
               },
               {
                 "id": "m5-l4-q3",
@@ -8554,7 +8599,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "laboratory"
                 ],
                 "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y).",
-                "highMortalitySpellingWord": "laboratory"
+                "highMortalitySpellingWord": "laboratory",
+                "evidenceTurnIndex": 6
               },
               {
                 "id": "m5-l4-q4",
@@ -8564,37 +8610,40 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "fortnight"
                 ],
-                "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks)."
+                "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks).",
+                "evidenceTurnIndex": 8
               },
               {
                 "id": "m5-l4-q5",
                 "archetype": "multiple_choice",
                 "prompt": "Why did the students choose North Inlet instead of Shelter Cove as their control site?",
                 "options": [
-                  "A — Shelter Cove was too deep for anchoring ropes",
-                  "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic",
-                  "C — North Inlet is located directly next to the university jetty"
+                  "A — Shelter Cove was too deep for anchoring ropes to reach",
+                  "B — North Inlet sits beside the university jetty to save fuel",
+                  "C — North Inlet matches depth and salinity without silt from ferry traffic"
                 ],
                 "acceptedAnswers": [
-                  "B",
-                  "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic"
+                  "C",
+                  "C — North Inlet matches depth and salinity without silt from ferry traffic"
                 ],
-                "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B)."
+                "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B).",
+                "evidenceTurnIndex": 10
               },
               {
                 "id": "m5-l4-q6",
                 "archetype": "multiple_choice",
                 "prompt": "How does Dr. Hassan advise protecting young kelp shoots from grazing crabs?",
                 "options": [
-                  "A — Install shoreline wire cages around every plot",
+                  "A — Install protective shoreline wire cages around every single kelp trial plot",
                   "B — Plant denser starter clusters so shoots outgrow grazing without blocking light",
-                  "C — Relocate all crabs out of the estuary before planting"
+                  "C — Relocate all grazing shoreline crabs out of the estuary before planting begins"
                 ],
                 "acceptedAnswers": [
                   "B",
                   "B — Plant denser starter clusters so shoots outgrow grazing without blocking light"
                 ],
-                "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B)."
+                "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B).",
+                "evidenceTurnIndex": 12
               }
             ]
           },
@@ -8611,8 +8660,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Counts as 1 single word on ONE WORD ONLY prompts"
                 ],
                 "options": [
-                  "Four nights (4 days) · 1 word",
                   "Two weeks (14 days) · 1 word",
+                  "Four nights (4 days) · 1 word",
                   "One full month (30 days) · 2 words"
                 ],
                 "answer": "Two weeks (14 days) · 1 word",
@@ -8626,11 +8675,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Table questions almost always ask for the revised final choice"
                 ],
                 "options": [
-                  "Because pilot trials are frequently replaced by revised materials for the main study",
-                  "Because Week 1 is always recorded in Section 1",
-                  "Because scientific tables ignore equipment revisions"
+                  "Week 1 pilot logistics are always re-tested inside Section 1 phone dialogues",
+                  "Pilot materials are often replaced by revised methods for the main study",
+                  "Scientific protocol tables deliberately omit equipment revisions made after pilot trials"
                 ],
-                "answer": "Because pilot trials are frequently replaced by revised materials for the main study",
+                "answer": "Pilot materials are often replaced by revised methods for the main study",
                 "explanation": "Listening for adjustment cues ('switched completely to', 'instead') prevents writing discarded pilot-stage bait."
               },
               {
@@ -8642,17 +8691,17 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 ],
                 "options": [
                   "labratory & thermomiter",
-                  "laboratory & thermometer",
-                  "labortory & thermometre"
+                  "labortory & thermometre",
+                  "laboratory & thermometer"
                 ],
                 "answer": "laboratory & thermometer",
                 "explanation": "Exact vowel accuracy protects earned listening comprehension from zero-mark spelling slips."
               }
             ],
             "errorGenomeTags": [
-              "listening_sec3_pilot_bait_commit",
-              "listening_scientific_spelling_drop",
-              "listening_table_row_anchor_drift"
+              "eg_qualifier_scope_overreach",
+              "eg_pre_correction_pivot_bait",
+              "eg_word_cap_orthography"
             ],
             "spacedIntervalsDays": [
               1,
@@ -8773,7 +8822,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             ],
             "microCheck": {
               "prompt": "A Section 4 sentence reads: 'Passive night-time ___ lowers bedroom temperatures without straining power grids' (ONE WORD ONLY). The lecturer says: 'Natural cross-ventilation drops indoor heat.' Which answer fits cleanly?",
-              "awkwardBand6Sentence": "Write 'natural cross-ventilation' (2 words) or 'ventilating' (wrong word class).",
+              "awkwardBand6Sentence": "Write \"natural cross-ventilation\" (exceeds the ONE WORD ONLY cap printed above the summary) or \"ventilating\" (uses a gerund instead of the required noun).",
               "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
               "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
             }
@@ -8814,11 +8863,6 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Prof. Alistair Nair",
                 "voiceHint": "male",
-                "line": "Crucially, this burden is unevenly distributed across neighborhoods. Hospital admissions rise steepest among elderly residents occupying top-floor flats with minimal shade."
-              },
-              {
-                "speaker": "Prof. Alistair Nair",
-                "voiceHint": "male",
                 "line": "Let us shift from diagnosis to urban remedies. At first glance, widespread domestic air conditioning looks like the simplest cure—yet heavy compressor exhaust actually warms narrow alleys further.",
                 "isDistractorTurn": true
               },
@@ -8835,8 +8879,12 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Prof. Alistair Nair",
                 "voiceHint": "male",
-                "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains.",
-                "isDistractorTurn": true
+                "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Yet physical retrofits rarely reach vulnerable tenants first; hospital admissions still rise steepest among elderly residents occupying unshaded top-floor flats, making targeted municipal grants essential."
               },
               {
                 "speaker": "Prof. Alistair Nair",
@@ -8859,7 +8907,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "heat"
                 ],
-                "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'."
+                "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'.",
+                "evidenceTurnIndex": 2
               },
               {
                 "id": "m5-l5-q2",
@@ -8870,7 +8919,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "cardiovascular"
                 ],
                 "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health.",
-                "highMortalitySpellingWord": "cardiovascular"
+                "highMortalitySpellingWord": "cardiovascular",
+                "evidenceTurnIndex": 4
               },
               {
                 "id": "m5-l5-q3",
@@ -8880,7 +8930,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "pigments"
                 ],
-                "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'."
+                "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'.",
+                "evidenceTurnIndex": 6
               },
               {
                 "id": "m5-l5-q4",
@@ -8891,7 +8942,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "ventilation"
                 ],
                 "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n).",
-                "highMortalitySpellingWord": "ventilation"
+                "highMortalitySpellingWord": "ventilation",
+                "evidenceTurnIndex": 7
               },
               {
                 "id": "m5-l5-q5",
@@ -8902,7 +8954,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "window shutters",
                   "shutters"
                 ],
-                "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'."
+                "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'.",
+                "evidenceTurnIndex": 8
               },
               {
                 "id": "m5-l5-q6",
@@ -8913,7 +8966,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "elderly residents",
                   "the elderly"
                 ],
-                "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'."
+                "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'.",
+                "evidenceTurnIndex": 9
               }
             ]
           },
@@ -8930,11 +8984,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "You receive one extended pre-read window before all 10 questions roll continuously"
                 ],
                 "options": [
-                  "Section 4 pauses after every two questions so you can review notes",
-                  "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
-                  "Section 4 audio is played twice automatically"
+                  "Section 4 plays continuously from start to finish with no mid-lecture break",
+                  "Section 4 pauses automatically after every two questions so candidates can check notes",
+                  "Section 4 academic lecture audio plays twice to offset dense technical terminology"
                 ],
-                "answer": "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+                "answer": "Section 4 plays continuously from start to finish with no mid-lecture break",
                 "explanation": "Because Section 4 has zero mid-lecture break, previewing headings and word classes beforehand is essential."
               },
               {
@@ -8945,11 +8999,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Tracking meaning and word class beats verbatim keyword matching"
                 ],
                 "options": [
-                  "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
-                  "Because you must invent your own synonyms instead of writing words from the audio",
-                  "Because Section 4 questions appear in random scrambled order"
+                  "Candidates must invent fresh synonyms rather than recording exact words heard in audio",
+                  "Lecturers paraphrase the printed stem while speaking the exact target word aloud",
+                  "Section 4 sentence completion prompts always appear in scrambled reverse order"
                 ],
-                "answer": "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+                "answer": "Lecturers paraphrase the printed stem while speaking the exact target word aloud",
                 "explanation": "Recognizing stem paraphrases ('radiate stored' = 'slowly release trapped') lets you grab the verbatim target noun cleanly."
               },
               {
@@ -8960,18 +9014,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Ensures strict grammatical fit in the completed summary"
                 ],
                 "options": [
-                  "Choosing the wrong compass direction",
-                  "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
-                  "Exceeding the 250-word writing floor"
+                  "Confusing northeast with northwest on a North-Up museum floor plan",
+                  "Falling beneath the 250-word minimum floor required on Writing Task 2",
+                  "Dropping a required plural -s ending or writing the wrong word class"
                 ],
-                "answer": "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+                "answer": "Dropping a required plural -s ending or writing the wrong word class",
                 "explanation": "Grammatical-fit prediction prevents silent plural-s omissions in rapid university lectures."
               }
             ],
             "errorGenomeTags": [
-              "listening_sec4_verbatim_stem_wait",
-              "listening_sec4_signpost_miss",
-              "listening_sec4_plural_s_drop"
+              "eg_pacing_weight_misallocation",
+              "eg_pre_correction_pivot_bait",
+              "eg_word_cap_orthography"
             ],
             "spacedIntervalsDays": [
               1,
@@ -9127,7 +9181,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
               {
                 "speaker": "Prof. Mercer",
                 "voiceHint": "male",
-                "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?"
+                "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?",
+                "isDistractorTurn": true
               },
               {
                 "speaker": "Sana",
@@ -9141,16 +9196,26 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "line": "Good—infrastructure first. Now let us match stakeholder attitudes from your interviews. What was the Regional Bus Operators Union's main concern?"
               },
               {
+                "speaker": "Sana",
+                "voiceHint": "female",
+                "line": "Before the interviews, we expected the Regional Bus Operators Union to resist unified electronic fare cards.",
+                "isDistractorTurn": true
+              },
+              {
                 "speaker": "David",
                 "voiceHint": "male",
-                "line": "We expected them to resist unified fare cards, yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads.",
+                "line": "Yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads."
+              },
+              {
+                "speaker": "David",
+                "voiceHint": "male",
+                "line": "Meanwhile, suburban shopkeepers initially complained about temporary construction dust during station upgrades.",
                 "isDistractorTurn": true
               },
               {
                 "speaker": "Sana",
                 "voiceHint": "female",
-                "line": "Meanwhile, suburban shopkeepers initially complained about construction dust, though their primary long-term demand is secure evening bicycle parking near station exits.",
-                "isDistractorTurn": true
+                "line": "Though their primary long-term demand is secure evening bicycle parking near station exits."
               },
               {
                 "speaker": "Prof. Mercer",
@@ -9158,10 +9223,15 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "line": "Now for your executive summary notes. Which station layout feature shortened transfers most dramatically for mobility-impaired travelers?"
               },
               {
+                "speaker": "Sana",
+                "voiceHint": "female",
+                "line": "Adding escalator banks helped slightly, though wheelchairs still faced detours across upper decks.",
+                "isDistractorTurn": true
+              },
+              {
                 "speaker": "David",
                 "voiceHint": "male",
-                "line": "Escalator banks helped slightly, yet replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses.",
-                "isDistractorTurn": true
+                "line": "Replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses."
               },
               {
                 "speaker": "Sana",
@@ -9184,7 +9254,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "schedules"
                 ],
                 "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s).",
-                "highMortalitySpellingWord": "schedules"
+                "highMortalitySpellingWord": "schedules",
+                "evidenceTurnIndex": 2
               },
               {
                 "id": "m5-l6-q2",
@@ -9195,7 +9266,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "infrastructure"
                 ],
                 "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e).",
-                "highMortalitySpellingWord": "infrastructure"
+                "highMortalitySpellingWord": "infrastructure",
+                "evidenceTurnIndex": 5
               },
               {
                 "id": "m5-l6-q3",
@@ -9211,7 +9283,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "A",
                   "A — Preserving dedicated bus curb lanes along ring roads"
                 ],
-                "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A)."
+                "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A).",
+                "evidenceTurnIndex": 7
               },
               {
                 "id": "m5-l6-q4",
@@ -9227,7 +9300,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "C",
                   "C — Adding secure evening bicycle parking near exits"
                 ],
-                "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C)."
+                "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C).",
+                "evidenceTurnIndex": 9
               },
               {
                 "id": "m5-l6-q5",
@@ -9237,7 +9311,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "cross-platform"
                 ],
-                "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules."
+                "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules.",
+                "evidenceTurnIndex": 12
               },
               {
                 "id": "m5-l6-q6",
@@ -9247,7 +9322,8 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                 "acceptedAnswers": [
                   "commuters"
                 ],
-                "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing."
+                "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing.",
+                "evidenceTurnIndex": 13
               }
             ]
           },
@@ -9264,11 +9340,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Pass 2: Singular/Plural & Grammar Fit; Pass 3: High-Mortality Spelling"
                 ],
                 "options": [
-                  "Pass 1: Rewrite every answer into synonyms; Pass 2: Add articles; Pass 3: Guess blanks",
-                  "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
-                  "Leave answers unchecked so you do not doubt yourself"
+                  "Pass 1: Word Caps/Hyphens; Pass 2: Plurals/Grammar; Pass 3: High-Mortality Spelling",
+                  "Pass 1: Paraphrase answers into synonyms; Pass 2: Insert articles; Pass 3: Guess blanks",
+                  "Skip post-audio auditing completely so you never second-guess an initial instinct"
                 ],
-                "answer": "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+                "answer": "Pass 1: Word Caps/Hyphens; Pass 2: Plurals/Grammar; Pass 3: High-Mortality Spelling",
                 "explanation": "A structured 3-Pass audit routinely rescues 4–6 preventable marks across a 40-question Listening exam."
               },
               {
@@ -9294,18 +9370,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Adding 'the' raises the word count to 2 words and triggers automatic word-limit failure"
                 ],
                 "options": [
-                  "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
-                  "Because articles are only accepted in Section 1",
-                  "Because hyphens are deleted during grading"
+                  "Definite articles like \"the\" are accepted only in Section 1 booking forms",
+                  "Official marking scripts delete hyphens and merge both words into separate tokens",
+                  "Hyphenated compounds count as 1 word, whereas adding 'the' makes 2 words"
                 ],
-                "answer": "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+                "answer": "Hyphenated compounds count as 1 word, whereas adding 'the' makes 2 words",
                 "explanation": "Respecting hyphenated single-word rules while stripping unnecessary articles prevents avoidable word-limit penalties."
               }
             ],
             "errorGenomeTags": [
-              "listening_plural_s_transfer_loss",
-              "listening_high_mortality_spelling",
-              "listening_stamina_drop_and_snap"
+              "eg_pacing_weight_misallocation",
+              "eg_word_cap_orthography",
+              "eg_aspect_article_clause_monotony"
             ],
             "spacedIntervalsDays": [
               1,
@@ -9460,7 +9536,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
             "rubricFocusNotes": {
               "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
               "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
-              "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent.",
+              "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent and avoiding stative progressives ('I am agreeing' -> 'I agree') or durational 'since ten years' ('for ten years').",
               "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
             }
           },
@@ -9477,11 +9553,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Natural conversational length (~25–45 words) without needing examiner follow-up prodding"
                 ],
                 "options": [
-                  "A concise 4-word factual answer so you avoid making grammar slips",
-                  "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
-                  "A 2-minute formal monologue opening with 'Firstly' and ending with 'In conclusion'"
+                  "3-sentence arc: Direct Anchor, Reason/Contrast, and Personal Micro-Example",
+                  "A clipped 4-word answer to avoid grammar slips",
+                  "A 2-minute formal speech with \"Firstly\" and \"Finally\""
                 ],
-                "answer": "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+                "answer": "3-sentence arc: Direct Anchor, Reason/Contrast, and Personal Micro-Example",
                 "explanation": "A natural 3-sentence expansion demonstrates effortless fluency and coherence without sounding clipped or turning Part 1 into a stiff monologue."
               },
               {
@@ -9492,11 +9568,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Natural everyday collocations fit live conversation far better than forced idioms"
                 ],
                 "options": [
-                  "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
-                  "Because idioms are strictly forbidden in every part of the IELTS Speaking exam",
-                  "Because those phrases are too short to meet the minimum speaking word limit"
+                  "Idiomatic phrases are strictly banned across every stage of IELTS Speaking",
+                  "Examiners spot them as rehearsed clichés that sound unnatural in Part 1",
+                  "Short everyday idioms fail to satisfy a strict Part 1 minimum word count"
                 ],
-                "answer": "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+                "answer": "Examiners spot them as rehearsed clichés that sound unnatural in Part 1",
                 "explanation": "Examiners reward authentic, context-appropriate collocations and natural idiomatic expressions—never rehearsed textbook templates."
               },
               {
@@ -9507,18 +9583,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Chunking into natural thought groups, stress timing, and clear intonation—not imitating a foreign accent"
                 ],
                 "options": [
-                  "It counts for 10% and requires adopting a specific British or American accent",
-                  "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
-                  "It is only evaluated during Part 2 Cue Card monologues"
+                  "10% weight — requires imitating a British or American accent",
+                  "Evaluated strictly during the Part 2 Cue Card monologue",
+                  "25% weight — rewards thought-group chunking, stress, and clear intelligibility"
                 ],
-                "answer": "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+                "answer": "25% weight — rewards thought-group chunking, stress, and clear intelligibility",
                 "explanation": "All four IELTS Speaking criteria (FC, LR, GRA, P) carry equal 25% weight across the entire interview, and clear rhythm/chunking matters far more than regional accent."
               }
             ],
             "errorGenomeTags": [
-              "speaking_part1_clipped_reply",
-              "speaking_memorized_cliche_ceiling",
-              "speaking_thought_group_chunking"
+              "eg_syllable_prosody_hesitation",
+              "eg_memorized_cliche_register",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -9672,11 +9748,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Plan Past Context -> Turning Point -> Present Impact -> Future Reflection"
                 ],
                 "options": [
-                  "Write full introductory sentences word for word so you can read them aloud accurately",
-                  "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
-                  "Ignore the notepad and try to memorize ten advanced idioms before speaking"
+                  "Jot 2–3 keywords in four temporal quadrants (Past, Turning Point, Present, Future)",
+                  "Draft complete full-sentence opening paragraphs so you can read them aloud verbatim",
+                  "Leave the notepad blank and spend the minute memorizing ten rare idioms silently"
                 ],
-                "answer": "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+                "answer": "Jot 2–3 keywords in four temporal quadrants (Past, Turning Point, Present, Future)",
                 "explanation": "Keyword triggers keep eye contact natural, prevent mechanical reading, and guarantee enough narrative material to fill a full 120 seconds."
               },
               {
@@ -9687,11 +9763,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoids staying locked in repetitive simple-past clauses"
                 ],
                 "options": [
-                  "Because the examiner awards bonus points whenever a candidate mentions the future tense twice",
-                  "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
-                  "Because IELTS Part 2 requires candidates to speak only in the present tense"
+                  "Examiners award automatic bonus marks whenever a speaker repeats future-tense modals twice",
+                  "Each phase naturally elicits varied verb tenses and conditionals without forcing grammar",
+                  "Official Part 2 Cue Card rules require narrating every bullet strictly in present simple"
                 ],
-                "answer": "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+                "answer": "Each phase naturally elicits varied verb tenses and conditionals without forcing grammar",
                 "explanation": "Authentic multi-tense shifting proves grammatical flexibility far better than memorizing isolated complex structures."
               },
               {
@@ -9702,18 +9778,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Examiner may prompt for more or record limited length of turn"
                 ],
                 "options": [
-                  "Nothing—finishing early is rewarded as conciseness",
-                  "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
-                  "The examiner automatically skips Part 3 to save time"
+                  "Earns higher Fluency credit because finishing early demonstrates concise time efficiency",
+                  "Prompts the examiner to skip Part 3 discussion questions to save interview minutes",
+                  "Signals inability to sustain extended speech and caps FC near Band 5.5–6.0"
                 ],
-                "answer": "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+                "answer": "Signals inability to sustain extended speech and caps FC near Band 5.5–6.0",
                 "explanation": "Part 2 specifically tests whether you can sustain coherent, extended speech for close to 2 minutes without stalling."
               }
             ],
             "errorGenomeTags": [
-              "speaking_part2_under_run_stall",
-              "speaking_part2_over_scripted_notes",
-              "speaking_single_tense_narration"
+              "eg_memorized_cliche_register",
+              "eg_aspect_article_clause_monotony",
+              "eg_syllable_prosody_hesitation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -9873,11 +9949,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoid apologizing or pausing silently to search for the missing word"
                 ],
                 "options": [
-                  "Pause silently for five seconds until the exact word comes back",
-                  "Apologize to the examiner and switch to a simpler unrelated point",
-                  "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted"
+                  "Paraphrase smoothly by function/appearance ('a shaded stone archway') without stalling",
+                  "Pause silently for five seconds until the noun returns",
+                  "Apologize to the examiner and abandon the topic"
                 ],
-                "answer": "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted",
+                "answer": "Paraphrase smoothly by function/appearance ('a shaded stone archway') without stalling",
                 "explanation": "Examiners explicitly credit skillful paraphrase under Lexical Resource and unbroken rhythm under Fluency & Coherence."
               },
               {
@@ -9903,18 +9979,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Language-search hesitation signals lower Fluency & Coherence"
                 ],
                 "options": [
-                  "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
-                  "Because any pause longer than half a second automatically caps a candidate at Band 6.0",
-                  "Because examiners only count pauses during Part 1"
+                  "Any pause over half a second automatically caps FC at 6.0",
+                  "Examiners log hesitation counts strictly during Part 1 warm-ups",
+                  "Clause-boundary thinking pauses stay natural, whereas mid-clause grammar/word stalls lower FC"
                 ],
-                "answer": "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+                "answer": "Clause-boundary thinking pauses stay natural, whereas mid-clause grammar/word stalls lower FC",
                 "explanation": "Calm, rhythmic phrasing with brief idea pauses at thought-group boundaries sounds poised and fluent."
               }
             ],
             "errorGenomeTags": [
-              "speaking_generic_intensifier_overuse",
-              "speaking_language_search_dead_air",
-              "speaking_circumlocution_gap"
+              "eg_syllable_prosody_hesitation",
+              "eg_memorized_cliche_register",
+              "eg_pacing_weight_misallocation"
             ],
             "spacedIntervalsDays": [
               1,
@@ -10079,11 +10155,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Explain broader cause-effect mechanisms rather than personal daily habits"
                 ],
                 "options": [
-                  "Keep sharing longer personal stories about friends and relatives to sound friendly",
-                  "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
-                  "Deliver memorized 3-minute speeches without responding to the examiner's follow-up questions"
+                  "Shift from personal anecdotes to societal analysis with causal mechanisms",
+                  "Share longer family stories to keep Part 3 informal",
+                  "Deliver rehearsed speeches ignoring examiner follow-up probes"
                 ],
-                "answer": "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+                "answer": "Shift from personal anecdotes to societal analysis with causal mechanisms",
                 "explanation": "Part 3 specifically assesses abstract analytical speech across societal topics rather than personal narrative."
               },
               {
@@ -10094,11 +10170,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Naturally opens space for concessive grammar ('While...', 'Whereas...')"
                 ],
                 "options": [
-                  "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
-                  "It allows you to avoid answering the examiner's question altogether",
-                  "It reduces the answer down to a single short sentence"
+                  "Lets you avoid taking any clear analytical position",
+                  "Replaces sweeping absolutes with realistic nuance and natural concessive grammar",
+                  "Shortens your Part 3 response to one sentence"
                 ],
-                "answer": "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+                "answer": "Replaces sweeping absolutes with realistic nuance and natural concessive grammar",
                 "explanation": "Nuanced distinction shows mature analytical reasoning and effortlessly unlocks Band 7.5+ grammatical and lexical precision."
               },
               {
@@ -10109,18 +10185,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Uses hedged academic-conversational phrasing"
                 ],
                 "options": [
-                  "Community programs are good because crime is very bad for every country.",
-                  "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
-                  "My cousin worked in a shop once and he told me training is nice."
+                  "Community programs are good because crime hurts every country.",
+                  "My cousin worked in a shop and liked training.",
+                  "Pairing accountability with trade training builds employable skills, curbing repeat offending."
                 ],
-                "answer": "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+                "answer": "Pairing accountability with trade training builds employable skills, curbing repeat offending.",
                 "explanation": "It traces the exact intermediate mechanism (accredited training -> employable skills -> reduced repeat offending) with calm, hedged phrasing."
               }
             ],
             "errorGenomeTags": [
-              "speaking_part3_personal_anecdote_trap",
-              "speaking_part3_unhedged_absolute",
-              "speaking_missing_causal_mechanism"
+              "eg_macro_overview_prompt_omission",
+              "eg_qualifier_scope_overreach",
+              "eg_mechanical_linker_reference"
             ],
             "spacedIntervalsDays": [
               1,
@@ -10285,11 +10361,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Pushback is a Band 7.5–8.5 calibration probe, not a sign your opinion is wrong"
                 ],
                 "options": [
-                  "Because the examiner personally disagrees with your viewpoint and wants you to change sides",
-                  "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
-                  "Because you exceeded the allowed word limit in Part 2"
+                  "To test poised, spontaneous, nuanced reasoning under challenge (Band 7.5–8.5)",
+                  "Because the examiner personally disagrees and wants you to switch",
+                  "Because your Part 2 Cue Card talk ran too long"
                 ],
-                "answer": "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+                "answer": "To test poised, spontaneous, nuanced reasoning under challenge (Band 7.5–8.5)",
                 "explanation": "IELTS grades language control, never political or personal opinions—pushback probes let strong speakers prove authentic conversational agility."
               },
               {
@@ -10300,11 +10376,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Pivot smoothly with contrast ('yet', 'still', 'however') and explain your deeper mechanism"
                 ],
                 "options": [
-                  "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
-                  "Ignore the examiner's point and repeat your original sentence louder",
-                  "Immediately abandon your opinion and say 'Yes, you are right' with no further explanation"
+                  "Ignore the examiner’s challenge completely and repeat your previous sentence slightly louder",
+                  "Concede the grain of truth ('Admittedly...'), then pivot ('yet...') to the deeper condition",
+                  "Abandon your stance immediately and say 'Yes, you are right' without adding reasoning"
                 ],
-                "answer": "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+                "answer": "Concede the grain of truth ('Admittedly...'), then pivot ('yet...') to the deeper condition",
                 "explanation": "Concede-and-Pivot demonstrates listening comprehension, lexical nuance, and complex concessive grammar in a single move."
               },
               {
@@ -10315,18 +10391,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Avoids absolute 'will completely' certainty"
                 ],
                 "options": [
-                  "In ten years, traditional journalism will 100 percent vanish forever.",
-                  "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
-                  "Future news is very uncertain and nobody can say anything about it."
+                  "Within ten years, traditional printed journalism will 100 percent vanish forever across every nation.",
+                  "Future news media is extremely uncertain and nobody alive can predict anything meaningful about it.",
+                  "Print circulation is likely to shrink further, though independent outlets could thrive with verification."
                 ],
-                "answer": "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+                "answer": "Print circulation is likely to shrink further, though independent outlets could thrive with verification.",
                 "explanation": "Graded probability ('is likely to', 'could still') combined with a conditional clause ('provided they build...') reflects mature Band 8.0 control."
               }
             ],
             "errorGenomeTags": [
-              "speaking_pushback_collapse",
-              "speaking_stock_filler_repetition",
-              "speaking_unhedged_future_will"
+              "eg_macro_overview_prompt_omission",
+              "eg_contrastive_valency_conjunction",
+              "eg_qualifier_scope_overreach"
             ],
             "spacedIntervalsDays": [
               1,
@@ -10515,11 +10591,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Scores depend on chunking, stress timing, intonation, and effortless intelligibility"
                 ],
                 "options": [
-                  "Candidates must imitate a standardized British or North American accent to score above Band 7.0",
-                  "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
-                  "Speaking as fast as possible automatically earns a higher Pronunciation band"
+                  "Natural accents are welcome; Band 7.5+ rewards chunking, stress, and intelligibility",
+                  "Candidates must imitate a standardized British or North American accent to clear Band 7.0",
+                  "Speaking at maximum speed without pausing automatically earns Band 8.0 Pronunciation"
                 ],
-                "answer": "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+                "answer": "Natural accents are welcome; Band 7.5+ rewards chunking, stress, and intelligibility",
                 "explanation": "IELTS Pronunciation evaluates intelligibility and prosodic features—chunking, stress, and intonation—never accent imitation."
               },
               {
@@ -10530,11 +10606,11 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Part 2: 120s temporal narrative spine; Part 3: societal Zoom-Out + Concede-and-Pivot"
                 ],
                 "options": [
-                  "Keep the exact same 4-word answer style across all three parts for consistency",
-                  "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
-                  "Use formal academic essays in Part 1 and short personal jokes in Part 3"
+                  "Maintain the exact same brief 4-word answer length across all three sections for consistency",
+                  "Part 1: 3-sentence personal arc -> Part 2: 120s temporal story -> Part 3: societal analysis",
+                  "Speak in formal essay paragraphs during Part 1 and switch to casual jokes in Part 3"
                 ],
-                "answer": "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+                "answer": "Part 1: 3-sentence personal arc -> Part 2: 120s temporal story -> Part 3: societal analysis",
                 "explanation": "Each of the three Speaking parts tests a distinct real-world discourse mode, and adapting smoothly across them unlocks top bands."
               },
               {
@@ -10545,18 +10621,18 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
                   "Helps the examiner track nuanced analytical distinctions instantly"
                 ],
                 "options": [
-                  "Shouting every syllable in a sentence at the exact same volume",
-                  "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
-                  "Pausing after every single word to avoid pronunciation slips"
+                  "Pronouncing every single syllable in a sentence at identical loudness and even duration",
+                  "Inserting a full silent pause after every word to prevent minor consonant slips",
+                  "Stressing contrasting meaning words ('SHORT-term' vs. 'LONG-term') while keeping glue words light"
                 ],
-                "answer": "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+                "answer": "Stressing contrasting meaning words ('SHORT-term' vs. 'LONG-term') while keeping glue words light",
                 "explanation": "Contrastive nuclear stress makes complex arguments immediately transparent and natural to listen to."
               }
             ],
             "errorGenomeTags": [
-              "speaking_flat_syllable_monotone",
-              "speaking_part3_stamina_drop",
-              "speaking_missing_nuclear_stress"
+              "eg_syllable_prosody_hesitation",
+              "eg_pacing_weight_misallocation",
+              "eg_memorized_cliche_register"
             ],
             "spacedIntervalsDays": [
               1,
@@ -12068,12 +12144,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "reading",
             "prompt": "A candidate earns Listening 7.5, Reading 7.0, Writing 6.5, and Speaking 8.0. What is their official IELTS Overall Band score?",
             "options": [
-              "Band 7.0 (rounds down from 7.25)",
-              "Band 7.5 (7.25 rounds up to the nearest half band)",
-              "Band 7.25 (reported to two decimal places)",
-              "Band 8.0 (rounds up to the highest paper)"
+              "Band 7.5 (mean 7.25 rounds up to the nearest half band)",
+              "Band 7.0 (official IELTS rounds 7.25 down to whole bands)",
+              "Band 7.25 (reported directly to two decimal places)",
+              "Band 8.0 (rounds up to the highest paper band)"
             ],
-            "answer": "Band 7.5 (7.25 rounds up to the nearest half band)",
+            "answer": "Band 7.5 (mean 7.25 rounds up to the nearest half band)",
             "explanation": "The four-paper mean is (7.5 + 7.0 + 6.5 + 8.0) / 4 = 29.0 / 4 = 7.25. Under official IELTS rounding rules, .25 always rounds upward to .5, producing an Overall Band of 7.5.",
             "fallbackBridge": {
               "coreUnitId": "u19",
@@ -12086,10 +12162,10 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "On the 60-minute Writing paper, a student scores Band 6.0 on Task 1 and Band 7.5 on Task 2. Applying official 1:2 weighting, what is their Writing paper band?",
             "options": [
-              "Band 6.5 (simple unweighted mean of 6.0 and 7.5)",
+              "Band 6.5 (calculated by taking the simple unweighted mean of both tasks)",
               "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
-              "Band 7.5 (only Task 2 counts toward the Writing score)",
-              "Band 6.0 (the lower task caps the entire paper)"
+              "Band 7.5 (only the longer Task 2 essay determines the Writing band)",
+              "Band 6.0 (whichever writing task scores lower automatically caps the paper)"
             ],
             "answer": "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
             "explanation": "Task 2 carries double the weight of Task 1: (6.0 + 7.5 + 7.5) ÷ 3 = 21.0 ÷ 3 = Band 7.0. Protecting 40 full minutes for Task 2 directly maximizes your Writing band.",
@@ -12104,12 +12180,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "reading",
             "prompt": "How much extra transfer time is granted after the 60-minute IELTS Reading clock expires to copy answers onto the answer sheet?",
             "options": [
-              "10 extra minutes, identical to paper-based Listening",
-              "5 extra minutes for checking spelling and word limits",
-              "0 extra minutes — all answers must be entered within the 60 minutes",
-              "15 extra minutes for General Training candidates only"
+              "10 extra transfer minutes, matching paper-based Listening rules",
+              "5 extra minutes reserved strictly for auditing spelling caps",
+              "0 extra minutes — every answer must be entered inside the 60 minutes",
+              "15 extra transfer minutes granted exclusively to General Training candidates"
             ],
-            "answer": "0 extra minutes — all answers must be entered within the 60 minutes",
+            "answer": "0 extra minutes — every answer must be entered inside the 60 minutes",
             "explanation": "Unlike paper-based Listening, IELTS Reading gives strictly 60 total minutes with zero extra transfer time. Always enter each answer immediately once you confirm its proof span.",
             "fallbackBridge": {
               "coreUnitId": "u15",
@@ -12122,12 +12198,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "listening",
             "prompt": "In IELTS Listening, the recording plays once and a prompt states 'ONE WORD ONLY'. Which statement about official marking is accurate?",
             "options": [
-              "You can replay each section once if a speaker self-corrects mid-sentence",
-              "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
-              "Hyphenated compounds count as 2 words and are automatically marked wrong",
-              "Minor spelling slips are ignored if the intended meaning is clear"
+              "Candidates may replay each recording section once whenever a speaker self-corrects mid-sentence",
+              "Hyphenated compounds always count as two separate words and automatically lose the mark",
+              "Minor phonetic spelling mistakes still earn full credit whenever the intended noun is clear",
+              "Hyphenated words like 'check-in' count as 1 word, and speakers often revise initial bait"
             ],
-            "answer": "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
+            "answer": "Hyphenated words like 'check-in' count as 1 word, and speakers often revise initial bait",
             "explanation": "IELTS Listening audio is strictly single-play, exact spelling is mandatory, speakers routinely plant an early distractor before self-correcting, and official IELTS rules count hyphenated words such as 'check-in' as one word.",
             "fallbackBridge": {
               "coreUnitId": "u7",
@@ -12140,12 +12216,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "speaking",
             "prompt": "How is the 11–14 minute IELTS Speaking interview graded across its four rubric criteria?",
             "options": [
-              "Pronunciation counts for 50% and requires adopting a specific foreign accent",
-              "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
-              "Only Part 2 long-turn monologue counts toward Band 7.0 and above",
-              "Speaking is scored solely on how fast you talk without pausing"
+              "FC, LR, GRA, and P each carry 25%, and memorized speeches trigger topic switches",
+              "Pronunciation carries 50% of the score and requires adopting a standardized British or American accent",
+              "Only the two-minute Part 2 Cue Card monologue determines whether you reach Band 7.0+",
+              "Examiners grade Speaking primarily on speaking speed and total words produced without brief pauses"
             ],
-            "answer": "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
+            "answer": "FC, LR, GRA, and P each carry 25%, and memorized speeches trigger topic switches",
             "explanation": "All four Speaking criteria (FC, LR, GRA, P) carry equal 25% weight. Examiners are trained to detect recited scripts and immediately pivot to spontaneous Part 3 pushback questions.",
             "fallbackBridge": {
               "coreUnitId": "u16",
@@ -12168,8 +12244,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Official score is Band 7.0"
             ],
             "options": [
-              "Band 6.5",
               "Band 7.0",
+              "Band 6.5",
               "Band 6.75"
             ],
             "answer": "Band 7.0",
@@ -12183,7 +12259,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "20 minutes Task 1 / 40 minutes Task 2"
             ],
             "options": [
-              "50% of Writing · 30m Task 1 / 30m Task 2",
+              "Half (50%) of Writing · 30m Task 1 / 30m Task 2",
               "Two-thirds (2/3) of Writing · 20m Task 1 / 40m Task 2",
               "One-third (1/3) of Writing · 40m Task 1 / 20m Task 2"
             ],
@@ -12198,18 +12274,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Enter Reading answers live during the 60 minutes"
             ],
             "options": [
-              "0 extra minutes (enter answers live)",
-              "10 extra minutes at the end",
-              "5 extra minutes for Section 3 only"
+              "10 extra transfer minutes after the clock",
+              "5 extra minutes for Section 3 only",
+              "0 extra minutes (enter answers live)"
             ],
             "answer": "0 extra minutes (enter answers live)",
             "explanation": "Reading provides strictly 60 minutes total with zero extra transfer period."
           }
         ],
         "errorGenomeTags": [
-          "band_rounding_math",
-          "task2_double_weight",
-          "reading_zero_transfer_clock"
+          "eg_pacing_weight_misallocation",
+          "eg_macro_overview_prompt_omission",
+          "eg_word_cap_orthography"
         ],
         "spacedIntervalsDays": [
           1,
@@ -12341,10 +12417,10 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "An essay uses 'Firstly', 'Secondly', 'Moreover', 'Furthermore', and 'Last but not least' at the start of nearly every sentence. Which official criterion ceiling does this habit most directly trigger?",
             "options": [
+              "Task Response (TR) — insufficient net essay length falling under the 250-word floor",
               "Coherence and Cohesion (CC) — mechanical or overused cohesive devices",
-              "Task Response (TR) — insufficient word count under 250 words",
-              "Pronunciation (P) — flat sentence intonation",
-              "Raw Accuracy — exceeding a three-word completion cap"
+              "Pronunciation (P) — syllable-timed monotone rhythm across multi-clause spoken sentences",
+              "Raw Accuracy — exceeding a printed three-word ceiling on Reading completion gaps"
             ],
             "answer": "Coherence and Cohesion (CC) — mechanical or overused cohesive devices",
             "explanation": "The official CC Band 6.0 descriptor specifically flags cohesive devices used 'faultily or mechanically'. Natural referencing ('this shift', 'such policies') replaces robotic front-loaded signposts.",
@@ -12359,12 +12435,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "A candidate replaces 'serious job losses' with 'cataclysmic employment annihilation' and writes 'do a research on automation'. Why does this cap Lexical Resource at Band 6.0?",
             "options": [
-              "Examiners penalize essays that discuss employment statistics",
-              "Unnatural collocations and forced register mismatches outweigh rare vocabulary words",
-              "Academic Writing forbids all adjectives before plural nouns",
-              "Lexical Resource only measures spelling of single-syllable words"
+              "Examiners penalize Task 2 essays that cite labor-market or employment statistics in body paragraphs",
+              "Academic Writing style guidelines strictly forbid placing evaluative adjectives before plural nouns",
+              "Unnatural collocations and forced register mismatches outweigh rare thesaurus words",
+              "Lexical Resource evaluates only exact orthography on single-syllable function words"
             ],
-            "answer": "Unnatural collocations and forced register mismatches outweigh rare vocabulary words",
+            "answer": "Unnatural collocations and forced register mismatches outweigh rare thesaurus words",
             "explanation": "Band 7.0+ LR requires awareness of style and collocation ('conduct research', 'widespread job displacement'). Forced thesaurus substitutions and broken verb-noun pairs ('do a research') signal Band 6.0 control.",
             "fallbackBridge": {
               "coreUnitId": "u20",
@@ -12377,12 +12453,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "In a Discussion + Opinion Task 2 prompt, a writer writes two detailed paragraphs on View A, two brief sentences on View B, and forgets to state their own opinion until one vague closing clause. What caps Task Response?",
             "options": [
-              "Using complex sentences in the introduction",
-              "Uneven coverage of prompt parts and an unclear position across the essay",
-              "Writing 285 words instead of 400 words",
-              "Including a concrete workplace retraining example"
+              "Using concessive subordinate clauses inside the opening introduction",
+              "Submitting a developed 285-word essay instead of 400 words",
+              "Supporting a body paragraph with a concrete retraining example",
+              "Uneven coverage of both views and an unclear position across the essay"
             ],
-            "answer": "Uneven coverage of prompt parts and an unclear position across the essay",
+            "answer": "Uneven coverage of both views and an unclear position across the essay",
             "explanation": "Band 7.0+ Task Response requires addressing ALL parts of the prompt evenly and presenting a clear, consistent position from the thesis through the conclusion.",
             "fallbackBridge": {
               "coreUnitId": "u18",
@@ -12395,12 +12471,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "speaking",
             "prompt": "During Speaking Part 3, a candidate pauses repeatedly to search for an obscure dictionary word instead of paraphrasing naturally, causing hesitant speech. Which two criteria suffer simultaneously?",
             "options": [
-              "Task Achievement and Word-Limit Compliance",
-              "Fluency & Coherence (FC) due to language-related hesitation and Lexical Resource (LR) due to weak circumlocution",
-              "Only Pronunciation (P) because pauses erase vowel length",
-              "Neither criterion, because long pauses prove deep reflection"
+              "FC due to language-search hesitation and LR due to weak circumlocution",
+              "Task Achievement and Word-Limit Compliance across written summary completion paragraphs",
+              "Only Pronunciation (P) because brief thinking pauses erase stressed vowel duration",
+              "Neither Speaking criterion, because long silent searches signal thoughtful academic reflection"
             ],
-            "answer": "Fluency & Coherence (FC) due to language-related hesitation and Lexical Resource (LR) due to weak circumlocution",
+            "answer": "FC due to language-search hesitation and LR due to weak circumlocution",
             "explanation": "Band 7.5+ speakers pause occasionally for ideas (content hesitation) rather than hunting for English words (language-related hesitation) and use smooth paraphrasing whenever an exact term slips their mind.",
             "fallbackBridge": {
               "coreUnitId": "u16",
@@ -12413,12 +12489,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "reading",
             "prompt": "Why does reading an IELTS passage by hunting only for identical surface keywords rather than conceptual paraphrases keep candidates stuck near Band 6.0?",
             "options": [
-              "IELTS passages are never organized into paragraphs",
-              "Examiners systematically paraphrase key claims and plant exact surface keywords inside distractor sentences",
-              "Keywords are always removed from the question booklet",
-              "Reading questions never follow chronological text order"
+              "Academic IELTS reading passages are intentionally printed without paragraph labels or headings",
+              "Examiners paraphrase core claims and plant exact surface words in distractors",
+              "Key topic nouns are routinely deleted from printed IELTS reading question booklets",
+              "IELTS reading questions never follow chronological order inside any passage section"
             ],
-            "answer": "Examiners systematically paraphrase key claims and plant exact surface keywords inside distractor sentences",
+            "answer": "Examiners paraphrase core claims and plant exact surface words in distractors",
             "explanation": "IELTS Reading and Listening items test semantic equivalence, not visual word matching; surface-word mirrors frequently sit inside opposite-polarity distractors.",
             "fallbackBridge": {
               "coreUnitId": "u17",
@@ -12441,11 +12517,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Controlled complex structures rather than tangled error-heavy clauses"
             ],
             "options": [
-              "Writing 50-word multi-clause sentences even if every sentence contains verb or article errors",
-              "Combining clean simple sentences with controlled, predominantly error-free complex clauses and reserving editing time",
-              "Avoiding all subordinate clauses so zero errors occur"
+              "Blending clear simple sentences with error-free complex clauses and editing",
+              "Writing 50-word clauses even when verb errors occur",
+              "Avoiding all subordinate clauses so short lines stay error-free"
             ],
-            "answer": "Combining clean simple sentences with controlled, predominantly error-free complex clauses and reserving editing time",
+            "answer": "Blending clear simple sentences with error-free complex clauses and editing",
             "explanation": "Band 7.0+ GRA requires both variety of complex structures and frequent error-free sentences; neither error-heavy run-ons nor exclusively simple sentences reach Band 7.5."
           },
           {
@@ -12456,11 +12532,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Unnatural combinations trigger Band 6.0 inaccuracy penalties"
             ],
             "options": [
-              "Examiners grade collocation precision and natural academic register, penalizing forced or mismatched synonyms",
-              "Examiners automatically reject any word longer than eight letters",
-              "Lexical Resource only applies to Reading passages"
+              "Examiners reject uncommon academic words over eight letters",
+              "Examiners reward natural collocations and penalize forced synonyms",
+              "Lexical Resource applies strictly to Reading comprehension tasks"
             ],
-            "answer": "Examiners grade collocation precision and natural academic register, penalizing forced or mismatched synonyms",
+            "answer": "Examiners reward natural collocations and penalize forced synonyms",
             "explanation": "Accurate collocation and appropriate register define Band 7.5–8.0 Lexical Resource, whereas awkward thesaurus swaps reveal lexical guesswork."
           },
           {
@@ -12471,18 +12547,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoid stacking 'Firstly / Moreover / Furthermore' at every sentence start"
             ],
             "options": [
-              "Start every sentence with a different memorized three-word transition phrase",
-              "Chain sentences logically using pronoun and demonstrative noun referencing ('this policy', 'such training') with restrained, purposeful linkers",
-              "Remove all paragraph breaks to create one continuous block of text"
+              "Open every consecutive sentence with memorized transition phrases",
+              "Merge all supporting examples into one unbroken paragraph block",
+              "Chain sentences via demonstrative references ('this policy') with restrained linkers"
             ],
-            "answer": "Chain sentences logically using pronoun and demonstrative noun referencing ('this policy', 'such training') with restrained, purposeful linkers",
+            "answer": "Chain sentences via demonstrative references ('this policy') with restrained linkers",
             "explanation": "Referencing and clear thematic progression make cohesion invisible and natural, clearing the mechanical-linker Band 6.0 ceiling."
           }
         ],
         "errorGenomeTags": [
-          "mechanical_linkers_cc",
-          "thesaurus_collocation_mismatch",
-          "underdeveloped_tr_claim"
+          "eg_aspect_article_clause_monotony",
+          "eg_memorized_cliche_register",
+          "eg_mechanical_linker_reference"
         ],
         "spacedIntervalsDays": [
           1,
@@ -12589,7 +12665,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "You are 18 minutes into IELTS Reading and still torn between FALSE and NOT GIVEN on Question 12 of Section 1. What is the Band 8.0 pacing move?",
-          "awkwardBand6Sentence": "Stay on Question 12 for another five minutes until you feel 100% certain, because finishing Section 1 cleanly matters most.",
+          "awkwardBand6Sentence": "Stay carefully on Question 12 for another five full minutes until you feel completely certain of the wording, because finishing Section 1 with perfect accuracy matters much more than starting Section 2 on time.",
           "naturalBand8Sentence": "Enter your best evidence-based choice for Question 12, note its number in the margin to revisit if spare minutes remain, and start Section 2 immediately.",
           "why": "Every question is worth 1 raw mark; spending five extra minutes on a single ambiguous Section 1 item starves Section 3 of time needed to collect 4–6 straightforward marks."
         }
@@ -12603,8 +12679,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "prompt": "What progressive 60-minute time budget best matches the rising difficulty of the three IELTS Reading sections while leaving zero transfer buffer?",
             "options": [
               "25 minutes Section 1 · 20 minutes Section 2 · 15 minutes Section 3",
-              "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
               "15 minutes Section 1 · 15 minutes Section 2 · 15 minutes Section 3 · 15 minutes copying",
+              "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
               "10 minutes Section 1 · 10 minutes Section 2 · 40 minutes Section 3"
             ],
             "answer": "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
@@ -12620,12 +12696,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "reading",
             "prompt": "A General Training candidate scores 31/40 on a timed Reading practice test and assumes they have safely passed Band 7.0. Why is that assumption risky?",
             "options": [
-              "General Training Reading uses 50 questions instead of 40",
-              "Because GT Sections 1–2 use everyday notices and workplace texts, Band 7.0 typically requires roughly 34–35/40 rather than Academic's ~30/40",
-              "General Training candidates lose 1 point for every wrong guess",
-              "Only Section 3 counts toward Band 7.0 on General Training"
+              "General Training Reading contains 50 graded questions instead of the standard 40-item sheet",
+              "General Training Reading deducts one penalty point for every incorrect guess left on the sheet",
+              "Only the final long Section 3 passage counts toward Band 7.0 on General Training",
+              "GT Band 7.0 typically requires ~34–35/40 versus Academic ~30/40"
             ],
-            "answer": "Because GT Sections 1–2 use everyday notices and workplace texts, Band 7.0 typically requires roughly 34–35/40 rather than Academic's ~30/40",
+            "answer": "GT Band 7.0 typically requires ~34–35/40 versus Academic ~30/40",
             "explanation": "GT Reading has a steeper raw-score conversion curve: 31/40 typically maps near Band 6.0–6.5 on General Training, whereas ~34–35/40 is required to lock in Band 7.0.",
             "fallbackBridge": {
               "coreUnitId": "u22",
@@ -12638,12 +12714,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "How do Academic and General Training Writing papers compare in format and time management?",
             "options": [
-              "Academic Task 1 is a 150-word visual/process/map summary and GT Task 1 is a 150-word letter, while both tracks share the 20m Task 1 / 40m Task 2 split and double-weighted Task 2 essay",
-              "General Training has no Task 2 essay and gives 60 minutes to write two letters",
-              "Academic Task 1 requires 250 words and carries twice the weight of Task 2",
-              "General Training Task 1 requires formal footnotes and statistical citations"
+              "Academic Task 1 summarizes visuals and GT writes a letter; both share 20m/40m and 2x Task 2 weight",
+              "General Training removes the Task 2 essay entirely and allocates all 60 minutes to writing two contrasting letters",
+              "Academic Task 1 mandates a 250-word minimum and carries double the score weight of the Task 2 essay",
+              "General Training Task 1 requires formal academic citations, numbered footnotes, and statistical regression tables"
             ],
-            "answer": "Academic Task 1 is a 150-word visual/process/map summary and GT Task 1 is a 150-word letter, while both tracks share the 20m Task 1 / 40m Task 2 split and double-weighted Task 2 essay",
+            "answer": "Academic Task 1 summarizes visuals and GT writes a letter; both share 20m/40m and 2x Task 2 weight",
             "explanation": "Only Writing Task 1 differs between tracks (visual report vs. letter with three required bullets); Task 2 weighting (2/3 of Writing) and the 20m / 40m clock split stay identical.",
             "fallbackBridge": {
               "coreUnitId": "u5",
@@ -12656,12 +12732,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "listening",
             "prompt": "Before Listening Section 3 begins, the announcer grants a 35-second preview window for Questions 21–26. What is the highest-value action during those 35 seconds?",
             "options": [
-              "Go back to double-check Section 1 spelling from ten minutes earlier",
-              "Check the exact word-limit cap, underline anchor nouns and contrasting stem words, and predict the grammatical class of each blank",
-              "Close your eyes to rest your ears until the speakers begin talking",
-              "Write full sentences summarizing Section 2 from memory"
+              "Flip back immediately to re-check Section 1 spelling entries from ten minutes earlier in the test",
+              "Check word caps, underline stem anchors, and predict each blank’s word class",
+              "Close the test booklet completely to rest your eyes until the speakers finish introducing the topic",
+              "Draft full-sentence summaries of Section 2 from memory along the bottom margin of the booklet"
             ],
-            "answer": "Check the exact word-limit cap, underline anchor nouns and contrasting stem words, and predict the grammatical class of each blank",
+            "answer": "Check word caps, underline stem anchors, and predict each blank’s word class",
             "explanation": "Because Listening audio plays strictly once, active pre-reading locks in word-limit rules and primes your ear to catch speaker agreements, revisions, and exact noun/number slots.",
             "fallbackBridge": {
               "coreUnitId": "u24",
@@ -12674,12 +12750,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "speaking",
             "prompt": "During Speaking Part 2, you have exactly 60 seconds of preparation before a 2-minute monologue. How should you spend that single minute?",
             "options": [
-              "Write out full word-for-word sentences to read aloud from the note card",
-              "Jot 6–8 rapid keywords along a past -> present -> reflection spine plus 2 topic-specific collocations",
-              "Spend 45 seconds rewriting the cue card title neatly",
-              "Skip taking notes entirely so the examiner thinks you are spontaneous"
+              "Write complete word-for-word introductory paragraphs so you can read directly from the note card",
+              "Spend 45 seconds copying the printed cue card title and all four bullet prompts neatly",
+              "Jot 6–8 keywords along a past -> present -> reflection spine plus 2 collocations",
+              "Skip taking notes completely so the examiner assumes your two-minute talk is fully spontaneous"
             ],
-            "answer": "Jot 6–8 rapid keywords along a past -> present -> reflection spine plus 2 topic-specific collocations",
+            "answer": "Jot 6–8 keywords along a past -> present -> reflection spine plus 2 collocations",
             "explanation": "Full-sentence scripting wastes the 60 seconds and produces robotic reading; compact keyword triggers keep your 2-minute monologue fluent, structured, and rich in lexical precision.",
             "fallbackBridge": {
               "coreUnitId": "u19",
@@ -12702,9 +12778,9 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "20 minutes for Section 2 and 23 minutes for Section 3"
             ],
             "options": [
-              "20m / 20m / 20m plus 10m transfer",
               "17m / 20m / 23m with live answer entry",
-              "25m / 20m / 15m"
+              "20m / 20m / 20m plus 10m transfer time",
+              "25m / 20m / 15m front-loaded on Section 1"
             ],
             "answer": "17m / 20m / 23m with live answer entry",
             "explanation": "17m + 20m + 23m = 60m respects rising passage complexity and removes end-of-exam rush."
@@ -12717,9 +12793,9 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Academic Band 7.0 requires roughly 30/40"
             ],
             "options": [
+              "General Training ~24–25/40 vs. Academic ~34/40",
               "General Training ~34–35/40 vs. Academic ~30/40",
-              "General Training ~24/40 vs. Academic ~34/40",
-              "Both tracks require exactly 28/40"
+              "Both tracks require exactly 28/40 raw marks"
             ],
             "answer": "General Training ~34–35/40 vs. Academic ~30/40",
             "explanation": "Because GT Sections 1 and 2 feature everyday survival and workplace notices, the Band 7.0 threshold demands roughly 4–5 more raw correct items than Academic."
@@ -12732,18 +12808,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Flag and move forward to protect easier 1-mark items"
             ],
             "options": [
-              "Leave it blank and stay for 4 more minutes until certain",
-              "Enter your best provisional pick, flag it, and move forward immediately to protect remaining 1-mark questions",
-              "Restart reading the whole passage from Paragraph A"
+              "Leave it blank and spend four extra minutes re-reading",
+              "Restart scanning the entire passage slowly from Paragraph A",
+              "Enter your best pick, flag it, and move forward immediately"
             ],
-            "answer": "Enter your best provisional pick, flag it, and move forward immediately to protect remaining 1-mark questions",
+            "answer": "Enter your best pick, flag it, and move forward immediately",
             "explanation": "There is zero negative marking in IELTS, and every question carries 1 identical mark—protecting downstream points always outscores stalling on one stubborn item."
           }
         ],
         "errorGenomeTags": [
-          "reading_progressive_pacing",
-          "gt_vs_academic_raw_curve",
-          "listening_preview_triage"
+          "eg_pacing_weight_misallocation",
+          "eg_word_cap_orthography",
+          "eg_absence_vs_contradiction"
         ],
         "spacedIntervalsDays": [
           1,
@@ -12875,12 +12951,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "A candidate has Listening 7.5, Reading 7.5, Writing 6.0, Speaking 6.5 (mean 6.875 -> Overall 7.0). What is the smallest combined sub-paper gain that pushes their Overall Band to 7.5?",
             "options": [
-              "+0.5 on Listening alone (mean 7.00 -> Overall 7.0)",
-              "+1.0 on Writing and +0.5 on Speaking (total +1.5 -> mean 7.25 -> rounds up to Overall 7.5)",
-              "+0.5 on Reading alone (mean 7.00 -> Overall 7.0)",
-              "+4.0 across all four papers combined"
+              "+0.5 on Listening alone, raising the four-paper mean from 6.875 to exactly 7.00 (Overall 7.0)",
+              "+0.5 on Reading alone, raising the four-paper mean from 6.875 to exactly 7.00 (Overall 7.0)",
+              "+4.0 combined across all four papers, which is required before the overall band can shift upward",
+              "+1.0 on Writing and +0.5 on Speaking (mean 7.25 -> Band 7.5)"
             ],
-            "answer": "+1.0 on Writing and +0.5 on Speaking (total +1.5 -> mean 7.25 -> rounds up to Overall 7.5)",
+            "answer": "+1.0 on Writing and +0.5 on Speaking (mean 7.25 -> Band 7.5)",
             "explanation": "Starting from 27.5/4 = 6.875, reaching 29.0/4 = 7.25 requires +1.5 total paper points across the four papers; targeting lagging Writing (+1.0) and Speaking (+0.5) delivers Band 7.5 with the highest ROI.",
             "fallbackBridge": {
               "coreUnitId": "u13",
@@ -12893,12 +12969,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "reading",
             "prompt": "A student understands the main topic of Reading passages yet loses 7–8 marks per test to marking unstated comparisons as FALSE and exceeding 'NO MORE THAN TWO WORDS'. Which diagnostic category is their primary bottleneck?",
             "options": [
-              "Receptive Precision Leaks (proof-span polarity & word-limit discipline)",
-              "Pronunciation & connected-speech stress",
-              "Lack of basic conversational fluency",
-              "Insufficient Speaking Part 2 monologue length"
+              "Receptive Precision Leaks (proof polarity & word caps)",
+              "Pronunciation stress patterns and connected-speech vowel reduction errors",
+              "Lack of baseline conversational fluency during Part 1 warm-up",
+              "Insufficient Speaking Part 2 monologue length under two minutes"
             ],
-            "answer": "Receptive Precision Leaks (proof-span polarity & word-limit discipline)",
+            "answer": "Receptive Precision Leaks (proof polarity & word caps)",
             "explanation": "General comprehension is already intact; targeted M2 proof-span polarity drills and strict hyphen-aware word counting recover those 7–8 raw marks far faster than general reading.",
             "fallbackBridge": {
               "coreUnitId": "u17",
@@ -12911,12 +12987,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "writing",
             "prompt": "A writer completes both Writing tasks on time with good grammar, yet stays stuck at Band 6.0 because Task 1 lacks a clear Overview paragraph and Task 2 lists four ideas without developing any mechanism. Which modules should anchor Weeks 1–2?",
             "options": [
-              "Only M5 Listening Section 1 form-filling drills",
-              "M3 Task 1 Overview synthesis + M4 Task 2 Claim-Mechanism-Consequence development paired with M7 Theme Dossiers",
-              "Memorizing 200 rare single adjectives without example sentences",
+              "Exclusive repetition of M5 Listening Section 1 form-filling drills",
+              "M3 Task 1 Overview synthesis + M4 Task 2 mechanism depth with M7 Dossiers",
+              "Memorizing 200 rare standalone adjectives without contextual collocations",
               "Skipping Writing Task 1 to spend all 60 minutes on Task 2"
             ],
-            "answer": "M3 Task 1 Overview synthesis + M4 Task 2 Claim-Mechanism-Consequence development paired with M7 Theme Dossiers",
+            "answer": "M3 Task 1 Overview synthesis + M4 Task 2 mechanism depth with M7 Dossiers",
             "explanation": "Missing a Task 1 overview caps TA at Band 5.0–6.0, and underdeveloped lists cap TR at Band 6.0; M3, M4, and M7 debate pairs directly remove both structural ceilings.",
             "fallbackBridge": {
               "coreUnitId": "u8",
@@ -12929,12 +13005,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "speaking",
             "prompt": "In Speaking, a candidate answers Part 1 fluently but freezes after 75 seconds in Part 2 and gives one-sentence answers in Part 3. Which targeted routine fixes this fastest?",
             "options": [
-              "Reading Academic Reading passages silently for two hours",
-              "Practicing 60s temporal-spine note cards (past -> present -> reflection) for Part 2 plus Claim -> Mechanism -> Counter-angle frameworks for Part 3 in M6",
-              "Memorizing a single generic speech and forcing it onto every cue card",
-              "Speaking twice as fast to finish before the examiner interrupts"
+              "Reading Academic Reading passages silently for two uninterrupted hours before every speaking session",
+              "Memorizing a single generic biography speech and forcing it onto every Part 2 cue card",
+              "60s temporal-spine cards for Part 2 plus Claim -> Mechanism -> Counter-angle in M6",
+              "Speaking twice as fast from the opening second to finish before the examiner interrupts"
             ],
-            "answer": "Practicing 60s temporal-spine note cards (past -> present -> reflection) for Part 2 plus Claim -> Mechanism -> Counter-angle frameworks for Part 3 in M6",
+            "answer": "60s temporal-spine cards for Part 2 plus Claim -> Mechanism -> Counter-angle in M6",
             "explanation": "Structural scaffolds eliminate mid-monologue stalls in Part 2 and expand Part 3 discussion answers cleanly without triggering memorized-script flags.",
             "fallbackBridge": {
               "coreUnitId": "u6",
@@ -12947,12 +13023,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "skill": "listening",
             "prompt": "Why does the 4-week IELTS study loop schedule missed error tags for M8 Spaced Recall on Days 1, 3, 7, and 14 instead of reviewing them only once?",
             "options": [
-              "Because single-session cramming fades quickly, whereas spaced closed-book retrieval makes distractor-spotting and grammar checks automatic under exam pressure",
-              "Because IELTS requires candidates to wait 14 days between Listening and Reading",
-              "Because error tags expire if not printed on paper",
-              "Because spaced recall replaces the need to practice timed writing"
+              "Because official IELTS rules mandate a 14-day waiting period between Listening and Reading papers",
+              "Because digital error tags automatically expire if they are not printed out onto revision cards",
+              "Because spaced closed-book recall replaces the need to complete any timed full-length essays",
+              "Single cramming fades, whereas spaced closed-book recall automates distractor checks"
             ],
-            "answer": "Because single-session cramming fades quickly, whereas spaced closed-book retrieval makes distractor-spotting and grammar checks automatic under exam pressure",
+            "answer": "Single cramming fades, whereas spaced closed-book recall automates distractor checks",
             "explanation": "Testing yourself closed-book across expanding intervals (1, 3, 7, and 14 days) locks trap-detection rules into automatic exam-day recall.",
             "fallbackBridge": {
               "coreUnitId": "u16",
@@ -12975,11 +13051,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Productive Rubric Ceilings (Writing TA/TR/CC/LR/GRA and Speaking FC/LR/GRA/P)"
             ],
             "options": [
-              "Handwriting neatness vs. pen colour",
-              "Receptive Precision Leaks (Reading/Listening proof, distractors, word limits) vs. Productive Rubric Ceilings (Writing/Speaking criteria)",
-              "Morning test slots vs. afternoon test slots"
+              "Receptive Precision Leaks vs. Productive Rubric Ceilings",
+              "Handwriting neatness vs. pen ink rules",
+              "Morning exam sessions vs. afternoon speaking slots"
             ],
-            "answer": "Receptive Precision Leaks (Reading/Listening proof, distractors, word limits) vs. Productive Rubric Ceilings (Writing/Speaking criteria)",
+            "answer": "Receptive Precision Leaks vs. Productive Rubric Ceilings",
             "explanation": "Separating receptive precision leaks from productive rubric ceilings prevents wasting study time on unfocused general English drills."
           },
           {
@@ -12990,11 +13066,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "M8 re-tests missed error tags closed-book at Days 1, 3, 7, and 14"
             ],
             "options": [
-              "M7 supplies reusable topic collocations and debate angles while M8 cements missed error tags via Day 1, 3, 7, and 14 spaced retrieval",
-              "M7 replaces Reading passages and M8 removes the 60-minute Writing timer",
-              "Both modules are used only after taking the official exam"
+              "M7 replaces Reading passages completely while M8 removes the 60-minute Writing countdown timer",
+              "M7 builds topic collocations/debates while M8 drills missed tags on Days 1, 3, 7, 14",
+              "Both companion modules stay locked until after you receive your official exam Test Report Form"
             ],
-            "answer": "M7 supplies reusable topic collocations and debate angles while M8 cements missed error tags via Day 1, 3, 7, and 14 spaced retrieval",
+            "answer": "M7 builds topic collocations/debates while M8 drills missed tags on Days 1, 3, 7, 14",
             "explanation": "Combining M2–M6 skill precision, M7 cross-paper lexical/idea depth, and M8 spaced retrieval creates compounding score gains."
           },
           {
@@ -13005,18 +13081,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "+2.0 combined points across lagging papers (for example +1.0 Writing and +1.0 Speaking)"
             ],
             "options": [
-              "+0.5 total across one paper",
-              "+2.0 combined across your lagging papers (raising the 4-paper sum from 27.0 to 29.0, mean 7.25 -> Band 7.5)",
-              "+4.0 combined across all four papers"
+              "+0.5 on a single strong paper (sum 27.0 -> 27.5, mean 6.875)",
+              "+4.0 combined across all four papers (sum 27.0 -> 31.0, mean 7.75)",
+              "+2.0 combined across lagging papers (sum 27.0 -> 29.0, mean 7.25)"
             ],
-            "answer": "+2.0 combined across your lagging papers (raising the 4-paper sum from 27.0 to 29.0, mean 7.25 -> Band 7.5)",
+            "answer": "+2.0 combined across lagging papers (sum 27.0 -> 29.0, mean 7.25)",
             "explanation": "27.0 + 2.0 = 29.0; 29.0 ÷ 4 = 7.25, which rounds upward to Overall Band 7.5—and targeting your two lowest papers makes that +2.0 far more achievable."
           }
         ],
         "errorGenomeTags": [
-          "weakest_criterion_roi_triage",
-          "receptive_vs_productive_gap",
-          "spaced_recall_error_loop"
+          "eg_word_cap_orthography",
+          "eg_memorized_cliche_register",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -13133,7 +13209,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "A passage states: 'Researchers tested acoustic mapping across three estuaries to locate buried seagrass roots.' The prompt asks: 'Acoustic mapping proved more affordable than satellite imaging.' Choose the Band 8.0 decision:",
-          "awkwardBand6Sentence": "Mark FALSE because satellite imaging is clearly cheaper than underwater sonar surveys in modern marine research.",
+          "awkwardBand6Sentence": "Mark FALSE right away because satellite imaging is obviously much cheaper than underwater sonar surveys in modern marine research, even if the passage itself never directly mentions any cost comparison.",
           "naturalBand8Sentence": "Mark NOT GIVEN because the passage confirms researchers used acoustic mapping, yet never compares its financial cost against satellite imaging.",
           "why": "Outside background assumptions cannot create a FALSE verdict. Without a verbatim statement comparing affordability between acoustic mapping and satellite imaging, the text is silent—making NOT GIVEN the only evidence-grounded answer."
         }
@@ -13300,11 +13376,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "NOT GIVEN means the passage neither confirms nor contradicts the specific claim or comparison"
             ],
             "options": [
-              "FALSE means the statement sounds unlikely in real life; NOT GIVEN means you ran out of time to locate it",
-              "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
-              "FALSE is only used for dates and numbers; NOT GIVEN is used for all opinion statements"
+              "FALSE requires an explicit textual contradiction; NOT GIVEN means no evidence confirms or refutes it",
+              "FALSE means the claim sounds unlikely; NOT GIVEN means time expired",
+              "FALSE applies only to mismatched dates; NOT GIVEN covers author opinions"
             ],
-            "answer": "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+            "answer": "FALSE requires an explicit textual contradiction; NOT GIVEN means no evidence confirms or refutes it",
             "explanation": "Never confuse outside knowledge with textual contradiction. FALSE always pairs with a verbatim opposing quote; NOT GIVEN has zero confirming or opposing proof span."
           },
           {
@@ -13315,11 +13391,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "'salt-tolerant shoots' counts as 2 words and obeys the limit"
             ],
             "options": [
-              "3 words — exceeds the limit and scores 0 marks",
-              "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
-              "1 word — all two-word noun phrases count as a single lexical unit"
+              "3 words — hyphenated adjectives split into two words",
+              "2 words — hyphenated 'salt-tolerant' counts as 1 word",
+              "1 word — short noun pairs count as one unit"
             ],
-            "answer": "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+            "answer": "2 words — hyphenated 'salt-tolerant' counts as 1 word",
             "explanation": "Official IELTS marking counts every hyphenated compound as one word. Adding an article ('the salt-tolerant shoots') pushes the count to 3 words and triggers an automatic 0."
           },
           {
@@ -13330,18 +13406,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "0 extra transfer minutes after the 60-minute clock"
             ],
             "options": [
-              "30/40 (75%) with 0 extra transfer minutes",
               "24/40 (60%) with 10 extra transfer minutes",
-              "34/40 (85%) with 5 extra transfer minutes"
+              "34/40 (85%) with 5 extra transfer minutes",
+              "30/40 (75%) with 0 extra transfer minutes"
             ],
             "answer": "30/40 (75%) with 0 extra transfer minutes",
             "explanation": "Academic Reading Band 7.0 aligns with approximately 30/40 (75% raw accuracy), whereas General Training requires roughly 34/40 (85%), and neither track provides extra answer-transfer minutes."
           }
         ],
         "errorGenomeTags": [
-          "tfng_false_vs_not_given",
-          "short_answer_word_limit",
-          "reading_proof_span_grounding"
+          "eg_absence_vs_contradiction",
+          "eg_word_cap_orthography",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -13557,10 +13633,10 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "archetype": "multiple_choice_single",
             "prompt": "According to Paragraph E, what long-term risk do executives overlook when they automate routine entry-level tasks?",
             "options": [
-              "A — Senior specialists will refuse to collaborate with junior colleagues on strategic planning.",
+              "A — Senior specialists will refuse to collaborate with junior colleagues on long-term strategic planning or internal mentorship.",
               "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later.",
-              "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years.",
-              "D — Entry-level staff will abandon simulation drills because automated coding eliminates all errors."
+              "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years of initial deployment.",
+              "D — Entry-level staff will abandon structured simulation drills because automated coding tools eliminate all production software errors."
             ],
             "acceptedAnswers": [
               "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later."
@@ -13574,10 +13650,10 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "archetype": "multiple_choice_single",
             "prompt": "What is the writer's main explanation in Paragraph F for the slow initial rise in national productivity statistics after heavy AI investment?",
             "options": [
-              "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like electricity.",
-              "B — Official national statistics refuse to record software-generated output from private companies.",
+              "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like steam power and grid electricity.",
+              "B — Official national statistics bureaus refuse to record software-generated output produced inside private service companies.",
               "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff.",
-              "D — Corporate spending has been too small to produce measurable efficiency improvements."
+              "D — Corporate capital spending on new software platforms has remained too small to produce measurable efficiency gains."
             ],
             "acceptedAnswers": [
               "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff."
@@ -13601,11 +13677,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "The writer counters it with a concessive pivot ('yet', 'however', 'misreads')"
             ],
             "options": [
-              "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
-              "Because every Yes/No/Not Given question has NO as the default answer",
-              "Because paraphrased claims are automatically marked NO"
+              "The claim belongs to an outside group later refuted by the writer",
+              "Every Yes/No/Not Given question uses NO as the statistical default whenever names appear",
+              "Any paraphrased claim that changes original sentence wording is automatically marked NO"
             ],
-            "answer": "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
+            "answer": "The claim belongs to an outside group later refuted by the writer",
             "explanation": "Y/N/NG tracks the writer's own view; always check attribution verbs and concessive turns before deciding."
           },
           {
@@ -13616,11 +13692,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Compare against options A–D and eliminate extreme qualifiers or lexical echoes"
             ],
             "options": [
-              "Pick whichever option contains the highest number of repeated words from the passage",
-              "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
-              "Always select the longest option without checking the passage"
+              "Pick whichever printed option repeats the highest number of surface nouns from the paragraph",
+              "Read the stem, verify the proof span first, then eliminate distractors by logic",
+              "Select the longest option with the most qualifying clauses without re-checking the passage text"
             ],
-            "answer": "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
+            "answer": "Read the stem, verify the proof span first, then eliminate distractors by logic",
             "explanation": "Forming your own text-grounded mental answer before evaluating A–D immunizes you against lexical-echo distractors."
           },
           {
@@ -13631,18 +13707,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Y/N/NG verifies alignment with the writer's opinions, claims, or attitude"
             ],
             "options": [
-              "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
-              "Y/N/NG never uses NOT GIVEN as an answer",
-              "Y/N/NG appears only in General Training Section 1"
+              "Y/N/NG omits NOT GIVEN completely and forces a binary choice",
+              "Y/N/NG appears exclusively inside General Training Section 1 notices",
+              "Y/N/NG tests the writer's views; T/F/NG tests factual statements"
             ],
-            "answer": "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
+            "answer": "Y/N/NG tests the writer's views; T/F/NG tests factual statements",
             "explanation": "Y/N/NG evaluates whether a statement agrees with, contradicts, or is absent from the writer's stated opinions and claims."
           }
         ],
         "errorGenomeTags": [
-          "ynng_attribution_confusion",
-          "mcq_lexical_echo_distractor",
-          "concessive_pivot_tracking"
+          "eg_absence_vs_contradiction",
+          "eg_pre_correction_pivot_bait",
+          "eg_qualifier_scope_overreach"
         ],
         "spacedIntervalsDays": [
           1,
@@ -13753,7 +13829,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "A paragraph spends four sentences explaining why converting deep glass office towers into apartments fails daylight and plumbing standards, and briefly mentions in one clause that construction cranes block nearby bus lanes. Which heading fits?",
-          "awkwardBand6Sentence": "Heading ii — Traffic disruption caused by urban construction equipment.",
+          "awkwardBand6Sentence": "Heading ii — Heavy daytime traffic disruption caused across central city avenues by noisy urban construction equipment and delivery trucks.",
           "naturalBand8Sentence": "Heading iv — Physical design barriers that complicate residential conversion of commercial towers.",
           "why": "The crane comment is a single-sentence minor detail; the governing claim of the entire paragraph is the architectural barrier to converting commercial offices into housing."
         }
@@ -13921,11 +13997,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Synthesize the governing argument rather than the opening setup"
             ],
             "options": [
-              "Always exclusively in the first five words of sentence 1",
-              "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
-              "Inside the smallest numerical example mentioned once"
+              "After the contrast pivot, reflecting the paragraph’s governing claim",
+              "Strictly inside the opening words of sentence one",
+              "Inside the smallest numerical example near the end"
             ],
-            "answer": "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
+            "answer": "After the contrast pivot, reflecting the paragraph’s governing claim",
             "explanation": "Examiners routinely plant setup sentences at the start of a paragraph before pivoting to the paragraph's real claim; always weigh the full arc after the pivot."
           },
           {
@@ -13936,11 +14012,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Paragraph Information lookups then jump directly to likely paragraphs without re-reading the entire passage"
             ],
             "options": [
-              "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
-              "Matching Paragraph Information is worth zero marks unless Headings are solved first",
-              "Paragraph Information answers always follow alphabetical order A through F"
+              "Matching Paragraph Information scores zero marks unless Matching Headings is completed first",
+              "Headings build a full paragraph map that speeds up Paragraph Info lookups",
+              "Matching Paragraph Information answers always align alphabetically from Paragraph A through Paragraph F"
             ],
-            "answer": "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
+            "answer": "Headings build a full paragraph map that speeds up Paragraph Info lookups",
             "explanation": "Because Paragraph Information questions are scrambled out of passage order, mapping each paragraph during Headings eliminates redundant full-text scans."
           },
           {
@@ -13951,18 +14027,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "It fails to summarize the paragraph's overall purpose"
             ],
             "options": [
-              "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
-              "A heading that contains fewer than six words",
-              "A heading written using Roman numerals instead of Arabic digits"
+              "A concise heading written in under six words",
+              "A heading labeled with Roman instead of Arabic digits",
+              "A distractor echoes one minor detail rather than the paragraph’s purpose"
             ],
-            "answer": "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
+            "answer": "A distractor echoes one minor detail rather than the paragraph’s purpose",
             "explanation": "Verify that your chosen heading accounts for the majority of the paragraph's argument rather than a single illustration."
           }
         ],
         "errorGenomeTags": [
-          "headings_single_detail_trap",
-          "paragraph_info_abstract_nouns",
-          "mid_paragraph_contrast_pivot"
+          "eg_pre_correction_pivot_bait",
+          "eg_pacing_weight_misallocation",
+          "eg_macro_overview_prompt_omission"
         ],
         "spacedIntervalsDays": [
           1,
@@ -14232,11 +14308,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Stopping at a researcher's first mention misses second-half arguments"
             ],
             "options": [
-              "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
-              "Because Matching Features questions always appear in strict chronological order",
-              "Because each researcher can only ever be selected once"
+              "Researchers often reappear later with a second claim answering another item",
+              "Matching Features items always follow strict chronological passage order",
+              "Each named researcher can strictly be selected once only"
             ],
-            "answer": "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
+            "answer": "Researchers often reappear later with a second claim answering another item",
             "explanation": "Mapping all appearances of each name up front prevents missing a crucial Paragraph E or F claim tied to a scholar introduced earlier."
           },
           {
@@ -14247,11 +14323,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Exact factual/logical verification against the passage proof span"
             ],
             "options": [
-              "Word length symmetry and alphabetical order",
-              "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
-              "Choosing whichever ending shares the most repeated nouns with the stem"
+              "Matching option word-length symmetry and alphabetical ending letter sequence",
+              "Grammatical fit with the stem first, then proof-span verification",
+              "Selecting whichever printed ending shares the most repeated nouns with the stem"
             ],
-            "answer": "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
+            "answer": "Grammatical fit with the stem first, then proof-span verification",
             "explanation": "Grammar rapidly cuts the candidate pool, while verbatim proof-span verification blocks grammatically smooth but factually false distractors."
           },
           {
@@ -14262,18 +14338,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "The list of endings (A–F) is scrambled and contains extra distractors"
             ],
             "options": [
-              "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
-              "No — neither the stems nor the endings follow any passage order",
-              "Every single lettered ending is always used exactly once"
+              "No — neither the stems nor the lettered endings follow passage order",
+              "Every lettered ending in the box must be used exactly once",
+              "Yes — stems follow passage order while lettered endings are scrambled"
             ],
-            "answer": "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
+            "answer": "Yes — stems follow passage order while lettered endings are scrambled",
             "explanation": "Tracking chronological stem progression lets you bracket each search cleanly between the previous and next proof spans."
           }
         ],
         "errorGenomeTags": [
-          "matching_features_multi_mention",
-          "sentence_endings_two_key_filter",
-          "attribution_ownership_check"
+          "eg_absence_vs_contradiction",
+          "eg_aspect_article_clause_monotony",
+          "eg_macro_overview_prompt_omission"
         ],
         "spacedIntervalsDays": [
           1,
@@ -14390,7 +14466,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Summary sentence: 'Exposure to bright overhead lamps late at night delays the body's release of ___ (NO MORE THAN TWO WORDS).' Passage: 'Intense short-wavelength indoor lighting after dusk delays the pineal release of nocturnal melatonin.' Choose the Band 8.0 answer:",
-          "awkwardBand6Sentence": "of nocturnal melatonin (3 words — repeats 'of' and exceeds maxWords)",
+          "awkwardBand6Sentence": "of nocturnal melatonin (3 words — mistakenly repeats the boundary preposition \"of\" printed right before the summary blank and breaks maxWords)",
           "naturalBand8Sentence": "nocturnal melatonin (2 words — exact verbatim noun phrase fitting cleanly after 'of')",
           "why": "'of' is already printed before the blank, so lifting 'nocturnal melatonin' (or 'melatonin') preserves grammatical flow and strictly respects the TWO WORDS cap."
         }
@@ -14537,11 +14613,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Word Box requires selecting a lettered contextual synonym/paraphrase from the supplied list"
             ],
             "options": [
-              "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
-              "Passage Words allows you to invent your own synonyms freely",
-              "Word Box always copies exact words verbatim from Paragraph A"
+              "Passage Words require exact verbatim text; Word Box matches contextual synonyms",
+              "Passage Words let you invent fresh synonyms within maxWords",
+              "Word Box options copy exact phrases verbatim from Paragraph A"
             ],
-            "answer": "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
+            "answer": "Passage Words require exact verbatim text; Word Box matches contextual synonyms",
             "explanation": "Never paraphrase in Passage-Word gaps, and never expect literal surface copies in Word-Box options—test synonym fit and grammar."
           },
           {
@@ -14552,11 +14628,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Boundary articles/prepositions ('a', 'an', 'of', 'in') so you do not duplicate them"
             ],
             "options": [
-              "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
-              "Only the title of the passage",
-              "How many paragraphs follow the summary box"
+              "Only the passage title to predict general theme vocabulary",
+              "Required word class plus adjacent articles/prepositions to prevent boundary duplication",
+              "Total paragraph count remaining below the printed summary box"
             ],
-            "answer": "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
+            "answer": "Required word class plus adjacent articles/prepositions to prevent boundary duplication",
             "explanation": "Diagnosing the grammatical socket prevents both wrong-form answers and accidental maxWords violations from duplicated prepositions."
           },
           {
@@ -14567,18 +14643,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Verify directional polarity (positive vs. negative meaning) against the proof span"
             ],
             "options": [
-              "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
-              "Pick the longest word in the box",
-              "Avoid any word starting with the same letter as the previous answer"
+              "Choose the longest academic noun in the box regardless of sentence syntax",
+              "Rule out any word starting with the same letter as the prior answer",
+              "Cut wrong word classes first, then check polarity against the proof span"
             ],
-            "answer": "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
+            "answer": "Cut wrong word classes first, then check polarity against the proof span",
             "explanation": "Grammar plus semantic polarity eliminates distractors systematically in seconds."
           }
         ],
         "errorGenomeTags": [
-          "summary_boundary_word_duplication",
-          "word_box_synonym_polarity",
-          "grammatical_slot_prediction"
+          "eg_word_cap_orthography",
+          "eg_aspect_article_clause_monotony",
+          "eg_qualifier_scope_overreach"
         ],
         "spacedIntervalsDays": [
           1,
@@ -14688,7 +14764,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Flowchart box (NO MORE THAN TWO WORDS): 'During braking, ___ route electrical energy back to the substation busbar.' Passage: 'When a train decelerates approaching a platform, trackside solid-state inverters route surplus direct current back into the substation busbar.' Choose the Band 8.0 answer:",
-          "awkwardBand6Sentence": "trackside solid-state inverters (3 words — exceeds the TWO WORDS cap)",
+          "awkwardBand6Sentence": "trackside solid-state inverters (3 words — mistakenly repeats \"trackside\" from the printed label before the gap and exceeds the TWO WORDS limit)",
           "naturalBand8Sentence": "solid-state inverters (2 words — 'solid-state' counts as 1 word, matching plural verb 'route')",
           "why": "Official IELTS word counting treats 'solid-state' as one hyphenated word, so 'solid-state inverters' is exactly 2 words and agrees cleanly with the plural verb 'route'."
         }
@@ -14826,11 +14902,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Directional verbs prevent swapping input and output components"
             ],
             "options": [
-              "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
-              "They tell you which paragraph is longest",
-              "They allow you to paraphrase component names freely"
+              "They reveal which single paragraph in the passage contains the longest explanation",
+              "They separate opposite phases (charging vs. discharging) to prevent swapped parts",
+              "They signal that you may paraphrase technical component names freely within limits"
             ],
-            "answer": "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
+            "answer": "They separate opposite phases (charging vs. discharging) to prevent swapped parts",
             "explanation": "Reversible engineering systems reuse pipes or turbines in opposing directions; verifying flow direction locks the exact stage component."
           },
           {
@@ -14842,17 +14918,17 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             ],
             "options": [
               "trackside solid-state inverters",
-              "solid-state inverters",
-              "solid state inverter"
+              "solid state inverter",
+              "solid-state inverters"
             ],
             "answer": "solid-state inverters",
             "explanation": "Dropping the already-printed word 'trackside' keeps the count strictly at 2 words and preserves the required plural noun 'inverters'."
           }
         ],
         "errorGenomeTags": [
-          "diagram_direction_swap",
-          "hyphenated_word_count_rule",
-          "plural_agreement_diagram_note"
+          "eg_word_cap_orthography",
+          "eg_spatial_map_process_drift",
+          "eg_aspect_article_clause_monotony"
         ],
         "spacedIntervalsDays": [
           1,
@@ -15004,11 +15080,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "archetype": "multiple_choice_multi",
             "prompt": "Choose TWO letters, A–E: Which TWO real-world vulnerabilities of cryptographic provenance manifests are identified in Paragraph B?",
             "options": [
-              "A — Camera manufacturers have refused to support open cryptographic standards inside new studio hardware.",
+              "A — Major camera manufacturers have universally refused to support open cryptographic standards inside new professional studio hardware.",
               "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.",
-              "C — Cryptographic manifests cannot record minor edits such as color adjustments inside closed newsroom workflows.",
+              "C — Cryptographic manifests cannot record routine newsroom edits such as color adjustments or cropping inside closed editorial workflows.",
               "D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata.",
-              "E — Maintaining external lookup registries has been declared illegal under international consumer privacy statutes."
+              "E — Maintaining external perceptual lookup registries has been declared illegal under international consumer data privacy statutes."
             ],
             "acceptedAnswers": [
               "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.|D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata."
@@ -15023,10 +15099,10 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "prompt": "Choose TWO letters, A–E: Which TWO behavioral patterns emerged from the four-thousand-shopper field experiment described in Paragraph E?",
             "options": [
               "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.",
-              "B — Participants stopped purchasing products entirely from platforms that displayed any verification icon.",
+              "B — Participants stopped purchasing everyday consumer products entirely from digital platforms that displayed any verification icon or badge.",
               "C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts.",
-              "D — Older shoppers understood cryptographic lookup registries significantly faster than younger participants.",
-              "E — News publishers voluntarily removed all thumbnail images after receiving negative reader feedback."
+              "D — Older shoppers navigated external cryptographic lookup registries significantly faster and more accurately than younger study participants.",
+              "E — News publishers voluntarily removed all promotional thumbnail images from their homepages after receiving critical reader survey feedback."
             ],
             "acceptedAnswers": [
               "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.|C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts."
@@ -15114,11 +15190,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Second clause invents an unstated consequence, exaggerates scope, or reverses causality"
             ],
             "options": [
-              "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
-              "An option written in fewer than six words",
-              "An option that uses a synonym instead of copying the exact passage word"
+              "An option whose opening fits the text while its tail adds an unsupported claim",
+              "A brief distractor option written in fewer than six total words without punctuation",
+              "Any option that expresses a passage fact using a natural synonym instead of verbatim wording"
             ],
-            "answer": "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
+            "answer": "An option whose opening fits the text while its tail adds an unsupported claim",
             "explanation": "Always verify BOTH halves of every option before selecting it—one corrupted tail disqualifies the whole choice."
           },
           {
@@ -15129,11 +15205,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Extreme qualifiers in the prompt often create a direct FALSE contradiction against a hedged passage sentence"
             ],
             "options": [
-              "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
-              "Because every sentence containing 'every' is automatically NOT GIVEN",
-              "Because extreme words never appear in IELTS questions"
+              "Every statement containing extreme quantifiers like \"every\" is automatically graded as NOT GIVEN",
+              "Academic texts hedge claims, so absolute prompt words often contradict proof spans (FALSE)",
+              "Official IELTS examiners never place extreme qualifiers inside genuine Reading prompt items"
             ],
-            "answer": "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
+            "answer": "Academic texts hedge claims, so absolute prompt words often contradict proof spans (FALSE)",
             "explanation": "Compare the prompt's certainty level directly against the passage's hedging level before locking TRUE or FALSE."
           },
           {
@@ -15144,18 +15220,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Checking all five A–E options inside the prompt's exact scope prevents missing the stronger verbatim match in D or E"
             ],
             "options": [
-              "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
-              "Options D and E are always the two correct answers",
-              "Multi-select questions allow selecting three letters if unsure"
+              "Options D and E are statistically designed to be the two winning answers in multi-select sets",
+              "Multi-select questions permit shading three letters on the sheet whenever two choices feel uncertain",
+              "You risk picking a half-true A/B trap and missing a verified match in D/E"
             ],
-            "answer": "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
+            "answer": "You risk picking a half-true A/B trap and missing a verified match in D/E",
             "explanation": "Auditing all five choices against the prompt's exact scope takes only 20 extra seconds and safeguards both marks."
           }
         ],
         "errorGenomeTags": [
-          "multi_select_half_true_tail",
-          "extreme_qualifier_contradiction",
-          "prompt_scope_bracket_slip"
+          "eg_qualifier_scope_overreach",
+          "eg_absence_vs_contradiction",
+          "eg_pre_correction_pivot_bait"
         ],
         "spacedIntervalsDays": [
           1,
@@ -15417,11 +15493,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Every careless miss in Section 1 puts unsustainable pressure on the harder Section 3 passage"
             ],
             "options": [
-              "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
-              "Because Section 1 questions are worth double points compared with Section 3",
-              "Because GT Reading only grades Section 1"
+              "GT Band 7.0 needs ~34–35/40, so Section 1 precision cushions harder Section 3 items",
+              "Section 1 everyday notice questions carry double credit compared with Section 3 workplace passages",
+              "General Training Reading grades Section 1 separately before deciding whether to score Section 3"
             ],
-            "answer": "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
+            "answer": "GT Band 7.0 needs ~34–35/40, so Section 1 precision cushions harder Section 3 items",
             "explanation": "Section 1 carries equal 1-mark items with transparent text, making it the highest-certainty foundation for clearing GT's 34/40 bar."
           },
           {
@@ -15432,11 +15508,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Jump directly to the relevant notice for each question instead of reading all five linearly"
             ],
             "options": [
-              "Read all five notices slowly word-for-word twice before looking at Question 1",
-              "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
-              "Guess the notice letter by length of the prompt"
+              "Read all five notices slowly word-for-word twice from start to finish before viewing Question 1",
+              "Index the five bold notice titles in 10 seconds, then audit fine-print exceptions per item",
+              "Predict each matching notice letter from prompt word length before scanning the printed headings"
             ],
-            "answer": "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
+            "answer": "Index the five bold notice titles in 10 seconds, then audit fine-print exceptions per item",
             "explanation": "Title indexing turns a 5-text page into an instant lookup directory and protects your 15-minute Section 1 target."
           },
           {
@@ -15447,18 +15523,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Statements that copy a general policy while contradicting its restriction"
             ],
             "options": [
-              "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
-              "Notices that contain bullet points instead of paragraphs",
-              "Using British instead of American spelling in the notice title"
+              "Everyday public notices formatted with short bulleted lists instead of continuous prose paragraphs",
+              "Workplace advertisements using British spelling conventions rather than American spelling inside notice headings",
+              "A general permission claim that breaks a fine-print time, fee, or exception clause"
             ],
-            "answer": "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
+            "answer": "A general permission claim that breaks a fine-print time, fee, or exception clause",
             "explanation": "Always read right through to 'however', 'provided that', 'except', and time-window boundaries before deciding."
           }
         ],
         "errorGenomeTags": [
-          "gt_section1_exception_clause",
-          "gt_multi_notice_indexing",
-          "gt_short_answer_word_cap"
+          "eg_pacing_weight_misallocation",
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach"
         ],
         "spacedIntervalsDays": [
           1,
@@ -15576,7 +15652,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Handbook Section B states: 'Field technicians must upload an itemized tax receipt to the Expense Portal within fifteen calendar days; credit-card summary slips are not accepted.' Flowchart blank (NO MORE THAN TWO WORDS): 'Submit an itemized ___ via the Expense Portal within 15 days.' Choose the Band 8.0 answer:",
-          "awkwardBand6Sentence": "tax bill (paraphrased instead of copying verbatim handbook terminology)",
+          "awkwardBand6Sentence": "itemized tax bill (paraphrases the handbook phrase instead of copying the exact verbatim noun phrase from the policy text)",
           "naturalBand8Sentence": "tax receipt (2 words — exact verbatim wording fitting directly after 'itemized')",
           "why": "Official IELTS completion items require exact words from the policy text ('tax receipt'), never loose synonyms like 'tax bill'."
         }
@@ -15712,11 +15788,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Document Proof, Approving Authority, and Deadlines/Clawback Caps"
             ],
             "options": [
-              "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+              "Eligibility, Required Proof, Approving Authority, and Deadlines/Caps",
               "Author biography, literary metaphors, and emotional tone",
-              "Counting how many sentences appear in each section"
+              "Total sentence counts inside each handbook section"
             ],
-            "answer": "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+            "answer": "Eligibility, Required Proof, Approving Authority, and Deadlines/Caps",
             "explanation": "Every workplace policy clause is built around who qualifies, what document is required, who approves it, and what deadline or cap applies."
           },
           {
@@ -15727,11 +15803,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Loose paraphrases fail automated and examiner exact-word marking keys"
             ],
             "options": [
-              "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
-              "Because 'approved' is never allowed in English grammar",
-              "Because GT Section 2 only accepts numbers as answers"
+              "Past-participle adjectives are barred from IELTS sheets",
+              "Completion tasks require exact verbatim passage wording within maxWords",
+              "GT Section 2 flowcharts accept only numeric dates"
             ],
-            "answer": "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
+            "answer": "Completion tasks require exact verbatim passage wording within maxWords",
             "explanation": "Save paraphrasing for Writing; on Reading completion and short-answer blanks, copy the handbook's exact words verbatim within the word cap."
           },
           {
@@ -15742,18 +15818,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Tracing chronological order prevents role mix-ups"
             ],
             "options": [
-              "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
-              "Reading the section title before answering",
-              "Checking whether a rule applies to contractors vs. permanent staff"
+              "Skimming the printed section heading before locating the employee reimbursement clause",
+              "Checking whether a handbook benefit distinguishes contractors from permanent salaried staff",
+              "Swapping the initial pre-approver with the downstream payroll or archive office"
             ],
-            "answer": "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
+            "answer": "Swapping the initial pre-approver with the downstream payroll or archive office",
             "explanation": "Track each stage of the HR workflow in sequence so initial approvers and final payment offices stay cleanly separated."
           }
         ],
         "errorGenomeTags": [
-          "gt_section2_approver_role_swap",
-          "gt_policy_verbatim_extraction",
-          "gt_eligibility_and_clawback_clause"
+          "eg_macro_overview_prompt_omission",
+          "eg_word_cap_orthography",
+          "eg_absence_vs_contradiction"
         ],
         "spacedIntervalsDays": [
           1,
@@ -15876,7 +15952,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Which sentence belongs inside a Band 8.0 Academic Task 1 Macro Overview paragraph?",
-          "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which shows people cared less about climate change back then.",
+          "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which clearly shows that ordinary citizens and local governments cared much less about climate change policies back then.",
           "naturalBand8Sentence": "Overall, renewable generation expanded sharply enough to displace coal as the leading electricity source by 2025, whereas hydroelectric power held steady across the entire two-decade span.",
           "why": "A Band 8.0 Overview synthesizes macro trends and rank changes without cramming raw year-by-year numbers or speculating about unstated public attitudes."
         }
@@ -15952,7 +16028,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "TA": "Include a dedicated zero-number Macro Overview capturing both the renewable surge/crossover and coal's decline, and report accurate key benchmarks without external speculation.",
           "CC": "Organize logically into 4 paragraphs: Introduction, Overview, Major Reversals (Solar & Wind vs. Coal), and Moderate/Stable Sources (Natural Gas & Hydroelectric).",
           "LR": "Use precise data-movement collocations ('climbed sixfold', 'commanding share', 'inverse path', 'hovered tightly') rather than repeating 'went up' or 'went down'.",
-          "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily')."
+          "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily'), while avoiding stative progressives ('is consisting of' -> 'consists of') and durational 'since ten years' ('for ten years')."
         }
       },
       "recall": {
@@ -15969,8 +16045,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             ],
             "options": [
               "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
-              "It reduces TA by only 0.5 bands if every data point is listed accurately",
-              "There is no penalty as long as the essay exceeds 150 words"
+              "It lowers Task Achievement by only 0.5 bands if every data point is listed accurately",
+              "There is no score ceiling provided your report exceeds the 150-word floor cleanly"
             ],
             "answer": "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
             "explanation": "A clear Macro Overview summarizing major trends and comparisons is an explicit prerequisite for Band 6.0+ and Band 7.0+ Task Achievement."
@@ -15983,11 +16059,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Report strictly observable chart features and comparisons"
             ],
             "options": [
-              "Comparative ratios between two categories in the final year",
-              "Speculative outside causes or personal opinions explaining why a trend occurred",
-              "A zero-number Macro Overview positioned right after the introduction"
+              "Comparative ratios contrasting two leading categories in the final charted year",
+              "Speculative outside causes or personal opinions explaining why trends occurred",
+              "A zero-number Macro Overview placed immediately after the opening paraphrase"
             ],
-            "answer": "Speculative outside causes or personal opinions explaining why a trend occurred",
+            "answer": "Speculative outside causes or personal opinions explaining why trends occurred",
             "explanation": "Academic Task 1 is strictly objective data synthesis; unstated causes or opinions hurt Task Achievement."
           },
           {
@@ -15998,18 +16074,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Minimum 150 net original words"
             ],
             "options": [
-              "20 minutes maximum · 150+ net words (1/3 of Writing score)",
               "30 minutes maximum · 200+ net words (50% of Writing score)",
-              "15 minutes maximum · 100+ net words (1/4 of Writing score)"
+              "15 minutes maximum · 100+ net words (1/4 of Writing score)",
+              "20 minutes maximum · 150+ net words (1/3 of Writing score)"
             ],
             "answer": "20 minutes maximum · 150+ net words (1/3 of Writing score)",
             "explanation": "Task 1 carries 1/3 of the Writing paper score, requires at least 150 net words, and must stop at 20 minutes so Task 2 retains its full 40 minutes."
           }
         ],
         "errorGenomeTags": [
-          "task1_missing_overview_cap",
-          "task1_no_outside_speculation",
-          "task1_comparative_grouping"
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -16225,11 +16301,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoid clockwise mechanical listing slice by slice"
             ],
             "options": [
-              "List each slice clockwise in alphabetical order from top to bottom",
-              "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
-              "Describe only the pie chart in Body 1 and omit the demographic table to save time"
+              "Group dominant/expanding slices in Body 1 and smaller/shrinking slices in Body 2",
+              "List every pie slice clockwise in strict alphabetical order",
+              "Summarize only the pie chart and omit the companion table"
             ],
-            "answer": "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+            "answer": "Group dominant/expanding slices in Body 1 and smaller/shrinking slices in Body 2",
             "explanation": "Magnitude and directional grouping creates crisp analytical cohesion and fulfills Task Achievement across both visuals."
           },
           {
@@ -16242,7 +16318,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "options": [
               "'Almost half' for 34% and 'nearly a quarter' for 5%",
               "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
-              "'Exactly a third' for 34% and 'almost zero' for 5%"
+              "'Exactly one-third' for 34% and 'virtually zero' for 5%"
             ],
             "answer": "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
             "explanation": "Precision matters: 33.3% is one-third (so 34% is 'slightly over one-third') and 5% equals exactly one-twentieth."
@@ -16255,18 +16331,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Use neutral correlation language ('alongside', 'as median age climbed')"
             ],
             "options": [
-              "State that rising hospital prices and poor diets forced retirees to spend more",
-              "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
-              "Recommend that governments subsidize senior insurance in your concluding paragraph"
+              "Explain that hospital prices and diets forced higher spending",
+              "Recommend government senior medical subsidies inside your closing paragraph",
+              "Report healthcare rising alongside median age without speculating on causes"
             ],
-            "answer": "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+            "answer": "Report healthcare rising alongside median age without speculating on causes",
             "explanation": "Academic Task 1 reports observable relationships neutrally and never adds outside explanations or policy recommendations."
           }
         ],
         "errorGenomeTags": [
-          "task1_clockwise_pie_listing",
-          "task1_imprecise_fraction_lexis",
-          "task1_dual_visual_omission"
+          "eg_macro_overview_prompt_omission",
+          "eg_memorized_cliche_register",
+          "eg_qualifier_scope_overreach"
         ],
         "spacedIntervalsDays": [
           1,
@@ -16482,11 +16558,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Highlights how the ranking or disparity in Visual 1 aligns with Visual 2"
             ],
             "options": [
-              "Describing only the bar chart in the Overview and saving the table for the final line",
-              "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
-              "Listing all sixteen numerical cells in the Overview so the examiner sees full accuracy"
+              "Integrating Visual 1’s main trend with its aligned pattern in Visual 2 without numbers",
+              "Summarizing only the bar chart while saving the table for last",
+              "Listing all sixteen numerical cells inside the opening Overview paragraph"
             ],
-            "answer": "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+            "answer": "Integrating Visual 1’s main trend with its aligned pattern in Visual 2 without numbers",
             "explanation": "Both visuals must be represented in the Macro Overview, and noting their shared alignment demonstrates Band 7.5+ synthesis."
           },
           {
@@ -16497,9 +16573,9 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoid unverified causal claims ('proved that jobs ruined grades')"
             ],
             "options": [
-              "'Proved beyond doubt that paid work causes academic failure'",
+              "'Proved beyond any doubt that student part-time jobs directly cause academic failure'",
               "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
-              "'Showed that Humanities departments do not care about student scholarships'"
+              "'Demonstrated that Humanities university departments neglect their undergraduate scholarship recipients'"
             ],
             "answer": "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
             "explanation": "Neutral correlation wording reports exact observable alignment while preserving strict Academic Task 1 objectivity."
@@ -16512,18 +16588,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "State units explicitly whenever switching metrics"
             ],
             "options": [
-              "Comparing Healthcare and Humanities in the same paragraph",
-              "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
-              "Writing four structured paragraphs instead of two"
+              "Comparing Healthcare and Humanities completion rates side by side inside the same body paragraph",
+              "Structuring the report across four focused paragraphs rather than merging into two dense blocks",
+              "Mixing percentage-point gaps with percentages or dropping unit shifts (% vs. hrs/wk)"
             ],
-            "answer": "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+            "answer": "Mixing percentage-point gaps with percentages or dropping unit shifts (% vs. hrs/wk)",
             "explanation": "Clearly labeling units ('percentage points', 'hours per week', '% grant coverage') protects both TA and LR precision."
           }
         ],
         "errorGenomeTags": [
-          "task1_disconnected_mixed_charts",
-          "task1_causal_overreach_speculation",
-          "task1_mixed_unit_confusion"
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach",
+          "eg_word_cap_orthography"
         ],
         "spacedIntervalsDays": [
           1,
@@ -16639,7 +16715,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Which sentence transitions smoothly from Stage 2 (shredding) to Stage 3 (magnetic/density sorting) at Band 8.0?",
-          "awkwardBand6Sentence": "Secondly, workers shred the packs. Thirdly, they separate aluminum casings and collect black mass powder.",
+          "awkwardBand6Sentence": "Firstly, factory workers collect the old packs. Secondly, they shred every single battery pack into tiny bits. Thirdly, they separate aluminum casings and collect black mass powder in large storage containers.",
           "naturalBand8Sentence": "Once the discharged modules have been mechanically shredded, magnetic and air-density separators strip away aluminum casings and plastic films to isolate fine mineral-rich black mass.",
           "why": "Using a present-perfect passive time clause ('Once ... have been mechanically shredded') eliminates mechanical starters and highlights the exact material transformation."
         }
@@ -16693,11 +16769,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Whether the process is linear or closed-loop, grouped into macro phases"
             ],
             "options": [
-              "A detailed list of every temperature and chemical name from Stage 1 to Stage 7",
-              "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
-              "An opinion about why battery recycling helps reduce municipal pollution"
+              "Stage count, initial input, final output, macro phases, and linear vs. closed-loop flow",
+              "An exhaustive list of every furnace temperature and chemical reagent from Stage 1 to Stage 7",
+              "A personal evaluation arguing why lithium battery recycling lowers municipal landfill pollution levels"
             ],
-            "answer": "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+            "answer": "Stage count, initial input, final output, macro phases, and linear vs. closed-loop flow",
             "explanation": "Even without numbers, a Process Overview must synthesize stage count, input/output boundaries, macro phases, and loop structure to unlock Band 7.0+ TA."
           },
           {
@@ -16708,11 +16784,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Keep focus on materials undergoing transformation rather than unnamed workers"
             ],
             "options": [
-              "Past-simple active voice ('workers shredded the packs yesterday')",
-              "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
-              "Future continuous voice ('factories will be recycling batteries')"
+              "Past-simple active voice ('factory workers shredded all battery packs yesterday afternoon')",
+              "Present-simple passive ('cells are fed into shredders and metals are extracted')",
+              "Future continuous active ('modern recycling plants will be processing used battery packs')"
             ],
-            "answer": "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+            "answer": "Present-simple passive ('cells are fed into shredders and metals are extracted')",
             "explanation": "Industrial processes represent permanent general procedures focused on material transformation, making present-simple passive the authentic Academic standard."
           },
           {
@@ -16723,18 +16799,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Examples: 'Once depleted,', 'Before entering...', 'After impurities are filtered out,'"
             ],
             "options": [
-              "'Firstly... Secondly... Thirdly... Moreover...'",
-              "'Once completely depleted, ... before the cells are fed into sealed shredders'",
-              "'In addition to that, another thing happens next'"
+              "'Firstly, ... Secondly, ... Thirdly, ... Moreover, ... Finally, ...'",
+              "'In addition to that earlier step, another factory machine works right next'",
+              "'Once depleted, ... before the cells are fed into sealed shredders'"
             ],
-            "answer": "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+            "answer": "'Once depleted, ... before the cells are fed into sealed shredders'",
             "explanation": "Subordinate time clauses elevate both Coherence & Cohesion (CC) and Grammatical Range & Accuracy (GRA) simultaneously."
           }
         ],
         "errorGenomeTags": [
-          "task1_missing_process_overview",
-          "task1_active_worker_overuse",
-          "task1_mechanical_process_linkers"
+          "eg_spatial_map_process_drift",
+          "eg_aspect_article_clause_monotony",
+          "eg_mechanical_linker_reference"
         ],
         "spacedIntervalsDays": [
           1,
@@ -16850,7 +16926,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "A 1995 map shows brick grain silos in the northeast; the Present-Day map keeps the brick structure as an art museum. Which Band 8.0 verb choice is exact?",
-          "awkwardBand6Sentence": "The brick grain silos at the top right were destroyed and changed into an art museum.",
+          "awkwardBand6Sentence": "The old red brick grain silos located over at the top right side of the harbour map were completely destroyed and changed into a brand-new modern maritime art museum building.",
           "naturalBand8Sentence": "In the northeastern quadrant, the historic brick grain silos have been preserved externally and repurposed into a contemporary maritime art museum.",
           "why": "'Destroyed' contradicts keeping the brick structure; 'have been repurposed into' uses accurate Present Perfect Passive for a 1995-to-Present adaptive reuse."
         }
@@ -16911,11 +16987,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Connects past redevelopment directly to current visible state"
             ],
             "options": [
-              "Present continuous active ('they are building a tram line in 1995')",
-              "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
-              "Future passive ('the warehouses will have been demolished')"
+              "Present Perfect Passive ('warehouses have been demolished for apartments')",
+              "Present continuous active ('crews are demolishing warehouses in 1995')",
+              "Future perfect passive ('warehouses will have been demolished')"
             ],
-            "answer": "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+            "answer": "Present Perfect Passive ('warehouses have been demolished for apartments')",
             "explanation": "Past-to-Present map transformations link historical changes to the present day, making Present Perfect Passive the gold-standard form."
           },
           {
@@ -16926,9 +17002,9 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoid 'demolished' or 'knocked down'"
             ],
             "options": [
-              "'Demolished and flattened into a museum'",
+              "'Completely demolished and flattened into a brand-new museum'",
               "'Retained and repurposed into a Maritime Heritage Museum'",
-              "'Relocated completely off the map'"
+              "'Relocated entirely off the harbour map toward the south'"
             ],
             "answer": "'Retained and repurposed into a Maritime Heritage Museum'",
             "explanation": "Distinguishing demolition from adaptive conversion demonstrates Band 8.0 Lexical Resource precision and factual accuracy."
@@ -16941,18 +17017,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Provides contrast against surrounding redevelopment"
             ],
             "options": [
-              "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
-              "Because you must reach 300 words on Academic Task 1",
-              "Unchanged features should always be ignored so the report stays brief"
+              "Unchanged landmarks are required strictly to reach 300 words",
+              "Unchanged features should be omitted to keep reports brief",
+              "Unchanged landmarks act as spatial anchors and complete the comparison"
             ],
-            "answer": "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+            "answer": "Unchanged landmarks act as spatial anchors and complete the comparison",
             "explanation": "Noting preserved landmarks ('remains intact') anchors spatial descriptions cleanly and strengthens Task Achievement."
           }
         ],
         "errorGenomeTags": [
-          "task1_vague_spatial_directions",
-          "task1_map_tense_mismatch",
-          "task1_omitted_preserved_landmark"
+          "eg_aspect_article_clause_monotony",
+          "eg_spatial_map_process_drift",
+          "eg_macro_overview_prompt_omission"
         ],
         "spacedIntervalsDays": [
           1,
@@ -17111,8 +17187,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "'Yours sincerely,' is reserved for named recipients (e.g., Dear Ms. Khan,)"
             ],
             "options": [
-              "Yours sincerely,",
               "Yours faithfully,",
+              "Yours sincerely,",
               "Best wishes,"
             ],
             "answer": "Yours faithfully,",
@@ -17126,11 +17202,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Maintain full uncontracted formal verbs throughout"
             ],
             "options": [
-              "Including a concrete candidate reference number and date",
-              "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
-              "Writing a dedicated paragraph for each of the three prompt bullets"
+              "Including an exact candidate reference number and formal examination date",
+              "Using contractions ('I can't attend') or casual openings ('Hi there')",
+              "Organizing a clear dedicated paragraph for each of the three prompt bullets"
             ],
-            "answer": "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+            "answer": "Using contractions ('I can't attend') or casual openings ('Hi there')",
             "explanation": "Contractions and casual slang break formal register consistency, lowering Task Achievement and Lexical Resource."
           },
           {
@@ -17141,18 +17217,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Every bullet needs concrete, balanced extension"
             ],
             "options": [
-              "There is no penalty because total length exceeded 150 words",
-              "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
-              "Only Grammatical Range is affected"
+              "There is zero rubric penalty provided total letter length clears 150 words",
+              "Only Grammatical Range & Accuracy is reduced while Task Achievement stays Band 8.0",
+              "Task Achievement caps near Band 6.0 because one bullet lacks extension"
             ],
-            "answer": "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+            "answer": "Task Achievement caps near Band 6.0 because one bullet lacks extension",
             "explanation": "Band 7.0+ Task Achievement requires clear, balanced development of all three bullet points."
           }
         ],
         "errorGenomeTags": [
-          "task1_gt_formal_contraction_slip",
-          "task1_gt_salutation_signoff_mismatch",
-          "task1_gt_underdeveloped_bullet"
+          "eg_mechanical_linker_reference",
+          "eg_memorized_cliche_register",
+          "eg_macro_overview_prompt_omission"
         ],
         "spacedIntervalsDays": [
           1,
@@ -17312,9 +17388,9 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Warm yet respectful professional distance"
             ],
             "options": [
-              "Dear Sir or Madam, ... Yours faithfully,",
               "Dear Mr. Alvarez, ... Kind regards,",
-              "Hey Alvarez! ... Catch ya later,"
+              "Dear Sir or Madam, ... Yours faithfully,",
+              "Hey Alvarez! ... Catch you later,"
             ],
             "answer": "Dear Mr. Alvarez, ... Kind regards,",
             "explanation": "Addressing a named coordinator with 'Dear Mr. Alvarez,' and closing with 'Kind regards,' hits the exact semi-formal tone."
@@ -17327,11 +17403,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Tone mismatch lowers both Task Achievement and Lexical Resource"
             ],
             "options": [
-              "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
-              "Because formal vocabulary is never allowed in IELTS Writing",
-              "Because the sentence is too short to meet the word count"
+              "Formal vocabulary and polite indirect requests are strictly banned across GT Writing",
+              "Stiff bureaucratic legalese clashes with a named host or friend register",
+              "Opening with legal phrasing leaves too few words to pass the 150-word floor"
             ],
-            "answer": "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+            "answer": "Stiff bureaucratic legalese clashes with a named host or friend register",
             "explanation": "GT Task 1 explicitly assesses appropriate register calibration to the specified reader."
           },
           {
@@ -17342,18 +17418,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Formal letters require contraction-free diplomatic language and formal sign-off"
             ],
             "options": [
-              "Personal letters do not need to answer all three bullet points",
-              "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
-              "Personal letters require only 80 words instead of 150"
+              "Personal letters to friends skip the third prompt bullet whenever total length passes 150 words",
+              "Personal letters require only an 80-word note rather than the standard 150-word minimum",
+              "Personal letters use first-name tone and natural contractions while covering all 3 bullets"
             ],
-            "answer": "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+            "answer": "Personal letters use first-name tone and natural contractions while covering all 3 bullets",
             "explanation": "Every GT Task 1 letter requires 150+ words and full 3-bullet coverage, while tone adapts authentically to the recipient."
           }
         ],
         "errorGenomeTags": [
-          "task1_gt_register_mismatch",
-          "task1_gt_stiff_legalese_trap",
-          "task1_gt_indirect_question_polish"
+          "eg_memorized_cliche_register",
+          "eg_mechanical_linker_reference",
+          "eg_macro_overview_prompt_omission"
         ],
         "spacedIntervalsDays": [
           1,
@@ -17522,11 +17598,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Net count drops to 242 words—below the 250-word minimum"
             ],
             "options": [
-              "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
-              "Copied prompt words count normally as long as they appear inside the introduction",
-              "Copied words only affect Pronunciation and Speaking, never Writing"
+              "Copied strings are discounted to 242 net words, triggering an under-length penalty",
+              "Copied strings count normally whenever placed inside the introduction",
+              "Verbatim repetition only lowers Speaking scores, never Writing counts"
             ],
-            "answer": "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+            "answer": "Copied strings are discounted to 242 net words, triggering an under-length penalty",
             "explanation": "Official IELTS examiners exclude copied rubric/prompt strings from your net word count, which can push borderline drafts under the 250-word floor."
           },
           {
@@ -17537,11 +17613,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Preserve natural domain collocations rather than unnatural thesaurus swaps"
             ],
             "options": [
-              "Replacing every single noun with a rare dictionary synonym regardless of collocation",
-              "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
-              "Copying the prompt verbatim and adding 'In modern society' at the start"
+              "Swapping every noun for an obscure thesaurus word",
+              "Restructuring clause syntax and nominalizing concepts with natural collocations",
+              "Copying prompt text verbatim after \"In modern society\""
             ],
-            "answer": "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+            "answer": "Restructuring clause syntax and nominalizing concepts with natural collocations",
             "explanation": "Syntactic paraphrasing eliminates copied strings cleanly while protecting naturalness and lexical precision."
           },
           {
@@ -17552,18 +17628,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Band 7.0+ requires a clear position throughout the response"
             ],
             "options": [
-              "Because it exceeds the two-sentence introduction limit",
-              "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
-              "Because personal pronouns are banned in IELTS Writing Task 2"
+              "It breaks an official examiner rule limiting Task 2 introductions strictly to one sentence",
+              "First-person pronouns such as \"I\" and \"my\" are banned inside IELTS Opinion essays",
+              "It hides your actual thesis stance instead of keeping your position clear throughout"
             ],
-            "answer": "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+            "answer": "It hides your actual thesis stance instead of keeping your position clear throughout",
             "explanation": "Band 7.0+ Task Response requires a clear position throughout the response, starting with an explicit thesis in the introduction."
           }
         ],
         "errorGenomeTags": [
-          "task2_copied_prompt_discount",
-          "task2_hollow_thesis_ceiling",
-          "task2_mechanical_linker_overuse"
+          "eg_word_cap_orthography",
+          "eg_memorized_cliche_register",
+          "eg_macro_overview_prompt_omission"
         ],
         "spacedIntervalsDays": [
           1,
@@ -17679,7 +17755,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Which thesis statement handles an Opinion prompt on rehabilitation vs. longer prison sentences at Band 8.0?",
-          "awkwardBand6Sentence": "In this essay I will examine both longer prison terms and job training, because prisons never work for anyone and every offender just needs a chance.",
+          "awkwardBand6Sentence": "In this essay I will discuss about both longer prison terms and job training programmes, because prisons never really work for any offender anywhere in society and every single person just deserves another free chance.",
           "naturalBand8Sentence": "While secure custody remains essential for dangerous repeat offenders, I largely agree that directing non-violent first-time lawbreakers into certified vocational training and restorative restitution reduces recidivism far more effectively than prolonged imprisonment.",
           "why": "Combines an explicit extent ('largely agree'), realistic scope qualification, and zero hollow announcements or sweeping generalizations."
         }
@@ -17730,11 +17806,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Demonstrates nuanced Band 7.5+ critical judgment instead of sweeping over-generalization"
             ],
             "options": [
-              "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
-              "Because examiners deduct marks whenever a student chooses either agree or disagree",
-              "Because qualified sentences automatically count double toward the 250-word floor"
+              "It avoids easy counter-examples while keeping your stance clear and defensible",
+              "Examiners penalize essays that commit clearly to either agreeing or disagreeing",
+              "Qualified concessive clauses automatically count double toward the 250-word floor"
             ],
-            "answer": "Because it avoids easy counter-examples while keeping your position clear, realistic, and defensible throughout",
+            "answer": "It avoids easy counter-examples while keeping your stance clear and defensible",
             "explanation": "Nuanced extent qualification shows mature analytical control while keeping your stance completely consistent from start to finish."
           },
           {
@@ -17745,11 +17821,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Never abandon or contradict your original stance"
             ],
             "options": [
-              "Spend the entire paragraph proving the opposite side so the essay stays neutral",
-              "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
-              "Copy the prompt verbatim into the middle of the paragraph"
+              "Devote all of Body 2 to proving the opposite side",
+              "Concede one plausible concern briefly, then pivot immediately to your rebuttal",
+              "Repeat the exact prompt wording midway through Body 2"
             ],
-            "answer": "Acknowledge one plausible opposing concern briefly, then pivot immediately with a rebuttal showing why your thesis still holds",
+            "answer": "Concede one plausible concern briefly, then pivot immediately to your rebuttal",
             "explanation": "Concession-plus-rebuttal strengthens persuasion without falling into self-contradiction."
           },
           {
@@ -17760,18 +17836,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Matches causal strength to realistic evidence"
             ],
             "options": [
-              "Job training always fixes every single criminal forever without exception.",
-              "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
-              "Nobody in society ever benefits from prison rules."
+              "Compulsory job training programs always fix every single criminal completely forever without a single exception.",
+              "Nobody across modern society ever gains any meaningful safety benefit from custodial prison sentences.",
+              "Structured trade certification paired with probation tends to lower repeat offending among low-risk offenders."
             ],
-            "answer": "Structured trade certification paired with probation oversight tends to reduce repeat offending among low-risk lawbreakers.",
+            "answer": "Structured trade certification paired with probation tends to lower repeat offending among low-risk offenders.",
             "explanation": "Calibrated hedging ('tends to reduce', 'among low-risk lawbreakers') reflects authentic academic rigor."
           }
         ],
         "errorGenomeTags": [
-          "task2_absolutist_overgeneralization",
-          "task2_mid_essay_stance_flip",
-          "task2_unrebutted_concession"
+          "eg_qualifier_scope_overreach",
+          "eg_macro_overview_prompt_omission",
+          "eg_aspect_article_clause_monotony"
         ],
         "spacedIntervalsDays": [
           1,
@@ -17887,7 +17963,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Why does attributing View A with 'Proponents of continuous monitoring argue...' instead of stating it as bare fact protect Band 8.0 Task Response?",
-          "awkwardBand6Sentence": "Continuous monitoring boosts office fairness and improves every employee's performance. However, autonomous grading is better because monitoring ruins trust.",
+          "awkwardBand6Sentence": "Firstly, continuous digital monitoring always boosts office fairness and improves every single employee performance metric immediately. However, on the other hand, autonomous grading is obviously much better because workplace monitoring completely destroys staff trust.",
           "naturalBand8Sentence": "Advocates of automated monitoring maintain that real-time metrics help managers detect workload bottlenecks fairly; nevertheless, conflating screen activity with analytical value often erodes staff trust.",
           "why": "Distancing attribution ('Advocates... maintain') prevents the essay from contradicting its own stance when transitioning into your endorsed opinion."
         }
@@ -17938,11 +18014,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Never hidden until the final sentence"
             ],
             "options": [
-              "Only in the final sentence of the conclusion so the body stays surprising",
-              "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
-              "Omitted completely so the essay sounds unbiased"
+              "Stated in the intro, reinforced in body evaluation, and synthesized in the conclusion",
+              "Withheld strictly until the closing sentence of the conclusion so the body sounds neutral",
+              "Omitted throughout the entire essay so both opposing viewpoints receive identical endorsement"
             ],
-            "answer": "Explicitly stated in the introduction, reinforced through evaluation in the body paragraphs, and synthesized in the conclusion",
+            "answer": "Stated in the intro, reinforced in body evaluation, and synthesized in the conclusion",
             "explanation": "Band 7.0+ Task Response explicitly demands a clear position throughout the entire essay."
           },
           {
@@ -17953,11 +18029,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Then exposing its genuine practical boundary or limitation"
             ],
             "options": [
-              "Mocking the opposing side with exaggerated insults to prove your view quickly",
-              "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
-              "Giving 90% of the essay to the opposing view and only one sentence to your own"
+              "Dismissing the opposing view with exaggerated caricatures so your preferred side looks stronger",
+              "Presenting the opposing view’s strongest rationale in third-person before showing its limit",
+              "Devoting 90% of the essay to the opposing view and one line to your own stance"
             ],
-            "answer": "Representing the opposing view's strongest logical rationale fairly in third-person attribution before showing its structural limit",
+            "answer": "Presenting the opposing view’s strongest rationale in third-person before showing its limit",
             "explanation": "Fair steelmanning fulfills the 'discuss both views' mandate without weakening your own eventual verdict."
           },
           {
@@ -17969,17 +18045,17 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             ],
             "options": [
               "'Software surveillance is the single best way to manage every modern worker.'",
-              "'Advocates of continuous digital monitoring present a practical operational rationale...'",
-              "'Everyone knows tracking is right and also wrong at the same time.'"
+              "'Everyone knows tracking is right and also wrong at the same time.'",
+              "'Advocates of continuous digital monitoring present a practical operational rationale...'"
             ],
             "answer": "'Advocates of continuous digital monitoring present a practical operational rationale...'",
             "explanation": "Clear attribution signals that the claim belongs to proponents of View A, preventing contradiction when you champion View B."
           }
         ],
         "errorGenomeTags": [
-          "task2_delayed_opinion_conclusion",
-          "task2_strawman_opposing_view",
-          "task2_unattributed_voice_clash"
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach",
+          "eg_absence_vs_contradiction"
         ],
         "spacedIntervalsDays": [
           1,
@@ -18146,11 +18222,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Two deep causes allow clear 1-to-1 alignment with two specific solutions"
             ],
             "options": [
-              "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
-              "Because IELTS prohibits mentioning more than two nouns in any body paragraph",
-              "Because five causes would automatically violate the 250-word ceiling"
+              "Two deep causes permit multi-step mechanisms and 1-to-1 pairing with remedies",
+              "Official IELTS rules prohibit citing more than two nouns inside any body paragraph",
+              "Listing five separate causes automatically breaches a strict 250-word upper ceiling"
             ],
-            "answer": "Because two well-explained root causes allow multi-step causal reasoning and direct 1-to-1 pairing with targeted remedies",
+            "answer": "Two deep causes permit multi-step mechanisms and 1-to-1 pairing with remedies",
             "explanation": "Examiners explicitly cap undeveloped laundry lists at Band 6.0; depth and logical chain development unlock Band 7.5–8.0."
           },
           {
@@ -18161,11 +18237,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Show how the lever changes real-world behavior"
             ],
             "options": [
-              "Adding 'Firstly' and 'Moreover' at the beginning of the sentence",
-              "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
-              "Repeating the essay prompt inside the solution paragraph"
+              "Inserting formulaic signposts like \"Firstly\" and \"Moreover\" ahead of every recommendation",
+              "Naming the actor, enforceable lever, and how it neutralizes a stated root cause",
+              "Copying the prompt wording verbatim inside the opening line of the solution paragraph"
             ],
-            "answer": "Naming the specific actor, enforceable regulatory or infrastructural lever, and how it directly neutralizes one of your stated root causes",
+            "answer": "Naming the actor, enforceable lever, and how it neutralizes a stated root cause",
             "explanation": "Specific institutional mechanisms demonstrate mature policy reasoning and elevate both TR and LR."
           },
           {
@@ -18176,18 +18252,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoids disconnected or mismatched remedies"
             ],
             "options": [
-              "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
-              "Ensure Body 2 introduces completely new unrelated problems to broaden the topic",
-              "Put all solutions into one short sentence inside the conclusion"
+              "Introduce fresh unrelated social issues in Body 2 to showcase wider topic vocabulary",
+              "Compress every policy remedy into one closing sentence at the end of the conclusion",
+              "Map Solution 1 and Solution 2 1-to-1 onto Cause 1 and Cause 2 via callbacks"
             ],
-            "answer": "Ensure Solution 1 and Solution 2 map 1-to-1 onto Cause 1 and Cause 2 using clear conceptual callbacks",
+            "answer": "Map Solution 1 and Solution 2 1-to-1 onto Cause 1 and Cause 2 via callbacks",
             "explanation": "1-to-1 mirroring locks Task Response and Coherence & Cohesion together seamlessly."
           }
         ],
         "errorGenomeTags": [
-          "task2_undeveloped_cause_list",
-          "task2_vague_awareness_solution",
-          "task2_mismatched_cause_remedy"
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach",
+          "eg_mechanical_linker_reference"
         ],
         "spacedIntervalsDays": [
           1,
@@ -18354,11 +18430,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Band 7.0+ requires an explicit weighing judgment supported by a clear standard"
             ],
             "options": [
-              "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
-              "Because you are only allowed to discuss advantages and must ignore disadvantages completely",
-              "Because Body 1 must always be twice as long as Body 2"
+              "The prompt demands an explicit value verdict proving why one side outweighs the other",
+              "You must argue exclusively for advantages while omitting all disadvantages from the essay",
+              "Official Task Response rules mandate that Body 1 be twice the length of Body 2"
             ],
-            "answer": "Because the prompt specifically requires an explicit value judgment proving WHY one side carries greater weight than the other",
+            "answer": "The prompt demands an explicit value verdict proving why one side outweighs the other",
             "explanation": "'Outweigh' requires explicit comparative weighting (e.g., permanence, scale, or irreversibility), not neutral listing."
           },
           {
@@ -18369,11 +18445,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Provides objective criteria for why the scale tips"
             ],
             "options": [
-              "Simply claiming 'There are three pros and only two cons, so pros win'",
-              "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
-              "Ending with 'Every coin has two sides so both are equal'"
+              "Claiming \"three pros beat two cons, so pros win\"",
+              "Weighing short-term seasonal inflows against permanent housing displacement and ecological loss",
+              "Closing with \"every coin has two equal sides\""
             ],
-            "answer": "Comparing short-term, narrowly captured seasonal inflows against permanent housing displacement and irreversible ecological damage",
+            "answer": "Weighing short-term seasonal inflows against permanent housing displacement and ecological loss",
             "explanation": "Evaluating relative permanence, scope, and reversibility demonstrates Band 8.0 critical sophistication."
           },
           {
@@ -18384,18 +18460,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Example: 'Far heavier and more permanent are the structural costs...'"
             ],
             "options": [
-              "'Secondly, here are some disadvantages too.'",
-              "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
-              "'In a nutshell, I will now list the opposite side.'"
+              "'Secondly, moreover, here are several major disadvantages that also exist in tourist cities.'",
+              "'In a nutshell, I will now list the opposite negative side of mass tourism.'",
+              "'Far heavier are the permanent structural costs borne by year-round residents and ecosystems.'"
             ],
-            "answer": "'Far heavier and more permanent are the structural costs borne by year-round residents and delicate ecosystems.'",
+            "answer": "'Far heavier are the permanent structural costs borne by year-round residents and ecosystems.'",
             "explanation": "A comparative inverted transition links paragraphs cohesively while reinforcing both GRA and TR."
           }
         ],
         "errorGenomeTags": [
-          "task2_unweighed_pros_cons_list",
-          "task2_missing_outweigh_criterion",
-          "task2_fence_sitting_conclusion"
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach",
+          "eg_mechanical_linker_reference"
         ],
         "spacedIntervalsDays": [
           1,
@@ -18562,11 +18638,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Uneven prompt coverage caps TR around Band 6.0"
             ],
             "options": [
-              "Dedicating Body 1 equally to Question 1 and Body 2 equally to Question 2",
-              "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
-              "Stating answers to both sub-questions inside the introduction thesis"
+              "Over-investing in Question 1 and squeezing Question 2 into one brief remark",
+              "Allocating Body Paragraph 1 to Question 1 and Body Paragraph 2 equally to Question 2",
+              "Previewing direct answers to both sub-questions upfront inside the introduction thesis"
             ],
-            "answer": "Spending most of the essay on Question 1 and compressing Question 2 into one brief remark near the end",
+            "answer": "Over-investing in Question 1 and squeezing Question 2 into one brief remark",
             "explanation": "Both sub-questions carry equal weight; starving Question 2 caps Task Response immediately."
           },
           {
@@ -18577,11 +18653,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Creates one unified narrative instead of two disconnected mini-essays"
             ],
             "options": [
-              "Start cold with 'Now I will answer the second question of the essay prompt'",
-              "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
-              "Repeat the exact wording of the prompt question verbatim"
+              "Open cold with \"Now I will answer question two\"",
+              "Bridge back to Body 1 ('Because cost drives that barrier, municipal funding...')",
+              "Copy the second prompt question verbatim as a header"
             ],
-            "answer": "Link directly back to Body 1's findings ('Because cost accounts for a substantial portion of that barrier, municipal funding...')",
+            "answer": "Bridge back to Body 1 ('Because cost drives that barrier, municipal funding...')",
             "explanation": "A conceptual bridge binds both sub-prompts into one cohesive Band 8.0 essay."
           },
           {
@@ -18592,18 +18668,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Zero hollow announcement sentences"
             ],
             "options": [
-              "Only a paraphrase of the topic with no stance until Body 2",
-              "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
-              "A rhetorical question copied straight from the prompt"
+              "Only a broad topic paraphrase while withholding any answer until Body Paragraph 2",
+              "A rhetorical question lifted directly from the prompt to create dramatic suspense",
+              "Direct preview answers to both Question 1 and Question 2 in fresh syntax"
             ],
-            "answer": "Direct preview answers to both Question 1 and Question 2 in fresh paraphrased syntax",
+            "answer": "Direct preview answers to both Question 1 and Question 2 in fresh syntax",
             "explanation": "Previewing both answers establishes immediate Task Response clarity from the opening paragraph."
           }
         ],
         "errorGenomeTags": [
-          "task2_uneven_dual_prompt_coverage",
-          "task2_incomplete_dual_thesis",
-          "task2_disconnected_two_part_body"
+          "eg_macro_overview_prompt_omission",
+          "eg_mechanical_linker_reference",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -18714,7 +18790,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "Which sentence upgrades 'Moreover, companies hide paid posts inside videos, and this makes teens buy useless gadgets' to Band 8.0 Cohesion & Nominalization?",
-          "awkwardBand6Sentence": "Furthermore, companies also disguise advertisements as creator videos, and this causes teenagers to purchase unnecessary items.",
+          "awkwardBand6Sentence": "Furthermore, moreover, large social media companies also constantly disguise paid promotional advertisements as ordinary creator videos, and this common marketing practice directly causes impressionable teenagers to purchase many unnecessary consumer items.",
           "naturalBand8Sentence": "Disguising sponsored placements as organic creator reviews further erodes commercial transparency, nudging impressionable adolescents toward impulsive purchases.",
           "why": "Deletes the mechanical 'Furthermore' starter, uses a crisp gerund-nominal subject ('Disguising sponsored placements...'), and weaves an authentic lexical chain ('commercial transparency', 'impulsive purchases')."
         }
@@ -18765,11 +18841,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Examples: 'this behavioral exploitation', 'such commercial asymmetry'"
             ],
             "options": [
-              "Starting every sentence with 'Firstly', 'Secondly', 'Moreover', and 'Furthermore'",
-              "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
-              "Using the bare pronoun 'This' without a noun at the start of every paragraph"
+              "Opening Sentence 2 with 'This/Such + summary noun' ('This asymmetry...') to lock onto Sentence 1",
+              "Front-loading every sentence with mechanical linkers ('Firstly', 'Secondly', 'Moreover', 'Furthermore')",
+              "Starting each new paragraph with a bare pronoun 'This' without naming the referent noun"
             ],
-            "answer": "Opening Sentence 2 with 'This/Such + an accurate summary noun' (e.g., 'This behavioral asymmetry...') to lock directly onto Sentence 1",
+            "answer": "Opening Sentence 2 with 'This/Such + summary noun' ('This asymmetry...') to lock onto Sentence 1",
             "explanation": "Shell-noun referencing delivers seamless Band 8.0 cohesion that 'attracts no attention' while eliminating ambiguous bare pronouns."
           },
           {
@@ -18780,11 +18856,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Enables sophisticated subject-verb structures ('Unregulated data profiling erodes...')"
             ],
             "options": [
-              "By turning every noun into a casual phrasal verb",
-              "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
-              "By increasing sentence word count through filler phrases"
+              "Replacing formal academic nouns with casual phrasal verbs",
+              "Condensing wordy spoken clauses into precise noun phrases as crisp subjects",
+              "Inflating essay word count through extra filler clauses"
             ],
-            "answer": "By condensing wordy spoken-style clauses into precise academic noun phrases that serve as crisp sentence subjects",
+            "answer": "Condensing wordy spoken clauses into precise noun phrases as crisp subjects",
             "explanation": "Nominalization packs analytical clarity into compact, authoritative academic register."
           },
           {
@@ -18795,18 +18871,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Band 7.5–8.0 relies on natural referencing and logical progression"
             ],
             "options": [
-              "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
-              "Because linking ideas across paragraphs is prohibited in Task 2",
-              "Because those words are spelled differently in British English"
+              "Connecting analytical claims across paragraphs is discouraged in Writing",
+              "Transition adverbs follow different British versus American spelling rules",
+              "Front-loaded mechanical linkers signal template writing rather than organic flow"
             ],
-            "answer": "Because mechanical front-loaded linkers signal template memorization rather than genuine logical flow",
+            "answer": "Front-loaded mechanical linkers signal template writing rather than organic flow",
             "explanation": "Replacing formulaic starters with conceptual callbacks immediately lifts Coherence & Cohesion."
           }
         ],
         "errorGenomeTags": [
-          "task2_mechanical_linker_overuse",
-          "task2_ambiguous_bare_pronoun",
-          "task2_wordy_unnominalized_clause"
+          "eg_mechanical_linker_reference",
+          "eg_aspect_article_clause_monotony",
+          "eg_memorized_cliche_register"
         ],
         "spacedIntervalsDays": [
           1,
@@ -18890,11 +18966,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       },
       "coreConcept": {
         "principleTitle": "The 4 Band-8.0 Syntactic Tools & The 5-Minute Zero-Splice Proofread",
-        "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the three highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (joining two independent clauses with a comma instead of a period, semicolon, or subordinator), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
+        "explanation": "Band 8.0 Grammatical Range & Accuracy requires BOTH syntactic variety AND a clear majority of error-free sentences. Master four reliable high-band structures that fit virtually any IELTS Task 2 essay naturally: (1) Concessive Contrast ('Although extending working lives eases pension strain, uniform mandates penalize manual laborers'); (2) Participle Framing ('Confronted with shrinking working-age ratios, policymakers increasingly view phased retirement as essential'); (3) Hedged & Inverted Conditionals ('Provided that employers redesign ergonomically flexible roles, ...' / 'Were governments to raise thresholds abruptly without retraining, ...'); and (4) Non-Defining Relative Clauses ('phased retirement schemes, which retain institutional mentorship while lowering weekly hours,'). Just as critical is eliminating the highest-frequency Band 6.5 accuracy leaks during a dedicated 5-minute proofread: Comma Splices (', however,'), Paired Correlative Double Conjunctions ('Although public transit subsidies widen access, but they strain municipal budgets' — drop 'but'!), Verb-Preposition Valency Slips ('planners discuss about fares and emphasize on road widening' -> 'discuss fares and emphasize road widening'), Long-Subject Agreement Slips ('The rising share of retirees strain' -> 'strains'), and Article/Countability Errors ('an useful advice' -> 'practical guidance').",
         "band6Specimen": {
           "label": "Band 6.0 Excerpt (Comma Splice + Agreement Slip + Flat Syntax)",
-          "excerpt": "Life expectancy are rising in many countries, people live longer now. Governments have less pension money, they raise the retirement age. This is good for economy, however old construction workers cannot do heavy job.",
-          "weaknessSummary": "Contains three comma splices (including ', however'), subject-verb disagreement ('expectancy are'), missing articles ('for economy', 'heavy job'), and repetitive basic clause structure."
+          "excerpt": "Although public transit subsidies widen access, but they strain municipal budgets, planners discuss about fares and emphasize on road widening. Life expectancy are rising in many countries, however old construction workers cannot do heavy job.",
+          "weaknessSummary": "Contains a paired correlative double conjunction ('Although ..., but'), redundant verb-preposition valency calques ('discuss about', 'emphasize on'), a comma splice (', however'), subject-verb disagreement ('expectancy are'), and a missing countable article ('heavy job')."
         },
         "band8Specimen": {
           "label": "Band 8.0 Excerpt (Controlled Subordination, Conditional Inversion & Zero Splices)",
@@ -18916,14 +18992,14 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           }
         ],
         "trapEliminationSteps": [
+          "Never pair two conjunctions across one sentence ('Although ..., but' or 'Because ..., therefore') — one subordinator already links both clauses.",
+          "Strip redundant prepositions from transitive academic verbs ('discuss about' -> 'discuss', 'emphasize on' -> 'emphasize', 'cope up with' -> 'cope with', active 'comprise of' -> 'comprise').",
           "Never use bare ', however,' or ', therefore,' to join two full clauses—always place a semicolon or full stop before 'however' and 'therefore'.",
-          "Plan at least one concessive opener ('Although / Whereas'), one participle clause ('Confronted with / Paired with'), and one conditional ('Provided that / Were governments to...') naturally across your four paragraphs.",
-          "Keep average sentence length disciplined (around 16–24 words); split any sprawling 40-word sentence into two razor-sharp statements.",
-          "Reserve minutes 35–40 strictly to scan three checkpoints from bottom to top: (1) comma splices, (2) singular/plural verb agreement on long noun subjects, and (3) articles and countability."
+          "Reserve minutes 35–40 strictly to audit from bottom to top: (1) comma splices & double conjunctions, (2) verb-preposition valency, (3) long-subject verb agreement, and (4) singular countable articles."
         ],
         "microCheck": {
           "prompt": "Which sentence fixes the classic comma splice ('Pension budgets are strained, however raising retirement age abruptly hurts manual laborers') accurately at Band 8.0?",
-          "awkwardBand6Sentence": "Pension budgets are strained, however, raising the retirement age abruptly hurt manual laborers.",
+          "awkwardBand6Sentence": "Although pension budgets are severely strained across aging countries, but raising the statutory retirement age abruptly without exemptions still hurt older manual construction workers in every physical trade.",
           "naturalBand8Sentence": "Although pension budgets face mounting demographic strain, raising statutory retirement ages abruptly without exemptions would disproportionately penalize manual laborers.",
           "why": "Replaces the comma splice with a clean concessive subordinate clause ('Although...'), fixes subject-verb/modal control, and maintains natural Band 8.0 precision."
         }
@@ -18974,8 +19050,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Never join two full clauses with ', however,'"
             ],
             "options": [
-              "Pension funds are strained, however, older manual workers face heavy physical wear.",
               "Pension funds are strained; however, older manual workers face heavy physical wear.",
+              "Pension funds are strained, however, older manual workers face heavy physical wear.",
               "Pension funds are strained however older manual workers face heavy physical wear."
             ],
             "answer": "Pension funds are strained; however, older manual workers face heavy physical wear.",
@@ -18989,9 +19065,9 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Replaces 'If governments raised...' with crisp formal emphasis"
             ],
             "options": [
+              "Were governments postpone pension access uniformly, lower-income tradespeople will have suffered disproportionately.",
               "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
-              "Were governments postpone pension access uniformly, lower-income tradespeople will suffered.",
-              "If were governments postponing pension access, tradespeople suffer."
+              "If were governments postponing pension access uniformly, lower-income tradespeople suffer very disproportionately."
             ],
             "answer": "Were governments to postpone pension access uniformly, lower-income tradespeople would suffer disproportionately.",
             "explanation": "The formal inverted conditional ('Were [subject] to [verb]..., [subject] would...') is an authentic Band 8.0 GRA marker when used naturally once per essay."
@@ -19004,18 +19080,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Split sprawling 40-word run-ons into crisp controlled sentences"
             ],
             "options": [
-              "Replace simple words with obscure dictionary words you have never used before",
-              "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
-              "Add three more mechanical starters ('Firstly', 'Moreover', 'In a nutshell') to boost length"
+              "Swap clear nouns for obscure unpracticed dictionary words",
+              "Insert three extra mechanical linkers to boost length",
+              "Scan for comma splices, double conjunctions, verb-preposition valency, agreement, and articles"
             ],
-            "answer": "Scan systematically for comma splices, singular/plural agreement on long noun subjects, and article/countability accuracy",
+            "answer": "Scan for comma splices, double conjunctions, verb-preposition valency, agreement, and articles",
             "explanation": "Eliminating recurring punctuation, agreement, and article slips protects the 'majority of error-free sentences' requirement for Band 8.0 GRA."
           }
         ],
         "errorGenomeTags": [
-          "task2_comma_splice_leak",
-          "task2_subject_verb_agreement_slip",
-          "task2_flat_syntactic_range"
+          "eg_contrastive_valency_conjunction",
+          "eg_aspect_article_clause_monotony",
+          "eg_word_cap_orthography"
         ],
         "spacedIntervalsDays": [
           1,
@@ -19129,7 +19205,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "A Section 1 question states 'ONE WORD ONLY'. The caller first says 'walk-through' and immediately adds, 'Sorry, we log key handover as a check-in.' Which entry earns the mark?",
-          "awkwardBand6Sentence": "Write 'the check-in' so the grammar matches the form, or keep 'walk-through' because it appeared first.",
+          "awkwardBand6Sentence": "Write \"the check-in\" so the article matches the printed booking form grammatically, or keep \"walk-through\" on the sheet simply because the housing officer spoke that earlier term first.",
           "naturalBand8Sentence": "Ignore the withdrawn 'walk-through' distractor and write 'check-in' without an article, because a hyphenated compound counts as exactly ONE word.",
           "why": "'Walk-through' was explicitly withdrawn by 'Sorry', and 'the check-in' contains 2 words—breaking the ONE WORD ONLY limit—whereas 'check-in' counts as 1 single hyphenated word."
         }
@@ -19149,7 +19225,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Tariq",
             "voiceHint": "male",
-            "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October."
+            "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October.",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Housing Officer",
@@ -19165,7 +19242,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Housing Officer",
             "voiceHint": "female",
-            "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block."
+            "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block.",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Tariq",
@@ -19181,13 +19259,13 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Tariq",
             "voiceHint": "male",
-            "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?"
+            "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Housing Officer",
             "voiceHint": "female",
-            "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N.",
-            "isDistractorTurn": true
+            "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N."
           },
           {
             "speaker": "Tariq",
@@ -19203,19 +19281,24 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Tariq",
             "voiceHint": "male",
-            "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?"
+            "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Housing Officer",
             "voiceHint": "female",
-            "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive.",
-            "isDistractorTurn": true
+            "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive."
           },
           {
             "speaker": "Housing Officer",
             "voiceHint": "female",
             "line": "And I initially booked this as a walk-through, sorry—make that a check-in appointment at 9:30 a.m. so we can issue your keys immediately.",
             "isDistractorTurn": true
+          },
+          {
+            "speaker": "Tariq",
+            "voiceHint": "male",
+            "line": "Thank you—I have logged our 9:30 a.m. check-in appointment and will see you on 14 October."
           }
         ],
         "questions": [
@@ -19229,7 +19312,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "14th October",
               "October 14"
             ],
-            "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth."
+            "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth.",
+            "evidenceTurnIndex": 3
           },
           {
             "id": "m5-l1-q2",
@@ -19240,7 +19324,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "GH4 8PN",
               "GH48PN"
             ],
-            "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'."
+            "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'.",
+            "evidenceTurnIndex": 6
           },
           {
             "id": "m5-l1-q3",
@@ -19251,7 +19336,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "accommodation"
             ],
             "distractorTrapNote": "'Deposit' is a decoy mentioned by Tariq; the Officer pivots with 'Actually' and spells out 'accommodation' (double c, double m).",
-            "highMortalitySpellingWord": "accommodation"
+            "highMortalitySpellingWord": "accommodation",
+            "evidenceTurnIndex": 8
           },
           {
             "id": "m5-l1-q4",
@@ -19262,7 +19348,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "ground-floor",
               "ground floor"
             ],
-            "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases."
+            "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases.",
+            "evidenceTurnIndex": 10
           },
           {
             "id": "m5-l1-q5",
@@ -19273,7 +19360,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "maintenance"
             ],
             "distractorTrapNote": "Tariq asks about the 'cleaning' team, which the Officer explicitly rejects ('Actually... maintenance department, not cleaning'). Watch the '-ten-' spelling in 'maintenance'.",
-            "highMortalitySpellingWord": "maintenance"
+            "highMortalitySpellingWord": "maintenance",
+            "evidenceTurnIndex": 12
           },
           {
             "id": "m5-l1-q6",
@@ -19283,7 +19371,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "check-in"
             ],
-            "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word."
+            "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word.",
+            "evidenceTurnIndex": 14
           }
         ]
       },
@@ -19300,11 +19389,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Wait for self-correction pivots and partner confirmation read-backs before locking your answer"
             ],
             "options": [
-              "Lock in the first number immediately because early answers are rarely changed",
-              "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
-              "Replay the audio clip twice to verify whether a correction occurred"
+              "Hold a 2-second buffer until pivot cues settle and the partner echoes confirmation",
+              "Lock the first spoken number because figures rarely change",
+              "Replay the Section 1 clip twice to check revisions"
             ],
-            "answer": "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+            "answer": "Hold a 2-second buffer until pivot cues settle and the partner echoes confirmation",
             "explanation": "Official IELTS Listening audio plays strictly once; waiting through self-correction cues ('actually', 'make that') and listening for the read-back prevents distractor traps."
           },
           {
@@ -19330,18 +19419,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "High-mortality words like accommodation and maintenance require exact double-letter auditing"
             ],
             "options": [
-              "Examiners award half a mark when the word is phonetically recognizable",
-              "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
-              "Spelling is only graded in Section 4 academic lectures, not Section 1"
+              "Half a mark whenever the misspelled noun stays phonetically recognizable",
+              "Full marks because strict spelling applies only inside Section 4 lectures",
+              "Zero marks — IELTS Listening enforces exact spelling accuracy"
             ],
-            "answer": "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+            "answer": "Zero marks — IELTS Listening enforces exact spelling accuracy",
             "explanation": "IELTS Listening awards zero marks for any misspelled word across all four sections, making post-audio spelling verification essential."
           }
         ],
         "errorGenomeTags": [
-          "listening_early_commit_distractor",
-          "listening_hyphen_word_limit",
-          "listening_high_mortality_spelling"
+          "eg_pre_correction_pivot_bait",
+          "eg_aspect_article_clause_monotony",
+          "eg_word_cap_orthography"
         ],
         "spacedIntervalsDays": [
           1,
@@ -19533,7 +19622,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         "scriptTurns": [
           {
             "speaker": "Visitor Host",
-            "voiceHint": "female",
+            "voiceHint": "male",
             "line": "Welcome to the reopening of the Civic Heritage Wing. Senior Curator Elena will now walk you through our renovated ground floor layout and visitor updates."
           },
           {
@@ -19577,20 +19666,29 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Curator Elena",
             "voiceHint": "female",
-            "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda, before we moved it to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden.",
+            "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda during winter previews.",
             "isDistractorTurn": true
           },
           {
             "speaker": "Curator Elena",
             "voiceHint": "female",
-            "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses.",
+            "line": "However, we moved the Tactile Bronze Alcove permanently to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Regarding evening opening hours, we initially considered staying open late on Mondays.",
             "isDistractorTurn": true
           },
           {
             "speaker": "Curator Elena",
             "voiceHint": "female",
-            "line": "Regarding evening opening hours, we considered staying open late on Mondays, yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults.",
-            "isDistractorTurn": true
+            "line": "Yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults, so Thursday is our official late evening."
           }
         ],
         "questions": [
@@ -19610,7 +19708,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "B"
             ],
-            "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B)."
+            "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B).",
+            "evidenceTurnIndex": 3
           },
           {
             "id": "m5-l2-q2",
@@ -19628,7 +19727,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "C"
             ],
-            "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C)."
+            "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C).",
+            "evidenceTurnIndex": 5
           },
           {
             "id": "m5-l2-q3",
@@ -19646,7 +19746,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "D"
             ],
-            "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage)."
+            "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage).",
+            "evidenceTurnIndex": 6
           },
           {
             "id": "m5-l2-q4",
@@ -19664,37 +19765,40 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "G"
             ],
-            "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G)."
+            "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G).",
+            "evidenceTurnIndex": 9
           },
           {
             "id": "m5-l2-q5",
             "archetype": "multiple_choice",
             "prompt": "Why does the Civic Heritage Wing charge a modest ticket fee for touring international exhibitions?",
             "options": [
-              "A — Because municipal grants were cancelled for the entire building",
-              "B — To help cover the specialized insurance costs of loaned collections",
-              "C — To limit attendance exclusively to art university faculty"
+              "A — To help cover specialized insurance costs for loaned collections",
+              "B — Because city municipal grants were permanently cancelled for the entire heritage building",
+              "C — To restrict weekday gallery attendance strictly to accredited art university faculty members"
             ],
             "acceptedAnswers": [
-              "B",
-              "B — To help cover the specialized insurance costs of loaned collections"
+              "A",
+              "A — To help cover specialized insurance costs for loaned collections"
             ],
-            "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B)."
+            "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B).",
+            "evidenceTurnIndex": 10
           },
           {
             "id": "m5-l2-q6",
             "archetype": "multiple_choice",
             "prompt": "Why did the gallery select Thursday evenings for extended opening until 9:00 p.m.?",
             "options": [
-              "A — Because Monday staff schedules prevented evening maintenance",
-              "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays",
-              "C — Because the East Garden closes permanently on Mondays"
+              "A — Because Monday maintenance staff rosters prevented safe late-evening gallery supervision",
+              "B — Because the adjoining East Garden closes permanently every Monday afternoon for pruning",
+              "C — Because commuter surveys showed far higher working-adult attendance on Thursdays"
             ],
             "acceptedAnswers": [
-              "B",
-              "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays"
+              "C",
+              "C — Because commuter surveys showed far higher working-adult attendance on Thursdays"
             ],
-            "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B)."
+            "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B).",
+            "evidenceTurnIndex": 12
           }
         ]
       },
@@ -19711,11 +19815,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "All printed fixed landmarks that act as spoken signposts"
             ],
             "options": [
-              "Memorize every MCQ distractor option before glancing at the diagram",
-              "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
-              "Guess which letter zones look most symmetrical before audio starts"
+              "Entrance starting point, North compass bearing, and printed fixed landmarks",
+              "Memorizing every MCQ distractor before viewing the map",
+              "Guessing which map zones appear most visually symmetrical"
             ],
-            "answer": "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+            "answer": "Entrance starting point, North compass bearing, and printed fixed landmarks",
             "explanation": "Anchoring your eyes on the Entrance, North arrow, and fixed landmarks prevents spatial disorientation on first play."
           },
           {
@@ -19726,11 +19830,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Ignore 'originally stood' and lock the current renovated position"
             ],
             "options": [
-              "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
-              "A hyphenated word-limit trap",
-              "An academic lecture signpost"
+              "A hyphenated word-limit trap testing compound adjective counts",
+              "A former-location distractor catching listeners before the present-state relocation clause",
+              "A Section 4 academic signpost marking the summary"
             ],
-            "answer": "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+            "answer": "A former-location distractor catching listeners before the present-state relocation clause",
             "explanation": "Past-tense markers ('used to occupy', 'originally sketched') signal withdrawn bait locations."
           },
           {
@@ -19741,18 +19845,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Prevent a 1-mark miss from cascading into 4 blank items"
             ],
             "options": [
-              "Pause mentally for ten seconds trying to reconstruct the missed corner",
-              "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
-              "Write the same zone letter for every remaining question"
+              "Pause mentally for ten full seconds trying to reconstruct the missed corner from memory",
+              "Shade the same single zone letter for every remaining unanswered floor-plan item",
+              "Release the missed item immediately and re-anchor on the next fixed landmark"
             ],
-            "answer": "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+            "answer": "Release the missed item immediately and re-anchor on the next fixed landmark",
             "explanation": "Rapid landmark re-anchoring stops domino losses under strict single-play pacing."
           }
         ],
         "errorGenomeTags": [
-          "listening_map_former_location_trap",
-          "listening_compass_orientation_slip",
-          "listening_domino_cursor_loss"
+          "eg_spatial_map_process_drift",
+          "eg_pre_correction_pivot_bait",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -19934,14 +20038,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Mei",
             "voiceHint": "female",
-            "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused.",
-            "isDistractorTurn": true
+            "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused."
           },
           {
             "speaker": "Liam",
             "voiceHint": "male",
-            "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendices, yet sharing a single summary slide on screen keeps everyone looking up.",
+            "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendix booklets to every seat.",
             "isDistractorTurn": true
+          },
+          {
+            "speaker": "Mei",
+            "voiceHint": "female",
+            "line": "Instead of booklets, let us show one clean summary slide on screen so everyone keeps looking up and stays engaged."
           },
           {
             "speaker": "Dr. Farah",
@@ -19965,7 +20073,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "A",
               "A — Remove the section entirely because the older material is outdated"
             ],
-            "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A)."
+            "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A).",
+            "evidenceTurnIndex": 3
           },
           {
             "id": "m5-l3-q2",
@@ -19982,7 +20091,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "B",
               "B — Gather additional responses from more rural regions"
             ],
-            "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B)."
+            "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B).",
+            "evidenceTurnIndex": 6
           },
           {
             "id": "m5-l3-q3",
@@ -19999,7 +20109,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "C",
               "C — Keep the data intact but rewrite unclear column headings"
             ],
-            "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C)."
+            "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C).",
+            "evidenceTurnIndex": 8
           },
           {
             "id": "m5-l3-q4",
@@ -20016,37 +20127,40 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "D",
               "D — Reduce the number of examples to stay concise"
             ],
-            "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D)."
+            "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D).",
+            "evidenceTurnIndex": 10
           },
           {
             "id": "m5-l3-q5",
             "archetype": "multiple_choice",
             "prompt": "How does Liam decide to present supporting evidence during Friday's seminar Q&A?",
             "options": [
-              "A — Distribute printed appendix booklets to every seat",
-              "B — Display one clean summary slide on screen to maintain audience engagement",
-              "C — Read raw interview transcripts aloud without visuals"
+              "A — Show one clean summary slide on screen to keep listeners engaged",
+              "B — Distribute printed appendix booklets to every seat beforehand",
+              "C — Read raw interview transcripts aloud without using slides"
             ],
             "acceptedAnswers": [
-              "B",
-              "B — Display one clean summary slide on screen to maintain audience engagement"
+              "A",
+              "A — Show one clean summary slide on screen to keep listeners engaged"
             ],
-            "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B)."
+            "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B).",
+            "evidenceTurnIndex": 12
           },
           {
             "id": "m5-l3-q6",
             "archetype": "multiple_choice",
             "prompt": "According to Dr. Farah, what should the students prioritize most while rehearsing for the external examiners?",
             "options": [
-              "A — Polishing graphic animations and color layouts on their slides",
+              "A — Polishing graphic animations and color layouts across their presentation slides",
               "B — Defending their research sampling methodology critically",
-              "C — Memorizing exact dates from the 2008 policy archive"
+              "C — Memorizing exact calendar dates from the retired 2008 policy archive"
             ],
             "acceptedAnswers": [
               "B",
               "B — Defending their research sampling methodology critically"
             ],
-            "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B)."
+            "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B).",
+            "evidenceTurnIndex": 13
           }
         ]
       },
@@ -20063,11 +20177,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Initial ideas are frequently modified or overruled by the partner or supervisor"
             ],
             "options": [
-              "Because the first speaker is always wrong on every IELTS question",
-              "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
-              "Because Section 3 only grades monologue lectures"
+              "Speakers negotiate, cushion disagreements, and revise early ideas before consensus",
+              "The very first speaker in every IELTS tutorial is deliberately scripted to be wrong",
+              "Section 3 recordings consist solely of uninterrupted solo academic monologues"
             ],
-            "answer": "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+            "answer": "Speakers negotiate, cushion disagreements, and revise early ideas before consensus",
             "explanation": "Listening through the full negotiation turn ensures you capture the agreed final verdict rather than discarded drafts."
           },
           {
@@ -20078,11 +20192,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Listen for conceptual equivalence"
             ],
             "options": [
-              "They quote the spoken sentences word-for-word in exact order",
-              "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
-              "Each option can only ever match a single number"
+              "They reproduce spoken tutorial lines verbatim in strict turn-by-turn sequence",
+              "They match evaluative meaning via concise paraphrases rather than exact words",
+              "Each lettered matching box corresponds strictly to a single calendar date or price"
             ],
-            "answer": "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+            "answer": "They match evaluative meaning via concise paraphrases rather than exact words",
             "explanation": "Paraphrase mapping ('expand the sample geographically' -> 'Gather additional responses from more rural regions') is the heart of Section 3 Band 8.0 accuracy."
           },
           {
@@ -20093,18 +20207,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "The true decision comes AFTER the contrastive pivot"
             ],
             "options": [
-              "'Your draft is lively, yet six full profiles push us well past the word limit...'",
-              "'Good morning everyone, please take a seat.'",
-              "'Let us check the spelling of that postcode.'"
+              "'Good morning everyone, please take a seat and open your folders.'",
+              "'Let us verify the exact spelling of that new residential postcode.'",
+              "'Your draft is lively, yet six profiles push us past the cap...'"
             ],
-            "answer": "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+            "answer": "'Your draft is lively, yet six profiles push us past the cap...'",
             "explanation": "Recognizing 'praise + yet/though + critique' keeps you immune to partial-agreement traps."
           }
         ],
         "errorGenomeTags": [
-          "listening_sec3_polite_cushion_trap",
-          "listening_sec3_surface_word_bias",
-          "listening_sec3_early_proposal_commit"
+          "eg_pre_correction_pivot_bait",
+          "eg_absence_vs_contradiction",
+          "eg_memorized_cliche_register"
         ],
         "spacedIntervalsDays": [
           1,
@@ -20218,7 +20332,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "In a research table asking for ONE WORD ONLY ('Water samples frozen and sent to the marine ___'), Nadia says 'coastal laboratory'. Which entry scores full marks?",
-          "awkwardBand6Sentence": "Write 'coastal labratory' so you include the adjective even if it adds a word.",
+          "awkwardBand6Sentence": "Write \"coastal labratory\" in the table cell so you keep the full descriptive adjective from the audio even when it adds an extra word and drops the second \"o\" in spelling.",
           "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
           "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
         }
@@ -20238,7 +20352,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Nadia",
             "voiceHint": "female",
-            "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics."
+            "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics.",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Owen",
@@ -20254,8 +20369,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Nadia",
             "voiceHint": "female",
-            "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor.",
-            "isDistractorTurn": true
+            "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor."
           },
           {
             "speaker": "Owen",
@@ -20282,19 +20396,24 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Owen",
             "voiceHint": "male",
-            "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there; North Inlet matches our restoration site's depth and salinity without boat traffic.",
+            "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there.",
             "isDistractorTurn": true
           },
           {
             "speaker": "Nadia",
             "voiceHint": "female",
-            "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?"
+            "line": "So we selected North Inlet instead—it mirrors our restoration site's depth and salinity cleanly without ferry traffic."
+          },
+          {
+            "speaker": "Nadia",
+            "voiceHint": "female",
+            "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Dr. Hassan",
             "voiceHint": "male",
-            "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally.",
-            "isDistractorTurn": true
+            "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally."
           }
         ],
         "questions": [
@@ -20307,7 +20426,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "hemp rope",
               "hemp"
             ],
-            "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'."
+            "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'.",
+            "evidenceTurnIndex": 3
           },
           {
             "id": "m5-l4-q2",
@@ -20318,7 +20438,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "thermometer"
             ],
             "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling).",
-            "highMortalitySpellingWord": "thermometer"
+            "highMortalitySpellingWord": "thermometer",
+            "evidenceTurnIndex": 4
           },
           {
             "id": "m5-l4-q3",
@@ -20329,7 +20450,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "laboratory"
             ],
             "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y).",
-            "highMortalitySpellingWord": "laboratory"
+            "highMortalitySpellingWord": "laboratory",
+            "evidenceTurnIndex": 6
           },
           {
             "id": "m5-l4-q4",
@@ -20339,37 +20461,40 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "fortnight"
             ],
-            "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks)."
+            "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks).",
+            "evidenceTurnIndex": 8
           },
           {
             "id": "m5-l4-q5",
             "archetype": "multiple_choice",
             "prompt": "Why did the students choose North Inlet instead of Shelter Cove as their control site?",
             "options": [
-              "A — Shelter Cove was too deep for anchoring ropes",
-              "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic",
-              "C — North Inlet is located directly next to the university jetty"
+              "A — Shelter Cove was too deep for anchoring ropes to reach",
+              "B — North Inlet sits beside the university jetty to save fuel",
+              "C — North Inlet matches depth and salinity without silt from ferry traffic"
             ],
             "acceptedAnswers": [
-              "B",
-              "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic"
+              "C",
+              "C — North Inlet matches depth and salinity without silt from ferry traffic"
             ],
-            "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B)."
+            "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B).",
+            "evidenceTurnIndex": 10
           },
           {
             "id": "m5-l4-q6",
             "archetype": "multiple_choice",
             "prompt": "How does Dr. Hassan advise protecting young kelp shoots from grazing crabs?",
             "options": [
-              "A — Install shoreline wire cages around every plot",
+              "A — Install protective shoreline wire cages around every single kelp trial plot",
               "B — Plant denser starter clusters so shoots outgrow grazing without blocking light",
-              "C — Relocate all crabs out of the estuary before planting"
+              "C — Relocate all grazing shoreline crabs out of the estuary before planting begins"
             ],
             "acceptedAnswers": [
               "B",
               "B — Plant denser starter clusters so shoots outgrow grazing without blocking light"
             ],
-            "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B)."
+            "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B).",
+            "evidenceTurnIndex": 12
           }
         ]
       },
@@ -20386,8 +20511,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Counts as 1 single word on ONE WORD ONLY prompts"
             ],
             "options": [
-              "Four nights (4 days) · 1 word",
               "Two weeks (14 days) · 1 word",
+              "Four nights (4 days) · 1 word",
               "One full month (30 days) · 2 words"
             ],
             "answer": "Two weeks (14 days) · 1 word",
@@ -20401,11 +20526,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Table questions almost always ask for the revised final choice"
             ],
             "options": [
-              "Because pilot trials are frequently replaced by revised materials for the main study",
-              "Because Week 1 is always recorded in Section 1",
-              "Because scientific tables ignore equipment revisions"
+              "Week 1 pilot logistics are always re-tested inside Section 1 phone dialogues",
+              "Pilot materials are often replaced by revised methods for the main study",
+              "Scientific protocol tables deliberately omit equipment revisions made after pilot trials"
             ],
-            "answer": "Because pilot trials are frequently replaced by revised materials for the main study",
+            "answer": "Pilot materials are often replaced by revised methods for the main study",
             "explanation": "Listening for adjustment cues ('switched completely to', 'instead') prevents writing discarded pilot-stage bait."
           },
           {
@@ -20417,17 +20542,17 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             ],
             "options": [
               "labratory & thermomiter",
-              "laboratory & thermometer",
-              "labortory & thermometre"
+              "labortory & thermometre",
+              "laboratory & thermometer"
             ],
             "answer": "laboratory & thermometer",
             "explanation": "Exact vowel accuracy protects earned listening comprehension from zero-mark spelling slips."
           }
         ],
         "errorGenomeTags": [
-          "listening_sec3_pilot_bait_commit",
-          "listening_scientific_spelling_drop",
-          "listening_table_row_anchor_drift"
+          "eg_qualifier_scope_overreach",
+          "eg_pre_correction_pivot_bait",
+          "eg_word_cap_orthography"
         ],
         "spacedIntervalsDays": [
           1,
@@ -20547,7 +20672,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         ],
         "microCheck": {
           "prompt": "A Section 4 sentence reads: 'Passive night-time ___ lowers bedroom temperatures without straining power grids' (ONE WORD ONLY). The lecturer says: 'Natural cross-ventilation drops indoor heat.' Which answer fits cleanly?",
-          "awkwardBand6Sentence": "Write 'natural cross-ventilation' (2 words) or 'ventilating' (wrong word class).",
+          "awkwardBand6Sentence": "Write \"natural cross-ventilation\" (exceeds the ONE WORD ONLY cap printed above the summary) or \"ventilating\" (uses a gerund instead of the required noun).",
           "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
           "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
         }
@@ -20588,11 +20713,6 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Prof. Alistair Nair",
             "voiceHint": "male",
-            "line": "Crucially, this burden is unevenly distributed across neighborhoods. Hospital admissions rise steepest among elderly residents occupying top-floor flats with minimal shade."
-          },
-          {
-            "speaker": "Prof. Alistair Nair",
-            "voiceHint": "male",
             "line": "Let us shift from diagnosis to urban remedies. At first glance, widespread domestic air conditioning looks like the simplest cure—yet heavy compressor exhaust actually warms narrow alleys further.",
             "isDistractorTurn": true
           },
@@ -20609,8 +20729,12 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Prof. Alistair Nair",
             "voiceHint": "male",
-            "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains.",
-            "isDistractorTurn": true
+            "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Yet physical retrofits rarely reach vulnerable tenants first; hospital admissions still rise steepest among elderly residents occupying unshaded top-floor flats, making targeted municipal grants essential."
           },
           {
             "speaker": "Prof. Alistair Nair",
@@ -20633,7 +20757,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "heat"
             ],
-            "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'."
+            "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'.",
+            "evidenceTurnIndex": 2
           },
           {
             "id": "m5-l5-q2",
@@ -20644,7 +20769,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "cardiovascular"
             ],
             "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health.",
-            "highMortalitySpellingWord": "cardiovascular"
+            "highMortalitySpellingWord": "cardiovascular",
+            "evidenceTurnIndex": 4
           },
           {
             "id": "m5-l5-q3",
@@ -20654,7 +20780,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "pigments"
             ],
-            "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'."
+            "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'.",
+            "evidenceTurnIndex": 6
           },
           {
             "id": "m5-l5-q4",
@@ -20665,7 +20792,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "ventilation"
             ],
             "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n).",
-            "highMortalitySpellingWord": "ventilation"
+            "highMortalitySpellingWord": "ventilation",
+            "evidenceTurnIndex": 7
           },
           {
             "id": "m5-l5-q5",
@@ -20676,7 +20804,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "window shutters",
               "shutters"
             ],
-            "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'."
+            "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'.",
+            "evidenceTurnIndex": 8
           },
           {
             "id": "m5-l5-q6",
@@ -20687,7 +20816,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "elderly residents",
               "the elderly"
             ],
-            "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'."
+            "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'.",
+            "evidenceTurnIndex": 9
           }
         ]
       },
@@ -20704,11 +20834,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "You receive one extended pre-read window before all 10 questions roll continuously"
             ],
             "options": [
-              "Section 4 pauses after every two questions so you can review notes",
-              "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
-              "Section 4 audio is played twice automatically"
+              "Section 4 plays continuously from start to finish with no mid-lecture break",
+              "Section 4 pauses automatically after every two questions so candidates can check notes",
+              "Section 4 academic lecture audio plays twice to offset dense technical terminology"
             ],
-            "answer": "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+            "answer": "Section 4 plays continuously from start to finish with no mid-lecture break",
             "explanation": "Because Section 4 has zero mid-lecture break, previewing headings and word classes beforehand is essential."
           },
           {
@@ -20719,11 +20849,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Tracking meaning and word class beats verbatim keyword matching"
             ],
             "options": [
-              "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
-              "Because you must invent your own synonyms instead of writing words from the audio",
-              "Because Section 4 questions appear in random scrambled order"
+              "Candidates must invent fresh synonyms rather than recording exact words heard in audio",
+              "Lecturers paraphrase the printed stem while speaking the exact target word aloud",
+              "Section 4 sentence completion prompts always appear in scrambled reverse order"
             ],
-            "answer": "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+            "answer": "Lecturers paraphrase the printed stem while speaking the exact target word aloud",
             "explanation": "Recognizing stem paraphrases ('radiate stored' = 'slowly release trapped') lets you grab the verbatim target noun cleanly."
           },
           {
@@ -20734,18 +20864,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Ensures strict grammatical fit in the completed summary"
             ],
             "options": [
-              "Choosing the wrong compass direction",
-              "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
-              "Exceeding the 250-word writing floor"
+              "Confusing northeast with northwest on a North-Up museum floor plan",
+              "Falling beneath the 250-word minimum floor required on Writing Task 2",
+              "Dropping a required plural -s ending or writing the wrong word class"
             ],
-            "answer": "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+            "answer": "Dropping a required plural -s ending or writing the wrong word class",
             "explanation": "Grammatical-fit prediction prevents silent plural-s omissions in rapid university lectures."
           }
         ],
         "errorGenomeTags": [
-          "listening_sec4_verbatim_stem_wait",
-          "listening_sec4_signpost_miss",
-          "listening_sec4_plural_s_drop"
+          "eg_pacing_weight_misallocation",
+          "eg_pre_correction_pivot_bait",
+          "eg_word_cap_orthography"
         ],
         "spacedIntervalsDays": [
           1,
@@ -20900,7 +21030,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           {
             "speaker": "Prof. Mercer",
             "voiceHint": "male",
-            "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?"
+            "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?",
+            "isDistractorTurn": true
           },
           {
             "speaker": "Sana",
@@ -20914,16 +21045,26 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "line": "Good—infrastructure first. Now let us match stakeholder attitudes from your interviews. What was the Regional Bus Operators Union's main concern?"
           },
           {
+            "speaker": "Sana",
+            "voiceHint": "female",
+            "line": "Before the interviews, we expected the Regional Bus Operators Union to resist unified electronic fare cards.",
+            "isDistractorTurn": true
+          },
+          {
             "speaker": "David",
             "voiceHint": "male",
-            "line": "We expected them to resist unified fare cards, yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads.",
+            "line": "Yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads."
+          },
+          {
+            "speaker": "David",
+            "voiceHint": "male",
+            "line": "Meanwhile, suburban shopkeepers initially complained about temporary construction dust during station upgrades.",
             "isDistractorTurn": true
           },
           {
             "speaker": "Sana",
             "voiceHint": "female",
-            "line": "Meanwhile, suburban shopkeepers initially complained about construction dust, though their primary long-term demand is secure evening bicycle parking near station exits.",
-            "isDistractorTurn": true
+            "line": "Though their primary long-term demand is secure evening bicycle parking near station exits."
           },
           {
             "speaker": "Prof. Mercer",
@@ -20931,10 +21072,15 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "line": "Now for your executive summary notes. Which station layout feature shortened transfers most dramatically for mobility-impaired travelers?"
           },
           {
+            "speaker": "Sana",
+            "voiceHint": "female",
+            "line": "Adding escalator banks helped slightly, though wheelchairs still faced detours across upper decks.",
+            "isDistractorTurn": true
+          },
+          {
             "speaker": "David",
             "voiceHint": "male",
-            "line": "Escalator banks helped slightly, yet replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses.",
-            "isDistractorTurn": true
+            "line": "Replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses."
           },
           {
             "speaker": "Sana",
@@ -20957,7 +21103,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "schedules"
             ],
             "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s).",
-            "highMortalitySpellingWord": "schedules"
+            "highMortalitySpellingWord": "schedules",
+            "evidenceTurnIndex": 2
           },
           {
             "id": "m5-l6-q2",
@@ -20968,7 +21115,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "infrastructure"
             ],
             "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e).",
-            "highMortalitySpellingWord": "infrastructure"
+            "highMortalitySpellingWord": "infrastructure",
+            "evidenceTurnIndex": 5
           },
           {
             "id": "m5-l6-q3",
@@ -20984,7 +21132,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "A",
               "A — Preserving dedicated bus curb lanes along ring roads"
             ],
-            "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A)."
+            "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A).",
+            "evidenceTurnIndex": 7
           },
           {
             "id": "m5-l6-q4",
@@ -21000,7 +21149,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "C",
               "C — Adding secure evening bicycle parking near exits"
             ],
-            "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C)."
+            "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C).",
+            "evidenceTurnIndex": 9
           },
           {
             "id": "m5-l6-q5",
@@ -21010,7 +21160,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "cross-platform"
             ],
-            "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules."
+            "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules.",
+            "evidenceTurnIndex": 12
           },
           {
             "id": "m5-l6-q6",
@@ -21020,7 +21171,8 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
             "acceptedAnswers": [
               "commuters"
             ],
-            "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing."
+            "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing.",
+            "evidenceTurnIndex": 13
           }
         ]
       },
@@ -21037,11 +21189,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Pass 2: Singular/Plural & Grammar Fit; Pass 3: High-Mortality Spelling"
             ],
             "options": [
-              "Pass 1: Rewrite every answer into synonyms; Pass 2: Add articles; Pass 3: Guess blanks",
-              "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
-              "Leave answers unchecked so you do not doubt yourself"
+              "Pass 1: Word Caps/Hyphens; Pass 2: Plurals/Grammar; Pass 3: High-Mortality Spelling",
+              "Pass 1: Paraphrase answers into synonyms; Pass 2: Insert articles; Pass 3: Guess blanks",
+              "Skip post-audio auditing completely so you never second-guess an initial instinct"
             ],
-            "answer": "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+            "answer": "Pass 1: Word Caps/Hyphens; Pass 2: Plurals/Grammar; Pass 3: High-Mortality Spelling",
             "explanation": "A structured 3-Pass audit routinely rescues 4–6 preventable marks across a 40-question Listening exam."
           },
           {
@@ -21067,18 +21219,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Adding 'the' raises the word count to 2 words and triggers automatic word-limit failure"
             ],
             "options": [
-              "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
-              "Because articles are only accepted in Section 1",
-              "Because hyphens are deleted during grading"
+              "Definite articles like \"the\" are accepted only in Section 1 booking forms",
+              "Official marking scripts delete hyphens and merge both words into separate tokens",
+              "Hyphenated compounds count as 1 word, whereas adding 'the' makes 2 words"
             ],
-            "answer": "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+            "answer": "Hyphenated compounds count as 1 word, whereas adding 'the' makes 2 words",
             "explanation": "Respecting hyphenated single-word rules while stripping unnecessary articles prevents avoidable word-limit penalties."
           }
         ],
         "errorGenomeTags": [
-          "listening_plural_s_transfer_loss",
-          "listening_high_mortality_spelling",
-          "listening_stamina_drop_and_snap"
+          "eg_pacing_weight_misallocation",
+          "eg_word_cap_orthography",
+          "eg_aspect_article_clause_monotony"
         ],
         "spacedIntervalsDays": [
           1,
@@ -21219,7 +21371,7 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
         "rubricFocusNotes": {
           "FC": "Extend every Part 1 prompt cleanly to 3 connected sentences (roughly 25–45 words per answer) using natural conversational flow and minimal mid-clause hesitation.",
           "LR": "Use precise everyday collocations ('deep focus', 'juggling deadlines', 'mental reset', 'background noise') and avoid memorized coaching clichés.",
-          "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent.",
+          "GRA": "Mix crisp simple openings with natural complex structures ('whereas', 'whenever', 'although', 'if I have...') while keeping verb tenses consistent and avoiding stative progressives ('I am agreeing' -> 'I agree') or durational 'since ten years' ('for ten years').",
           "P": "Deliver each sentence in smooth thought-group chunks with clear nuclear stress on key words; submit live voice recordings to earn full Band 6.5+ Pronunciation evaluation."
         }
       },
@@ -21236,11 +21388,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Natural conversational length (~25–45 words) without needing examiner follow-up prodding"
             ],
             "options": [
-              "A concise 4-word factual answer so you avoid making grammar slips",
-              "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
-              "A 2-minute formal monologue opening with 'Firstly' and ending with 'In conclusion'"
+              "3-sentence arc: Direct Anchor, Reason/Contrast, and Personal Micro-Example",
+              "A clipped 4-word answer to avoid grammar slips",
+              "A 2-minute formal speech with \"Firstly\" and \"Finally\""
             ],
-            "answer": "A 3-sentence conversational arc: Direct Anchor, Specific Reason or Contrast, and a Concrete Personal Micro-Example",
+            "answer": "3-sentence arc: Direct Anchor, Reason/Contrast, and Personal Micro-Example",
             "explanation": "A natural 3-sentence expansion demonstrates effortless fluency and coherence without sounding clipped or turning Part 1 into a stiff monologue."
           },
           {
@@ -21251,11 +21403,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Natural everyday collocations fit live conversation far better than forced idioms"
             ],
             "options": [
-              "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
-              "Because idioms are strictly forbidden in every part of the IELTS Speaking exam",
-              "Because those phrases are too short to meet the minimum speaking word limit"
+              "Idiomatic phrases are strictly banned across every stage of IELTS Speaking",
+              "Examiners spot them as rehearsed clichés that sound unnatural in Part 1",
+              "Short everyday idioms fail to satisfy a strict Part 1 minimum word count"
             ],
-            "answer": "Because examiners recognize them as memorized coaching clichés that sound unnatural in everyday Part 1 dialogue",
+            "answer": "Examiners spot them as rehearsed clichés that sound unnatural in Part 1",
             "explanation": "Examiners reward authentic, context-appropriate collocations and natural idiomatic expressions—never rehearsed textbook templates."
           },
           {
@@ -21266,18 +21418,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Chunking into natural thought groups, stress timing, and clear intonation—not imitating a foreign accent"
             ],
             "options": [
-              "It counts for 10% and requires adopting a specific British or American accent",
-              "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
-              "It is only evaluated during Part 2 Cue Card monologues"
+              "10% weight — requires imitating a British or American accent",
+              "Evaluated strictly during the Part 2 Cue Card monologue",
+              "25% weight — rewards thought-group chunking, stress, and clear intelligibility"
             ],
-            "answer": "It counts for 25% and rewards natural thought-group chunking, sentence stress, and effortless intelligibility",
+            "answer": "25% weight — rewards thought-group chunking, stress, and clear intelligibility",
             "explanation": "All four IELTS Speaking criteria (FC, LR, GRA, P) carry equal 25% weight across the entire interview, and clear rhythm/chunking matters far more than regional accent."
           }
         ],
         "errorGenomeTags": [
-          "speaking_part1_clipped_reply",
-          "speaking_memorized_cliche_ceiling",
-          "speaking_thought_group_chunking"
+          "eg_syllable_prosody_hesitation",
+          "eg_memorized_cliche_register",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -21430,11 +21582,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Plan Past Context -> Turning Point -> Present Impact -> Future Reflection"
             ],
             "options": [
-              "Write full introductory sentences word for word so you can read them aloud accurately",
-              "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
-              "Ignore the notepad and try to memorize ten advanced idioms before speaking"
+              "Jot 2–3 keywords in four temporal quadrants (Past, Turning Point, Present, Future)",
+              "Draft complete full-sentence opening paragraphs so you can read them aloud verbatim",
+              "Leave the notepad blank and spend the minute memorizing ten rare idioms silently"
             ],
-            "answer": "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+            "answer": "Jot 2–3 keywords in four temporal quadrants (Past, Turning Point, Present, Future)",
             "explanation": "Keyword triggers keep eye contact natural, prevent mechanical reading, and guarantee enough narrative material to fill a full 120 seconds."
           },
           {
@@ -21445,11 +21597,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoids staying locked in repetitive simple-past clauses"
             ],
             "options": [
-              "Because the examiner awards bonus points whenever a candidate mentions the future tense twice",
-              "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
-              "Because IELTS Part 2 requires candidates to speak only in the present tense"
+              "Examiners award automatic bonus marks whenever a speaker repeats future-tense modals twice",
+              "Each phase naturally elicits varied verb tenses and conditionals without forcing grammar",
+              "Official Part 2 Cue Card rules require narrating every bullet strictly in present simple"
             ],
-            "answer": "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+            "answer": "Each phase naturally elicits varied verb tenses and conditionals without forcing grammar",
             "explanation": "Authentic multi-tense shifting proves grammatical flexibility far better than memorizing isolated complex structures."
           },
           {
@@ -21460,18 +21612,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Examiner may prompt for more or record limited length of turn"
             ],
             "options": [
-              "Nothing—finishing early is rewarded as conciseness",
-              "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
-              "The examiner automatically skips Part 3 to save time"
+              "Earns higher Fluency credit because finishing early demonstrates concise time efficiency",
+              "Prompts the examiner to skip Part 3 discussion questions to save interview minutes",
+              "Signals inability to sustain extended speech and caps FC near Band 5.5–6.0"
             ],
-            "answer": "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+            "answer": "Signals inability to sustain extended speech and caps FC near Band 5.5–6.0",
             "explanation": "Part 2 specifically tests whether you can sustain coherent, extended speech for close to 2 minutes without stalling."
           }
         ],
         "errorGenomeTags": [
-          "speaking_part2_under_run_stall",
-          "speaking_part2_over_scripted_notes",
-          "speaking_single_tense_narration"
+          "eg_memorized_cliche_register",
+          "eg_aspect_article_clause_monotony",
+          "eg_syllable_prosody_hesitation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -21630,11 +21782,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoid apologizing or pausing silently to search for the missing word"
             ],
             "options": [
-              "Pause silently for five seconds until the exact word comes back",
-              "Apologize to the examiner and switch to a simpler unrelated point",
-              "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted"
+              "Paraphrase smoothly by function/appearance ('a shaded stone archway') without stalling",
+              "Pause silently for five seconds until the noun returns",
+              "Apologize to the examiner and abandon the topic"
             ],
-            "answer": "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted",
+            "answer": "Paraphrase smoothly by function/appearance ('a shaded stone archway') without stalling",
             "explanation": "Examiners explicitly credit skillful paraphrase under Lexical Resource and unbroken rhythm under Fluency & Coherence."
           },
           {
@@ -21660,18 +21812,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Language-search hesitation signals lower Fluency & Coherence"
             ],
             "options": [
-              "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
-              "Because any pause longer than half a second automatically caps a candidate at Band 6.0",
-              "Because examiners only count pauses during Part 1"
+              "Any pause over half a second automatically caps FC at 6.0",
+              "Examiners log hesitation counts strictly during Part 1 warm-ups",
+              "Clause-boundary thinking pauses stay natural, whereas mid-clause grammar/word stalls lower FC"
             ],
-            "answer": "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+            "answer": "Clause-boundary thinking pauses stay natural, whereas mid-clause grammar/word stalls lower FC",
             "explanation": "Calm, rhythmic phrasing with brief idea pauses at thought-group boundaries sounds poised and fluent."
           }
         ],
         "errorGenomeTags": [
-          "speaking_generic_intensifier_overuse",
-          "speaking_language_search_dead_air",
-          "speaking_circumlocution_gap"
+          "eg_syllable_prosody_hesitation",
+          "eg_memorized_cliche_register",
+          "eg_pacing_weight_misallocation"
         ],
         "spacedIntervalsDays": [
           1,
@@ -21835,11 +21987,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Explain broader cause-effect mechanisms rather than personal daily habits"
             ],
             "options": [
-              "Keep sharing longer personal stories about friends and relatives to sound friendly",
-              "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
-              "Deliver memorized 3-minute speeches without responding to the examiner's follow-up questions"
+              "Shift from personal anecdotes to societal analysis with causal mechanisms",
+              "Share longer family stories to keep Part 3 informal",
+              "Deliver rehearsed speeches ignoring examiner follow-up probes"
             ],
-            "answer": "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+            "answer": "Shift from personal anecdotes to societal analysis with causal mechanisms",
             "explanation": "Part 3 specifically assesses abstract analytical speech across societal topics rather than personal narrative."
           },
           {
@@ -21850,11 +22002,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Naturally opens space for concessive grammar ('While...', 'Whereas...')"
             ],
             "options": [
-              "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
-              "It allows you to avoid answering the examiner's question altogether",
-              "It reduces the answer down to a single short sentence"
+              "Lets you avoid taking any clear analytical position",
+              "Replaces sweeping absolutes with realistic nuance and natural concessive grammar",
+              "Shortens your Part 3 response to one sentence"
             ],
-            "answer": "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+            "answer": "Replaces sweeping absolutes with realistic nuance and natural concessive grammar",
             "explanation": "Nuanced distinction shows mature analytical reasoning and effortlessly unlocks Band 7.5+ grammatical and lexical precision."
           },
           {
@@ -21865,18 +22017,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Uses hedged academic-conversational phrasing"
             ],
             "options": [
-              "Community programs are good because crime is very bad for every country.",
-              "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
-              "My cousin worked in a shop once and he told me training is nice."
+              "Community programs are good because crime hurts every country.",
+              "My cousin worked in a shop and liked training.",
+              "Pairing accountability with trade training builds employable skills, curbing repeat offending."
             ],
-            "answer": "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+            "answer": "Pairing accountability with trade training builds employable skills, curbing repeat offending.",
             "explanation": "It traces the exact intermediate mechanism (accredited training -> employable skills -> reduced repeat offending) with calm, hedged phrasing."
           }
         ],
         "errorGenomeTags": [
-          "speaking_part3_personal_anecdote_trap",
-          "speaking_part3_unhedged_absolute",
-          "speaking_missing_causal_mechanism"
+          "eg_macro_overview_prompt_omission",
+          "eg_qualifier_scope_overreach",
+          "eg_mechanical_linker_reference"
         ],
         "spacedIntervalsDays": [
           1,
@@ -22040,11 +22192,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Pushback is a Band 7.5–8.5 calibration probe, not a sign your opinion is wrong"
             ],
             "options": [
-              "Because the examiner personally disagrees with your viewpoint and wants you to change sides",
-              "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
-              "Because you exceeded the allowed word limit in Part 2"
+              "To test poised, spontaneous, nuanced reasoning under challenge (Band 7.5–8.5)",
+              "Because the examiner personally disagrees and wants you to switch",
+              "Because your Part 2 Cue Card talk ran too long"
             ],
-            "answer": "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+            "answer": "To test poised, spontaneous, nuanced reasoning under challenge (Band 7.5–8.5)",
             "explanation": "IELTS grades language control, never political or personal opinions—pushback probes let strong speakers prove authentic conversational agility."
           },
           {
@@ -22055,11 +22207,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Pivot smoothly with contrast ('yet', 'still', 'however') and explain your deeper mechanism"
             ],
             "options": [
-              "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
-              "Ignore the examiner's point and repeat your original sentence louder",
-              "Immediately abandon your opinion and say 'Yes, you are right' with no further explanation"
+              "Ignore the examiner’s challenge completely and repeat your previous sentence slightly louder",
+              "Concede the grain of truth ('Admittedly...'), then pivot ('yet...') to the deeper condition",
+              "Abandon your stance immediately and say 'Yes, you are right' without adding reasoning"
             ],
-            "answer": "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+            "answer": "Concede the grain of truth ('Admittedly...'), then pivot ('yet...') to the deeper condition",
             "explanation": "Concede-and-Pivot demonstrates listening comprehension, lexical nuance, and complex concessive grammar in a single move."
           },
           {
@@ -22070,18 +22222,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Avoids absolute 'will completely' certainty"
             ],
             "options": [
-              "In ten years, traditional journalism will 100 percent vanish forever.",
-              "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
-              "Future news is very uncertain and nobody can say anything about it."
+              "Within ten years, traditional printed journalism will 100 percent vanish forever across every nation.",
+              "Future news media is extremely uncertain and nobody alive can predict anything meaningful about it.",
+              "Print circulation is likely to shrink further, though independent outlets could thrive with verification."
             ],
-            "answer": "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+            "answer": "Print circulation is likely to shrink further, though independent outlets could thrive with verification.",
             "explanation": "Graded probability ('is likely to', 'could still') combined with a conditional clause ('provided they build...') reflects mature Band 8.0 control."
           }
         ],
         "errorGenomeTags": [
-          "speaking_pushback_collapse",
-          "speaking_stock_filler_repetition",
-          "speaking_unhedged_future_will"
+          "eg_macro_overview_prompt_omission",
+          "eg_contrastive_valency_conjunction",
+          "eg_qualifier_scope_overreach"
         ],
         "spacedIntervalsDays": [
           1,
@@ -22269,11 +22421,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Scores depend on chunking, stress timing, intonation, and effortless intelligibility"
             ],
             "options": [
-              "Candidates must imitate a standardized British or North American accent to score above Band 7.0",
-              "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
-              "Speaking as fast as possible automatically earns a higher Pronunciation band"
+              "Natural accents are welcome; Band 7.5+ rewards chunking, stress, and intelligibility",
+              "Candidates must imitate a standardized British or North American accent to clear Band 7.0",
+              "Speaking at maximum speed without pausing automatically earns Band 8.0 Pronunciation"
             ],
-            "answer": "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+            "answer": "Natural accents are welcome; Band 7.5+ rewards chunking, stress, and intelligibility",
             "explanation": "IELTS Pronunciation evaluates intelligibility and prosodic features—chunking, stress, and intonation—never accent imitation."
           },
           {
@@ -22284,11 +22436,11 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Part 2: 120s temporal narrative spine; Part 3: societal Zoom-Out + Concede-and-Pivot"
             ],
             "options": [
-              "Keep the exact same 4-word answer style across all three parts for consistency",
-              "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
-              "Use formal academic essays in Part 1 and short personal jokes in Part 3"
+              "Maintain the exact same brief 4-word answer length across all three sections for consistency",
+              "Part 1: 3-sentence personal arc -> Part 2: 120s temporal story -> Part 3: societal analysis",
+              "Speak in formal essay paragraphs during Part 1 and switch to casual jokes in Part 3"
             ],
-            "answer": "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+            "answer": "Part 1: 3-sentence personal arc -> Part 2: 120s temporal story -> Part 3: societal analysis",
             "explanation": "Each of the three Speaking parts tests a distinct real-world discourse mode, and adapting smoothly across them unlocks top bands."
           },
           {
@@ -22299,18 +22451,18 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
               "Helps the examiner track nuanced analytical distinctions instantly"
             ],
             "options": [
-              "Shouting every syllable in a sentence at the exact same volume",
-              "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
-              "Pausing after every single word to avoid pronunciation slips"
+              "Pronouncing every single syllable in a sentence at identical loudness and even duration",
+              "Inserting a full silent pause after every word to prevent minor consonant slips",
+              "Stressing contrasting meaning words ('SHORT-term' vs. 'LONG-term') while keeping glue words light"
             ],
-            "answer": "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+            "answer": "Stressing contrasting meaning words ('SHORT-term' vs. 'LONG-term') while keeping glue words light",
             "explanation": "Contrastive nuclear stress makes complex arguments immediately transparent and natural to listen to."
           }
         ],
         "errorGenomeTags": [
-          "speaking_flat_syllable_monotone",
-          "speaking_part3_stamina_drop",
-          "speaking_missing_nuclear_stress"
+          "eg_syllable_prosody_hesitation",
+          "eg_pacing_weight_misallocation",
+          "eg_memorized_cliche_register"
         ],
         "spacedIntervalsDays": [
           1,

@@ -119,7 +119,7 @@
           ],
           "microCheck": {
             "prompt": "Which sentence belongs inside a Band 8.0 Academic Task 1 Macro Overview paragraph?",
-            "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which shows people cared less about climate change back then.",
+            "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which clearly shows that ordinary citizens and local governments cared much less about climate change policies back then.",
             "naturalBand8Sentence": "Overall, renewable generation expanded sharply enough to displace coal as the leading electricity source by 2025, whereas hydroelectric power held steady across the entire two-decade span.",
             "why": "A Band 8.0 Overview synthesizes macro trends and rank changes without cramming raw year-by-year numbers or speculating about unstated public attitudes."
           }
@@ -195,7 +195,7 @@
             "TA": "Include a dedicated zero-number Macro Overview capturing both the renewable surge/crossover and coal's decline, and report accurate key benchmarks without external speculation.",
             "CC": "Organize logically into 4 paragraphs: Introduction, Overview, Major Reversals (Solar & Wind vs. Coal), and Moderate/Stable Sources (Natural Gas & Hydroelectric).",
             "LR": "Use precise data-movement collocations ('climbed sixfold', 'commanding share', 'inverse path', 'hovered tightly') rather than repeating 'went up' or 'went down'.",
-            "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily')."
+            "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily'), while avoiding stative progressives ('is consisting of' -> 'consists of') and durational 'since ten years' ('for ten years')."
           }
         },
         "recall": {
@@ -212,8 +212,8 @@
               ],
               "options": [
                 "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
-                "It reduces TA by only 0.5 bands if every data point is listed accurately",
-                "There is no penalty as long as the essay exceeds 150 words"
+                "It lowers Task Achievement by only 0.5 bands if every data point is listed accurately",
+                "There is no score ceiling provided your report exceeds the 150-word floor cleanly"
               ],
               "answer": "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
               "explanation": "A clear Macro Overview summarizing major trends and comparisons is an explicit prerequisite for Band 6.0+ and Band 7.0+ Task Achievement."
@@ -226,11 +226,11 @@
                 "Report strictly observable chart features and comparisons"
               ],
               "options": [
-                "Comparative ratios between two categories in the final year",
-                "Speculative outside causes or personal opinions explaining why a trend occurred",
-                "A zero-number Macro Overview positioned right after the introduction"
+                "Comparative ratios contrasting two leading categories in the final charted year",
+                "Speculative outside causes or personal opinions explaining why trends occurred",
+                "A zero-number Macro Overview placed immediately after the opening paraphrase"
               ],
-              "answer": "Speculative outside causes or personal opinions explaining why a trend occurred",
+              "answer": "Speculative outside causes or personal opinions explaining why trends occurred",
               "explanation": "Academic Task 1 is strictly objective data synthesis; unstated causes or opinions hurt Task Achievement."
             },
             {
@@ -241,18 +241,18 @@
                 "Minimum 150 net original words"
               ],
               "options": [
-                "20 minutes maximum · 150+ net words (1/3 of Writing score)",
                 "30 minutes maximum · 200+ net words (50% of Writing score)",
-                "15 minutes maximum · 100+ net words (1/4 of Writing score)"
+                "15 minutes maximum · 100+ net words (1/4 of Writing score)",
+                "20 minutes maximum · 150+ net words (1/3 of Writing score)"
               ],
               "answer": "20 minutes maximum · 150+ net words (1/3 of Writing score)",
               "explanation": "Task 1 carries 1/3 of the Writing paper score, requires at least 150 net words, and must stop at 20 minutes so Task 2 retains its full 40 minutes."
             }
           ],
           "errorGenomeTags": [
-            "task1_missing_overview_cap",
-            "task1_no_outside_speculation",
-            "task1_comparative_grouping"
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach",
+            "eg_pacing_weight_misallocation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -468,11 +468,11 @@
                 "Avoid clockwise mechanical listing slice by slice"
               ],
               "options": [
-                "List each slice clockwise in alphabetical order from top to bottom",
-                "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
-                "Describe only the pie chart in Body 1 and omit the demographic table to save time"
+                "Group dominant/expanding slices in Body 1 and smaller/shrinking slices in Body 2",
+                "List every pie slice clockwise in strict alphabetical order",
+                "Summarize only the pie chart and omit the companion table"
               ],
-              "answer": "Group the dominant or expanding categories in Body 1 and contrast the smaller or shrinking categories in Body 2",
+              "answer": "Group dominant/expanding slices in Body 1 and smaller/shrinking slices in Body 2",
               "explanation": "Magnitude and directional grouping creates crisp analytical cohesion and fulfills Task Achievement across both visuals."
             },
             {
@@ -485,7 +485,7 @@
               "options": [
                 "'Almost half' for 34% and 'nearly a quarter' for 5%",
                 "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
-                "'Exactly a third' for 34% and 'almost zero' for 5%"
+                "'Exactly one-third' for 34% and 'virtually zero' for 5%"
               ],
               "answer": "'Slightly over one-third' for 34% and 'a mere twentieth' for 5%",
               "explanation": "Precision matters: 33.3% is one-third (so 34% is 'slightly over one-third') and 5% equals exactly one-twentieth."
@@ -498,18 +498,18 @@
                 "Use neutral correlation language ('alongside', 'as median age climbed')"
               ],
               "options": [
-                "State that rising hospital prices and poor diets forced retirees to spend more",
-                "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
-                "Recommend that governments subsidize senior insurance in your concluding paragraph"
+                "Explain that hospital prices and diets forced higher spending",
+                "Recommend government senior medical subsidies inside your closing paragraph",
+                "Report healthcare rising alongside median age without speculating on causes"
               ],
-              "answer": "Report that healthcare expanded alongside a rising median age without speculating on external medical causes",
+              "answer": "Report healthcare rising alongside median age without speculating on causes",
               "explanation": "Academic Task 1 reports observable relationships neutrally and never adds outside explanations or policy recommendations."
             }
           ],
           "errorGenomeTags": [
-            "task1_clockwise_pie_listing",
-            "task1_imprecise_fraction_lexis",
-            "task1_dual_visual_omission"
+            "eg_macro_overview_prompt_omission",
+            "eg_memorized_cliche_register",
+            "eg_qualifier_scope_overreach"
           ],
           "spacedIntervalsDays": [
             1,
@@ -725,11 +725,11 @@
                 "Highlights how the ranking or disparity in Visual 1 aligns with Visual 2"
               ],
               "options": [
-                "Describing only the bar chart in the Overview and saving the table for the final line",
-                "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
-                "Listing all sixteen numerical cells in the Overview so the examiner sees full accuracy"
+                "Integrating Visual 1’s main trend with its aligned pattern in Visual 2 without numbers",
+                "Summarizing only the bar chart while saving the table for last",
+                "Listing all sixteen numerical cells inside the opening Overview paragraph"
               ],
-              "answer": "Integrating the main trend of Visual 1 with its aligned pattern across Visual 2 in two clear zero-number sentences",
+              "answer": "Integrating Visual 1’s main trend with its aligned pattern in Visual 2 without numbers",
               "explanation": "Both visuals must be represented in the Macro Overview, and noting their shared alignment demonstrates Band 7.5+ synthesis."
             },
             {
@@ -740,9 +740,9 @@
                 "Avoid unverified causal claims ('proved that jobs ruined grades')"
               ],
               "options": [
-                "'Proved beyond doubt that paid work causes academic failure'",
+                "'Proved beyond any doubt that student part-time jobs directly cause academic failure'",
                 "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
-                "'Showed that Humanities departments do not care about student scholarships'"
+                "'Demonstrated that Humanities university departments neglect their undergraduate scholarship recipients'"
               ],
               "answer": "'Aligned closely with heavier weekly paid workloads and lower grant coverage'",
               "explanation": "Neutral correlation wording reports exact observable alignment while preserving strict Academic Task 1 objectivity."
@@ -755,18 +755,18 @@
                 "State units explicitly whenever switching metrics"
               ],
               "options": [
-                "Comparing Healthcare and Humanities in the same paragraph",
-                "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
-                "Writing four structured paragraphs instead of two"
+                "Comparing Healthcare and Humanities completion rates side by side inside the same body paragraph",
+                "Structuring the report across four focused paragraphs rather than merging into two dense blocks",
+                "Mixing percentage-point gaps with percentages or dropping unit shifts (% vs. hrs/wk)"
               ],
-              "answer": "Confusing percentage-point gaps with percentages or omitting unit shifts when moving from % to hours/week",
+              "answer": "Mixing percentage-point gaps with percentages or dropping unit shifts (% vs. hrs/wk)",
               "explanation": "Clearly labeling units ('percentage points', 'hours per week', '% grant coverage') protects both TA and LR precision."
             }
           ],
           "errorGenomeTags": [
-            "task1_disconnected_mixed_charts",
-            "task1_causal_overreach_speculation",
-            "task1_mixed_unit_confusion"
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach",
+            "eg_word_cap_orthography"
           ],
           "spacedIntervalsDays": [
             1,
@@ -882,7 +882,7 @@
           ],
           "microCheck": {
             "prompt": "Which sentence transitions smoothly from Stage 2 (shredding) to Stage 3 (magnetic/density sorting) at Band 8.0?",
-            "awkwardBand6Sentence": "Secondly, workers shred the packs. Thirdly, they separate aluminum casings and collect black mass powder.",
+            "awkwardBand6Sentence": "Firstly, factory workers collect the old packs. Secondly, they shred every single battery pack into tiny bits. Thirdly, they separate aluminum casings and collect black mass powder in large storage containers.",
             "naturalBand8Sentence": "Once the discharged modules have been mechanically shredded, magnetic and air-density separators strip away aluminum casings and plastic films to isolate fine mineral-rich black mass.",
             "why": "Using a present-perfect passive time clause ('Once ... have been mechanically shredded') eliminates mechanical starters and highlights the exact material transformation."
           }
@@ -936,11 +936,11 @@
                 "Whether the process is linear or closed-loop, grouped into macro phases"
               ],
               "options": [
-                "A detailed list of every temperature and chemical name from Stage 1 to Stage 7",
-                "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
-                "An opinion about why battery recycling helps reduce municipal pollution"
+                "Stage count, initial input, final output, macro phases, and linear vs. closed-loop flow",
+                "An exhaustive list of every furnace temperature and chemical reagent from Stage 1 to Stage 7",
+                "A personal evaluation arguing why lithium battery recycling lowers municipal landfill pollution levels"
               ],
-              "answer": "Total stage count, initial input, final output, macro phase grouping, and whether the workflow is linear or closed-loop",
+              "answer": "Stage count, initial input, final output, macro phases, and linear vs. closed-loop flow",
               "explanation": "Even without numbers, a Process Overview must synthesize stage count, input/output boundaries, macro phases, and loop structure to unlock Band 7.0+ TA."
             },
             {
@@ -951,11 +951,11 @@
                 "Keep focus on materials undergoing transformation rather than unnamed workers"
               ],
               "options": [
-                "Past-simple active voice ('workers shredded the packs yesterday')",
-                "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
-                "Future continuous voice ('factories will be recycling batteries')"
+                "Past-simple active voice ('factory workers shredded all battery packs yesterday afternoon')",
+                "Present-simple passive ('cells are fed into shredders and metals are extracted')",
+                "Future continuous active ('modern recycling plants will be processing used battery packs')"
               ],
-              "answer": "Present-simple passive voice ('cells are fed into shredders and metals are extracted')",
+              "answer": "Present-simple passive ('cells are fed into shredders and metals are extracted')",
               "explanation": "Industrial processes represent permanent general procedures focused on material transformation, making present-simple passive the authentic Academic standard."
             },
             {
@@ -966,18 +966,18 @@
                 "Examples: 'Once depleted,', 'Before entering...', 'After impurities are filtered out,'"
               ],
               "options": [
-                "'Firstly... Secondly... Thirdly... Moreover...'",
-                "'Once completely depleted, ... before the cells are fed into sealed shredders'",
-                "'In addition to that, another thing happens next'"
+                "'Firstly, ... Secondly, ... Thirdly, ... Moreover, ... Finally, ...'",
+                "'In addition to that earlier step, another factory machine works right next'",
+                "'Once depleted, ... before the cells are fed into sealed shredders'"
               ],
-              "answer": "'Once completely depleted, ... before the cells are fed into sealed shredders'",
+              "answer": "'Once depleted, ... before the cells are fed into sealed shredders'",
               "explanation": "Subordinate time clauses elevate both Coherence & Cohesion (CC) and Grammatical Range & Accuracy (GRA) simultaneously."
             }
           ],
           "errorGenomeTags": [
-            "task1_missing_process_overview",
-            "task1_active_worker_overuse",
-            "task1_mechanical_process_linkers"
+            "eg_spatial_map_process_drift",
+            "eg_aspect_article_clause_monotony",
+            "eg_mechanical_linker_reference"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1093,7 +1093,7 @@
           ],
           "microCheck": {
             "prompt": "A 1995 map shows brick grain silos in the northeast; the Present-Day map keeps the brick structure as an art museum. Which Band 8.0 verb choice is exact?",
-            "awkwardBand6Sentence": "The brick grain silos at the top right were destroyed and changed into an art museum.",
+            "awkwardBand6Sentence": "The old red brick grain silos located over at the top right side of the harbour map were completely destroyed and changed into a brand-new modern maritime art museum building.",
             "naturalBand8Sentence": "In the northeastern quadrant, the historic brick grain silos have been preserved externally and repurposed into a contemporary maritime art museum.",
             "why": "'Destroyed' contradicts keeping the brick structure; 'have been repurposed into' uses accurate Present Perfect Passive for a 1995-to-Present adaptive reuse."
           }
@@ -1154,11 +1154,11 @@
                 "Connects past redevelopment directly to current visible state"
               ],
               "options": [
-                "Present continuous active ('they are building a tram line in 1995')",
-                "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
-                "Future passive ('the warehouses will have been demolished')"
+                "Present Perfect Passive ('warehouses have been demolished for apartments')",
+                "Present continuous active ('crews are demolishing warehouses in 1995')",
+                "Future perfect passive ('warehouses will have been demolished')"
               ],
-              "answer": "Present Perfect Passive ('the warehouses have been demolished to make way for apartments')",
+              "answer": "Present Perfect Passive ('warehouses have been demolished for apartments')",
               "explanation": "Past-to-Present map transformations link historical changes to the present day, making Present Perfect Passive the gold-standard form."
             },
             {
@@ -1169,9 +1169,9 @@
                 "Avoid 'demolished' or 'knocked down'"
               ],
               "options": [
-                "'Demolished and flattened into a museum'",
+                "'Completely demolished and flattened into a brand-new museum'",
                 "'Retained and repurposed into a Maritime Heritage Museum'",
-                "'Relocated completely off the map'"
+                "'Relocated entirely off the harbour map toward the south'"
               ],
               "answer": "'Retained and repurposed into a Maritime Heritage Museum'",
               "explanation": "Distinguishing demolition from adaptive conversion demonstrates Band 8.0 Lexical Resource precision and factual accuracy."
@@ -1184,18 +1184,18 @@
                 "Provides contrast against surrounding redevelopment"
               ],
               "options": [
-                "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
-                "Because you must reach 300 words on Academic Task 1",
-                "Unchanged features should always be ignored so the report stays brief"
+                "Unchanged landmarks are required strictly to reach 300 words",
+                "Unchanged features should be omitted to keep reports brief",
+                "Unchanged landmarks act as spatial anchors and complete the comparison"
               ],
-              "answer": "Because unchanged features serve as spatial anchors and complete your comparison of what changed versus what remained intact",
+              "answer": "Unchanged landmarks act as spatial anchors and complete the comparison",
               "explanation": "Noting preserved landmarks ('remains intact') anchors spatial descriptions cleanly and strengthens Task Achievement."
             }
           ],
           "errorGenomeTags": [
-            "task1_vague_spatial_directions",
-            "task1_map_tense_mismatch",
-            "task1_omitted_preserved_landmark"
+            "eg_aspect_article_clause_monotony",
+            "eg_spatial_map_process_drift",
+            "eg_macro_overview_prompt_omission"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1354,8 +1354,8 @@
                 "'Yours sincerely,' is reserved for named recipients (e.g., Dear Ms. Khan,)"
               ],
               "options": [
-                "Yours sincerely,",
                 "Yours faithfully,",
+                "Yours sincerely,",
                 "Best wishes,"
               ],
               "answer": "Yours faithfully,",
@@ -1369,11 +1369,11 @@
                 "Maintain full uncontracted formal verbs throughout"
               ],
               "options": [
-                "Including a concrete candidate reference number and date",
-                "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
-                "Writing a dedicated paragraph for each of the three prompt bullets"
+                "Including an exact candidate reference number and formal examination date",
+                "Using contractions ('I can't attend') or casual openings ('Hi there')",
+                "Organizing a clear dedicated paragraph for each of the three prompt bullets"
               ],
-              "answer": "Using contractions such as 'I can't attend' or casual openings like 'Hi there'",
+              "answer": "Using contractions ('I can't attend') or casual openings ('Hi there')",
               "explanation": "Contractions and casual slang break formal register consistency, lowering Task Achievement and Lexical Resource."
             },
             {
@@ -1384,18 +1384,18 @@
                 "Every bullet needs concrete, balanced extension"
               ],
               "options": [
-                "There is no penalty because total length exceeded 150 words",
-                "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
-                "Only Grammatical Range is affected"
+                "There is zero rubric penalty provided total letter length clears 150 words",
+                "Only Grammatical Range & Accuracy is reduced while Task Achievement stays Band 8.0",
+                "Task Achievement caps near Band 6.0 because one bullet lacks extension"
               ],
-              "answer": "Task Achievement is capped around Band 6.0 because one mandatory bullet was not adequately extended",
+              "answer": "Task Achievement caps near Band 6.0 because one bullet lacks extension",
               "explanation": "Band 7.0+ Task Achievement requires clear, balanced development of all three bullet points."
             }
           ],
           "errorGenomeTags": [
-            "task1_gt_formal_contraction_slip",
-            "task1_gt_salutation_signoff_mismatch",
-            "task1_gt_underdeveloped_bullet"
+            "eg_mechanical_linker_reference",
+            "eg_memorized_cliche_register",
+            "eg_macro_overview_prompt_omission"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1555,9 +1555,9 @@
                 "Warm yet respectful professional distance"
               ],
               "options": [
-                "Dear Sir or Madam, ... Yours faithfully,",
                 "Dear Mr. Alvarez, ... Kind regards,",
-                "Hey Alvarez! ... Catch ya later,"
+                "Dear Sir or Madam, ... Yours faithfully,",
+                "Hey Alvarez! ... Catch you later,"
               ],
               "answer": "Dear Mr. Alvarez, ... Kind regards,",
               "explanation": "Addressing a named coordinator with 'Dear Mr. Alvarez,' and closing with 'Kind regards,' hits the exact semi-formal tone."
@@ -1570,11 +1570,11 @@
                 "Tone mismatch lowers both Task Achievement and Lexical Resource"
               ],
               "options": [
-                "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
-                "Because formal vocabulary is never allowed in IELTS Writing",
-                "Because the sentence is too short to meet the word count"
+                "Formal vocabulary and polite indirect requests are strictly banned across GT Writing",
+                "Stiff bureaucratic legalese clashes with a named host or friend register",
+                "Opening with legal phrasing leaves too few words to pass the 150-word floor"
               ],
-              "answer": "Because examiners penalize overly stiff bureaucratic register when the recipient is a friend or named host",
+              "answer": "Stiff bureaucratic legalese clashes with a named host or friend register",
               "explanation": "GT Task 1 explicitly assesses appropriate register calibration to the specified reader."
             },
             {
@@ -1585,18 +1585,18 @@
                 "Formal letters require contraction-free diplomatic language and formal sign-off"
               ],
               "options": [
-                "Personal letters do not need to answer all three bullet points",
-                "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
-                "Personal letters require only 80 words instead of 150"
+                "Personal letters to friends skip the third prompt bullet whenever total length passes 150 words",
+                "Personal letters require only an 80-word note rather than the standard 150-word minimum",
+                "Personal letters use first-name tone and natural contractions while covering all 3 bullets"
               ],
-              "answer": "Personal letters welcome first-name greetings, natural conversational idiom, and warm contractions while still covering all three bullets fully",
+              "answer": "Personal letters use first-name tone and natural contractions while covering all 3 bullets",
               "explanation": "Every GT Task 1 letter requires 150+ words and full 3-bullet coverage, while tone adapts authentically to the recipient."
             }
           ],
           "errorGenomeTags": [
-            "task1_gt_register_mismatch",
-            "task1_gt_stiff_legalese_trap",
-            "task1_gt_indirect_question_polish"
+            "eg_memorized_cliche_register",
+            "eg_mechanical_linker_reference",
+            "eg_macro_overview_prompt_omission"
           ],
           "spacedIntervalsDays": [
             1,

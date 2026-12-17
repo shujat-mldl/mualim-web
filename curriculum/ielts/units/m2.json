@@ -113,7 +113,7 @@
           ],
           "microCheck": {
             "prompt": "A passage states: 'Researchers tested acoustic mapping across three estuaries to locate buried seagrass roots.' The prompt asks: 'Acoustic mapping proved more affordable than satellite imaging.' Choose the Band 8.0 decision:",
-            "awkwardBand6Sentence": "Mark FALSE because satellite imaging is clearly cheaper than underwater sonar surveys in modern marine research.",
+            "awkwardBand6Sentence": "Mark FALSE right away because satellite imaging is obviously much cheaper than underwater sonar surveys in modern marine research, even if the passage itself never directly mentions any cost comparison.",
             "naturalBand8Sentence": "Mark NOT GIVEN because the passage confirms researchers used acoustic mapping, yet never compares its financial cost against satellite imaging.",
             "why": "Outside background assumptions cannot create a FALSE verdict. Without a verbatim statement comparing affordability between acoustic mapping and satellite imaging, the text is silent—making NOT GIVEN the only evidence-grounded answer."
           }
@@ -280,11 +280,11 @@
                 "NOT GIVEN means the passage neither confirms nor contradicts the specific claim or comparison"
               ],
               "options": [
-                "FALSE means the statement sounds unlikely in real life; NOT GIVEN means you ran out of time to locate it",
-                "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
-                "FALSE is only used for dates and numbers; NOT GIVEN is used for all opinion statements"
+                "FALSE requires an explicit textual contradiction; NOT GIVEN means no evidence confirms or refutes it",
+                "FALSE means the claim sounds unlikely; NOT GIVEN means time expired",
+                "FALSE applies only to mismatched dates; NOT GIVEN covers author opinions"
               ],
-              "answer": "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+              "answer": "FALSE requires an explicit textual contradiction; NOT GIVEN means no evidence confirms or refutes it",
               "explanation": "Never confuse outside knowledge with textual contradiction. FALSE always pairs with a verbatim opposing quote; NOT GIVEN has zero confirming or opposing proof span."
             },
             {
@@ -295,11 +295,11 @@
                 "'salt-tolerant shoots' counts as 2 words and obeys the limit"
               ],
               "options": [
-                "3 words — exceeds the limit and scores 0 marks",
-                "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
-                "1 word — all two-word noun phrases count as a single lexical unit"
+                "3 words — hyphenated adjectives split into two words",
+                "2 words — hyphenated 'salt-tolerant' counts as 1 word",
+                "1 word — short noun pairs count as one unit"
               ],
-              "answer": "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+              "answer": "2 words — hyphenated 'salt-tolerant' counts as 1 word",
               "explanation": "Official IELTS marking counts every hyphenated compound as one word. Adding an article ('the salt-tolerant shoots') pushes the count to 3 words and triggers an automatic 0."
             },
             {
@@ -310,18 +310,18 @@
                 "0 extra transfer minutes after the 60-minute clock"
               ],
               "options": [
-                "30/40 (75%) with 0 extra transfer minutes",
                 "24/40 (60%) with 10 extra transfer minutes",
-                "34/40 (85%) with 5 extra transfer minutes"
+                "34/40 (85%) with 5 extra transfer minutes",
+                "30/40 (75%) with 0 extra transfer minutes"
               ],
               "answer": "30/40 (75%) with 0 extra transfer minutes",
               "explanation": "Academic Reading Band 7.0 aligns with approximately 30/40 (75% raw accuracy), whereas General Training requires roughly 34/40 (85%), and neither track provides extra answer-transfer minutes."
             }
           ],
           "errorGenomeTags": [
-            "tfng_false_vs_not_given",
-            "short_answer_word_limit",
-            "reading_proof_span_grounding"
+            "eg_absence_vs_contradiction",
+            "eg_word_cap_orthography",
+            "eg_pacing_weight_misallocation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -537,10 +537,10 @@
               "archetype": "multiple_choice_single",
               "prompt": "According to Paragraph E, what long-term risk do executives overlook when they automate routine entry-level tasks?",
               "options": [
-                "A — Senior specialists will refuse to collaborate with junior colleagues on strategic planning.",
+                "A — Senior specialists will refuse to collaborate with junior colleagues on long-term strategic planning or internal mentorship.",
                 "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later.",
-                "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years.",
-                "D — Entry-level staff will abandon simulation drills because automated coding eliminates all errors."
+                "C — Software subscription fees will automatically exceed total corporate payroll budgets within two years of initial deployment.",
+                "D — Entry-level staff will abandon structured simulation drills because automated coding tools eliminate all production software errors."
               ],
               "acceptedAnswers": [
                 "B — Removing foundational tasks weakens the hands-on experience juniors need to build judgment capable of spotting machine errors later."
@@ -554,10 +554,10 @@
               "archetype": "multiple_choice_single",
               "prompt": "What is the writer's main explanation in Paragraph F for the slow initial rise in national productivity statistics after heavy AI investment?",
               "options": [
-                "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like electricity.",
-                "B — Official national statistics refuse to record software-generated output from private companies.",
+                "A — Modern AI tools are fundamentally less capable than earlier industrial inventions like steam power and grid electricity.",
+                "B — Official national statistics bureaus refuse to record software-generated output produced inside private service companies.",
                 "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff.",
-                "D — Corporate spending has been too small to produce measurable efficiency improvements."
+                "D — Corporate capital spending on new software platforms has remained too small to produce measurable efficiency gains."
               ],
               "acceptedAnswers": [
                 "C — Broad economic gains only materialize once organizations redesign workflows, align incentives, and train staff."
@@ -581,11 +581,11 @@
                 "The writer counters it with a concessive pivot ('yet', 'however', 'misreads')"
               ],
               "options": [
-                "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
-                "Because every Yes/No/Not Given question has NO as the default answer",
-                "Because paraphrased claims are automatically marked NO"
+                "The claim belongs to an outside group later refuted by the writer",
+                "Every Yes/No/Not Given question uses NO as the statistical default whenever names appear",
+                "Any paraphrased claim that changes original sentence wording is automatically marked NO"
               ],
-              "answer": "Because the claim was attributed to an outside group and subsequently refuted by the writer's own pivot sentence",
+              "answer": "The claim belongs to an outside group later refuted by the writer",
               "explanation": "Y/N/NG tracks the writer's own view; always check attribution verbs and concessive turns before deciding."
             },
             {
@@ -596,11 +596,11 @@
                 "Compare against options A–D and eliminate extreme qualifiers or lexical echoes"
               ],
               "options": [
-                "Pick whichever option contains the highest number of repeated words from the passage",
-                "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
-                "Always select the longest option without checking the passage"
+                "Pick whichever printed option repeats the highest number of surface nouns from the paragraph",
+                "Read the stem, verify the proof span first, then eliminate distractors by logic",
+                "Select the longest option with the most qualifying clauses without re-checking the passage text"
               ],
-              "answer": "Read the stem, locate the proof span to form a brief mental answer first, then eliminate distractors by logic and scope",
+              "answer": "Read the stem, verify the proof span first, then eliminate distractors by logic",
               "explanation": "Forming your own text-grounded mental answer before evaluating A–D immunizes you against lexical-echo distractors."
             },
             {
@@ -611,18 +611,18 @@
                 "Y/N/NG verifies alignment with the writer's opinions, claims, or attitude"
               ],
               "options": [
-                "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
-                "Y/N/NG never uses NOT GIVEN as an answer",
-                "Y/N/NG appears only in General Training Section 1"
+                "Y/N/NG omits NOT GIVEN completely and forces a binary choice",
+                "Y/N/NG appears exclusively inside General Training Section 1 notices",
+                "Y/N/NG tests the writer's views; T/F/NG tests factual statements"
               ],
-              "answer": "Y/N/NG tests the writer's views and claims, whereas T/F/NG tests objective factual statements",
+              "answer": "Y/N/NG tests the writer's views; T/F/NG tests factual statements",
               "explanation": "Y/N/NG evaluates whether a statement agrees with, contradicts, or is absent from the writer's stated opinions and claims."
             }
           ],
           "errorGenomeTags": [
-            "ynng_attribution_confusion",
-            "mcq_lexical_echo_distractor",
-            "concessive_pivot_tracking"
+            "eg_absence_vs_contradiction",
+            "eg_pre_correction_pivot_bait",
+            "eg_qualifier_scope_overreach"
           ],
           "spacedIntervalsDays": [
             1,
@@ -733,7 +733,7 @@
           ],
           "microCheck": {
             "prompt": "A paragraph spends four sentences explaining why converting deep glass office towers into apartments fails daylight and plumbing standards, and briefly mentions in one clause that construction cranes block nearby bus lanes. Which heading fits?",
-            "awkwardBand6Sentence": "Heading ii — Traffic disruption caused by urban construction equipment.",
+            "awkwardBand6Sentence": "Heading ii — Heavy daytime traffic disruption caused across central city avenues by noisy urban construction equipment and delivery trucks.",
             "naturalBand8Sentence": "Heading iv — Physical design barriers that complicate residential conversion of commercial towers.",
             "why": "The crane comment is a single-sentence minor detail; the governing claim of the entire paragraph is the architectural barrier to converting commercial offices into housing."
           }
@@ -901,11 +901,11 @@
                 "Synthesize the governing argument rather than the opening setup"
               ],
               "options": [
-                "Always exclusively in the first five words of sentence 1",
-                "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
-                "Inside the smallest numerical example mentioned once"
+                "After the contrast pivot, reflecting the paragraph’s governing claim",
+                "Strictly inside the opening words of sentence one",
+                "Inside the smallest numerical example near the end"
               ],
-              "answer": "After the mid-paragraph contrast pivot, reflecting the paragraph's governing claim as a whole",
+              "answer": "After the contrast pivot, reflecting the paragraph’s governing claim",
               "explanation": "Examiners routinely plant setup sentences at the start of a paragraph before pivoting to the paragraph's real claim; always weigh the full arc after the pivot."
             },
             {
@@ -916,11 +916,11 @@
                 "Paragraph Information lookups then jump directly to likely paragraphs without re-reading the entire passage"
               ],
               "options": [
-                "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
-                "Matching Paragraph Information is worth zero marks unless Headings are solved first",
-                "Paragraph Information answers always follow alphabetical order A through F"
+                "Matching Paragraph Information scores zero marks unless Matching Headings is completed first",
+                "Headings build a full paragraph map that speeds up Paragraph Info lookups",
+                "Matching Paragraph Information answers always align alphabetically from Paragraph A through Paragraph F"
               ],
-              "answer": "Solving Headings first builds a full mental map of every paragraph, making out-of-order Paragraph Info lookups dramatically faster",
+              "answer": "Headings build a full paragraph map that speeds up Paragraph Info lookups",
               "explanation": "Because Paragraph Information questions are scrambled out of passage order, mapping each paragraph during Headings eliminates redundant full-text scans."
             },
             {
@@ -931,18 +931,18 @@
                 "It fails to summarize the paragraph's overall purpose"
               ],
               "options": [
-                "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
-                "A heading that contains fewer than six words",
-                "A heading written using Roman numerals instead of Arabic digits"
+                "A concise heading written in under six words",
+                "A heading labeled with Roman instead of Arabic digits",
+                "A distractor echoes one minor detail rather than the paragraph’s purpose"
               ],
-              "answer": "A distractor heading mirrors keywords from one minor example sentence without representing the whole paragraph's purpose",
+              "answer": "A distractor echoes one minor detail rather than the paragraph’s purpose",
               "explanation": "Verify that your chosen heading accounts for the majority of the paragraph's argument rather than a single illustration."
             }
           ],
           "errorGenomeTags": [
-            "headings_single_detail_trap",
-            "paragraph_info_abstract_nouns",
-            "mid_paragraph_contrast_pivot"
+            "eg_pre_correction_pivot_bait",
+            "eg_pacing_weight_misallocation",
+            "eg_macro_overview_prompt_omission"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1212,11 +1212,11 @@
                 "Stopping at a researcher's first mention misses second-half arguments"
               ],
               "options": [
-                "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
-                "Because Matching Features questions always appear in strict chronological order",
-                "Because each researcher can only ever be selected once"
+                "Researchers often reappear later with a second claim answering another item",
+                "Matching Features items always follow strict chronological passage order",
+                "Each named researcher can strictly be selected once only"
               ],
-              "answer": "Because the same researcher frequently reappears later in the passage with a second claim that answers a different question",
+              "answer": "Researchers often reappear later with a second claim answering another item",
               "explanation": "Mapping all appearances of each name up front prevents missing a crucial Paragraph E or F claim tied to a scholar introduced earlier."
             },
             {
@@ -1227,11 +1227,11 @@
                 "Exact factual/logical verification against the passage proof span"
               ],
               "options": [
-                "Word length symmetry and alphabetical order",
-                "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
-                "Choosing whichever ending shares the most repeated nouns with the stem"
+                "Matching option word-length symmetry and alphabetical ending letter sequence",
+                "Grammatical fit with the stem first, then proof-span verification",
+                "Selecting whichever printed ending shares the most repeated nouns with the stem"
               ],
-              "answer": "Grammatical fit with the sentence stem first, followed by exact logical verification against the passage proof span",
+              "answer": "Grammatical fit with the stem first, then proof-span verification",
               "explanation": "Grammar rapidly cuts the candidate pool, while verbatim proof-span verification blocks grammatically smooth but factually false distractors."
             },
             {
@@ -1242,18 +1242,18 @@
                 "The list of endings (A–F) is scrambled and contains extra distractors"
               ],
               "options": [
-                "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
-                "No — neither the stems nor the endings follow any passage order",
-                "Every single lettered ending is always used exactly once"
+                "No — neither the stems nor the lettered endings follow passage order",
+                "Every lettered ending in the box must be used exactly once",
+                "Yes — stems follow passage order while lettered endings are scrambled"
               ],
-              "answer": "Yes — the stems follow passage order, while the lettered endings are scrambled with extra distractors",
+              "answer": "Yes — stems follow passage order while lettered endings are scrambled",
               "explanation": "Tracking chronological stem progression lets you bracket each search cleanly between the previous and next proof spans."
             }
           ],
           "errorGenomeTags": [
-            "matching_features_multi_mention",
-            "sentence_endings_two_key_filter",
-            "attribution_ownership_check"
+            "eg_absence_vs_contradiction",
+            "eg_aspect_article_clause_monotony",
+            "eg_macro_overview_prompt_omission"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1370,7 +1370,7 @@
           ],
           "microCheck": {
             "prompt": "Summary sentence: 'Exposure to bright overhead lamps late at night delays the body's release of ___ (NO MORE THAN TWO WORDS).' Passage: 'Intense short-wavelength indoor lighting after dusk delays the pineal release of nocturnal melatonin.' Choose the Band 8.0 answer:",
-            "awkwardBand6Sentence": "of nocturnal melatonin (3 words — repeats 'of' and exceeds maxWords)",
+            "awkwardBand6Sentence": "of nocturnal melatonin (3 words — mistakenly repeats the boundary preposition \"of\" printed right before the summary blank and breaks maxWords)",
             "naturalBand8Sentence": "nocturnal melatonin (2 words — exact verbatim noun phrase fitting cleanly after 'of')",
             "why": "'of' is already printed before the blank, so lifting 'nocturnal melatonin' (or 'melatonin') preserves grammatical flow and strictly respects the TWO WORDS cap."
           }
@@ -1517,11 +1517,11 @@
                 "Word Box requires selecting a lettered contextual synonym/paraphrase from the supplied list"
               ],
               "options": [
-                "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
-                "Passage Words allows you to invent your own synonyms freely",
-                "Word Box always copies exact words verbatim from Paragraph A"
+                "Passage Words require exact verbatim text; Word Box matches contextual synonyms",
+                "Passage Words let you invent fresh synonyms within maxWords",
+                "Word Box options copy exact phrases verbatim from Paragraph A"
               ],
-              "answer": "Passage Words requires exact verbatim wording within maxWords, whereas Word Box usually matches a contextual synonym from the supplied bank",
+              "answer": "Passage Words require exact verbatim text; Word Box matches contextual synonyms",
               "explanation": "Never paraphrase in Passage-Word gaps, and never expect literal surface copies in Word-Box options—test synonym fit and grammar."
             },
             {
@@ -1532,11 +1532,11 @@
                 "Boundary articles/prepositions ('a', 'an', 'of', 'in') so you do not duplicate them"
               ],
               "options": [
-                "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
-                "Only the title of the passage",
-                "How many paragraphs follow the summary box"
+                "Only the passage title to predict general theme vocabulary",
+                "Required word class plus adjacent articles/prepositions to prevent boundary duplication",
+                "Total paragraph count remaining below the printed summary box"
               ],
-              "answer": "The required grammatical word class plus adjacent articles or prepositions so you avoid word-class mismatches and duplicate boundary words",
+              "answer": "Required word class plus adjacent articles/prepositions to prevent boundary duplication",
               "explanation": "Diagnosing the grammatical socket prevents both wrong-form answers and accidental maxWords violations from duplicated prepositions."
             },
             {
@@ -1547,18 +1547,18 @@
                 "Verify directional polarity (positive vs. negative meaning) against the proof span"
               ],
               "options": [
-                "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
-                "Pick the longest word in the box",
-                "Avoid any word starting with the same letter as the previous answer"
+                "Choose the longest academic noun in the box regardless of sentence syntax",
+                "Rule out any word starting with the same letter as the prior answer",
+                "Cut wrong word classes first, then check polarity against the proof span"
               ],
-              "answer": "Eliminate choices that fail the blank's grammatical word class first, then verify polarity against the proof span",
+              "answer": "Cut wrong word classes first, then check polarity against the proof span",
               "explanation": "Grammar plus semantic polarity eliminates distractors systematically in seconds."
             }
           ],
           "errorGenomeTags": [
-            "summary_boundary_word_duplication",
-            "word_box_synonym_polarity",
-            "grammatical_slot_prediction"
+            "eg_word_cap_orthography",
+            "eg_aspect_article_clause_monotony",
+            "eg_qualifier_scope_overreach"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1668,7 +1668,7 @@
           ],
           "microCheck": {
             "prompt": "Flowchart box (NO MORE THAN TWO WORDS): 'During braking, ___ route electrical energy back to the substation busbar.' Passage: 'When a train decelerates approaching a platform, trackside solid-state inverters route surplus direct current back into the substation busbar.' Choose the Band 8.0 answer:",
-            "awkwardBand6Sentence": "trackside solid-state inverters (3 words — exceeds the TWO WORDS cap)",
+            "awkwardBand6Sentence": "trackside solid-state inverters (3 words — mistakenly repeats \"trackside\" from the printed label before the gap and exceeds the TWO WORDS limit)",
             "naturalBand8Sentence": "solid-state inverters (2 words — 'solid-state' counts as 1 word, matching plural verb 'route')",
             "why": "Official IELTS word counting treats 'solid-state' as one hyphenated word, so 'solid-state inverters' is exactly 2 words and agrees cleanly with the plural verb 'route'."
           }
@@ -1806,11 +1806,11 @@
                 "Directional verbs prevent swapping input and output components"
               ],
               "options": [
-                "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
-                "They tell you which paragraph is longest",
-                "They allow you to paraphrase component names freely"
+                "They reveal which single paragraph in the passage contains the longest explanation",
+                "They separate opposite phases (charging vs. discharging) to prevent swapped parts",
+                "They signal that you may paraphrase technical component names freely within limits"
               ],
-              "answer": "They distinguish opposite process phases (such as charging vs. discharging) so you never swap input and output components",
+              "answer": "They separate opposite phases (charging vs. discharging) to prevent swapped parts",
               "explanation": "Reversible engineering systems reuse pipes or turbines in opposing directions; verifying flow direction locks the exact stage component."
             },
             {
@@ -1822,17 +1822,17 @@
               ],
               "options": [
                 "trackside solid-state inverters",
-                "solid-state inverters",
-                "solid state inverter"
+                "solid state inverter",
+                "solid-state inverters"
               ],
               "answer": "solid-state inverters",
               "explanation": "Dropping the already-printed word 'trackside' keeps the count strictly at 2 words and preserves the required plural noun 'inverters'."
             }
           ],
           "errorGenomeTags": [
-            "diagram_direction_swap",
-            "hyphenated_word_count_rule",
-            "plural_agreement_diagram_note"
+            "eg_word_cap_orthography",
+            "eg_spatial_map_process_drift",
+            "eg_aspect_article_clause_monotony"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1984,11 +1984,11 @@
               "archetype": "multiple_choice_multi",
               "prompt": "Choose TWO letters, A–E: Which TWO real-world vulnerabilities of cryptographic provenance manifests are identified in Paragraph B?",
               "options": [
-                "A — Camera manufacturers have refused to support open cryptographic standards inside new studio hardware.",
+                "A — Major camera manufacturers have universally refused to support open cryptographic standards inside new professional studio hardware.",
                 "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.",
-                "C — Cryptographic manifests cannot record minor edits such as color adjustments inside closed newsroom workflows.",
+                "C — Cryptographic manifests cannot record routine newsroom edits such as color adjustments or cropping inside closed editorial workflows.",
                 "D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata.",
-                "E — Maintaining external lookup registries has been declared illegal under international consumer privacy statutes."
+                "E — Maintaining external perceptual lookup registries has been declared illegal under international consumer data privacy statutes."
               ],
               "acceptedAnswers": [
                 "B — Ordinary image re-encoding on mainstream social and messaging platforms often strips out embedded provenance headers.|D — Taking a simple screenshot creates a fresh copy that lacks the original cryptographic metadata."
@@ -2003,10 +2003,10 @@
               "prompt": "Choose TWO letters, A–E: Which TWO behavioral patterns emerged from the four-thousand-shopper field experiment described in Paragraph E?",
               "options": [
                 "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.",
-                "B — Participants stopped purchasing products entirely from platforms that displayed any verification icon.",
+                "B — Participants stopped purchasing everyday consumer products entirely from digital platforms that displayed any verification icon or badge.",
                 "C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts.",
-                "D — Older shoppers understood cryptographic lookup registries significantly faster than younger participants.",
-                "E — News publishers voluntarily removed all thumbnail images after receiving negative reader feedback."
+                "D — Older shoppers navigated external cryptographic lookup registries significantly faster and more accurately than younger study participants.",
+                "E — News publishers voluntarily removed all promotional thumbnail images from their homepages after receiving critical reader survey feedback."
               ],
               "acceptedAnswers": [
                 "A — Shoppers assumed that unlabelled posts sitting beside verified badges had already passed authenticity screening.|C — Overusing alarming warning banners on mildly edited thumbnails caused viewers to tune out serious manipulation alerts."
@@ -2094,11 +2094,11 @@
                 "Second clause invents an unstated consequence, exaggerates scope, or reverses causality"
               ],
               "options": [
-                "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
-                "An option written in fewer than six words",
-                "An option that uses a synonym instead of copying the exact passage word"
+                "An option whose opening fits the text while its tail adds an unsupported claim",
+                "A brief distractor option written in fewer than six total words without punctuation",
+                "Any option that expresses a passage fact using a natural synonym instead of verbatim wording"
               ],
-              "answer": "An option whose opening phrase accurately reflects the text while its second half adds an unstated consequence or extreme qualifier",
+              "answer": "An option whose opening fits the text while its tail adds an unsupported claim",
               "explanation": "Always verify BOTH halves of every option before selecting it—one corrupted tail disqualifies the whole choice."
             },
             {
@@ -2109,11 +2109,11 @@
                 "Extreme qualifiers in the prompt often create a direct FALSE contradiction against a hedged passage sentence"
               ],
               "options": [
-                "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
-                "Because every sentence containing 'every' is automatically NOT GIVEN",
-                "Because extreme words never appear in IELTS questions"
+                "Every statement containing extreme quantifiers like \"every\" is automatically graded as NOT GIVEN",
+                "Academic texts hedge claims, so absolute prompt words often contradict proof spans (FALSE)",
+                "Official IELTS examiners never place extreme qualifiers inside genuine Reading prompt items"
               ],
-              "answer": "Because academic passages typically qualify claims, so absolute prompt words frequently contradict a hedged proof span and yield FALSE",
+              "answer": "Academic texts hedge claims, so absolute prompt words often contradict proof spans (FALSE)",
               "explanation": "Compare the prompt's certainty level directly against the passage's hedging level before locking TRUE or FALSE."
             },
             {
@@ -2124,18 +2124,18 @@
                 "Checking all five A–E options inside the prompt's exact scope prevents missing the stronger verbatim match in D or E"
               ],
               "options": [
-                "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
-                "Options D and E are always the two correct answers",
-                "Multi-select questions allow selecting three letters if unsure"
+                "Options D and E are statistically designed to be the two winning answers in multi-select sets",
+                "Multi-select questions permit shading three letters on the sheet whenever two choices feel uncertain",
+                "You risk picking a half-true A/B trap and missing a verified match in D/E"
               ],
-              "answer": "You can get tricked by an out-of-scope or half-true distractor in A/B and miss a cleaner, scope-verified match in D or E",
+              "answer": "You risk picking a half-true A/B trap and missing a verified match in D/E",
               "explanation": "Auditing all five choices against the prompt's exact scope takes only 20 extra seconds and safeguards both marks."
             }
           ],
           "errorGenomeTags": [
-            "multi_select_half_true_tail",
-            "extreme_qualifier_contradiction",
-            "prompt_scope_bracket_slip"
+            "eg_qualifier_scope_overreach",
+            "eg_absence_vs_contradiction",
+            "eg_pre_correction_pivot_bait"
           ],
           "spacedIntervalsDays": [
             1,
@@ -2397,11 +2397,11 @@
                 "Every careless miss in Section 1 puts unsustainable pressure on the harder Section 3 passage"
               ],
               "options": [
-                "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
-                "Because Section 1 questions are worth double points compared with Section 3",
-                "Because GT Reading only grades Section 1"
+                "GT Band 7.0 needs ~34–35/40, so Section 1 precision cushions harder Section 3 items",
+                "Section 1 everyday notice questions carry double credit compared with Section 3 workplace passages",
+                "General Training Reading grades Section 1 separately before deciding whether to score Section 3"
               ],
-              "answer": "Because GT Band 7.0 demands ~34–35/40, so banking near-100% on Section 1 provides essential cushion for harder Section 3 items",
+              "answer": "GT Band 7.0 needs ~34–35/40, so Section 1 precision cushions harder Section 3 items",
               "explanation": "Section 1 carries equal 1-mark items with transparent text, making it the highest-certainty foundation for clearing GT's 34/40 bar."
             },
             {
@@ -2412,11 +2412,11 @@
                 "Jump directly to the relevant notice for each question instead of reading all five linearly"
               ],
               "options": [
-                "Read all five notices slowly word-for-word twice before looking at Question 1",
-                "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
-                "Guess the notice letter by length of the prompt"
+                "Read all five notices slowly word-for-word twice from start to finish before viewing Question 1",
+                "Index the five bold notice titles in 10 seconds, then audit fine-print exceptions per item",
+                "Predict each matching notice letter from prompt word length before scanning the printed headings"
               ],
-              "answer": "Index the five bold notice titles in 10 seconds first, then jump directly to the relevant notice for each question and audit fine-print exceptions",
+              "answer": "Index the five bold notice titles in 10 seconds, then audit fine-print exceptions per item",
               "explanation": "Title indexing turns a 5-text page into an instant lookup directory and protects your 15-minute Section 1 target."
             },
             {
@@ -2427,18 +2427,18 @@
                 "Statements that copy a general policy while contradicting its restriction"
               ],
               "options": [
-                "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
-                "Notices that contain bullet points instead of paragraphs",
-                "Using British instead of American spelling in the notice title"
+                "Everyday public notices formatted with short bulleted lists instead of continuous prose paragraphs",
+                "Workplace advertisements using British spelling conventions rather than American spelling inside notice headings",
+                "A general permission claim that breaks a fine-print time, fee, or exception clause"
               ],
-              "answer": "A prompt that states a general permission while violating a fine-print time window, fee condition, or exception clause",
+              "answer": "A general permission claim that breaks a fine-print time, fee, or exception clause",
               "explanation": "Always read right through to 'however', 'provided that', 'except', and time-window boundaries before deciding."
             }
           ],
           "errorGenomeTags": [
-            "gt_section1_exception_clause",
-            "gt_multi_notice_indexing",
-            "gt_short_answer_word_cap"
+            "eg_pacing_weight_misallocation",
+            "eg_macro_overview_prompt_omission",
+            "eg_qualifier_scope_overreach"
           ],
           "spacedIntervalsDays": [
             1,
@@ -2556,7 +2556,7 @@
           ],
           "microCheck": {
             "prompt": "Handbook Section B states: 'Field technicians must upload an itemized tax receipt to the Expense Portal within fifteen calendar days; credit-card summary slips are not accepted.' Flowchart blank (NO MORE THAN TWO WORDS): 'Submit an itemized ___ via the Expense Portal within 15 days.' Choose the Band 8.0 answer:",
-            "awkwardBand6Sentence": "tax bill (paraphrased instead of copying verbatim handbook terminology)",
+            "awkwardBand6Sentence": "itemized tax bill (paraphrases the handbook phrase instead of copying the exact verbatim noun phrase from the policy text)",
             "naturalBand8Sentence": "tax receipt (2 words — exact verbatim wording fitting directly after 'itemized')",
             "why": "Official IELTS completion items require exact words from the policy text ('tax receipt'), never loose synonyms like 'tax bill'."
           }
@@ -2692,11 +2692,11 @@
                 "Document Proof, Approving Authority, and Deadlines/Clawback Caps"
               ],
               "options": [
-                "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+                "Eligibility, Required Proof, Approving Authority, and Deadlines/Caps",
                 "Author biography, literary metaphors, and emotional tone",
-                "Counting how many sentences appear in each section"
+                "Total sentence counts inside each handbook section"
               ],
-              "answer": "Eligibility, Required Document Proof, Approving Authority, and Deadlines or Financial Caps",
+              "answer": "Eligibility, Required Proof, Approving Authority, and Deadlines/Caps",
               "explanation": "Every workplace policy clause is built around who qualifies, what document is required, who approves it, and what deadline or cap applies."
             },
             {
@@ -2707,11 +2707,11 @@
                 "Loose paraphrases fail automated and examiner exact-word marking keys"
               ],
               "options": [
-                "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
-                "Because 'approved' is never allowed in English grammar",
-                "Because GT Section 2 only accepts numbers as answers"
+                "Past-participle adjectives are barred from IELTS sheets",
+                "Completion tasks require exact verbatim passage wording within maxWords",
+                "GT Section 2 flowcharts accept only numeric dates"
               ],
-              "answer": "Because completion and short-answer questions require exact verbatim words from the text obeying maxWords rather than paraphrased substitutes",
+              "answer": "Completion tasks require exact verbatim passage wording within maxWords",
               "explanation": "Save paraphrasing for Writing; on Reading completion and short-answer blanks, copy the handbook's exact words verbatim within the word cap."
             },
             {
@@ -2722,18 +2722,18 @@
                 "Tracing chronological order prevents role mix-ups"
               ],
               "options": [
-                "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
-                "Reading the section title before answering",
-                "Checking whether a rule applies to contractors vs. permanent staff"
+                "Skimming the printed section heading before locating the employee reimbursement clause",
+                "Checking whether a handbook benefit distinguishes contractors from permanent salaried staff",
+                "Swapping the initial pre-approver with the downstream payroll or archive office"
               ],
-              "answer": "Confusing the person who grants initial pre-approval with the downstream office that processes payment or archives records",
+              "answer": "Swapping the initial pre-approver with the downstream payroll or archive office",
               "explanation": "Track each stage of the HR workflow in sequence so initial approvers and final payment offices stay cleanly separated."
             }
           ],
           "errorGenomeTags": [
-            "gt_section2_approver_role_swap",
-            "gt_policy_verbatim_extraction",
-            "gt_eligibility_and_clawback_clause"
+            "eg_macro_overview_prompt_omission",
+            "eg_word_cap_orthography",
+            "eg_absence_vs_contradiction"
           ],
           "spacedIntervalsDays": [
             1,

@@ -79,6 +79,7 @@ export async function gradeIeltsWritingSubmission(
   const systemPrompt = [
     'You are an official Senior IELTS Writing Examiner grading strictly on the official 9-Band rubric (0.5 increments from 4.0 to 9.0).',
     `Grade on exactly four criteria: ${firstCriterionKey} (${firstCriterionKey === 'TA' ? 'Task Achievement' : 'Task Response'}), CC (Coherence and Cohesion), LR (Lexical Resource), and GRA (Grammatical Range and Accuracy).`,
+    'Penalize paired correlative double conjunctions (such as "although ... but" or "because ... therefore"), verb-preposition valency errors ("discuss about", "emphasize on", "comprise of", "cope up with"), stative progressives, durational "since + span" slips, and missing singular countable articles under GRA and LR.',
     'Never mention any non-IELTS proficiency scales, grade levels, or school boards. Use only IELTS Band descriptors.',
     'Return ONLY valid JSON matching this exact shape:',
     '{"firstBand": number, "ccBand": number, "lrBand": number, "graBand": number, "firstNote": string, "ccNote": string, "lrNote": string, "graNote": string, "strengths": string[], "upgradeActions": string[]}',
@@ -100,6 +101,7 @@ export async function gradeIeltsWritingSubmission(
       hasClearOverview: scan.hasClearOverview,
       detectedMechanicalLinkers: scan.detectedMechanicalLinkers,
       toneWarning: scan.toneWarning,
+      contrastiveSlips: scan.contrastiveSlips,
     },
     candidateDraft: input.draftText.slice(0, 6500),
   });

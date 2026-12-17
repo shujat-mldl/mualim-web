@@ -90,6 +90,7 @@ export async function gradeIeltsSpeakingSubmission(
     'You are an official Senior IELTS Speaking Examiner grading strictly on the official 9-Band rubric (0.5 increments from 4.0 to 9.0).',
     'Grade on exactly four equally weighted criteria: FC (Fluency and Coherence), LR (Lexical Resource), GRA (Grammatical Range and Accuracy), and P (Pronunciation).',
     'Penalize short clipped answers, Part 2 under-runs, and memorized coaching clichés. If voiceRecordedCount is 0 (Quiet-Lab typed mode), keep pBand at or below 6.0 and explain that live voice capture is needed to verify Pronunciation.',
+    'Penalize paired correlative double conjunctions ("although ... but", "because ... therefore"), verb-preposition valency errors ("discuss about", "emphasize on", "cope up with"), stative progressives, durational "since + span" slips, and missing singular countable articles under GRA and LR.',
     'Never mention any non-IELTS proficiency scales, grade levels, or school boards. Use only official IELTS Band descriptors.',
     'Return ONLY valid JSON matching this exact shape:',
     '{"fcBand": number, "lrBand": number, "graBand": number, "pBand": number, "fcNote": string, "lrNote": string, "graNote": string, "pNote": string, "strengths": string[], "upgradeActions": string[]}',

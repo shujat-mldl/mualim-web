@@ -16,7 +16,10 @@
       "track": "both",
       "macroThemeId": "higher_education_equity",
       "targetBandRange": "6.0_to_7.5_plus",
-      "targetCriteria": ["RAW_ACCURACY", "TIME_PACING"],
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING"
+      ],
       "estimatedTotalMin": 15,
       "stageTimingPlan": {
         "overviewMin": 2,
@@ -43,7 +46,10 @@
           "examPaperLabel": "Full 4-Paper IELTS Architecture (Listening · Reading · Writing · Speaking)",
           "timeBudgetLabel": "2h 45m total · 60m Reading (0 extra transfer min) · 20m Task 1 / 40m Task 2",
           "scoreWeightLabel": "25% per paper · Overall rounded to nearest 0.5 (.25 -> .5, .75 -> next whole band)",
-          "targetCriteria": ["RAW_ACCURACY", "TIME_PACING"],
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING"
+          ],
           "band6CeilingTrap": "Spending 30+ minutes over-polishing Writing Task 1 (worth only 8.33% of your overall score) starves Writing Task 2 (worth 16.67% double weight), while leaving Reading answers in the booklet until the final five minutes triggers zero-transfer-time panic.",
           "band75TargetShift": "Lock a strict 20-minute Task 1 / 40-minute Task 2 budget, enter Reading answers directly as you verify each proof span, and target +0.5 lifts on your highest-leverage papers so a .25 or .75 average rounds upward to Band 7.5+.",
           "postU24ScopeNote": "IELTS Prep builds on top of the 24 core SpeakUp units rather than re-teaching foundational tenses or basic conversation. Use the spiral-repair links below whenever you want a crisp 10-minute warm-up on chart reading or study-routine discipline.",
@@ -110,12 +116,12 @@
               "skill": "reading",
               "prompt": "A candidate earns Listening 7.5, Reading 7.0, Writing 6.5, and Speaking 8.0. What is their official IELTS Overall Band score?",
               "options": [
-                "Band 7.0 (rounds down from 7.25)",
-                "Band 7.5 (7.25 rounds up to the nearest half band)",
-                "Band 7.25 (reported to two decimal places)",
-                "Band 8.0 (rounds up to the highest paper)"
+                "Band 7.5 (mean 7.25 rounds up to the nearest half band)",
+                "Band 7.0 (official IELTS rounds 7.25 down to whole bands)",
+                "Band 7.25 (reported directly to two decimal places)",
+                "Band 8.0 (rounds up to the highest paper band)"
               ],
-              "answer": "Band 7.5 (7.25 rounds up to the nearest half band)",
+              "answer": "Band 7.5 (mean 7.25 rounds up to the nearest half band)",
               "explanation": "The four-paper mean is (7.5 + 7.0 + 6.5 + 8.0) / 4 = 29.0 / 4 = 7.25. Under official IELTS rounding rules, .25 always rounds upward to .5, producing an Overall Band of 7.5.",
               "fallbackBridge": {
                 "coreUnitId": "u19",
@@ -128,10 +134,10 @@
               "skill": "writing",
               "prompt": "On the 60-minute Writing paper, a student scores Band 6.0 on Task 1 and Band 7.5 on Task 2. Applying official 1:2 weighting, what is their Writing paper band?",
               "options": [
-                "Band 6.5 (simple unweighted mean of 6.0 and 7.5)",
+                "Band 6.5 (calculated by taking the simple unweighted mean of both tasks)",
                 "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
-                "Band 7.5 (only Task 2 counts toward the Writing score)",
-                "Band 6.0 (the lower task caps the entire paper)"
+                "Band 7.5 (only the longer Task 2 essay determines the Writing band)",
+                "Band 6.0 (whichever writing task scores lower automatically caps the paper)"
               ],
               "answer": "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
               "explanation": "Task 2 carries double the weight of Task 1: (6.0 + 7.5 + 7.5) ÷ 3 = 21.0 ÷ 3 = Band 7.0. Protecting 40 full minutes for Task 2 directly maximizes your Writing band.",
@@ -146,12 +152,12 @@
               "skill": "reading",
               "prompt": "How much extra transfer time is granted after the 60-minute IELTS Reading clock expires to copy answers onto the answer sheet?",
               "options": [
-                "10 extra minutes, identical to paper-based Listening",
-                "5 extra minutes for checking spelling and word limits",
-                "0 extra minutes — all answers must be entered within the 60 minutes",
-                "15 extra minutes for General Training candidates only"
+                "10 extra transfer minutes, matching paper-based Listening rules",
+                "5 extra minutes reserved strictly for auditing spelling caps",
+                "0 extra minutes — every answer must be entered inside the 60 minutes",
+                "15 extra transfer minutes granted exclusively to General Training candidates"
               ],
-              "answer": "0 extra minutes — all answers must be entered within the 60 minutes",
+              "answer": "0 extra minutes — every answer must be entered inside the 60 minutes",
               "explanation": "Unlike paper-based Listening, IELTS Reading gives strictly 60 total minutes with zero extra transfer time. Always enter each answer immediately once you confirm its proof span.",
               "fallbackBridge": {
                 "coreUnitId": "u15",
@@ -164,12 +170,12 @@
               "skill": "listening",
               "prompt": "In IELTS Listening, the recording plays once and a prompt states 'ONE WORD ONLY'. Which statement about official marking is accurate?",
               "options": [
-                "You can replay each section once if a speaker self-corrects mid-sentence",
-                "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
-                "Hyphenated compounds count as 2 words and are automatically marked wrong",
-                "Minor spelling slips are ignored if the intended meaning is clear"
+                "Candidates may replay each recording section once whenever a speaker self-corrects mid-sentence",
+                "Hyphenated compounds always count as two separate words and automatically lose the mark",
+                "Minor phonetic spelling mistakes still earn full credit whenever the intended noun is clear",
+                "Hyphenated words like 'check-in' count as 1 word, and speakers often revise initial bait"
               ],
-              "answer": "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
+              "answer": "Hyphenated words like 'check-in' count as 1 word, and speakers often revise initial bait",
               "explanation": "IELTS Listening audio is strictly single-play, exact spelling is mandatory, speakers routinely plant an early distractor before self-correcting, and official IELTS rules count hyphenated words such as 'check-in' as one word.",
               "fallbackBridge": {
                 "coreUnitId": "u7",
@@ -182,12 +188,12 @@
               "skill": "speaking",
               "prompt": "How is the 11–14 minute IELTS Speaking interview graded across its four rubric criteria?",
               "options": [
-                "Pronunciation counts for 50% and requires adopting a specific foreign accent",
-                "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
-                "Only Part 2 long-turn monologue counts toward Band 7.0 and above",
-                "Speaking is scored solely on how fast you talk without pausing"
+                "FC, LR, GRA, and P each carry 25%, and memorized speeches trigger topic switches",
+                "Pronunciation carries 50% of the score and requires adopting a standardized British or American accent",
+                "Only the two-minute Part 2 Cue Card monologue determines whether you reach Band 7.0+",
+                "Examiners grade Speaking primarily on speaking speed and total words produced without brief pauses"
               ],
-              "answer": "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
+              "answer": "FC, LR, GRA, and P each carry 25%, and memorized speeches trigger topic switches",
               "explanation": "All four Speaking criteria (FC, LR, GRA, P) carry equal 25% weight. Examiners are trained to detect recited scripts and immediately pivot to spontaneous Part 3 pushback questions.",
               "fallbackBridge": {
                 "coreUnitId": "u16",
@@ -209,7 +215,11 @@
                 "6.75 rounds upward to the next whole band",
                 "Official score is Band 7.0"
               ],
-              "options": ["Band 6.5", "Band 7.0", "Band 6.75"],
+              "options": [
+                "Band 7.0",
+                "Band 6.5",
+                "Band 6.75"
+              ],
               "answer": "Band 7.0",
               "explanation": "Any four-paper mean ending in .75 rounds up to the next whole band (6.75 -> Band 7.0), whereas .625 rounds down to .5."
             },
@@ -221,7 +231,7 @@
                 "20 minutes Task 1 / 40 minutes Task 2"
               ],
               "options": [
-                "50% of Writing · 30m Task 1 / 30m Task 2",
+                "Half (50%) of Writing · 30m Task 1 / 30m Task 2",
                 "Two-thirds (2/3) of Writing · 20m Task 1 / 40m Task 2",
                 "One-third (1/3) of Writing · 40m Task 1 / 20m Task 2"
               ],
@@ -236,20 +246,25 @@
                 "Enter Reading answers live during the 60 minutes"
               ],
               "options": [
-                "0 extra minutes (enter answers live)",
-                "10 extra minutes at the end",
-                "5 extra minutes for Section 3 only"
+                "10 extra transfer minutes after the clock",
+                "5 extra minutes for Section 3 only",
+                "0 extra minutes (enter answers live)"
               ],
               "answer": "0 extra minutes (enter answers live)",
               "explanation": "Reading provides strictly 60 minutes total with zero extra transfer period."
             }
           ],
           "errorGenomeTags": [
-            "band_rounding_math",
-            "task2_double_weight",
-            "reading_zero_transfer_clock"
+            "eg_pacing_weight_misallocation",
+            "eg_macro_overview_prompt_omission",
+            "eg_word_cap_orthography"
           ],
-          "spacedIntervalsDays": [1, 3, 7, 14]
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
         }
       }
     },
@@ -262,7 +277,12 @@
       "track": "both",
       "macroThemeId": "ai_automation_future_work",
       "targetBandRange": "6.0_to_7.5_plus",
-      "targetCriteria": ["TR", "CC", "LR", "GRA"],
+      "targetCriteria": [
+        "TR",
+        "CC",
+        "LR",
+        "GRA"
+      ],
       "estimatedTotalMin": 16,
       "stageTimingPlan": {
         "overviewMin": 2,
@@ -289,7 +309,12 @@
           "examPaperLabel": "Productive Band Rubric Architecture (Writing TR/TA · CC · LR · GRA & Speaking FC · LR · GRA · P)",
           "timeBudgetLabel": "16m diagnostic decoding · Applies directly to every Writing & Speaking evaluation",
           "scoreWeightLabel": "Each of the 4 criteria carries 25% of a paper's band · One Band 6.0 criterion drags the paper down",
-          "targetCriteria": ["TR", "CC", "LR", "GRA"],
+          "targetCriteria": [
+            "TR",
+            "CC",
+            "LR",
+            "GRA"
+          ],
           "band6CeilingTrap": "Candidates often assume longer words and memorized templates guarantee Band 7.5+, yet official examiners apply negative ceiling descriptors: forced thesaurus swaps, mechanical front-loaded linkers ('Firstly', 'Moreover', 'In a nutshell'), underdeveloped arguments, or error-ridden complex clauses lock a criterion strictly at Band 6.0.",
           "band75TargetShift": "Replace artificial vocabulary stuffing and robotic signposts with precise natural collocations, fully developed cause-and-effect paragraphs with concrete mechanisms, smooth lexical referencing, and predominantly error-free complex sentences.",
           "postU24ScopeNote": "This lesson builds on the core paraphrasing and register work from SpeakUp Units 1–24 and exposes the exact negative examiner gates that separate a comfortable Band 6.0 from a consistent Band 7.5+.",
@@ -364,10 +389,10 @@
               "skill": "writing",
               "prompt": "An essay uses 'Firstly', 'Secondly', 'Moreover', 'Furthermore', and 'Last but not least' at the start of nearly every sentence. Which official criterion ceiling does this habit most directly trigger?",
               "options": [
+                "Task Response (TR) — insufficient net essay length falling under the 250-word floor",
                 "Coherence and Cohesion (CC) — mechanical or overused cohesive devices",
-                "Task Response (TR) — insufficient word count under 250 words",
-                "Pronunciation (P) — flat sentence intonation",
-                "Raw Accuracy — exceeding a three-word completion cap"
+                "Pronunciation (P) — syllable-timed monotone rhythm across multi-clause spoken sentences",
+                "Raw Accuracy — exceeding a printed three-word ceiling on Reading completion gaps"
               ],
               "answer": "Coherence and Cohesion (CC) — mechanical or overused cohesive devices",
               "explanation": "The official CC Band 6.0 descriptor specifically flags cohesive devices used 'faultily or mechanically'. Natural referencing ('this shift', 'such policies') replaces robotic front-loaded signposts.",
@@ -382,12 +407,12 @@
               "skill": "writing",
               "prompt": "A candidate replaces 'serious job losses' with 'cataclysmic employment annihilation' and writes 'do a research on automation'. Why does this cap Lexical Resource at Band 6.0?",
               "options": [
-                "Examiners penalize essays that discuss employment statistics",
-                "Unnatural collocations and forced register mismatches outweigh rare vocabulary words",
-                "Academic Writing forbids all adjectives before plural nouns",
-                "Lexical Resource only measures spelling of single-syllable words"
+                "Examiners penalize Task 2 essays that cite labor-market or employment statistics in body paragraphs",
+                "Academic Writing style guidelines strictly forbid placing evaluative adjectives before plural nouns",
+                "Unnatural collocations and forced register mismatches outweigh rare thesaurus words",
+                "Lexical Resource evaluates only exact orthography on single-syllable function words"
               ],
-              "answer": "Unnatural collocations and forced register mismatches outweigh rare vocabulary words",
+              "answer": "Unnatural collocations and forced register mismatches outweigh rare thesaurus words",
               "explanation": "Band 7.0+ LR requires awareness of style and collocation ('conduct research', 'widespread job displacement'). Forced thesaurus substitutions and broken verb-noun pairs ('do a research') signal Band 6.0 control.",
               "fallbackBridge": {
                 "coreUnitId": "u20",
@@ -400,12 +425,12 @@
               "skill": "writing",
               "prompt": "In a Discussion + Opinion Task 2 prompt, a writer writes two detailed paragraphs on View A, two brief sentences on View B, and forgets to state their own opinion until one vague closing clause. What caps Task Response?",
               "options": [
-                "Using complex sentences in the introduction",
-                "Uneven coverage of prompt parts and an unclear position across the essay",
-                "Writing 285 words instead of 400 words",
-                "Including a concrete workplace retraining example"
+                "Using concessive subordinate clauses inside the opening introduction",
+                "Submitting a developed 285-word essay instead of 400 words",
+                "Supporting a body paragraph with a concrete retraining example",
+                "Uneven coverage of both views and an unclear position across the essay"
               ],
-              "answer": "Uneven coverage of prompt parts and an unclear position across the essay",
+              "answer": "Uneven coverage of both views and an unclear position across the essay",
               "explanation": "Band 7.0+ Task Response requires addressing ALL parts of the prompt evenly and presenting a clear, consistent position from the thesis through the conclusion.",
               "fallbackBridge": {
                 "coreUnitId": "u18",
@@ -418,12 +443,12 @@
               "skill": "speaking",
               "prompt": "During Speaking Part 3, a candidate pauses repeatedly to search for an obscure dictionary word instead of paraphrasing naturally, causing hesitant speech. Which two criteria suffer simultaneously?",
               "options": [
-                "Task Achievement and Word-Limit Compliance",
-                "Fluency & Coherence (FC) due to language-related hesitation and Lexical Resource (LR) due to weak circumlocution",
-                "Only Pronunciation (P) because pauses erase vowel length",
-                "Neither criterion, because long pauses prove deep reflection"
+                "FC due to language-search hesitation and LR due to weak circumlocution",
+                "Task Achievement and Word-Limit Compliance across written summary completion paragraphs",
+                "Only Pronunciation (P) because brief thinking pauses erase stressed vowel duration",
+                "Neither Speaking criterion, because long silent searches signal thoughtful academic reflection"
               ],
-              "answer": "Fluency & Coherence (FC) due to language-related hesitation and Lexical Resource (LR) due to weak circumlocution",
+              "answer": "FC due to language-search hesitation and LR due to weak circumlocution",
               "explanation": "Band 7.5+ speakers pause occasionally for ideas (content hesitation) rather than hunting for English words (language-related hesitation) and use smooth paraphrasing whenever an exact term slips their mind.",
               "fallbackBridge": {
                 "coreUnitId": "u16",
@@ -436,12 +461,12 @@
               "skill": "reading",
               "prompt": "Why does reading an IELTS passage by hunting only for identical surface keywords rather than conceptual paraphrases keep candidates stuck near Band 6.0?",
               "options": [
-                "IELTS passages are never organized into paragraphs",
-                "Examiners systematically paraphrase key claims and plant exact surface keywords inside distractor sentences",
-                "Keywords are always removed from the question booklet",
-                "Reading questions never follow chronological text order"
+                "Academic IELTS reading passages are intentionally printed without paragraph labels or headings",
+                "Examiners paraphrase core claims and plant exact surface words in distractors",
+                "Key topic nouns are routinely deleted from printed IELTS reading question booklets",
+                "IELTS reading questions never follow chronological order inside any passage section"
               ],
-              "answer": "Examiners systematically paraphrase key claims and plant exact surface keywords inside distractor sentences",
+              "answer": "Examiners paraphrase core claims and plant exact surface words in distractors",
               "explanation": "IELTS Reading and Listening items test semantic equivalence, not visual word matching; surface-word mirrors frequently sit inside opposite-polarity distractors.",
               "fallbackBridge": {
                 "coreUnitId": "u17",
@@ -464,11 +489,11 @@
                 "Controlled complex structures rather than tangled error-heavy clauses"
               ],
               "options": [
-                "Writing 50-word multi-clause sentences even if every sentence contains verb or article errors",
-                "Combining clean simple sentences with controlled, predominantly error-free complex clauses and reserving editing time",
-                "Avoiding all subordinate clauses so zero errors occur"
+                "Blending clear simple sentences with error-free complex clauses and editing",
+                "Writing 50-word clauses even when verb errors occur",
+                "Avoiding all subordinate clauses so short lines stay error-free"
               ],
-              "answer": "Combining clean simple sentences with controlled, predominantly error-free complex clauses and reserving editing time",
+              "answer": "Blending clear simple sentences with error-free complex clauses and editing",
               "explanation": "Band 7.0+ GRA requires both variety of complex structures and frequent error-free sentences; neither error-heavy run-ons nor exclusively simple sentences reach Band 7.5."
             },
             {
@@ -479,11 +504,11 @@
                 "Unnatural combinations trigger Band 6.0 inaccuracy penalties"
               ],
               "options": [
-                "Examiners grade collocation precision and natural academic register, penalizing forced or mismatched synonyms",
-                "Examiners automatically reject any word longer than eight letters",
-                "Lexical Resource only applies to Reading passages"
+                "Examiners reject uncommon academic words over eight letters",
+                "Examiners reward natural collocations and penalize forced synonyms",
+                "Lexical Resource applies strictly to Reading comprehension tasks"
               ],
-              "answer": "Examiners grade collocation precision and natural academic register, penalizing forced or mismatched synonyms",
+              "answer": "Examiners reward natural collocations and penalize forced synonyms",
               "explanation": "Accurate collocation and appropriate register define Band 7.5–8.0 Lexical Resource, whereas awkward thesaurus swaps reveal lexical guesswork."
             },
             {
@@ -494,20 +519,25 @@
                 "Avoid stacking 'Firstly / Moreover / Furthermore' at every sentence start"
               ],
               "options": [
-                "Start every sentence with a different memorized three-word transition phrase",
-                "Chain sentences logically using pronoun and demonstrative noun referencing ('this policy', 'such training') with restrained, purposeful linkers",
-                "Remove all paragraph breaks to create one continuous block of text"
+                "Open every consecutive sentence with memorized transition phrases",
+                "Merge all supporting examples into one unbroken paragraph block",
+                "Chain sentences via demonstrative references ('this policy') with restrained linkers"
               ],
-              "answer": "Chain sentences logically using pronoun and demonstrative noun referencing ('this policy', 'such training') with restrained, purposeful linkers",
+              "answer": "Chain sentences via demonstrative references ('this policy') with restrained linkers",
               "explanation": "Referencing and clear thematic progression make cohesion invisible and natural, clearing the mechanical-linker Band 6.0 ceiling."
             }
           ],
           "errorGenomeTags": [
-            "mechanical_linkers_cc",
-            "thesaurus_collocation_mismatch",
-            "underdeveloped_tr_claim"
+            "eg_aspect_article_clause_monotony",
+            "eg_memorized_cliche_register",
+            "eg_mechanical_linker_reference"
           ],
-          "spacedIntervalsDays": [1, 3, 7, 14]
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
         }
       }
     },
@@ -520,7 +550,10 @@
       "track": "both",
       "macroThemeId": "work_life_gig_economy",
       "targetBandRange": "6.0_to_7.5_plus",
-      "targetCriteria": ["TIME_PACING", "SPELLING_WORD_LIMIT"],
+      "targetCriteria": [
+        "TIME_PACING",
+        "SPELLING_WORD_LIMIT"
+      ],
       "estimatedTotalMin": 15,
       "stageTimingPlan": {
         "overviewMin": 2,
@@ -547,7 +580,10 @@
           "examPaperLabel": "Academic vs. General Training Pacing Blueprint (Reading 17/20/23m · Writing 20/40m · Listening Preview Windows)",
           "timeBudgetLabel": "17m + 20m + 23m = 60m Reading · 20m Task 1 / 40m Task 2 · 30–45s Listening pre-read windows",
           "scoreWeightLabel": "GT Reading Band 7.0 ≈ 34–35/40 vs Academic ≈ 30/40 · Every raw mark carries identical value",
-          "targetCriteria": ["TIME_PACING", "SPELLING_WORD_LIMIT"],
+          "targetCriteria": [
+            "TIME_PACING",
+            "SPELLING_WORD_LIMIT"
+          ],
           "band6CeilingTrap": "Spending 25 minutes fighting one stubborn Section 1 Reading item or treating General Training Reading as 'easy' (forgetting it demands ~34–35/40 for Band 7.0 instead of ~30/40) leaves the final 10–14 questions rushed and guessed.",
           "band75TargetShift": "Run a progressive 17m / 20m / 23m Reading split, flag any single question exceeding 90 seconds to protect easy marks ahead, use every Listening preview pause to predict word class and word limit, and lock the 20m / 40m Writing gate across both Academic and General Training.",
           "postU24ScopeNote": "Drawing on the timed planning and deadline-triage habits from Core Units 15 and 24, this lesson locks in the exact minute checkpoints and track differences between IELTS Academic and General Training.",
@@ -601,7 +637,7 @@
           ],
           "microCheck": {
             "prompt": "You are 18 minutes into IELTS Reading and still torn between FALSE and NOT GIVEN on Question 12 of Section 1. What is the Band 8.0 pacing move?",
-            "awkwardBand6Sentence": "Stay on Question 12 for another five minutes until you feel 100% certain, because finishing Section 1 cleanly matters most.",
+            "awkwardBand6Sentence": "Stay carefully on Question 12 for another five full minutes until you feel completely certain of the wording, because finishing Section 1 with perfect accuracy matters much more than starting Section 2 on time.",
             "naturalBand8Sentence": "Enter your best evidence-based choice for Question 12, note its number in the margin to revisit if spare minutes remain, and start Section 2 immediately.",
             "why": "Every question is worth 1 raw mark; spending five extra minutes on a single ambiguous Section 1 item starves Section 3 of time needed to collect 4–6 straightforward marks."
           }
@@ -615,8 +651,8 @@
               "prompt": "What progressive 60-minute time budget best matches the rising difficulty of the three IELTS Reading sections while leaving zero transfer buffer?",
               "options": [
                 "25 minutes Section 1 · 20 minutes Section 2 · 15 minutes Section 3",
-                "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
                 "15 minutes Section 1 · 15 minutes Section 2 · 15 minutes Section 3 · 15 minutes copying",
+                "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
                 "10 minutes Section 1 · 10 minutes Section 2 · 40 minutes Section 3"
               ],
               "answer": "17 minutes Section 1 · 20 minutes Section 2 · 23 minutes Section 3",
@@ -632,12 +668,12 @@
               "skill": "reading",
               "prompt": "A General Training candidate scores 31/40 on a timed Reading practice test and assumes they have safely passed Band 7.0. Why is that assumption risky?",
               "options": [
-                "General Training Reading uses 50 questions instead of 40",
-                "Because GT Sections 1–2 use everyday notices and workplace texts, Band 7.0 typically requires roughly 34–35/40 rather than Academic's ~30/40",
-                "General Training candidates lose 1 point for every wrong guess",
-                "Only Section 3 counts toward Band 7.0 on General Training"
+                "General Training Reading contains 50 graded questions instead of the standard 40-item sheet",
+                "General Training Reading deducts one penalty point for every incorrect guess left on the sheet",
+                "Only the final long Section 3 passage counts toward Band 7.0 on General Training",
+                "GT Band 7.0 typically requires ~34–35/40 versus Academic ~30/40"
               ],
-              "answer": "Because GT Sections 1–2 use everyday notices and workplace texts, Band 7.0 typically requires roughly 34–35/40 rather than Academic's ~30/40",
+              "answer": "GT Band 7.0 typically requires ~34–35/40 versus Academic ~30/40",
               "explanation": "GT Reading has a steeper raw-score conversion curve: 31/40 typically maps near Band 6.0–6.5 on General Training, whereas ~34–35/40 is required to lock in Band 7.0.",
               "fallbackBridge": {
                 "coreUnitId": "u22",
@@ -650,12 +686,12 @@
               "skill": "writing",
               "prompt": "How do Academic and General Training Writing papers compare in format and time management?",
               "options": [
-                "Academic Task 1 is a 150-word visual/process/map summary and GT Task 1 is a 150-word letter, while both tracks share the 20m Task 1 / 40m Task 2 split and double-weighted Task 2 essay",
-                "General Training has no Task 2 essay and gives 60 minutes to write two letters",
-                "Academic Task 1 requires 250 words and carries twice the weight of Task 2",
-                "General Training Task 1 requires formal footnotes and statistical citations"
+                "Academic Task 1 summarizes visuals and GT writes a letter; both share 20m/40m and 2x Task 2 weight",
+                "General Training removes the Task 2 essay entirely and allocates all 60 minutes to writing two contrasting letters",
+                "Academic Task 1 mandates a 250-word minimum and carries double the score weight of the Task 2 essay",
+                "General Training Task 1 requires formal academic citations, numbered footnotes, and statistical regression tables"
               ],
-              "answer": "Academic Task 1 is a 150-word visual/process/map summary and GT Task 1 is a 150-word letter, while both tracks share the 20m Task 1 / 40m Task 2 split and double-weighted Task 2 essay",
+              "answer": "Academic Task 1 summarizes visuals and GT writes a letter; both share 20m/40m and 2x Task 2 weight",
               "explanation": "Only Writing Task 1 differs between tracks (visual report vs. letter with three required bullets); Task 2 weighting (2/3 of Writing) and the 20m / 40m clock split stay identical.",
               "fallbackBridge": {
                 "coreUnitId": "u5",
@@ -668,12 +704,12 @@
               "skill": "listening",
               "prompt": "Before Listening Section 3 begins, the announcer grants a 35-second preview window for Questions 21–26. What is the highest-value action during those 35 seconds?",
               "options": [
-                "Go back to double-check Section 1 spelling from ten minutes earlier",
-                "Check the exact word-limit cap, underline anchor nouns and contrasting stem words, and predict the grammatical class of each blank",
-                "Close your eyes to rest your ears until the speakers begin talking",
-                "Write full sentences summarizing Section 2 from memory"
+                "Flip back immediately to re-check Section 1 spelling entries from ten minutes earlier in the test",
+                "Check word caps, underline stem anchors, and predict each blank’s word class",
+                "Close the test booklet completely to rest your eyes until the speakers finish introducing the topic",
+                "Draft full-sentence summaries of Section 2 from memory along the bottom margin of the booklet"
               ],
-              "answer": "Check the exact word-limit cap, underline anchor nouns and contrasting stem words, and predict the grammatical class of each blank",
+              "answer": "Check word caps, underline stem anchors, and predict each blank’s word class",
               "explanation": "Because Listening audio plays strictly once, active pre-reading locks in word-limit rules and primes your ear to catch speaker agreements, revisions, and exact noun/number slots.",
               "fallbackBridge": {
                 "coreUnitId": "u24",
@@ -686,12 +722,12 @@
               "skill": "speaking",
               "prompt": "During Speaking Part 2, you have exactly 60 seconds of preparation before a 2-minute monologue. How should you spend that single minute?",
               "options": [
-                "Write out full word-for-word sentences to read aloud from the note card",
-                "Jot 6–8 rapid keywords along a past -> present -> reflection spine plus 2 topic-specific collocations",
-                "Spend 45 seconds rewriting the cue card title neatly",
-                "Skip taking notes entirely so the examiner thinks you are spontaneous"
+                "Write complete word-for-word introductory paragraphs so you can read directly from the note card",
+                "Spend 45 seconds copying the printed cue card title and all four bullet prompts neatly",
+                "Jot 6–8 keywords along a past -> present -> reflection spine plus 2 collocations",
+                "Skip taking notes completely so the examiner assumes your two-minute talk is fully spontaneous"
               ],
-              "answer": "Jot 6–8 rapid keywords along a past -> present -> reflection spine plus 2 topic-specific collocations",
+              "answer": "Jot 6–8 keywords along a past -> present -> reflection spine plus 2 collocations",
               "explanation": "Full-sentence scripting wastes the 60 seconds and produces robotic reading; compact keyword triggers keep your 2-minute monologue fluent, structured, and rich in lexical precision.",
               "fallbackBridge": {
                 "coreUnitId": "u19",
@@ -714,9 +750,9 @@
                 "20 minutes for Section 2 and 23 minutes for Section 3"
               ],
               "options": [
-                "20m / 20m / 20m plus 10m transfer",
                 "17m / 20m / 23m with live answer entry",
-                "25m / 20m / 15m"
+                "20m / 20m / 20m plus 10m transfer time",
+                "25m / 20m / 15m front-loaded on Section 1"
               ],
               "answer": "17m / 20m / 23m with live answer entry",
               "explanation": "17m + 20m + 23m = 60m respects rising passage complexity and removes end-of-exam rush."
@@ -729,9 +765,9 @@
                 "Academic Band 7.0 requires roughly 30/40"
               ],
               "options": [
+                "General Training ~24–25/40 vs. Academic ~34/40",
                 "General Training ~34–35/40 vs. Academic ~30/40",
-                "General Training ~24/40 vs. Academic ~34/40",
-                "Both tracks require exactly 28/40"
+                "Both tracks require exactly 28/40 raw marks"
               ],
               "answer": "General Training ~34–35/40 vs. Academic ~30/40",
               "explanation": "Because GT Sections 1 and 2 feature everyday survival and workplace notices, the Band 7.0 threshold demands roughly 4–5 more raw correct items than Academic."
@@ -744,20 +780,25 @@
                 "Flag and move forward to protect easier 1-mark items"
               ],
               "options": [
-                "Leave it blank and stay for 4 more minutes until certain",
-                "Enter your best provisional pick, flag it, and move forward immediately to protect remaining 1-mark questions",
-                "Restart reading the whole passage from Paragraph A"
+                "Leave it blank and spend four extra minutes re-reading",
+                "Restart scanning the entire passage slowly from Paragraph A",
+                "Enter your best pick, flag it, and move forward immediately"
               ],
-              "answer": "Enter your best provisional pick, flag it, and move forward immediately to protect remaining 1-mark questions",
+              "answer": "Enter your best pick, flag it, and move forward immediately",
               "explanation": "There is zero negative marking in IELTS, and every question carries 1 identical mark—protecting downstream points always outscores stalling on one stubborn item."
             }
           ],
           "errorGenomeTags": [
-            "reading_progressive_pacing",
-            "gt_vs_academic_raw_curve",
-            "listening_preview_triage"
+            "eg_pacing_weight_misallocation",
+            "eg_word_cap_orthography",
+            "eg_absence_vs_contradiction"
           ],
-          "spacedIntervalsDays": [1, 3, 7, 14]
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
         }
       }
     },
@@ -770,7 +811,12 @@
       "track": "both",
       "macroThemeId": "public_health_longevity",
       "targetBandRange": "6.0_to_7.5_plus",
-      "targetCriteria": ["RAW_ACCURACY", "FC", "LR", "GRA"],
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "FC",
+        "LR",
+        "GRA"
+      ],
       "estimatedTotalMin": 17,
       "stageTimingPlan": {
         "overviewMin": 2,
@@ -797,7 +843,12 @@
           "examPaperLabel": "4-Paper Diagnostic Triage & High-ROI Study Loop (M2–M6 Skills · M7 Theme Dossiers · M8 Spaced Recall)",
           "timeBudgetLabel": "5m diagnostic audit · Weekly 4-block study cycle targeting weakest criteria first",
           "scoreWeightLabel": "+1.0 combined lift across lagging sub-papers pushes a .25 or .75 mean across the next Band threshold",
-          "targetCriteria": ["RAW_ACCURACY", "FC", "LR", "GRA"],
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "FC",
+            "LR",
+            "GRA"
+          ],
           "band6CeilingTrap": "Spending 80% of study hours repeating papers you already score Band 7.5 on—or taking endless untimed mock tests without logging specific error tags—produces comfortable motion with zero upward movement on your weakest bottleneck criterion.",
           "band75TargetShift": "Diagnose whether your primary bottleneck is receptive proof/spelling accuracy (Reading/Listening) or productive rubric ceilings (Writing TR/TA/CC/LR/GRA or Speaking FC/LR/GRA/P), then run a focused 4-week loop pairing M2–M6 skill drills with M7 Theme Dossiers and M8 Spaced Recall.",
           "postU24ScopeNote": "Built on the honest self-audit and trade-off prioritization habits from Core Units 16 and 13, this closing M1 lesson converts your diagnostic profile into an actionable IELTS study map.",
@@ -872,12 +923,12 @@
               "skill": "writing",
               "prompt": "A candidate has Listening 7.5, Reading 7.5, Writing 6.0, Speaking 6.5 (mean 6.875 -> Overall 7.0). What is the smallest combined sub-paper gain that pushes their Overall Band to 7.5?",
               "options": [
-                "+0.5 on Listening alone (mean 7.00 -> Overall 7.0)",
-                "+1.0 on Writing and +0.5 on Speaking (total +1.5 -> mean 7.25 -> rounds up to Overall 7.5)",
-                "+0.5 on Reading alone (mean 7.00 -> Overall 7.0)",
-                "+4.0 across all four papers combined"
+                "+0.5 on Listening alone, raising the four-paper mean from 6.875 to exactly 7.00 (Overall 7.0)",
+                "+0.5 on Reading alone, raising the four-paper mean from 6.875 to exactly 7.00 (Overall 7.0)",
+                "+4.0 combined across all four papers, which is required before the overall band can shift upward",
+                "+1.0 on Writing and +0.5 on Speaking (mean 7.25 -> Band 7.5)"
               ],
-              "answer": "+1.0 on Writing and +0.5 on Speaking (total +1.5 -> mean 7.25 -> rounds up to Overall 7.5)",
+              "answer": "+1.0 on Writing and +0.5 on Speaking (mean 7.25 -> Band 7.5)",
               "explanation": "Starting from 27.5/4 = 6.875, reaching 29.0/4 = 7.25 requires +1.5 total paper points across the four papers; targeting lagging Writing (+1.0) and Speaking (+0.5) delivers Band 7.5 with the highest ROI.",
               "fallbackBridge": {
                 "coreUnitId": "u13",
@@ -890,12 +941,12 @@
               "skill": "reading",
               "prompt": "A student understands the main topic of Reading passages yet loses 7–8 marks per test to marking unstated comparisons as FALSE and exceeding 'NO MORE THAN TWO WORDS'. Which diagnostic category is their primary bottleneck?",
               "options": [
-                "Receptive Precision Leaks (proof-span polarity & word-limit discipline)",
-                "Pronunciation & connected-speech stress",
-                "Lack of basic conversational fluency",
-                "Insufficient Speaking Part 2 monologue length"
+                "Receptive Precision Leaks (proof polarity & word caps)",
+                "Pronunciation stress patterns and connected-speech vowel reduction errors",
+                "Lack of baseline conversational fluency during Part 1 warm-up",
+                "Insufficient Speaking Part 2 monologue length under two minutes"
               ],
-              "answer": "Receptive Precision Leaks (proof-span polarity & word-limit discipline)",
+              "answer": "Receptive Precision Leaks (proof polarity & word caps)",
               "explanation": "General comprehension is already intact; targeted M2 proof-span polarity drills and strict hyphen-aware word counting recover those 7–8 raw marks far faster than general reading.",
               "fallbackBridge": {
                 "coreUnitId": "u17",
@@ -908,12 +959,12 @@
               "skill": "writing",
               "prompt": "A writer completes both Writing tasks on time with good grammar, yet stays stuck at Band 6.0 because Task 1 lacks a clear Overview paragraph and Task 2 lists four ideas without developing any mechanism. Which modules should anchor Weeks 1–2?",
               "options": [
-                "Only M5 Listening Section 1 form-filling drills",
-                "M3 Task 1 Overview synthesis + M4 Task 2 Claim-Mechanism-Consequence development paired with M7 Theme Dossiers",
-                "Memorizing 200 rare single adjectives without example sentences",
+                "Exclusive repetition of M5 Listening Section 1 form-filling drills",
+                "M3 Task 1 Overview synthesis + M4 Task 2 mechanism depth with M7 Dossiers",
+                "Memorizing 200 rare standalone adjectives without contextual collocations",
                 "Skipping Writing Task 1 to spend all 60 minutes on Task 2"
               ],
-              "answer": "M3 Task 1 Overview synthesis + M4 Task 2 Claim-Mechanism-Consequence development paired with M7 Theme Dossiers",
+              "answer": "M3 Task 1 Overview synthesis + M4 Task 2 mechanism depth with M7 Dossiers",
               "explanation": "Missing a Task 1 overview caps TA at Band 5.0–6.0, and underdeveloped lists cap TR at Band 6.0; M3, M4, and M7 debate pairs directly remove both structural ceilings.",
               "fallbackBridge": {
                 "coreUnitId": "u8",
@@ -926,12 +977,12 @@
               "skill": "speaking",
               "prompt": "In Speaking, a candidate answers Part 1 fluently but freezes after 75 seconds in Part 2 and gives one-sentence answers in Part 3. Which targeted routine fixes this fastest?",
               "options": [
-                "Reading Academic Reading passages silently for two hours",
-                "Practicing 60s temporal-spine note cards (past -> present -> reflection) for Part 2 plus Claim -> Mechanism -> Counter-angle frameworks for Part 3 in M6",
-                "Memorizing a single generic speech and forcing it onto every cue card",
-                "Speaking twice as fast to finish before the examiner interrupts"
+                "Reading Academic Reading passages silently for two uninterrupted hours before every speaking session",
+                "Memorizing a single generic biography speech and forcing it onto every Part 2 cue card",
+                "60s temporal-spine cards for Part 2 plus Claim -> Mechanism -> Counter-angle in M6",
+                "Speaking twice as fast from the opening second to finish before the examiner interrupts"
               ],
-              "answer": "Practicing 60s temporal-spine note cards (past -> present -> reflection) for Part 2 plus Claim -> Mechanism -> Counter-angle frameworks for Part 3 in M6",
+              "answer": "60s temporal-spine cards for Part 2 plus Claim -> Mechanism -> Counter-angle in M6",
               "explanation": "Structural scaffolds eliminate mid-monologue stalls in Part 2 and expand Part 3 discussion answers cleanly without triggering memorized-script flags.",
               "fallbackBridge": {
                 "coreUnitId": "u6",
@@ -944,12 +995,12 @@
               "skill": "listening",
               "prompt": "Why does the 4-week IELTS study loop schedule missed error tags for M8 Spaced Recall on Days 1, 3, 7, and 14 instead of reviewing them only once?",
               "options": [
-                "Because single-session cramming fades quickly, whereas spaced closed-book retrieval makes distractor-spotting and grammar checks automatic under exam pressure",
-                "Because IELTS requires candidates to wait 14 days between Listening and Reading",
-                "Because error tags expire if not printed on paper",
-                "Because spaced recall replaces the need to practice timed writing"
+                "Because official IELTS rules mandate a 14-day waiting period between Listening and Reading papers",
+                "Because digital error tags automatically expire if they are not printed out onto revision cards",
+                "Because spaced closed-book recall replaces the need to complete any timed full-length essays",
+                "Single cramming fades, whereas spaced closed-book recall automates distractor checks"
               ],
-              "answer": "Because single-session cramming fades quickly, whereas spaced closed-book retrieval makes distractor-spotting and grammar checks automatic under exam pressure",
+              "answer": "Single cramming fades, whereas spaced closed-book recall automates distractor checks",
               "explanation": "Testing yourself closed-book across expanding intervals (1, 3, 7, and 14 days) locks trap-detection rules into automatic exam-day recall.",
               "fallbackBridge": {
                 "coreUnitId": "u16",
@@ -972,11 +1023,11 @@
                 "Productive Rubric Ceilings (Writing TA/TR/CC/LR/GRA and Speaking FC/LR/GRA/P)"
               ],
               "options": [
-                "Handwriting neatness vs. pen colour",
-                "Receptive Precision Leaks (Reading/Listening proof, distractors, word limits) vs. Productive Rubric Ceilings (Writing/Speaking criteria)",
-                "Morning test slots vs. afternoon test slots"
+                "Receptive Precision Leaks vs. Productive Rubric Ceilings",
+                "Handwriting neatness vs. pen ink rules",
+                "Morning exam sessions vs. afternoon speaking slots"
               ],
-              "answer": "Receptive Precision Leaks (Reading/Listening proof, distractors, word limits) vs. Productive Rubric Ceilings (Writing/Speaking criteria)",
+              "answer": "Receptive Precision Leaks vs. Productive Rubric Ceilings",
               "explanation": "Separating receptive precision leaks from productive rubric ceilings prevents wasting study time on unfocused general English drills."
             },
             {
@@ -987,11 +1038,11 @@
                 "M8 re-tests missed error tags closed-book at Days 1, 3, 7, and 14"
               ],
               "options": [
-                "M7 supplies reusable topic collocations and debate angles while M8 cements missed error tags via Day 1, 3, 7, and 14 spaced retrieval",
-                "M7 replaces Reading passages and M8 removes the 60-minute Writing timer",
-                "Both modules are used only after taking the official exam"
+                "M7 replaces Reading passages completely while M8 removes the 60-minute Writing countdown timer",
+                "M7 builds topic collocations/debates while M8 drills missed tags on Days 1, 3, 7, 14",
+                "Both companion modules stay locked until after you receive your official exam Test Report Form"
               ],
-              "answer": "M7 supplies reusable topic collocations and debate angles while M8 cements missed error tags via Day 1, 3, 7, and 14 spaced retrieval",
+              "answer": "M7 builds topic collocations/debates while M8 drills missed tags on Days 1, 3, 7, 14",
               "explanation": "Combining M2–M6 skill precision, M7 cross-paper lexical/idea depth, and M8 spaced retrieval creates compounding score gains."
             },
             {
@@ -1002,20 +1053,25 @@
                 "+2.0 combined points across lagging papers (for example +1.0 Writing and +1.0 Speaking)"
               ],
               "options": [
-                "+0.5 total across one paper",
-                "+2.0 combined across your lagging papers (raising the 4-paper sum from 27.0 to 29.0, mean 7.25 -> Band 7.5)",
-                "+4.0 combined across all four papers"
+                "+0.5 on a single strong paper (sum 27.0 -> 27.5, mean 6.875)",
+                "+4.0 combined across all four papers (sum 27.0 -> 31.0, mean 7.75)",
+                "+2.0 combined across lagging papers (sum 27.0 -> 29.0, mean 7.25)"
               ],
-              "answer": "+2.0 combined across your lagging papers (raising the 4-paper sum from 27.0 to 29.0, mean 7.25 -> Band 7.5)",
+              "answer": "+2.0 combined across lagging papers (sum 27.0 -> 29.0, mean 7.25)",
               "explanation": "27.0 + 2.0 = 29.0; 29.0 ÷ 4 = 7.25, which rounds upward to Overall Band 7.5—and targeting your two lowest papers makes that +2.0 far more achievable."
             }
           ],
           "errorGenomeTags": [
-            "weakest_criterion_roi_triage",
-            "receptive_vs_productive_gap",
-            "spaced_recall_error_loop"
+            "eg_word_cap_orthography",
+            "eg_memorized_cliche_register",
+            "eg_pacing_weight_misallocation"
           ],
-          "spacedIntervalsDays": [1, 3, 7, 14]
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
         }
       }
     }

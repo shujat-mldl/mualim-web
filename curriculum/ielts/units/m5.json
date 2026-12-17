@@ -110,7 +110,7 @@
           ],
           "microCheck": {
             "prompt": "A Section 1 question states 'ONE WORD ONLY'. The caller first says 'walk-through' and immediately adds, 'Sorry, we log key handover as a check-in.' Which entry earns the mark?",
-            "awkwardBand6Sentence": "Write 'the check-in' so the grammar matches the form, or keep 'walk-through' because it appeared first.",
+            "awkwardBand6Sentence": "Write \"the check-in\" so the article matches the printed booking form grammatically, or keep \"walk-through\" on the sheet simply because the housing officer spoke that earlier term first.",
             "naturalBand8Sentence": "Ignore the withdrawn 'walk-through' distractor and write 'check-in' without an article, because a hyphenated compound counts as exactly ONE word.",
             "why": "'Walk-through' was explicitly withdrawn by 'Sorry', and 'the check-in' contains 2 words—breaking the ONE WORD ONLY limit—whereas 'check-in' counts as 1 single hyphenated word."
           }
@@ -130,7 +130,8 @@
             {
               "speaker": "Tariq",
               "voiceHint": "male",
-              "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October."
+              "line": "Hello, I am Tariq Mahmood. I would like to confirm my flat inspection for Tuesday, 12 October.",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Housing Officer",
@@ -146,7 +147,8 @@
             {
               "speaker": "Housing Officer",
               "voiceHint": "female",
-              "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block."
+              "line": "Yes, please. My screen currently shows G-H-4, 8-B-M for the Maple Court block.",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Tariq",
@@ -162,13 +164,13 @@
             {
               "speaker": "Tariq",
               "voiceHint": "male",
-              "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?"
+              "line": "No problem. Do I still bring the standard deposit paperwork on inspection day?",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Housing Officer",
               "voiceHint": "female",
-              "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N.",
-              "isDistractorTurn": true
+              "line": "Actually, because it is a short postgraduate lease, you only need our accommodation form—that is A-C-C-O-M-M-O-D-A-T-I-O-N."
             },
             {
               "speaker": "Tariq",
@@ -184,19 +186,24 @@
             {
               "speaker": "Tariq",
               "voiceHint": "male",
-              "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?"
+              "line": "Wonderful. One last thing: the kitchen radiator looked loose in the photos. Will the cleaning team inspect that?",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Housing Officer",
               "voiceHint": "female",
-              "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive.",
-              "isDistractorTurn": true
+              "line": "Actually, heating fixtures go to our maintenance department, not cleaning—spelled M-A-I-N-T-E-N-A-N-C-E. They will test it before you arrive."
             },
             {
               "speaker": "Housing Officer",
               "voiceHint": "female",
               "line": "And I initially booked this as a walk-through, sorry—make that a check-in appointment at 9:30 a.m. so we can issue your keys immediately.",
               "isDistractorTurn": true
+            },
+            {
+              "speaker": "Tariq",
+              "voiceHint": "male",
+              "line": "Thank you—I have logged our 9:30 a.m. check-in appointment and will see you on 14 October."
             }
           ],
           "questions": [
@@ -210,7 +217,8 @@
                 "14th October",
                 "October 14"
               ],
-              "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth."
+              "distractorTrapNote": "Tariq initially proposes '12 October', but the Housing Officer self-corrects with 'Oh, sorry—actually... make that 14 October instead' because the outgoing tenant hands back keys on the twelfth.",
+              "evidenceTurnIndex": 3
             },
             {
               "id": "m5-l1-q2",
@@ -221,7 +229,8 @@
                 "GH4 8PN",
                 "GH48PN"
               ],
-              "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'."
+              "distractorTrapNote": "The draft record shows 'GH4 8BM', testing the classic B/P and M/N acoustic confusion before Tariq corrects it ('Wait, no... P-N, not B-M') and the Officer echoes 'GH4 8PN'.",
+              "evidenceTurnIndex": 6
             },
             {
               "id": "m5-l1-q3",
@@ -232,7 +241,8 @@
                 "accommodation"
               ],
               "distractorTrapNote": "'Deposit' is a decoy mentioned by Tariq; the Officer pivots with 'Actually' and spells out 'accommodation' (double c, double m).",
-              "highMortalitySpellingWord": "accommodation"
+              "highMortalitySpellingWord": "accommodation",
+              "evidenceTurnIndex": 8
             },
             {
               "id": "m5-l1-q4",
@@ -243,7 +253,8 @@
                 "ground-floor",
                 "ground floor"
               ],
-              "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases."
+              "distractorTrapNote": "Tariq mentions ticking 'second floor' earlier before pivoting with 'but actually' to request a 'ground-floor' unit due to heavy lab cases.",
+              "evidenceTurnIndex": 10
             },
             {
               "id": "m5-l1-q5",
@@ -254,7 +265,8 @@
                 "maintenance"
               ],
               "distractorTrapNote": "Tariq asks about the 'cleaning' team, which the Officer explicitly rejects ('Actually... maintenance department, not cleaning'). Watch the '-ten-' spelling in 'maintenance'.",
-              "highMortalitySpellingWord": "maintenance"
+              "highMortalitySpellingWord": "maintenance",
+              "evidenceTurnIndex": 12
             },
             {
               "id": "m5-l1-q6",
@@ -264,7 +276,8 @@
               "acceptedAnswers": [
                 "check-in"
               ],
-              "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word."
+              "distractorTrapNote": "The Officer withdraws 'walk-through' ('sorry—make that a check-in'). Under official IELTS word-count rules, the hyphenated compound 'check-in' counts as ONE word.",
+              "evidenceTurnIndex": 14
             }
           ]
         },
@@ -281,11 +294,11 @@
                 "Wait for self-correction pivots and partner confirmation read-backs before locking your answer"
               ],
               "options": [
-                "Lock in the first number immediately because early answers are rarely changed",
-                "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
-                "Replay the audio clip twice to verify whether a correction occurred"
+                "Hold a 2-second buffer until pivot cues settle and the partner echoes confirmation",
+                "Lock the first spoken number because figures rarely change",
+                "Replay the Section 1 clip twice to check revisions"
               ],
-              "answer": "Hold a brief 2-second mental buffer until pivot cues settle and the partner echoes the final confirmed figure",
+              "answer": "Hold a 2-second buffer until pivot cues settle and the partner echoes confirmation",
               "explanation": "Official IELTS Listening audio plays strictly once; waiting through self-correction cues ('actually', 'make that') and listening for the read-back prevents distractor traps."
             },
             {
@@ -311,18 +324,18 @@
                 "High-mortality words like accommodation and maintenance require exact double-letter auditing"
               ],
               "options": [
-                "Examiners award half a mark when the word is phonetically recognizable",
-                "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
-                "Spelling is only graded in Section 4 academic lectures, not Section 1"
+                "Half a mark whenever the misspelled noun stays phonetically recognizable",
+                "Full marks because strict spelling applies only inside Section 4 lectures",
+                "Zero marks — IELTS Listening enforces exact spelling accuracy"
               ],
-              "answer": "The answer receives zero marks because IELTS Listening enforces strict spelling accuracy",
+              "answer": "Zero marks — IELTS Listening enforces exact spelling accuracy",
               "explanation": "IELTS Listening awards zero marks for any misspelled word across all four sections, making post-audio spelling verification essential."
             }
           ],
           "errorGenomeTags": [
-            "listening_early_commit_distractor",
-            "listening_hyphen_word_limit",
-            "listening_high_mortality_spelling"
+            "eg_pre_correction_pivot_bait",
+            "eg_aspect_article_clause_monotony",
+            "eg_word_cap_orthography"
           ],
           "spacedIntervalsDays": [
             1,
@@ -514,7 +527,7 @@
           "scriptTurns": [
             {
               "speaker": "Visitor Host",
-              "voiceHint": "female",
+              "voiceHint": "male",
               "line": "Welcome to the reopening of the Civic Heritage Wing. Senior Curator Elena will now walk you through our renovated ground floor layout and visitor updates."
             },
             {
@@ -558,20 +571,29 @@
             {
               "speaker": "Curator Elena",
               "voiceHint": "female",
-              "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda, before we moved it to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden.",
+              "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda during winter previews.",
               "isDistractorTurn": true
             },
             {
               "speaker": "Curator Elena",
               "voiceHint": "female",
-              "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses.",
+              "line": "However, we moved the Tactile Bronze Alcove permanently to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Regarding evening opening hours, we initially considered staying open late on Mondays.",
               "isDistractorTurn": true
             },
             {
               "speaker": "Curator Elena",
               "voiceHint": "female",
-              "line": "Regarding evening opening hours, we considered staying open late on Mondays, yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults.",
-              "isDistractorTurn": true
+              "line": "Yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults, so Thursday is our official late evening."
             }
           ],
           "questions": [
@@ -591,7 +613,8 @@
               "acceptedAnswers": [
                 "B"
               ],
-              "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B)."
+              "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B).",
+              "evidenceTurnIndex": 3
             },
             {
               "id": "m5-l2-q2",
@@ -609,7 +632,8 @@
               "acceptedAnswers": [
                 "C"
               ],
-              "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C)."
+              "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C).",
+              "evidenceTurnIndex": 5
             },
             {
               "id": "m5-l2-q3",
@@ -627,7 +651,8 @@
               "acceptedAnswers": [
                 "D"
               ],
-              "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage)."
+              "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage).",
+              "evidenceTurnIndex": 6
             },
             {
               "id": "m5-l2-q4",
@@ -645,37 +670,40 @@
               "acceptedAnswers": [
                 "G"
               ],
-              "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G)."
+              "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G).",
+              "evidenceTurnIndex": 9
             },
             {
               "id": "m5-l2-q5",
               "archetype": "multiple_choice",
               "prompt": "Why does the Civic Heritage Wing charge a modest ticket fee for touring international exhibitions?",
               "options": [
-                "A — Because municipal grants were cancelled for the entire building",
-                "B — To help cover the specialized insurance costs of loaned collections",
-                "C — To limit attendance exclusively to art university faculty"
+                "A — To help cover specialized insurance costs for loaned collections",
+                "B — Because city municipal grants were permanently cancelled for the entire heritage building",
+                "C — To restrict weekday gallery attendance strictly to accredited art university faculty members"
               ],
               "acceptedAnswers": [
-                "B",
-                "B — To help cover the specialized insurance costs of loaned collections"
+                "A",
+                "A — To help cover specialized insurance costs for loaned collections"
               ],
-              "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B)."
+              "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B).",
+              "evidenceTurnIndex": 10
             },
             {
               "id": "m5-l2-q6",
               "archetype": "multiple_choice",
               "prompt": "Why did the gallery select Thursday evenings for extended opening until 9:00 p.m.?",
               "options": [
-                "A — Because Monday staff schedules prevented evening maintenance",
-                "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays",
-                "C — Because the East Garden closes permanently on Mondays"
+                "A — Because Monday maintenance staff rosters prevented safe late-evening gallery supervision",
+                "B — Because the adjoining East Garden closes permanently every Monday afternoon for pruning",
+                "C — Because commuter surveys showed far higher working-adult attendance on Thursdays"
               ],
               "acceptedAnswers": [
-                "B",
-                "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays"
+                "C",
+                "C — Because commuter surveys showed far higher working-adult attendance on Thursdays"
               ],
-              "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B)."
+              "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B).",
+              "evidenceTurnIndex": 12
             }
           ]
         },
@@ -692,11 +720,11 @@
                 "All printed fixed landmarks that act as spoken signposts"
               ],
               "options": [
-                "Memorize every MCQ distractor option before glancing at the diagram",
-                "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
-                "Guess which letter zones look most symmetrical before audio starts"
+                "Entrance starting point, North compass bearing, and printed fixed landmarks",
+                "Memorizing every MCQ distractor before viewing the map",
+                "Guessing which map zones appear most visually symmetrical"
               ],
-              "answer": "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+              "answer": "Entrance starting point, North compass bearing, and printed fixed landmarks",
               "explanation": "Anchoring your eyes on the Entrance, North arrow, and fixed landmarks prevents spatial disorientation on first play."
             },
             {
@@ -707,11 +735,11 @@
                 "Ignore 'originally stood' and lock the current renovated position"
               ],
               "options": [
-                "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
-                "A hyphenated word-limit trap",
-                "An academic lecture signpost"
+                "A hyphenated word-limit trap testing compound adjective counts",
+                "A former-location distractor catching listeners before the present-state relocation clause",
+                "A Section 4 academic signpost marking the summary"
               ],
-              "answer": "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+              "answer": "A former-location distractor catching listeners before the present-state relocation clause",
               "explanation": "Past-tense markers ('used to occupy', 'originally sketched') signal withdrawn bait locations."
             },
             {
@@ -722,18 +750,18 @@
                 "Prevent a 1-mark miss from cascading into 4 blank items"
               ],
               "options": [
-                "Pause mentally for ten seconds trying to reconstruct the missed corner",
-                "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
-                "Write the same zone letter for every remaining question"
+                "Pause mentally for ten full seconds trying to reconstruct the missed corner from memory",
+                "Shade the same single zone letter for every remaining unanswered floor-plan item",
+                "Release the missed item immediately and re-anchor on the next fixed landmark"
               ],
-              "answer": "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+              "answer": "Release the missed item immediately and re-anchor on the next fixed landmark",
               "explanation": "Rapid landmark re-anchoring stops domino losses under strict single-play pacing."
             }
           ],
           "errorGenomeTags": [
-            "listening_map_former_location_trap",
-            "listening_compass_orientation_slip",
-            "listening_domino_cursor_loss"
+            "eg_spatial_map_process_drift",
+            "eg_pre_correction_pivot_bait",
+            "eg_pacing_weight_misallocation"
           ],
           "spacedIntervalsDays": [
             1,
@@ -915,14 +943,18 @@
             {
               "speaker": "Mei",
               "voiceHint": "female",
-              "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused.",
-              "isDistractorTurn": true
+              "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused."
             },
             {
               "speaker": "Liam",
               "voiceHint": "male",
-              "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendices, yet sharing a single summary slide on screen keeps everyone looking up.",
+              "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendix booklets to every seat.",
               "isDistractorTurn": true
+            },
+            {
+              "speaker": "Mei",
+              "voiceHint": "female",
+              "line": "Instead of booklets, let us show one clean summary slide on screen so everyone keeps looking up and stays engaged."
             },
             {
               "speaker": "Dr. Farah",
@@ -946,7 +978,8 @@
                 "A",
                 "A — Remove the section entirely because the older material is outdated"
               ],
-              "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A)."
+              "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A).",
+              "evidenceTurnIndex": 3
             },
             {
               "id": "m5-l3-q2",
@@ -963,7 +996,8 @@
                 "B",
                 "B — Gather additional responses from more rural regions"
               ],
-              "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B)."
+              "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B).",
+              "evidenceTurnIndex": 6
             },
             {
               "id": "m5-l3-q3",
@@ -980,7 +1014,8 @@
                 "C",
                 "C — Keep the data intact but rewrite unclear column headings"
               ],
-              "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C)."
+              "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C).",
+              "evidenceTurnIndex": 8
             },
             {
               "id": "m5-l3-q4",
@@ -997,37 +1032,40 @@
                 "D",
                 "D — Reduce the number of examples to stay concise"
               ],
-              "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D)."
+              "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D).",
+              "evidenceTurnIndex": 10
             },
             {
               "id": "m5-l3-q5",
               "archetype": "multiple_choice",
               "prompt": "How does Liam decide to present supporting evidence during Friday's seminar Q&A?",
               "options": [
-                "A — Distribute printed appendix booklets to every seat",
-                "B — Display one clean summary slide on screen to maintain audience engagement",
-                "C — Read raw interview transcripts aloud without visuals"
+                "A — Show one clean summary slide on screen to keep listeners engaged",
+                "B — Distribute printed appendix booklets to every seat beforehand",
+                "C — Read raw interview transcripts aloud without using slides"
               ],
               "acceptedAnswers": [
-                "B",
-                "B — Display one clean summary slide on screen to maintain audience engagement"
+                "A",
+                "A — Show one clean summary slide on screen to keep listeners engaged"
               ],
-              "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B)."
+              "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B).",
+              "evidenceTurnIndex": 12
             },
             {
               "id": "m5-l3-q6",
               "archetype": "multiple_choice",
               "prompt": "According to Dr. Farah, what should the students prioritize most while rehearsing for the external examiners?",
               "options": [
-                "A — Polishing graphic animations and color layouts on their slides",
+                "A — Polishing graphic animations and color layouts across their presentation slides",
                 "B — Defending their research sampling methodology critically",
-                "C — Memorizing exact dates from the 2008 policy archive"
+                "C — Memorizing exact calendar dates from the retired 2008 policy archive"
               ],
               "acceptedAnswers": [
                 "B",
                 "B — Defending their research sampling methodology critically"
               ],
-              "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B)."
+              "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B).",
+              "evidenceTurnIndex": 13
             }
           ]
         },
@@ -1044,11 +1082,11 @@
                 "Initial ideas are frequently modified or overruled by the partner or supervisor"
               ],
               "options": [
-                "Because the first speaker is always wrong on every IELTS question",
-                "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
-                "Because Section 3 only grades monologue lectures"
+                "Speakers negotiate, cushion disagreements, and revise early ideas before consensus",
+                "The very first speaker in every IELTS tutorial is deliberately scripted to be wrong",
+                "Section 3 recordings consist solely of uninterrupted solo academic monologues"
               ],
-              "answer": "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+              "answer": "Speakers negotiate, cushion disagreements, and revise early ideas before consensus",
               "explanation": "Listening through the full negotiation turn ensures you capture the agreed final verdict rather than discarded drafts."
             },
             {
@@ -1059,11 +1097,11 @@
                 "Listen for conceptual equivalence"
               ],
               "options": [
-                "They quote the spoken sentences word-for-word in exact order",
-                "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
-                "Each option can only ever match a single number"
+                "They reproduce spoken tutorial lines verbatim in strict turn-by-turn sequence",
+                "They match evaluative meaning via concise paraphrases rather than exact words",
+                "Each lettered matching box corresponds strictly to a single calendar date or price"
               ],
-              "answer": "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+              "answer": "They match evaluative meaning via concise paraphrases rather than exact words",
               "explanation": "Paraphrase mapping ('expand the sample geographically' -> 'Gather additional responses from more rural regions') is the heart of Section 3 Band 8.0 accuracy."
             },
             {
@@ -1074,18 +1112,18 @@
                 "The true decision comes AFTER the contrastive pivot"
               ],
               "options": [
-                "'Your draft is lively, yet six full profiles push us well past the word limit...'",
-                "'Good morning everyone, please take a seat.'",
-                "'Let us check the spelling of that postcode.'"
+                "'Good morning everyone, please take a seat and open your folders.'",
+                "'Let us verify the exact spelling of that new residential postcode.'",
+                "'Your draft is lively, yet six profiles push us past the cap...'"
               ],
-              "answer": "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+              "answer": "'Your draft is lively, yet six profiles push us past the cap...'",
               "explanation": "Recognizing 'praise + yet/though + critique' keeps you immune to partial-agreement traps."
             }
           ],
           "errorGenomeTags": [
-            "listening_sec3_polite_cushion_trap",
-            "listening_sec3_surface_word_bias",
-            "listening_sec3_early_proposal_commit"
+            "eg_pre_correction_pivot_bait",
+            "eg_absence_vs_contradiction",
+            "eg_memorized_cliche_register"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1199,7 +1237,7 @@
           ],
           "microCheck": {
             "prompt": "In a research table asking for ONE WORD ONLY ('Water samples frozen and sent to the marine ___'), Nadia says 'coastal laboratory'. Which entry scores full marks?",
-            "awkwardBand6Sentence": "Write 'coastal labratory' so you include the adjective even if it adds a word.",
+            "awkwardBand6Sentence": "Write \"coastal labratory\" in the table cell so you keep the full descriptive adjective from the audio even when it adds an extra word and drops the second \"o\" in spelling.",
             "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
             "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
           }
@@ -1219,7 +1257,8 @@
             {
               "speaker": "Nadia",
               "voiceHint": "female",
-              "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics."
+              "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics.",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Owen",
@@ -1235,8 +1274,7 @@
             {
               "speaker": "Nadia",
               "voiceHint": "female",
-              "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor.",
-              "isDistractorTurn": true
+              "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor."
             },
             {
               "speaker": "Owen",
@@ -1263,19 +1301,24 @@
             {
               "speaker": "Owen",
               "voiceHint": "male",
-              "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there; North Inlet matches our restoration site's depth and salinity without boat traffic.",
+              "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there.",
               "isDistractorTurn": true
             },
             {
               "speaker": "Nadia",
               "voiceHint": "female",
-              "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?"
+              "line": "So we selected North Inlet instead—it mirrors our restoration site's depth and salinity cleanly without ferry traffic."
+            },
+            {
+              "speaker": "Nadia",
+              "voiceHint": "female",
+              "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Dr. Hassan",
               "voiceHint": "male",
-              "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally.",
-              "isDistractorTurn": true
+              "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally."
             }
           ],
           "questions": [
@@ -1288,7 +1331,8 @@
                 "hemp rope",
                 "hemp"
               ],
-              "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'."
+              "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'.",
+              "evidenceTurnIndex": 3
             },
             {
               "id": "m5-l4-q2",
@@ -1299,7 +1343,8 @@
                 "thermometer"
               ],
               "highMortalitySpellingWord": "thermometer",
-              "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling)."
+              "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling).",
+              "evidenceTurnIndex": 4
             },
             {
               "id": "m5-l4-q3",
@@ -1310,7 +1355,8 @@
                 "laboratory"
               ],
               "highMortalitySpellingWord": "laboratory",
-              "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y)."
+              "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y).",
+              "evidenceTurnIndex": 6
             },
             {
               "id": "m5-l4-q4",
@@ -1320,37 +1366,40 @@
               "acceptedAnswers": [
                 "fortnight"
               ],
-              "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks)."
+              "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks).",
+              "evidenceTurnIndex": 8
             },
             {
               "id": "m5-l4-q5",
               "archetype": "multiple_choice",
               "prompt": "Why did the students choose North Inlet instead of Shelter Cove as their control site?",
               "options": [
-                "A — Shelter Cove was too deep for anchoring ropes",
-                "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic",
-                "C — North Inlet is located directly next to the university jetty"
+                "A — Shelter Cove was too deep for anchoring ropes to reach",
+                "B — North Inlet sits beside the university jetty to save fuel",
+                "C — North Inlet matches depth and salinity without silt from ferry traffic"
               ],
               "acceptedAnswers": [
-                "B",
-                "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic"
+                "C",
+                "C — North Inlet matches depth and salinity without silt from ferry traffic"
               ],
-              "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B)."
+              "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B).",
+              "evidenceTurnIndex": 10
             },
             {
               "id": "m5-l4-q6",
               "archetype": "multiple_choice",
               "prompt": "How does Dr. Hassan advise protecting young kelp shoots from grazing crabs?",
               "options": [
-                "A — Install shoreline wire cages around every plot",
+                "A — Install protective shoreline wire cages around every single kelp trial plot",
                 "B — Plant denser starter clusters so shoots outgrow grazing without blocking light",
-                "C — Relocate all crabs out of the estuary before planting"
+                "C — Relocate all grazing shoreline crabs out of the estuary before planting begins"
               ],
               "acceptedAnswers": [
                 "B",
                 "B — Plant denser starter clusters so shoots outgrow grazing without blocking light"
               ],
-              "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B)."
+              "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B).",
+              "evidenceTurnIndex": 12
             }
           ]
         },
@@ -1367,8 +1416,8 @@
                 "Counts as 1 single word on ONE WORD ONLY prompts"
               ],
               "options": [
-                "Four nights (4 days) · 1 word",
                 "Two weeks (14 days) · 1 word",
+                "Four nights (4 days) · 1 word",
                 "One full month (30 days) · 2 words"
               ],
               "answer": "Two weeks (14 days) · 1 word",
@@ -1382,11 +1431,11 @@
                 "Table questions almost always ask for the revised final choice"
               ],
               "options": [
-                "Because pilot trials are frequently replaced by revised materials for the main study",
-                "Because Week 1 is always recorded in Section 1",
-                "Because scientific tables ignore equipment revisions"
+                "Week 1 pilot logistics are always re-tested inside Section 1 phone dialogues",
+                "Pilot materials are often replaced by revised methods for the main study",
+                "Scientific protocol tables deliberately omit equipment revisions made after pilot trials"
               ],
-              "answer": "Because pilot trials are frequently replaced by revised materials for the main study",
+              "answer": "Pilot materials are often replaced by revised methods for the main study",
               "explanation": "Listening for adjustment cues ('switched completely to', 'instead') prevents writing discarded pilot-stage bait."
             },
             {
@@ -1398,17 +1447,17 @@
               ],
               "options": [
                 "labratory & thermomiter",
-                "laboratory & thermometer",
-                "labortory & thermometre"
+                "labortory & thermometre",
+                "laboratory & thermometer"
               ],
               "answer": "laboratory & thermometer",
               "explanation": "Exact vowel accuracy protects earned listening comprehension from zero-mark spelling slips."
             }
           ],
           "errorGenomeTags": [
-            "listening_sec3_pilot_bait_commit",
-            "listening_scientific_spelling_drop",
-            "listening_table_row_anchor_drift"
+            "eg_qualifier_scope_overreach",
+            "eg_pre_correction_pivot_bait",
+            "eg_word_cap_orthography"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1528,7 +1577,7 @@
           ],
           "microCheck": {
             "prompt": "A Section 4 sentence reads: 'Passive night-time ___ lowers bedroom temperatures without straining power grids' (ONE WORD ONLY). The lecturer says: 'Natural cross-ventilation drops indoor heat.' Which answer fits cleanly?",
-            "awkwardBand6Sentence": "Write 'natural cross-ventilation' (2 words) or 'ventilating' (wrong word class).",
+            "awkwardBand6Sentence": "Write \"natural cross-ventilation\" (exceeds the ONE WORD ONLY cap printed above the summary) or \"ventilating\" (uses a gerund instead of the required noun).",
             "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
             "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
           }
@@ -1569,11 +1618,6 @@
             {
               "speaker": "Prof. Alistair Nair",
               "voiceHint": "male",
-              "line": "Crucially, this burden is unevenly distributed across neighborhoods. Hospital admissions rise steepest among elderly residents occupying top-floor flats with minimal shade."
-            },
-            {
-              "speaker": "Prof. Alistair Nair",
-              "voiceHint": "male",
               "line": "Let us shift from diagnosis to urban remedies. At first glance, widespread domestic air conditioning looks like the simplest cure—yet heavy compressor exhaust actually warms narrow alleys further.",
               "isDistractorTurn": true
             },
@@ -1590,8 +1634,12 @@
             {
               "speaker": "Prof. Alistair Nair",
               "voiceHint": "male",
-              "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains.",
-              "isDistractorTurn": true
+              "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Yet physical retrofits rarely reach vulnerable tenants first; hospital admissions still rise steepest among elderly residents occupying unshaded top-floor flats, making targeted municipal grants essential."
             },
             {
               "speaker": "Prof. Alistair Nair",
@@ -1614,7 +1662,8 @@
               "acceptedAnswers": [
                 "heat"
               ],
-              "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'."
+              "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'.",
+              "evidenceTurnIndex": 2
             },
             {
               "id": "m5-l5-q2",
@@ -1625,7 +1674,8 @@
                 "cardiovascular"
               ],
               "highMortalitySpellingWord": "cardiovascular",
-              "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health."
+              "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health.",
+              "evidenceTurnIndex": 4
             },
             {
               "id": "m5-l5-q3",
@@ -1635,7 +1685,8 @@
               "acceptedAnswers": [
                 "pigments"
               ],
-              "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'."
+              "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'.",
+              "evidenceTurnIndex": 6
             },
             {
               "id": "m5-l5-q4",
@@ -1646,7 +1697,8 @@
                 "ventilation"
               ],
               "highMortalitySpellingWord": "ventilation",
-              "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n)."
+              "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n).",
+              "evidenceTurnIndex": 7
             },
             {
               "id": "m5-l5-q5",
@@ -1657,7 +1709,8 @@
                 "window shutters",
                 "shutters"
               ],
-              "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'."
+              "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'.",
+              "evidenceTurnIndex": 8
             },
             {
               "id": "m5-l5-q6",
@@ -1668,7 +1721,8 @@
                 "elderly residents",
                 "the elderly"
               ],
-              "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'."
+              "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'.",
+              "evidenceTurnIndex": 9
             }
           ]
         },
@@ -1685,11 +1739,11 @@
                 "You receive one extended pre-read window before all 10 questions roll continuously"
               ],
               "options": [
-                "Section 4 pauses after every two questions so you can review notes",
-                "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
-                "Section 4 audio is played twice automatically"
+                "Section 4 plays continuously from start to finish with no mid-lecture break",
+                "Section 4 pauses automatically after every two questions so candidates can check notes",
+                "Section 4 academic lecture audio plays twice to offset dense technical terminology"
               ],
-              "answer": "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+              "answer": "Section 4 plays continuously from start to finish with no mid-lecture break",
               "explanation": "Because Section 4 has zero mid-lecture break, previewing headings and word classes beforehand is essential."
             },
             {
@@ -1700,11 +1754,11 @@
                 "Tracking meaning and word class beats verbatim keyword matching"
               ],
               "options": [
-                "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
-                "Because you must invent your own synonyms instead of writing words from the audio",
-                "Because Section 4 questions appear in random scrambled order"
+                "Candidates must invent fresh synonyms rather than recording exact words heard in audio",
+                "Lecturers paraphrase the printed stem while speaking the exact target word aloud",
+                "Section 4 sentence completion prompts always appear in scrambled reverse order"
               ],
-              "answer": "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+              "answer": "Lecturers paraphrase the printed stem while speaking the exact target word aloud",
               "explanation": "Recognizing stem paraphrases ('radiate stored' = 'slowly release trapped') lets you grab the verbatim target noun cleanly."
             },
             {
@@ -1715,18 +1769,18 @@
                 "Ensures strict grammatical fit in the completed summary"
               ],
               "options": [
-                "Choosing the wrong compass direction",
-                "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
-                "Exceeding the 250-word writing floor"
+                "Confusing northeast with northwest on a North-Up museum floor plan",
+                "Falling beneath the 250-word minimum floor required on Writing Task 2",
+                "Dropping a required plural -s ending or writing the wrong word class"
               ],
-              "answer": "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+              "answer": "Dropping a required plural -s ending or writing the wrong word class",
               "explanation": "Grammatical-fit prediction prevents silent plural-s omissions in rapid university lectures."
             }
           ],
           "errorGenomeTags": [
-            "listening_sec4_verbatim_stem_wait",
-            "listening_sec4_signpost_miss",
-            "listening_sec4_plural_s_drop"
+            "eg_pacing_weight_misallocation",
+            "eg_pre_correction_pivot_bait",
+            "eg_word_cap_orthography"
           ],
           "spacedIntervalsDays": [
             1,
@@ -1881,7 +1935,8 @@
             {
               "speaker": "Prof. Mercer",
               "voiceHint": "male",
-              "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?"
+              "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?",
+              "isDistractorTurn": true
             },
             {
               "speaker": "Sana",
@@ -1895,16 +1950,26 @@
               "line": "Good—infrastructure first. Now let us match stakeholder attitudes from your interviews. What was the Regional Bus Operators Union's main concern?"
             },
             {
+              "speaker": "Sana",
+              "voiceHint": "female",
+              "line": "Before the interviews, we expected the Regional Bus Operators Union to resist unified electronic fare cards.",
+              "isDistractorTurn": true
+            },
+            {
               "speaker": "David",
               "voiceHint": "male",
-              "line": "We expected them to resist unified fare cards, yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads.",
+              "line": "Yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads."
+            },
+            {
+              "speaker": "David",
+              "voiceHint": "male",
+              "line": "Meanwhile, suburban shopkeepers initially complained about temporary construction dust during station upgrades.",
               "isDistractorTurn": true
             },
             {
               "speaker": "Sana",
               "voiceHint": "female",
-              "line": "Meanwhile, suburban shopkeepers initially complained about construction dust, though their primary long-term demand is secure evening bicycle parking near station exits.",
-              "isDistractorTurn": true
+              "line": "Though their primary long-term demand is secure evening bicycle parking near station exits."
             },
             {
               "speaker": "Prof. Mercer",
@@ -1912,10 +1977,15 @@
               "line": "Now for your executive summary notes. Which station layout feature shortened transfers most dramatically for mobility-impaired travelers?"
             },
             {
+              "speaker": "Sana",
+              "voiceHint": "female",
+              "line": "Adding escalator banks helped slightly, though wheelchairs still faced detours across upper decks.",
+              "isDistractorTurn": true
+            },
+            {
               "speaker": "David",
               "voiceHint": "male",
-              "line": "Escalator banks helped slightly, yet replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses.",
-              "isDistractorTurn": true
+              "line": "Replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses."
             },
             {
               "speaker": "Sana",
@@ -1938,7 +2008,8 @@
                 "schedules"
               ],
               "highMortalitySpellingWord": "schedules",
-              "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s)."
+              "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s).",
+              "evidenceTurnIndex": 2
             },
             {
               "id": "m5-l6-q2",
@@ -1949,7 +2020,8 @@
                 "infrastructure"
               ],
               "highMortalitySpellingWord": "infrastructure",
-              "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e)."
+              "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e).",
+              "evidenceTurnIndex": 5
             },
             {
               "id": "m5-l6-q3",
@@ -1965,7 +2037,8 @@
                 "A",
                 "A — Preserving dedicated bus curb lanes along ring roads"
               ],
-              "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A)."
+              "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A).",
+              "evidenceTurnIndex": 7
             },
             {
               "id": "m5-l6-q4",
@@ -1981,7 +2054,8 @@
                 "C",
                 "C — Adding secure evening bicycle parking near exits"
               ],
-              "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C)."
+              "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C).",
+              "evidenceTurnIndex": 9
             },
             {
               "id": "m5-l6-q5",
@@ -1991,7 +2065,8 @@
               "acceptedAnswers": [
                 "cross-platform"
               ],
-              "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules."
+              "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules.",
+              "evidenceTurnIndex": 12
             },
             {
               "id": "m5-l6-q6",
@@ -2001,7 +2076,8 @@
               "acceptedAnswers": [
                 "commuters"
               ],
-              "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing."
+              "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing.",
+              "evidenceTurnIndex": 13
             }
           ]
         },
@@ -2018,11 +2094,11 @@
                 "Pass 2: Singular/Plural & Grammar Fit; Pass 3: High-Mortality Spelling"
               ],
               "options": [
-                "Pass 1: Rewrite every answer into synonyms; Pass 2: Add articles; Pass 3: Guess blanks",
-                "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
-                "Leave answers unchecked so you do not doubt yourself"
+                "Pass 1: Word Caps/Hyphens; Pass 2: Plurals/Grammar; Pass 3: High-Mortality Spelling",
+                "Pass 1: Paraphrase answers into synonyms; Pass 2: Insert articles; Pass 3: Guess blanks",
+                "Skip post-audio auditing completely so you never second-guess an initial instinct"
               ],
-              "answer": "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+              "answer": "Pass 1: Word Caps/Hyphens; Pass 2: Plurals/Grammar; Pass 3: High-Mortality Spelling",
               "explanation": "A structured 3-Pass audit routinely rescues 4–6 preventable marks across a 40-question Listening exam."
             },
             {
@@ -2048,18 +2124,18 @@
                 "Adding 'the' raises the word count to 2 words and triggers automatic word-limit failure"
               ],
               "options": [
-                "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
-                "Because articles are only accepted in Section 1",
-                "Because hyphens are deleted during grading"
+                "Definite articles like \"the\" are accepted only in Section 1 booking forms",
+                "Official marking scripts delete hyphens and merge both words into separate tokens",
+                "Hyphenated compounds count as 1 word, whereas adding 'the' makes 2 words"
               ],
-              "answer": "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+              "answer": "Hyphenated compounds count as 1 word, whereas adding 'the' makes 2 words",
               "explanation": "Respecting hyphenated single-word rules while stripping unnecessary articles prevents avoidable word-limit penalties."
             }
           ],
           "errorGenomeTags": [
-            "listening_plural_s_transfer_loss",
-            "listening_high_mortality_spelling",
-            "listening_stamina_drop_and_snap"
+            "eg_pacing_weight_misallocation",
+            "eg_word_cap_orthography",
+            "eg_aspect_article_clause_monotony"
           ],
           "spacedIntervalsDays": [
             1,

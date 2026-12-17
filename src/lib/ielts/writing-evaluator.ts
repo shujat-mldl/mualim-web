@@ -11,6 +11,18 @@ import type {
 
 export type IeltsWritingKind = 'writing_task1' | 'writing_task2';
 
+export type IeltsContrastiveSlipCategory =
+  | 'double_conjunction'
+  | 'verb_preposition_valency'
+  | 'stative_or_duration_aspect'
+  | 'missing_singular_determiner';
+
+export interface IeltsContrastiveSlipMatch {
+  category: IeltsContrastiveSlipCategory;
+  matchedText: string;
+  fixHint: string;
+}
+
 export interface IeltsWritingDraftScanParams {
   kind: IeltsWritingKind;
   track?: 'academic' | 'general_training';
@@ -36,6 +48,9 @@ export interface IeltsWritingDraftScan {
   detectedMechanicalLinkers: string[];
   toneWarning: string | null;
   subordinationCount: number;
+  contrastiveSlips: IeltsContrastiveSlipMatch[];
+  doubleConjunctionCount: number;
+  valencySlipCount: number;
   ceilingWarnings: string[];
 }
 
@@ -97,6 +112,186 @@ const STIFF_PERSONAL_REGEX =
 
 const SUBORDINATION_REGEX =
   /\b(although|whereas|while|because|unless|provided that|despite|even though|which|whose|whether|before\s+[a-z]+ing|after\s+[a-z]+ing)\b/gi;
+
+interface ContrastiveRuleSpec {
+  category: IeltsContrastiveSlipCategory;
+  pattern: RegExp;
+  fixHint: string;
+  stripQuoted?: boolean;
+}
+
+const CONTRASTIVE_GRAMMAR_RULES: readonly ContrastiveRuleSpec[] = [
+  // a) Paired double conjunctions
+  {
+    category: 'double_conjunction',
+    pattern:
+      /\b(although|though|even though)\b[^.?!;]{3,140}?,\s*\b(but|yet|still)\b/gi,
+    fixHint:
+      'Drop "but/yet" after "although/though" — one subordinator already links both clauses.',
+    stripQuoted: true,
+  },
+  {
+    category: 'double_conjunction',
+    pattern:
+      /\b(because|since)\b[^.?!;]{3,140}?,\s*\b(therefore|so|hence)\b/gi,
+    fixHint:
+      'Use either "because/since" or "therefore/so", never both in the same sentence.',
+    stripQuoted: true,
+  },
+
+  // b) 15-pattern Pakistani verb-preposition valency & redundancy watchlist
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\bdiscuss(?:es|ed|ing)?\s+about\b/gi,
+    fixHint: 'Use transitive "discuss [topic]" without "about".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\bemphasi[sz](?:e|es|ed|ing)\s+on\b/gi,
+    fixHint:
+      'Use transitive "emphasize [point]" without "on" (or noun "place emphasis on").',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern:
+      /\b(?:we|they|experts|governments|authorities|schools|cities|planners|researchers|studies|authors|officials)\s+stress(?:es|ed|ing)?\s+on\b/gi,
+    fixHint: 'As a verb, use "stress [point]" without "on".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern:
+      /\b(?<!is\s)(?<!are\s)(?<!was\s)(?<!were\s)compris(?:e|es|ed|ing)\s+of\b/gi,
+    fixHint:
+      'Active "comprise" takes no preposition ("comprises three stages" or "consists of").',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\bcop(?:e|es|ed|ing)\s+up\s+with\b/gi,
+    fixHint: 'Use "cope with" (drop "up").',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern:
+      /(?<!\ba\s)(?<!\ban\s)(?<!\bthe\s)(?<!\bformal\s)(?<!\bwritten\s)\brequest(?:s|ed|ing)\s+for\b/gi,
+    fixHint: 'As a verb, use "request [something]" without "for".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern:
+      /(?<!\ba\s)(?<!\ban\s)(?<!\bthe\s)(?<!\bgrowing\s)(?<!\bhigh\s)(?<!\bstrong\s)(?<!\brising\s)(?<!\bpublic\s)(?<!\bconsumer\s)(?<!\bpeak\s)\bdemand(?:s|ed|ing)\s+for\b/gi,
+    fixHint: 'As a verb, use "demand [action]" without "for".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /(?<!\ba\s)(?<!\ban\s)(?<!\bthe\s)\border(?:ed|ing)\s+for\b/gi,
+    fixHint: 'As a verb, use "ordered [items]" without "for".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\binvestigat(?:e|es|ed|ing)\s+into\b/gi,
+    fixHint: 'Use transitive "investigate [the issue]" without "into".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\bmarr(?:y|ies|ied|ying)\s+with\b/gi,
+    fixHint: 'Active "marry" takes no preposition ("married someone").',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\breturn(?:s|ed|ing)?\s+back\b/gi,
+    fixHint: 'Use "return" alone ("back" is redundant).',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\brevert(?:s|ed|ing)?\s+back\b/gi,
+    fixHint: 'Use "revert to" without "back".',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern: /\brepeat(?:s|ed|ing)?\s+again\b/gi,
+    fixHint: 'Use "repeat" alone ("again" is redundant).',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern:
+      /\b(?:cities|schools|students|workers|hospitals|systems|countries|governments|programmes|programs|policies|firms)\s+lack\s+in\b/gi,
+    fixHint:
+      'Transitive "lack" takes a direct object without "in" ("lack funding").',
+  },
+  {
+    category: 'verb_preposition_valency',
+    pattern:
+      /\benter(?:s|ed|ing)?\s+into\s+(?:the\s+|a\s+|an\s+)?(?:room|hall|building|classroom|class|office|house|station|library|hospital)\b/gi,
+    fixHint: 'Physical movement uses "enter [the building]" without "into".',
+  },
+
+  // c) Stative progressives & since/for durational aspect
+  {
+    category: 'stative_or_duration_aspect',
+    pattern:
+      /\b(?:am|is|are|was|were)\s+(?:agreeing|knowing|believing|understanding|owning|belonging|consisting|preferring)\b/gi,
+    fixHint:
+      'Stative verbs ("agree", "know", "believe", "consist") use simple rather than progressive aspect.',
+  },
+  {
+    category: 'stative_or_duration_aspect',
+    pattern:
+      /\bsince\s+(?:\d+|two|three|four|five|six|seven|eight|nine|ten|many|several)\s+(?:years|months|weeks|days|decades)\b(?!\s+ago\b)/gi,
+    fixHint:
+      'Use "for [duration]" with a time span ("for ten years") and "since" only with a starting point.',
+  },
+
+  // d) Bare countable-singular determiner slips
+  {
+    category: 'missing_singular_determiner',
+    pattern:
+      /\b(?:is|becomes|remains|requires|builds|creates|provides|plays)\s+(?:affordable|viable|crucial|pivotal|major|severe|urgent|reliable|sustainable|effective)\s+(?:system|role|problem|solution|challenge|factor|step|policy|network|option)\b/gi,
+    fixHint:
+      'Singular countable English nouns require an article ("a crucial role", "an affordable system") or pluralization.',
+  },
+];
+
+/**
+ * Deterministic Urdu-transfer contrastive interlanguage grammar & valency scanner
+ * shared across Writing and Speaking evaluators with strict false-positive guards.
+ */
+export function scanIeltsContrastiveGrammar(
+  text: string
+): IeltsContrastiveSlipMatch[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+
+  const unquotedText = trimmed
+    .replace(/"[^"\n]{0,400}"/g, ' ')
+    .replace(/\u201c[^\u201d\n]{0,400}\u201d/g, ' ');
+
+  const seen = new Set<string>();
+  const matches: IeltsContrastiveSlipMatch[] = [];
+
+  for (const rule of CONTRASTIVE_GRAMMAR_RULES) {
+    const target = rule.stripQuoted ? unquotedText : trimmed;
+    const regex = new RegExp(rule.pattern.source, rule.pattern.flags);
+    let m: RegExpExecArray | null = regex.exec(target);
+    while (m !== null) {
+      const matchedText = m[0].replace(/\s+/g, ' ').trim();
+      const dedupeKey = `${rule.category}::${matchedText.toLowerCase()}`;
+      if (matchedText.length > 0 && !seen.has(dedupeKey)) {
+        seen.add(dedupeKey);
+        matches.push({
+          category: rule.category,
+          matchedText,
+          fixHint: rule.fixHint,
+        });
+      }
+      if (regex.lastIndex === m.index) {
+        regex.lastIndex += 1;
+      }
+      m = regex.exec(target);
+    }
+  }
+
+  return matches;
+}
 
 /**
  * Counts words cleanly using whitespace separation.
@@ -316,6 +511,14 @@ export function scanIeltsWritingDraft(
   const subordinationMatches = draftText.match(SUBORDINATION_REGEX) ?? [];
   const subordinationCount = subordinationMatches.length;
 
+  const contrastiveSlips = scanIeltsContrastiveGrammar(draftText);
+  const doubleConjunctionCount = contrastiveSlips.filter(
+    (s) => s.category === 'double_conjunction'
+  ).length;
+  const valencySlipCount = contrastiveSlips.filter(
+    (s) => s.category === 'verb_preposition_valency'
+  ).length;
+
   const ceilingWarnings: string[] = [];
   if (copiedWordCount > 0) {
     ceilingWarnings.push(
@@ -345,6 +548,15 @@ export function scanIeltsWritingDraft(
   if (toneWarning) {
     ceilingWarnings.push(toneWarning);
   }
+  if (contrastiveSlips.length > 0) {
+    const sampleFixes = contrastiveSlips
+      .slice(0, 2)
+      .map((s) => `"${s.matchedText}" (${s.fixHint})`)
+      .join(' ');
+    ceilingWarnings.push(
+      `Contrastive grammar/valency alert (${contrastiveSlips.length} slip${contrastiveSlips.length === 1 ? '' : 's'}): ${sampleFixes}`
+    );
+  }
 
   return {
     rawWordCount,
@@ -360,6 +572,9 @@ export function scanIeltsWritingDraft(
     detectedMechanicalLinkers,
     toneWarning,
     subordinationCount,
+    contrastiveSlips,
+    doubleConjunctionCount,
+    valencySlipCount,
     ceilingWarnings,
   };
 }
@@ -393,8 +608,8 @@ export function enforceIeltsWritingRubricCeilings(params: {
 
   let first = clampHalfBand(rawBands.first);
   let CC = clampHalfBand(rawBands.CC);
-  const LR = clampHalfBand(rawBands.LR);
-  const GRA = clampHalfBand(rawBands.GRA);
+  let LR = clampHalfBand(rawBands.LR);
+  let GRA = clampHalfBand(rawBands.GRA);
 
   const ceilingAlerts: string[] = [];
 
@@ -434,6 +649,38 @@ export function enforceIeltsWritingRubricCeilings(params: {
   if (scan.toneWarning) {
     first = Math.min(first, 6.0);
     ceilingAlerts.push(scan.toneWarning);
+  }
+
+  if (scan.doubleConjunctionCount >= 2 || scan.contrastiveSlips.length >= 4) {
+    GRA = Math.min(GRA, 6.0);
+    ceilingAlerts.push(
+      `GRA capped at Band 6.0: recurring clause-conjunction or verb-valency errors (${scan.contrastiveSlips
+        .slice(0, 3)
+        .map((s) => `"${s.matchedText}"`)
+        .join(', ')}) prevent Band 6.5+ Grammatical Range and Accuracy under official descriptors.`
+    );
+  } else if (
+    scan.doubleConjunctionCount >= 1 ||
+    scan.contrastiveSlips.length >= 2
+  ) {
+    GRA = Math.min(GRA, 6.5);
+    ceilingAlerts.push(
+      `GRA capped at Band 6.5: frequent error-free sentences are required to clear Band 7.0 GRA — repair ${scan.contrastiveSlips
+        .slice(0, 2)
+        .map((s) => `"${s.matchedText}"`)
+        .join(', ')}.`
+    );
+  }
+
+  if (scan.valencySlipCount >= 2) {
+    LR = Math.min(LR, 6.5);
+    ceilingAlerts.push(
+      `LR capped at Band 6.5: repeated verb-preposition collocation slips (${scan.contrastiveSlips
+        .filter((s) => s.category === 'verb_preposition_valency')
+        .slice(0, 2)
+        .map((s) => `"${s.matchedText}"`)
+        .join(', ')}) reduce lexical precision.`
+    );
   }
 
   const mean = (first + CC + LR + GRA) / 4;
@@ -553,13 +800,25 @@ export function buildDeterministicIeltsWritingEvaluation(
           ? `Reduce mechanical linkers (${scan.detectedMechanicalLinkers.join(', ')}) and use natural referential phrases ("this shift", "such policies") between sentences.`
           : `${scan.paragraphCount} structured paragraphs detected with clean progression. Strengthen inter-sentence flow by linking each topic sentence back to the core argument or trend.`,
     LR:
-      scan.copiedWordCount > 0
-        ? `Rebuild the ${scan.copiedWordCount} copied prompt words in fresh syntactic structures and precise academic collocations to raise Lexical Resource.`
-        : `Solid lexical variety (${Math.round(uniqueRatio * 100)}% unique tokens, ${Math.round(advancedRatio * 100)}% multi-syllable academic words). Keep collocations natural and domain-specific.`,
+      scan.valencySlipCount > 0
+        ? `Repair verb-preposition collocation slips (${scan.contrastiveSlips
+            .filter((s) => s.category === 'verb_preposition_valency')
+            .slice(0, 2)
+            .map((s) => `"${s.matchedText}"`)
+            .join(', ')}): ${
+            scan.contrastiveSlips.find(
+              (s) => s.category === 'verb_preposition_valency'
+            )?.fixHint ?? 'Use transitive verbs without redundant prepositions.'
+          }`
+        : scan.copiedWordCount > 0
+          ? `Rebuild the ${scan.copiedWordCount} copied prompt words in fresh syntactic structures and precise academic collocations to raise Lexical Resource.`
+          : `Solid lexical variety (${Math.round(uniqueRatio * 100)}% unique tokens, ${Math.round(advancedRatio * 100)}% multi-syllable academic words). Keep collocations natural and domain-specific.`,
     GRA:
-      scan.subordinationCount >= 4
-        ? `Good complex sentence range (${scan.subordinationCount} subordinate/contrastive clauses detected). Audit verb tenses, subject-verb agreement, and articles during your final check.`
-        : 'Increase grammatical range by blending contrastive clauses ("whereas", "although", "while") and participial phrases alongside crisp simple sentences.',
+      scan.contrastiveSlips.length > 0
+        ? `Detected ${scan.contrastiveSlips.length} contrastive grammar slip(s) including "${scan.contrastiveSlips[0]!.matchedText}". ${scan.contrastiveSlips[0]!.fixHint}`
+        : scan.subordinationCount >= 4
+          ? `Good complex sentence range (${scan.subordinationCount} subordinate/contrastive clauses detected). Audit verb tenses, subject-verb agreement, and articles during your final check.`
+          : 'Increase grammatical range by blending contrastive clauses ("whereas", "although", "while") and participial phrases alongside crisp simple sentences.',
   };
 
   const strengths: string[] = [];
@@ -594,6 +853,13 @@ export function buildDeterministicIeltsWritingEvaluation(
   }
 
   const upgradeActions: string[] = [];
+  if (scan.contrastiveSlips.length > 0) {
+    for (const slip of scan.contrastiveSlips.slice(0, 2)) {
+      upgradeActions.push(
+        `Fix "${slip.matchedText}": ${slip.fixHint}`
+      );
+    }
+  }
   if (scan.missingOverviewAlert) {
     upgradeActions.push(
       'Add a 2-sentence "Overall," paragraph right after your introduction naming the main upward/downward trajectories without listing raw numbers.'

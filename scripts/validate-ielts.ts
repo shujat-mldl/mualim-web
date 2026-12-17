@@ -13,6 +13,7 @@ import {
 } from '../curriculum/ielts/load-modules.ts';
 import {
   findIeltsForbiddenTerms,
+  IELTS_ERROR_GENOME_FAMILY_IDS,
   IELTS_LISTENING_ARCHETYPES,
   IELTS_LISTENING_SECTIONS,
   IELTS_MACRO_THEME_IDS,
@@ -501,7 +502,229 @@ export function validateIeltsFullPipeline(): IeltsFullValidationReport {
     }
   }
 
-  // 3. Scan authored JSON files and Phase-3A runtime IELTS source files for forbidden terms
+  // 3. Wave A Build-Time Psychometric, Chronology & 12-Family Error-Genome Gates
+  if (authored && authored.authoredSkillLessonCount === 40) {
+    const countWords = (text: string): number =>
+      text.trim().split(/\s+/).filter(Boolean).length;
+    const isStrictlyLongest = (
+      options: readonly string[],
+      answer: string
+    ): boolean => {
+      const answerWords = countWords(answer);
+      const others = options.filter((opt) => opt !== answer);
+      return (
+        others.length > 0 && others.every((opt) => answerWords > countWords(opt))
+      );
+    };
+
+    const canonicalFamilySet = new Set<string>(IELTS_ERROR_GENOME_FAMILY_IDS);
+    const observedFamilies = new Set<string>();
+
+    const recallIndexCounts = [0, 0, 0];
+    let recallTotal = 0;
+    let recallLongestWins = 0;
+
+    let microCheckTotal = 0;
+    let microCheckNaturalLonger = 0;
+
+    const triageIndexCounts = [0, 0, 0, 0];
+    let triageTotal = 0;
+    let triageLongestWins = 0;
+
+    const m5McqLetterCounts: Record<'A' | 'B' | 'C', number> = {
+      A: 0,
+      B: 0,
+      C: 0,
+    };
+    let m5McqTotal = 0;
+    let m5McqLongestWins = 0;
+
+    const authoredLessons = Object.values(authored.authoredLessonsById);
+
+    for (const lesson of authoredLessons) {
+      // (a) Canonical 12-Family Error Genome tags
+      for (const tag of lesson.content.recall.errorGenomeTags) {
+        if (!canonicalFamilySet.has(tag)) {
+          errors.push(
+            `[error-genome] Lesson ${lesson.id} uses non-canonical errorGenomeTag "${tag}"`
+          );
+        } else {
+          observedFamilies.add(tag);
+        }
+      }
+
+      // (b) Stage 5 Recall de-cueing
+      for (const item of lesson.content.recall.retrievalItems) {
+        if (!item.options || item.options.length !== 3 || !item.answer) {
+          errors.push(
+            `[psychometrics] Recall item ${item.id} must supply 3 options and an answer`
+          );
+          continue;
+        }
+        const idx = item.options.indexOf(item.answer);
+        if (idx < 0 || idx > 2) {
+          errors.push(
+            `[psychometrics] Recall item ${item.id} answer is missing from options`
+          );
+          continue;
+        }
+        recallTotal += 1;
+        recallIndexCounts[idx] = (recallIndexCounts[idx] ?? 0) + 1;
+        if (isStrictlyLongest(item.options, item.answer)) {
+          recallLongestWins += 1;
+        }
+      }
+
+      // (c) Stage 3 microCheck length parity
+      const mc = lesson.content.coreConcept.microCheck;
+      microCheckTotal += 1;
+      if (
+        countWords(mc.naturalBand8Sentence) >
+        countWords(mc.awkwardBand6Sentence)
+      ) {
+        microCheckNaturalLonger += 1;
+      }
+
+      // (d) M1 Orientation triageItems de-cueing
+      if (lesson.content.mastery.kind === 'orientation') {
+        for (const t of lesson.content.mastery.triageItems) {
+          const idx = t.options.indexOf(t.answer);
+          if (t.options.length !== 4 || idx < 0 || idx > 3) {
+            errors.push(
+              `[psychometrics] M1 triage item ${t.id} must have 4 options containing answer`
+            );
+            continue;
+          }
+          triageTotal += 1;
+          triageIndexCounts[idx] = (triageIndexCounts[idx] ?? 0) + 1;
+          if (isStrictlyLongest(t.options, t.answer)) {
+            triageLongestWins += 1;
+          }
+        }
+      }
+
+      // (e) & (f) M5 Listening MCQ balance + Single-Play Chronology Monotonicity
+      if (lesson.content.mastery.kind === 'listening') {
+        const turns = lesson.content.mastery.scriptTurns;
+        const questions = lesson.content.mastery.questions;
+        for (let i = 0; i < questions.length; i += 1) {
+          const q = questions[i]!;
+          if (
+            typeof q.evidenceTurnIndex !== 'number' ||
+            !Number.isInteger(q.evidenceTurnIndex) ||
+            q.evidenceTurnIndex < 0 ||
+            q.evidenceTurnIndex >= turns.length
+          ) {
+            errors.push(
+              `[chronology] Listening question ${q.id} in ${lesson.id} must define a valid 0-based evidenceTurnIndex`
+            );
+          } else {
+            if (turns[q.evidenceTurnIndex]?.isDistractorTurn === true) {
+              errors.push(
+                `[chronology] Listening question ${q.id} in ${lesson.id} evidenceTurnIndex=${q.evidenceTurnIndex} points to a distractor turn`
+              );
+            }
+            if (i > 0) {
+              const prevIdx = questions[i - 1]?.evidenceTurnIndex;
+              if (
+                typeof prevIdx === 'number' &&
+                prevIdx > q.evidenceTurnIndex
+              ) {
+                errors.push(
+                  `[chronology] Listening chronology inversion in ${lesson.id}: ${questions[i - 1]!.id} (turn ${prevIdx}) precedes ${q.id} (turn ${q.evidenceTurnIndex})`
+                );
+              }
+            }
+          }
+
+          if (q.archetype === 'multiple_choice' && q.options) {
+            const letter = q.acceptedAnswers[0]?.trim().toUpperCase();
+            if (letter === 'A' || letter === 'B' || letter === 'C') {
+              m5McqTotal += 1;
+              m5McqLetterCounts[letter] += 1;
+              const fullMatch =
+                q.options.find((opt) => opt.startsWith(`${letter} — `)) ??
+                q.acceptedAnswers[1] ??
+                q.acceptedAnswers[0] ??
+                '';
+              if (isStrictlyLongest(q.options, fullMatch)) {
+                m5McqLongestWins += 1;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    for (const familyId of IELTS_ERROR_GENOME_FAMILY_IDS) {
+      if (!observedFamilies.has(familyId)) {
+        errors.push(
+          `[error-genome] Canonical family "${familyId}" is missing across authored M1–M6 lessons`
+        );
+      }
+    }
+
+    if (recallTotal > 0) {
+      recallIndexCounts.forEach((count, idx) => {
+        const share = count / recallTotal;
+        if (share < 0.28 || share > 0.38) {
+          errors.push(
+            `[psychometrics] Stage 5 Recall option index ${idx} share ${(share * 100).toFixed(1)}% (${count}/${recallTotal}) is outside [28%, 38%]`
+          );
+        }
+      });
+      const recallLongShare = recallLongestWins / recallTotal;
+      if (recallLongShare > 0.38) {
+        errors.push(
+          `[psychometrics] Stage 5 Recall strictly-longest-option-wins rate ${(recallLongShare * 100).toFixed(1)}% (${recallLongestWins}/${recallTotal}) exceeds 38%`
+        );
+      }
+    }
+
+    if (microCheckTotal > 0) {
+      const microShare = microCheckNaturalLonger / microCheckTotal;
+      if (microShare < 0.4 || microShare > 0.6) {
+        errors.push(
+          `[psychometrics] Stage 3 microCheck naturalBand8-longer share ${(microShare * 100).toFixed(1)}% (${microCheckNaturalLonger}/${microCheckTotal}) is outside [40%, 60%]`
+        );
+      }
+    }
+
+    if (triageTotal > 0) {
+      triageIndexCounts.forEach((count, idx) => {
+        if (count < 4 || count > 6) {
+          errors.push(
+            `[psychometrics] M1 triage option index ${idx} count ${count}/${triageTotal} is outside [4, 6]`
+          );
+        }
+      });
+      const triageLongShare = triageLongestWins / triageTotal;
+      if (triageLongShare > 0.35) {
+        errors.push(
+          `[psychometrics] M1 triage strictly-longest-option-wins rate ${(triageLongShare * 100).toFixed(1)}% (${triageLongestWins}/${triageTotal}) exceeds 35%`
+        );
+      }
+    }
+
+    if (m5McqTotal > 0) {
+      for (const letter of ['A', 'B', 'C'] as const) {
+        const count = m5McqLetterCounts[letter];
+        if (count < 1 || count > 3) {
+          errors.push(
+            `[psychometrics] M5 Listening MCQ letter ${letter} count ${count}/${m5McqTotal} is outside [1, 3]`
+          );
+        }
+      }
+      const m5LongShare = m5McqLongestWins / m5McqTotal;
+      if (m5LongShare > 0.5) {
+        errors.push(
+          `[psychometrics] M5 Listening MCQ strictly-longest-option-wins rate ${(m5LongShare * 100).toFixed(1)}% (${m5McqLongestWins}/${m5McqTotal}) exceeds 50%`
+        );
+      }
+    }
+  }
+
+  // 4. Scan authored JSON files and Phase-3A runtime IELTS source files for forbidden terms
   const scannedRuntimeFiles: string[] = [];
   const filesToCheck = [
     ...(authored?.authoredFilesLoaded ?? []),

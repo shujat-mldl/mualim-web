@@ -9,6 +9,7 @@ import {
 } from './generated-ielts.ts';
 import {
   clampRecallIntervalIndex,
+  normalizeIeltsErrorGenomeFamily,
   partitionIeltsRecallQueue,
   SPACED_RECALL_INTERVALS_DAYS,
 } from './recall-scheduler.ts';
@@ -418,18 +419,18 @@ export const getStudentIeltsLessonProgress = cache(
  * ========================================================================== */
 
 const DIAGNOSTIC_SEED_LESSON_IDS = [
-  'ielts-m1-l1',
-  'ielts-m1-l3',
-  'ielts-m2-l1',
-  'ielts-m2-l8',
-  'ielts-m3-l1',
-  'ielts-m3-l6',
-  'ielts-m4-l1',
-  'ielts-m4-l4',
-  'ielts-m5-l1',
-  'ielts-m5-l2',
-  'ielts-m6-l1',
-  'ielts-m6-l5',
+  { lessonId: 'ielts-m1-l1', itemIndex: 0 },
+  { lessonId: 'ielts-m1-l3', itemIndex: 0 },
+  { lessonId: 'ielts-m2-l1', itemIndex: 0 },
+  { lessonId: 'ielts-m2-l8', itemIndex: 2 },
+  { lessonId: 'ielts-m3-l1', itemIndex: 0 },
+  { lessonId: 'ielts-m3-l6', itemIndex: 1 },
+  { lessonId: 'ielts-m4-l1', itemIndex: 1 },
+  { lessonId: 'ielts-m4-l8', itemIndex: 0 },
+  { lessonId: 'ielts-m5-l1', itemIndex: 0 },
+  { lessonId: 'ielts-m5-l2', itemIndex: 0 },
+  { lessonId: 'ielts-m6-l1', itemIndex: 0 },
+  { lessonId: 'ielts-m6-l5', itemIndex: 0 },
 ] as const;
 
 async function getStudentIeltsRecallRecords(): Promise<
@@ -437,7 +438,12 @@ async function getStudentIeltsRecallRecords(): Promise<
 > {
   if (!isSupabaseServerConfiguredEnv()) {
     if (process.env.NODE_ENV !== 'production') {
-      return Object.values(getDevPreviewIeltsStore().recallItemsByKey);
+      return Object.values(getDevPreviewIeltsStore().recallItemsByKey).map(
+        (rec) => ({
+          ...rec,
+          errorGenomeTag: normalizeIeltsErrorGenomeFamily(rec.errorGenomeTag),
+        })
+      );
     }
     throw new Error('Supabase configuration is required in production.');
   }
@@ -468,7 +474,7 @@ async function getStudentIeltsRecallRecords(): Promise<
     return {
       lessonId: row.lesson_id,
       itemKey: row.item_key,
-      errorGenomeTag: row.error_genome_tag,
+      errorGenomeTag: normalizeIeltsErrorGenomeFamily(row.error_genome_tag),
       intervalIndex: idx,
       intervalDays: days,
       nextDueAt: row.next_due_at,
@@ -586,7 +592,7 @@ function hydrateRecallCardFromLesson(
     lessonTitle: lesson.title,
     moduleCode: resolveModuleCode(lesson.moduleId),
     itemKey: item.id,
-    errorGenomeTag: meta.errorGenomeTag,
+    errorGenomeTag: normalizeIeltsErrorGenomeFamily(meta.errorGenomeTag),
     intervalIndex: meta.intervalIndex,
     intervalDays: meta.intervalDays,
     nextDueAt: meta.nextDueAt,
@@ -790,17 +796,23 @@ export async function getIeltsSimulationBundleBySlotId(
     }
 
     const diagnosticSeedItems: IeltsRecallVaultCardItem[] = [];
-    for (const lid of DIAGNOSTIC_SEED_LESSON_IDS) {
-      const lesson = GENERATED_IELTS_LESSONS_BY_ID[lid];
+    for (const seed of DIAGNOSTIC_SEED_LESSON_IDS) {
+      const lesson = GENERATED_IELTS_LESSONS_BY_ID[seed.lessonId];
       if (!lesson) continue;
-      const firstMcq =
-        lesson.content.recall.retrievalItems.find(
+      const recallItems = lesson.content.recall.retrievalItems;
+      const targetItem =
+        recallItems[seed.itemIndex] ??
+        recallItems.find(
           (item) => item.options && item.options.length >= 2 && item.answer
-        ) ?? lesson.content.recall.retrievalItems[0];
-      if (!firstMcq) continue;
-      const card = hydrateRecallCardFromLesson(lesson, firstMcq.id, {
-        errorGenomeTag:
-          lesson.content.recall.errorGenomeTags[0] ?? 'ielts_core_rule',
+        ) ??
+        recallItems[0];
+      if (!targetItem) continue;
+      const rawTag =
+        lesson.content.recall.errorGenomeTags[seed.itemIndex] ??
+        lesson.content.recall.errorGenomeTags[0] ??
+        'eg_pacing_weight_misallocation';
+      const card = hydrateRecallCardFromLesson(lesson, targetItem.id, {
+        errorGenomeTag: normalizeIeltsErrorGenomeFamily(rawTag),
         intervalIndex: 0,
         intervalDays: 1,
         nextDueAt: new Date(0).toISOString(),
