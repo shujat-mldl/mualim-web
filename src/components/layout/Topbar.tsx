@@ -4,6 +4,7 @@ import type { RefObject } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  GraduationCap,
   HelpCircle,
   Languages,
   Lock,
@@ -54,6 +55,11 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     href: '/progress',
     isActive: (pathname) => pathname.startsWith('/progress'),
   },
+  {
+    label: 'IELTS',
+    href: '/ielts',
+    isActive: (pathname) => pathname.startsWith('/ielts'),
+  },
 ];
 
 interface TopbarProps {
@@ -84,6 +90,8 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/feedback')) return 'Speaking Feedback';
   if (pathname.startsWith('/progress')) return 'My Progress';
   if (pathname === '/ielts') return 'IELTS Preparation Studio';
+  if (pathname.startsWith('/ielts/simulations/'))
+    return 'IELTS Mock & Recall Lab';
   if (pathname.startsWith('/ielts/')) return 'IELTS 5-Stage Lesson';
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
@@ -148,14 +156,18 @@ export function Topbar({
             <nav className="topbar-primary-nav" aria-label="Primary">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const active = item.isActive(pathname);
+                const isIelts = item.href === '/ielts';
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`topbar-nav-pill ${active ? 'active' : ''}`}
+                    className={`topbar-nav-pill ${isIelts ? 'topbar-nav-pill-ielts' : ''} ${active ? 'active' : ''}`}
                     aria-current={active ? 'page' : undefined}
                   >
-                    {item.label}
+                    {isIelts ? (
+                      <GraduationCap size={14} aria-hidden="true" />
+                    ) : null}
+                    <span>{item.label}</span>
                   </Link>
                 );
               })}

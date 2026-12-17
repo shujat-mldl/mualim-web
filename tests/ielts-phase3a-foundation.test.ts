@@ -163,29 +163,40 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
     assert.match(sql, /grant\s+[\s\S]*?to\s+service_role\b/i);
   });
 
-  it('verifies IELTS navigation wiring, LearningPath roadmap-node isolation, exact 5 Topbar pills, and zero Cobalt/forbidden terms', () => {
+  it('verifies IELTS navigation wiring, LearningPath top + grand finale showcase, Login marketing, M1-M8 stage themes, exact 6 Topbar pills, and zero Cobalt/forbidden terms', () => {
     const sidebar = readRepoFile('src/components/layout/Sidebar.tsx');
     const topbar = readRepoFile('src/components/layout/Topbar.tsx');
     const learningPath = readRepoFile(
       'src/components/features/learning-path/LearningPathClient.tsx'
     );
+    const loginPage = readRepoFile('src/app/(auth)/login/page.tsx');
     const hubClient = readRepoFile(
       'src/components/features/ielts/IeltsHubClient.tsx'
     );
     const lessonClient = readRepoFile(
       'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx'
     );
+    const globalsCss = readRepoFile('src/app/globals.css');
 
     assert.match(sidebar, /href:\s*'\/ielts'/);
     assert.match(learningPath, /href="\/ielts"/);
+    assert.match(learningPath, /world-map-ielts-bridge-strip/);
     assert.match(learningPath, /ielts-pathway-launch-card/);
+    assert.match(learningPath, /ielts-finale-feature-grid/);
+    assert.doesNotMatch(
+      learningPath,
+      /<h3\b/,
+      'LearningPathClient must not use <h3> tags (semantic heading hierarchy lock)'
+    );
     assert.doesNotMatch(
       learningPath,
       /className="[^"]*roadmap-node[^"]*ielts-pathway-launch-card|className="[^"]*ielts-pathway-launch-card[^"]*roadmap-node/,
       'LearningPathClient must NOT attach .roadmap-node to the IELTS launch card'
     );
 
-    // Exact 5 PRIMARY_NAV_ITEMS in Topbar.tsx
+    assert.match(loginPage, /login-feature-tile-ielts/);
+
+    // Exact 6 PRIMARY_NAV_ITEMS in Topbar.tsx including promoted IELTS link
     const navArrayMatch = topbar.match(
       /const PRIMARY_NAV_ITEMS:\s*PrimaryNavItem\[\]\s*=\s*\[([\s\S]*?)\];/
     );
@@ -193,12 +204,38 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
     const labelMatches = navArrayMatch[1]!.match(/label:\s*'[^']+'/g) ?? [];
     assert.equal(
       labelMatches.length,
-      5,
-      `Topbar PRIMARY_NAV_ITEMS must stay at exact 5 items, found ${labelMatches.length}`
+      6,
+      `Topbar PRIMARY_NAV_ITEMS must have exact 6 items (including IELTS), found ${labelMatches.length}`
     );
+    assert.match(navArrayMatch[1]!, /label:\s*'IELTS'/);
+    assert.match(navArrayMatch[1]!, /href:\s*'\/ielts'/);
+
+    // Distinct M1–M8 stage color-contrast themes + M8 Capstone Arena
+    for (const themeClass of [
+      'ielts-module-theme-m1',
+      'ielts-module-theme-m2',
+      'ielts-module-theme-m3',
+      'ielts-module-theme-m4',
+      'ielts-module-theme-m5',
+      'ielts-module-theme-m6',
+      'ielts-module-theme-m7',
+      'ielts-module-theme-m8-capstone',
+    ]) {
+      assert.ok(
+        hubClient.includes(themeClass),
+        `IeltsHubClient.tsx must wire stage theme ${themeClass}`
+      );
+      assert.ok(
+        globalsCss.includes(`.${themeClass}`),
+        `src/app/globals.css must style .${themeClass}`
+      );
+    }
 
     const cobaltRegex = /#1D4ED8|#2563EB|--cobalt-|\bcobalt\b/i;
     for (const [name, src] of [
+      ['Topbar.tsx', topbar],
+      ['LearningPathClient.tsx', learningPath],
+      ['login/page.tsx', loginPage],
       ['IeltsHubClient.tsx', hubClient],
       ['IeltsLessonWorkspaceClient.tsx', lessonClient],
     ] as const) {

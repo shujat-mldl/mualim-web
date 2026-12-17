@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  GraduationCap,
   Loader2,
   Mic,
   ShieldCheck,
@@ -560,8 +561,8 @@ export default function LoginPage() {
           <p className="login-hero-lead">
             One joyful English studio designed for Pakistani school labs —
             guiding learners seamlessly from <strong>Foundation</strong> to{' '}
-            <strong>Advanced</strong> open-access mastery through guided voice
-            drills, classmate co-op, and live pronunciation coaching.
+            <strong>Advanced</strong> open-access mastery and full{' '}
+            <strong>IELTS Band 7.5+</strong> exam readiness.
           </p>
 
           <div className="login-visual-stage">
@@ -645,6 +646,27 @@ export default function LoginPage() {
                 </div>
               </div>
             </div>
+
+            <div className="login-feature-tile login-feature-tile-ielts">
+              <span
+                className="login-feature-icon login-feature-icon-gold"
+                aria-hidden="true"
+              >
+                <GraduationCap size={17} />
+              </span>
+              <div>
+                <span className="login-ielts-eyebrow mono">
+                  BAND 6.0 → 7.5+ · OPEN DAY 1
+                </span>
+                <div className="login-feature-title">
+                  IELTS Academic &amp; General Training Studio
+                </div>
+                <div className="login-feature-desc">
+                  40 5-Stage exam lessons, AI Writing &amp; 3-Part Live Speaking
+                  Examiner, Single-Play Listening &amp; Full 165m Mock Exams.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -654,6 +676,9 @@ export default function LoginPage() {
           </span>
           <span className="login-hero-chip">
             Foundation → Advanced Open Access
+          </span>
+          <span className="login-hero-chip login-hero-chip-gold">
+            IELTS Band 7.5+ Studio Included
           </span>
           <span className="login-hero-chip">School Computer Lab Ready</span>
         </div>
