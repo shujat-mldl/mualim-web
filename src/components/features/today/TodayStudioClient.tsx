@@ -406,7 +406,13 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
       <header className="today-welcome-bar">
         <div className="today-welcome-identity">
           <div className="today-welcome-eyebrow">
-            <span className="badge badge-teal">{student.currentStage} Stage</span>
+            <Link
+              href={`/learning-path?stage=${encodeURIComponent(selectedSnapshot.unit.stage)}`}
+              className="badge badge-teal today-stage-badge-link"
+              title={`Explore ${selectedSnapshot.unit.stage} Stage on Learning Path`}
+            >
+              {selectedSnapshot.unit.stage} Stage
+            </Link>
             <span aria-hidden="true">·</span>
             <span>{student.cohortLabel}</span>
             <span aria-hidden="true">·</span>

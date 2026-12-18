@@ -655,8 +655,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'learning-path': {
     routeKey: 'learning-path',
-    tourTitle: 'Quest World Map Guide',
-    tourBadge: 'World Map',
+    tourTitle: 'Learning Path Map Guide',
+    tourBadge: 'Learning Path',
     steps: [
       {
         id: 'world-stages',
@@ -695,17 +695,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'world-view',
         eyebrow: 'Visual or Syllabus Layout',
-        title: 'Switch Between World Map & Structured Index',
-        body: 'Flip between the visual Quest World Map and the fast Structured Index list anytime without losing your filter.',
+        title: 'Switch Between Learning Path Map & Units & Lessons List',
+        body: 'Flip between the visual Learning Path Map and the full Units & Lessons List anytime without losing your filter.',
         highlights: [
-          'Quest World Map: rich visual cards with mastery rings and stage checkpoints',
-          'Structured Index: scan every lesson title across all 4 stages quickly and open any lesson in one click',
+          'Learning Path Map: collapsible stage cards with unit mastery rings and checkpoints',
+          'Units & Lessons List: scan every unit objective and lesson spine across all 4 stages in one click',
           'Browser History Sync: Back/Forward remembers your selected view cleanly',
         ],
         urduBody:
-          'مختصر فہرست دیکھنے کے لیے یہاں سے Structured Index یا بصری نقشے پر سوئچ کریں۔',
+          'مکمل اسباق کی فہرست دیکھنے کے لیے یہاں سے Learning Path Map یا Units & Lessons List پر سوئچ کریں۔',
         tryItHint:
-          'Try toggling between Quest World Map and Structured Index right now.',
+          'Try toggling between Learning Path Map and Units & Lessons List right now.',
         targetSelector: '[data-tour="world-view-toggle"]',
         fallbackSelector: '.world-map-hero-top',
       },
@@ -725,7 +725,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           'Jump instantly between all sibling units in this Proficiency Stage',
           'Green ✓ pills mark completed units in the stage',
-          'Tap All Units to return to the full World Map',
+          'Tap All Units to return to the full Learning Path Map',
         ],
         urduBody:
           'اسی مرحلے کے یونٹس میں فوراً سوئچ کریں یا All Units دبا کر مکمل نقشے پر جائیں۔',

@@ -551,4 +551,54 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const closeBraces = (css.match(/\}/g) || []).length;
     assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
   });
+
+  it('SS1–SS3 Learning Path labels, 2-line utility copy, linked Today stage badge, and tour sync', () => {
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
+    const css = readRepoFile('src/app/globals.css');
+
+    // SS1 & SS2: LearningPathClient labels, URL param preservation, and 2-line utility copy
+    assert.match(learningPath, /Learning Path Map/);
+    assert.match(learningPath, /Units &amp; Lessons List|Units & Lessons List/);
+    assert.doesNotMatch(learningPath, /Quest World Map/);
+    assert.doesNotMatch(learningPath, /Structured Index/);
+    assert.match(learningPath, /params\.set\('view', 'structured'\)/);
+    assert.match(learningPath, /className="accordion-utility-copy is-two-line"/);
+    assert.match(learningPath, /4 progressive stages/);
+    assert.match(learningPath, /6 guided units/);
+
+    // SS3: TodayStudioClient stage badge bound & linked to selectedSnapshot.unit.stage
+    const eyebrowMatch = todayStudio.match(
+      /<div className="today-welcome-eyebrow">[\s\S]*?<\/div>/
+    );
+    assert.ok(eyebrowMatch, 'Expected .today-welcome-eyebrow block in TodayStudioClient.tsx');
+    assert.match(eyebrowMatch[0], /today-stage-badge-link/);
+    assert.match(
+      eyebrowMatch[0],
+      /\/learning-path\?stage=\$\{encodeURIComponent\(selectedSnapshot\.unit\.stage\)\}/
+    );
+    assert.match(eyebrowMatch[0], /\{selectedSnapshot\.unit\.stage\} Stage/);
+    assert.doesNotMatch(eyebrowMatch[0], /\{student\.currentStage\} Stage/);
+
+    // Tour registry synchronization
+    assert.match(tourRegistry, /Learning Path Map/);
+    assert.match(tourRegistry, /Units & Lessons List/);
+    assert.doesNotMatch(tourRegistry, /Quest World Map/);
+    assert.doesNotMatch(tourRegistry, /Structured Index/);
+
+    // Scoped CSS & balanced braces
+    assert.match(css, /\.accordion-utility-copy\.is-two-line\s*\{/);
+    assert.match(
+      css,
+      /\.badge\.badge-teal\.today-stage-badge-link:hover\s*\{[^}]*color:\s*#FFFFFF;/
+    );
+    const openBraces = (css.match(/\{/g) || []).length;
+    const closeBraces = (css.match(/\}/g) || []).length;
+    assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
+  });
 });

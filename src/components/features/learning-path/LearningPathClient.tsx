@@ -326,7 +326,7 @@ export function LearningPathClient({
               onClick={() => handleViewModeChange('roadmap')}
             >
               <Map size={13} aria-hidden="true" />
-              <span>Quest World Map</span>
+              <span>Learning Path Map</span>
             </button>
             <button
               type="button"
@@ -335,7 +335,7 @@ export function LearningPathClient({
               onClick={() => handleViewModeChange('structured')}
             >
               <ListTree size={13} aria-hidden="true" />
-              <span>Structured Index</span>
+              <span>Units &amp; Lessons List</span>
             </button>
           </div>
         </div>
@@ -351,7 +351,7 @@ export function LearningPathClient({
                 OPEN-ACCESS FLUENCY MAP · 4 STAGES
               </span>
               <h1 className="world-map-hero-title">
-                {units.length}-Unit Quest World Map
+                {units.length}-Unit Learning Path Map
               </h1>
               <p className="world-map-hero-subtitle">
                 All {units.length} units across Foundation, Developing,
@@ -475,17 +475,16 @@ export function LearningPathClient({
       {viewMode === 'roadmap' ? (
         <div className="world-map-roadmap-wrap">
           <div className="accordion-utility-bar">
-            <div className="accordion-utility-copy">
-              <strong>
-                {stageGroups.length}{' '}
-                {stageGroups.length === 1
-                  ? 'Proficiency Stage'
-                  : 'Proficiency Stages'}
+            <div className="accordion-utility-copy is-two-line">
+              <strong className="accordion-utility-line-primary">
+                {stageFilter === 'All'
+                  ? `This learning path contains 4 progressive stages, and each stage contains 6 guided units (${units.length} units total).`
+                  : `Viewing ${stageFilter} Stage (${visibleUnits.length} guided units) — part of 4 progressive stages with 6 units in each stage.`}
               </strong>
-              <span aria-hidden="true">·</span>
-              <span>
-                {visibleUnits.length} Open Units · Click any Stage Card to
-                explore units
+              <span className="accordion-utility-line-secondary">
+                {stageFilter === 'All'
+                  ? 'Click any stage card below — or tap Expand All Stages — to open its units and start practicing.'
+                  : 'Click the stage card below to collapse or explore its 6 guided units.'}
               </span>
             </div>
             <button
@@ -1009,7 +1008,7 @@ export function LearningPathClient({
           </div>
         </div>
       ) : (
-        /* Structured Index Syllabus View (SpeakUp Daylight Game Studio Theme) */
+        /* Units & Lessons List View (SpeakUp Daylight Game Studio Theme) */
         <div className="structured-index-shell">
           {stageGroups.map((group) => {
             const meta = STAGE_WORLD_META[group.stage];

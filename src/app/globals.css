@@ -17451,3 +17451,42 @@ select.form-select:not(.game-unit-select) {
     justify-content: center;
   }
 }
+
+/* SS2 & SS3: 2-Line Learning Path Utility Copy & Linked Today Stage Badge */
+.accordion-utility-copy.is-two-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  line-height: 1.44;
+}
+
+.accordion-utility-line-primary {
+  font-size: 0.93rem;
+  font-weight: 800;
+  color: #0F291E;
+}
+
+.accordion-utility-line-secondary {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.badge.badge-teal.today-stage-badge-link {
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.14s ease;
+}
+
+.badge.badge-teal.today-stage-badge-link:hover {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
