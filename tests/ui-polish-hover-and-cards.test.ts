@@ -295,24 +295,26 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       /\.topbar-dropdown-trigger\.active:hover\s*\{[^}]*color:\s*#FFFFFF;/
     );
 
-    // SS3: Stage-scoped resolveStageActiveUnit + sibling Stage Command Card button + Checkpoint 1 & 2 routing
+    // SS3: Stage-scoped resolveStageActiveUnit + sibling Stage Command Card button + clean Checkpoint 1 & 2 banners
     assert.match(learningPath, /export function resolveStageActiveUnit\(/);
     assert.match(learningPath, /className="stage-banner-quick-action"/);
     assert.match(learningPath, /stage-go-active-btn/);
     assert.match(learningPath, /Go to Active Unit →/);
+    assert.match(learningPath, /href=\{`\/units\/\$\{stageActiveUnit\.id\}`\}/);
     assert.doesNotMatch(
       learningPath,
       /<button[^>]*stage-accordion-trigger[\s\S]*?stage-go-active-btn[\s\S]*?<\/button>/,
       'stage-go-active-btn must NOT be nested inside <button className="stage-accordion-trigger">'
     );
-    assert.match(
-      learningPath,
-      /\/units\/\$\{stageActiveUnit\?\.id \?\? activeUnitId\}/
-    );
     assert.doesNotMatch(
       learningPath,
       /href=\{`\/units\/\$\{activeUnitId\}`\}/,
       'Checkpoint banners must not hardcode global activeUnitId'
+    );
+    assert.doesNotMatch(
+      learningPath,
+      /'Go to Active Unit'(?!\s*→)/,
+      'Checkpoint banners must not render redundant bare Go to Active Unit buttons'
     );
 
     // SS4: ProgressUnitList dropdown, Open Learning Path rename, stage top accents & live lesson/vocab telemetry
@@ -426,6 +428,54 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.equal(
       selectLeastOverlappingDockPlacement(fullBottomTarget, candidates, 1280),
       'top-right'
+    );
+  });
+
+  it('SS1–SS4 surgical polish: compact Today vocab spacing + footer, clean checkpoint banners, and 48px aligned welcome bar controls', () => {
+    const css = readRepoFile('src/app/globals.css');
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+
+    // SS1: No bloated space-between on .today-vocab-mini-list; 4 featured words + .today-vocab-footer
+    assert.doesNotMatch(
+      css,
+      /\.today-vocab-mini-list\s*\{[^}]*justify-content:\s*space-between;/
+    );
+    assert.match(
+      css,
+      /\.today-vocab-card\s+\.today-vocab-mini-list\s*\{[^}]*justify-content:\s*flex-start;/
+    );
+    assert.match(todayStudio, /\.slice\(0,\s*4\)/);
+    assert.match(todayStudio, /className="today-vocab-footer"/);
+    assert.match(todayStudio, /All \{selectedSnapshot\.unit\.totalVocabCount\} Words →/);
+
+    // SS2 & SS3: Stage Command Cards keep Go to Active Unit →, checkpoint banners only link to View Trophy Passport when passed
+    assert.match(learningPath, /stage-go-active-btn/);
+    assert.match(learningPath, /Go to Active Unit →/);
+    const checkpointBlocks = learningPath.match(
+      /className=\{`checkpoint-banner[\s\S]*?View Trophy Passport[\s\S]*?<\/div>/g
+    );
+    assert.ok(checkpointBlocks && checkpointBlocks.length === 2);
+    for (const block of checkpointBlocks) {
+      assert.doesNotMatch(block, /Go to Active Unit/);
+    }
+
+    // SS4: Pixel-aligned Today welcome bar + 48px / 14px radius stat pill & unit selector
+    assert.match(
+      css,
+      /\.today-welcome-bar\s*\{[^}]*align-items:\s*center;/
+    );
+    assert.match(
+      css,
+      /\.today-stat-pill\s*\{[^}]*height:\s*48px;[^}]*border-radius:\s*14px;/
+    );
+    assert.match(
+      css,
+      /\.today-unit-selector-wrap\s*\{[^}]*height:\s*48px;[^}]*border-radius:\s*14px;/
     );
   });
 });

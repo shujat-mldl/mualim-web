@@ -371,10 +371,20 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     'Describing Your Favorite Place in Your City';
   const encodedWarmUp = encodeURIComponent(currentWarmUp);
 
-  // Featured 3 vocabulary words (unpracticed first)
+  // Featured 4 vocabulary words (unpracticed first)
   const featuredVocab = [...selectedSnapshot.vocab]
     .sort((a, b) => Number(a.practiced) - Number(b.practiced))
-    .slice(0, 3);
+    .slice(0, 4);
+
+  const vocabPct =
+    selectedSnapshot.unit.totalVocabCount > 0
+      ? Math.round(
+          (selectedSnapshot.unit.practicedVocabCount /
+            selectedSnapshot.unit.totalVocabCount) *
+            100
+        )
+      : 0;
+  const vocabTone = getProgressTone(vocabPct);
 
   const practiceTargetUnitId = selectedSnapshot.unit.id;
 
@@ -1083,6 +1093,45 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               })}
             </div>
           )}
+
+          {/* Bottom Unit Vocabulary Progress Footer */}
+          <div className="today-vocab-footer">
+            <div className="today-spine-mastery-wrap">
+              <div className="today-spine-mastery-head">
+                <span className="today-spine-mastery-label">
+                  {selectedSnapshot.unit.practicedVocabCount}/
+                  {selectedSnapshot.unit.totalVocabCount} words active
+                </span>
+                <span
+                  className="today-spine-mastery-pct mono"
+                  style={{ color: vocabTone.textHex }}
+                >
+                  {vocabPct}%
+                </span>
+              </div>
+              <div
+                className="progress-track today-spine-mastery-track"
+                role="progressbar"
+                aria-label={`Unit ${selectedSnapshot.unit.orderIndex} vocabulary progress`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={vocabTone.clampedPct}
+              >
+                <div
+                  className={vocabTone.fillClass}
+                  style={{ width: vocabTone.barWidthCss }}
+                />
+              </div>
+            </div>
+
+            <Link
+              href={`/practice/vocabulary?unit=${encodeURIComponent(practiceTargetUnitId)}`}
+              className="btn btn-ghost btn-sm"
+              style={{ color: 'var(--teal-700)', flexShrink: 0 }}
+            >
+              All {selectedSnapshot.unit.totalVocabCount} Words →
+            </Link>
+          </div>
         </section>
       </div>
 

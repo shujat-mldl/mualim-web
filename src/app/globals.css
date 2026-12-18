@@ -3113,7 +3113,7 @@ select.form-select:not(.game-unit-select) {
 
 .today-welcome-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
@@ -3131,7 +3131,7 @@ select.form-select:not(.game-unit-select) {
   font-size: 14px;
   font-weight: 700;
   color: var(--ink-500);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .today-welcome-title {
@@ -3140,6 +3140,7 @@ select.form-select:not(.game-unit-select) {
   letter-spacing: -0.025em;
   color: var(--ink-900);
   line-height: 1.18;
+  margin: 0;
 }
 
 .today-welcome-controls {
@@ -3149,37 +3150,56 @@ select.form-select:not(.game-unit-select) {
   flex-wrap: wrap;
 }
 
+.badge.today-stat-pill,
 .today-stat-pill {
-  min-height: 46px;
-  padding: 8px 16px;
-  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
   border-width: 2px;
+  border-style: solid;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1;
+  box-sizing: border-box;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08);
+  margin: 0;
 }
 
 .today-unit-selector-wrap {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   gap: 0;
   position: relative;
-  border-radius: 16px;
-  border: 2.5px solid #0F766E;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 2px solid #0F766E;
   background: #FFFFFF;
-  box-shadow: 0 4px 0 rgba(15, 118, 110, 0.22);
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.22);
+  box-sizing: border-box;
   overflow: hidden;
+  margin: 0;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .today-unit-selector-wrap:hover {
   border-color: #04483C;
-  box-shadow: 0 4px 0 rgba(4, 72, 60, 0.28);
+  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.28);
 }
 
 .today-unit-selector-tag {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
   padding: 0 14px;
-  align-self: stretch;
+  height: 100%;
+  line-height: 1;
   background: linear-gradient(180deg, #0F766E 0%, #04483C 100%);
   color: #FFFFFF;
   font-size: 12px;
@@ -3189,10 +3209,12 @@ select.form-select:not(.game-unit-select) {
 }
 
 .today-unit-select {
-  min-height: 52px;
-  min-width: 420px;
-  max-width: 540px;
-  padding: 10px 56px 10px 14px;
+  height: 100%;
+  min-height: 0;
+  min-width: 380px;
+  max-width: 520px;
+  padding: 0 48px 0 14px;
+  line-height: 44px;
   border: none;
   border-radius: 0;
   background-color: #FFFFFF;
@@ -3201,7 +3223,7 @@ select.form-select:not(.game-unit-select) {
   -webkit-appearance: none;
   -moz-appearance: none;
   color: #09111E;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -3213,6 +3235,15 @@ select.form-select:not(.game-unit-select) {
 .today-unit-selector-wrap:has(.today-unit-select:focus-visible) {
   outline: 2px solid var(--cobalt-600);
   outline-offset: 2px;
+}
+
+.today-unit-selector-wrap .select-chevron-badge {
+  width: 32px;
+  height: 32px;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 9px;
 }
 
 .select-chevron-badge {
@@ -16420,18 +16451,21 @@ select.form-select:not(.game-unit-select) {
 
 .today-lesson-spine-card .today-spine-list,
 .today-vocab-card .today-vocab-mini-list {
-  flex: 1;
-  justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-start;
 }
 
-.today-spine-footer {
-  margin-top: 16px;
-  padding-top: 14px;
+.today-spine-footer,
+.today-vocab-footer {
+  margin-top: auto;
+  padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 

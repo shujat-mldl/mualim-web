@@ -929,16 +929,14 @@ export function LearningPathClient({
                           : 'Master all Foundation & Developing units to earn the Stage Checkpoint 1 Trophy!'}
                       </span>
                     </div>
-                    <Link
-                      href={
-                        checkpoint1Passed
-                          ? '/progress'
-                          : `/units/${stageActiveUnit?.id ?? activeUnitId}`
-                      }
-                      className="btn btn-secondary btn-sm"
-                    >
-                      {checkpoint1Passed ? 'View Trophy Passport' : 'Go to Active Unit'}
-                    </Link>
+                    {checkpoint1Passed ? (
+                      <Link
+                        href="/progress"
+                        className="btn btn-secondary btn-sm"
+                      >
+                        View Trophy Passport
+                      </Link>
+                    ) : null}
                   </div>
                 ) : null}
 
@@ -978,16 +976,14 @@ export function LearningPathClient({
                           : 'Master all Intermediate units to earn the Stage Checkpoint 2 Trophy!'}
                       </span>
                     </div>
-                    <Link
-                      href={
-                        checkpoint2Passed
-                          ? '/progress'
-                          : `/units/${stageActiveUnit?.id ?? activeUnitId}`
-                      }
-                      className="btn btn-secondary btn-sm"
-                    >
-                      {checkpoint2Passed ? 'View Trophy Passport' : 'Go to Active Unit'}
-                    </Link>
+                    {checkpoint2Passed ? (
+                      <Link
+                        href="/progress"
+                        className="btn btn-secondary btn-sm"
+                      >
+                        View Trophy Passport
+                      </Link>
+                    ) : null}
                   </div>
                 ) : null}
               </Fragment>
