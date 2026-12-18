@@ -344,6 +344,10 @@ export interface ProgressUnitSummary {
   title: string;
   progressPct: number;
   status: UnitUnlockStatus;
+  lessonsCompleted?: number;
+  totalLessons?: number;
+  practicedVocabCount?: number;
+  totalVocabCount?: number;
 }
 
 export interface ProgressViewModel {

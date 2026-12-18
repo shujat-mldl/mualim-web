@@ -3812,12 +3812,12 @@ select.form-select:not(.game-unit-select) {
   padding: 7px 10px;
 }
 
-/* Band 2: 7-col Guided Lesson Spine + 5-col Practice & Coaching Stack */
+/* Band 2: 7-col Guided Lesson Spine + 5-col Unit Vocabulary (equal-height) */
 .today-band-2 {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .today-spine-eyebrow-row {
@@ -16448,4 +16448,501 @@ select.form-select:not(.game-unit-select) {
     align-items: flex-start;
     justify-content: space-between;
   }
+}
+
+/* ==========================================================================
+   SS1–SS6 — TODAY BAND 2/3 BALANCE, TOPBAR DROPDOWN, STAGE ACTIVE ROUTING,
+   PASSPORT DROPDOWN/CARDS & MILESTONES VS. COMPETENCIES PROPORTIONS
+   ========================================================================== */
+
+/* SS1: Equal-height Today Band 2 + Full-width 2-col Today Band 3 */
+.today-lesson-spine-card,
+.today-vocab-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.today-lesson-spine-card .today-spine-list,
+.today-vocab-card .today-vocab-mini-list {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.today-spine-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.today-spine-mastery-wrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.today-spine-mastery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.today-spine-mastery-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.today-spine-mastery-pct {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.progress-track.today-spine-mastery-track {
+  height: 8px;
+  border-radius: 999px;
+}
+
+.today-band-3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.today-gym-card,
+.today-pulse-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .today-band-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SS2: Collapsible Topbar "Studios & Progress" Dropdown */
+.topbar-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topbar-dropdown-trigger {
+  gap: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.topbar-dropdown-trigger.is-open:not(.active) {
+  color: #064E3B;
+  background: rgba(15, 118, 110, 0.12);
+}
+
+.topbar-dropdown-trigger.active:hover {
+  background: linear-gradient(180deg, #0D6930 0%, #043927 100%);
+  border-color: #043927;
+  color: #FFFFFF;
+}
+
+.topbar-dropdown-chevron {
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.topbar-dropdown-chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+.topbar-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 292px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  box-shadow:
+    0 18px 38px rgba(15, 23, 42, 0.16),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1040;
+}
+
+.topbar-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: #0F172A;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.topbar-dropdown-item:hover:not(.active) {
+  background: #F0FDF4;
+  border-color: #A7F3D0;
+  color: #064E3B;
+}
+
+.topbar-dropdown-item.active,
+.topbar-dropdown-item.active:hover {
+  background: linear-gradient(180deg, #0F766E 0%, #04483C 100%);
+  border-color: #04483C;
+  color: #FFFFFF;
+}
+
+.topbar-dropdown-item-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ECFDF5;
+  color: #0F766E;
+  border: 1px solid #CCFBF1;
+}
+
+.topbar-dropdown-item.active .topbar-dropdown-item-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.topbar-dropdown-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.topbar-dropdown-item-label {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.topbar-dropdown-item-desc {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.topbar-dropdown-item.active .topbar-dropdown-item-desc {
+  color: #CCFBF1;
+}
+
+/* SS3: Stage Command Card Sibling Quick Action ("Go to Active Unit →") */
+.world-stage-banner {
+  flex-wrap: wrap;
+}
+
+.world-stage-banner .stage-accordion-heading {
+  flex: 1 1 520px;
+  width: auto;
+  min-width: 0;
+}
+
+.stage-banner-quick-action {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn.stage-go-active-btn {
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1.5px solid var(--stage-border);
+  background: #FFFFFF;
+  color: var(--stage-ink);
+  box-shadow: 0 2px 0 rgba(15, 41, 30, 0.08);
+}
+
+.btn.stage-go-active-btn:hover:not(:disabled) {
+  background: var(--stage-ink);
+  border-color: var(--stage-ink);
+  color: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  .stage-banner-quick-action {
+    width: 100%;
+  }
+  .btn.stage-go-active-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* SS4: Progress Stage Filter Dropdown & Beautified 24 Passport Unit Cards */
+.passport-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.passport-stage-select-wrap {
+  min-height: 42px;
+}
+
+.passport-stage-select {
+  min-width: 214px;
+  font-size: 14px;
+  padding-right: 40px;
+}
+
+.passport-unit-card {
+  gap: 12px;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--card-border);
+  border-top-width: 4px;
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.passport-unit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.passport-unit-card.is-stage-foundation {
+  border-top-color: #10B981;
+  background: linear-gradient(180deg, #F3FDF8 0%, #FFFFFF 36%);
+}
+
+.passport-unit-card.is-stage-developing {
+  border-top-color: #0D9488;
+  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 36%);
+}
+
+.passport-unit-card.is-stage-intermediate {
+  border-top-color: #EA580C;
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 36%);
+}
+
+.passport-unit-card.is-stage-advanced {
+  border-top-color: #BE185D;
+  background: linear-gradient(180deg, #FDF2F8 0%, #FFFFFF 36%);
+}
+
+.passport-unit-card.active {
+  box-shadow:
+    0 0 0 1.5px rgba(15, 118, 110, 0.25),
+    0 6px 16px rgba(15, 118, 110, 0.1);
+}
+
+.passport-unit-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.passport-unit-status-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  font-weight: 800;
+}
+
+.passport-unit-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.passport-unit-progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.passport-unit-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.passport-telemetry-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.passport-telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.passport-telemetry-pct {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.progress-track.passport-unit-track {
+  height: 8px;
+  border-radius: 999px;
+}
+
+.btn.passport-focus-btn {
+  color: var(--teal-700);
+  border: 1.5px solid #CCFBF1;
+  background: #F0FDFA;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn.passport-focus-btn:hover:not(:disabled) {
+  background: #CCFBF1;
+  border-color: var(--teal-600);
+  color: #064E3B;
+}
+
+/* SS6: Bigger Earned Fluency Milestones + Smaller Compact Five English Competencies */
+.milestones-showcase-card {
+  padding: 24px 26px;
+}
+
+.milestones-showcase-card .milestones-unlocked-badge {
+  font-size: 13.5px;
+  padding: 6px 13px;
+}
+
+.milestones-showcase-card .milestone-badge-grid {
+  gap: 14px;
+}
+
+.milestones-showcase-card .milestone-badge-tile {
+  padding: 16px 16px;
+  min-height: 118px;
+  gap: 13px;
+  border-radius: 16px;
+}
+
+.milestones-showcase-card .milestone-badge-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+}
+
+.milestones-showcase-card .milestone-badge-title {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.milestones-showcase-card .milestone-badge-detail {
+  font-size: 12.5px;
+  margin-top: 5px;
+}
+
+.milestones-showcase-card .milestone-micro-track {
+  height: 7px;
+  margin-top: 9px;
+}
+
+.competencies-compact-card {
+  padding: 15px 18px;
+}
+
+.competencies-compact-card .card-header {
+  margin-bottom: 10px;
+}
+
+.competencies-compact-card .fluency-radar-wrap {
+  padding: 10px 10px 8px;
+  margin: 0;
+  gap: 8px;
+  border-radius: 14px;
+}
+
+.competencies-compact-card .fluency-radar-svg {
+  max-width: 226px;
+}
+
+.competencies-compact-card .fluency-radar-legend {
+  padding-top: 7px;
+  gap: 6px;
+}
+
+.competencies-compact-card .fluency-radar-pill {
+  padding: 3px 9px;
+  font-size: 11.5px;
+}
+
+.competencies-compact-card .competency-skill-list {
+  gap: 0;
+}
+
+.competencies-compact-card .skill-row.competency-skill-card {
+  padding: 7px 11px;
+  margin-bottom: 6px;
+  gap: 4px;
+  border-radius: 11px;
+}
+
+.competencies-compact-card .skill-row.competency-skill-card:last-child {
+  margin-bottom: 0;
+}
+
+.competencies-compact-card .competency-skill-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+.competencies-compact-card .competency-skill-name {
+  font-size: 13.5px;
+}
+
+.competencies-compact-card .competency-skill-pct {
+  font-size: 13px;
+}
+
+.competencies-compact-card .progress-track.competency-progress-track {
+  height: 7px;
 }

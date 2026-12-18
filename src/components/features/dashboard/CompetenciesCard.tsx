@@ -31,19 +31,14 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
     competencies.length > 0 && competencies.every((c) => c.score === 0);
 
   return (
-    <section className="mualim-card col-6">
+    <section className="mualim-card col-6 competencies-compact-card">
       <div className="card-header">
-        <div>
-          <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-            Live Mastery
-          </div>
-          <h2
-            className="card-title"
-            style={{ fontSize: '20px', fontWeight: 800, color: '#064E3B' }}
-          >
-            Five English Competencies
-          </h2>
-        </div>
+        <h2
+          className="card-title"
+          style={{ fontSize: '18.5px', fontWeight: 800, color: '#064E3B' }}
+        >
+          Five English Competencies
+        </h2>
         <Link
           href="/progress"
           className="btn btn-ghost btn-sm"
@@ -81,7 +76,7 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
                     className={`competency-skill-icon ${tier.toneClass}`}
                     aria-hidden="true"
                   >
-                    <SkillIcon size={16} />
+                    <SkillIcon size={14} />
                   </span>
                   <span className="competency-skill-name">{item.name}</span>
                   <span className={`competency-tier-pill ${tier.toneClass}`}>

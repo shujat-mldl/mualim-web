@@ -6,7 +6,6 @@ import {
   Compass,
   Headphones,
   Layers,
-  Map,
   Mic,
   PenLine,
   Sparkles,
@@ -314,13 +313,6 @@ export default async function ProgressPage() {
               <Compass size={14} aria-hidden="true" />
               <span>{"← Today's Studio"}</span>
             </Link>
-            <Link
-              href="/learning-path"
-              className="btn btn-outline-white btn-sm"
-            >
-              <Map size={14} aria-hidden="true" />
-              <span>{data.totalUnitsCount}-Unit World Map</span>
-            </Link>
             <Link href="/speaking-studio" className="btn btn-white btn-sm">
               <Mic size={14} aria-hidden="true" />
               <span>AI Speaking Studio</span>
@@ -427,20 +419,18 @@ export default async function ProgressPage() {
       </div>
 
       {/* Earned Fluency Milestones Showcase Strip */}
-      <section className="mualim-card" aria-label="Earned Fluency Milestones">
+      <section
+        className="mualim-card milestones-showcase-card"
+        aria-label="Earned Fluency Milestones"
+      >
         <div className="card-header">
-          <div>
-            <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-              Passport Stamps
-            </div>
-            <h2
-              className="card-title"
-              style={{ fontSize: '21px', fontWeight: 800, color: '#064E3B' }}
-            >
-              Earned Fluency Milestones
-            </h2>
-          </div>
-          <span className="badge badge-emerald mono">
+          <h2
+            className="card-title milestones-showcase-heading"
+            style={{ fontSize: '23px', fontWeight: 800, color: '#064E3B' }}
+          >
+            Earned Fluency Milestones
+          </h2>
+          <span className="badge badge-emerald mono milestones-unlocked-badge">
             {earnedBadgesCount} / {milestoneBadges.length} unlocked
           </span>
         </div>
@@ -456,7 +446,7 @@ export default async function ProgressPage() {
                 }`}
               >
                 <div className="milestone-badge-icon" aria-hidden="true">
-                  <Icon size={19} />
+                  <Icon size={22} />
                 </div>
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="milestone-badge-title">
@@ -487,20 +477,18 @@ export default async function ProgressPage() {
         </div>
       </section>
 
-      {/* Middle Row: 5-Competency Pentagon + Cushioned Skill Cards */}
-      <section className="mualim-card" data-tour="progress-competencies">
+      {/* Middle Row: 5-Competency Pentagon + Compact Skill Cards */}
+      <section
+        className="mualim-card competencies-compact-card"
+        data-tour="progress-competencies"
+      >
         <div className="card-header">
-          <div>
-            <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-              Live Mastery
-            </div>
-            <h2
-              className="card-title"
-              style={{ fontSize: '21px', fontWeight: 800, color: '#064E3B' }}
-            >
-              Five English Competencies
-            </h2>
-          </div>
+          <h2
+            className="card-title"
+            style={{ fontSize: '18.5px', fontWeight: 800, color: '#064E3B' }}
+          >
+            Five English Competencies
+          </h2>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span className="badge badge-emerald mono">
               Avg {avgCompetencyPct}%
@@ -513,8 +501,8 @@ export default async function ProgressPage() {
           {pentDims.length >= 3 ? (
             <div className="fluency-radar-wrap col-5">
               <svg
-                width="300"
-                height="252"
+                width="226"
+                height="190"
                 viewBox="0 0 300 252"
                 role="img"
                 aria-label={`Five English competencies pentagon chart: ${pentAriaSummary}`}
@@ -668,7 +656,7 @@ export default async function ProgressPage() {
                         className={`competency-skill-icon ${tier.toneClass}`}
                         aria-hidden="true"
                       >
-                        <SkillIcon size={16} />
+                        <SkillIcon size={14} />
                       </span>
                       <span className="competency-skill-name">{item.name}</span>
                       <span

@@ -609,14 +609,37 @@ export async function loadTodayStudioViewModel(
 export async function loadProgressViewModel(): Promise<ProgressViewModel> {
   const ctx = await loadAggregatedStudentContext();
 
-  const unitSummaries = ctx.units.map((unit) => ({
-    id: unit.id,
-    orderIndex: unit.orderIndex,
-    stage: unit.stage,
-    title: unit.title,
-    progressPct: getUnitProgressPct(unit, ctx.progressByLessonId),
-    status: ctx.unitStatuses[unit.id] ?? 'unlocked',
-  }));
+  const masteredVocabKeys = new Set<string>();
+  for (const item of ctx.vocabProgress) {
+    if (item.practiced || item.pronunciationVerified) {
+      masteredVocabKeys.add(`${item.unitId}::${item.word.toLowerCase()}`);
+    }
+  }
+
+  const unitSummaries = ctx.units.map((unit) => {
+    const lessonsCompleted = unit.lessons.filter(
+      (lesson) =>
+        normalizeCompletedSteps(
+          ctx.progressByLessonId[lesson.id]?.completedSteps ?? []
+        ).length >= 5
+    ).length;
+    const practicedVocabCount = unit.vocab.filter((vocabItem) =>
+      masteredVocabKeys.has(`${unit.id}::${vocabItem.word.toLowerCase()}`)
+    ).length;
+
+    return {
+      id: unit.id,
+      orderIndex: unit.orderIndex,
+      stage: unit.stage,
+      title: unit.title,
+      progressPct: getUnitProgressPct(unit, ctx.progressByLessonId),
+      status: ctx.unitStatuses[unit.id] ?? 'unlocked',
+      lessonsCompleted,
+      totalLessons: unit.lessons.length,
+      practicedVocabCount,
+      totalVocabCount: unit.vocab.length,
+    };
+  });
 
   const completedUnitsCount = unitSummaries.filter(
     (u) => u.progressPct >= 100
@@ -629,12 +652,6 @@ export async function loadProgressViewModel(): Promise<ProgressViewModel> {
     (sum, u) => sum + u.vocab.length,
     0
   );
-  const masteredVocabKeys = new Set<string>();
-  for (const item of ctx.vocabProgress) {
-    if (item.practiced || item.pronunciationVerified) {
-      masteredVocabKeys.add(`${item.unitId}::${item.word.toLowerCase()}`);
-    }
-  }
   const practicedVocabCount = masteredVocabKeys.size;
 
   return {

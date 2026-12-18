@@ -335,6 +335,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     : 0;
   const readinessTone = getProgressTone((completedStepsCount / 5) * 100);
   const overallMasteryTone = getProgressTone(data.overallProgressPct);
+  const unitMasteryTone = getProgressTone(selectedSnapshot.unit.progressPct);
   const isRecommendedMatch =
     focusLesson !== null && focusLesson.id === data.recommendedLesson.lessonId;
   const missionSummary = isRecommendedMatch
@@ -748,7 +749,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         </div>
       </div>
 
-      {/* BAND 2 — Guided Lesson Unit Spine (7 cols) + Practice & Coaching Stack (5 cols) */}
+      {/* BAND 2 — Equal-Height Guided Lesson Unit Spine (7 cols) + Unit Vocabulary (5 cols) */}
       <div className="today-band-2">
         {/* Left (7 cols): Guided Lesson Unit Spine (100% Open Access) */}
         <section
@@ -873,235 +874,269 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               );
             })}
           </div>
+
+          {/* Bottom Unit Mastery Summary Footer */}
+          <div className="today-spine-footer">
+            <div className="today-spine-mastery-wrap">
+              <div className="today-spine-mastery-head">
+                <span className="today-spine-mastery-label">Unit Mastery</span>
+                <span
+                  className="today-spine-mastery-pct mono"
+                  style={{ color: unitMasteryTone.textHex }}
+                >
+                  {selectedSnapshot.unit.progressPct}%
+                </span>
+              </div>
+              <div
+                className="progress-track today-spine-mastery-track"
+                role="progressbar"
+                aria-label={`Unit ${selectedSnapshot.unit.orderIndex} mastery`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={unitMasteryTone.clampedPct}
+              >
+                <div
+                  className={unitMasteryTone.fillClass}
+                  style={{ width: unitMasteryTone.barWidthCss }}
+                />
+              </div>
+            </div>
+
+            <Link
+              href={`/units/${selectedSnapshot.unit.id}`}
+              className="btn btn-ghost btn-sm"
+              style={{ color: 'var(--teal-700)', flexShrink: 0 }}
+            >
+              Unit Classroom →
+            </Link>
+          </div>
         </section>
 
-        {/* Right (5 cols): Practice & Coaching Bento Stack (3 Crisp Cards) */}
-        <div className="today-practice-stack">
-          {/* Card 1: Vocabulary Flashcard Preview */}
-          <section
-            className="mualim-card today-vocab-card"
-            data-tour="today-vocab-preview"
-          >
-            <div className="today-card-head" style={{ marginBottom: '12px' }}>
-              <div>
-                <div className="today-spine-eyebrow-row">
-                  <span className="badge badge-teal mono">
-                    {selectedSnapshot.unit.practicedVocabCount}/
-                    {selectedSnapshot.unit.totalVocabCount} practiced
-                  </span>
-                </div>
-                <h2 className="card-title" style={{ marginTop: '5px' }}>
-                  Unit {selectedSnapshot.unit.orderIndex} Vocabulary
-                </h2>
-              </div>
-
-              <Link
-                href={`/practice/vocabulary?unit=${encodeURIComponent(practiceTargetUnitId)}`}
-                className="btn btn-secondary btn-sm"
-                style={{ flexShrink: 0 }}
-              >
-                <Layers size={15} aria-hidden="true" />
-                <span>Flashcard Deck →</span>
-              </Link>
-            </div>
-
-            {featuredVocab.length === 0 ? (
-              <p style={{ fontSize: '15px', color: 'var(--ink-500)' }}>
-                Unit vocabulary flashcards appear alongside this unit’s lessons.
-              </p>
-            ) : (
-              <div className="today-vocab-mini-list">
-                {featuredVocab.map((item) => {
-                  const isWordLoading =
-                    ttsSnapshot.phase === 'loading' &&
-                    ttsSnapshot.activeText === item.word;
-                  const isWordPlaying =
-                    ttsSnapshot.phase === 'playing' &&
-                    ttsSnapshot.activeText === item.word;
-                  const isWordActive = isWordLoading || isWordPlaying;
-                  const stress = deriveSyllableStressChallenge({
-                    ...item,
-                    unitId: selectedSnapshot.unit.id,
-                    unitNumber: selectedSnapshot.unit.orderIndex,
-                    unitTitle: selectedSnapshot.unit.title,
-                    stage: selectedSnapshot.unit.stage,
-                  });
-
-                  return (
-                    <div
-                      key={item.word}
-                      className="today-vocab-mini-card"
-                      style={{ alignItems: 'flex-start' }}
-                    >
-                      <button
-                        type="button"
-                        className={`today-vocab-audio-btn ${isWordActive ? 'is-playing' : ''}`}
-                        aria-label={
-                          isWordPlaying
-                            ? `Stop playing ${item.word}`
-                            : `Listen to ${item.word}`
-                        }
-                        aria-pressed={isWordActive}
-                        onClick={() =>
-                          handlePlayAudio(
-                            item.word,
-                            `Practice saying "${item.word}" aloud.`
-                          )
-                        }
-                      >
-                        {isWordLoading ? (
-                          <Loader2
-                            size={16}
-                            className="animate-spin"
-                            aria-hidden="true"
-                          />
-                        ) : isWordPlaying ? (
-                          <Square size={14} aria-hidden="true" />
-                        ) : (
-                          <Volume2 size={16} aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <div className="today-vocab-mini-body">
-                        <div className="today-vocab-word-row">
-                          <strong className="today-vocab-word">
-                            {item.word}
-                          </strong>
-                          <span className="today-vocab-ipa mono">
-                            {item.ipa}
-                          </span>
-                          {stress ? (
-                            <span
-                              className="badge badge-teal mono"
-                              style={{ fontSize: '11.5px' }}
-                            >
-                              {stress.stressPatternLabel}
-                            </span>
-                          ) : null}
-                        </div>
-                        {urduSupport && item.urdu ? (
-                          <div className="today-vocab-urdu" lang="ur" dir="rtl">
-                            <bdi className="urdu-gloss-text">{item.urdu}</bdi>
-                          </div>
-                        ) : null}
-                        <p
-                          style={{
-                            fontSize: '13.5px',
-                            color: '#1E293B',
-                            lineHeight: 1.48,
-                            margin: '4px 0 0',
-                          }}
-                        >
-                          &ldquo;{item.ex}&rdquo;
-                        </p>
-                        <div style={{ marginTop: '6px' }}>
-                          <InlineListenRepeatRow
-                            key={`today-vocab-${selectedSnapshot.unit.id}-${item.word}`}
-                            targetText={item.ex}
-                            mode="sentence"
-                            requiredPhrase={item.word}
-                            compact
-                            showSlowButton={false}
-                            contextLabel={`Vocabulary Sentence · ${item.word}`}
-                            pronunciationHints={[
-                              {
-                                word: item.word,
-                                ipa: item.ipa,
-                                ...(stress
-                                  ? { stress: stress.stressPatternLabel }
-                                  : {}),
-                              },
-                            ]}
-                            listenLabel="Hear Sentence"
-                            repeatLabel="Repeat Sentence"
-                            xpBadgeText="+5 XP"
-                            isVerifiedExternal={item.pronunciationVerified}
-                            onVerified={async () => {
-                              const res = await toggleVocabProgressAction({
-                                unitId: selectedSnapshot.unit.id,
-                                word: item.word,
-                                practiced: true,
-                                pronunciationVerified: true,
-                              });
-                              if (res.ok && res.xpAwarded > 0) {
-                                dispatchFluencyXpUpdate({
-                                  delta: res.xpAwarded,
-                                  ...(res.newTotalXp !== undefined
-                                    ? { newTotalXp: res.newTotalXp }
-                                    : {}),
-                                });
-                              }
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      <Link
-                        href={`/practice/vocabulary?unit=${encodeURIComponent(selectedSnapshot.unit.id)}&q=${encodeURIComponent(item.word)}`}
-                        className="today-vocab-open-link"
-                        aria-label={`Practice ${item.word} in Flashcard Deck`}
-                      >
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </section>
-
-          <div
-            data-tour="today-practice-retries"
-            style={{ display: 'flex', flexDirection: 'column', gap: 'inherit' }}
-          >
-            {/* Card 2: SpeakUp Skill Gym */}
-            <section className="mualim-card today-gym-card">
-            <div className="today-gym-head">
-              <SpeakUpCoachAvatar variant="gym" size={60} />
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <span
-                  className="kpi-eyebrow"
-                  style={{ color: 'var(--teal-700)' }}
-                >
-                  Extra Practice
+        {/* Right (5 cols): Vocabulary Flashcard Preview */}
+        <section
+          className="mualim-card today-vocab-card"
+          data-tour="today-vocab-preview"
+        >
+          <div className="today-card-head" style={{ marginBottom: '12px' }}>
+            <div>
+              <div className="today-spine-eyebrow-row">
+                <span className="badge badge-teal mono">
+                  {selectedSnapshot.unit.practicedVocabCount}/
+                  {selectedSnapshot.unit.totalVocabCount} practiced
                 </span>
-                <h2 className="card-title" style={{ marginTop: '2px' }}>
-                  Skill Gym · Zero-Penalty Drills
-                </h2>
-                <p className="today-gym-sub">
-                  Build sentence speed with grammar puzzle cards and guided
-                  writing feedback.
-                </p>
               </div>
+              <h2 className="card-title" style={{ marginTop: '5px' }}>
+                Unit {selectedSnapshot.unit.orderIndex} Vocabulary
+              </h2>
             </div>
 
-            <div className="today-gym-actions">
-              <Link
-                href={`/practice/writing-grammar?unit=${encodeURIComponent(practiceTargetUnitId)}`}
-                className="btn btn-secondary btn-sm"
-              >
-                <Dumbbell size={15} aria-hidden="true" />
-                <span>Grammar Puzzle Deck</span>
-              </Link>
-              <Link
-                href={`/practice/writing-grammar?unit=${encodeURIComponent(practiceTargetUnitId)}#writing`}
-                className="btn btn-secondary btn-sm"
-              >
-                <PenLine size={15} aria-hidden="true" />
-                <span>Guided Writing Pad</span>
-              </Link>
-              <Link
-                href={`/practice/listening?unit=${encodeURIComponent(practiceTargetUnitId)}`}
-                className="btn btn-secondary btn-sm"
-              >
-                <Headphones size={15} aria-hidden="true" />
-                <span>Ear-First Listening Quests</span>
-              </Link>
-            </div>
-          </section>
+            <Link
+              href={`/practice/vocabulary?unit=${encodeURIComponent(practiceTargetUnitId)}`}
+              className="btn btn-secondary btn-sm"
+              style={{ flexShrink: 0 }}
+            >
+              <Layers size={15} aria-hidden="true" />
+              <span>Flashcard Deck →</span>
+            </Link>
+          </div>
 
-          {/* Card 3: Coaching Retries & 5-Skill Mastery */}
-          <section className="mualim-card today-pulse-card">
+          {featuredVocab.length === 0 ? (
+            <p style={{ fontSize: '15px', color: 'var(--ink-500)' }}>
+              Unit vocabulary flashcards appear alongside this unit’s lessons.
+            </p>
+          ) : (
+            <div className="today-vocab-mini-list">
+              {featuredVocab.map((item) => {
+                const isWordLoading =
+                  ttsSnapshot.phase === 'loading' &&
+                  ttsSnapshot.activeText === item.word;
+                const isWordPlaying =
+                  ttsSnapshot.phase === 'playing' &&
+                  ttsSnapshot.activeText === item.word;
+                const isWordActive = isWordLoading || isWordPlaying;
+                const stress = deriveSyllableStressChallenge({
+                  ...item,
+                  unitId: selectedSnapshot.unit.id,
+                  unitNumber: selectedSnapshot.unit.orderIndex,
+                  unitTitle: selectedSnapshot.unit.title,
+                  stage: selectedSnapshot.unit.stage,
+                });
+
+                return (
+                  <div
+                    key={item.word}
+                    className="today-vocab-mini-card"
+                    style={{ alignItems: 'flex-start' }}
+                  >
+                    <button
+                      type="button"
+                      className={`today-vocab-audio-btn ${isWordActive ? 'is-playing' : ''}`}
+                      aria-label={
+                        isWordPlaying
+                          ? `Stop playing ${item.word}`
+                          : `Listen to ${item.word}`
+                      }
+                      aria-pressed={isWordActive}
+                      onClick={() =>
+                        handlePlayAudio(
+                          item.word,
+                          `Practice saying "${item.word}" aloud.`
+                        )
+                      }
+                    >
+                      {isWordLoading ? (
+                        <Loader2
+                          size={16}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                      ) : isWordPlaying ? (
+                        <Square size={14} aria-hidden="true" />
+                      ) : (
+                        <Volume2 size={16} aria-hidden="true" />
+                      )}
+                    </button>
+
+                    <div className="today-vocab-mini-body">
+                      <div className="today-vocab-word-row">
+                        <strong className="today-vocab-word">
+                          {item.word}
+                        </strong>
+                        <span className="today-vocab-ipa mono">
+                          {item.ipa}
+                        </span>
+                        {stress ? (
+                          <span
+                            className="badge badge-teal mono"
+                            style={{ fontSize: '11.5px' }}
+                          >
+                            {stress.stressPatternLabel}
+                          </span>
+                        ) : null}
+                      </div>
+                      {urduSupport && item.urdu ? (
+                        <div className="today-vocab-urdu" lang="ur" dir="rtl">
+                          <bdi className="urdu-gloss-text">{item.urdu}</bdi>
+                        </div>
+                      ) : null}
+                      <p
+                        style={{
+                          fontSize: '13.5px',
+                          color: '#1E293B',
+                          lineHeight: 1.48,
+                          margin: '4px 0 0',
+                        }}
+                      >
+                        &ldquo;{item.ex}&rdquo;
+                      </p>
+                      <div style={{ marginTop: '6px' }}>
+                        <InlineListenRepeatRow
+                          key={`today-vocab-${selectedSnapshot.unit.id}-${item.word}`}
+                          targetText={item.ex}
+                          mode="sentence"
+                          requiredPhrase={item.word}
+                          compact
+                          showSlowButton={false}
+                          contextLabel={`Vocabulary Sentence · ${item.word}`}
+                          pronunciationHints={[
+                            {
+                              word: item.word,
+                              ipa: item.ipa,
+                              ...(stress
+                                ? { stress: stress.stressPatternLabel }
+                                : {}),
+                            },
+                          ]}
+                          listenLabel="Hear Sentence"
+                          repeatLabel="Repeat Sentence"
+                          xpBadgeText="+5 XP"
+                          isVerifiedExternal={item.pronunciationVerified}
+                          onVerified={async () => {
+                            const res = await toggleVocabProgressAction({
+                              unitId: selectedSnapshot.unit.id,
+                              word: item.word,
+                              practiced: true,
+                              pronunciationVerified: true,
+                            });
+                            if (res.ok && res.xpAwarded > 0) {
+                              dispatchFluencyXpUpdate({
+                                delta: res.xpAwarded,
+                                ...(res.newTotalXp !== undefined
+                                  ? { newTotalXp: res.newTotalXp }
+                                  : {}),
+                              });
+                            }
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/practice/vocabulary?unit=${encodeURIComponent(selectedSnapshot.unit.id)}&q=${encodeURIComponent(item.word)}`}
+                      className="today-vocab-open-link"
+                      aria-label={`Practice ${item.word} in Flashcard Deck`}
+                    >
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* BAND 3 — Full-Width 2-Column Skill Gym (6 cols) + Coaching & 5-Skill Mastery (6 cols) */}
+      <div className="today-band-3" data-tour="today-practice-retries">
+        {/* Left Card: SpeakUp Skill Gym */}
+        <section className="mualim-card today-gym-card">
+          <div className="today-gym-head">
+            <SpeakUpCoachAvatar variant="gym" size={60} />
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                className="kpi-eyebrow"
+                style={{ color: 'var(--teal-700)' }}
+              >
+                Extra Practice
+              </span>
+              <h2 className="card-title" style={{ marginTop: '2px' }}>
+                Skill Gym · Zero-Penalty Drills
+              </h2>
+              <p className="today-gym-sub">
+                Build sentence speed with grammar puzzle cards and guided
+                writing feedback.
+              </p>
+            </div>
+          </div>
+
+          <div className="today-gym-actions">
+            <Link
+              href={`/practice/writing-grammar?unit=${encodeURIComponent(practiceTargetUnitId)}`}
+              className="btn btn-secondary btn-sm"
+            >
+              <Dumbbell size={15} aria-hidden="true" />
+              <span>Grammar Puzzle Deck</span>
+            </Link>
+            <Link
+              href={`/practice/writing-grammar?unit=${encodeURIComponent(practiceTargetUnitId)}#writing`}
+              className="btn btn-secondary btn-sm"
+            >
+              <PenLine size={15} aria-hidden="true" />
+              <span>Guided Writing Pad</span>
+            </Link>
+            <Link
+              href={`/practice/listening?unit=${encodeURIComponent(practiceTargetUnitId)}`}
+              className="btn btn-secondary btn-sm"
+            >
+              <Headphones size={15} aria-hidden="true" />
+              <span>Ear-First Listening Quests</span>
+            </Link>
+          </div>
+        </section>
+
+        {/* Right Card: Coaching Retries & 5-Skill Mastery */}
+        <section className="mualim-card today-pulse-card">
+          <div>
             <div className="today-card-head" style={{ marginBottom: '10px' }}>
               <div>
                 <span className="kpi-eyebrow">Feedback &amp; Readiness</span>
@@ -1115,30 +1150,29 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             </div>
 
             <p className="today-pulse-summary">{data.retriesSummary}</p>
-
-            <div className="today-pulse-actions">
-              <Link
-                href={retriesHref}
-                className={`btn ${
-                  data.pendingRetriesCount > 0 ? 'btn-primary' : 'btn-secondary'
-                } btn-sm`}
-              >
-                <RotateCcw size={15} aria-hidden="true" />
-                <span>Practice Retries ({data.pendingRetriesCount})</span>
-              </Link>
-
-              <button
-                type="button"
-                className="btn btn-outline-teal btn-sm"
-                onClick={openAnalyticsSheet}
-              >
-                <Activity size={15} aria-hidden="true" />
-                <span>5-Skill Breakdown</span>
-              </button>
-            </div>
-          </section>
           </div>
-        </div>
+
+          <div className="today-pulse-actions">
+            <Link
+              href={retriesHref}
+              className={`btn ${
+                data.pendingRetriesCount > 0 ? 'btn-primary' : 'btn-secondary'
+              } btn-sm`}
+            >
+              <RotateCcw size={15} aria-hidden="true" />
+              <span>Practice Retries ({data.pendingRetriesCount})</span>
+            </Link>
+
+            <button
+              type="button"
+              className="btn btn-outline-teal btn-sm"
+              onClick={openAnalyticsSheet}
+            >
+              <Activity size={15} aria-hidden="true" />
+              <span>5-Skill Breakdown</span>
+            </button>
+          </div>
+        </section>
       </div>
 
       {/* Accessible 5-Skill Mastery & Stage Readiness Slide-Over Sheet */}

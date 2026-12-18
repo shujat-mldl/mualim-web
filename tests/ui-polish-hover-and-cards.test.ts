@@ -229,4 +229,109 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(css, /\.ielts-vault-mode-btn\s*\{[^}]*min-height:\s*40px;/);
     assert.match(css, /\.ielts-vault-family-pill\s*\{[^}]*min-height:\s*36px;/);
   });
+
+  it('SS1–SS6 Layout, Topbar Dropdown, Stage Active Routing & Progress Polish contracts', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const loadingSkeleton = readRepoFile('src/app/(student)/loading.tsx');
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const progressUnitList = readRepoFile(
+      'src/components/features/progress/ProgressUnitList.tsx'
+    );
+    const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
+    const competenciesCard = readRepoFile(
+      'src/components/features/dashboard/CompetenciesCard.tsx'
+    );
+    const domainTypes = readRepoFile('src/types/domain.ts');
+    const loader = readRepoFile('src/lib/dashboard/loader.ts');
+    const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
+    const css = readRepoFile('src/app/globals.css');
+
+    // SS1: Equal-height Band 2 + 2-column Band 3 + bottom Unit Mastery footer + synced loading skeleton
+    assert.match(todayStudio, /className="today-band-2"/);
+    assert.match(todayStudio, /className="today-spine-footer"/);
+    assert.match(todayStudio, /Unit Mastery/);
+    assert.match(todayStudio, /Unit Classroom →/);
+    assert.match(
+      todayStudio,
+      /className="today-band-3"\s+data-tour="today-practice-retries"/
+    );
+    assert.match(loadingSkeleton, /className="today-band-2"/);
+    assert.match(loadingSkeleton, /className="today-band-3"/);
+    assert.match(
+      css,
+      /\.today-band-2\s*\{[^}]*align-items:\s*stretch;/
+    );
+    assert.match(
+      css,
+      /\.today-band-3\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+    );
+
+    // SS2: Collapsible Topbar "Studios & Progress" dropdown grouping Speaking Studio, Practice & Progress
+    assert.match(topbar, /STUDIO_DROPDOWN_ITEMS/);
+    assert.match(topbar, /topbar-dropdown-trigger/);
+    assert.match(topbar, /topbar-dropdown-menu/);
+    assert.match(topbar, /Studios &amp; Progress/);
+    assert.match(topbar, /label:\s*'Today'/);
+    assert.match(topbar, /label:\s*'Learning Path'/);
+    assert.match(topbar, /label:\s*'IELTS'/);
+    assert.match(topbar, /label:\s*'Speaking Studio'/);
+    assert.match(topbar, /label:\s*'Practice'/);
+    assert.match(topbar, /label:\s*'Progress'/);
+    assert.match(topbar, /subscribeLabSignOut/);
+    assert.match(
+      css,
+      /\.topbar-dropdown-trigger\.active:hover\s*\{[^}]*color:\s*#FFFFFF;/
+    );
+
+    // SS3: Stage-scoped resolveStageActiveUnit + sibling Stage Command Card button + Checkpoint 1 & 2 routing
+    assert.match(learningPath, /export function resolveStageActiveUnit\(/);
+    assert.match(learningPath, /className="stage-banner-quick-action"/);
+    assert.match(learningPath, /stage-go-active-btn/);
+    assert.match(learningPath, /Go to Active Unit →/);
+    assert.doesNotMatch(
+      learningPath,
+      /<button[^>]*stage-accordion-trigger[\s\S]*?stage-go-active-btn[\s\S]*?<\/button>/,
+      'stage-go-active-btn must NOT be nested inside <button className="stage-accordion-trigger">'
+    );
+    assert.match(
+      learningPath,
+      /\/units\/\$\{stageActiveUnit\?\.id \?\? activeUnitId\}/
+    );
+    assert.doesNotMatch(
+      learningPath,
+      /href=\{`\/units\/\$\{activeUnitId\}`\}/,
+      'Checkpoint banners must not hardcode global activeUnitId'
+    );
+
+    // SS4: ProgressUnitList dropdown, Open Learning Path rename, stage top accents & live lesson/vocab telemetry
+    assert.match(progressUnitList, /<select[\s\S]*?aria-label="Filter passport units by stage"/);
+    assert.match(progressUnitList, /Open Learning Path →/);
+    assert.doesNotMatch(progressUnitList, /Open World Map/);
+    assert.match(progressUnitList, /passport-unit-telemetry/);
+    assert.match(progressUnitList, /lessonsCompleted/);
+    assert.match(progressUnitList, /practicedVocabCount/);
+    assert.match(domainTypes, /lessonsCompleted\?:\s*number/);
+    assert.match(domainTypes, /practicedVocabCount\?:\s*number/);
+    assert.match(loader, /totalVocabCount:\s*unit\.vocab\.length/);
+    assert.match(tourRegistry, /Stage Filter Dropdown/);
+    assert.doesNotMatch(tourRegistry, /Stage Filter Pills/);
+
+    // SS5 & SS6: Progress hero cleanup, eyebrow removals, bigger Milestones & compact Competencies
+    assert.doesNotMatch(progressPage, /Unit World Map/);
+    assert.doesNotMatch(progressPage, /Passport Stamps/);
+    assert.doesNotMatch(progressPage, /Live Mastery/);
+    assert.doesNotMatch(competenciesCard, /Live Mastery/);
+    assert.match(progressPage, /milestones-showcase-card/);
+    assert.match(progressPage, /competencies-compact-card/);
+    assert.match(competenciesCard, /competencies-compact-card/);
+    assert.match(progressPage, /viewBox="0 0 300 252"/);
+    assert.match(progressPage, /<polygon[\s\S]*?stroke="#0F766E"/);
+    assert.match(css, /\.milestones-showcase-card\s*\{[^}]*padding:\s*24px 26px;/);
+    assert.match(css, /\.competencies-compact-card\s*\{[^}]*padding:\s*15px 18px;/);
+  });
 });

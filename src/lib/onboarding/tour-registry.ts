@@ -506,7 +506,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Try opening Grammar Puzzle Deck, Guided Writing Pad, or 5-Skill Breakdown right here.',
         targetSelector: '[data-tour="today-practice-retries"]',
-        fallbackSelector: '.today-practice-stack',
+        fallbackSelector: '.today-band-3',
       },
       {
         id: 'today-urdu-guide',
@@ -1831,13 +1831,13 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Filter All Open Units & Jump Back to Any Stage',
         body: 'Inspect every unit’s completion percentage across all four stages and jump straight back into any unit.',
         highlights: [
-          'Stage Filter Pills: view all open units across 4 stages or narrow down to Foundation, Developing, Intermediate, or Advanced',
+          'Stage Filter Dropdown: view all open units across 4 stages or narrow down to Foundation, Developing, Intermediate, or Advanced',
           '1-Click Unit Return: open any unit classroom or pin it onto Today’s Studio with Focus Today',
         ],
         urduBody:
           'کسی بھی مرحلے کے مطابق یونٹس کو فلٹر کریں اور ایک کلک میں یونٹ کھولیں یا اسے آج کے اسٹوڈیو میں منتخب کریں۔',
         tryItHint:
-          'Click any stage filter pill or Open Unit on a card to continue building mastery.',
+          'Choose a stage from the Stage Filter Dropdown or click Open Unit on a card to continue building mastery.',
         targetSelector: '[data-tour="progress-units"]',
         fallbackSelector: 'a[href^="/units/"]',
       },

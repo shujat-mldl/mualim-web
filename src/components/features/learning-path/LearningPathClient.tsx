@@ -69,6 +69,23 @@ const STAGE_WORLD_META: Record<
   },
 };
 
+export function resolveStageActiveUnit(
+  stageUnits: CurriculumUnitMetadata[],
+  progressByLessonId: Record<string, LessonProgressRecord>
+): CurriculumUnitMetadata | undefined {
+  if (stageUnits.length === 0) return undefined;
+  const ordered = [...stageUnits].sort((a, b) => a.orderIndex - b.orderIndex);
+  const inProgress = ordered.find((unit) => {
+    const pct = getUnitProgressPct(unit, progressByLessonId);
+    return pct > 0 && pct < 100;
+  });
+  if (inProgress) return inProgress;
+  const firstIncomplete = ordered.find(
+    (unit) => getUnitProgressPct(unit, progressByLessonId) < 100
+  );
+  return firstIncomplete ?? ordered[0];
+}
+
 interface LearningPathClientProps {
   units: CurriculumUnitMetadata[];
   progressByLessonId: Record<string, LessonProgressRecord>;
@@ -501,6 +518,10 @@ export function LearningPathClient({
               const stageRingOffset =
                 stageRingCirc -
                 (stageTone.ringEffectivePct / 100) * stageRingCirc;
+              const stageActiveUnit = resolveStageActiveUnit(
+                group.units,
+                progressByLessonId
+              );
 
               return (
                 <Fragment key={group.stage}>
@@ -626,6 +647,19 @@ export function LearningPathClient({
                           </span>
                         </button>
                       </h2>
+                      {stageActiveUnit ? (
+                        <div className="stage-banner-quick-action">
+                          <Link
+                            href={`/units/${stageActiveUnit.id}`}
+                            className="btn btn-secondary btn-sm stage-go-active-btn"
+                            title={`Unit ${stageActiveUnit.orderIndex}: ${stageActiveUnit.title}`}
+                          >
+                            {stageMasteredCount === group.units.length
+                              ? `Review Unit ${stageActiveUnit.orderIndex} ★`
+                              : 'Go to Active Unit →'}
+                          </Link>
+                        </div>
+                      ) : null}
                     </div>
 
                     {/* 2-Column Winding Quest Grid (Rendered Only When Expanded) */}
@@ -899,7 +933,7 @@ export function LearningPathClient({
                       href={
                         checkpoint1Passed
                           ? '/progress'
-                          : `/units/${activeUnitId}`
+                          : `/units/${stageActiveUnit?.id ?? activeUnitId}`
                       }
                       className="btn btn-secondary btn-sm"
                     >
@@ -945,10 +979,14 @@ export function LearningPathClient({
                       </span>
                     </div>
                     <Link
-                      href={`/units/${activeUnitId}`}
+                      href={
+                        checkpoint2Passed
+                          ? '/progress'
+                          : `/units/${stageActiveUnit?.id ?? activeUnitId}`
+                      }
                       className="btn btn-secondary btn-sm"
                     >
-                      Go to Active Unit
+                      {checkpoint2Passed ? 'View Trophy Passport' : 'Go to Active Unit'}
                     </Link>
                   </div>
                 ) : null}

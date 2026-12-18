@@ -169,6 +169,24 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       expect(navBox!.x + navBox!.width).toBeLessThanOrEqual(rightBox!.x - 4);
     }
 
+    // Verify collapsible "Studios & Progress" dropdown opens Speaking Studio, Practice & Progress and closes on Escape
+    const studiosDropdownTrigger = page.getByRole('button', {
+      name: /Studios & Progress/i,
+    });
+    await expect(studiosDropdownTrigger).toBeVisible();
+    await studiosDropdownTrigger.click();
+    const studiosDropdownMenu = page.locator('.topbar-dropdown-menu');
+    await expect(studiosDropdownMenu).toBeVisible();
+    for (const itemLabel of ['Speaking Studio', 'Practice', 'Progress']) {
+      await expect(
+        studiosDropdownMenu.getByRole('menuitem', {
+          name: new RegExp(itemLabel, 'i'),
+        })
+      ).toBeVisible();
+    }
+    await page.keyboard.press('Escape');
+    await expect(studiosDropdownMenu).toBeHidden();
+
     // Verify toggling Urdu: ON -> Urdu: OFF renders the English Speaking Focus card inside Today's hero
     const urduToggle = page.locator('.urdu-hud-pill');
     await expect(urduToggle).toContainText('Urdu: ON');

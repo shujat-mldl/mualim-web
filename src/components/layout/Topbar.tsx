@@ -1,18 +1,24 @@
 'use client';
 
-import type { RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ChevronDown,
+  Dumbbell,
   GraduationCap,
   HelpCircle,
   Languages,
   Lock,
   LogOut,
   Menu,
+  Mic,
   Sparkles,
+  Trophy,
+  type LucideIcon,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { StudentShellProfile } from '@/types/domain';
 
 export interface BreadcrumbItem {
@@ -24,6 +30,15 @@ interface PrimaryNavItem {
   label: string;
   href: string;
   isActive: (pathname: string) => boolean;
+  group: 'direct' | 'studio';
+  description?: string;
+  icon?: LucideIcon;
+}
+
+interface StudioDropdownItem extends PrimaryNavItem {
+  group: 'studio';
+  description: string;
+  icon: LucideIcon;
 }
 
 const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
@@ -31,12 +46,14 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     label: 'Today',
     href: '/dashboard',
     isActive: (pathname) => pathname === '/dashboard',
+    group: 'direct',
   },
   {
     label: 'Learning Path',
     href: '/learning-path',
     isActive: (pathname) =>
       pathname.startsWith('/learning-path') || pathname.startsWith('/units/'),
+    group: 'direct',
   },
   {
     label: 'Speaking Studio',
@@ -44,23 +61,46 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     isActive: (pathname) =>
       pathname.startsWith('/speaking-studio') ||
       pathname.startsWith('/feedback'),
+    group: 'studio',
+    description: '1-on-1 AI Coach & 2-Up Partner',
+    icon: Mic,
   },
   {
     label: 'Practice',
     href: '/practice/vocabulary',
     isActive: (pathname) => pathname.startsWith('/practice/'),
+    group: 'studio',
+    description: 'Vocab Grid, Skill Gym & Listening',
+    icon: Dumbbell,
   },
   {
     label: 'Progress',
     href: '/progress',
     isActive: (pathname) => pathname.startsWith('/progress'),
+    group: 'studio',
+    description: 'Milestones & 24-Unit Summary',
+    icon: Trophy,
   },
   {
     label: 'IELTS',
     href: '/ielts',
     isActive: (pathname) => pathname.startsWith('/ielts'),
+    group: 'direct',
   },
 ];
+
+const DIRECT_BEFORE_DROPDOWN = PRIMARY_NAV_ITEMS.filter(
+  (item) => item.group === 'direct' && item.href !== '/ielts'
+);
+
+const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = PRIMARY_NAV_ITEMS.filter(
+  (item): item is StudioDropdownItem =>
+    item.group === 'studio' &&
+    typeof item.description === 'string' &&
+    item.icon !== undefined
+);
+
+const IELTS_NAV_ITEM = PRIMARY_NAV_ITEMS.find((item) => item.href === '/ielts');
 
 interface TopbarProps {
   pathname: string;
@@ -122,6 +162,51 @@ export function Topbar({
     student.role === 'teacher' ||
     student.role === 'coordinator';
 
+  const [openForPathname, setOpenForPathname] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const dropdownOpen = openForPathname === pathname;
+
+  const activeDropdownItem = STUDIO_DROPDOWN_ITEMS.find((item) =>
+    item.isActive(pathname)
+  );
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+
+    const handlePointerOutside = (event: MouseEvent | TouchEvent) => {
+      const target = event.target;
+      if (
+        dropdownRef.current &&
+        target instanceof Node &&
+        !dropdownRef.current.contains(target)
+      ) {
+        setOpenForPathname(null);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenForPathname(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerOutside);
+    document.addEventListener('touchstart', handlePointerOutside);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerOutside);
+      document.removeEventListener('touchstart', handlePointerOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [dropdownOpen]);
+
+  useEffect(() => {
+    return subscribeLabSignOut(() => {
+      setOpenForPathname(null);
+    });
+  }, []);
+
   const routeLabel = getCurrentRouteLabel(pathname);
 
   const headerClassName = isTeacherRoute
@@ -156,23 +241,92 @@ export function Topbar({
         {!isTeacherRoute ? (
           <>
             <nav className="topbar-primary-nav" aria-label="Primary">
-              {PRIMARY_NAV_ITEMS.map((item) => {
+              {DIRECT_BEFORE_DROPDOWN.map((item) => {
                 const active = item.isActive(pathname);
-                const isIelts = item.href === '/ielts';
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`topbar-nav-pill ${isIelts ? 'topbar-nav-pill-ielts' : ''} ${active ? 'active' : ''}`}
+                    className={`topbar-nav-pill ${active ? 'active' : ''}`}
                     aria-current={active ? 'page' : undefined}
                   >
-                    {isIelts ? (
-                      <GraduationCap size={14} aria-hidden="true" />
-                    ) : null}
                     <span>{item.label}</span>
                   </Link>
                 );
               })}
+
+              <div className="topbar-dropdown-wrap" ref={dropdownRef}>
+                <button
+                  type="button"
+                  className={`topbar-nav-pill topbar-dropdown-trigger ${activeDropdownItem ? 'active' : ''} ${dropdownOpen ? 'is-open' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded={dropdownOpen}
+                  onClick={() =>
+                    setOpenForPathname((prev) =>
+                      prev === pathname ? null : pathname
+                    )
+                  }
+                >
+                  <span>Studios &amp; Progress</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`topbar-dropdown-chevron ${dropdownOpen ? 'is-rotated' : ''}`}
+                  />
+                </button>
+
+                {dropdownOpen ? (
+                  <div
+                    className="topbar-dropdown-menu"
+                    role="menu"
+                    aria-label="Studios and Progress"
+                  >
+                    {STUDIO_DROPDOWN_ITEMS.map((item) => {
+                      const itemActive = item.isActive(pathname);
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          className={`topbar-dropdown-item ${itemActive ? 'active' : ''}`}
+                          aria-current={itemActive ? 'page' : undefined}
+                          onClick={() => setOpenForPathname(null)}
+                        >
+                          <span
+                            className="topbar-dropdown-item-icon"
+                            aria-hidden="true"
+                          >
+                            <Icon size={16} />
+                          </span>
+                          <span className="topbar-dropdown-item-copy">
+                            <span className="topbar-dropdown-item-label">
+                              {item.label}
+                            </span>
+                            <span className="topbar-dropdown-item-desc">
+                              {item.description}
+                            </span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+
+              {IELTS_NAV_ITEM ? (
+                <Link
+                  key={IELTS_NAV_ITEM.href}
+                  href={IELTS_NAV_ITEM.href}
+                  className={`topbar-nav-pill topbar-nav-pill-ielts ${IELTS_NAV_ITEM.isActive(pathname) ? 'active' : ''}`}
+                  aria-current={
+                    IELTS_NAV_ITEM.isActive(pathname) ? 'page' : undefined
+                  }
+                >
+                  <GraduationCap size={14} aria-hidden="true" />
+                  <span>{IELTS_NAV_ITEM.label}</span>
+                </Link>
+              ) : null}
             </nav>
 
             {!isDashboard ? (

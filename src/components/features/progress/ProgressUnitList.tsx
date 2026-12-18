@@ -2,42 +2,39 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown, Layers } from 'lucide-react';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { ProficiencyStage, ProgressUnitSummary } from '@/types/domain';
 
 type PassportStageFilter = 'All' | ProficiencyStage;
 
-const PASSPORT_STAGES: PassportStageFilter[] = [
-  'All',
-  'Foundation',
-  'Developing',
-  'Intermediate',
-  'Advanced',
-];
-
 const STAGE_JEWEL_STYLES: Record<
   ProficiencyStage,
-  { heading: string; badgeBg: string; badgeBorder: string }
+  { heading: string; badgeBg: string; badgeBorder: string; stageClass: string }
 > = {
   Foundation: {
     heading: '#065F46',
     badgeBg: '#ECFDF5',
     badgeBorder: '#6EE7B7',
+    stageClass: 'is-stage-foundation',
   },
   Developing: {
     heading: '#115E59',
     badgeBg: '#F0FDFA',
     badgeBorder: '#5EEAD4',
+    stageClass: 'is-stage-developing',
   },
   Intermediate: {
     heading: '#9A3412',
     badgeBg: '#FFF7ED',
     badgeBorder: '#FDBA74',
+    stageClass: 'is-stage-intermediate',
   },
   Advanced: {
     heading: '#831843',
     badgeBg: '#FDF2F8',
     badgeBorder: '#F9A8D4',
+    stageClass: 'is-stage-advanced',
   },
 };
 
@@ -53,7 +50,7 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
     return unitSummaries.filter((u) => u.stage === stageFilter);
   }, [stageFilter, unitSummaries]);
 
-  const miniR = 19;
+  const miniR = 21;
   const miniCirc = 2 * Math.PI * miniR;
 
   return (
@@ -74,38 +71,39 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
           </h2>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <div
-            className="feedback-deck-filter-row"
-            role="group"
-            aria-label="Filter passport units by stage"
-          >
-            {PASSPORT_STAGES.map((stage) => (
-              <button
-                key={stage}
-                type="button"
-                className={`studio-pill-btn ${stageFilter === stage ? 'active' : ''}`}
-                aria-pressed={stageFilter === stage}
-                onClick={() => setStageFilter(stage)}
-              >
-                {stage === 'All' ? 'All Stages' : stage}
-              </button>
-            ))}
-          </div>
+        <div className="passport-header-controls">
+          <label className="game-unit-select-wrap passport-stage-select-wrap">
+            <span className="game-unit-selector-tag" aria-hidden="true">
+              <Layers size={14} />
+              <span>STAGE</span>
+            </span>
+            <select
+              aria-label="Filter passport units by stage"
+              className="game-unit-select passport-stage-select"
+              value={stageFilter}
+              onChange={(event) =>
+                setStageFilter(event.target.value as PassportStageFilter)
+              }
+            >
+              <option value="All">
+                All Stages ({unitSummaries.length} Units)
+              </option>
+              <option value="Foundation">Foundation Stage</option>
+              <option value="Developing">Developing Stage</option>
+              <option value="Intermediate">Intermediate Stage</option>
+              <option value="Advanced">Advanced Stage</option>
+            </select>
+            <span className="select-chevron-badge" aria-hidden="true">
+              <ChevronDown size={17} strokeWidth={2.5} />
+            </span>
+          </label>
 
           <Link
             href="/learning-path"
             className="btn btn-secondary btn-sm"
             style={{ color: 'var(--teal-700)' }}
           >
-            Open World Map →
+            Open Learning Path →
           </Link>
         </div>
       </div>
@@ -120,31 +118,54 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
           const unitTone = getProgressTone(pct);
           const stageStyle = STAGE_JEWEL_STYLES[unit.stage];
           const offset = miniCirc - (unitTone.ringEffectivePct / 100) * miniCirc;
+          const lessonsCompleted = unit.lessonsCompleted ?? 0;
+          const totalLessons = unit.totalLessons ?? 7;
+          const practicedVocabCount = unit.practicedVocabCount ?? 0;
+          const totalVocabCount = unit.totalVocabCount ?? 15;
+          const statusLabel = isDone
+            ? 'Completed ★'
+            : isActive
+              ? 'Current'
+              : pct > 0
+                ? 'In Progress'
+                : 'Open';
+          const statusBadgeClass = isDone
+            ? 'badge-emerald'
+            : isActive
+              ? 'badge-current-quest'
+              : pct > 0
+                ? 'badge-teal'
+                : 'badge-neutral';
+          const ctaLabel = isDone
+            ? 'Review Unit ★'
+            : isActive || pct > 0
+              ? 'Continue Unit →'
+              : 'Open Unit →';
 
           return (
             <article
               key={unit.id}
-              className={`passport-unit-card ${effectiveStatus}`}
+              className={`passport-unit-card ${effectiveStatus} ${stageStyle.stageClass}`}
             >
               <div className="passport-unit-top">
                 <svg
-                  width="48"
-                  height="48"
-                  viewBox="0 0 48 48"
+                  width="52"
+                  height="52"
+                  viewBox="0 0 52 52"
                   aria-hidden="true"
                   style={{ flexShrink: 0 }}
                 >
                   <circle
-                    cx="24"
-                    cy="24"
+                    cx="26"
+                    cy="26"
                     r={miniR}
                     fill={unitTone.pillBgHex}
                     stroke={unitTone.ringTrackHex}
                     strokeWidth="4.5"
                   />
                   <circle
-                    cx="24"
-                    cy="24"
+                    cx="26"
+                    cy="26"
                     r={miniR}
                     fill="none"
                     stroke={unitTone.ringStrokeHex}
@@ -152,11 +173,11 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                     strokeLinecap="round"
                     strokeDasharray={miniCirc.toFixed(1)}
                     strokeDashoffset={offset.toFixed(1)}
-                    transform="rotate(-90 24 24)"
+                    transform="rotate(-90 26 26)"
                   />
                   <text
-                    x="24"
-                    y="28"
+                    x="26"
+                    y="30"
                     textAnchor="middle"
                     fontFamily="var(--font-ibm-plex-mono), monospace"
                     fontSize="12"
@@ -168,19 +189,11 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                 </svg>
 
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      flexWrap: 'wrap',
-                      marginBottom: '5px',
-                    }}
-                  >
+                  <div className="passport-unit-badge-row">
                     <span
                       className="badge"
                       style={{
-                        fontSize: '12.5px',
+                        fontSize: '12px',
                         fontWeight: 800,
                         background: stageStyle.badgeBg,
                         border: `1.5px solid ${stageStyle.badgeBorder}`,
@@ -189,32 +202,52 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                     >
                       Unit {unit.orderIndex} · {unit.stage}
                     </span>
+                    <span
+                      className={`badge ${statusBadgeClass} passport-unit-status-pill`}
+                    >
+                      {statusLabel}
+                    </span>
                   </div>
                   <div
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 800,
-                      color: stageStyle.heading,
-                      lineHeight: 1.32,
-                    }}
+                    className="passport-unit-title"
+                    style={{ color: stageStyle.heading }}
                   >
                     {unit.title}
                   </div>
                 </div>
               </div>
 
-              <div
-                className="progress-track"
-                role="progressbar"
-                aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={pct}
-              >
+              <div className="passport-unit-progress-block">
+                <div className="passport-unit-telemetry">
+                  <div className="passport-telemetry-pills">
+                    <span className="passport-telemetry-pill mono">
+                      {lessonsCompleted}/{totalLessons} lessons
+                    </span>
+                    <span className="passport-telemetry-pill mono">
+                      {practicedVocabCount}/{totalVocabCount} words
+                    </span>
+                  </div>
+                  <span
+                    className="passport-telemetry-pct mono"
+                    style={{ color: unitTone.textHex }}
+                  >
+                    {pct}%
+                  </span>
+                </div>
+
                 <div
-                  className={unitTone.fillClass}
-                  style={{ width: unitTone.barWidthCss }}
-                />
+                  className="progress-track passport-unit-track"
+                  role="progressbar"
+                  aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={pct}
+                >
+                  <div
+                    className={unitTone.fillClass}
+                    style={{ width: unitTone.barWidthCss }}
+                  />
+                </div>
               </div>
 
               <div className="passport-unit-actions">
@@ -222,12 +255,11 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                   href={`/units/${unit.id}`}
                   className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
                 >
-                  {isDone ? 'Review Unit ★' : 'Open Unit →'}
+                  {ctaLabel}
                 </Link>
                 <Link
                   href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
-                  className="btn btn-ghost btn-sm"
-                  style={{ color: 'var(--teal-700)' }}
+                  className="btn btn-ghost btn-sm passport-focus-btn"
                 >
                   Focus Today ↗
                 </Link>
