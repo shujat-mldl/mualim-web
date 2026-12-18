@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Award,
   BookOpen,
+  ChevronDown,
   Compass,
   GraduationCap,
   Layers,
@@ -21,6 +22,7 @@ import {
   getOverallPathProgressPct,
   getUnitProgressPct,
 } from '@/lib/curriculum/progress-logic';
+import { subscribeOpenContextualGuide } from '@/lib/events/student-events';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CurriculumUnitMetadata,
@@ -90,6 +92,14 @@ export function LearningPathClient({
   const [stageFilter, setStageFilter] =
     useState<StageFilter>(initialStageFilter);
   const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
+  const [expandedStages, setExpandedStages] = useState<
+    Record<ProficiencyStage, boolean>
+  >(() => ({
+    Foundation: initialStageFilter === 'Foundation',
+    Developing: initialStageFilter === 'Developing',
+    Intermediate: initialStageFilter === 'Intermediate',
+    Advanced: initialStageFilter === 'Advanced',
+  }));
 
   // Sync stage filter & display mode on Browser Back/Forward navigation
   useEffect(() => {
@@ -105,11 +115,44 @@ export function LearningPathClient({
         params.get('view') === 'structured' ? 'structured' : 'roadmap';
       setStageFilter(nextStage);
       setViewMode(nextView);
+      if (nextStage !== 'All') {
+        setExpandedStages((prev) => ({ ...prev, [nextStage]: true }));
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Auto-expand the active stage when the Spotlight Tour opens or ?onboarding=1 is present
+  useEffect(() => {
+    const expandCurrentForTour = () => {
+      setExpandedStages((prev) =>
+        prev[currentStage] ? prev : { ...prev, [currentStage]: true }
+      );
+    };
+
+    let rafId: number | null = null;
+    if (
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('onboarding') === '1'
+    ) {
+      rafId = window.requestAnimationFrame(expandCurrentForTour);
+    }
+
+    const unsubGuide = subscribeOpenContextualGuide((detail) => {
+      if (!detail.routeKey || detail.routeKey === 'learning-path') {
+        expandCurrentForTour();
+      }
+    });
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      unsubGuide();
+    };
+  }, [currentStage]);
 
   const visibleUnits = useMemo(() => {
     if (stageFilter === 'All') return units;
@@ -173,6 +216,16 @@ export function LearningPathClient({
 
   function handleStageFilterChange(nextStage: StageFilter) {
     setStageFilter(nextStage);
+    if (nextStage !== 'All') {
+      setExpandedStages((prev) => ({ ...prev, [nextStage]: true }));
+    } else {
+      setExpandedStages({
+        Foundation: false,
+        Developing: false,
+        Intermediate: false,
+        Advanced: false,
+      });
+    }
     syncPathUrl(nextStage, viewMode);
   }
 
@@ -181,8 +234,32 @@ export function LearningPathClient({
     syncPathUrl(stageFilter, nextView);
   }
 
+  function toggleStage(stage: ProficiencyStage) {
+    setExpandedStages((prev) => ({
+      ...prev,
+      [stage]: !prev[stage],
+    }));
+  }
+
+  const allVisibleStagesExpanded =
+    stageGroups.length > 0 &&
+    stageGroups.every((group) => expandedStages[group.stage]);
+
+  function handleToggleAllStages() {
+    const targetOpen = !allVisibleStagesExpanded;
+    setExpandedStages((prev) => {
+      const next = { ...prev };
+      for (const group of stageGroups) {
+        next[group.stage] = targetOpen;
+      }
+      return next;
+    });
+  }
+
   const miniRingR = 18;
   const miniRingCirc = 2 * Math.PI * miniRingR;
+  const stageRingR = 19;
+  const stageRingCirc = 2 * Math.PI * stageRingR;
   const heroRingR = 21;
   const heroRingCirc = 2 * Math.PI * heroRingR;
   const overallTone = getProgressTone(overallPct);
@@ -362,73 +439,202 @@ export function LearningPathClient({
       </section>
 
       {viewMode === 'roadmap' ? (
-        <div className="world-map-regions">
-          {stageGroups.map((group) => {
-            const meta = STAGE_WORLD_META[group.stage];
-            const stageMasteredCount = group.units.filter(
-              (u) => getUnitProgressPct(u, progressByLessonId) >= 100
-            ).length;
+        <div className="world-map-roadmap-wrap">
+          <div className="accordion-utility-bar">
+            <div className="accordion-utility-copy">
+              <strong>
+                {stageGroups.length}{' '}
+                {stageGroups.length === 1
+                  ? 'Proficiency Stage'
+                  : 'Proficiency Stages'}
+              </strong>
+              <span aria-hidden="true">·</span>
+              <span>
+                {visibleUnits.length} Open Units · Click any Stage Card to
+                explore units
+              </span>
+            </div>
+            <button
+              type="button"
+              className="accordion-expand-all-btn"
+              onClick={handleToggleAllStages}
+            >
+              <span>
+                {allVisibleStagesExpanded
+                  ? 'Collapse All Stages'
+                  : 'Expand All Stages'}
+              </span>
+              <ChevronDown
+                size={15}
+                aria-hidden="true"
+                className={`accordion-chevron-icon ${allVisibleStagesExpanded ? 'is-rotated' : ''}`}
+              />
+            </button>
+          </div>
 
-            return (
-              <Fragment key={group.stage}>
-                <section
-                  className={`world-map-stage-group ${meta.themeClass}`}
-                  aria-label={`${group.stage} Stage units`}
-                >
-                  <div className="world-stage-banner">
-                    <div>
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '12px',
-                          flexWrap: 'wrap',
-                        }}
-                      >
-                        <h2
-                          style={{
-                            fontSize: '24px',
-                            fontWeight: 800,
-                            color: meta.headingColor,
-                            letterSpacing: '-0.02em',
-                          }}
+          <div className="world-map-regions">
+            {stageGroups.map((group) => {
+              const meta = STAGE_WORLD_META[group.stage];
+              const isStageExpanded = Boolean(expandedStages[group.stage]);
+              const stageIdx = CANONICAL_STAGES.indexOf(group.stage);
+              const firstOrder = group.units[0]?.orderIndex ?? 1;
+              const lastOrder =
+                group.units[group.units.length - 1]?.orderIndex ?? firstOrder;
+              const totalSpeakingMin = group.units.reduce(
+                (sum, u) => sum + u.speakingTargetMin,
+                0
+              );
+              const stageMasteredCount = group.units.filter(
+                (u) => getUnitProgressPct(u, progressByLessonId) >= 100
+              ).length;
+              const stagePct =
+                group.units.length > 0
+                  ? Math.round(
+                      group.units.reduce(
+                        (sum, u) =>
+                          sum + getUnitProgressPct(u, progressByLessonId),
+                        0
+                      ) / group.units.length
+                    )
+                  : 0;
+              const stageTone = getProgressTone(stagePct);
+              const stageRingOffset =
+                stageRingCirc -
+                (stageTone.ringEffectivePct / 100) * stageRingCirc;
+
+              return (
+                <Fragment key={group.stage}>
+                  <section
+                    className={`world-map-stage-group ${meta.themeClass} ${isStageExpanded ? 'is-expanded' : 'is-collapsed'}`}
+                    aria-label={`${group.stage} Stage units`}
+                  >
+                    <div className="world-stage-banner">
+                      <h2 className="stage-accordion-heading">
+                        <button
+                          type="button"
+                          className="stage-accordion-trigger"
+                          aria-expanded={isStageExpanded}
+                          aria-controls={`stage-units-${group.stage}`}
+                          onClick={() => toggleStage(group.stage)}
                         >
-                          {group.stage} Stage
-                        </h2>
-                        {group.stage === currentStage ? (
-                          <span className="badge badge-current-stage">
-                            Current Stage
+                          <span className="stage-command-left">
+                            <svg
+                              width="48"
+                              height="48"
+                              viewBox="0 0 48 48"
+                              aria-hidden="true"
+                              className="stage-mastery-ring-svg"
+                            >
+                              <circle
+                                cx="24"
+                                cy="24"
+                                r={stageRingR}
+                                fill="none"
+                                stroke={stageTone.ringTrackHex}
+                                strokeWidth="4.5"
+                              />
+                              <circle
+                                cx="24"
+                                cy="24"
+                                r={stageRingR}
+                                fill="none"
+                                stroke={stageTone.ringStrokeHex}
+                                strokeWidth="4.5"
+                                strokeLinecap="round"
+                                strokeDasharray={stageRingCirc.toFixed(1)}
+                                strokeDashoffset={stageRingOffset.toFixed(1)}
+                                transform="rotate(-90 24 24)"
+                              />
+                              <text
+                                x="24"
+                                y="28"
+                                textAnchor="middle"
+                                fontFamily="var(--font-ibm-plex-mono), monospace"
+                                fontSize="11"
+                                fontWeight="800"
+                                fill={stageTone.textHex}
+                              >
+                                {stagePct}%
+                              </text>
+                            </svg>
+
+                            <span className="stage-command-copy">
+                              <span className="stage-command-eyebrow-row">
+                                <span className="stage-command-eyebrow mono">
+                                  STAGE {stageIdx + 1} · UNITS {firstOrder}–
+                                  {lastOrder}
+                                </span>
+                                {group.stage === currentStage ? (
+                                  <span className="badge badge-current-stage">
+                                    Current Stage
+                                  </span>
+                                ) : null}
+                              </span>
+
+                              <span
+                                className="stage-command-title"
+                                style={{ color: meta.headingColor }}
+                              >
+                                {group.stage} Stage
+                              </span>
+
+                              <span className="stage-command-subtitle">
+                                {meta.subtitle}
+                              </span>
+
+                              <span className="stage-command-preview-strip">
+                                {group.units.map((u) => {
+                                  const rawSt =
+                                    unitStatuses[u.id] ?? 'unlocked';
+                                  const st =
+                                    rawSt === 'locked' ? 'unlocked' : rawSt;
+                                  return (
+                                    <span
+                                      key={u.id}
+                                      className={`stage-mini-orb mono ${st}`}
+                                    >
+                                      {st === 'completed'
+                                        ? '✓'
+                                        : `U${u.orderIndex}`}
+                                    </span>
+                                  );
+                                })}
+                                <span className="stage-preview-meta mono">
+                                  {totalSpeakingMin}m speaking
+                                </span>
+                              </span>
+                            </span>
                           </span>
-                        ) : null}
-                      </div>
-                      <p
-                        style={{
-                          fontSize: '15.5px',
-                          color: '#334155',
-                          fontWeight: 500,
-                          marginTop: '4px',
-                        }}
-                      >
-                        {meta.subtitle}
-                      </p>
+
+                          <span className="stage-command-right">
+                            <span className="badge badge-neutral mono stage-completed-pill">
+                              {stageMasteredCount} of {group.units.length}{' '}
+                              Units Completed
+                            </span>
+                            <span className="stage-chevron-medallion">
+                              <span>
+                                {isStageExpanded
+                                  ? 'Hide Units'
+                                  : `Show ${group.units.length} Units`}
+                              </span>
+                              <ChevronDown
+                                size={18}
+                                aria-hidden="true"
+                                className={`accordion-chevron-icon ${isStageExpanded ? 'is-rotated' : ''}`}
+                              />
+                            </span>
+                          </span>
+                        </button>
+                      </h2>
                     </div>
 
-                    <span
-                      className="badge badge-neutral mono"
-                      style={{
-                        fontSize: '14px',
-                        fontWeight: 800,
-                        padding: '6px 14px',
-                        color: '#0F172A',
-                        borderWidth: '1.5px',
-                      }}
-                    >
-                      {stageMasteredCount} of {group.units.length} Units Completed
-                    </span>
-                  </div>
-
-                  {/* 2-Column Winding Quest Grid */}
-                  <div className="quest-winding-grid">
+                    {/* 2-Column Winding Quest Grid (Rendered Only When Expanded) */}
+                    {isStageExpanded ? (
+                      <div
+                        id={`stage-units-${group.stage}`}
+                        className="stage-accordion-panel"
+                      >
+                        <div className="quest-winding-grid">
                     {group.units.map((unit) => {
                       const rawStatus = unitStatuses[unit.id] ?? 'unlocked';
                       const status =
@@ -648,8 +854,10 @@ export function LearningPathClient({
                         </article>
                       );
                     })}
-                  </div>
-                </section>
+                        </div>
+                      </div>
+                    ) : null}
+                  </section>
 
                 {/* Stage Checkpoint 1 Mastery Trophy Milestone */}
                 {stageFilter === 'All' && group.stage === 'Developing' ? (
@@ -747,6 +955,7 @@ export function LearningPathClient({
               </Fragment>
             );
           })}
+          </div>
         </div>
       ) : (
         /* Structured Index Syllabus View */

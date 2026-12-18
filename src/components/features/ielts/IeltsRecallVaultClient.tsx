@@ -357,190 +357,192 @@ export function IeltsRecallVaultClient({
         </div>
       </div>
 
-      <section
-        className="mualim-card ielts-vault-header"
-        data-tour="ielts-sim-header"
-        style={{ padding: '14px 18px', gap: '10px' }}
-      >
-        <div className="ielts-vault-header-top">
-          <div>
-            <p className="ielts-lesson-kicker">
-              M8 — Error-Genome Closed-Book Retention Engine · {studentFirstName}
-            </p>
-            <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
-          </div>
+      <section className="mualim-card ielts-vault-unified-card">
+        {/* Upper Sub-Zone: Vault Title, Closed-Book Clock & 4-Cell Metric Ribbon */}
+        <div className="ielts-vault-header" data-tour="ielts-sim-header">
+          <div className="ielts-vault-header-top">
+            <div>
+              <p className="ielts-lesson-kicker">
+                M8 — Error-Genome Closed-Book Retention Engine ·{' '}
+                {studentFirstName}
+              </p>
+              <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
+            </div>
 
-          <div className="ielts-vault-clock-box">
-            <span className="mono ielts-vault-clock-readout">
-              <Lock size={14} aria-hidden="true" />
-              <span>{formatClock(secondsLeft)}</span>
-            </span>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => setIsClockRunning((prev) => !prev)}
-            >
-              {isClockRunning ? 'Pause Clock' : 'Start Closed-Book Clock'}
-            </button>
-          </div>
-        </div>
-
-        {/* 4 Spaced Recall KPI Cards */}
-        <div className="ielts-vault-kpi-grid">
-          <div className="ielts-vault-kpi-card is-due">
-            <span className="ielts-vault-kpi-label">Due Now</span>
-            <strong className="mono ielts-vault-kpi-val">
-              {partitioned.dueNow.length}
-            </strong>
-            <span className="ielts-vault-kpi-sub">Ready for retrieval</span>
-          </div>
-          <div className="ielts-vault-kpi-card">
-            <span className="ielts-vault-kpi-label">Active Queue (3d/7d/14d)</span>
-            <strong className="mono ielts-vault-kpi-val">
-              {partitioned.upcoming.length}
-            </strong>
-            <span className="ielts-vault-kpi-sub">Scheduled next review</span>
-          </div>
-          <div className="ielts-vault-kpi-card is-mastered">
-            <span className="ielts-vault-kpi-label">Mastered (Day 14+)</span>
-            <strong className="mono ielts-vault-kpi-val">
-              {partitioned.mastered.length}
-            </strong>
-            <span className="ielts-vault-kpi-sub">Verified long-term</span>
-          </div>
-          <div className="ielts-vault-kpi-card">
-            <span className="ielts-vault-kpi-label">Interval Ladder</span>
-            <strong className="mono ielts-vault-kpi-val">1d → 3d → 7d → 14d</strong>
-            <span className="ielts-vault-kpi-sub">Pass promotes · Miss resets</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Queue Mode Selector & Error-Genome Tag Breakdown */}
-      <section
-        className="mualim-card ielts-vault-controls"
-        data-tour="ielts-sim-papers"
-        aria-label="Spaced Recall Queue Selector"
-        style={{ padding: '10px 14px', gap: '6px' }}
-      >
-        <div className="ielts-vault-mode-tabs" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={deckMode === 'due_now'}
-            className={`ielts-dossier-tab-btn ${deckMode === 'due_now' ? 'active' : ''}`}
-            style={{ padding: '5px 12px', fontSize: '0.82rem' }}
-            onClick={() => handleSwitchMode('due_now')}
-          >
-            Due Now ({partitioned.dueNow.length})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={deckMode === 'all_active'}
-            className={`ielts-dossier-tab-btn ${deckMode === 'all_active' ? 'active' : ''}`}
-            style={{ padding: '5px 12px', fontSize: '0.82rem' }}
-            onClick={() => handleSwitchMode('all_active')}
-          >
-            Practice All Active Queue Early (
-            {partitioned.dueNow.length + partitioned.upcoming.length})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={deckMode === 'diagnostic'}
-            className={`ielts-dossier-tab-btn ${deckMode === 'diagnostic' ? 'active' : ''}`}
-            style={{ padding: '5px 12px', fontSize: '0.82rem' }}
-            onClick={() => handleSwitchMode('diagnostic')}
-          >
-            12-Item Cross-Paper Diagnostic Vault ({diagnosticItems.length})
-          </button>
-        </div>
-
-        {modeFamilyEntries.length >= 2 || errorTagEntries.length > 0 ? (
-          <div className="ielts-vault-tag-row" style={{ gap: '4px' }}>
-            <div
-              className="ielts-criteria-row"
-              role="group"
-              aria-label="Filter recall cards by Error-Genome family"
-              style={{ gap: '4px', flexWrap: 'wrap' }}
-            >
+            <div className="ielts-vault-clock-box">
+              <span className="mono ielts-vault-clock-readout">
+                <Lock size={14} aria-hidden="true" />
+                <span>{formatClock(secondsLeft)}</span>
+              </span>
               <button
                 type="button"
-                aria-pressed={selectedFamilyFilter === 'ALL'}
-                className={`ielts-dossier-tab-btn ${selectedFamilyFilter === 'ALL' ? 'active' : ''}`}
-                style={{
-                  padding: '2px 8px',
-                  fontSize: '0.7rem',
-                  lineHeight: 1.2,
-                }}
-                onClick={() => setSelectedFamilyFilter('ALL')}
+                className="btn btn-secondary btn-sm"
+                onClick={() => setIsClockRunning((prev) => !prev)}
               >
-                All Families ({baseDeck.length})
+                {isClockRunning ? 'Pause Clock' : 'Start Closed-Book Clock'}
               </button>
-              {(modeFamilyEntries.length > 0
-                ? modeFamilyEntries
-                : errorTagEntries
-              ).map(([tag, count]) => {
-                const isSelected = selectedFamilyFilter === tag;
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    aria-pressed={isSelected}
-                    className={`ielts-dossier-tab-btn ${isSelected ? 'active' : ''}`}
-                    style={{
-                      padding: '2px 8px',
-                      fontSize: '0.7rem',
-                      lineHeight: 1.2,
-                    }}
-                    onClick={() =>
-                      setSelectedFamilyFilter((prev) =>
-                        prev === tag ? 'ALL' : tag
-                      )
-                    }
-                  >
-                    {formatIeltsErrorGenomeFamilyLabel(tag)} ({count})
-                  </button>
-                );
-              })}
             </div>
           </div>
-        ) : (
-          <p className="ielts-vault-hint">
-            Any missed Stage-5 Recall item from M1–M6 enters your personal
-            Error-Genome queue automatically. You can also launch the 12-Item
-            Cross-Paper Diagnostic Vault anytime to seed and verify every paper.
-          </p>
-        )}
 
-        {recurringDay1Patterns.length > 0 ? (
-          <div className="ielts-spiral-bridges-wrap">
-            <span className="ielts-spiral-label">
-              Recurring Error-Genome Pattern Detected (2+ Active Day-1 Items —
-              Repair Root Foundation):
-            </span>
-            <div className="ielts-spiral-chips">
-              {recurringDay1Patterns.flatMap((pattern) =>
-                pattern.bridges.slice(0, 2).map((bridge) => (
-                  <Link
-                    key={`${pattern.familyId}::${bridge.coreLessonId}`}
-                    href={`/lessons/${bridge.coreLessonId}`}
-                    className="ielts-spiral-chip"
-                    title={`${formatIeltsErrorGenomeFamilyLabel(pattern.familyId)} (${pattern.count} active): ${bridge.prerequisiteSkillLabel}`}
-                  >
-                    <Layers size={12} aria-hidden="true" />
-                    <span>
-                      {formatIeltsErrorGenomeFamilyLabel(pattern.familyId)} ·{' '}
-                      {resolveBridgeLabel(bridge)}
-                    </span>
-                    <ArrowRight size={12} aria-hidden="true" />
-                  </Link>
-                ))
-              )}
+          {/* 4-Cell Compact Horizontal Metric Ribbon */}
+          <div className="ielts-vault-kpi-grid">
+            <div className="ielts-vault-kpi-card is-due">
+              <div className="ielts-vault-kpi-top">
+                <span className="ielts-vault-kpi-label">Due Now</span>
+                <strong className="mono ielts-vault-kpi-val">
+                  {partitioned.dueNow.length}
+                </strong>
+              </div>
+              <span className="ielts-vault-kpi-sub">Ready for retrieval</span>
+            </div>
+            <div className="ielts-vault-kpi-card">
+              <div className="ielts-vault-kpi-top">
+                <span className="ielts-vault-kpi-label">
+                  Active Queue (3d/7d/14d)
+                </span>
+                <strong className="mono ielts-vault-kpi-val">
+                  {partitioned.upcoming.length}
+                </strong>
+              </div>
+              <span className="ielts-vault-kpi-sub">Scheduled next review</span>
+            </div>
+            <div className="ielts-vault-kpi-card is-mastered">
+              <div className="ielts-vault-kpi-top">
+                <span className="ielts-vault-kpi-label">
+                  Mastered (Day 14+)
+                </span>
+                <strong className="mono ielts-vault-kpi-val">
+                  {partitioned.mastered.length}
+                </strong>
+              </div>
+              <span className="ielts-vault-kpi-sub">Verified long-term</span>
+            </div>
+            <div className="ielts-vault-kpi-card">
+              <div className="ielts-vault-kpi-top">
+                <span className="ielts-vault-kpi-label">Interval Ladder</span>
+                <strong className="mono ielts-vault-kpi-val">
+                  1d → 3d → 7d → 14d
+                </strong>
+              </div>
+              <span className="ielts-vault-kpi-sub">
+                Pass promotes · Miss resets
+              </span>
             </div>
           </div>
-        ) : null}
+        </div>
+
+        {/* Lower Sub-Zone: Queue Mode Selector & Error-Genome Family Pills */}
+        <div
+          className="ielts-vault-controls"
+          data-tour="ielts-sim-papers"
+          aria-label="Spaced Recall Queue Selector"
+        >
+          <div className="ielts-vault-mode-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deckMode === 'due_now'}
+              className={`ielts-vault-mode-btn ${deckMode === 'due_now' ? 'active' : ''}`}
+              onClick={() => handleSwitchMode('due_now')}
+            >
+              Due Now ({partitioned.dueNow.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deckMode === 'all_active'}
+              className={`ielts-vault-mode-btn ${deckMode === 'all_active' ? 'active' : ''}`}
+              onClick={() => handleSwitchMode('all_active')}
+            >
+              Practice All Active Queue Early (
+              {partitioned.dueNow.length + partitioned.upcoming.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deckMode === 'diagnostic'}
+              className={`ielts-vault-mode-btn ${deckMode === 'diagnostic' ? 'active' : ''}`}
+              onClick={() => handleSwitchMode('diagnostic')}
+            >
+              12-Item Cross-Paper Diagnostic Vault ({diagnosticItems.length})
+            </button>
+          </div>
+
+          {modeFamilyEntries.length >= 2 || errorTagEntries.length > 0 ? (
+            <div className="ielts-vault-tag-row">
+              <div
+                className="ielts-vault-family-pills"
+                role="group"
+                aria-label="Filter recall cards by Error-Genome family"
+              >
+                <button
+                  type="button"
+                  aria-pressed={selectedFamilyFilter === 'ALL'}
+                  className={`ielts-vault-family-pill ${selectedFamilyFilter === 'ALL' ? 'active' : ''}`}
+                  onClick={() => setSelectedFamilyFilter('ALL')}
+                >
+                  All Families ({baseDeck.length})
+                </button>
+                {(modeFamilyEntries.length > 0
+                  ? modeFamilyEntries
+                  : errorTagEntries
+                ).map(([tag, count]) => {
+                  const isSelected = selectedFamilyFilter === tag;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      aria-pressed={isSelected}
+                      className={`ielts-vault-family-pill ${isSelected ? 'active' : ''}`}
+                      onClick={() =>
+                        setSelectedFamilyFilter((prev) =>
+                          prev === tag ? 'ALL' : tag
+                        )
+                      }
+                    >
+                      {formatIeltsErrorGenomeFamilyLabel(tag)} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <p className="ielts-vault-hint">
+              Any missed Stage-5 Recall item from M1–M6 enters your personal
+              Error-Genome queue automatically. You can also launch the 12-Item
+              Cross-Paper Diagnostic Vault anytime to seed and verify every
+              paper.
+            </p>
+          )}
+
+          {recurringDay1Patterns.length > 0 ? (
+            <div className="ielts-spiral-bridges-wrap">
+              <span className="ielts-spiral-label">
+                Recurring Error-Genome Pattern Detected (2+ Active Day-1 Items —
+                Repair Root Foundation):
+              </span>
+              <div className="ielts-spiral-chips">
+                {recurringDay1Patterns.flatMap((pattern) =>
+                  pattern.bridges.slice(0, 2).map((bridge) => (
+                    <Link
+                      key={`${pattern.familyId}::${bridge.coreLessonId}`}
+                      href={`/lessons/${bridge.coreLessonId}`}
+                      className="ielts-spiral-chip"
+                      title={`${formatIeltsErrorGenomeFamilyLabel(pattern.familyId)} (${pattern.count} active): ${bridge.prerequisiteSkillLabel}`}
+                    >
+                      <Layers size={12} aria-hidden="true" />
+                      <span>
+                        {formatIeltsErrorGenomeFamilyLabel(pattern.familyId)} ·{' '}
+                        {resolveBridgeLabel(bridge)}
+                      </span>
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </Link>
+                  ))
+                )}
+              </div>
+            </div>
+          ) : null}
+        </div>
       </section>
 
       {/* Closed-Book Recall Workspace */}

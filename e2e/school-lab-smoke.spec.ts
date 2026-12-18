@@ -931,6 +931,20 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByRole('button', { name: 'Intermediate · Current' })
     ).toBeVisible();
 
+    // All 4 Stage Command Cards start collapsed by default; Expand All Stages reveals all units cleanly
+    const stageTriggers = page.locator('.stage-accordion-trigger');
+    await expect(stageTriggers).toHaveCount(4);
+    for (let i = 0; i < 4; i += 1) {
+      await expect(stageTriggers.nth(i)).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    }
+    await page.getByRole('button', { name: 'Expand All Stages' }).click();
+    await expect(
+      page.getByRole('button', { name: 'Collapse All Stages' })
+    ).toBeVisible();
+
     const activeNode = page.locator('.roadmap-node.active');
     await expect(activeNode).toHaveCount(1);
     await expect(activeNode).toContainText('Intermediate');

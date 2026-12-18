@@ -7,6 +7,7 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Compass,
   GraduationCap,
@@ -25,6 +26,7 @@ import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
   subscribeLabSignOut,
+  subscribeOpenContextualGuide,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import { updateIeltsTrackPreferenceAction } from '@/lib/ielts/actions';
@@ -188,6 +190,18 @@ export function IeltsHubClient({
   const [trackViewScope, setTrackViewScope] = useState<'my_track' | 'all'>(
     'my_track'
   );
+  const [expandedModules, setExpandedModules] = useState<
+    Record<IeltsModuleId, boolean>
+  >({
+    m1: false,
+    m2: false,
+    m3: false,
+    m4: false,
+    m5: false,
+    m6: false,
+    m7: false,
+    m8: false,
+  });
   const [activeDossierId, setActiveDossierId] = useState<string | null>(null);
   const [dossierTab, setDossierTab] = useState<
     'collocations' | 'debates' | 'speaking' | 'forge'
@@ -209,9 +223,32 @@ export function IeltsHubClient({
       setForgeDraft('');
       setForgeVerified(false);
     });
+
+    const expandM1ForTour = () => {
+      setExpandedModules((prev) => (prev.m1 ? prev : { ...prev, m1: true }));
+    };
+
+    let rafId: number | null = null;
+    if (
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('onboarding') === '1'
+    ) {
+      rafId = window.requestAnimationFrame(expandM1ForTour);
+    }
+
+    const unsubGuide = subscribeOpenContextualGuide((detail) => {
+      if (!detail.routeKey || detail.routeKey === 'ielts-hub') {
+        expandM1ForTour();
+      }
+    });
+
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       unsubUrdu();
       unsubLabSignOut();
+      unsubGuide();
       stopSpeechPlayback();
     };
   }, []);
@@ -437,6 +474,31 @@ export function IeltsHubClient({
     speakEnglishText(
       `Welcome to the IELTS Preparation Studio, ${studentFirstName}. Every module from M1 to M8 is openly unlocked. Start with M1 Lesson 1 to master official nine-band rounding, Writing Task 2 double weighting, and Reading zero-transfer pacing.`
     );
+  };
+
+  const toggleModule = (modId: IeltsModuleId) => {
+    setExpandedModules((prev) => ({
+      ...prev,
+      [modId]: !prev[modId],
+    }));
+  };
+
+  const allModulesExpanded =
+    catalog.modules.length > 0 &&
+    catalog.modules.every((mod) => expandedModules[mod.id]);
+
+  const handleToggleAllModules = () => {
+    const targetOpen = !allModulesExpanded;
+    setExpandedModules({
+      m1: targetOpen,
+      m2: targetOpen,
+      m3: targetOpen,
+      m4: targetOpen,
+      m5: targetOpen,
+      m6: targetOpen,
+      m7: targetOpen,
+      m8: targetOpen,
+    });
   };
 
   const firstBridgeMarkerAssigned = { done: false };
@@ -672,6 +734,32 @@ export function IeltsHubClient({
         </div>
       </section>
 
+      {/* Module Accordion Utility Bar */}
+      <div className="accordion-utility-bar">
+        <div className="accordion-utility-copy">
+          <strong>{catalog.modules.length} IELTS Mastery Modules (M1–M8)</strong>
+          <span aria-hidden="true">·</span>
+          <span>
+            {catalog.authoredSkillLessons} Live Lessons · 12 Lexis Dossiers · 7
+            Capstone Simulators
+          </span>
+        </div>
+        <button
+          type="button"
+          className="accordion-expand-all-btn"
+          onClick={handleToggleAllModules}
+        >
+          <span>
+            {allModulesExpanded ? 'Collapse All Modules' : 'Expand All Modules'}
+          </span>
+          <ChevronDown
+            size={15}
+            aria-hidden="true"
+            className={`accordion-chevron-icon ${allModulesExpanded ? 'is-rotated' : ''}`}
+          />
+        </button>
+      </div>
+
       {/* M1–M8 Module & Lesson Explorer */}
       <section
         className="ielts-modules-stack"
@@ -681,6 +769,7 @@ export function IeltsHubClient({
         {catalog.modules.map((mod) => {
           const PaperIcon = getPaperIcon(mod.paperFocus);
           const stageTheme = MODULE_STAGE_THEME_META[mod.id];
+          const isExpanded = Boolean(expandedModules[mod.id]);
 
           if (mod.lessons) {
             const visibleLessons =
@@ -709,69 +798,145 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
-                className={`mualim-card ielts-module-card ${stageTheme.themeClass}`}
+                className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
               >
                 <header className="ielts-module-header">
-                  <div className="ielts-module-title-block">
-                    <div className="ielts-module-badges">
-                      <span className="ielts-module-code-pill mono">
-                        {mod.code}
-                      </span>
-                      <span className="ielts-module-stage-pill">
-                        {stageTheme.stageLabel}
-                      </span>
-                      <span className="badge badge-neutral">
-                        <PaperIcon size={13} aria-hidden="true" />
-                        <span>{PAPER_LABELS[mod.paperFocus]}</span>
-                      </span>
-                      {mod.authoredLessonCount > 0 ? (
-                        <span className="badge badge-emerald">
-                          {mod.authoredLessonCount}/{mod.lessons.length} Live
-                        </span>
-                      ) : (
-                        <span className="badge badge-amber">
-                          Blueprint Open · Spiral Bridges Active
-                        </span>
-                      )}
-                    </div>
-                    <h2
-                      className="ielts-module-title"
-                      style={{ color: stageTheme.headingColor }}
+                  <h2 className="ielts-module-accordion-heading">
+                    <button
+                      type="button"
+                      className="ielts-module-accordion-trigger"
+                      aria-expanded={isExpanded}
+                      aria-controls={`ielts-mod-panel-${mod.id}`}
+                      onClick={() => toggleModule(mod.id)}
                     >
-                      {mod.title}
-                    </h2>
-                    <p className="ielts-module-subtitle">
-                      {stageTheme.subtitle}
-                    </p>
-                  </div>
+                      <span className="ielts-module-trigger-left">
+                        <span
+                          className="ielts-module-icon-medallion"
+                          aria-hidden="true"
+                        >
+                          <PaperIcon size={22} />
+                        </span>
+                        <span className="ielts-module-title-block">
+                          <span className="ielts-module-badges">
+                            <span className="ielts-module-code-pill mono">
+                              {mod.code}
+                            </span>
+                            <span className="ielts-module-stage-pill">
+                              {stageTheme.stageLabel}
+                            </span>
+                            <span className="badge badge-neutral">
+                              <PaperIcon size={13} aria-hidden="true" />
+                              <span>{PAPER_LABELS[mod.paperFocus]}</span>
+                            </span>
+                            {mod.authoredLessonCount > 0 ? (
+                              <span className="badge badge-emerald">
+                                {mod.authoredLessonCount}/{mod.lessons.length}{' '}
+                                Live
+                              </span>
+                            ) : (
+                              <span className="badge badge-amber">
+                                Blueprint Open · Spiral Bridges Active
+                              </span>
+                            )}
+                          </span>
+                          <span
+                            className="ielts-module-title"
+                            style={{ color: stageTheme.headingColor }}
+                          >
+                            {mod.title}
+                          </span>
+                          <span className="ielts-module-subtitle">
+                            {stageTheme.subtitle}
+                          </span>
+                          <span className="ielts-module-preview-strip">
+                            {visibleLessons.map((lesson) => {
+                              const doneCount = normalizeIeltsCompletedStages(
+                                progressByLessonId[lesson.id]
+                                  ?.completedStages ?? []
+                              ).length;
+                              const chipTone =
+                                doneCount === 5
+                                  ? 'is-done'
+                                  : doneCount > 0
+                                    ? 'is-in-progress'
+                                    : 'is-open';
+                              const padNum = String(lesson.orderIndex).padStart(
+                                2,
+                                '0'
+                              );
+                              return (
+                                <span
+                                  key={lesson.id}
+                                  className={`ielts-preview-lesson-chip mono ${chipTone}`}
+                                >
+                                  {doneCount === 5
+                                    ? `L${padNum} ✓`
+                                    : `L${padNum}`}
+                                </span>
+                              );
+                            })}
+                            <span className="ielts-preview-track-meta">
+                              {trackViewScope === 'all'
+                                ? 'All tracks'
+                                : selectedTrack === 'academic'
+                                  ? 'Academic view'
+                                  : 'GT view'}
+                            </span>
+                          </span>
+                        </span>
+                      </span>
 
-                  <div className="ielts-module-progress-box">
-                    <div className="ielts-module-progress-labels">
-                      <span>Module Mastery</span>
-                      <strong
-                        className="mono"
-                        style={{ color: modTone.textHex }}
-                      >
-                        {modPct}%
-                      </strong>
-                    </div>
-                    <div
-                      className="progress-track"
-                      role="progressbar"
-                      aria-label={`${mod.code} ${mod.title} progress`}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={modPct}
-                    >
-                      <div
-                        className={modTone.fillClass}
-                        style={{ width: modTone.barWidthCss }}
-                      />
-                    </div>
-                  </div>
+                      <span className="ielts-module-trigger-right">
+                        <span className="ielts-module-progress-box">
+                          <span className="ielts-module-progress-labels">
+                            <span>Module Mastery</span>
+                            <strong
+                              className="mono"
+                              style={{ color: modTone.textHex }}
+                            >
+                              {modPct}%
+                            </strong>
+                          </span>
+                          <span
+                            className="progress-track"
+                            role="progressbar"
+                            aria-label={`${mod.code} ${mod.title} progress`}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={modPct}
+                          >
+                            <span
+                              className={modTone.fillClass}
+                              style={{
+                                width: modTone.barWidthCss,
+                                display: 'block',
+                              }}
+                            />
+                          </span>
+                        </span>
+                        <span className="ielts-chevron-medallion">
+                          <span>
+                            {isExpanded
+                              ? 'Hide Lessons'
+                              : `Explore ${visibleLessons.length} ${visibleLessons.length === 1 ? 'Lesson' : 'Lessons'}`}
+                          </span>
+                          <ChevronDown
+                            size={18}
+                            aria-hidden="true"
+                            className={`accordion-chevron-icon ${isExpanded ? 'is-rotated' : ''}`}
+                          />
+                        </span>
+                      </span>
+                    </button>
+                  </h2>
                 </header>
 
-                <div className="ielts-lessons-grid">
+                {isExpanded ? (
+                  <div
+                    id={`ielts-mod-panel-${mod.id}`}
+                    className="ielts-module-accordion-panel"
+                  >
+                    <div className="ielts-lessons-grid">
                   {visibleLessons.map((lesson) => {
                     const progress = progressByLessonId[lesson.id];
                     const completedStages = normalizeIeltsCompletedStages(
@@ -952,7 +1117,9 @@ export function IeltsHubClient({
                       </div>
                     );
                   })}
-                </div>
+                    </div>
+                  </div>
+                ) : null}
               </article>
             );
           }
@@ -964,40 +1131,89 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
-                className={`mualim-card ielts-module-card ${stageTheme.themeClass}`}
+                className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
               >
                 <header className="ielts-module-header">
-                  <div className="ielts-module-title-block">
-                    <div className="ielts-module-badges">
-                      <span className="ielts-module-code-pill mono">
-                        {mod.code}
-                      </span>
-                      <span className="ielts-module-stage-pill">
-                        {stageTheme.stageLabel}
-                      </span>
-                      <span className="badge badge-neutral">
-                        <Layers size={13} aria-hidden="true" />
-                        <span>12 Global Macro-Theme Dossiers</span>
-                      </span>
-                      {authoredDossiersCount > 0 ? (
-                        <span className="badge badge-emerald">
-                          {authoredDossiersCount} Live Dossiers
-                        </span>
-                      ) : null}
-                    </div>
-                    <h2
-                      className="ielts-module-title"
-                      style={{ color: stageTheme.headingColor }}
+                  <h2 className="ielts-module-accordion-heading">
+                    <button
+                      type="button"
+                      className="ielts-module-accordion-trigger"
+                      aria-expanded={isExpanded}
+                      aria-controls={`ielts-mod-panel-${mod.id}`}
+                      onClick={() => toggleModule(mod.id)}
                     >
-                      {mod.title}
-                    </h2>
-                    <p className="ielts-module-subtitle">
-                      {stageTheme.subtitle}
-                    </p>
-                  </div>
+                      <span className="ielts-module-trigger-left">
+                        <span
+                          className="ielts-module-icon-medallion"
+                          aria-hidden="true"
+                        >
+                          <Layers size={22} />
+                        </span>
+                        <span className="ielts-module-title-block">
+                          <span className="ielts-module-badges">
+                            <span className="ielts-module-code-pill mono">
+                              {mod.code}
+                            </span>
+                            <span className="ielts-module-stage-pill">
+                              {stageTheme.stageLabel}
+                            </span>
+                            <span className="badge badge-neutral">
+                              <Layers size={13} aria-hidden="true" />
+                              <span>12 Global Macro-Theme Dossiers</span>
+                            </span>
+                            {authoredDossiersCount > 0 ? (
+                              <span className="badge badge-emerald">
+                                {authoredDossiersCount} Live Dossiers
+                              </span>
+                            ) : null}
+                          </span>
+                          <span
+                            className="ielts-module-title"
+                            style={{ color: stageTheme.headingColor }}
+                          >
+                            {mod.title}
+                          </span>
+                          <span className="ielts-module-subtitle">
+                            {stageTheme.subtitle}
+                          </span>
+                          <span className="ielts-module-preview-strip">
+                            <span className="ielts-preview-lexis-chip">
+                              72 Band-7.5+ Collocations
+                            </span>
+                            <span className="ielts-preview-lexis-chip">
+                              48 Thesis Debates
+                            </span>
+                            <span className="ielts-preview-lexis-chip">
+                              Active Synthesis Forge
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+
+                      <span className="ielts-module-trigger-right">
+                        <span className="ielts-chevron-medallion">
+                          <span>
+                            {isExpanded
+                              ? 'Hide Dossiers'
+                              : `Explore ${mod.themeDossiers.length} Dossiers`}
+                          </span>
+                          <ChevronDown
+                            size={18}
+                            aria-hidden="true"
+                            className={`accordion-chevron-icon ${isExpanded ? 'is-rotated' : ''}`}
+                          />
+                        </span>
+                      </span>
+                    </button>
+                  </h2>
                 </header>
 
-                <div className="ielts-dossiers-grid">
+                {isExpanded ? (
+                  <div
+                    id={`ielts-mod-panel-${mod.id}`}
+                    className="ielts-module-accordion-panel"
+                  >
+                    <div className="ielts-dossiers-grid">
                   {mod.themeDossiers.map((dossier) => {
                     const themeMeta = catalog.macroThemes.find(
                       (t) => t.id === dossier.macroThemeId
@@ -1051,7 +1267,9 @@ export function IeltsHubClient({
                       </div>
                     );
                   })}
-                </div>
+                    </div>
+                  </div>
+                ) : null}
               </article>
             );
           }
@@ -1075,45 +1293,82 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
-                className={`mualim-card ielts-module-card ${stageTheme.themeClass}`}
+                className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
               >
                 {/* M8 Dark-Forest & Royal-Gold Championship Header Banner */}
-                <header className="ielts-m8-capstone-header">
-                  <div className="ielts-m8-capstone-head-left">
-                    <div className="ielts-m8-trophy-medallion" aria-hidden="true">
-                      <Trophy size={26} />
-                    </div>
-                    <div className="ielts-module-title-block">
-                      <div className="ielts-module-badges">
-                        <span className="ielts-m8-gold-code mono">
-                          {mod.code} · CAPSTONE ARENA
+                <header
+                  className={`ielts-m8-capstone-header ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
+                >
+                  <h2 className="ielts-module-accordion-heading">
+                    <button
+                      type="button"
+                      className="ielts-module-accordion-trigger ielts-m8-accordion-trigger"
+                      aria-expanded={isExpanded}
+                      aria-controls={`ielts-mod-panel-${mod.id}`}
+                      onClick={() => toggleModule(mod.id)}
+                    >
+                      <span className="ielts-m8-capstone-head-left">
+                        <span
+                          className="ielts-m8-trophy-medallion"
+                          aria-hidden="true"
+                        >
+                          <Trophy size={26} />
                         </span>
-                        <span className="ielts-m8-dark-pill">
-                          <Award size={13} aria-hidden="true" />
-                          <span>
-                            Spaced Vault · Full 165m Mocks · 4 One-Skill Retakes
+                        <span className="ielts-module-title-block">
+                          <span className="ielts-module-badges">
+                            <span className="ielts-m8-gold-code mono">
+                              {mod.code} · CAPSTONE ARENA
+                            </span>
+                            <span className="ielts-m8-dark-pill">
+                              <Award size={13} aria-hidden="true" />
+                              <span>
+                                Spaced Vault · Full 165m Mocks · 4 One-Skill
+                                Retakes
+                              </span>
+                            </span>
+                          </span>
+                          <span className="ielts-m8-capstone-title">
+                            {mod.title}
+                          </span>
+                          <span className="ielts-m8-capstone-subtitle">
+                            {stageTheme.subtitle}
                           </span>
                         </span>
-                      </div>
-                      <h2 className="ielts-m8-capstone-title">{mod.title}</h2>
-                      <p className="ielts-m8-capstone-subtitle">
-                        {stageTheme.subtitle}
-                      </p>
-                    </div>
-                  </div>
+                      </span>
 
-                  <div className="ielts-m8-capstone-stats">
-                    <span className="ielts-m8-stat-chip mono">
-                      Vault: {m8Summary.dueRecallCount} Due ·{' '}
-                      {m8Summary.masteredRecallCount} Mastered
-                    </span>
-                    <span className="ielts-m8-stat-chip mono">
-                      {completedMockCount}/6 Exams Scored
-                    </span>
-                  </div>
+                      <span className="ielts-m8-capstone-right">
+                        <span className="ielts-m8-capstone-stats">
+                          <span className="ielts-m8-stat-chip mono">
+                            Vault: {m8Summary.dueRecallCount} Due ·{' '}
+                            {m8Summary.masteredRecallCount} Mastered
+                          </span>
+                          <span className="ielts-m8-stat-chip mono">
+                            {completedMockCount}/6 Exams Scored
+                          </span>
+                        </span>
+                        <span className="ielts-chevron-medallion is-capstone">
+                          <span>
+                            {isExpanded
+                              ? 'Hide Arena'
+                              : `Open ${mod.mockSimulations.length} Simulators`}
+                          </span>
+                          <ChevronDown
+                            size={18}
+                            aria-hidden="true"
+                            className={`accordion-chevron-icon ${isExpanded ? 'is-rotated' : ''}`}
+                          />
+                        </span>
+                      </span>
+                    </button>
+                  </h2>
                 </header>
 
-                <div className="ielts-m8-tiers-stack">
+                {isExpanded ? (
+                  <div
+                    id={`ielts-mod-panel-${mod.id}`}
+                    className="ielts-module-accordion-panel"
+                  >
+                    <div className="ielts-m8-tiers-stack">
                   {/* Tier 1: Featured Full-Width Spaced Recall Vault Hero Card */}
                   {vaultSlot ? (
                     <div className="ielts-m8-tier-block">
@@ -1333,7 +1588,9 @@ export function IeltsHubClient({
                       </div>
                     </div>
                   ) : null}
-                </div>
+                    </div>
+                  </div>
+                ) : null}
               </article>
             );
           }

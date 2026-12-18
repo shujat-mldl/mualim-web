@@ -537,16 +537,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'world-stages',
         eyebrow: '4 Proficiency Stages',
         title: 'Filter Across 4 Jewel-Toned Stages',
-        body: 'All open units across Foundation, Developing, Intermediate, and Advanced progress cleanly from everyday confidence to fluent academic speaking — open from Day 1.',
+        body: 'All open units across Foundation, Developing, Intermediate, and Advanced start cleanly collapsed as sculpted Stage Command Cards — click any stage dropdown card, filter pill, or Expand All Stages to reveal its units.',
         highlights: [
-          'Color-Coded Stage Bands: Foundation, Developing, Intermediate & Advanced group connected speaking units',
-          'One-Click Filtering: focus on a single stage or view all open units together without losing your spot',
-          'Royal Gold Current Badge: highlights your recommended active stage at a glance',
+          'Collapsible Stage Command Cards: tap any color-coded Stage dropdown card or Expand All Stages to reveal units cleanly',
+          'One-Click Filtering: focus on a single stage to auto-expand its units without losing your spot',
+          'Royal Gold Current Badge: highlights your recommended active stage and live Stage Mastery Ring at a glance',
         ],
         urduBody:
-          'آپ کے تمام یونٹس چار واضح مراحل میں تقسیم ہیں۔ کسی بھی مرحلے پر کلک کر کے اپنے لیول کے اسباق فوراً دیکھیں۔',
+          'آپ کے تمام یونٹس چار واضح مراحل کے کارڈز میں تقسیم ہیں۔ کسی بھی مرحلے کے کارڈ یا اوپر موجود فلٹر پر کلک کر کے اپنے لیول کے اسباق فوراً کھولیں۔',
         tryItHint:
-          'Tap any stage pill above to focus on just that stage’s units without losing your place.',
+          'Tap any Stage dropdown card, Expand All Stages, or a stage filter pill above to reveal its units.',
         targetSelector: '[data-tour="world-stage-filters"]',
         fallbackSelector: '.world-map-stage-filters',
       },
@@ -1943,15 +1943,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-hub-modules',
         eyebrow: 'M1–M8 Exam Roadmap',
         title: 'Explore All 8 Modules, M7 Synthesis Forge & 40-Item M8 Mocks',
-        body: 'Browse Orientation, Reading, Writing Task 1 & 2, Listening, Speaking, 12 Global Theme Dossiers with Active Synthesis Forge, and full 40-item M8 endurance mocks in one clear view.',
+        body: 'All 8 modules (Orientation, Reading, Writing Task 1 & 2, Listening, Speaking, 12 Global Theme Dossiers with Active Synthesis Forge, and M8 Capstone Simulators) start cleanly collapsed as color-themed Module Command Cards — click any module dropdown card or Expand All Modules to inspect lessons.',
         highlights: [
-          'M7 Active Synthesis Forge: draft live concession-refutation paragraphs deploying Band 7.5+ dossier collocations with zero mechanical linkers',
-          'Full 40-Item M8 Endurance Mocks: test 90s/item Reading & Listening stamina alongside official One-Skill Retakes and the Spaced Recall Vault',
+          'Collapsible Module Command Cards: click any M1–M8 dropdown card or Expand All Modules to open lessons, dossiers, or capstone simulators on demand',
+          'M7 Active Synthesis Forge & M8 Endurance Mocks: draft Band 7.5+ concession-refutation paragraphs and launch 40-item mocks or the Spaced Recall Vault',
         ],
         urduBody:
-          'یہاں M1 سے M8 تک تمام ماڈیولز، 5 مرحلوں والے اسباق، 12 عالمی موضوعات اور فرضی امتحانات ایک ساتھ ترتیب سے موجود ہیں۔',
+          'یہاں M1 سے M8 تک تمام ماڈیولز رنگین کارڈز کی صورت میں ترتیب سے موجود ہیں۔ کسی بھی ماڈیول کارڈ یا Expand All Modules پر کلک کر کے اسباق اور امتحانات فوراً کھولیں۔',
         tryItHint:
-          'Click Start 5-Stage Lesson on M1 Lesson 1 to open the interactive 9-band mechanics studio.',
+          'Click any Module dropdown card or Expand All Modules, then launch M1 Lesson 1 to open the 9-band mechanics studio.',
         targetSelector: '[data-tour="ielts-module-grid"]',
         fallbackSelector: '.ielts-modules-stack',
       },
@@ -2071,9 +2071,9 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-sim-clock',
         eyebrow: 'Official Exam Pacing',
         title: 'Track Your Countdown Clock, Track & Session Status',
-        body: 'Manage the official timed exam clock or closed-book recall countdown right from the top bar, and switch Academic vs. General Training on dual-track One-Skill Retakes before submitting.',
+        body: 'Manage the official timed exam clock or the unified Spaced Recall Vault command card right from the top bar, and switch Academic vs. General Training on dual-track One-Skill Retakes before submitting.',
         highlights: [
-          'Live Pacing Clock: start or pause your simulation timer anytime while rehearsing exam rhythm',
+          'Unified Command Header: inspect your countdown clock and compact 4-cell retention metrics in one space-efficient command card',
           'Track Parity: dual-track Reading and Writing retakes swap Academic visuals and General Training prompts cleanly',
         ],
         urduBody:
@@ -2087,10 +2087,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-sim-navigation',
         eyebrow: 'Paper & Queue Tabs',
         title: 'Switch Smoothly Across Exam Papers or Recall Queues',
-        body: 'Jump between Listening, Reading, Writing Task 1, Writing Task 2 (double weighted), and Speaking—or toggle Due Now, Active Queue, the 12-Item Diagnostic Vault, and 12-Family Error-Genome filter pills.',
+        body: 'Jump between Listening, Reading, Writing Task 1, Writing Task 2 (double weighted), and Speaking—or use the unified Spaced Recall Vault queue tabs and tactile 12-Family Error-Genome filter pills right below the metric ribbon.',
         highlights: [
-          'Live Progress Badges: see exact answered counts and net word gauges on every paper tab',
-          '12-Family Error-Genome Filter Pills: isolate recurring cross-paper weakness families and launch Spiral Bridge repairs',
+          'Comfortable Queue & Paper Tabs: switch between Due Now, Active Queue, and the 12-Item Diagnostic Vault—or inspect live answered counts per exam paper',
+          'Tactile 12-Family Error-Genome Pills: isolate recurring cross-paper weakness families and launch Spiral Bridge repairs in one click',
         ],
         urduBody:
           'اس بار کے ذریعے لسنگ، ریڈنگ، رائٹنگ اور اسپیکنگ کے پرچوں یا اسپیسڈ ریکال کے مختلف حصوں کے درمیان آسانی سے منتقل ہو سکتے ہیں۔',

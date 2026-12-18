@@ -15801,3 +15801,651 @@ select.form-select:not(.game-unit-select) {
   border-color: #04483C;
   color: #FFFFFF;
 }
+
+/* ============================================================================
+   SS1–SS4: Collapsible Stage & Module Command Cards + Unified Spaced Vault Card
+   ============================================================================ */
+
+.world-map-roadmap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accordion-utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 2px 4px;
+}
+
+.accordion-utility-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.accordion-utility-copy strong {
+  color: #0F291E;
+  font-weight: 800;
+}
+
+.accordion-expand-all-btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.84rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(15, 41, 30, 0.08);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease;
+}
+
+.accordion-expand-all-btn:hover {
+  background: #F0FDF4;
+  border-color: #0D6930;
+  color: #064E3B;
+  transform: translateY(-1px);
+}
+
+.accordion-chevron-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-chevron-icon.is-rotated {
+  transform: rotate(180deg);
+}
+
+/* SS2 — Sculpted Collapsible Learning Path Stage Command Cards */
+.world-map-stage-group {
+  --stage-accent: #10B981;
+  --stage-ink: #065F46;
+  --stage-soft: #F0FDF4;
+  --stage-border: #86EFAC;
+  box-shadow:
+    0 4px 0 rgba(15, 41, 30, 0.07),
+    0 10px 24px rgba(15, 41, 30, 0.05);
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.world-map-stage-group:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 rgba(15, 41, 30, 0.09),
+    0 14px 28px rgba(15, 41, 30, 0.08);
+}
+
+.world-map-stage-group.stage-world-foundation {
+  --stage-accent: #10B981;
+  --stage-ink: #065F46;
+  --stage-soft: #F0FDF4;
+  --stage-border: #86EFAC;
+}
+
+.world-map-stage-group.stage-world-developing {
+  --stage-accent: #0D9488;
+  --stage-ink: #115E59;
+  --stage-soft: #F0FDFA;
+  --stage-border: #5EEAD4;
+}
+
+.world-map-stage-group.stage-world-intermediate {
+  --stage-accent: #EA580C;
+  --stage-ink: #9A3412;
+  --stage-soft: #FFF7ED;
+  --stage-border: #FDBA74;
+}
+
+.world-map-stage-group.stage-world-advanced {
+  --stage-accent: #BE185D;
+  --stage-ink: #831843;
+  --stage-soft: #FDF2F8;
+  --stage-border: #F9A8D4;
+}
+
+.world-map-stage-group.is-collapsed {
+  gap: 0;
+}
+
+.world-map-stage-group.is-collapsed .world-stage-banner {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.stage-accordion-heading {
+  margin: 0;
+  width: 100%;
+}
+
+.stage-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.stage-command-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.stage-mastery-ring-svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.stage-command-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.stage-command-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-command-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--stage-border);
+  color: var(--stage-ink);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.stage-command-title {
+  display: block;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.stage-command-subtitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.stage-command-preview-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.stage-mini-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1.5px solid var(--stage-border);
+  background: #FFFFFF;
+  color: var(--stage-ink);
+}
+
+.stage-mini-orb.completed {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+}
+
+.stage-mini-orb.active {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.stage-preview-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  margin-left: 4px;
+}
+
+.stage-command-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.stage-completed-pill {
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 6px 13px;
+  color: #0F172A;
+  border-width: 1.5px;
+}
+
+.stage-chevron-medallion {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--stage-border);
+  color: var(--stage-ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(15, 41, 30, 0.08);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease;
+}
+
+.stage-accordion-trigger:hover .stage-chevron-medallion {
+  background: var(--stage-ink);
+  border-color: var(--stage-ink);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.stage-accordion-panel {
+  padding-top: 2px;
+}
+
+/* SS1 — Sculpted Collapsible IELTS M1–M8 Module Command Cards */
+.ielts-module-card {
+  box-shadow:
+    0 4px 0 rgba(15, 41, 30, 0.06),
+    0 10px 24px rgba(15, 41, 30, 0.05);
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.ielts-module-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 rgba(15, 41, 30, 0.08),
+    0 14px 28px rgba(15, 41, 30, 0.08);
+}
+
+.ielts-module-card.is-collapsed {
+  gap: 0;
+}
+
+.ielts-module-card.is-collapsed .ielts-module-header {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ielts-module-accordion-heading {
+  margin: 0;
+  width: 100%;
+}
+
+.ielts-module-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.ielts-module-trigger-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.ielts-module-icon-medallion {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--ielts-mod-soft);
+  border: 1.5px solid var(--ielts-mod-border);
+  color: var(--ielts-mod-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 rgba(15, 41, 30, 0.06);
+  margin-top: 2px;
+}
+
+.ielts-module-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.ielts-module-preview-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.ielts-preview-lesson-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ielts-mod-border);
+  color: var(--ielts-mod-ink);
+}
+
+.ielts-preview-lesson-chip.is-done {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+}
+
+.ielts-preview-lesson-chip.is-in-progress {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.ielts-preview-lexis-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ielts-mod-border);
+  color: var(--ielts-mod-ink);
+}
+
+.ielts-preview-track-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  margin-left: 4px;
+}
+
+.ielts-module-trigger-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ielts-chevron-medallion {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ielts-mod-border);
+  color: var(--ielts-mod-ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(15, 41, 30, 0.08);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease;
+}
+
+.ielts-module-accordion-trigger:hover .ielts-chevron-medallion {
+  background: var(--ielts-mod-ink);
+  border-color: var(--ielts-mod-ink);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.ielts-m8-capstone-header.is-collapsed {
+  border-bottom: none;
+}
+
+.ielts-m8-capstone-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ielts-chevron-medallion.is-capstone {
+  background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+  border: 1.5px solid #F59E0B;
+  color: #451A03;
+  box-shadow: 0 3px 0 rgba(180, 83, 9, 0.34);
+}
+
+.ielts-m8-accordion-trigger:hover .ielts-chevron-medallion.is-capstone {
+  background: #FFFFFF;
+  border-color: #FEF3C7;
+  color: #451A03;
+  transform: translateY(-1px);
+}
+
+.ielts-module-accordion-panel {
+  width: 100%;
+}
+
+/* SS3 & SS4 — Unified Space-Efficient Spaced Recall Vault Command Card */
+.ielts-vault-unified-card {
+  border-color: rgba(19, 133, 62, 0.26);
+  border-top: 4px solid #D97706;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 108px);
+  border-radius: 18px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.ielts-vault-unified-card .ielts-vault-header {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 8px;
+}
+
+.ielts-vault-unified-card .ielts-vault-controls {
+  padding: 9px 0 0;
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 8px;
+}
+
+.ielts-vault-unified-card .ielts-vault-kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ielts-vault-unified-card .ielts-vault-kpi-card {
+  padding: 6px 11px;
+  border-radius: 12px;
+  gap: 1px;
+}
+
+.ielts-vault-kpi-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.ielts-vault-unified-card .ielts-vault-kpi-val {
+  font-size: 1.08rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ielts-vault-unified-card .ielts-vault-kpi-sub {
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.ielts-vault-mode-btn {
+  min-height: 40px;
+  padding: 7px 15px;
+  font-size: 0.87rem;
+  font-weight: 800;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F291E;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.ielts-vault-mode-btn:hover:not(:disabled):not(.active) {
+  background: #F0FDF4;
+  border-color: #0D6930;
+  color: #064E3B;
+}
+
+.ielts-vault-mode-btn.active,
+.ielts-vault-mode-btn.active:hover:not(:disabled) {
+  background: #0D6930;
+  border-color: #0D6930;
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 #052E16;
+}
+
+.ielts-vault-family-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-vault-family-pill {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.ielts-vault-family-pill:hover:not(:disabled):not(.active) {
+  background: #F0FDF4;
+  border-color: #13853E;
+  color: #064E3B;
+}
+
+.ielts-vault-family-pill.active,
+.ielts-vault-family-pill.active:hover:not(:disabled) {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+@media (max-width: 960px) {
+  .ielts-vault-unified-card .ielts-vault-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ielts-vault-unified-card .ielts-vault-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-command-right,
+  .ielts-module-trigger-right,
+  .ielts-m8-capstone-right {
+    width: 100%;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}

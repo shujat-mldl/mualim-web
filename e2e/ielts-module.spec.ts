@@ -60,6 +60,23 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     ).toBeVisible();
     await expect(page.getByText(/40 live 5-stage lessons/i)).toBeVisible();
 
+    // All 8 IELTS Module Command Cards (M1–M8) start collapsed by default
+    const moduleTriggers = page.locator('.ielts-module-accordion-trigger');
+    await expect(moduleTriggers).toHaveCount(8);
+    for (let i = 0; i < 8; i += 1) {
+      await expect(moduleTriggers.nth(i)).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    }
+
+    // Expand M8 Grand Capstone Arena and verify Tier 1 Spaced Vault hero stays horizontal (<= 190px)
+    const m8Trigger = page.locator(
+      '.ielts-module-theme-m8-capstone .ielts-module-accordion-trigger'
+    );
+    await m8Trigger.click();
+    await expect(m8Trigger).toHaveAttribute('aria-expanded', 'true');
+
     // Desktop 1440x900 geometry check: M8 Tier 1 Spaced Vault hero must stay horizontal (<= 190px)
     const vaultHero = page.locator('.ielts-m8-vault-hero');
     await expect(vaultHero).toBeVisible();
@@ -75,7 +92,13 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await acadBtn.click();
     await expect(acadBtn).toHaveAttribute('aria-pressed', 'true');
 
-    // Open Theme 1 interactive M7 Dossier Reader Modal
+    // Expand M7 Global Lexis Treasury and open Theme 1 interactive Dossier Reader Modal
+    const m7Trigger = page.locator(
+      '.ielts-module-theme-m7 .ielts-module-accordion-trigger'
+    );
+    await m7Trigger.click();
+    await expect(m7Trigger).toHaveAttribute('aria-expanded', 'true');
+
     const openDossierBtns = page.getByRole('button', {
       name: /Open Idea & Collocation Dossier/i,
     });
@@ -234,11 +257,20 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await dismissTourIfVisible(page);
 
     const simHeader = page.locator('[data-tour="ielts-sim-header"]');
+    await expect(page.locator('.ielts-vault-unified-card')).toBeVisible();
     await expect(simHeader).toBeVisible();
     await expect(page.locator('[data-tour="ielts-sim-papers"]')).toBeVisible();
     await expect(
       page.locator('[data-tour="ielts-sim-workspace"]')
     ).toBeVisible();
+
+    // Verify upsized tactile queue mode tab (>= 40px)
+    const modeTabBox = await page
+      .locator('.ielts-vault-mode-btn')
+      .first()
+      .boundingBox();
+    expect(modeTabBox).not.toBeNull();
+    expect(modeTabBox!.height).toBeGreaterThanOrEqual(40);
 
     // (a) Global .badge-gold computed style check
     const goldBadgeStyle = await page
@@ -277,6 +309,14 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await page
       .getByRole('tab', { name: /12-Item Cross-Paper Diagnostic Vault/i })
       .click();
+
+    // Verify upsized Error-Genome family pills (>= 35px)
+    const familyPillBox = await page
+      .locator('.ielts-vault-family-pill')
+      .first()
+      .boundingBox();
+    expect(familyPillBox).not.toBeNull();
+    expect(familyPillBox!.height).toBeGreaterThanOrEqual(35);
 
     const firstCard = page.locator('article.ielts-vault-card').first();
     await expect(firstCard).toBeVisible();

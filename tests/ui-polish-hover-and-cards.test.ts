@@ -157,6 +157,8 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       'src/components/features/onboarding/PracticeLabProgressiveGuide.tsx',
       'src/app/(student)/progress/page.tsx',
       'src/components/features/dashboard/CompetenciesCard.tsx',
+      'src/components/features/ielts/IeltsHubClient.tsx',
+      'src/components/features/ielts/IeltsRecallVaultClient.tsx',
     ]) {
       const content = readRepoFile(relPath);
       assert.doesNotMatch(
@@ -172,5 +174,59 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
         );
       }
     }
+  });
+
+  it('SS1–SS4 Accordions & Vault Unification: enforces default-collapsed Stage & IELTS Module Command Cards and unified upsized Spaced Recall Vault card', () => {
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const ieltsHub = readRepoFile(
+      'src/components/features/ielts/IeltsHubClient.tsx'
+    );
+    const recallVault = readRepoFile(
+      'src/components/features/ielts/IeltsRecallVaultClient.tsx'
+    );
+    const css = readRepoFile('src/app/globals.css');
+
+    // (a) LearningPathClient: all 4 stages start collapsed, exposes .stage-accordion-trigger + aria-expanded + Expand All Stages, keeps <h2 and zero <h3
+    assert.match(learningPath, /Foundation:\s*initialStageFilter === 'Foundation'/);
+    assert.match(learningPath, /Developing:\s*initialStageFilter === 'Developing'/);
+    assert.match(learningPath, /Intermediate:\s*initialStageFilter === 'Intermediate'/);
+    assert.match(learningPath, /Advanced:\s*initialStageFilter === 'Advanced'/);
+    assert.match(learningPath, /className="stage-accordion-trigger"/);
+    assert.match(learningPath, /aria-expanded=\{isStageExpanded\}/);
+    assert.match(learningPath, /Expand All Stages/);
+    assert.match(learningPath, /Collapse All Stages/);
+    assert.match(learningPath, /<h2\b/);
+    assert.doesNotMatch(learningPath, /<h3\b/);
+
+    // (b) IeltsHubClient: all 8 modules m1..m8 start collapsed (false), exposes .ielts-module-accordion-trigger + aria-expanded + Expand All Modules
+    for (const modId of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']) {
+      assert.match(
+        ieltsHub,
+        new RegExp(`\\b${modId}:\\s*false\\b`),
+        `IeltsHubClient must initialize ${modId} collapsed (false)`
+      );
+    }
+    assert.match(ieltsHub, /ielts-module-accordion-trigger/);
+    assert.match(ieltsHub, /aria-expanded=\{isExpanded\}/);
+    assert.match(ieltsHub, /Expand All Modules/);
+    assert.match(ieltsHub, /Collapse All Modules/);
+
+    // (c) IeltsRecallVaultClient: unified card wraps both sim-header & sim-papers, uses upsized tactile classes, zero tiny inline overrides
+    assert.match(recallVault, /className="mualim-card ielts-vault-unified-card"/);
+    assert.match(recallVault, /data-tour="ielts-sim-header"/);
+    assert.match(recallVault, /data-tour="ielts-sim-papers"/);
+    assert.match(recallVault, /ielts-vault-mode-btn/);
+    assert.match(recallVault, /ielts-vault-family-pill/);
+    assert.doesNotMatch(recallVault, /fontSize:\s*['"]0\.7rem['"]/);
+    assert.doesNotMatch(recallVault, /padding:\s*['"]2px 8px['"]/);
+    assert.doesNotMatch(recallVault, /fontSize:\s*['"]0\.82rem['"]/);
+    assert.doesNotMatch(recallVault, /padding:\s*['"]5px 12px['"]/);
+
+    // (d) CSS tactile sizing & contrast rules exist
+    assert.match(css, /\.ielts-vault-unified-card\s*\{/);
+    assert.match(css, /\.ielts-vault-mode-btn\s*\{[^}]*min-height:\s*40px;/);
+    assert.match(css, /\.ielts-vault-family-pill\s*\{[^}]*min-height:\s*36px;/);
   });
 });
