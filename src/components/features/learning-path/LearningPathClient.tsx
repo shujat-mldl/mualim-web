@@ -342,17 +342,22 @@ export function LearningPathClient({
 
         <div className="world-map-hero-main">
           <div className="world-map-identity">
-            <SpeakUpCoachAvatar size={58} variant="natural" />
+            <SpeakUpCoachAvatar size={74} variant="natural" />
             <div
               className="world-map-identity-copy"
               style={{ minWidth: 0, flex: 1 }}
             >
+              <span className="hero-eyebrow-pill">
+                OPEN-ACCESS FLUENCY MAP · 4 STAGES
+              </span>
               <h1 className="world-map-hero-title">
                 {units.length}-Unit Learning Path Map
               </h1>
               <p className="world-map-hero-subtitle">
-                Pick any open unit across 4 progressive stages and practice
-                speaking step by step.
+                All {units.length} units across Foundation, Developing,
+                Intermediate, and Advanced are open — master these quests to
+                build fluent command and proceed to the IELTS Band 7.5+ Studio
+                (or explore IELTS anytime!).
               </p>
             </div>
           </div>
@@ -371,7 +376,7 @@ export function LearningPathClient({
                   cy="26"
                   r={heroRingR}
                   fill="none"
-                  stroke="#E2E8F0"
+                  stroke="rgba(255,255,255,0.18)"
                   strokeWidth="5"
                 />
                 <circle
@@ -392,7 +397,7 @@ export function LearningPathClient({
                   textAnchor="middle"
                   fontSize="11.5"
                   fontWeight="800"
-                  fill="#0F172A"
+                  fill="#FFFFFF"
                   className="mono"
                 >
                   {overallPct}%
@@ -416,6 +421,10 @@ export function LearningPathClient({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={overallPct}
+              style={{
+                background: 'rgba(255, 255, 255, 0.2)',
+                borderColor: 'rgba(255, 255, 255, 0.28)',
+              }}
             >
               <div
                 className={overallTone.fillClass}
@@ -425,35 +434,41 @@ export function LearningPathClient({
           </div>
         </div>
 
-        {/* Stage Filter Bar + Quiet IELTS Link */}
-        <div className="world-map-filter-row">
-          <div
-            className="world-map-stage-filters"
-            data-tour="world-stage-filters"
-            role="group"
-            aria-label="Filter by Proficiency Stage"
-          >
-            {STAGE_FILTERS.map((stage) => (
-              <button
-                key={stage}
-                type="button"
-                className={`world-stage-pill ${stageFilter === stage ? 'active' : ''}`}
-                aria-pressed={stageFilter === stage}
-                onClick={() => handleStageFilterChange(stage)}
-              >
-                {stage === 'All' ? 'All Stages' : stage}
-                {stage === currentStage ? ' · Current' : ''}
-              </button>
-            ))}
+        {/* Next Milestone IELTS Progression Strip */}
+        <div className="world-map-ielts-bridge-strip">
+          <div className="world-map-ielts-bridge-copy">
+            <Sparkles size={15} aria-hidden="true" />
+            <span>
+              <strong>Next Milestone After Unit 24:</strong> Full IELTS Academic
+              &amp; General Training Prep (40 Lessons · AI Examiners · 165m
+              Mocks)
+            </span>
           </div>
+          <Link href="/ielts" className="world-ielts-hero-pill">
+            <GraduationCap size={14} aria-hidden="true" />
+            <span>Explore IELTS Studio (Band 7.5+) →</span>
+          </Link>
+        </div>
 
-          <div className="world-map-ielts-bridge-strip">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>Exam prep:</span>
-            <Link href="/ielts" className="world-ielts-minimal-link">
-              <span>IELTS Studio →</span>
-            </Link>
-          </div>
+        {/* Stage Filter Pill Bar synced with ?stage= */}
+        <div
+          className="world-map-stage-filters"
+          data-tour="world-stage-filters"
+          role="group"
+          aria-label="Filter by Proficiency Stage"
+        >
+          {STAGE_FILTERS.map((stage) => (
+            <button
+              key={stage}
+              type="button"
+              className={`world-stage-pill ${stageFilter === stage ? 'active' : ''}`}
+              aria-pressed={stageFilter === stage}
+              onClick={() => handleStageFilterChange(stage)}
+            >
+              {stage === 'All' ? 'All Stages' : stage}
+              {stage === currentStage ? ' · Current' : ''}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -1434,58 +1449,119 @@ export function LearningPathClient({
         </div>
       )}
 
-      {/* Post-Unit-24 IELTS Preparation Studio (Minimalist Daylight Card) */}
+      {/* Post-Unit-24 IELTS Preparation Studio Grand Finale Showcase (Open Access) */}
       <section
         className="mualim-card ielts-pathway-launch-card"
         aria-label="Post-Unit-24 IELTS Preparation Studio"
       >
-        <div className="ielts-minimal-header">
-          <div className="ielts-finale-hero-copy">
-            <span className="ielts-minimal-eyebrow">
-              <GraduationCap size={14} aria-hidden="true" />
-              <span>Optional Next Step · Open Anytime</span>
+        <div className="ielts-finale-top-row">
+          <div className="ielts-pathway-launch-badges">
+            <span className="ielts-finale-ribbon-badge">
+              <Trophy size={14} aria-hidden="true" />
+              <span>
+                POST-UNIT-24 CAPSTONE DESTINATION · 100% OPEN ACCESS
+              </span>
             </span>
-            <h2 className="ielts-pathway-launch-title">
-              Preparing for IELTS? Explore the IELTS Studio
-            </h2>
-            <p className="ielts-pathway-launch-note">
-              Practice Academic and General Training lessons, speaking
-              interviews, and timed mock tests whenever you feel ready.
-            </p>
+            <span className="ielts-finale-progress-pill mono">
+              {completedUnitsCount} / {units.length} Core Units Mastered
+            </span>
+            <span className="ielts-finale-track-pill">
+              <GraduationCap size={14} aria-hidden="true" />
+              <span>Academic &amp; General Training</span>
+            </span>
           </div>
+        </div>
 
-          <div className="ielts-finale-cta-row">
-            <Link href="/ielts" className="btn btn-primary btn-sm">
-              <GraduationCap size={16} aria-hidden="true" />
-              <span>Open IELTS Studio →</span>
-            </Link>
-            <Link
-              href="/ielts/simulations/ielts-m8-s1"
-              className="btn btn-secondary btn-sm"
-            >
-              <Trophy size={15} aria-hidden="true" />
-              <span>Mock &amp; Recall Lab →</span>
-            </Link>
-          </div>
+        <div className="ielts-finale-hero-copy">
+          <h2 className="ielts-pathway-launch-title">
+            Proceed to Global Exam Mastery: IELTS Band 6.0 → 7.5+ Preparation
+            Studio
+          </h2>
+          <p className="ielts-pathway-launch-note">
+            Completing Units 1–24 powers effortless Band 7.5+ execution — yet
+            all 8 IELTS modules (M1–M8) are 100% open today, complete with
+            1-Click Spiral Foundation Bridges straight back to any core unit
+            whenever you want a targeted grammar or speaking refresher.
+          </p>
         </div>
 
         <div className="ielts-finale-feature-grid">
           <div className="ielts-finale-feature-tile">
-            <BookOpen size={15} aria-hidden="true" />
-            <span>40 Guided Skill Lessons</span>
+            <span className="ielts-finale-feature-icon" aria-hidden="true">
+              <BookOpen size={18} />
+            </span>
+            <div className="ielts-finale-feature-body">
+              <strong className="ielts-finale-feature-heading">
+                40 5-Stage Interactive Lessons (M1–M6)
+              </strong>
+              <p>
+                Verbatim Reading proof-spans, dual-chart SVG Writing,
+                single-play Orpheus Listening &amp; 3-Part Speaking.
+              </p>
+            </div>
           </div>
+
           <div className="ielts-finale-feature-tile">
-            <Mic size={15} aria-hidden="true" />
-            <span>Writing &amp; Speaking Coaching</span>
+            <span className="ielts-finale-feature-icon" aria-hidden="true">
+              <Mic size={18} />
+            </span>
+            <div className="ielts-finale-feature-body">
+              <strong className="ielts-finale-feature-heading">
+                AI Writing &amp; Live 3-Part Speaking Examiners
+              </strong>
+              <p>
+                Official 4-criterion Band scoring (TA/TR · CC · LR · GRA · FC ·
+                P) with anti-cliché coaching.
+              </p>
+            </div>
           </div>
+
           <div className="ielts-finale-feature-tile">
-            <Layers size={15} aria-hidden="true" />
-            <span>12 Topic Vocabulary Vaults</span>
+            <span className="ielts-finale-feature-icon" aria-hidden="true">
+              <Layers size={18} />
+            </span>
+            <div className="ielts-finale-feature-body">
+              <strong className="ielts-finale-feature-heading">
+                12 Global Idea &amp; Band-7.5+ Collocation Vaults (M7)
+              </strong>
+              <p>
+                72 upgraded academic collocations, 48 balanced thesis debates
+                &amp; Nastaliq Urdu support.
+              </p>
+            </div>
           </div>
+
           <div className="ielts-finale-feature-tile">
-            <Trophy size={15} aria-hidden="true" />
-            <span>Full Practice Mock Tests</span>
+            <span className="ielts-finale-feature-icon" aria-hidden="true">
+              <Trophy size={18} />
+            </span>
+            <div className="ielts-finale-feature-body">
+              <strong className="ielts-finale-feature-heading">
+                Full 165m Mock Exams &amp; Spaced Recall Vault (M8)
+              </strong>
+              <p>
+                Official .25/.75 9-Band Test Report Form, 4 One-Skill Retakes
+                &amp; 1d→3d→7d→14d memory ladder.
+              </p>
+            </div>
           </div>
+        </div>
+
+        <div className="ielts-finale-cta-row">
+          <Link
+            href="/ielts"
+            className="btn btn-primary ielts-finale-primary-cta"
+          >
+            <GraduationCap size={17} aria-hidden="true" />
+            <span>Launch IELTS Band 7.5+ Studio →</span>
+          </Link>
+          <Link
+            href="/ielts/simulations/ielts-m8-s1"
+            className="btn btn-secondary ielts-finale-secondary-cta"
+          >
+            <Trophy size={16} aria-hidden="true" />
+            <span>Open Spaced Recall &amp; Mock Arena →</span>
+          </Link>
         </div>
       </section>
     </div>
