@@ -20,7 +20,6 @@ import {
   Dumbbell,
   Gauge,
   Headphones,
-  Layers,
   Loader2,
   Mic,
   PenLine,
@@ -342,17 +341,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     ? data.recommendedLesson.summary
     : selectedSnapshot.unit.summary;
 
-  const missionBriefingText = focusLesson
-    ? `Assalam-o-Alaikum ${student.firstName}. Today in Unit ${selectedSnapshot.unit.orderIndex}, ${focusLesson.title}, focus on speaking clearly for ${focusLesson.speakingMin} minutes. ${missionSummary}`
-    : `Assalam-o-Alaikum ${student.firstName}. Let us continue building your spoken English confidence in Unit ${selectedSnapshot.unit.orderIndex}.`;
-
-  const isMissionAudioLoading =
-    ttsSnapshot.phase === 'loading' &&
-    ttsSnapshot.activeText === missionBriefingText.trim();
-  const isMissionAudioPlaying =
-    ttsSnapshot.phase === 'playing' &&
-    ttsSnapshot.activeText === missionBriefingText.trim();
-  const isMissionAudioActive = isMissionAudioLoading || isMissionAudioPlaying;
+  const isAnyTodayAudioPlaying = ttsSnapshot.phase === 'playing';
 
   const urduCoachMessage =
     'آج کے سبق میں پراعتماد انداز میں انگریزی بولنے کی مشق کریں۔ ہر قدم پر اپنی آواز میں جملے دہرانا سب سے زیادہ مددگار ہوتا ہے۔';
@@ -497,10 +486,10 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                       ? 'celebrating'
                       : 'natural'
                   }
-                  isSpeaking={isMissionAudioPlaying}
+                  isSpeaking={isAnyTodayAudioPlaying}
                 />
                 <span className="today-coach-caption">
-                  {isMissionAudioPlaying ? 'Coach speaking…' : 'SpeakUp Coach'}
+                  {isAnyTodayAudioPlaying ? 'Coach speaking…' : 'SpeakUp Coach'}
                 </span>
               </div>
 
@@ -616,39 +605,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                         : 'Start Lesson →'}
                     </span>
                   </Link>
-
-                  <button
-                    type="button"
-                    className="btn btn-outline-white"
-                    aria-pressed={isMissionAudioActive}
-                    onClick={() =>
-                      handlePlayAudio(
-                        missionBriefingText,
-                        'Coach briefing audio is unavailable in this browser — jump straight into your lesson!'
-                      )
-                    }
-                  >
-                    {isMissionAudioLoading ? (
-                      <>
-                        <Loader2
-                          size={16}
-                          className="animate-spin"
-                          aria-hidden="true"
-                        />
-                        <span>Loading Audio…</span>
-                      </>
-                    ) : isMissionAudioPlaying ? (
-                      <>
-                        <Square size={15} aria-hidden="true" />
-                        <span>Stop Audio</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 size={16} aria-hidden="true" />
-                        <span>Hear Coach Briefing</span>
-                      </>
-                    )}
-                  </button>
 
                   <Link
                     href={`/units/${selectedSnapshot.unit.id}`}
@@ -782,14 +738,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 {selectedSnapshot.unit.title}
               </h2>
             </div>
-
-            <Link
-              href="/learning-path"
-              className="btn btn-secondary btn-sm"
-              style={{ flexShrink: 0 }}
-            >
-              All {data.unitSnapshots.length} Units →
-            </Link>
           </div>
 
           <div className="today-spine-list">
@@ -939,15 +887,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 Unit {selectedSnapshot.unit.orderIndex} Vocabulary
               </h2>
             </div>
-
-            <Link
-              href={`/practice/vocabulary?unit=${encodeURIComponent(practiceTargetUnitId)}`}
-              className="btn btn-secondary btn-sm"
-              style={{ flexShrink: 0 }}
-            >
-              <Layers size={15} aria-hidden="true" />
-              <span>Flashcard Deck →</span>
-            </Link>
           </div>
 
           {featuredVocab.length === 0 ? (

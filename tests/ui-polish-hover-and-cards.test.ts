@@ -478,4 +478,36 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       /\.today-unit-selector-wrap\s*\{[^}]*height:\s*48px;[^}]*border-radius:\s*14px;/
     );
   });
+
+  it('SS1–SS4 Today & IELTS Hub declutter: removes Hear Coach Briefing, redundant Band-2 header buttons, and collapsed track-view meta while syncing tour copy', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const ieltsHub = readRepoFile(
+      'src/components/features/ielts/IeltsHubClient.tsx'
+    );
+    const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
+
+    // TodayStudioClient removals & preserved landmarks
+    assert.doesNotMatch(todayStudio, /Hear Coach Briefing/);
+    assert.doesNotMatch(todayStudio, /All \{data\.unitSnapshots\.length\} Units/);
+    assert.doesNotMatch(todayStudio, /<span>Flashcard Deck →<\/span>/);
+    assert.match(todayStudio, /Unit Overview/);
+    assert.match(todayStudio, /Unit Classroom →/);
+    assert.match(
+      todayStudio,
+      /All \{selectedSnapshot\.unit\.totalVocabCount\} Words →/
+    );
+
+    // IeltsHubClient removals & preserved landmarks
+    assert.doesNotMatch(ieltsHub, /Hear Coach Briefing/);
+    assert.doesNotMatch(ieltsHub, /handlePlayHubBriefing/);
+    assert.doesNotMatch(ieltsHub, /ielts-preview-track-meta/);
+    assert.match(ieltsHub, /Explore \$\{visibleLessons\.length\}/);
+    assert.match(ieltsHub, /Hide Lessons/);
+    assert.match(ieltsHub, /ielts-preview-lesson-chip/);
+
+    // tour-registry.ts synchronization
+    assert.doesNotMatch(tourRegistry, /Hear Coach Briefing/);
+  });
 });

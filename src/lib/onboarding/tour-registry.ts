@@ -535,16 +535,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'today-mission',
         eyebrow: 'Guided Daily Launchpad',
         title: 'Your Active Unit & 5-Step Lesson Quest',
-        body: 'Your active unit and next 5-step lesson live here — tap Hear Coach Briefing or Start Lesson to jump right in.',
+        body: 'Your active unit and next 5-step lesson live here — tap Start Lesson to jump in or Unit Overview to inspect.',
         highlights: [
           '5-Step Readiness Pills: track Warm-Up -> Concept -> Rehearsal -> Practice -> Summary',
           'Start / Continue Lesson: jump straight to your next unmastered step',
-          'Hear Coach Briefing & Unit Overview: listen to a spoken overview or open the full Unit Classroom',
+          'Unit Overview: open the full Unit Classroom to review every lesson and vocabulary list',
         ],
         urduBody:
-          'یہاں آپ کا فعال یونٹ اور اگلا سبق موجود ہے — کوچ کی آواز سنیں یا فوراً Start Lesson دبائیں۔',
+          'یہاں آپ کا فعال یونٹ اور اگلا سبق موجود ہے — فوراً Start Lesson یا Unit Overview دبائیں۔',
         tryItHint:
-          'Try clicking Hear Coach Briefing, Start Lesson, or Unit Overview right inside this highlighted card.',
+          'Try clicking Start Lesson or Unit Overview right inside this highlighted card.',
         targetSelector: '[data-tour="today-mission-hero"]',
         fallbackSelector: '.today-mission-hero',
       },
@@ -607,7 +607,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           'Word Audio & Syllable Stress: tap the speaker button and check the CAPS beat & IPA guide first',
           'Hear Sentence & Repeat Sentence (+5 XP): repeat the full example sentence aloud with instant diagnostic feedback',
-          'Full Flashcard Deck: open 3D flip cards and Sound & Stress Gym workouts for this unit',
+          'All Unit Words Footer: jump straight into All Cards Grid, 3D Flashcard Deck & Sound & Stress Gym',
         ],
         urduBody:
           'لفظ کی آواز اور زور سنیں، پھر Repeat Sentence (+5 XP) کے ساتھ پورا جملہ بول کر فوری فیڈبیک پائیں۔',

@@ -169,7 +169,6 @@ function formatLinkedLessonChip(lessonId: string): string {
 }
 
 export function IeltsHubClient({
-  studentFirstName,
   activeCoreUnitId,
   initialUrduSupport,
   completedCoreUnits,
@@ -470,12 +469,6 @@ export function IeltsHubClient({
     });
   };
 
-  const handlePlayHubBriefing = () => {
-    speakEnglishText(
-      `Welcome to the IELTS Preparation Studio, ${studentFirstName}. Every module from M1 to M8 is openly unlocked. Start with M1 Lesson 1 to master official nine-band rounding, Writing Task 2 double weighting, and Reading zero-transfer pacing.`
-    );
-  };
-
   const toggleModule = (modId: IeltsModuleId) => {
     setExpandedModules((prev) => ({
       ...prev,
@@ -518,15 +511,6 @@ export function IeltsHubClient({
               <span>100% Open Access</span>
             </span>
           </div>
-
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm ielts-hero-audio-btn"
-            onClick={handlePlayHubBriefing}
-          >
-            <Volume2 size={15} aria-hidden="true" />
-            <span>Hear Coach Briefing</span>
-          </button>
         </div>
 
         <div className="ielts-hero-main">
@@ -875,13 +859,6 @@ export function IeltsHubClient({
                                 </span>
                               );
                             })}
-                            <span className="ielts-preview-track-meta">
-                              {trackViewScope === 'all'
-                                ? 'All tracks'
-                                : selectedTrack === 'academic'
-                                  ? 'Academic view'
-                                  : 'GT view'}
-                            </span>
                           </span>
                         </span>
                       </span>
