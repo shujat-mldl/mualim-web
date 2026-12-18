@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
+import {
+  computeVisibleSpotlightRect,
+  ONBOARDING_TOUR_REGISTRY,
+  selectLeastOverlappingDockPlacement,
+  type DockPlacement,
+  type RectBox,
+} from '../src/lib/onboarding/tour-registry.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -333,5 +340,92 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(progressPage, /<polygon[\s\S]*?stroke="#0F766E"/);
     assert.match(css, /\.milestones-showcase-card\s*\{[^}]*padding:\s*24px 26px;/);
     assert.match(css, /\.competencies-compact-card\s*\{[^}]*padding:\s*15px 18px;/);
+  });
+
+  it('enforces 2-3 line game guide brevity, visible-workspace spotlight clamping, and 4-corner anti-collision dock placement', () => {
+    const overlaySource = readRepoFile(
+      'src/components/features/onboarding/ContextualTourOverlay.tsx'
+    );
+    const css = readRepoFile('src/app/globals.css');
+
+    // 1. All 21 tours strictly enforce 2-3 line game brevity (40..130 chars)
+    const tourEntries = Object.entries(ONBOARDING_TOUR_REGISTRY);
+    assert.equal(tourEntries.length, 21);
+    for (const [routeKey, tour] of tourEntries) {
+      for (const step of tour.steps) {
+        const len = step.body.trim().length;
+        assert.ok(
+          len >= 40 && len <= 130,
+          `${routeKey}:${step.id} body length must stay within 40..130 chars, got ${len}`
+        );
+      }
+    }
+
+    // 2. ContextualTourOverlay removes intimidating eyebrow, highlights checklist & Try It Now strip
+    assert.doesNotMatch(overlaySource, /contextual-tour-highlights/);
+    assert.doesNotMatch(overlaySource, /contextual-tour-try-strip/);
+    assert.doesNotMatch(overlaySource, /contextual-tour-eyebrow/);
+    assert.match(overlaySource, /computeVisibleSpotlightRect/);
+    assert.match(overlaySource, /selectLeastOverlappingDockPlacement/);
+    assert.match(overlaySource, /pickUppermostVisibleTourStepIndex/);
+    assert.match(css, /\.contextual-tour-dock\.dock-top-left\s*\{/);
+
+    // 3. computeVisibleSpotlightRect clamps targets extending above sticky Topbar to visibleTopFloor (never y=4)
+    const clamped = computeVisibleSpotlightRect(
+      { top: -40, left: 20, width: 520, height: 220 },
+      1280,
+      800,
+      76
+    );
+    assert.ok(clamped, 'Expected visible clamped spotlight rect');
+    assert.equal(clamped.top, 76);
+    assert.ok(clamped.height >= 24 && clamped.top + clamped.height <= 792);
+
+    // 4. 4-corner anti-collision dock placement avoids upper-corner crowding & switches cleanly when bottom-right is occupied
+    const candidates: Record<DockPlacement, RectBox> = {
+      'bottom-right': { top: 582, left: 916, width: 344, height: 200 },
+      'bottom-left': { top: 582, left: 20, width: 344, height: 200 },
+      'top-right': { top: 86, left: 916, width: 344, height: 200 },
+      'top-left': { top: 86, left: 20, width: 344, height: 200 },
+    };
+
+    const upperLeftTarget: RectBox = {
+      top: 80,
+      left: 20,
+      width: 520,
+      height: 180,
+    };
+    assert.equal(
+      selectLeastOverlappingDockPlacement(upperLeftTarget, candidates, 1280),
+      'bottom-right'
+    );
+
+    const bottomRightTarget: RectBox = {
+      top: 540,
+      left: 840,
+      width: 400,
+      height: 220,
+    };
+    const placementWhenBottomRightBusy = selectLeastOverlappingDockPlacement(
+      bottomRightTarget,
+      candidates,
+      1280
+    );
+    assert.ok(
+      placementWhenBottomRightBusy === 'bottom-left' ||
+        placementWhenBottomRightBusy === 'top-right',
+      `Expected bottom-left or top-right when bottom-right is occupied, got ${placementWhenBottomRightBusy}`
+    );
+
+    const fullBottomTarget: RectBox = {
+      top: 560,
+      left: 20,
+      width: 1240,
+      height: 220,
+    };
+    assert.equal(
+      selectLeastOverlappingDockPlacement(fullBottomTarget, candidates, 1280),
+      'top-right'
+    );
   });
 });

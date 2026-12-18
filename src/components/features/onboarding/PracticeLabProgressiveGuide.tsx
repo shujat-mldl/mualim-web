@@ -110,11 +110,10 @@ function buildPracticeSubBeat(
     if (props.viewMode === 'workout') {
       return {
         badge: 'VOCAB STUDIO · SOUND & STRESS GYM',
-        title:
-          'Train Minimal-Pair Sentences, Syllable Beats & Instant Pronunciation Coaching',
-        body: 'Test your ear on 12 tricky sound pairs (/v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/), repeat full contrast sentences with instant word-by-word popup feedback when a sound slips, tap stressed syllables, and compare Coach right beside your own voice.',
+        title: 'Train Minimal Pairs, Syllable Beats & Instant Coaching',
+        body: 'Test your ear on 12 tricky sound pairs, repeat full contrast sentences, and compare Coach right beside your voice.',
         urduBody:
-          '12 اہم آوازوں کے جوڑوں کی شناخت کریں، مکمل کنٹراسٹ جملہ بولیں (غلطی کی صورت میں فوری فیڈبیک پاپ اپ کھلتا ہے)، یونٹ الفاظ کے زور والے حصے پر ٹیپ کریں، اور کوچ سے اپنی آواز کا موازنہ کریں۔',
+          '12 اہم آوازوں کے جوڑوں کی شناخت کریں، مکمل جملہ بولیں اور کوچ سے اپنی آواز کا موازنہ کریں۔',
         isMastered: props.practicedCount > 0,
       };
     }
@@ -122,13 +121,13 @@ function buildPracticeSubBeat(
     if (props.practicedCount > 0) {
       return {
         badge: `VOCAB STUDIO · ${props.practicedCount} OF ${props.totalCount} ACTIVE`,
-        title: `Whole-Sentence Mastery Started! ${props.practicedCount} of ${props.totalCount} words active`,
+        title: `Whole-Sentence Mastery Started! ${props.practicedCount} of ${props.totalCount} active`,
         body:
           props.viewMode === 'deck'
-            ? 'Great momentum! Keep warming up on Word Stress at the top of each card, then click Repeat Whole Sentence (+5 XP) — any incomplete sentence opens instant word-by-word coaching so you can polish and earn +5 XP right away.'
-            : 'Great momentum! Hear any word or sentence on the grid, click Repeat Sentence for instant diagnostic coaching, or jump into Flashcard Deck and Sound & Stress Gym without affecting your active lesson.',
+            ? 'Warm up on Word Stress up top, then tap Repeat Whole Sentence (+5 XP) for instant word-by-word coaching.'
+            : 'Hear or repeat any sentence on the grid for +5 XP, or jump into Flashcard Deck and Sound & Stress Gym above.',
         urduBody:
-          'بہترین آغاز! ہر کارڈ پر پہلے Word Stress اور لفظ کا وارم اپ کریں، پھر Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ بولیں — ادھورے جملے پر فوری رہنمائی کا پاپ اپ کھل جاتا ہے۔',
+          'بہترین آغاز! Word Stress آزمائیں اور Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ بولیں۔',
         isMastered: true,
       };
     }
@@ -137,9 +136,9 @@ function buildPracticeSubBeat(
       return {
         badge: 'VOCAB STUDIO GUIDE · ALL CARDS GRID',
         title: 'Scan Words, IPA & Urdu Side-by-Side, Then Speak (+5 XP)',
-        body: 'Browse every target word with its IPA pronunciation and Nastaliq Urdu gloss right on the grid — tap Hear Sentence or Repeat Sentence on any card for instant feedback (+5 XP), or switch to Flashcard Deck and Sound & Stress Gym above.',
+        body: 'Browse words with IPA and Urdu right here — tap Hear or Repeat Sentence (+5 XP) or switch modes above.',
         urduBody:
-          'گرڈ پر تمام الفاظ، تلفظ (IPA) اور اردو معنی ایک ساتھ دیکھیں — کسی بھی کارڈ پر Hear Sentence یا Repeat Sentence دبا کر فوری فیڈبیک اور +5 XP حاصل کریں، یا اوپر سے Flashcard Deck اور Sound & Stress Gym کھولیں۔',
+          'الفاظ، IPA اور اردو معنی ایک ساتھ دیکھیں — کسی بھی کارڈ پر Repeat Sentence (+5 XP) آزمائیں۔',
         isMastered: false,
       };
     }
@@ -147,9 +146,9 @@ function buildPracticeSubBeat(
     return {
       badge: 'VOCAB STUDIO GUIDE · STRESS FIRST -> WHOLE SENTENCE',
       title: 'Word Stress First, Then Repeat Whole Sentence (+5 XP)',
-      body: '1. Check the Word Stress (CAPS beat) and tap Warm Up Word at the top of the card. 2. Read the Urdu meaning and full context sentence. 3. Click Repeat Whole Sentence (+5 XP) — partial or slipped sentences open instant word-by-word popup coaching with live retry.',
+      body: 'Check Word Stress and tap Warm Up Word first, then hit Repeat Whole Sentence (+5 XP) for instant coaching.',
       urduBody:
-        '1۔ کارڈ کے اوپر Word Stress (CAPS) دیکھیں اور Warm Up Word سے لفظ بولیں۔ 2۔ اردو معنی اور مکمل جملہ پڑھیں۔ 3۔ Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ دہرائیں — جملہ ادھورا ہونے پر فوری لفظ بہ لفظ فیڈبیک پاپ اپ کھل جاتا ہے۔',
+        'پہلے Word Stress اور Warm Up Word آزمائیں، پھر Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ بولیں۔',
       isMastered: false,
     };
   }
@@ -158,10 +157,10 @@ function buildPracticeSubBeat(
     if (props.summaryMastered) {
       return {
         badge: 'LISTENING QUEST · +20 FLUENCY XP EARNED',
-        title: 'Listening Quest Mastered! Ready for Quest 2 or Another Unit',
-        body: 'Well done! You listened ear-first, unlocked the synced transcript, and delivered a clear spoken summary (+20 Fluency XP). Switch to Quest 2 or explore any unit across all 4 stages above.',
+        title: 'Listening Quest Mastered! Ready for Quest 2',
+        body: 'You listened ear-first and nailed your spoken summary (+20 XP). Switch to Quest 2 or any unit above.',
         urduBody:
-          'شاباش! آپ نے پہلے سن کر گفتگو سمجھی اور 20 سیکنڈ کا واضح خلاصہ بول کر +20 Fluency XP کمایا۔ اب Quest 2 آزمائیں یا اوپر سے کوئی بھی یونٹ چنیں۔',
+          'شاباش (+20 XP)! اب Quest 2 آزمائیں یا اوپر سے کوئی بھی نیا یونٹ منتخب کریں۔',
         isMastered: true,
       };
     }
@@ -169,10 +168,10 @@ function buildPracticeSubBeat(
     if (props.transcriptUnlocked) {
       return {
         badge: 'LISTENING QUEST · BEAT 3 OF 3 (+20 XP)',
-        title: 'Transcript Unlocked! Shadow Turns or Record Your 20-Sec Summary',
-        body: 'Review the unlocked transcript and Nastaliq Urdu glosses, tap Repeat Turn on any dialogue line for whole-sentence shadowing feedback, and record your 20-second spoken summary in Beat 3 (2–3 sentences + 1+ green keyword) for +20 Fluency XP.',
+        title: 'Transcript Unlocked! Shadow Turns or Record Your Summary',
+        body: 'Try Repeat Turn on any dialogue line, then record a 20-second summary (2–3 sentences + 1 keyword) for +20 XP.',
         urduBody:
-          'مکمل مکالمہ اور اردو وضاحت کھل گئی ہے! چاہیں تو کسی بھی سطر پر Repeat Turn دبا کر مکمل جملے کی مشق کریں، اور Beat 3 میں 2 سے 3 واضح جملوں کا خلاصہ بول کر +20 Fluency XP حاصل کریں۔',
+          'مکالمہ کھل گیا! چاہیں تو Repeat Turn آزمائیں، پھر Beat 3 میں 20 سیکنڈ کا خلاصہ بول کر +20 XP کمائیں۔',
         isMastered: false,
       };
     }
@@ -180,10 +179,10 @@ function buildPracticeSubBeat(
     if (props.hasListened) {
       return {
         badge: 'LISTENING QUEST · BEAT 2 OF 3',
-        title: 'Answer Both Comprehension Checks to Unlock the Transcript',
-        body: 'Great listening! Now answer the 2 quick meaning checks in Beat 2 and tap Check & Unlock Transcript to reveal every turn with Nastaliq Urdu support.',
+        title: 'Answer Both Checks to Unlock the Transcript',
+        body: 'Answer the 2 quick meaning checks below and tap Check & Unlock Transcript to reveal every turn and Urdu gloss.',
         urduBody:
-          'بہت خوب! اب Beat 2 میں دونوں آسان سوالات کے جواب منتخب کریں اور مکمل مکالمہ و اردو ترجمہ کھولنے کے لیے Check & Unlock Transcript دبائیں۔',
+          'دونوں آسان سوالات کے جواب چنیں اور مکمل مکالمہ کھولنے کے لیے Check & Unlock Transcript دبائیں۔',
         isMastered: false,
       };
     }
@@ -191,9 +190,9 @@ function buildPracticeSubBeat(
     return {
       badge: 'LISTENING QUEST · BEAT 1 OF 3 (EAR-FIRST)',
       title: 'Listen Before Reading: Press Play Scene Audio First',
-      body: 'Start by pressing Play Scene Audio at 0.85x Calm or 1.0x Natural pace while the transcript stays hidden. Listening ear-first builds real-world English comprehension before you speak your summary.',
+      body: 'Tap Play Scene Audio at 0.85x or 1.0x while the transcript stays veiled to sharpen real-world listening first.',
       urduBody:
-        'پہلے متن پڑھے بغیر 0.85x سست یا 1.0x قدرتی رفتار پر Play Scene Audio سنیں؛ پہلے کان سے سمجھنے کی مشق حقیقی انگریزی فہم کو مضبوط بناتی ہے۔',
+        'متن پڑھے بغیر پہلے Play Scene Audio سنیں تاکہ حقیقی انگریزی فہم مضبوط ہو۔',
       isMastered: false,
     };
   }
@@ -204,9 +203,9 @@ function buildPracticeSubBeat(
       return {
         badge: 'SKILL GYM · WRITING CHECKED',
         title: 'Writing Feedback Ready — Polish or Try a Fresh Prompt!',
-        body: 'Review your coaching notes below, polish your paragraph safely without disturbing your active unit lesson, or tap Generate Fresh Writing Prompt for a new challenge.',
+        body: 'Review your coaching notes below, refine your draft risk-free, or tap Generate Fresh Writing Prompt.',
         urduBody:
-          'شاباش! نیچے کوچ کے مشورے دیکھیں، اپنا پیراگراف مزید بہتر بنائیں یا نیا موضوع حاصل کرنے کے لیے Generate Fresh Writing Prompt دبائیں۔',
+          'کوچ کے مشورے دیکھیں، تحریر بہتر بنائیں یا نیا موضوع حاصل کرنے کے لیے Generate Fresh Writing Prompt دبائیں۔',
         isMastered: true,
       };
     }
@@ -214,9 +213,9 @@ function buildPracticeSubBeat(
     return {
       badge: 'SKILL GYM · GUIDED WRITING GUIDE',
       title: 'Watch Target-Keyword Chips Light Up Green Live',
-      body: 'Type your paragraph and watch the target-keyword chips light up green live as you weave them in — check your writing safely here without disturbing your active unit lesson.',
+      body: 'Draft your paragraph and watch target-keyword chips light up green live — your active unit lesson stays safe.',
       urduBody:
-        'اپنا پیراگراف لکھیں اور ہدف الفاظ کے چپس کو براہِ راست سبز ہوتے دیکھیں — یہاں کی مشق سے آپ کا فعال سبق محفوظ رہتا ہے۔',
+        'پیراگراف لکھیں اور ہدف الفاظ کو سبز ہوتے دیکھیں — آپ کا فعال سبق محفوظ رہتا ہے۔',
       isMastered: false,
     };
   }
@@ -224,10 +223,10 @@ function buildPracticeSubBeat(
   if (props.drillChecked) {
     return {
       badge: 'SKILL GYM · GRAMMAR DRILL CHECKED',
-      title: 'Grammar Drill Checked — Ready for a Fresh 5-Question Round!',
-      body: 'Review any highlighted tips below, tap Generate Fresh Drill for endless 5-question rounds, or switch to the Guided Writing Studio tab.',
+      title: 'Grammar Drill Checked — Try a Fresh 5-Question Round!',
+      body: 'Review your tips below, tap Generate Fresh Drill for endless rounds, or switch to Guided Writing Studio.',
       urduBody:
-        'نیچے وضاحتیں پڑھیں، نئے 5 سوالات کے لیے Generate Fresh Drill دبائیں یا Guided Writing Studio ٹیب پر جائیں۔',
+        'وضاحتیں پڑھیں، نئے سوالات کے لیے Generate Fresh Drill دبائیں یا Writing ٹیب پر جائیں۔',
       isMastered: true,
     };
   }
@@ -235,9 +234,9 @@ function buildPracticeSubBeat(
   return {
     badge: 'SKILL GYM · GRAMMAR DRILL GUIDE',
     title: 'Snap Word Tiles into Blanks Across Card Deck or Full Sheet',
-    body: 'Tap word tiles to fill each sentence blank across Card Deck or Full Sheet, check your score, and tap Generate Fresh Drill anytime for endless 5-question rounds.',
+    body: 'Tap word tiles to fill each blank across Card Deck or Full Sheet, then tap Generate Fresh Drill anytime.',
     urduBody:
-      'Card Deck یا Full Sheet میں درست الفاظ کے ٹائل چن کر جملے مکمل کریں، اپنا اسکور چیک کریں، اور نئے 5 سوالات کے لیے Generate Fresh Drill دبائیں۔',
+      'درست ٹائل چن کر جملے مکمل کریں اور نئے 5 سوالات کے لیے Generate Fresh Drill دبائیں۔',
     isMastered: false,
   };
 }

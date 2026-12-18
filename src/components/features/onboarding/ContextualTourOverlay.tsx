@@ -10,9 +10,7 @@ import {
 } from 'react';
 import {
   ArrowLeft,
-  CheckCircle2,
   GripHorizontal,
-  Lightbulb,
   Loader2,
   RotateCcw,
   Sparkles,
@@ -40,9 +38,13 @@ import {
 } from '@/lib/onboarding/onboarding-state';
 import {
   computeLeaderArrowGeometry,
+  computeVisibleSpotlightRect,
   getOnboardingTourForRoute,
   resolveActiveOnboardingTourKey,
+  selectLeastOverlappingDockPlacement,
+  type DockPlacement,
   type OnboardingRouteKey,
+  type OnboardingTourStep,
   type RectBox,
 } from '@/lib/onboarding/tour-registry';
 import {
@@ -56,7 +58,11 @@ import { getActiveOverlayCount } from '@/lib/ui/overlay-stack';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { StudentShellProfile } from '@/types/domain';
 
-export { computeLeaderArrowGeometry };
+export {
+  computeLeaderArrowGeometry,
+  computeVisibleSpotlightRect,
+  selectLeastOverlappingDockPlacement,
+};
 
 interface ContextualTourOverlayProps {
   pathname: string;
@@ -65,8 +71,6 @@ interface ContextualTourOverlayProps {
   liveFluencyXp: number;
   onOpenChange?: (isOpen: boolean) => void;
 }
-
-type DockPlacement = 'bottom-right' | 'bottom-left' | 'top-right';
 
 interface SpotlightSnapshot {
   stepKey: string;
@@ -196,6 +200,58 @@ function parseWorkspaceDomContext(snapshot: string): {
   return { studioMode, lessonStep, step4Tab };
 }
 
+function getVisibleWorkspaceTop(): number {
+  if (typeof document === 'undefined') return 76;
+  const topbarBottom =
+    document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 68;
+  return Math.round(Math.max(0, topbarBottom) + 8);
+}
+
+function pickUppermostVisibleTourStepIndex(
+  steps: readonly OnboardingTourStep[],
+  visibleTopFloor: number,
+  viewportHeight: number
+): number {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return 0;
+  }
+  if (window.scrollY <= 24) {
+    return 0;
+  }
+
+  let bestIndex = -1;
+  let bestVisibleTop = Number.POSITIVE_INFINITY;
+  const visibleBottomCeil = Math.max(visibleTopFloor + 40, viewportHeight - 24);
+
+  for (let i = 0; i < steps.length; i += 1) {
+    const step = steps[i];
+    if (!step) continue;
+
+    let el: Element | null = null;
+    try {
+      el = document.querySelector(step.targetSelector);
+      if (!el && step.fallbackSelector) {
+        el = document.querySelector(step.fallbackSelector);
+      }
+    } catch {
+      el = null;
+    }
+    if (!el) continue;
+
+    const bounds = el.getBoundingClientRect();
+    if (bounds.width <= 0 || bounds.height <= 0) continue;
+
+    const visTop = Math.max(bounds.top, visibleTopFloor);
+    const visBottom = Math.min(bounds.bottom, visibleBottomCeil);
+    if (visBottom - visTop >= 28 && visTop < bestVisibleTop) {
+      bestVisibleTop = visTop;
+      bestIndex = i;
+    }
+  }
+
+  return bestIndex >= 0 ? bestIndex : 0;
+}
+
 function clampDockPosition(
   left: number,
   top: number,
@@ -206,62 +262,72 @@ function clampDockPosition(
   const w =
     dockEl && dockEl.offsetWidth > 0
       ? dockEl.offsetWidth
-      : Math.min(392, Math.max(260, vw - 24));
+      : Math.min(344, Math.max(260, vw - 24));
   const h =
     dockEl && dockEl.offsetHeight > 0
       ? dockEl.offsetHeight
-      : Math.min(380, Math.max(220, vh - 104));
+      : Math.min(220, Math.max(175, vh - 104));
   return {
     left: Math.min(Math.max(12, left), Math.max(12, vw - w - 12)),
     top: Math.min(Math.max(12, top), Math.max(12, vh - h - 12)),
   };
 }
 
-function estimateDockBox(
-  placement: DockPlacement,
+function buildCandidateDockBoxes(
   dockEl: HTMLElement | null,
   vw: number,
-  vh: number
-): RectBox {
-  if (dockEl && dockEl.classList.contains(`dock-${placement}`)) {
-    const r = dockEl.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      return {
-        top: r.top,
-        left: r.left,
-        width: r.width,
-        height: r.height,
-      };
-    }
-  }
-
+  vh: number,
+  visibleTopFloor: number
+): Record<DockPlacement, RectBox> {
   const width =
     dockEl && dockEl.offsetWidth > 0
       ? dockEl.offsetWidth
-      : Math.min(392, Math.max(260, vw - 24));
+      : Math.min(344, Math.max(260, vw - 24));
   const height =
     dockEl && dockEl.offsetHeight > 0
       ? dockEl.offsetHeight
-      : Math.min(440, Math.max(240, vh - 104));
+      : Math.min(215, Math.max(175, vh - visibleTopFloor - 36));
 
-  if (vw <= 720) {
-    if (placement === 'top-right') {
-      return { top: 70, left: 12, width: vw - 24, height };
-    }
-    return { top: Math.max(70, vh - 12 - height), left: 12, width: vw - 24, height };
+  const topAnchor = Math.max(78, visibleTopFloor + 10);
+  const bottomAnchor = Math.max(topAnchor, vh - 18 - height);
+
+  if (vw < 760) {
+    const mobileWidth = Math.max(240, vw - 24);
+    const mobileTop = Math.max(70, visibleTopFloor + 4);
+    const mobileBottom = Math.max(mobileTop, vh - 12 - height);
+    return {
+      'bottom-right': { top: mobileBottom, left: 12, width: mobileWidth, height },
+      'bottom-left': { top: mobileBottom, left: 12, width: mobileWidth, height },
+      'top-right': { top: mobileTop, left: 12, width: mobileWidth, height },
+      'top-left': { top: mobileTop, left: 12, width: mobileWidth, height },
+    };
   }
 
-  if (placement === 'bottom-left') {
-    return { top: Math.max(78, vh - 20 - height), left: 20, width, height };
-  }
-  if (placement === 'top-right') {
-    return { top: 78, left: Math.max(16, vw - 16 - width), width, height };
-  }
   return {
-    top: Math.max(78, vh - 20 - height),
-    left: Math.max(20, vw - 20 - width),
-    width,
-    height,
+    'bottom-right': {
+      top: bottomAnchor,
+      left: Math.max(20, vw - 20 - width),
+      width,
+      height,
+    },
+    'bottom-left': {
+      top: bottomAnchor,
+      left: 20,
+      width,
+      height,
+    },
+    'top-right': {
+      top: topAnchor,
+      left: Math.max(20, vw - 20 - width),
+      width,
+      height,
+    },
+    'top-left': {
+      top: topAnchor,
+      left: 20,
+      width,
+      height,
+    },
   };
 }
 
@@ -437,14 +503,35 @@ export function ContextualTourOverlay({
       if (!matchesRequestedRoute) return;
       stopSpeechPlayback();
       resetRouteTourInSession(student.id, currentRouteKey);
-      shouldScrollTargetRef.current = true;
+
+      const routeTour = getOnboardingTourForRoute(currentRouteKey);
+      const visibleTopFloor = getVisibleWorkspaceTop();
+      const scrolledDown =
+        typeof window !== 'undefined' && window.scrollY > 24;
+
+      if (detail.restart === true) {
+        shouldScrollTargetRef.current = true;
+        setTourControl({
+          routeKey: currentRouteKey,
+          mode: 'manual-open',
+          stepIndex: 0,
+        });
+        return;
+      }
+
+      const nextUppermostIdx = pickUppermostVisibleTourStepIndex(
+        routeTour.steps,
+        visibleTopFloor,
+        typeof window !== 'undefined' ? window.innerHeight : 800
+      );
+      shouldScrollTargetRef.current = !scrolledDown;
       setTourControl((prev) => ({
         routeKey: currentRouteKey,
         mode: 'manual-open',
         stepIndex:
           detail.restart === false && prev?.routeKey === currentRouteKey
             ? prev.stepIndex
-            : 0,
+            : nextUppermostIdx,
       }));
     });
   }, [currentRouteKey, student.id]);
@@ -557,11 +644,11 @@ export function ContextualTourOverlay({
                 width:
                   currentDockEl && currentDockEl.offsetWidth > 0
                     ? currentDockEl.offsetWidth
-                    : prev.dockRect?.width ?? 392,
+                    : prev.dockRect?.width ?? 344,
                 height:
                   currentDockEl && currentDockEl.offsetHeight > 0
                     ? currentDockEl.offsetHeight
-                    : prev.dockRect?.height ?? 420,
+                    : prev.dockRect?.height ?? 215,
               },
               viewportWidth: vw,
               viewportHeight: vh,
@@ -677,51 +764,40 @@ export function ContextualTourOverlay({
         }
       }
 
-      const dockHeight = (dockEl?.offsetHeight ?? 430) + 32;
-      const dockWidth = (dockEl?.offsetWidth ?? 392) + 40;
+      const visibleWorkspaceTop = getVisibleWorkspaceTop();
+      const candidates = buildCandidateDockBoxes(
+        dockEl,
+        vw,
+        vh,
+        visibleWorkspaceTop
+      );
 
-      const resolveDockPlacement = (
-        targetBounds: DOMRect | null
-      ): DockPlacement => {
-        if (vw < 860) {
-          if (targetBounds && targetBounds.bottom > vh - dockHeight) {
-            return 'top-right';
-          }
-          return 'bottom-right';
+      const extraObstacles: RectBox[] = [];
+      for (const selector of [
+        '[data-tour="lesson-transport"]',
+        '[data-tour="lesson-stepper"]',
+        '[data-tour="step4-mode-tabs"]',
+        '[data-tour="studio-mode-switch"]',
+      ]) {
+        const obsEl = document.querySelector(selector);
+        if (!obsEl || obsEl === target || (target && obsEl.contains(target))) {
+          continue;
         }
-
-        if (targetBounds) {
-          const targetCenterX = targetBounds.left + targetBounds.width / 2;
-          const isTargetOnRight =
-            targetCenterX > vw * 0.52 || targetBounds.right > vw - 450;
-          if (isTargetOnRight) {
-            return 'bottom-left';
-          }
-          if (
-            targetBounds.bottom > vh - dockHeight &&
-            targetBounds.right > vw - dockWidth
-          ) {
-            return 'bottom-left';
-          }
+        const ob = obsEl.getBoundingClientRect();
+        if (
+          ob.width > 0 &&
+          ob.height > 0 &&
+          ob.bottom > visibleWorkspaceTop &&
+          ob.top < vh
+        ) {
+          extraObstacles.push({
+            top: ob.top,
+            left: ob.left,
+            width: ob.width,
+            height: ob.height,
+          });
         }
-
-        const transportEl = document.querySelector(
-          '[data-tour="lesson-transport"]'
-        );
-        if (transportEl) {
-          const tb = transportEl.getBoundingClientRect();
-          const overlapsBottomRight =
-            tb.width > 0 &&
-            tb.height > 0 &&
-            tb.top < vh - 12 &&
-            tb.bottom > vh - dockHeight &&
-            tb.right > vw - dockWidth;
-          if (overlapsBottomRight) {
-            return 'bottom-left';
-          }
-        }
-        return 'bottom-right';
-      };
+      }
 
       const resolveMeasuredDockRect = (placement: DockPlacement): RectBox => {
         const savedDrag = dragPositionRef.current;
@@ -751,18 +827,34 @@ export function ContextualTourOverlay({
             width:
               dockEl && dockEl.offsetWidth > 0
                 ? dockEl.offsetWidth
-                : Math.min(392, Math.max(260, vw - 24)),
+                : Math.min(344, Math.max(260, vw - 24)),
             height:
               dockEl && dockEl.offsetHeight > 0
                 ? dockEl.offsetHeight
-                : Math.min(420, Math.max(240, vh - 104)),
+                : Math.min(215, Math.max(175, vh - visibleWorkspaceTop - 36)),
           };
         }
-        return estimateDockBox(placement, dockEl, vw, vh);
+        if (dockEl && dockEl.classList.contains(`dock-${placement}`)) {
+          const r = dockEl.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            return {
+              top: r.top,
+              left: r.left,
+              width: r.width,
+              height: r.height,
+            };
+          }
+        }
+        return candidates[placement];
       };
 
       if (!target) {
-        const placement = resolveDockPlacement(null);
+        const placement = selectLeastOverlappingDockPlacement(
+          null,
+          candidates,
+          vw,
+          extraObstacles
+        );
         setSpotlightState({
           stepKey: currentStepKey,
           rect: null,
@@ -778,54 +870,49 @@ export function ContextualTourOverlay({
 
       if (shouldScrollTargetRef.current) {
         shouldScrollTargetRef.current = false;
-        const outsideComfortBand = bounds.top < 88 || bounds.bottom > vh - 88;
-        if (outsideComfortBand && typeof target.scrollIntoView === 'function') {
+        const visibleOverlapHeight =
+          Math.min(bounds.bottom, vh - 48) -
+          Math.max(bounds.top, visibleWorkspaceTop);
+        const needsScroll =
+          visibleOverlapHeight < 44 ||
+          bounds.bottom < visibleWorkspaceTop + 36 ||
+          bounds.top > vh - 56;
+        if (needsScroll && typeof target.scrollIntoView === 'function') {
           const prefersReduced =
             typeof window.matchMedia === 'function' &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           target.scrollIntoView({
             behavior: prefersReduced ? 'auto' : 'smooth',
-            block: 'center',
+            block: 'nearest',
             inline: 'nearest',
           });
         }
       }
 
-      const isVisible =
-        bounds.width > 0 &&
-        bounds.height > 0 &&
-        bounds.bottom > 4 &&
-        bounds.top < vh - 4 &&
-        bounds.right > 4 &&
-        bounds.left < vw - 4;
+      const clampedSpotlight = computeVisibleSpotlightRect(
+        {
+          top: bounds.top,
+          left: bounds.left,
+          width: bounds.width,
+          height: bounds.height,
+        },
+        vw,
+        vh,
+        visibleWorkspaceTop,
+        8
+      );
 
-      if (!isVisible) {
-        const placement = resolveDockPlacement(null);
-        setSpotlightState({
-          stepKey: currentStepKey,
-          rect: null,
-          dockRect: resolveMeasuredDockRect(placement),
-          dockPlacement: placement,
-          viewportWidth: vw,
-          viewportHeight: vh,
-        });
-        return;
-      }
-
-      const pad = 8;
-      const left = Math.max(4, bounds.left - pad);
-      const top = Math.max(4, bounds.top - pad);
-      const right = Math.min(vw - 4, bounds.right + pad);
-      const bottom = Math.min(vh - 4, bounds.bottom + pad);
-      const width = Math.max(24, right - left);
-      const height = Math.max(24, bottom - top);
-
-      const dockPlacement = resolveDockPlacement(bounds);
+      const dockPlacement = selectLeastOverlappingDockPlacement(
+        clampedSpotlight,
+        candidates,
+        vw,
+        extraObstacles
+      );
       const dockRect = resolveMeasuredDockRect(dockPlacement);
 
       setSpotlightState({
         stepKey: currentStepKey,
-        rect: { top, left, width, height },
+        rect: clampedSpotlight,
         dockRect,
         dockPlacement,
         viewportWidth: vw,
@@ -903,12 +990,7 @@ export function ContextualTourOverlay({
   const isFirstStep = activeStepIndex === 0;
   const isLastStep = activeStepIndex === totalSteps - 1;
 
-  const highlightsSpeech =
-    currentStep.highlights.length > 0
-      ? `${currentStep.highlights.join('. ')}.`
-      : '';
-  const guideSpeechText =
-    `${currentStep.title}. ${currentStep.body} ${highlightsSpeech} ${currentStep.tryItHint}`.trim();
+  const guideSpeechText = `${currentStep.title}. ${currentStep.body}`.trim();
   const isGuideAudioLoading =
     ttsSnapshot.phase === 'loading' &&
     ttsSnapshot.activeText === guideSpeechText;
@@ -1017,7 +1099,7 @@ export function ContextualTourOverlay({
         <div className="contextual-tour-head">
           <div className="contextual-tour-identity">
             <SpeakUpCoachAvatar
-              size={46}
+              size={38}
               variant="natural"
               isSpeaking={isGuideAudioPlaying}
             />
@@ -1064,7 +1146,7 @@ export function ContextualTourOverlay({
           </div>
         </div>
 
-        {/* Color-graded 6px progress bar */}
+        {/* Color-graded slim 4px progress bar */}
         <div
           className="contextual-tour-progress-track"
           role="progressbar"
@@ -1080,35 +1162,7 @@ export function ContextualTourOverlay({
         </div>
 
         <div className="contextual-tour-body-wrap">
-          <div className="contextual-tour-eyebrow">{currentStep.eyebrow}</div>
           <p className="contextual-tour-body">{currentStep.body}</p>
-
-          {currentStep.highlights.length > 0 ? (
-            <ul className="contextual-tour-highlights">
-              {currentStep.highlights.map((item) => (
-                <li key={item} className="contextual-tour-highlight-item">
-                  <CheckCircle2
-                    size={14}
-                    aria-hidden="true"
-                    className="contextual-tour-highlight-icon"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          <div className="contextual-tour-try-strip">
-            <Lightbulb
-              size={15}
-              aria-hidden="true"
-              style={{ flexShrink: 0, marginTop: '2px', color: '#B45309' }}
-            />
-            <div>
-              <span className="contextual-tour-try-label">Try It Now: </span>
-              <span>{currentStep.tryItHint}</span>
-            </div>
-          </div>
 
           {urduSupport ? (
             <div className="contextual-tour-urdu-wrap">

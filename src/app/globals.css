@@ -8517,19 +8517,19 @@ select.form-select:not(.game-unit-select) {
 .contextual-tour-dock {
   position: fixed;
   z-index: 79;
-  width: min(392px, calc(100vw - 24px));
+  width: min(344px, calc(100vw - 24px));
   max-height: calc(100vh - 96px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   pointer-events: auto;
-  border-radius: 20px;
+  border-radius: 18px;
   background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF8 100%);
   border: 2.5px solid #0F766E;
   box-shadow:
     0 18px 42px rgba(4, 72, 60, 0.24),
     0 4px 0 #04483C;
-  padding: 15px 18px 13px;
+  padding: 12px 14px 11px;
   color: #0F172A;
   cursor: grab;
 }
@@ -8548,16 +8548,21 @@ select.form-select:not(.game-unit-select) {
 
 .contextual-tour-dock.dock-bottom-right {
   right: 20px;
-  bottom: 20px;
+  bottom: 18px;
 }
 
 .contextual-tour-dock.dock-bottom-left {
   left: 20px;
-  bottom: 20px;
+  bottom: 18px;
 }
 
 .contextual-tour-dock.dock-top-right {
-  right: 16px;
+  right: 20px;
+  top: 78px;
+}
+
+.contextual-tour-dock.dock-top-left {
+  left: 20px;
   top: 78px;
 }
 
@@ -8621,11 +8626,11 @@ select.form-select:not(.game-unit-select) {
 }
 
 .contextual-tour-title {
-  font-size: 17.5px;
+  font-size: 15.5px;
   font-weight: 800;
   color: #064E3B;
   line-height: 1.25;
-  margin: 5px 0 0;
+  margin: 3px 0 0;
 }
 
 .contextual-tour-reset-pos-btn,
@@ -8663,19 +8668,19 @@ select.form-select:not(.game-unit-select) {
 }
 
 .contextual-tour-progress-track {
-  height: 6px;
+  height: 4px;
   width: 100%;
   border-radius: 999px;
   background: #E2E8F0;
   overflow: hidden;
-  margin: 11px 0 10px;
+  margin: 8px 0 8px;
   flex-shrink: 0;
 }
 
 .contextual-tour-body-wrap {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -8683,80 +8688,29 @@ select.form-select:not(.game-unit-select) {
   cursor: auto;
 }
 
-.contextual-tour-highlights {
-  list-style: none;
-  margin: 2px 0;
-  padding: 9px 11px;
-  border-radius: 12px;
-  background: #F0FDF4;
-  border: 1.5px solid #A7F3D0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.contextual-tour-highlight-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  font-size: 13.5px;
-  line-height: 1.42;
-  color: #1E293B;
-  font-weight: 600;
-}
-
-.contextual-tour-highlight-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: #0F766E;
-}
-
-.contextual-tour-eyebrow {
-  font-size: 11.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #0F766E;
-}
-
 .contextual-tour-body {
-  font-size: 15.5px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
   color: #0F172A;
   margin: 0;
-}
-
-.contextual-tour-try-strip {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 9px 11px;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #FFFBEB 0%, #ECFDF5 100%);
-  border: 1.5px solid #F59E0B;
-  font-size: 13.5px;
-  line-height: 1.44;
-  color: #064E3B;
-  font-weight: 600;
-}
-
-.contextual-tour-try-label {
-  font-weight: 800;
-  color: #92400E;
 }
 
 .contextual-tour-urdu-wrap {
   margin-top: 2px;
 }
 
+.contextual-tour-urdu-wrap .urdu-gloss-box {
+  padding: 6px 10px;
+}
+
 .contextual-tour-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-top: 12px;
-  padding-top: 11px;
+  margin-top: 9px;
+  padding-top: 8px;
   border-top: 1.5px solid #E2E8F0;
   flex-shrink: 0;
 }
@@ -9254,7 +9208,8 @@ select.form-select:not(.game-unit-select) {
     width: auto;
     max-height: 62vh;
   }
-  .contextual-tour-dock.dock-top-right {
+  .contextual-tour-dock.dock-top-right,
+  .contextual-tour-dock.dock-top-left {
     left: 12px;
     right: 12px;
     top: 70px;
@@ -9263,7 +9218,7 @@ select.form-select:not(.game-unit-select) {
     max-height: 55vh;
   }
   .contextual-tour-dock.is-custom-pos {
-    width: min(392px, calc(100vw - 24px));
+    width: min(344px, calc(100vw - 24px));
   }
   .first-steps-quest-card {
     padding: 16px;

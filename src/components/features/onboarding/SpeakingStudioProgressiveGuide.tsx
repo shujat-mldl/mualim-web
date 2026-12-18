@@ -95,9 +95,9 @@ function buildStudioSubBeat(
     return {
       badge: '2-UP CLASSMATE PARTNER · 4-ROUND CO-OP',
       title: '2-Up Classmate Partner Co-Op Guide',
-      body: 'Sit 2 students side-by-side at one screen, set Student 1 & Student 2 names below, warm up with Hear Starter Example and Practice Starter if helpful, then pass the speaking baton across all 4 rounds.',
+      body: 'Enter Student 1 & Student 2 names below, try Practice Starter if helpful, and pass the mic across 4 rounds.',
       urduBody:
-        'دو ہم جماعت ایک اسکرین پر ساتھ بیٹھیں، Student 1 اور Student 2 کے نام درج کریں، چاہیں تو Hear Starter Example اور Practice Starter سے مشق کریں، اور چاروں راؤنڈز میں باری باری انگریزی بولیں۔',
+        'دونوں ساتھیوں کے نام درج کریں، چاہیں تو Practice Starter آزمائیں، اور چاروں راؤنڈز میں باری باری بولیں۔',
       isMastered: false,
       isPartner: true,
       showMicShortcut: false,
@@ -107,10 +107,10 @@ function buildStudioSubBeat(
   if (studentTurnCount === 0) {
     return {
       badge: 'BEFORE YOUR FIRST TURN · 1-ON-1 AI COACH',
-      title: 'Before Your First Turn: Test Headset, Warm Up a Cue & Speak (+20 XP)',
-      body: '(1) Tap Test Headset if you are at a school computer, (2) use 0.85x speed or warm up on a starter chip with Hear Cue and Practice Cue, then (3) press the Microphone button and speak 2–3 natural sentences (+20 XP).',
+      title: 'Before Your First Turn: Test Headset & Speak (+20 XP)',
+      body: 'Test your headset, warm up on a starter cue if helpful, then press the mic and speak 2–3 natural sentences.',
       urduBody:
-        'پہلے ہیڈسیٹ ٹیسٹ کریں، ضرورت ہو تو 0.85x سست رفتار یا بائیں طرف Hear Cue اور Practice Cue سے وارم اپ کریں، پھر مائیکروفون دبا کر قدرتی انداز میں دو سے تین جملے بولیں (+20 XP)۔',
+        'ہیڈسیٹ ٹیسٹ کریں یا بائیں طرف وارم اپ کریں، پھر مائیک دبا کر 2 سے 3 جملے بولیں (+20 XP)۔',
       isMastered: false,
       isPartner: false,
       showMicShortcut: true,
@@ -121,9 +121,9 @@ function buildStudioSubBeat(
     return {
       badge: 'TURN 1 COMPLETE · NEXT CONTROLS UNLOCKED',
       title: 'First Spoken Turn Verified!',
-      body: 'Tap Play your recorded voice on your bubble to hear yourself, speak 1–2 more turns to deepen the conversation, or click View Feedback anytime now to open your 6-Skill Fluency Radar.',
+      body: 'Replay your voice, speak 1–2 more turns, or tap View Feedback anytime to open your 6-Skill Fluency Radar.',
       urduBody:
-        'پہلی باری کامیابی سے مکمل! اب اپنی ریکارڈنگ سنیں، مزید 1–2 باریاں بولیں یا اپنی 6 مہارتوں کا ریڈار دیکھنے کے لیے View Feedback دبائیں۔',
+        'پہلی باری مکمل! اپنی آواز سنیں، مزید بولیں یا 6 مہارتوں کی رپورٹ کے لیے View Feedback دبائیں۔',
       isMastered: true,
       isPartner: false,
       showMicShortcut: false,
@@ -133,9 +133,9 @@ function buildStudioSubBeat(
   return {
     badge: `${studentTurnCount} SPOKEN TURNS VERIFIED · RADAR READY`,
     title: 'Ready for Your 6-Skill Fluency Radar',
-    body: 'Great multi-turn fluency! Click View Feedback below to see your 6-axis spoken rubric and bonus-XP voice retry cards.',
+    body: 'Great multi-turn fluency! Tap View Feedback below for your 6-axis spoken rubric and bonus-XP retry cards.',
     urduBody:
-      'بہترین روانی! اپنی 6 مہارتوں کا ریڈار اور بونس XP دہرائی کارڈز دیکھنے کے لیے نیچے View Feedback پر کلک کریں۔',
+      'بہترین روانی! اپنی 6 مہارتوں کی رپورٹ اور بونس XP کارڈز کے لیے View Feedback پر کلک کریں۔',
     isMastered: true,
     isPartner: false,
     showMicShortcut: false,
