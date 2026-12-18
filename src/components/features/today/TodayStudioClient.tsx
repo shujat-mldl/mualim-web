@@ -20,6 +20,7 @@ import {
   Dumbbell,
   Gauge,
   Headphones,
+  Layers,
   Loader2,
   Mic,
   PenLine,
@@ -115,6 +116,23 @@ function getLessonTypeLabel(
   if (lessonType === 'checkpoint') return 'Unit Checkpoint';
   if (lessonType === 'roleplay') return 'Roleplay';
   return 'Standard';
+}
+
+function getShortCompetencyMeta(name: string) {
+  const lower = name.toLowerCase();
+  if (lower.includes('speak') || lower.includes('pronunc')) {
+    return { shortLabel: 'Speaking', Icon: Mic };
+  }
+  if (lower.includes('writ') || lower.includes('gram')) {
+    return { shortLabel: 'Grammar', Icon: PenLine };
+  }
+  if (lower.includes('listen') || lower.includes('comp')) {
+    return { shortLabel: 'Listening', Icon: Headphones };
+  }
+  if (lower.includes('vocab')) {
+    return { shortLabel: 'Vocab', Icon: Layers };
+  }
+  return { shortLabel: 'Reading', Icon: BookOpen };
 }
 
 function pickFocusLesson(snapshot: TodayUnitSnapshot): TodayLessonSnap | null {
@@ -1124,20 +1142,65 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
         {/* Right Card: Coaching Retries & 5-Skill Mastery */}
         <section className="mualim-card today-pulse-card">
-          <div>
-            <div className="today-card-head" style={{ marginBottom: '10px' }}>
-              <div>
-                <span className="kpi-eyebrow">Feedback &amp; Readiness</span>
-                <h2 className="card-title" style={{ marginTop: '2px' }}>
-                  Coaching &amp; 5-Skill Mastery
-                </h2>
+          <div className="today-pulse-head">
+            <SpeakUpCoachAvatar variant="celebrating" size={60} />
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div className="today-pulse-eyebrow-row">
+                <span
+                  className="kpi-eyebrow"
+                  style={{ color: 'var(--teal-700)' }}
+                >
+                  Feedback &amp; Readiness
+                </span>
+                <span className="badge badge-amber mono">
+                  {displayedFluencyXp.toLocaleString()} XP
+                </span>
               </div>
-              <span className="badge badge-amber mono">
-                {displayedFluencyXp.toLocaleString()} XP
-              </span>
+              <h2 className="card-title" style={{ marginTop: '2px' }}>
+                Coaching &amp; 5-Skill Mastery
+              </h2>
+              <p className="today-gym-sub">{data.retriesSummary}</p>
             </div>
+          </div>
 
-            <p className="today-pulse-summary">{data.retriesSummary}</p>
+          <div
+            className="today-pulse-skill-grid"
+            aria-label="Five English competency scores"
+          >
+            {data.competencies.map((item) => {
+              const clampedScore = Math.min(100, Math.max(0, item.score));
+              const tone = getProgressTone(clampedScore);
+              const { shortLabel, Icon } = getShortCompetencyMeta(item.name);
+              return (
+                <div key={item.name} className="today-pulse-skill-tile">
+                  <div className="today-pulse-skill-top">
+                    <span className="today-pulse-skill-label">
+                      <Icon size={12} aria-hidden="true" />
+                      <span>{shortLabel}</span>
+                    </span>
+                    <strong
+                      className="mono today-pulse-skill-pct"
+                      style={{ color: tone.textHex }}
+                    >
+                      {clampedScore}%
+                    </strong>
+                  </div>
+                  <div
+                    className="progress-track today-pulse-micro-track"
+                    role="progressbar"
+                    aria-label={`${item.name} mastery`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={clampedScore}
+                  >
+                    <div
+                      className={tone.fillClass}
+                      style={{ width: tone.barWidthCss }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           <div className="today-pulse-actions">

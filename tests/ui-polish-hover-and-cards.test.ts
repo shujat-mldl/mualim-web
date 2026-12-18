@@ -510,4 +510,45 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     // tour-registry.ts synchronization
     assert.doesNotMatch(tourRegistry, /Hear Coach Briefing/);
   });
+
+  it('SS1–SS2 Band-3 Coaching & 5-Skill Mastery telemetry + Structured Index Daylight Game Studio theme', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const css = readRepoFile('src/app/globals.css');
+
+    // SS1: TodayStudioClient Band-3 right card telemetry & coach avatar
+    assert.match(todayStudio, /className="today-pulse-head"/);
+    assert.match(
+      todayStudio,
+      /<SpeakUpCoachAvatar\s+variant="celebrating"\s+size=\{60\}\s*\/>/
+    );
+    assert.match(todayStudio, /className="today-pulse-skill-grid"/);
+    assert.match(todayStudio, /className="today-pulse-skill-tile"/);
+    assert.match(todayStudio, /data\.competencies\.map\(/);
+    assert.match(todayStudio, /Practice Retries/);
+    assert.match(todayStudio, /5-Skill Breakdown/);
+
+    // SS2: LearningPathClient Structured Index SpeakUp theme
+    assert.match(learningPath, /className="structured-index-shell"/);
+    assert.match(learningPath, /className="structured-stage-ribbon"/);
+    assert.match(learningPath, /structured-unit-card/);
+    assert.match(learningPath, /className="structured-objectives-panel"/);
+    assert.match(learningPath, /structured-lesson-row/);
+    assert.match(learningPath, /structured-lesson-orb/);
+    assert.doesNotMatch(learningPath, /● Continue/);
+    assert.doesNotMatch(learningPath, /<h3\b/);
+
+    // CSS definitions & balanced curly braces
+    assert.match(css, /\.today-pulse-skill-grid\s*\{/);
+    assert.match(css, /\.structured-stage-ribbon\s*\{/);
+    assert.match(css, /\.mualim-card\.structured-unit-card\s*\{/);
+    assert.match(css, /\.structured-lesson-orb\s*\{/);
+    const openBraces = (css.match(/\{/g) || []).length;
+    const closeBraces = (css.match(/\}/g) || []).length;
+    assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
+  });
 });

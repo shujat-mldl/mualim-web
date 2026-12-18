@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Award,
   BookOpen,
+  Check,
   ChevronDown,
   Compass,
   GraduationCap,
@@ -14,6 +15,7 @@ import {
   Map,
   Mic,
   Sparkles,
+  Target,
   Trophy,
 } from 'lucide-react';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
@@ -68,6 +70,21 @@ const STAGE_WORLD_META: Record<
     headingColor: '#831843',
   },
 };
+
+function getStructuredLessonBadge(
+  lessonType: 'standard' | 'roleplay' | 'checkpoint'
+): {
+  label: string;
+  badgeClass: string;
+} {
+  if (lessonType === 'checkpoint') {
+    return { label: 'Unit Checkpoint', badgeClass: 'badge-amber' };
+  }
+  if (lessonType === 'roleplay') {
+    return { label: 'Roleplay', badgeClass: 'badge-teal' };
+  }
+  return { label: 'Standard', badgeClass: 'badge-neutral' };
+}
 
 export function resolveStageActiveUnit(
   stageUnits: CurriculumUnitMetadata[],
@@ -992,270 +1009,442 @@ export function LearningPathClient({
           </div>
         </div>
       ) : (
-        /* Structured Index Syllabus View */
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {visibleUnits.map((unit) => {
-            const rawStatus = unitStatuses[unit.id] ?? 'unlocked';
-            const status = rawStatus === 'locked' ? 'unlocked' : rawStatus;
-            const isActive = status === 'active';
-            const isDone = status === 'completed';
-            const progressPct = getUnitProgressPct(unit, progressByLessonId);
-            const unitTone = getProgressTone(progressPct);
+        /* Structured Index Syllabus View (SpeakUp Daylight Game Studio Theme) */
+        <div className="structured-index-shell">
+          {stageGroups.map((group) => {
+            const meta = STAGE_WORLD_META[group.stage];
+            const stageIdx = CANONICAL_STAGES.indexOf(group.stage);
+            const firstOrder = group.units[0]?.orderIndex ?? 1;
+            const lastOrder =
+              group.units[group.units.length - 1]?.orderIndex ?? firstOrder;
+            const stageMasteredCount = group.units.filter(
+              (u) => getUnitProgressPct(u, progressByLessonId) >= 100
+            ).length;
+            const stagePct =
+              group.units.length > 0
+                ? Math.round(
+                    group.units.reduce(
+                      (sum, u) =>
+                        sum + getUnitProgressPct(u, progressByLessonId),
+                      0
+                    ) / group.units.length
+                  )
+                : 0;
+            const stageTone = getProgressTone(stagePct);
+            const stageRingOffset =
+              stageRingCirc -
+              (stageTone.ringEffectivePct / 100) * stageRingCirc;
+            const stageActiveUnit = resolveStageActiveUnit(
+              group.units,
+              progressByLessonId
+            );
 
             return (
-              <article
-                key={unit.id}
-                className="mualim-card"
-                style={{ padding: '22px' }}
+              <section
+                key={group.stage}
+                className={`structured-stage-section ${meta.themeClass}`}
+                aria-label={`${group.stage} Stage structured syllabus`}
               >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'flex-start',
-                    gap: '16px',
-                    flexWrap: 'wrap',
-                    paddingBottom: '14px',
-                    borderBottom: '2px solid var(--border-subtle)',
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        flexWrap: 'wrap',
-                        marginBottom: '6px',
-                      }}
+                <div className="structured-stage-ribbon">
+                  <div className="structured-stage-ribbon-left">
+                    <svg
+                      width="48"
+                      height="48"
+                      viewBox="0 0 48 48"
+                      aria-hidden="true"
+                      className="stage-mastery-ring-svg"
                     >
-                      <span
-                        className={`badge ${
-                          isActive
-                            ? 'badge-teal'
-                            : isDone
-                              ? 'badge-emerald'
-                              : 'badge-neutral'
-                        }`}
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r={stageRingR}
+                        fill="none"
+                        stroke={stageTone.ringTrackHex}
+                        strokeWidth="4.5"
+                      />
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r={stageRingR}
+                        fill="none"
+                        stroke={stageTone.ringStrokeHex}
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                        strokeDasharray={stageRingCirc.toFixed(1)}
+                        strokeDashoffset={stageRingOffset.toFixed(1)}
+                        transform="rotate(-90 24 24)"
+                      />
+                      <text
+                        x="24"
+                        y="28"
+                        textAnchor="middle"
+                        fontFamily="var(--font-ibm-plex-mono), monospace"
+                        fontSize="11"
+                        fontWeight="800"
+                        fill={stageTone.textHex}
                       >
-                        Unit {unit.orderIndex} · {unit.stage}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '13.5px',
-                          color: 'var(--ink-500)',
-                          fontWeight: 600,
-                        }}
+                        {stagePct}%
+                      </text>
+                    </svg>
+
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="stage-command-eyebrow-row">
+                        <span className="stage-command-eyebrow mono">
+                          STAGE {stageIdx + 1} · UNITS {firstOrder}–{lastOrder}
+                        </span>
+                        {group.stage === currentStage ? (
+                          <span className="badge badge-current-stage">
+                            Current Stage
+                          </span>
+                        ) : null}
+                      </div>
+                      <h2
+                        className="structured-stage-heading"
+                        style={{ color: meta.headingColor }}
                       >
-                        {unit.focusSkills} · {unit.speakingTargetMin} min
-                        speaking
-                      </span>
+                        {group.stage} Stage
+                      </h2>
+                      <p className="structured-stage-subtitle">
+                        {meta.subtitle}
+                      </p>
                     </div>
-                    <h2 style={{ fontSize: '19px', fontWeight: 800 }}>
-                      {unit.title}
-                    </h2>
                   </div>
 
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <div style={{ width: '136px' }}>
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          fontSize: '13px',
-                          marginBottom: '5px',
-                        }}
+                  <div className="structured-stage-ribbon-right">
+                    <span className="badge badge-neutral mono">
+                      {stageMasteredCount} of {group.units.length} Units
+                      Completed
+                    </span>
+                    {stageActiveUnit ? (
+                      <Link
+                        href={`/units/${stageActiveUnit.id}`}
+                        className="btn btn-secondary btn-sm stage-go-active-btn"
                       >
-                        <span style={{ color: 'var(--ink-500)', fontWeight: 600 }}>
-                          Progress
-                        </span>
-                        <strong
-                          className="mono"
-                          style={{ color: unitTone.textHex }}
-                        >
-                          {progressPct}%
-                        </strong>
-                      </div>
-                      <div
-                        className="progress-track"
-                        role="progressbar"
-                        aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={progressPct}
-                      >
-                        <div
-                          className={unitTone.fillClass}
-                          style={{ width: unitTone.barWidthCss }}
-                        />
-                      </div>
-                    </div>
-
-                    <Link
-                      href={`/units/${unit.id}`}
-                      className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                    >
-                      {isActive
-                        ? 'Continue Unit →'
-                        : isDone
-                          ? 'Review Unit ★'
-                          : 'Play Unit Quest →'}
-                    </Link>
-                    <Link
-                      href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
-                      className="btn btn-ghost btn-sm"
-                      style={{ color: 'var(--teal-700)' }}
-                    >
-                      Focus Today ↗
-                    </Link>
+                        {stageMasteredCount === group.units.length
+                          ? `Review Unit ${stageActiveUnit.orderIndex} ★`
+                          : 'Go to Active Unit →'}
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
 
-                <div
-                  className="grid-12"
-                  style={{ marginTop: '14px', gap: '18px' }}
-                >
-                  <div className="col-5">
-                    <div
-                      style={{
-                        fontSize: '12.5px',
-                        fontWeight: 800,
-                        color: 'var(--teal-700)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.04em',
-                        marginBottom: '8px',
-                      }}
-                    >
-                      Learning Objectives
-                    </div>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingLeft: '18px',
-                        fontSize: '14.5px',
-                        color: 'var(--ink-700)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '6px',
-                      }}
-                    >
-                      {unit.objectives.map((objective) => (
-                        <li key={objective}>{objective}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="col-7">
-                    <div
-                      style={{
-                        fontSize: '12.5px',
-                        fontWeight: 800,
-                        color: 'var(--ink-500)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.04em',
-                        marginBottom: '8px',
-                      }}
-                    >
-                      Lessons ({unit.lessons.length})
-                    </div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '8px',
-                      }}
-                    >
-                      {unit.lessons.map((lesson, idx) => {
-                        const completedSteps =
-                          progressByLessonId[lesson.id]?.completedSteps ?? [];
-                        const lessonStatus = getLessonStatus(
+                <div className="structured-units-stack">
+                  {group.units.map((unit) => {
+                    const rawStatus = unitStatuses[unit.id] ?? 'unlocked';
+                    const status =
+                      rawStatus === 'locked' ? 'unlocked' : rawStatus;
+                    const isActive = status === 'active';
+                    const isDone = status === 'completed';
+                    const progressPct = getUnitProgressPct(
+                      unit,
+                      progressByLessonId
+                    );
+                    const unitTone = getProgressTone(progressPct);
+                    const ringOffset =
+                      miniRingCirc -
+                      (unitTone.ringEffectivePct / 100) * miniRingCirc;
+                    const completedLessonsInUnit = unit.lessons.filter(
+                      (lesson) =>
+                        getLessonStatus(
                           lesson,
-                          completedSteps
-                        );
-                        return (
-                          <div
-                            key={lesson.id}
-                            className="list-item-row"
-                            style={{
-                              marginBottom: 0,
-                              padding: '10px 14px',
-                            }}
-                          >
-                            <div
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '10px',
-                                minWidth: 0,
-                              }}
+                          progressByLessonId[lesson.id]?.completedSteps ?? []
+                        ) === 'completed'
+                    ).length;
+
+                    return (
+                      <article
+                        key={unit.id}
+                        className={`mualim-card structured-unit-card ${meta.themeClass} is-${status}`}
+                      >
+                        <div className="structured-unit-header">
+                          <div className="structured-unit-identity">
+                            <svg
+                              width="52"
+                              height="52"
+                              viewBox="0 0 46 46"
+                              aria-hidden="true"
+                              style={{ flexShrink: 0 }}
                             >
-                              <span
-                                style={{
-                                  fontSize: '13px',
-                                  fontWeight: 800,
-                                  color:
-                                    lessonStatus === 'completed'
-                                      ? 'var(--emerald-700)'
-                                      : lessonStatus === 'active'
-                                        ? 'var(--teal-700)'
-                                        : 'var(--ink-500)',
-                                }}
+                              <circle
+                                cx="23"
+                                cy="23"
+                                r={miniRingR}
+                                fill="none"
+                                stroke={unitTone.ringTrackHex}
+                                strokeWidth="5"
+                              />
+                              <circle
+                                cx="23"
+                                cy="23"
+                                r={miniRingR}
+                                fill="none"
+                                stroke={unitTone.ringStrokeHex}
+                                strokeWidth="5"
+                                strokeLinecap="round"
+                                strokeDasharray={miniRingCirc.toFixed(1)}
+                                strokeDashoffset={ringOffset.toFixed(1)}
+                                transform="rotate(-90 23 23)"
+                              />
+                              <text
+                                x="23"
+                                y="27"
+                                textAnchor="middle"
+                                fontFamily="var(--font-ibm-plex-mono), monospace"
+                                fontSize="11.5"
+                                fontWeight="800"
+                                fill={unitTone.textHex}
                               >
-                                {lessonStatus === 'completed'
-                                  ? '✓'
-                                  : lessonStatus === 'active'
-                                    ? '●'
-                                    : `${idx + 1}.`}
-                              </span>
-                              <div style={{ minWidth: 0 }}>
-                                <div
-                                  style={{
-                                    fontWeight: 700,
-                                    fontSize: '14.5px',
-                                    color: 'var(--ink-900)',
-                                    whiteSpace: 'nowrap',
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
-                                  }}
+                                {isDone ? '✓' : `U${unit.orderIndex}`}
+                              </text>
+                            </svg>
+
+                            <div style={{ minWidth: 0, flex: 1 }}>
+                              <div className="structured-unit-badges">
+                                <span
+                                  className={`badge ${
+                                    isActive
+                                      ? 'badge-teal'
+                                      : isDone
+                                        ? 'badge-emerald'
+                                        : 'badge-neutral'
+                                  }`}
                                 >
-                                  {lesson.title}
-                                </div>
-                                <div
-                                  style={{
-                                    fontSize: '12.5px',
-                                    color: 'var(--ink-500)',
-                                  }}
+                                  Unit {unit.orderIndex} · {unit.stage}
+                                </span>
+                                <span
+                                  className={`badge ${
+                                    isActive
+                                      ? 'badge-current-quest'
+                                      : isDone
+                                        ? 'badge-emerald'
+                                        : 'badge-teal'
+                                  }`}
                                 >
-                                  {lesson.speakingMin} min speaking ·{' '}
-                                  {lesson.totalMin} min total
-                                </div>
+                                  {isDone
+                                    ? 'Completed ★'
+                                    : isActive
+                                      ? 'Current Quest'
+                                      : 'Open Quest'}
+                                </span>
+                                <span className="structured-focus-chip">
+                                  <Mic size={13} aria-hidden="true" />
+                                  <span>
+                                    {unit.focusSkills} · {unit.speakingTargetMin}
+                                    m speaking
+                                  </span>
+                                </span>
+                              </div>
+                              <h2 className="structured-unit-title">
+                                {unit.title}
+                              </h2>
+                              <p className="structured-unit-summary">
+                                {unit.summary}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="structured-unit-actions-bar">
+                            <div className="structured-progress-box">
+                              <div>
+                                <span>Unit Mastery</span>
+                                <strong
+                                  className="mono"
+                                  style={{ color: unitTone.textHex }}
+                                >
+                                  {progressPct}%
+                                </strong>
+                              </div>
+                              <div
+                                className="progress-track"
+                                role="progressbar"
+                                aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-valuenow={progressPct}
+                              >
+                                <div
+                                  className={unitTone.fillClass}
+                                  style={{ width: unitTone.barWidthCss }}
+                                />
                               </div>
                             </div>
 
                             <Link
-                              href={`/lessons/${lesson.id}`}
+                              href={`/units/${unit.id}`}
+                              className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                            >
+                              {isActive
+                                ? 'Continue Unit →'
+                                : isDone
+                                  ? 'Review Unit ★'
+                                  : 'Play Unit Quest →'}
+                            </Link>
+                            <Link
+                              href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
                               className="btn btn-secondary btn-sm"
                             >
-                              {lessonStatus === 'completed'
-                                ? '✓ Review'
-                                : lessonStatus === 'active'
-                                  ? '● Continue'
-                                  : 'Start →'}
+                              Focus Today ↗
                             </Link>
                           </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+                        </div>
+
+                        <div className="structured-unit-grid">
+                          <div className="structured-objectives-panel">
+                            <div className="structured-panel-head">
+                              <span className="structured-panel-kicker">
+                                <Target size={14} aria-hidden="true" />
+                                <span>Learning Objectives</span>
+                              </span>
+                              <span className="badge badge-neutral mono">
+                                {unit.objectives.length} Goals
+                              </span>
+                            </div>
+
+                            <div className="structured-objective-list">
+                              {unit.objectives.map((objective, objIdx) => (
+                                <div
+                                  key={objective}
+                                  className="structured-objective-item"
+                                >
+                                  <span className="structured-objective-num mono">
+                                    {String(objIdx + 1).padStart(2, '0')}
+                                  </span>
+                                  <span className="structured-objective-text">
+                                    {objective}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="structured-telemetry-strip">
+                              <span className="structured-telemetry-pill mono">
+                                {unit.lessons.length} Lessons
+                              </span>
+                              <span className="structured-telemetry-pill mono">
+                                {unit.vocab.length} Key Words
+                              </span>
+                              <span className="structured-telemetry-pill mono">
+                                {unit.speakingTargetMin}m Speaking
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="structured-lessons-panel">
+                            <div className="structured-panel-head">
+                              <span className="structured-panel-kicker">
+                                <BookOpen size={14} aria-hidden="true" />
+                                <span>Guided Lesson Spine</span>
+                              </span>
+                              <span className="badge badge-neutral mono">
+                                {completedLessonsInUnit}/{unit.lessons.length}{' '}
+                                Mastered
+                              </span>
+                            </div>
+
+                            <div className="structured-lessons-list">
+                              {unit.lessons.map((lesson, idx) => {
+                                const rawSteps =
+                                  progressByLessonId[lesson.id]
+                                    ?.completedSteps ?? [];
+                                const lessonStatus = getLessonStatus(
+                                  lesson,
+                                  rawSteps
+                                );
+                                const stepsDone =
+                                  lessonStatus === 'completed'
+                                    ? 5
+                                    : Math.min(
+                                        5,
+                                        new Set(
+                                          rawSteps.filter(
+                                            (s) =>
+                                              Number.isInteger(s) &&
+                                              s >= 0 &&
+                                              s < 5
+                                          )
+                                        ).size
+                                      );
+                                const typeBadge = getStructuredLessonBadge(
+                                  lesson.lessonType
+                                );
+                                const rowTone =
+                                  lessonStatus === 'completed'
+                                    ? 'is-completed'
+                                    : lessonStatus === 'active'
+                                      ? 'is-active'
+                                      : 'is-upcoming';
+
+                                return (
+                                  <div
+                                    key={lesson.id}
+                                    className={`structured-lesson-row ${rowTone}`}
+                                  >
+                                    <span
+                                      className={`structured-lesson-orb mono ${rowTone}`}
+                                      aria-hidden="true"
+                                    >
+                                      {lessonStatus === 'completed' ? (
+                                        <Check size={16} />
+                                      ) : (
+                                        `L${idx + 1}`
+                                      )}
+                                    </span>
+
+                                    <div className="structured-lesson-body">
+                                      <div className="structured-lesson-meta-top">
+                                        <span
+                                          className={`badge ${typeBadge.badgeClass}`}
+                                        >
+                                          {typeBadge.label}
+                                        </span>
+                                        <span className="structured-lesson-time">
+                                          {lesson.speakingMin}m speaking ·{' '}
+                                          {lesson.totalMin}m total
+                                        </span>
+                                        <span className="structured-lesson-steps-inline">
+                                          <span
+                                            className="today-step-dots"
+                                            aria-label={`${stepsDone} of 5 lesson steps completed`}
+                                          >
+                                            {[0, 1, 2, 3, 4].map((dotIdx) => (
+                                              <span
+                                                key={dotIdx}
+                                                className={`today-step-dot ${dotIdx < stepsDone ? 'is-filled' : ''}`}
+                                                aria-hidden="true"
+                                              />
+                                            ))}
+                                          </span>
+                                          <span className="today-step-count mono">
+                                            {stepsDone}/5
+                                          </span>
+                                        </span>
+                                      </div>
+                                      <div className="structured-lesson-title">
+                                        {lesson.title}
+                                      </div>
+                                    </div>
+
+                                    <Link
+                                      href={`/lessons/${lesson.id}`}
+                                      className={`btn ${lessonStatus === 'active' ? 'btn-primary' : 'btn-secondary'} btn-sm structured-lesson-cta`}
+                                    >
+                                      {lessonStatus === 'completed'
+                                        ? 'Review'
+                                        : lessonStatus === 'active'
+                                          ? 'Continue →'
+                                          : 'Start →'}
+                                    </Link>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
-              </article>
+              </section>
             );
           })}
         </div>
