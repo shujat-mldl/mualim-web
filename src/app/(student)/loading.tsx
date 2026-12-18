@@ -45,10 +45,9 @@ export default function StudentWorkspaceLoading() {
         <div
           className="today-unified-command-card"
           style={{
-            minHeight: '256px',
-            background:
-              'linear-gradient(135deg, var(--teal-50), var(--surface) 60%)',
-            borderColor: 'var(--teal-100)',
+            minHeight: '204px',
+            background: 'linear-gradient(135deg, #FFFFFF 0%, #F5FBF8 100%)',
+            borderColor: '#CBE7DD',
             boxShadow: 'none',
           }}
         >
@@ -122,7 +121,7 @@ export default function StudentWorkspaceLoading() {
 
           <div
             className="today-partner-arena-card"
-            style={{ minHeight: '220px' }}
+            style={{ minHeight: '176px' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div

@@ -103,13 +103,6 @@ const LESSON_READINESS_STEPS = [
   { index: 4, label: '5. Summary' },
 ];
 
-const PARTNER_BATON_ROUNDS = [
-  '1. Student 1 Opens',
-  '2. Student 2 Asks',
-  '3. Student 1 Example',
-  '4. Student 2 Wrap-Up',
-];
-
 function getLessonTypeLabel(
   lessonType: TodayLessonSnap['lessonType']
 ): string {
@@ -361,11 +354,12 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
   const isAnyTodayAudioPlaying = ttsSnapshot.phase === 'playing';
 
-  const urduCoachMessage =
-    'آج کے سبق میں پراعتماد انداز میں انگریزی بولنے کی مشق کریں۔ ہر قدم پر اپنی آواز میں جملے دہرانا سب سے زیادہ مددگار ہوتا ہے۔';
-  const heroPreviewWords = selectedSnapshot.vocab
-    .slice(0, 3)
-    .map((item) => item.word);
+  const urduCoachMessage = 'آج کا سبق قدم بہ قدم اپنی آواز میں مکمل کریں۔';
+  const nextStepLabel = (
+    LESSON_READINESS_STEPS[
+      Math.min(LESSON_READINESS_STEPS.length - 1, completedStepsCount)
+    ]?.label ?? '1. Warm-Up'
+  ).replace(/^\d+\.\s*/, '');
 
   // Co-Op Partner Challenge & Quick-Speak Topic
   const warmUpList =
@@ -414,8 +408,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               {selectedSnapshot.unit.stage} Stage
             </Link>
             <span aria-hidden="true">·</span>
-            <span>{student.cohortLabel}</span>
-            <span aria-hidden="true">·</span>
             <span>{student.schoolName}</span>
           </div>
           <h1 className="today-welcome-title">
@@ -426,11 +418,19 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         <div className="today-welcome-controls">
           <span
             className="badge today-stat-pill"
-            style={{
-              background: overallMasteryTone.pillBgHex,
-              borderColor: overallMasteryTone.pillBorderHex,
-              color: overallMasteryTone.textHex,
-            }}
+            style={
+              data.overallProgressPct < 25
+                ? {
+                    background: '#F0FDF9',
+                    borderColor: '#A7F3D0',
+                    color: '#065F46',
+                  }
+                : {
+                    background: overallMasteryTone.pillBgHex,
+                    borderColor: overallMasteryTone.pillBorderHex,
+                    color: overallMasteryTone.textHex,
+                  }
+            }
           >
             <Trophy size={16} aria-hidden="true" />
             <span className="mono">{data.overallProgressPct}% Mastery</span>
@@ -502,40 +502,28 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             aria-label="Today’s Guided Mission"
           >
             <div className="today-mission-identity-row">
-              <div className="today-mission-coach">
-                <SpeakUpCoachAvatar
-                  size={76}
-                  variant={
-                    selectedSnapshot.unit.progressPct >= 100
-                      ? 'celebrating'
-                      : 'natural'
-                  }
-                  isSpeaking={isAnyTodayAudioPlaying}
-                />
-                <span className="today-coach-caption">
-                  {isAnyTodayAudioPlaying ? 'Coach speaking…' : 'SpeakUp Coach'}
-                </span>
-              </div>
+              <SpeakUpCoachAvatar
+                size={60}
+                variant={
+                  selectedSnapshot.unit.progressPct >= 100
+                    ? 'celebrating'
+                    : 'natural'
+                }
+                isSpeaking={isAnyTodayAudioPlaying}
+              />
 
               <div className="today-mission-copy">
-                <div className="today-mission-eyebrows">
-                  {focusLesson ? (
-                    <span className="today-hero-pill">
-                      <span>
-                        UP NEXT · UNIT {selectedSnapshot.unit.orderIndex} ·
-                        LESSON {focusLesson.orderIndex} OF{' '}
-                        {selectedSnapshot.lessons.length}
-                      </span>
+                {focusLesson ? (
+                  <div className="today-minimal-kicker">
+                    <span>
+                      Unit {selectedSnapshot.unit.orderIndex} · Lesson{' '}
+                      {focusLesson.orderIndex} of{' '}
+                      {selectedSnapshot.lessons.length}
                     </span>
-                  ) : null}
-
-                  {focusLesson ? (
-                    <span className="today-hero-pill is-mint mono">
-                      <Mic size={13} aria-hidden="true" />
-                      <span>{focusLesson.speakingMin} min speaking</span>
-                    </span>
-                  ) : null}
-                </div>
+                    <span aria-hidden="true">·</span>
+                    <span>{focusLesson.speakingMin}m speaking</span>
+                  </div>
+                ) : null}
 
                 <h2 className="today-mission-title">
                   {focusLesson ? focusLesson.title : selectedSnapshot.unit.title}
@@ -551,37 +539,15 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               </div>
             ) : (
               <div className="today-mission-focus-card">
-                <div className="today-mission-focus-pills">
-                  <span className="today-focus-chip">
-                    SKILL FOCUS · {selectedSnapshot.unit.focusSkills}
-                  </span>
-                  {heroPreviewWords.length > 0 ? (
-                    <span className="today-focus-chip is-soft">
-                      KEY WORDS · {heroPreviewWords.join(' · ')}
-                    </span>
-                  ) : null}
-                </div>
-                <p className="today-mission-focus-tip">
-                  Coach Tip: Listen to the model voice once, then paraphrase the
-                  main point aloud in your own words — active speaking practice
-                  builds real fluency fastest.
-                </p>
+                <span className="today-focus-chip">
+                  Focus: {selectedSnapshot.unit.focusSkills}
+                </span>
               </div>
             )}
 
             {focusLesson ? (
               <>
-                {/* 5-Step Lesson Readiness Track */}
-                <div className="today-readiness-box">
-                  <div className="today-readiness-header">
-                    <span className="today-readiness-label">
-                      5-Step Lesson Quest
-                    </span>
-                    <span className="today-readiness-count mono">
-                      {completedStepsCount} of 5 steps done
-                    </span>
-                  </div>
-
+                <div className="today-minimal-progress">
                   <div
                     className="today-readiness-bar"
                     role="progressbar"
@@ -595,33 +561,18 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                       style={{ width: readinessTone.barWidthCss }}
                     />
                   </div>
-
-                  <div className="today-readiness-pills">
-                    {LESSON_READINESS_STEPS.map((step) => {
-                      const isDone = step.index < completedStepsCount;
-                      const isCurrent = step.index === completedStepsCount;
-                      return (
-                        <span
-                          key={step.index}
-                          className={`today-readiness-pill ${
-                            isDone ? 'is-done' : isCurrent ? 'is-current' : ''
-                          }`}
-                        >
-                          {isDone ? (
-                            <Check size={13} aria-hidden="true" />
-                          ) : null}
-                          <span>{step.label}</span>
-                        </span>
-                      );
-                    })}
-                  </div>
+                  <span className="today-minimal-step-meta mono">
+                    {completedStepsCount}/5 steps ·{' '}
+                    {completedStepsCount >= 5
+                      ? 'Completed'
+                      : `Next: ${nextStepLabel}`}
+                  </span>
                 </div>
 
-                {/* Action Row */}
                 <div className="today-mission-actions">
                   <Link
                     href={`/lessons/${focusLesson.id}`}
-                    className="btn btn-white today-hero-start-btn"
+                    className="btn btn-primary today-hero-start-btn"
                   >
                     <span>
                       {completedStepsCount > 0
@@ -632,7 +583,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
                   <Link
                     href={`/units/${selectedSnapshot.unit.id}`}
-                    className="btn btn-outline-white"
+                    className="btn btn-secondary"
                   >
                     <BookOpen size={16} aria-hidden="true" />
                     <span>Unit Overview</span>
@@ -653,67 +604,47 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               <img
                 src="/illustrations/partner-duo.webp"
                 alt="Two classmates practicing spoken English together at one school lab computer"
-                width={88}
-                height={64}
+                width={68}
+                height={50}
                 decoding="async"
                 className="today-partner-thumb"
               />
               <div className="today-partner-head-copy">
-                <span className="today-partner-badge-inline">
-                  <Users size={12} aria-hidden="true" />
-                  <span>CO-OP LAB MODE · 2 STUDENTS · 1 PC</span>
+                <span className="today-minimal-kicker">
+                  Speaking Practice · Pair or Solo
                 </span>
                 <h2 className="today-partner-title">2-Up Classmate Partner</h2>
                 <p className="today-partner-subtitle">
-                  Sit side-by-side at one PC and pass the mic across 4 guided
-                  rounds.
+                  Practice aloud with a classmate at one PC or solo with your AI
+                  Coach.
                 </p>
               </div>
             </div>
 
             <div className="today-partner-body">
-              {/* Interactive Challenge Topic Box */}
               <div className="today-partner-topic-box">
-                <div className="today-warmup-head">
-                  <span
-                    className="kpi-eyebrow"
-                    style={{ color: 'var(--teal-700)' }}
-                  >
-                    Co-Op Challenge Topic
-                  </span>
-                  <button
-                    type="button"
-                    className="today-shuffle-btn"
-                    onClick={() =>
-                      setWarmUpIdx((prev) => (prev + 1) % warmUpList.length)
-                    }
-                  >
-                    <RefreshCw size={13} aria-hidden="true" />
-                    <span>Next Topic</span>
-                  </button>
+                <div className="today-partner-topic-copy">
+                  <span className="today-topic-micro-label">Topic</span>
+                  <p className="today-partner-topic-text">{currentWarmUp}</p>
                 </div>
-
-                <p className="today-partner-topic-text">{currentWarmUp}</p>
-
-                <div
-                  className="today-partner-rounds"
-                  aria-label="4-round speaking baton sequence"
+                <button
+                  type="button"
+                  className="today-shuffle-btn"
+                  onClick={() =>
+                    setWarmUpIdx((prev) => (prev + 1) % warmUpList.length)
+                  }
                 >
-                  {PARTNER_BATON_ROUNDS.map((label) => (
-                    <span key={label} className="today-partner-round-chip">
-                      {label}
-                    </span>
-                  ))}
-                </div>
+                  <RefreshCw size={13} aria-hidden="true" />
+                  <span>Next Topic</span>
+                </button>
               </div>
 
-              {/* Prominent Game CTA Row */}
               <div className="today-partner-actions">
                 <Link
                   href={`/speaking-studio?topic=${encodedWarmUp}&mode=partner`}
-                  className="btn today-partner-cta"
+                  className="btn btn-primary today-partner-cta"
                 >
-                  <Users size={18} aria-hidden="true" />
+                  <Users size={16} aria-hidden="true" />
                   <span>Play 2-Up Classmate Partner →</span>
                 </Link>
 
@@ -722,14 +653,14 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                     href={`/speaking-studio?topic=${encodedWarmUp}`}
                     className="btn btn-secondary btn-sm"
                   >
-                    <Mic size={15} aria-hidden="true" />
+                    <Mic size={14} aria-hidden="true" />
                     <span>1-on-1 AI Coach</span>
                   </Link>
                   <Link
                     href={`/speaking-studio?topic=${encodedWarmUp}&speed=0.85`}
                     className="btn btn-secondary btn-sm"
                   >
-                    <Gauge size={15} aria-hidden="true" />
+                    <Gauge size={14} aria-hidden="true" />
                     <span>0.85x Calm Coach</span>
                   </Link>
                 </div>

@@ -17818,3 +17818,407 @@ select.form-select:not(.game-unit-select) {
   color: #FFFFFF;
   box-shadow: 0 2px 0 #022C22;
 }
+
+/* ============================================================================
+   DAYLIGHT MINIMALIST REDESIGN: TODAY BAND-1, LEARNING PATH HERO & IELTS CARD
+   ============================================================================ */
+
+/* 1. Today Band-1 Minimalist Command Card */
+.today-unified-command-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5FBF8 100%);
+  color: #0F172A;
+  border: 1.5px solid #CBE7DD;
+  border-radius: 22px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 24px rgba(15, 41, 30, 0.05);
+  gap: 24px;
+}
+
+.today-unified-command-card .today-mission-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  color: #0F172A;
+}
+
+.today-minimal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F766E;
+  letter-spacing: 0.01em;
+}
+
+.today-unified-command-card .today-mission-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #09111E;
+  line-height: 1.24;
+  margin: 2px 0 0;
+}
+
+.today-unified-command-card .today-mission-summary {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.5;
+  margin: 3px 0 0;
+}
+
+.today-unified-command-card .today-mission-urdu-wrap {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+.today-unified-command-card .today-mission-urdu-wrap .urdu-gloss {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.today-unified-command-card .today-mission-focus-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: #334155;
+}
+
+.today-unified-command-card .today-focus-chip {
+  background: transparent;
+  border: none;
+  color: #0F766E;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.today-minimal-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.today-minimal-progress .today-readiness-bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  border: none;
+  overflow: hidden;
+}
+
+.today-minimal-step-meta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.today-unified-command-card .today-partner-arena-card {
+  background: transparent;
+  border: none;
+  border-left: 1.5px solid #E2ECE8;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.today-unified-command-card .today-partner-thumb {
+  width: 68px;
+  height: 50px;
+  border-radius: 11px;
+  border: 1px solid #CBE7DD;
+}
+
+.today-unified-command-card .today-partner-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #09111E;
+  margin: 1px 0 0;
+}
+
+.today-unified-command-card .today-partner-subtitle {
+  font-size: 13px;
+  color: #475569;
+  margin: 2px 0 0;
+}
+
+.today-unified-command-card .today-partner-topic-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: #F8FCFA;
+  border: 1px solid #D8EAE2;
+}
+
+.today-partner-topic-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.today-topic-micro-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+}
+
+.today-unified-command-card .today-partner-topic-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 1px 0 0;
+  line-height: 1.35;
+}
+
+.today-unified-command-card .today-partner-cta {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .today-unified-command-card .today-partner-arena-card {
+    border-left: none;
+    border-top: 1.5px solid #E2ECE8;
+    padding: 18px 0 0 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .today-minimal-progress {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* 2. Learning Path Top Hero Minimalist Daylight Theme */
+.world-map-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4FAF7 100%);
+  color: #0F172A;
+  border: 1.5px solid #CBE7DD;
+  box-shadow: 0 6px 20px rgba(15, 41, 30, 0.05);
+  padding: 18px 22px;
+  gap: 14px;
+}
+
+.world-map-hero .lesson-node-link {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+}
+
+.world-map-hero .lesson-node-link:hover {
+  background: #ECFDF5;
+  border-color: #0F766E;
+  color: #064E3B;
+}
+
+.world-map-hero .segmented {
+  background: #E7F3EE;
+  border: 1px solid #C5DDD3;
+}
+
+.world-map-hero .segmented .segmented-btn:not(.active) {
+  color: #1E3A2F;
+}
+
+.world-map-hero .segmented .segmented-btn:not(.active):hover {
+  background: rgba(15, 118, 110, 0.08);
+  color: #064E3B;
+}
+
+.world-map-hero .segmented .segmented-btn.active,
+.world-map-hero .segmented .segmented-btn.active:hover {
+  background: #FFFFFF;
+  color: #04483C;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.world-map-hero .world-map-hero-title {
+  font-size: 23px;
+  color: #09111E;
+}
+
+.world-map-hero .world-map-hero-subtitle {
+  font-size: 14.5px;
+  color: #475569;
+  margin-top: 3px;
+}
+
+.world-map-hero .world-map-overall-box {
+  background: #F8FCFA;
+  border: 1px solid #D1E7DD;
+  padding: 11px 14px;
+  gap: 8px;
+}
+
+.world-map-hero .world-map-overall-kicker {
+  color: #0F766E;
+}
+
+.world-map-hero .world-map-overall-stat {
+  color: #09111E;
+}
+
+.world-map-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid #E2ECE8;
+}
+
+.world-map-hero .world-map-stage-filters {
+  padding-top: 0;
+  border-top: none;
+}
+
+.world-map-hero .world-stage-pill {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+}
+
+.world-map-hero .world-stage-pill:hover:not(.active) {
+  background: #ECFDF5;
+  border-color: #0F766E;
+  color: #064E3B;
+}
+
+.world-map-hero .world-stage-pill.active,
+.world-map-hero .world-stage-pill.active:hover {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.world-map-hero .world-map-ielts-bridge-strip {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.world-map-hero .world-map-ielts-bridge-strip svg {
+  color: #0F766E;
+}
+
+.world-ielts-minimal-link {
+  font-weight: 800;
+  color: #0F766E;
+  text-decoration: none;
+}
+
+.world-ielts-minimal-link:hover {
+  color: #064E3B;
+  text-decoration: underline;
+}
+
+/* 3. Learning Path Bottom IELTS Card Minimalist Daylight Theme */
+.mualim-card.ielts-pathway-launch-card {
+  margin-top: 20px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F6FBF9 72%, #FFFDF7 100%);
+  border: 1.5px solid #CBE7DD;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(15, 41, 30, 0.05);
+  color: #0F172A;
+  gap: 14px;
+}
+
+.ielts-minimal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ielts-minimal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0F766E;
+  letter-spacing: 0.02em;
+}
+
+.ielts-pathway-launch-card .ielts-pathway-launch-title {
+  font-size: 1.25rem;
+  color: #09111E;
+  line-height: 1.28;
+}
+
+.ielts-pathway-launch-card .ielts-pathway-launch-note {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+  max-width: 66ch;
+}
+
+.ielts-pathway-launch-card .ielts-finale-cta-row {
+  padding-top: 0;
+  gap: 10px;
+}
+
+.ielts-pathway-launch-card .ielts-finale-feature-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #E2ECE8;
+}
+
+.ielts-pathway-launch-card .ielts-finale-feature-tile {
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #F8FCFA;
+  border: 1px solid #DCECE5;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.ielts-pathway-launch-card .ielts-finale-feature-tile svg {
+  color: #0F766E;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .ielts-pathway-launch-card .ielts-finale-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ielts-pathway-launch-card .ielts-finale-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

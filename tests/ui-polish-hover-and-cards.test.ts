@@ -706,4 +706,53 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const closeBraces = (css.match(/\}/g) || []).length;
     assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
   });
+
+  it('Daylight Minimalist Redesign: declutters Today Band-1, Learning Path hero, and bottom IELTS card while preserving all test selectors', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const loadingSkeleton = readRepoFile('src/app/(student)/loading.tsx');
+    const css = readRepoFile('src/app/globals.css');
+
+    // Today Band-1 minimalist structure & preserved selectors
+    assert.match(todayStudio, /className="today-minimal-kicker"/);
+    assert.match(todayStudio, /className="today-minimal-progress"/);
+    assert.match(todayStudio, /className="today-topic-micro-label"/);
+    assert.doesNotMatch(todayStudio, /PARTNER_BATON_ROUNDS/);
+    assert.doesNotMatch(todayStudio, /CO-OP LAB MODE · 2 STUDENTS · 1 PC/);
+    assert.match(todayStudio, /className="today-unified-command-card"/);
+    assert.match(todayStudio, /data-tour="today-mission-hero"/);
+    assert.match(todayStudio, /data-tour="today-partner-arena"/);
+    assert.match(todayStudio, /className="today-mission-focus-card"/);
+    assert.match(todayStudio, /2-Up Classmate Partner/);
+    assert.match(loadingSkeleton, /minHeight:\s*'204px'/);
+
+    // Learning Path minimalist hero & bottom IELTS card
+    assert.match(learningPath, /className="world-map-filter-row"/);
+    assert.match(learningPath, /className="world-ielts-minimal-link"/);
+    assert.match(learningPath, /className="ielts-minimal-header"/);
+    assert.match(learningPath, /className="ielts-minimal-eyebrow"/);
+    assert.match(learningPath, /Preparing for IELTS\? Explore the IELTS Studio/);
+    assert.doesNotMatch(learningPath, /POST-UNIT-24 CAPSTONE DESTINATION/);
+    assert.doesNotMatch(learningPath, /TA\/TR · CC · LR · GRA/);
+    assert.doesNotMatch(learningPath, /OPEN-ACCESS FLUENCY MAP · 4 STAGES/);
+    assert.doesNotMatch(learningPath, /<h3\b/);
+    assert.match(learningPath, /className="world-map-ielts-bridge-strip"/);
+    assert.match(learningPath, /className="mualim-card ielts-pathway-launch-card"/);
+    assert.match(learningPath, /className="ielts-finale-feature-grid"/);
+
+    // Minimalist Daylight CSS & balanced braces
+    assert.match(css, /\.today-minimal-progress\s*\{/);
+    assert.match(css, /\.world-map-filter-row\s*\{/);
+    assert.match(
+      css,
+      /\.mualim-card\.ielts-pathway-launch-card\s*\{[^}]*background:\s*linear-gradient\(135deg,\s*#FFFFFF/
+    );
+    const openBraces = (css.match(/\{/g) || []).length;
+    const closeBraces = (css.match(/\}/g) || []).length;
+    assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
+  });
 });
