@@ -601,4 +601,63 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const closeBraces = (css.match(/\}/g) || []).length;
     assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
   });
+
+  it('SS1–SS3 Explore All Units label, IELTS hero badge cleanup, 3 sculpted dropdowns, and live added/dropped filter diff cues', () => {
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const ieltsHub = readRepoFile(
+      'src/components/features/ielts/IeltsHubClient.tsx'
+    );
+    const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
+    const css = readRepoFile('src/app/globals.css');
+
+    // SS1: LearningPathClient Explore All Units toggle label
+    assert.match(learningPath, /Explore All Units/);
+    assert.doesNotMatch(learningPath, /Show \$\{group\.units\.length\} Units/);
+
+    // SS2: IeltsHubClient hero badge cleanup (while keeping advisory banner intact)
+    const heroBadgesMatch = ieltsHub.match(
+      /<div className="ielts-hero-badges">[\s\S]*?<\/div>/
+    );
+    assert.ok(heroBadgesMatch, 'Expected .ielts-hero-badges block in IeltsHubClient.tsx');
+    assert.doesNotMatch(heroBadgesMatch[0], /<span>100% Open Access<\/span>/);
+    assert.match(
+      ieltsHub,
+      /Advisory Readiness · 100% Open Access — Nothing Is Locked/
+    );
+
+    // SS3: 3 sculpted accessible <select> dropdowns & live added/dropped diff cues
+    assert.match(ieltsHub, /aria-label="Select IELTS Track"/);
+    assert.match(ieltsHub, /aria-label="Select Target IELTS Band"/);
+    assert.match(ieltsHub, /aria-label="Filter lessons by track"/);
+    assert.match(ieltsHub, /triggerFilterDiff\(/);
+    assert.match(ieltsHub, /className="ielts-filter-diff-banner"/);
+    assert.match(ieltsHub, /is-just-added/);
+    assert.match(ieltsHub, /is-just-dropped/);
+    assert.match(ieltsHub, /className="ielts-lesson-dropped-slot"/);
+
+    // Tour registry sync for ielts-hub-track
+    const ieltsTrackStep = ONBOARDING_TOUR_REGISTRY['ielts-hub'].steps.find(
+      (s) => s.id === 'ielts-hub-track'
+    );
+    assert.ok(ieltsTrackStep, 'Expected ielts-hub-track step in tour registry');
+    assert.match(ieltsTrackStep.body, /three quick dropdowns/i);
+    assert.ok(
+      ieltsTrackStep.body.trim().length >= 40 &&
+        ieltsTrackStep.body.trim().length <= 130,
+      'ielts-hub-track body must stay within 40..130 chars'
+    );
+    assert.match(tourRegistry, /Choose Your IELTS Track, Target Band & Lesson Filter/);
+
+    // Scoped CSS rules & balanced braces
+    assert.match(css, /\.ielts-controls-dropdown-grid\s*\{/);
+    assert.match(css, /\.ielts-select-wrap\s*\{/);
+    assert.match(css, /\.ielts-preview-lesson-chip\.is-just-added\s*\{/);
+    assert.match(css, /\.ielts-preview-lesson-chip\.is-just-dropped\s*\{/);
+    assert.match(css, /\.ielts-lesson-dropped-slot\s*\{/);
+    const openBraces = (css.match(/\{/g) || []).length;
+    const closeBraces = (css.match(/\}/g) || []).length;
+    assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
+  });
 });

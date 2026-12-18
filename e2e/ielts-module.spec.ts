@@ -84,13 +84,17 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     expect(vaultHeroBox).not.toBeNull();
     expect(vaultHeroBox!.height).toBeLessThanOrEqual(190);
 
-    // Toggle General Training & Academic Track Switcher
-    const gtBtn = page.getByRole('button', { name: 'General Training Track' });
-    const acadBtn = page.getByRole('button', { name: 'Academic Track' });
-    await gtBtn.click();
-    await expect(gtBtn).toHaveAttribute('aria-pressed', 'true');
-    await acadBtn.click();
-    await expect(acadBtn).toHaveAttribute('aria-pressed', 'true');
+    // Toggle General Training & Academic Track Switcher dropdown & verify live added/dropped visual diff cues
+    const trackSelect = page.getByLabel('Select IELTS Track');
+    await expect(trackSelect).toBeEnabled();
+    await trackSelect.selectOption('general_training');
+    await expect(trackSelect).toHaveValue('general_training');
+    await expect(page.locator('.ielts-filter-diff-banner')).toBeVisible();
+    await expect(page.locator('.ielts-diff-pill.is-added').first()).toBeVisible();
+    await expect(page.locator('.ielts-diff-pill.is-dropped').first()).toBeVisible();
+    await expect(trackSelect).toBeEnabled();
+    await trackSelect.selectOption('academic');
+    await expect(trackSelect).toHaveValue('academic');
 
     // Expand M7 Global Lexis Treasury and open Theme 1 interactive Dossier Reader Modal
     const m7Trigger = page.locator(

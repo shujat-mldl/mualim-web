@@ -17490,3 +17490,249 @@ select.form-select:not(.game-unit-select) {
   text-decoration: none;
   transform: translateY(-1px);
 }
+
+/* SS3: IELTS Hub Sculpted Dropdowns & Live Added/Dropped Filter Diff Cues */
+.ielts-controls-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.ielts-controls-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+  width: 100%;
+}
+
+.ielts-select-wrap {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 2px solid #0F766E;
+  background: #FFFFFF;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.2);
+  overflow: hidden;
+  box-sizing: border-box;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.ielts-select-wrap:hover {
+  border-color: #04483C;
+  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.28);
+}
+
+.ielts-select-wrap.is-gold {
+  border-color: #D97706;
+  box-shadow: 0 3px 0 rgba(217, 119, 6, 0.22);
+}
+
+.ielts-select-wrap.is-gold:hover {
+  border-color: #B45309;
+  box-shadow: 0 3px 0 rgba(180, 83, 9, 0.28);
+}
+
+.ielts-select-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  height: 100%;
+  background: linear-gradient(180deg, #0F766E 0%, #04483C 100%);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.ielts-select-tag.is-gold {
+  background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
+  color: #FFFFFF;
+}
+
+.ielts-control-select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 42px 0 12px;
+  border: none;
+  border-radius: 0;
+  background-color: #FFFFFF;
+  background-image: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  color: #09111E;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ielts-control-select:focus-visible {
+  outline: none;
+}
+
+.ielts-select-wrap:has(.ielts-control-select:focus-visible) {
+  box-shadow:
+    0 0 0 3px rgba(15, 118, 110, 0.28),
+    0 3px 0 rgba(15, 118, 110, 0.22);
+}
+
+.ielts-control-select:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@keyframes ieltsAddedBlink {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.14);
+    background-color: #ECFDF5;
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.32);
+    background-color: #A7F3D0;
+  }
+}
+
+@keyframes ieltsDroppedPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.12);
+    background-color: #FFF1F2;
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(225, 29, 72, 0.28);
+    background-color: #FFE4E6;
+  }
+}
+
+.ielts-select-wrap.is-diff-pulsing {
+  animation: ieltsAddedBlink 0.9s ease-in-out 2;
+}
+
+.ielts-filter-diff-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.ielts-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.ielts-diff-pill.is-added {
+  background: #D1FAE5;
+  border: 1.5px solid #059669;
+  color: #064E3B;
+  animation: ieltsAddedBlink 0.85s ease-in-out 3;
+}
+
+.ielts-diff-pill.is-dropped {
+  background: #FFE4E6;
+  border: 1.5px dashed #E11D48;
+  color: #9F1239;
+  animation: ieltsDroppedPulse 0.95s ease-in-out 3;
+}
+
+.ielts-module-card.has-filter-added {
+  box-shadow:
+    0 0 0 2.5px rgba(5, 150, 105, 0.34),
+    0 10px 24px rgba(5, 150, 105, 0.12);
+}
+
+.ielts-module-card.has-filter-dropped:not(.has-filter-added) {
+  box-shadow:
+    0 0 0 2.5px rgba(225, 29, 72, 0.25),
+    0 10px 24px rgba(225, 29, 72, 0.08);
+}
+
+.ielts-preview-lesson-chip.is-just-added {
+  background: #D1FAE5;
+  border: 2px solid #059669;
+  color: #064E3B;
+  animation: ieltsAddedBlink 0.8s ease-in-out 3;
+}
+
+.ielts-preview-lesson-chip.is-just-dropped {
+  background: #FFF1F2;
+  border: 1.5px dashed #E11D48;
+  color: #9F1239;
+  text-decoration: line-through;
+  animation: ieltsDroppedPulse 0.9s ease-in-out 3;
+}
+
+.ielts-lesson-card.is-just-added {
+  border: 2px solid #059669;
+  background: linear-gradient(180deg, #CCFBF1 0%, #ECFDF5 38%, #FFFFFF 100%);
+  animation: ieltsAddedBlink 0.85s ease-in-out 3;
+}
+
+.ielts-lesson-dropped-slot {
+  padding: 18px;
+  border-radius: 18px;
+  border: 2px dashed #E11D48;
+  background: repeating-linear-gradient(
+    135deg,
+    #FFF1F2 0px,
+    #FFF1F2 12px,
+    #FFE4E6 12px,
+    #FFE4E6 24px
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  animation: ieltsDroppedPulse 0.95s ease-in-out 3;
+}
+
+.ielts-lesson-dropped-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-lesson-dropped-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #881337;
+  text-decoration: line-through;
+}
+
+.ielts-lesson-dropped-note {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #9F1239;
+  margin: 0;
+  line-height: 1.45;
+}
+
+@media (max-width: 920px) {
+  .ielts-controls-dropdown-grid {
+    grid-template-columns: 1fr;
+  }
+}

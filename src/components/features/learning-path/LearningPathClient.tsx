@@ -652,7 +652,7 @@ export function LearningPathClient({
                               <span>
                                 {isStageExpanded
                                   ? 'Hide Units'
-                                  : `Show ${group.units.length} Units`}
+                                  : 'Explore All Units'}
                               </span>
                               <ChevronDown
                                 size={18}

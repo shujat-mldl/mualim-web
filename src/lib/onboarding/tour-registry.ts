@@ -2051,16 +2051,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'ielts-hub-track',
         eyebrow: 'Academic vs. General Training',
-        title: 'Pick Your IELTS Track & Target Band Goal',
-        body: 'Toggle Academic or General Training and set your 6.5–8.0+ target band to filter lessons to your exact exam.',
+        title: 'Choose Your IELTS Track, Target Band & Lesson Filter',
+        body: 'Select your Academic or General Training track, target band, and lesson filter from these three quick dropdowns.',
         highlights: [
-          'Instant Track Switcher: adapts Reading and Writing Task 1 slots to Academic or General Training',
-          'Target Band Selector: saves your 6.5, 7.0, 7.5, or 8.0+ goal across sessions',
+          'Active IELTS Track & Lesson Filter Dropdowns: switch tracks anytime with live visual highlights showing added and filtered lessons',
+          'Target Band Goal Dropdown: saves your Band 6.5, 7.0, 7.5, or 8.0+ target across sessions',
         ],
         urduBody:
-          'اپنا اکیڈمک یا جنرل ٹریننگ ٹریک اور ہدف بینڈ چنیں تاکہ اسباق فوراً فلٹر ہوں۔',
+          'تینوں ڈراپ ڈاؤن مینو سے اپنا اکیڈمک یا جنرل ٹریننگ ٹریک، ہدف بینڈ اور اسباق کا فلٹر منتخب کریں۔',
         tryItHint:
-          'Try toggling between Academic Track and General Training Track to see tailored lesson cards.',
+          'Open the Active IELTS Track or Lesson Filter dropdown to watch added and filtered lessons highlight live.',
         targetSelector: '[data-tour="ielts-track-switcher"]',
         fallbackSelector: '.ielts-controls-card',
       },

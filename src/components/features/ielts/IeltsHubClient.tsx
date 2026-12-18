@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -168,6 +168,22 @@ function formatLinkedLessonChip(lessonId: string): string {
   return `${match[1].toUpperCase()}·${match[2].toUpperCase()}`;
 }
 
+function computeVisibleLessonIdSet(
+  modules: IeltsHubCatalogData['modules'],
+  track: IeltsActiveTrack,
+  scope: 'my_track' | 'all'
+): Set<string> {
+  const ids = new Set<string>();
+  for (const mod of modules) {
+    for (const lesson of mod.lessons ?? []) {
+      if (scope === 'all' || filterIeltsLessonForTrack(lesson.track, track)) {
+        ids.add(lesson.id);
+      }
+    }
+  }
+  return ids;
+}
+
 export function IeltsHubClient({
   activeCoreUnitId,
   initialUrduSupport,
@@ -209,6 +225,65 @@ export function IeltsHubClient({
   const [forgeDraft, setForgeDraft] = useState<string>('');
   const [forgeVerified, setForgeVerified] = useState<boolean>(false);
   const [isSavingPref, startSavingPref] = useTransition();
+  const [filterDiff, setFilterDiff] = useState<{
+    addedIds: string[];
+    droppedIds: string[];
+    changedControl: 'track' | 'scope';
+    stamp: number;
+  } | null>(null);
+  const filterDiffTimerRef = useRef<number | null>(null);
+
+  const triggerFilterDiff = (
+    prevTrack: IeltsActiveTrack,
+    prevScope: 'my_track' | 'all',
+    nextTrack: IeltsActiveTrack,
+    nextScope: 'my_track' | 'all',
+    changedControl: 'track' | 'scope'
+  ) => {
+    const prevSet = computeVisibleLessonIdSet(
+      catalog.modules,
+      prevTrack,
+      prevScope
+    );
+    const nextSet = computeVisibleLessonIdSet(
+      catalog.modules,
+      nextTrack,
+      nextScope
+    );
+    const addedIds = Array.from(nextSet).filter((id) => !prevSet.has(id));
+    const droppedIds = Array.from(prevSet).filter((id) => !nextSet.has(id));
+
+    if (filterDiffTimerRef.current !== null) {
+      window.clearTimeout(filterDiffTimerRef.current);
+      filterDiffTimerRef.current = null;
+    }
+
+    if (addedIds.length === 0 && droppedIds.length === 0) {
+      setFilterDiff(null);
+      return;
+    }
+
+    setFilterDiff({
+      addedIds,
+      droppedIds,
+      changedControl,
+      stamp: Date.now(),
+    });
+
+    filterDiffTimerRef.current = window.setTimeout(() => {
+      setFilterDiff(null);
+      filterDiffTimerRef.current = null;
+    }, 3800);
+  };
+
+  const addedLessonSet = useMemo(
+    () => new Set(filterDiff?.addedIds ?? []),
+    [filterDiff]
+  );
+  const droppedLessonSet = useMemo(
+    () => new Set(filterDiff?.droppedIds ?? []),
+    [filterDiff]
+  );
 
   useEffect(() => {
     const unsubUrdu = subscribeUrduSupportUpdate((enabled) => {
@@ -221,6 +296,11 @@ export function IeltsHubClient({
       setForgeDebateIndex(0);
       setForgeDraft('');
       setForgeVerified(false);
+      if (filterDiffTimerRef.current !== null) {
+        window.clearTimeout(filterDiffTimerRef.current);
+        filterDiffTimerRef.current = null;
+      }
+      setFilterDiff(null);
     });
 
     const expandM1ForTour = () => {
@@ -244,6 +324,10 @@ export function IeltsHubClient({
     return () => {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
+      }
+      if (filterDiffTimerRef.current !== null) {
+        window.clearTimeout(filterDiffTimerRef.current);
+        filterDiffTimerRef.current = null;
       }
       unsubUrdu();
       unsubLabSignOut();
@@ -435,6 +519,14 @@ export function IeltsHubClient({
   const coreProgressTone = getProgressTone(readiness.completionPct);
 
   const handleTrackSwitch = (nextTrack: IeltsActiveTrack) => {
+    if (nextTrack === selectedTrack) return;
+    triggerFilterDiff(
+      selectedTrack,
+      trackViewScope,
+      nextTrack,
+      trackViewScope,
+      'track'
+    );
     setSelectedTrack(nextTrack);
     startSavingPref(async () => {
       const res = await updateIeltsTrackPreferenceAction({
@@ -452,6 +544,18 @@ export function IeltsHubClient({
         'success'
       );
     });
+  };
+
+  const handleLessonFilterChange = (nextScope: 'my_track' | 'all') => {
+    if (nextScope === trackViewScope) return;
+    triggerFilterDiff(
+      selectedTrack,
+      trackViewScope,
+      selectedTrack,
+      nextScope,
+      'scope'
+    );
+    setTrackViewScope(nextScope);
   };
 
   const handleTargetBandChange = (nextBand: number) => {
@@ -505,10 +609,6 @@ export function IeltsHubClient({
             <span className="badge badge-gold">
               <GraduationCap size={14} aria-hidden="true" />
               <span>Post-Unit-24 Exam Mastery</span>
-            </span>
-            <span className="badge badge-emerald">
-              <Sparkles size={14} aria-hidden="true" />
-              <span>100% Open Access</span>
             </span>
           </div>
         </div>
@@ -632,90 +732,124 @@ export function IeltsHubClient({
         data-tour="ielts-track-switcher"
         aria-label="IELTS Track and Target Band Settings"
       >
-        <div className="ielts-control-group">
-          <div className="ielts-control-label">
-            <Target size={15} aria-hidden="true" />
-            <span>Active IELTS Track</span>
-          </div>
-          <div
-            className="segmented"
-            role="group"
-            aria-label="Select IELTS Track"
-          >
-            <button
-              type="button"
-              className={`segmented-btn ${selectedTrack === 'academic' ? 'active' : ''}`}
-              aria-pressed={selectedTrack === 'academic'}
-              disabled={isSavingPref}
-              onClick={() => handleTrackSwitch('academic')}
+        <div className="ielts-controls-dropdown-grid">
+          <div className="ielts-control-group">
+            <label htmlFor="ielts-track-select" className="ielts-control-label">
+              <Target size={15} aria-hidden="true" />
+              <span>Active IELTS Track</span>
+            </label>
+            <div
+              className={`ielts-select-wrap ${filterDiff?.changedControl === 'track' ? 'is-diff-pulsing' : ''}`}
             >
-              Academic Track
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${selectedTrack === 'general_training' ? 'active' : ''}`}
-              aria-pressed={selectedTrack === 'general_training'}
-              disabled={isSavingPref}
-              onClick={() => handleTrackSwitch('general_training')}
-            >
-              General Training Track
-            </button>
-          </div>
-        </div>
-
-        <div className="ielts-control-group">
-          <div className="ielts-control-label">
-            <Award size={15} aria-hidden="true" />
-            <span>Target Band Goal</span>
-          </div>
-          <div
-            className="ielts-band-pills"
-            role="group"
-            aria-label="Select Target IELTS Band"
-          >
-            {IELTS_TARGET_BAND_OPTIONS.map((band) => (
-              <button
-                key={band}
-                type="button"
-                className={`ielts-band-pill mono ${Math.abs(targetBand - band) < 0.01 ? 'active' : ''}`}
-                aria-pressed={Math.abs(targetBand - band) < 0.01}
+              <span className="ielts-select-tag" aria-hidden="true">
+                TRACK
+              </span>
+              <select
+                id="ielts-track-select"
+                aria-label="Select IELTS Track"
+                className="ielts-control-select"
+                value={selectedTrack}
                 disabled={isSavingPref}
-                onClick={() => handleTargetBandChange(band)}
+                onChange={(e) =>
+                  handleTrackSwitch(e.target.value as IeltsActiveTrack)
+                }
               >
-                {band === 8.0 ? '8.0+' : band.toFixed(1)}
-              </button>
-            ))}
+                <option value="academic">Academic Track</option>
+                <option value="general_training">General Training Track</option>
+              </select>
+              <span className="select-chevron-badge" aria-hidden="true">
+                <ChevronDown size={18} strokeWidth={2.5} />
+              </span>
+            </div>
+          </div>
+
+          <div className="ielts-control-group">
+            <label htmlFor="ielts-band-select" className="ielts-control-label">
+              <Award size={15} aria-hidden="true" />
+              <span>Target Band Goal</span>
+            </label>
+            <div className="ielts-select-wrap is-gold">
+              <span className="ielts-select-tag is-gold" aria-hidden="true">
+                GOAL
+              </span>
+              <select
+                id="ielts-band-select"
+                aria-label="Select Target IELTS Band"
+                className="ielts-control-select mono"
+                value={targetBand.toFixed(1)}
+                disabled={isSavingPref}
+                onChange={(e) => handleTargetBandChange(Number(e.target.value))}
+              >
+                {IELTS_TARGET_BAND_OPTIONS.map((band) => (
+                  <option key={band} value={band.toFixed(1)}>
+                    {band === 8.0
+                      ? 'Band 8.0+ Target'
+                      : `Band ${band.toFixed(1)} Target`}
+                  </option>
+                ))}
+              </select>
+              <span className="select-chevron-badge" aria-hidden="true">
+                <ChevronDown size={18} strokeWidth={2.5} />
+              </span>
+            </div>
+          </div>
+
+          <div className="ielts-control-group">
+            <label htmlFor="ielts-scope-select" className="ielts-control-label">
+              <Compass size={15} aria-hidden="true" />
+              <span>Lesson Filter</span>
+            </label>
+            <div
+              className={`ielts-select-wrap ${filterDiff?.changedControl === 'scope' ? 'is-diff-pulsing' : ''}`}
+            >
+              <span className="ielts-select-tag" aria-hidden="true">
+                FILTER
+              </span>
+              <select
+                id="ielts-scope-select"
+                aria-label="Filter lessons by track"
+                className="ielts-control-select"
+                value={trackViewScope}
+                onChange={(e) =>
+                  handleLessonFilterChange(e.target.value as 'my_track' | 'all')
+                }
+              >
+                <option value="my_track">
+                  {`My Track (${selectedTrack === 'academic' ? 'Academic' : 'General Training'})`}
+                </option>
+                <option value="all">All Tracks (Academic &amp; GT)</option>
+              </select>
+              <span className="select-chevron-badge" aria-hidden="true">
+                <ChevronDown size={18} strokeWidth={2.5} />
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="ielts-control-group">
-          <div className="ielts-control-label">
-            <Compass size={15} aria-hidden="true" />
-            <span>Lesson Filter</span>
-          </div>
+        {filterDiff !== null ? (
           <div
-            className="segmented"
-            role="group"
-            aria-label="Filter lessons by track"
+            key={filterDiff.stamp}
+            className="ielts-filter-diff-banner"
+            role="status"
+            aria-live="polite"
           >
-            <button
-              type="button"
-              className={`segmented-btn ${trackViewScope === 'my_track' ? 'active' : ''}`}
-              aria-pressed={trackViewScope === 'my_track'}
-              onClick={() => setTrackViewScope('my_track')}
-            >
-              My Track
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${trackViewScope === 'all' ? 'active' : ''}`}
-              aria-pressed={trackViewScope === 'all'}
-              onClick={() => setTrackViewScope('all')}
-            >
-              All Tracks
-            </button>
+            {filterDiff.addedIds.length > 0 ? (
+              <span className="ielts-diff-pill is-added">
+                +{filterDiff.addedIds.length}{' '}
+                {filterDiff.addedIds.length === 1 ? 'Lesson' : 'Lessons'} Added (
+                {filterDiff.addedIds.map(formatLinkedLessonChip).join(', ')})
+              </span>
+            ) : null}
+            {filterDiff.droppedIds.length > 0 ? (
+              <span className="ielts-diff-pill is-dropped">
+                −{filterDiff.droppedIds.length}{' '}
+                {filterDiff.droppedIds.length === 1 ? 'Lesson' : 'Lessons'}{' '}
+                Filtered Out (
+                {filterDiff.droppedIds.map(formatLinkedLessonChip).join(', ')})
+              </span>
+            ) : null}
           </div>
-        </div>
+        ) : null}
       </section>
 
       {/* Module Accordion Utility Bar */}
@@ -762,6 +896,16 @@ export function IeltsHubClient({
                 : mod.lessons.filter((lesson) =>
                     filterIeltsLessonForTrack(lesson.track, selectedTrack)
                   );
+            const visibleLessonIdSet = new Set(visibleLessons.map((l) => l.id));
+            const modAddedCount = mod.lessons.filter((l) =>
+              addedLessonSet.has(l.id)
+            ).length;
+            const modDroppedCount = mod.lessons.filter((l) =>
+              droppedLessonSet.has(l.id)
+            ).length;
+            const displayLessonsWithDiff = mod.lessons.filter(
+              (l) => visibleLessonIdSet.has(l.id) || droppedLessonSet.has(l.id)
+            );
 
             const modCompletedStages = mod.lessons.reduce((sum, l) => {
               return (
@@ -782,7 +926,7 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
-                className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
+                className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'} ${modAddedCount > 0 ? 'has-filter-added' : ''} ${modDroppedCount > 0 ? 'has-filter-dropped' : ''}`}
               >
                 <header className="ielts-module-header">
                   <h2 className="ielts-module-accordion-heading">
@@ -822,6 +966,22 @@ export function IeltsHubClient({
                                 Blueprint Open · Spiral Bridges Active
                               </span>
                             )}
+                            {modAddedCount > 0 ? (
+                              <span
+                                key={`add-${filterDiff?.stamp}`}
+                                className="ielts-diff-pill is-added mono"
+                              >
+                                +{modAddedCount} Added
+                              </span>
+                            ) : null}
+                            {modDroppedCount > 0 ? (
+                              <span
+                                key={`drop-${filterDiff?.stamp}`}
+                                className="ielts-diff-pill is-dropped mono"
+                              >
+                                −{modDroppedCount} Filtered Out
+                              </span>
+                            ) : null}
                           </span>
                           <span
                             className="ielts-module-title"
@@ -833,7 +993,7 @@ export function IeltsHubClient({
                             {stageTheme.subtitle}
                           </span>
                           <span className="ielts-module-preview-strip">
-                            {visibleLessons.map((lesson) => {
+                            {displayLessonsWithDiff.map((lesson) => {
                               const doneCount = normalizeIeltsCompletedStages(
                                 progressByLessonId[lesson.id]
                                   ?.completedStages ?? []
@@ -848,14 +1008,37 @@ export function IeltsHubClient({
                                 2,
                                 '0'
                               );
+                              const isJustAdded = addedLessonSet.has(lesson.id);
+                              const isJustDropped =
+                                !visibleLessonIdSet.has(lesson.id) &&
+                                droppedLessonSet.has(lesson.id);
+
+                              if (isJustDropped) {
+                                return (
+                                  <span
+                                    key={`${lesson.id}-drop-${filterDiff?.stamp}`}
+                                    className="ielts-preview-lesson-chip mono is-just-dropped"
+                                    title={`Filtered out: ${lesson.title}`}
+                                  >
+                                    {`−L${padNum}`}
+                                  </span>
+                                );
+                              }
+
                               return (
                                 <span
-                                  key={lesson.id}
-                                  className={`ielts-preview-lesson-chip mono ${chipTone}`}
+                                  key={
+                                    isJustAdded
+                                      ? `${lesson.id}-add-${filterDiff?.stamp}`
+                                      : lesson.id
+                                  }
+                                  className={`ielts-preview-lesson-chip mono ${chipTone} ${isJustAdded ? 'is-just-added' : ''}`}
                                 >
-                                  {doneCount === 5
-                                    ? `L${padNum} ✓`
-                                    : `L${padNum}`}
+                                  {isJustAdded
+                                    ? `+L${padNum}`
+                                    : doneCount === 5
+                                      ? `L${padNum} ✓`
+                                      : `L${padNum}`}
                                 </span>
                               );
                             })}
@@ -914,7 +1097,7 @@ export function IeltsHubClient({
                     className="ielts-module-accordion-panel"
                   >
                     <div className="ielts-lessons-grid">
-                  {visibleLessons.map((lesson) => {
+                  {displayLessonsWithDiff.map((lesson) => {
                     const progress = progressByLessonId[lesson.id];
                     const completedStages = normalizeIeltsCompletedStages(
                       progress?.completedStages ?? []
@@ -926,27 +1109,66 @@ export function IeltsHubClient({
                       lesson.track,
                       selectedTrack
                     );
+                    const isJustAdded = addedLessonSet.has(lesson.id);
+                    const isJustDropped =
+                      !visibleLessonIdSet.has(lesson.id) &&
+                      droppedLessonSet.has(lesson.id);
+                    const paddedLessonNum = String(lesson.orderIndex).padStart(
+                      2,
+                      '0'
+                    );
+
+                    if (isJustDropped) {
+                      return (
+                        <div
+                          key={`${lesson.id}-dropped-${filterDiff?.stamp}`}
+                          className="ielts-lesson-dropped-slot"
+                          aria-label={`${mod.code} Lesson ${paddedLessonNum} filtered out`}
+                        >
+                          <div className="ielts-lesson-dropped-top">
+                            <span className="mono ielts-lesson-code">
+                              {mod.code} · LESSON {paddedLessonNum}
+                            </span>
+                            <span className="ielts-diff-pill is-dropped">
+                              Filtered Out
+                            </span>
+                          </div>
+                          <div className="ielts-lesson-dropped-title">
+                            {lesson.title}
+                          </div>
+                          <p className="ielts-lesson-dropped-note">
+                            {`Hidden under ${selectedTrack === 'academic' ? 'Academic Track' : 'General Training Track'} filter — select All Tracks anytime to view.`}
+                          </p>
+                        </div>
+                      );
+                    }
+
                     const isFirstBridgeContainer =
                       !firstBridgeMarkerAssigned.done &&
                       lesson.spiralBridges.length > 0;
                     if (isFirstBridgeContainer) {
                       firstBridgeMarkerAssigned.done = true;
                     }
-                    const paddedLessonNum = String(lesson.orderIndex).padStart(
-                      2,
-                      '0'
-                    );
 
                     return (
                       <div
-                        key={lesson.id}
-                        className={`ielts-lesson-card ${lesson.isAuthored ? 'is-authored' : 'is-skeleton'} ${matchesTrack ? '' : 'is-other-track'}`}
+                        key={
+                          isJustAdded
+                            ? `${lesson.id}-added-${filterDiff?.stamp}`
+                            : lesson.id
+                        }
+                        className={`ielts-lesson-card ${lesson.isAuthored ? 'is-authored' : 'is-skeleton'} ${matchesTrack ? '' : 'is-other-track'} ${isJustAdded ? 'is-just-added' : ''}`}
                       >
                         <div className="ielts-lesson-card-top">
                           <span className="mono ielts-lesson-code">
                             {mod.code} · LESSON {paddedLessonNum}
                           </span>
                           <div className="ielts-lesson-meta-pills">
+                            {isJustAdded ? (
+                              <span className="ielts-diff-pill is-added">
+                                Newly Added
+                              </span>
+                            ) : null}
                             <span
                               className={`badge ${
                                 lesson.track === 'academic'
