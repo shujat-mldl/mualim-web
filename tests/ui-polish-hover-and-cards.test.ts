@@ -125,7 +125,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(progressPage, /passport-kpi-grid/);
     assert.match(progressPage, /passport-kpi-card/);
     assert.match(progressPage, /milestone-micro-track/);
-    assert.match(progressPage, /viewBox="0 0 300 252"/);
+    assert.match(progressPage, /viewBox="0 0 374 190"/);
     assert.match(progressPage, /<polygon[\s\S]*?stroke="#0F766E"/);
     assert.match(progressPage, /className="skill-row competency-skill-card"/);
     assert.match(progressPage, /fluency-radar-legend/);
@@ -317,9 +317,9 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       'Checkpoint banners must not render redundant bare Go to Active Unit buttons'
     );
 
-    // SS4: ProgressUnitList dropdown, Open Learning Path rename, stage top accents & live lesson/vocab telemetry
+    // SS4: ProgressUnitList dropdown, stage top accents & live lesson/vocab telemetry
     assert.match(progressUnitList, /<select[\s\S]*?aria-label="Filter passport units by stage"/);
-    assert.match(progressUnitList, /Open Learning Path →/);
+    assert.doesNotMatch(progressUnitList, /Open Learning Path/);
     assert.doesNotMatch(progressUnitList, /Open World Map/);
     assert.match(progressUnitList, /passport-unit-telemetry/);
     assert.match(progressUnitList, /lessonsCompleted/);
@@ -338,7 +338,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(progressPage, /milestones-showcase-card/);
     assert.match(progressPage, /competencies-compact-card/);
     assert.match(competenciesCard, /competencies-compact-card/);
-    assert.match(progressPage, /viewBox="0 0 300 252"/);
+    assert.match(progressPage, /viewBox="0 0 374 190"/);
     assert.match(progressPage, /<polygon[\s\S]*?stroke="#0F766E"/);
     assert.match(css, /\.milestones-showcase-card\s*\{[^}]*padding:\s*24px 26px;/);
     assert.match(css, /\.competencies-compact-card\s*\{[^}]*padding:\s*15px 18px;/);
@@ -656,6 +656,52 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(css, /\.ielts-preview-lesson-chip\.is-just-added\s*\{/);
     assert.match(css, /\.ielts-preview-lesson-chip\.is-just-dropped\s*\{/);
     assert.match(css, /\.ielts-lesson-dropped-slot\s*\{/);
+    const openBraces = (css.match(/\{/g) || []).length;
+    const closeBraces = (css.match(/\}/g) || []).length;
+    assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
+  });
+
+  it('SS1–SS4 50-word vocab pagination, ProgressUnitList button cleanup, crisp 374x190 Pentagon SVG, and Pentagon Profile label removal', () => {
+    const vocabLab = readRepoFile(
+      'src/components/features/practice/VocabularyLabClient.tsx'
+    );
+    const progressUnitList = readRepoFile(
+      'src/components/features/progress/ProgressUnitList.tsx'
+    );
+    const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
+    const css = readRepoFile('src/app/globals.css');
+
+    // SS1: VocabularyLabClient 50-word All Cards Grid pagination
+    assert.match(vocabLab, /const VOCAB_GRID_PAGE_SIZE = 50;/);
+    assert.match(vocabLab, /paginatedGridCards\.map\(/);
+    assert.match(vocabLab, /const globalCardIdx = gridPageStartIdx \+ pageOffsetIdx;/);
+    assert.match(vocabLab, /setDeckIndex\(globalCardIdx\)/);
+    assert.match(vocabLab, /className="mualim-card vocab-pagination-bar"/);
+    assert.match(vocabLab, /Go to Page \$\{safeGridPage \+ 1\}\/\$\{totalGridPages\}/);
+    assert.match(vocabLab, /vocab-page-pill/);
+
+    // SS2: ProgressUnitList removes Open Learning Path button while keeping stage <select>
+    assert.doesNotMatch(progressUnitList, /Open Learning Path/);
+    assert.match(
+      progressUnitList,
+      /<select[\s\S]*?aria-label="Filter passport units by stage"/
+    );
+
+    // SS3 & SS4: Progress page 374x190 Pentagon SVG (pentMaxR = 80) & zero Pentagon Profile badge
+    assert.match(progressPage, /viewBox="0 0 374 190"/);
+    assert.match(progressPage, /const pentMaxR = 80;/);
+    assert.doesNotMatch(progressPage, /Pentagon Profile/);
+
+    // Scoped CSS & balanced braces
+    assert.match(
+      css,
+      /\.competencies-compact-card \.fluency-radar-svg\s*\{[^}]*max-width:\s*374px;/
+    );
+    assert.match(css, /\.mualim-card\.vocab-pagination-bar\s*\{/);
+    assert.match(
+      css,
+      /\.vocab-page-pill\.active,\s*\n\s*\.vocab-page-pill\.active:hover\s*\{[^}]*color:\s*#FFFFFF;/
+    );
     const openBraces = (css.match(/\{/g) || []).length;
     const closeBraces = (css.match(/\}/g) || []).length;
     assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');

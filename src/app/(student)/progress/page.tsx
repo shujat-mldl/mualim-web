@@ -153,14 +153,14 @@ export default async function ProgressPage() {
   ];
   const earnedBadgesCount = milestoneBadges.filter((b) => b.earned).length;
 
-  // 5-Competency Pentagon Geometry (enlarged viewBox 0 0 300 252)
-  const pentCx = 150;
-  const pentCy = 124;
-  const pentMaxR = 78;
+  // 5-Competency Pentagon Geometry (crisp 1:1 viewBox 0 0 374 190)
+  const pentCx = 187;
+  const pentCy = 104;
+  const pentMaxR = 80;
   const pentDims = data.competencies.slice(0, 5);
   const pentRings = [0.25, 0.5, 0.75, 1.0];
   const pentDataPoints = pentDims.map((item, idx) => {
-    const pct = Math.min(100, Math.max(10, item.score));
+    const pct = Math.min(100, Math.max(16, item.score));
     return getPentagonPoint(
       idx,
       pentDims.length,
@@ -493,7 +493,6 @@ export default async function ProgressPage() {
             <span className="badge badge-emerald mono">
               Avg {avgCompetencyPct}%
             </span>
-            <span className="badge badge-teal">Pentagon Profile</span>
           </div>
         </div>
 
@@ -501,9 +500,9 @@ export default async function ProgressPage() {
           {pentDims.length >= 3 ? (
             <div className="fluency-radar-wrap col-5">
               <svg
-                width="226"
+                width="374"
                 height="190"
-                viewBox="0 0 300 252"
+                viewBox="0 0 374 190"
                 role="img"
                 aria-label={`Five English competencies pentagon chart: ${pentAriaSummary}`}
                 className="fluency-radar-svg"
@@ -526,10 +525,10 @@ export default async function ProgressPage() {
                       key={ratio}
                       points={ringPts}
                       fill={
-                        ratio === 1.0 ? 'rgba(15, 118, 110, 0.04)' : 'none'
+                        ratio === 1.0 ? 'rgba(15, 118, 110, 0.05)' : 'none'
                       }
-                      stroke={ratio === 1.0 ? '#94A3B8' : '#CBD5E1'}
-                      strokeWidth={ratio === 1.0 ? '1.3' : '1'}
+                      stroke={ratio === 1.0 ? '#64748B' : '#CBD5E1'}
+                      strokeWidth={ratio === 1.0 ? '1.6' : '1.1'}
                       strokeDasharray={ratio === 1.0 ? undefined : '3 3'}
                     />
                   );
@@ -551,16 +550,18 @@ export default async function ProgressPage() {
                       x2={outer.x.toFixed(1)}
                       y2={outer.y.toFixed(1)}
                       stroke="#CBD5E1"
-                      strokeWidth="1"
+                      strokeWidth="1.1"
                     />
                   );
                 })}
+
+                <circle cx={pentCx} cy={pentCy} r="2.2" fill="#94A3B8" />
 
                 <polygon
                   points={pentPolygonPoints}
                   fill="rgba(20, 152, 104, 0.24)"
                   stroke="#0F766E"
-                  strokeWidth="2.4"
+                  strokeWidth="2.6"
                   strokeLinejoin="round"
                 />
 
@@ -569,56 +570,98 @@ export default async function ProgressPage() {
                     <circle
                       cx={pt.x.toFixed(1)}
                       cy={pt.y.toFixed(1)}
-                      r="7"
-                      fill="rgba(16, 185, 129, 0.2)"
+                      r="7.5"
+                      fill="rgba(16, 185, 129, 0.22)"
                     />
                     <circle
                       cx={pt.x.toFixed(1)}
                       cy={pt.y.toFixed(1)}
-                      r="4.2"
+                      r="4.6"
                       fill="#04483C"
                       stroke="#FFFFFF"
-                      strokeWidth="1.6"
+                      strokeWidth="1.8"
                     />
                   </g>
                 ))}
 
                 {pentDims.map((item, idx) => {
-                  const labelPt = getPentagonPoint(
+                  const outerVertex = getPentagonPoint(
                     idx,
                     pentDims.length,
-                    pentMaxR + 24,
+                    pentMaxR,
                     pentCx,
                     pentCy
                   );
-                  const dx = labelPt.x - pentCx;
-                  const anchor =
-                    Math.abs(dx) < 10 ? 'middle' : dx > 0 ? 'start' : 'end';
-                  const baseY =
-                    labelPt.y < pentCy - pentMaxR * 0.7
-                      ? labelPt.y - 6
-                      : labelPt.y > pentCy + pentMaxR * 0.65
-                        ? labelPt.y + 4
-                        : labelPt.y - 2;
+                  if (idx === 0) {
+                    return (
+                      <text
+                        key={`label-${item.name}`}
+                        x={pentCx}
+                        y={14}
+                        textAnchor="middle"
+                        fontFamily="var(--font-plus-jakarta-sans), sans-serif"
+                      >
+                        <tspan fontSize="12.5" fontWeight="800" fill="#09111E">
+                          {getShortCompetencyLabel(item.name)}{' '}
+                        </tspan>
+                        <tspan
+                          fontSize="12"
+                          fontWeight="800"
+                          fill="#0F766E"
+                          className="mono"
+                        >
+                          {item.score}%
+                        </tspan>
+                      </text>
+                    );
+                  }
+                  if (idx === 2 || idx === 3) {
+                    const bottomX =
+                      idx === 2
+                        ? (outerVertex.x + 6).toFixed(1)
+                        : (outerVertex.x - 6).toFixed(1);
+                    return (
+                      <text
+                        key={`label-${item.name}`}
+                        x={bottomX}
+                        y={184}
+                        textAnchor={idx === 2 ? 'start' : 'end'}
+                        fontFamily="var(--font-plus-jakarta-sans), sans-serif"
+                      >
+                        <tspan fontSize="12.5" fontWeight="800" fill="#09111E">
+                          {getShortCompetencyLabel(item.name)}{' '}
+                        </tspan>
+                        <tspan
+                          fontSize="12"
+                          fontWeight="800"
+                          fill="#0F766E"
+                          className="mono"
+                        >
+                          {item.score}%
+                        </tspan>
+                      </text>
+                    );
+                  }
+                  const sideX =
+                    idx === 1
+                      ? (outerVertex.x + 11).toFixed(1)
+                      : (outerVertex.x - 11).toFixed(1);
+                  const sideY = (outerVertex.y - 3).toFixed(1);
                   return (
                     <text
                       key={`label-${item.name}`}
-                      x={labelPt.x.toFixed(1)}
-                      y={baseY.toFixed(1)}
-                      textAnchor={anchor}
+                      x={sideX}
+                      y={sideY}
+                      textAnchor={idx === 1 ? 'start' : 'end'}
                       fontFamily="var(--font-plus-jakarta-sans), sans-serif"
                     >
-                      <tspan
-                        fontSize="11"
-                        fontWeight="800"
-                        fill="#0F172A"
-                      >
+                      <tspan fontSize="12.5" fontWeight="800" fill="#09111E">
                         {getShortCompetencyLabel(item.name)}
                       </tspan>
                       <tspan
-                        x={labelPt.x.toFixed(1)}
-                        dy="13"
-                        fontSize="10.5"
+                        x={sideX}
+                        dy="15"
+                        fontSize="12"
                         fontWeight="800"
                         fill="#0F766E"
                         className="mono"

@@ -16890,7 +16890,9 @@ select.form-select:not(.game-unit-select) {
 }
 
 .competencies-compact-card .fluency-radar-svg {
-  max-width: 226px;
+  width: 100%;
+  max-width: 374px;
+  height: auto;
 }
 
 .competencies-compact-card .fluency-radar-legend {
@@ -17735,4 +17737,84 @@ select.form-select:not(.game-unit-select) {
   .ielts-controls-dropdown-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* SS1: Vocabulary Studio All Cards Grid Pagination */
+.vocab-grid-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mualim-card.vocab-pagination-bar {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.vocab-pagination-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vocab-pagination-range {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.vocab-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vocab-page-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vocab-page-pill {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.14s ease;
+}
+
+.vocab-page-pill:hover:not(.active) {
+  background: #F0FDF4;
+  border-color: #0F766E;
+  color: #064E3B;
+  transform: translateY(-1px);
+}
+
+.vocab-page-pill.active,
+.vocab-page-pill.active:hover {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 #022C22;
 }

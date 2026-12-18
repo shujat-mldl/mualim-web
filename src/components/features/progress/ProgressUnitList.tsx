@@ -97,14 +97,6 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
               <ChevronDown size={17} strokeWidth={2.5} />
             </span>
           </label>
-
-          <Link
-            href="/learning-path"
-            className="btn btn-secondary btn-sm"
-            style={{ color: 'var(--teal-700)' }}
-          >
-            Open Learning Path →
-          </Link>
         </div>
       </div>
 

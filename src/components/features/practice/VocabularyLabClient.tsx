@@ -91,6 +91,8 @@ const CANONICAL_STAGES: ProficiencyStage[] = [
   'Advanced',
 ];
 
+const VOCAB_GRID_PAGE_SIZE = 50;
+
 interface EnrichedVocabCard extends VocabItem {
   unitId: string;
   unitNumber: number;
@@ -201,6 +203,8 @@ export function VocabularyLabClient({
 
   // Flashcard Deck state
   const [deckIndex, setDeckIndex] = useState(0);
+  const [gridPage, setGridPage] = useState(1);
+  const gridSectionTopRef = useRef<HTMLDivElement | null>(null);
   const [recallMode, setRecallMode] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
   const [shuffleOrder, setShuffleOrder] = useState<string[] | null>(null);
@@ -328,6 +332,7 @@ export function VocabularyLabClient({
       setSearchQuery(nextQuery);
       setViewMode(nextView);
       setDeckIndex(0);
+      setGridPage(1);
       setIsFlipped(false);
     };
 
@@ -623,6 +628,21 @@ export function VocabularyLabClient({
       : Math.min(Math.max(0, deckIndex), orderedCards.length - 1);
   const currentCard = orderedCards[safeDeckIndex] ?? null;
 
+  const totalGridPages = Math.max(
+    1,
+    Math.ceil(orderedCards.length / VOCAB_GRID_PAGE_SIZE)
+  );
+  const safeGridPage = Math.min(Math.max(1, gridPage), totalGridPages);
+  const gridPageStartIdx = (safeGridPage - 1) * VOCAB_GRID_PAGE_SIZE;
+  const paginatedGridCards = useMemo(
+    () =>
+      orderedCards.slice(
+        gridPageStartIdx,
+        gridPageStartIdx + VOCAB_GRID_PAGE_SIZE
+      ),
+    [gridPageStartIdx, orderedCards]
+  );
+
   const practicedCount = useMemo(
     () =>
       allCards.filter((card) => practicedMap[vocabKey(card.unitId, card.word)])
@@ -722,10 +742,30 @@ export function VocabularyLabClient({
     }
     setFilterUnitId(nextUnit);
     setDeckIndex(0);
+    setGridPage(1);
     setStressIndex(0);
     setIsFlipped(false);
     setShuffleOrder(null);
     syncUrl(nextUnit, viewMode, searchQuery);
+  }
+
+  function handleGridPageChange(nextPage: number) {
+    const target = Math.min(Math.max(1, nextPage), totalGridPages);
+    if (target === safeGridPage) return;
+    if (micPhase === 'recording') {
+      cancelActiveRecording();
+    }
+    stopSpeechPlayback();
+    stopStudentVoicePlayback();
+    setGridPage(target);
+    if (typeof window !== 'undefined') {
+      window.requestAnimationFrame(() => {
+        gridSectionTopRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    }
   }
 
   function handleViewModeChange(nextMode: VocabViewMode) {
@@ -1772,6 +1812,7 @@ export function VocabularyLabClient({
               onChange={(event) => {
                 setSearchQuery(event.target.value);
                 setDeckIndex(0);
+                setGridPage(1);
                 setIsFlipped(false);
               }}
               style={{ paddingLeft: '36px' }}
@@ -1792,6 +1833,7 @@ export function VocabularyLabClient({
               onClick={() => {
                 setStatusFilter('all');
                 setDeckIndex(0);
+                setGridPage(1);
               }}
             >
               All
@@ -1803,6 +1845,7 @@ export function VocabularyLabClient({
               onClick={() => {
                 setStatusFilter('needs_practice');
                 setDeckIndex(0);
+                setGridPage(1);
               }}
             >
               Needs Practice
@@ -1814,6 +1857,7 @@ export function VocabularyLabClient({
               onClick={() => {
                 setStatusFilter('verified');
                 setDeckIndex(0);
+                setGridPage(1);
               }}
             >
               Verified
@@ -1832,6 +1876,7 @@ export function VocabularyLabClient({
                 setFilterUnitId('all');
                 setShuffleOrder(null);
                 setDeckIndex(0);
+                setGridPage(1);
                 syncUrl('all', viewMode, '');
               }}
             >
@@ -3693,9 +3738,11 @@ export function VocabularyLabClient({
         })()
       ) : (
         /* All Cards Grid Mode */
-        <div className="vocab-grid" data-tour="vocab-stage">
-          {orderedCards.map((card, cardIdx) => {
-            const key = vocabKey(card.unitId, card.word);
+        <div ref={gridSectionTopRef} className="vocab-grid-stage-wrap">
+          <div className="vocab-grid" data-tour="vocab-stage">
+            {paginatedGridCards.map((card, pageOffsetIdx) => {
+              const globalCardIdx = gridPageStartIdx + pageOffsetIdx;
+              const key = vocabKey(card.unitId, card.word);
             const isMastered = Boolean(practicedMap[key]);
             const isVerified = Boolean(pronunciationMap[key]);
             const isWordTtsActive =
@@ -4016,7 +4063,7 @@ export function VocabularyLabClient({
                     type="button"
                     className="btn btn-ghost btn-sm"
                     onClick={() => {
-                      setDeckIndex(cardIdx);
+                      setDeckIndex(globalCardIdx);
                       setIsFlipped(false);
                       handleViewModeChange('deck');
                     }}
@@ -4042,6 +4089,82 @@ export function VocabularyLabClient({
               </article>
             );
           })}
+          </div>
+
+          {totalGridPages > 1 ? (
+            <nav
+              className="mualim-card vocab-pagination-bar"
+              aria-label="Vocabulary grid pages"
+            >
+              <div className="vocab-pagination-meta">
+                <span className="badge badge-teal mono">
+                  Page {safeGridPage} / {totalGridPages}
+                </span>
+                <span className="vocab-pagination-range">
+                  Showing {gridPageStartIdx + 1}–
+                  {Math.min(
+                    gridPageStartIdx + VOCAB_GRID_PAGE_SIZE,
+                    orderedCards.length
+                  )}{' '}
+                  of {orderedCards.length} words
+                </span>
+              </div>
+
+              <div className="vocab-pagination-controls">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeGridPage <= 1}
+                  onClick={() => handleGridPageChange(safeGridPage - 1)}
+                >
+                  <ChevronLeft size={15} aria-hidden="true" />
+                  <span>
+                    {safeGridPage > 1
+                      ? `Page ${safeGridPage - 1}/${totalGridPages}`
+                      : 'Previous'}
+                  </span>
+                </button>
+
+                <div
+                  className="vocab-page-pills"
+                  role="group"
+                  aria-label="Jump to vocabulary page"
+                >
+                  {Array.from({ length: totalGridPages }, (_, i) => i + 1).map(
+                    (pageNum) => {
+                      const isCurrent = pageNum === safeGridPage;
+                      return (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          className={`vocab-page-pill mono ${isCurrent ? 'active' : ''}`}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          aria-label={`Page ${pageNum} of ${totalGridPages}`}
+                          onClick={() => handleGridPageChange(pageNum)}
+                        >
+                          {pageNum}
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  disabled={safeGridPage >= totalGridPages}
+                  onClick={() => handleGridPageChange(safeGridPage + 1)}
+                >
+                  <span>
+                    {safeGridPage < totalGridPages
+                      ? `Go to Page ${safeGridPage + 1}/${totalGridPages}`
+                      : `Page ${totalGridPages}/${totalGridPages}`}
+                  </span>
+                  <ChevronRight size={15} aria-hidden="true" />
+                </button>
+              </div>
+            </nav>
+          ) : null}
         </div>
       )}
 
