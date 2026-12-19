@@ -18,14 +18,16 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.doesNotMatch(page, /Constellation/i);
   });
 
-  it('TodayStudioClient.tsx delivers Guided Mission Hero, Illustrated 2-Up Classmate Partner Arena, 20-unit selector, 5-lesson spine, Vocab audio, Skill Gym, and zero Speaking Goal, Streak, Cobalt, or forbidden terms', () => {
+  it('TodayStudioClient.tsx delivers full-width Guided Mission Hero, 24-unit selector, 5-lesson spine, Vocab audio, Skill Gym, and zero Partner Arena, Speaking Goal, Streak, Cobalt, or forbidden terms', () => {
     const studio = readRepoFile(
       'src/components/features/today/TodayStudioClient.tsx'
     );
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
     const mascot = readRepoFile('src/components/ui/SpeakUpCoachAvatar.tsx');
 
-    assert.match(studio, /2-Up Classmate Partner/);
-    assert.match(studio, /\/illustrations\/partner-duo\.webp/);
+    assert.doesNotMatch(studio, /today-partner-arena/);
+    assert.match(topbar, /2-Up Classmate Partner/);
+    assert.match(topbar, /\/speaking-studio\?mode=partner/);
     assert.match(studio, /SpeakUpCoachAvatar/);
     assert.match(studio, /PlacementInviteBanner/);
     assert.match(studio, /aria-label="Select study unit"/);

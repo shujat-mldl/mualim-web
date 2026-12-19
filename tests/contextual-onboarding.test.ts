@@ -434,7 +434,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(resolveOnboardingRouteKey('/'), null);
 
     // Explicit deep-coverage step counts for enhanced & inside-lesson tours
-    assert.equal(getOnboardingTourForRoute('today').steps.length, 7);
+    assert.equal(getOnboardingTourForRoute('today').steps.length, 6);
     assert.equal(getOnboardingTourForRoute('unit-overview').steps.length, 6);
     assert.equal(getOnboardingTourForRoute('lesson').steps.length, 5);
     assert.equal(getOnboardingTourForRoute('lesson-step-1').steps.length, 5);

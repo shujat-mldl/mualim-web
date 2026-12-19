@@ -47,17 +47,17 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     assert.match(topbar, /xp-pill-top/);
   });
 
-  it('TodayStudioClient, PartnerTurnStage, and ProgressPage showcase 2-Up Classmate Partner art with zero Streak or Speaking Goal UI', () => {
+  it('TodayStudioClient keeps full-width mission hero with zero Partner Arena, Streak, or Speaking Goal UI while PartnerTurnStage and Topbar showcase 2-Up Classmate Partner', () => {
     const today = readRepoFile(
       'src/components/features/today/TodayStudioClient.tsx'
     );
     const partner = readRepoFile(
       'src/components/features/speaking/PartnerTurnStage.tsx'
     );
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
     const progress = readRepoFile('src/app/(student)/progress/page.tsx');
 
-    assert.match(today, /\/illustrations\/partner-duo\.webp/);
-    assert.match(today, /2-Up Classmate Partner/);
+    assert.doesNotMatch(today, /today-partner-arena/);
     assert.match(today, /today-mission-focus-card/);
     assert.doesNotMatch(today, /Day Streak/);
     assert.doesNotMatch(today, /Today[’']s Speaking Goal/);
@@ -66,6 +66,9 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     assert.match(partner, /2-Up Classmate Partner/);
     assert.match(partner, /partner-arena-banner/);
     assert.match(partner, /partner-trophy-banner/);
+
+    assert.match(topbar, /2-Up Classmate Partner/);
+    assert.match(topbar, /\/speaking-studio\?mode=partner/);
 
     assert.doesNotMatch(progress, /Day Streak/);
     assert.doesNotMatch(progress, /WeeklySpeakingChart/);

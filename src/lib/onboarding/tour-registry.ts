@@ -566,23 +566,6 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         fallbackSelector: '.today-unit-selector-wrap',
       },
       {
-        id: 'today-partner',
-        eyebrow: 'Shared-PC Co-Op Speaking',
-        title: '2-Up Classmate Partner Co-Op Arena (Detailed Guide)',
-        body: 'Two classmates, one PC! Shuffle a topic with Next Topic and pass the mic across 4 lively guided rounds.',
-        highlights: [
-          '2 Students · 1 Computer: sit side-by-side and pass the mic across 4 structured rounds',
-          '4-Round Baton Flow: (1) Student 1 Opens -> (2) Student 2 Asks Why/How -> (3) Student 1 Gives Example -> (4) Student 2 Wraps Up',
-          'Flexible Launch: tap Next Topic to shuffle scenarios, Play 2-Up Classmate Partner for co-op, or 1-on-1 / 0.85x Calm Coach for solo practice',
-        ],
-        urduBody:
-          'دو ہم جماعت ایک کمپیوٹر پر بیٹھیں اور چار منظم راؤنڈز میں باری باری انگریزی بولیں۔',
-        tryItHint:
-          'Click Next Topic to shuffle a fresh scenario, or launch Play 2-Up Classmate Partner for the 4-round co-op stage.',
-        targetSelector: '[data-tour="today-partner-arena"]',
-        fallbackSelector: '.today-partner-arena-card',
-      },
-      {
         id: 'today-spine',
         eyebrow: 'Inside Your Unit · Lesson Arc',
         title: 'Inside Your Unit: The Guided Lesson Spine',

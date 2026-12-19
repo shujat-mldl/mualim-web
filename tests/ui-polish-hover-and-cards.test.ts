@@ -50,7 +50,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     );
   });
 
-  it('SS2: merges Today Band-1 guided mission and 2-Up partner panes inside .today-unified-command-card and syncs loading skeleton', () => {
+  it('SS2: renders single full-width Today Band-1 guided mission hero inside .today-unified-command-card with zero partner pane and synced loading skeleton', () => {
     const todayStudio = readRepoFile(
       'src/components/features/today/TodayStudioClient.tsx'
     );
@@ -58,12 +58,11 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
 
     assert.match(todayStudio, /className="today-unified-command-card"/);
     assert.match(todayStudio, /data-tour="today-mission-hero"/);
-    assert.match(todayStudio, /data-tour="today-partner-arena"/);
     assert.match(todayStudio, /today-mission-focus-card/);
-    assert.match(todayStudio, /\/illustrations\/partner-duo\.webp/);
-    assert.match(todayStudio, /today-partner-compact-head/);
+    assert.doesNotMatch(todayStudio, /data-tour="today-partner-arena"/);
 
     assert.match(loadingSkeleton, /today-unified-command-card/);
+    assert.doesNotMatch(loadingSkeleton, /today-partner-arena-card/);
   });
 
   it('SS3: enforces non-wrapping .world-map-identity and SVG ring + progressbar inside .world-map-overall-box', () => {
@@ -278,15 +277,18 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       /\.today-band-3\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
     );
 
-    // SS2: Collapsible Topbar "Studios & Progress" dropdown grouping Speaking Studio, Practice & Progress
+    // SS2: Collapsible Topbar "More" dropdown grouping Speaking Studio, 2-Up Classmate Partner, Practice & Progress
     assert.match(topbar, /STUDIO_DROPDOWN_ITEMS/);
     assert.match(topbar, /topbar-dropdown-trigger/);
     assert.match(topbar, /topbar-dropdown-menu/);
-    assert.match(topbar, /Studios &amp; Progress/);
+    assert.match(topbar, /<span>More<\/span>/);
+    assert.match(topbar, /aria-label="More"/);
     assert.match(topbar, /label:\s*'Today'/);
     assert.match(topbar, /label:\s*'Learning Path'/);
     assert.match(topbar, /label:\s*'IELTS'/);
     assert.match(topbar, /label:\s*'Speaking Studio'/);
+    assert.match(topbar, /label:\s*'2-Up Classmate Partner'/);
+    assert.match(topbar, /href:\s*'\/speaking-studio\?mode=partner'/);
     assert.match(topbar, /label:\s*'Practice'/);
     assert.match(topbar, /label:\s*'Progress'/);
     assert.match(topbar, /subscribeLabSignOut/);
@@ -705,5 +707,49 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const openBraces = (css.match(/\{/g) || []).length;
     const closeBraces = (css.match(/\}/g) || []).length;
     assert.equal(openBraces, closeBraces, 'globals.css curly braces must stay balanced');
+  });
+
+  it('SS1 Today vocab listen/repeat full-width flex balance and zero-minimalist purge guard', () => {
+    const css = readRepoFile('src/app/globals.css');
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const loadingSkeleton = readRepoFile('src/app/(student)/loading.tsx');
+
+    // SS1: Balanced Hear Sentence / Repeat Sentence full-width flex distribution in Today vocab mini cards
+    assert.match(
+      css,
+      /\.today-vocab-mini-card \.listen-repeat-row\s*\{[^}]*justify-content:\s*space-between;[^}]*width:\s*100%;/
+    );
+    assert.match(
+      css,
+      /\.today-vocab-mini-card \.listen-repeat-row > \.listen-repeat-btn,\s*\n\.today-vocab-mini-card \.listen-repeat-row > \.listen-repeat-mic-btn\s*\{[^}]*flex:\s*1 1 0;[^}]*justify-content:\s*center;/
+    );
+
+    // Minimalist Purge Guard: zero lingering minimalist experiment identifiers across core studio files
+    const minimalistTokens = [
+      'today-' + 'minimal-',
+      'today-' + 'topic-micro-label',
+      'world-' + 'map-filter-row',
+      'world-' + 'ielts-minimal-link',
+      'ielts-' + 'minimal-header',
+      'ielts-' + 'minimal-eyebrow',
+    ];
+    const minimalistGuard = new RegExp(minimalistTokens.join('|'));
+    for (const [label, content] of [
+      ['TodayStudioClient.tsx', todayStudio],
+      ['LearningPathClient.tsx', learningPath],
+      ['src/app/(student)/loading.tsx', loadingSkeleton],
+      ['src/app/globals.css', css],
+    ] as const) {
+      assert.doesNotMatch(
+        content,
+        minimalistGuard,
+        `${label} must contain ZERO minimalist experiment remnants`
+      );
+    }
   });
 });

@@ -18,17 +18,14 @@ import {
   ChevronDown,
   Compass,
   Dumbbell,
-  Gauge,
   Headphones,
   Layers,
   Loader2,
   Mic,
   PenLine,
-  RefreshCw,
   RotateCcw,
   Square,
   Trophy,
-  Users,
   Volume2,
   X,
 } from 'lucide-react';
@@ -103,13 +100,6 @@ const LESSON_READINESS_STEPS = [
   { index: 4, label: '5. Summary' },
 ];
 
-const PARTNER_BATON_ROUNDS = [
-  '1. Student 1 Opens',
-  '2. Student 2 Asks',
-  '3. Student 1 Example',
-  '4. Student 2 Wrap-Up',
-];
-
 function getLessonTypeLabel(
   lessonType: TodayLessonSnap['lessonType']
 ): string {
@@ -162,7 +152,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     selectedUnitOverride.baseUnitId === data.selectedUnitId
       ? selectedUnitOverride.value
       : data.selectedUnitId;
-  const [warmUpIdx, setWarmUpIdx] = useState(0);
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [urduSupport, setUrduSupport] = useState(student.urduSupport);
   const [xpOverride, setXpOverride] = useState<{
@@ -367,17 +356,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     .slice(0, 3)
     .map((item) => item.word);
 
-  // Co-Op Partner Challenge & Quick-Speak Topic
-  const warmUpList =
-    data.warmUpTopics.length > 0
-      ? data.warmUpTopics
-      : ['Describing Your Favorite Place in Your City'];
-  const currentWarmUp =
-    warmUpList[warmUpIdx % warmUpList.length] ??
-    warmUpList[0] ??
-    'Describing Your Favorite Place in Your City';
-  const encodedWarmUp = encodeURIComponent(currentWarmUp);
-
   // Featured 4 vocabulary words (unpracticed first)
   const featuredVocab = [...selectedSnapshot.vocab]
     .sort((a, b) => Number(a.practiced) - Number(b.practiced))
@@ -492,10 +470,10 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         initialVisible={Boolean(data.showPlacementInvite)}
       />
 
-      {/* BAND 1 — Unified Today Command Studio Card (Guided Lesson Quest + 2-Up Classmate Partner Co-Op) */}
+      {/* BAND 1 — Full-Width Today Command Studio Card (Guided Lesson Quest) */}
       <div className="today-band-1">
         <div className="today-unified-command-card">
-          {/* Left Pane: Today's Guided Lesson Quest */}
+          {/* Today's Guided Lesson Quest */}
           <section
             className="today-mission-hero"
             data-tour="today-mission-hero"
@@ -640,101 +618,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 </div>
               </>
             ) : null}
-          </section>
-
-          {/* Right Pane: Integrated 2-Up Classmate Partner Co-Op Arena */}
-          <section
-            className="today-partner-arena-card"
-            data-tour="today-partner-arena"
-            aria-label="2-Up Classmate Partner Co-Op Speaking Arena"
-          >
-            <div className="today-partner-compact-head">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/illustrations/partner-duo.webp"
-                alt="Two classmates practicing spoken English together at one school lab computer"
-                width={88}
-                height={64}
-                decoding="async"
-                className="today-partner-thumb"
-              />
-              <div className="today-partner-head-copy">
-                <span className="today-partner-badge-inline">
-                  <Users size={12} aria-hidden="true" />
-                  <span>CO-OP LAB MODE · 2 STUDENTS · 1 PC</span>
-                </span>
-                <h2 className="today-partner-title">2-Up Classmate Partner</h2>
-                <p className="today-partner-subtitle">
-                  Sit side-by-side at one PC and pass the mic across 4 guided
-                  rounds.
-                </p>
-              </div>
-            </div>
-
-            <div className="today-partner-body">
-              {/* Interactive Challenge Topic Box */}
-              <div className="today-partner-topic-box">
-                <div className="today-warmup-head">
-                  <span
-                    className="kpi-eyebrow"
-                    style={{ color: 'var(--teal-700)' }}
-                  >
-                    Co-Op Challenge Topic
-                  </span>
-                  <button
-                    type="button"
-                    className="today-shuffle-btn"
-                    onClick={() =>
-                      setWarmUpIdx((prev) => (prev + 1) % warmUpList.length)
-                    }
-                  >
-                    <RefreshCw size={13} aria-hidden="true" />
-                    <span>Next Topic</span>
-                  </button>
-                </div>
-
-                <p className="today-partner-topic-text">{currentWarmUp}</p>
-
-                <div
-                  className="today-partner-rounds"
-                  aria-label="4-round speaking baton sequence"
-                >
-                  {PARTNER_BATON_ROUNDS.map((label) => (
-                    <span key={label} className="today-partner-round-chip">
-                      {label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Prominent Game CTA Row */}
-              <div className="today-partner-actions">
-                <Link
-                  href={`/speaking-studio?topic=${encodedWarmUp}&mode=partner`}
-                  className="btn today-partner-cta"
-                >
-                  <Users size={18} aria-hidden="true" />
-                  <span>Play 2-Up Classmate Partner →</span>
-                </Link>
-
-                <div className="today-warmup-subpills">
-                  <Link
-                    href={`/speaking-studio?topic=${encodedWarmUp}`}
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <Mic size={15} aria-hidden="true" />
-                    <span>1-on-1 AI Coach</span>
-                  </Link>
-                  <Link
-                    href={`/speaking-studio?topic=${encodedWarmUp}&speed=0.85`}
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <Gauge size={15} aria-hidden="true" />
-                    <span>0.85x Calm Coach</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
           </section>
         </div>
       </div>

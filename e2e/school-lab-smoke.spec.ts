@@ -132,9 +132,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     expect(verifySchoolCalls).toBe(1);
     expect(registerStatus).toBe(201);
 
-    await expect(
-      page.getByRole('heading', { name: '2-Up Classmate Partner' })
-    ).toBeVisible();
+    await expect(page.locator('.today-mission-hero')).toBeVisible();
     await expect(
       page.locator('main').getByText(/Foundation/i).first()
     ).toBeVisible();
@@ -169,23 +167,33 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       expect(navBox!.x + navBox!.width).toBeLessThanOrEqual(rightBox!.x - 4);
     }
 
-    // Verify collapsible "Studios & Progress" dropdown opens Speaking Studio, Practice & Progress and closes on Escape
-    const studiosDropdownTrigger = page.getByRole('button', {
-      name: /Studios & Progress/i,
+    // Verify collapsible "More" dropdown opens Speaking Studio, 2-Up Classmate Partner, Practice & Progress and closes on Escape
+    const moreDropdownTrigger = page.getByRole('button', {
+      name: /^More$/i,
     });
-    await expect(studiosDropdownTrigger).toBeVisible();
-    await studiosDropdownTrigger.click();
-    const studiosDropdownMenu = page.locator('.topbar-dropdown-menu');
-    await expect(studiosDropdownMenu).toBeVisible();
-    for (const itemLabel of ['Speaking Studio', 'Practice', 'Progress']) {
+    await expect(moreDropdownTrigger).toBeVisible();
+    await moreDropdownTrigger.click();
+    const moreDropdownMenu = page.locator('.topbar-dropdown-menu');
+    await expect(moreDropdownMenu).toBeVisible();
+    for (const itemLabel of [
+      'Speaking Studio',
+      '2-Up Classmate Partner',
+      'Practice',
+      'Progress',
+    ]) {
       await expect(
-        studiosDropdownMenu.getByRole('menuitem', {
+        moreDropdownMenu.getByRole('menuitem', {
           name: new RegExp(itemLabel, 'i'),
         })
       ).toBeVisible();
     }
+    await expect(
+      moreDropdownMenu.getByRole('menuitem', {
+        name: /2-Up Classmate Partner/i,
+      })
+    ).toHaveAttribute('href', '/speaking-studio?mode=partner');
     await page.keyboard.press('Escape');
-    await expect(studiosDropdownMenu).toBeHidden();
+    await expect(moreDropdownMenu).toBeHidden();
 
     // Verify toggling Urdu: ON -> Urdu: OFF renders the English Speaking Focus card inside Today's hero
     const urduToggle = page.locator('.urdu-hud-pill');
@@ -1008,10 +1016,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     await expect(starterQuestHeading).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Start 7-Step Page Tour' })
+      page.getByRole('button', { name: 'Start 6-Step Page Tour' })
     ).toBeVisible();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 7');
+    await expect(tourDock).toContainText('Step 1 of 6');
     await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
     await expect(page.locator('.tour-target-pointer-tag')).toBeVisible();
 
@@ -1059,30 +1067,27 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(lessonSpine).toContainText(/Unit 2:/);
     await expect(tourDock).toBeVisible();
 
-    // 3. Step through all 7 detailed steps (verifying 2-Up Partner & Inside-Unit Guided Lesson Spine steps) and finish
+    // 3. Step through all 6 detailed steps (verifying Inside-Unit Guided Lesson Spine step) and finish
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 2 of 7');
+    await expect(tourDock).toContainText('Step 2 of 6');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 3 of 7');
-    await expect(tourDock).toContainText('2-Up Classmate Partner Co-Op Arena');
-    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 4 of 7');
+    await expect(tourDock).toContainText('Step 3 of 6');
     await expect(tourDock).toContainText(
       'Inside Your Unit: The Guided Lesson Spine'
     );
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 5 of 7');
+    await expect(tourDock).toContainText('Step 4 of 6');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 6 of 7');
+    await expect(tourDock).toContainText('Step 5 of 6');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 7 of 7');
+    await expect(tourDock).toContainText('Step 6 of 6');
     await tourDock.getByRole('button', { name: 'Finish Guide ✓' }).click();
     await expect(tourDock).toBeHidden();
 
-    // 4. Topbar Guide launcher replays the 7-step page tour cleanly from Step 1 of 7
+    // 4. Topbar Guide launcher replays the 6-step page tour cleanly from Step 1 of 6
     await page.getByRole('button', { name: 'Open page guide' }).click();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 7');
+    await expect(tourDock).toContainText('Step 1 of 6');
 
     // 5. Dismiss both tour and starter quest, then verify sign-out session reset brings both back automatically
     await tourDock.getByRole('button', { name: 'Skip Guide' }).click();
@@ -1098,7 +1103,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.goto('/dashboard?onboarding=1');
     await expect(starterQuestHeading).toBeVisible();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 7');
+    await expect(tourDock).toContainText('Step 1 of 6');
 
     // 6. Unit Classroom 6-Step Inside-Unit Guide (/units/u1?onboarding=1)
     await page.goto('/units/u1?onboarding=1');

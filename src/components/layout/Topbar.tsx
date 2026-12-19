@@ -15,6 +15,7 @@ import {
   Mic,
   Sparkles,
   Trophy,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -35,8 +36,10 @@ interface PrimaryNavItem {
   icon?: LucideIcon;
 }
 
-interface StudioDropdownItem extends PrimaryNavItem {
-  group: 'studio';
+interface StudioDropdownItem {
+  label: string;
+  href: string;
+  isActive: (pathname: string, isPartnerMode: boolean) => boolean;
   description: string;
   icon: LucideIcon;
 }
@@ -62,7 +65,7 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
       pathname.startsWith('/speaking-studio') ||
       pathname.startsWith('/feedback'),
     group: 'studio',
-    description: '1-on-1 AI Coach & 2-Up Partner',
+    description: '1-on-1 AI Coach & Guided Prompts',
     icon: Mic,
   },
   {
@@ -93,12 +96,39 @@ const DIRECT_BEFORE_DROPDOWN = PRIMARY_NAV_ITEMS.filter(
   (item) => item.group === 'direct' && item.href !== '/ielts'
 );
 
-const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = PRIMARY_NAV_ITEMS.filter(
-  (item): item is StudioDropdownItem =>
-    item.group === 'studio' &&
-    typeof item.description === 'string' &&
-    item.icon !== undefined
-);
+const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = [
+  {
+    label: 'Speaking Studio',
+    href: '/speaking-studio',
+    isActive: (pathname, isPartnerMode) =>
+      (pathname.startsWith('/speaking-studio') && !isPartnerMode) ||
+      pathname.startsWith('/feedback'),
+    description: '1-on-1 AI Coach & Guided Prompts',
+    icon: Mic,
+  },
+  {
+    label: '2-Up Classmate Partner',
+    href: '/speaking-studio?mode=partner',
+    isActive: (pathname, isPartnerMode) =>
+      pathname.startsWith('/speaking-studio') && isPartnerMode,
+    description: '2 Students · 1 PC Co-Op Rounds',
+    icon: Users,
+  },
+  {
+    label: 'Practice',
+    href: '/practice/vocabulary',
+    isActive: (pathname) => pathname.startsWith('/practice/'),
+    description: 'Vocab Grid, Skill Gym & Listening',
+    icon: Dumbbell,
+  },
+  {
+    label: 'Progress',
+    href: '/progress',
+    isActive: (pathname) => pathname.startsWith('/progress'),
+    description: 'Milestones & 24-Unit Summary',
+    icon: Trophy,
+  },
+];
 
 const IELTS_NAV_ITEM = PRIMARY_NAV_ITEMS.find((item) => item.href === '/ielts');
 
@@ -163,11 +193,28 @@ export function Topbar({
     student.role === 'coordinator';
 
   const [openForPathname, setOpenForPathname] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const dropdownOpen = openForPathname === pathname;
 
+  useEffect(() => {
+    const syncSearch = () => {
+      setSearchQuery(window.location.search);
+    };
+    const frameId = window.requestAnimationFrame(syncSearch);
+    window.addEventListener('popstate', syncSearch);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('popstate', syncSearch);
+    };
+  }, [pathname]);
+
+  const isPartnerMode =
+    pathname.startsWith('/speaking-studio') &&
+    new URLSearchParams(searchQuery).get('mode') === 'partner';
+
   const activeDropdownItem = STUDIO_DROPDOWN_ITEMS.find((item) =>
-    item.isActive(pathname)
+    item.isActive(pathname, isPartnerMode)
   );
 
   useEffect(() => {
@@ -261,13 +308,14 @@ export function Topbar({
                   className={`topbar-nav-pill topbar-dropdown-trigger ${activeDropdownItem ? 'active' : ''} ${dropdownOpen ? 'is-open' : ''}`}
                   aria-haspopup="true"
                   aria-expanded={dropdownOpen}
-                  onClick={() =>
+                  onClick={() => {
+                    setSearchQuery(window.location.search);
                     setOpenForPathname((prev) =>
                       prev === pathname ? null : pathname
-                    )
-                  }
+                    );
+                  }}
                 >
-                  <span>Studios &amp; Progress</span>
+                  <span>More</span>
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
@@ -279,10 +327,10 @@ export function Topbar({
                   <div
                     className="topbar-dropdown-menu"
                     role="menu"
-                    aria-label="Studios and Progress"
+                    aria-label="More"
                   >
                     {STUDIO_DROPDOWN_ITEMS.map((item) => {
-                      const itemActive = item.isActive(pathname);
+                      const itemActive = item.isActive(pathname, isPartnerMode);
                       const Icon = item.icon;
                       return (
                         <Link
@@ -291,7 +339,14 @@ export function Topbar({
                           role="menuitem"
                           className={`topbar-dropdown-item ${itemActive ? 'active' : ''}`}
                           aria-current={itemActive ? 'page' : undefined}
-                          onClick={() => setOpenForPathname(null)}
+                          onClick={() => {
+                            setSearchQuery(
+                              item.href.includes('mode=partner')
+                                ? '?mode=partner'
+                                : ''
+                            );
+                            setOpenForPathname(null);
+                          }}
                         >
                           <span
                             className="topbar-dropdown-item-icon"

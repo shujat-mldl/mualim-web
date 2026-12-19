@@ -3272,7 +3272,7 @@ select.form-select:not(.game-unit-select) {
   color: #04483C;
 }
 
-/* Band 1: 7-col Main Quest Hero + 5-col Illustrated 2-Up Classmate Partner Arena */
+/* Band 1: Full-Width Main Quest Hero */
 .today-band-1 {
   display: block;
 }
@@ -3280,7 +3280,7 @@ select.form-select:not(.game-unit-select) {
 .today-unified-command-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.95fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
   border-radius: 24px;
@@ -9360,6 +9360,50 @@ select.form-select:not(.game-unit-select) {
   padding: 4px 10px;
   font-size: 12.5px;
   font-weight: 700;
+}
+
+.today-vocab-mini-card .listen-repeat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+}
+
+.today-vocab-mini-card .listen-repeat-row > .listen-repeat-btn,
+.today-vocab-mini-card .listen-repeat-row > .listen-repeat-mic-btn {
+  flex: 1 1 0;
+  min-width: 132px;
+  justify-content: center;
+  text-align: center;
+}
+
+.today-vocab-mini-card .listen-repeat-recording-wrap {
+  flex: 1.35 1 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.today-vocab-mini-card .listen-repeat-recording-wrap .listen-repeat-mic-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+
+.today-vocab-mini-card .listen-repeat-verified-badge {
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .today-vocab-mini-card .listen-repeat-row > .listen-repeat-btn,
+  .today-vocab-mini-card .listen-repeat-row > .listen-repeat-mic-btn {
+    flex: 1 1 140px;
+  }
 }
 
 /* Diagnostic Spoken Feedback Modal */

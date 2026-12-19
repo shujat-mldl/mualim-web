@@ -40,16 +40,12 @@ export default function StudentWorkspaceLoading() {
         </div>
       </div>
 
-      {/* Band 1: Unified Today Command Studio Card Skeleton (Guided Mission + 2-Up Partner Pane) */}
+      {/* Band 1: Full-Width Today Command Studio Card Skeleton (Guided Mission) */}
       <div aria-hidden="true" className="today-band-1">
         <div
           className="today-unified-command-card"
           style={{
             minHeight: '256px',
-            background:
-              'linear-gradient(135deg, var(--teal-50), var(--surface) 60%)',
-            borderColor: 'var(--teal-100)',
-            boxShadow: 'none',
           }}
         >
           <div
@@ -118,50 +114,6 @@ export default function StudentWorkspaceLoading() {
                 style={{ width: '124px', height: '40px', borderRadius: '10px' }}
               />
             </div>
-          </div>
-
-          <div
-            className="today-partner-arena-card"
-            style={{ minHeight: '220px' }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div
-                className="skeleton-block subtle"
-                style={{
-                  width: '88px',
-                  height: '64px',
-                  borderRadius: '12px',
-                  flexShrink: 0,
-                }}
-              />
-              <div
-                style={{
-                  flex: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                }}
-              >
-                <div
-                  className="skeleton-block pill"
-                  style={{ width: '140px', height: '18px' }}
-                />
-                <div
-                  className="skeleton-block"
-                  style={{ width: '78%', height: '20px' }}
-                />
-              </div>
-            </div>
-
-            <div
-              className="skeleton-block subtle"
-              style={{ width: '100%', height: '84px', borderRadius: '12px' }}
-            />
-
-            <div
-              className="skeleton-block"
-              style={{ width: '100%', height: '40px', borderRadius: '10px' }}
-            />
           </div>
         </div>
       </div>

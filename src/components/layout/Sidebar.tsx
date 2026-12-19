@@ -14,6 +14,7 @@ import {
   PanelLeftOpen,
   PenLine,
   Sparkles,
+  Users,
   X,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -119,6 +120,14 @@ export function Sidebar({
           icon: Mic,
           tone: 'mint',
           badge: 'Studio',
+        },
+        {
+          label: '2-Up Classmate Partner',
+          tooltip: '2-Up Classmate Partner',
+          href: '/speaking-studio?mode=partner',
+          isActive: () => false,
+          icon: Users,
+          tone: 'gold',
         },
         {
           label: 'Listening Quests',
