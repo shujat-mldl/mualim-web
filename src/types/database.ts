@@ -38,6 +38,8 @@ export type IeltsMockModeDb =
 
 export type IeltsMockStatusDb = 'in_progress' | 'completed';
 
+export type PartnerRoomStatusDb = 'waiting' | 'active' | 'completed' | 'closed';
+
 export interface Database {
   public: {
     Tables: {
@@ -639,6 +641,82 @@ export interface Database {
           {
             foreignKeyName: 'ielts_mock_attempts_user_id_fkey';
             columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      partner_speaking_rooms: {
+        Row: {
+          id: string;
+          pair_code: string;
+          host_user_id: string;
+          host_display_name: string;
+          guest_user_id: string | null;
+          guest_display_name: string | null;
+          topic_id: string;
+          topic_title: string;
+          task_prompt: string;
+          active_round_idx: number;
+          turns_json: Json;
+          status: PartnerRoomStatusDb;
+          xp_awarded_host: boolean;
+          xp_awarded_guest: boolean;
+          pair_expires_at: string;
+          expires_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          pair_code: string;
+          host_user_id: string;
+          host_display_name: string;
+          guest_user_id?: string | null;
+          guest_display_name?: string | null;
+          topic_id: string;
+          topic_title: string;
+          task_prompt: string;
+          active_round_idx?: number;
+          turns_json?: Json;
+          status?: PartnerRoomStatusDb;
+          xp_awarded_host?: boolean;
+          xp_awarded_guest?: boolean;
+          pair_expires_at?: string;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          pair_code?: string;
+          host_user_id?: string;
+          host_display_name?: string;
+          guest_user_id?: string | null;
+          guest_display_name?: string | null;
+          topic_id?: string;
+          topic_title?: string;
+          task_prompt?: string;
+          active_round_idx?: number;
+          turns_json?: Json;
+          status?: PartnerRoomStatusDb;
+          xp_awarded_host?: boolean;
+          xp_awarded_guest?: boolean;
+          pair_expires_at?: string;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'partner_speaking_rooms_host_user_id_fkey';
+            columns: ['host_user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'partner_speaking_rooms_guest_user_id_fkey';
+            columns: ['guest_user_id'];
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },

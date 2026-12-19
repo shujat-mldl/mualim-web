@@ -93,11 +93,11 @@ function buildStudioSubBeat(
 ): StudioSubBeat {
   if (studioMode === 'partner') {
     return {
-      badge: '2-UP CLASSMATE PARTNER · 4-ROUND CO-OP',
-      title: '2-Up Classmate Partner Co-Op Guide',
-      body: 'Enter Student 1 & Student 2 names below, try Practice Starter if helpful, and pass the mic across 4 rounds.',
+      badge: '2-UP CLASSMATE PARTNER · SHARED PC OR PAIR KEY',
+      title: '2-Up Classmate Partner Co-Op Guide (+25 XP)',
+      body: 'Choose Shared PC or Connect Online with a 6-character Pair Key, then complete 4 Co-Op rounds for +25 XP.',
       urduBody:
-        'دونوں ساتھیوں کے نام درج کریں، چاہیں تو Practice Starter آزمائیں، اور چاروں راؤنڈز میں باری باری بولیں۔',
+        'ایک کمپیوٹر پر بیٹھیں یا عارضی Pair Key سے آن لائن جڑیں، اور 4 کوآپ راؤنڈز مکمل کر کے +25 XP جیتیں۔',
       isMastered: false,
       isPartner: true,
       showMicShortcut: false,

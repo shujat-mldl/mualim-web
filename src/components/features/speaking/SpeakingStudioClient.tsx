@@ -1149,8 +1149,10 @@ export function SpeakingStudioClient({
 
       {studioMode === 'partner' ? (
         <PartnerTurnStage
-          key={selectedTopic.id}
           topic={selectedTopic}
+          curatedTopics={context.curatedTopics}
+          onSelectTopic={handleSelectTopic}
+          urduSupport={urduSupport}
           studentFirstName={context.studentFirstName}
           playbackRate={playbackRate}
           hints={hints}

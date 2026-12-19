@@ -1522,35 +1522,35 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
     steps: [
       {
         id: 'partner-header',
-        eyebrow: 'Side-by-Side Co-Op Lab',
+        eyebrow: 'Side-by-Side or Online Co-Op Lab',
         title: 'Welcome to 2-Up Classmate Partner Co-Op!',
-        body: 'Two classmates, one PC! Read your shared prompt here and complete 4 alternating rounds for the Co-Op Trophy.',
+        body: 'Speak side-by-side on Shared PC or pair online with a temporary Pair Key across 4 Co-Op rounds (+25 XP).',
         highlights: [
-          'Designed for 2 classmates sitting side-by-side at 1 school computer or laptop',
-          'Shared speaking prompt keeps both students focused on one collaborative topic',
-          'Live counter tracks 0 / 4 verified spoken rounds toward your Co-Op Trophy',
+          'Choose Shared PC (1 Device) at school or Connect Online (Pair Key) across two separate devices',
+          'Pick or shuffle any curated Co-Op speaking topic right inside the banner',
+          'Complete all 4 alternating rounds to unlock the Co-Op Scorecard and +25 Fluency XP',
         ],
         urduBody:
-          'دو ہم جماعت ایک کمپیوٹر پر بیٹھیں اور چار راؤنڈز مکمل کر کے کوآپ ٹرافی جیتیں۔',
+          'ایک کمپیوٹر پر یا عارضی Pair Key سے آن لائن جڑ کر 4 راؤنڈز مکمل کریں اور +25 XP جیتیں۔',
         tryItHint:
-          'Read the shared topic prompt together here before entering both classmate names.',
+          'Choose Shared PC or Connect Online (Pair Key) here, and pick a topic together.',
         targetSelector: '[data-tour="partner-arena-header"]',
         fallbackSelector: '.partner-arena-banner',
       },
       {
         id: 'partner-names',
         eyebrow: 'Personalize Both Seats',
-        title: 'Enter Student 1 & Student 2 Names First',
-        body: 'Type both classmates’ first names here so every round pill, mic button, and transcript calls out the right speaker.',
+        title: 'Enter Student 1 & Student 2 Names or Pair Online',
+        body: 'Type both classmates’ names for Shared PC, or generate a 6-character Pair Key to connect two student accounts.',
         highlights: [
-          'Type both classmates’ names right inside these two badges',
-          'Every round pill, microphone button, and verified transcript updates with your names live',
+          'Type both classmates’ names in Shared PC mode so every round pill calls out the right speaker',
+          'In Connect Online mode, Host generates a 10-minute Pair Key (XXX-XXX) for the Guest account',
           'Names and round progress stay preserved if you peek at 1-on-1 AI Coach mode',
         ],
         urduBody:
-          'یہاں Student 1 اور Student 2 کے نام لکھیں تاکہ ہر راؤنڈ پر درست نام دکھائی دے۔',
+          'مشترکہ کمپیوٹر پر دونوں نام لکھیں یا آن لائن جڑنے کے لیے 6 حروف کی عارضی Pair Key بنائیں۔',
         tryItHint:
-          'Click inside Student 1 and Student 2 right now to enter both classmates’ names.',
+          'Enter both classmate names here, or switch to Connect Online to share a temporary Pair Key.',
         targetSelector: '[data-tour="partner-name-inputs"]',
         fallbackSelector: '.partner-name-pills',
       },
@@ -1558,31 +1558,31 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'partner-rounds',
         eyebrow: '4-Round Turn Structure',
         title: 'The 4-Round Speaking Baton (R1 → R4)',
-        body: 'Pass the mic across 4 guided rounds — Open, Ask Why/How, Example, and Wrap-Up — or tap any pill to jump.',
+        body: 'Take turns across 4 guided rounds — Open, Ask Why/How, Example, and Wrap-Up — with live dialogue replay.',
         highlights: [
           'R1 (Student 1): Open the topic with your main idea in 2–3 clear sentences',
           'R2 (Student 2): Paraphrase one point from Student 1 and ask a polite Why or How question',
           'R3 (Student 1) & R4 (Student 2): Share a concrete example, then summarize both views together',
         ],
         urduBody:
-          'چار راؤنڈز میں باری باری بولیں: آغاز، سوال، مثال، اور مشترکہ خلاصہ۔',
+          'چار راؤنڈز میں باری باری بولیں: آغاز، سوال، مثال، اور مشترکہ خلاصہ، اور ہر باری دوبارہ سنیں۔',
         tryItHint:
-          'You can also click any R1–R4 pill here to review or jump directly to a specific round.',
+          'Track all 4 rounds here and replay completed turns anytime in the Co-Op Dialogue Script below.',
         targetSelector: '[data-tour="partner-rounds-strip"]',
         fallbackSelector: '.partner-rounds-strip',
       },
       {
         id: 'partner-baton',
         eyebrow: 'Holds the Mic Card',
-        title: 'Active "Holds the Mic" Card, Practice Starter & Passing the Mic',
-        body: 'The glowing emerald card speaks next — warm up with Practice Starter, hit Record Round, then Pass Mic to Partner.',
+        title: 'Active "Holds the Mic" Card, Practice Starter & Quiet-Lab',
+        body: 'The glowing emerald card speaks next — warm up with Practice Starter, record or type in Quiet-Lab, then pass.',
         highlights: [
-          'Hear Starter Example & Practice Starter: listen and rehearse the full starter sentence with instant feedback before recording',
-          'Click Record Round, speak clearly into the shared headset, and view your verified transcript',
-          'Tap Pass Mic to Partner -> so the waiting classmate takes the next round',
+          'Hear Starter Example & Practice Starter: rehearse the starter sentence with instant feedback before recording',
+          'Click Record Round on your microphone, or use Quiet-Lab Typed Turn in Online mode if a device has no mic',
+          'In Shared PC mode, the baton auto-advances or lets you tap Pass Mic to Partner -> anytime',
         ],
         urduBody:
-          'سبز کارڈ والا ساتھی Practice Starter آزمائے، Record Round دبائے، پھر مائیک آگے بڑھائے۔',
+          'سبز کارڈ والا ساتھی Practice Starter آزمائے، Record Round دبائے یا آن لائن Quiet-Lab میں ٹائپ کرے۔',
         tryItHint:
           'Try Hear Starter Example and Practice Starter on the highlighted partner card before pressing Record Round 1.',
         targetSelector: '[data-tour="partner-active-baton"]',
@@ -1590,12 +1590,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'partner-footer',
-        eyebrow: 'Co-Op Trophy & Individual Rubric',
-        title: '4/4 Co-Op Trophy, Pair Reset & Individual AI Rubric',
-        body: 'Finish all 4 rounds to unlock the Co-Op Trophy, tap Reset Pair Rounds for a new pair, or try 1-on-1 Coach.',
+        eyebrow: 'Co-Op Scorecard & Individual Rubric',
+        title: '4/4 Co-Op Scorecard (+25 XP), Rematch & AI Coach',
+        body: 'Finish all 4 rounds to unlock the Co-Op Scorecard (+25 XP), start a rematch, or switch to 1-on-1 AI Coach.',
         highlights: [
-          'Verify all 4 rounds to unlock the celebratory 4/4 Co-Op Trophy banner',
-          'Tap Reset Pair Rounds when a new pair of students sits down at the workstation',
+          'Verify all 4 rounds to unlock your Co-Op Dialogue Score, role-goal checks, and +25 Fluency XP',
+          'Tap Reset Pair Rounds (Shared PC) or New Topic Rematch (Online) to keep practicing fresh topics',
           'Click Continue with 1-on-1 AI Coach to earn your individual 6-Skill Fluency Radar',
         ],
         urduBody:
