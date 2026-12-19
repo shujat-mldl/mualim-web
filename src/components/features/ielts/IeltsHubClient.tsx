@@ -1,7 +1,15 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   Award,
@@ -40,6 +48,12 @@ import {
 } from '@/lib/ielts/band-math';
 import { scanIeltsWritingDraft } from '@/lib/ielts/writing-evaluator';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  getActiveOverlayCount,
+  isTopmostOverlay,
+  pushOverlay,
+  removeOverlay,
+} from '@/lib/ui/overlay-stack';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   IeltsActiveTrack,
@@ -60,9 +74,13 @@ interface IeltsHubClientProps {
   totalCoreUnits: number;
   catalog: IeltsHubCatalogData;
   initialPreferences: IeltsStudentPreferences;
+  initialTrackViewScope?: 'my_track' | 'all';
   progressByLessonId: Record<string, IeltsLessonProgressRecord>;
   m8Summary: IeltsM8HubSummary;
 }
+
+const DOSSIER_FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const PAPER_LABELS: Record<IeltsPaper, string> = {
   orientation: 'Exam Orientation',
@@ -191,9 +209,11 @@ export function IeltsHubClient({
   totalCoreUnits,
   catalog,
   initialPreferences,
+  initialTrackViewScope = 'my_track',
   progressByLessonId,
   m8Summary,
 }: IeltsHubClientProps) {
+  const router = useRouter();
   const { showToast } = useToast();
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [selectedTrack, setSelectedTrack] = useState<IeltsActiveTrack>(
@@ -203,7 +223,7 @@ export function IeltsHubClient({
     initialPreferences.targetBand
   );
   const [trackViewScope, setTrackViewScope] = useState<'my_track' | 'all'>(
-    'my_track'
+    initialTrackViewScope
   );
   const [expandedModules, setExpandedModules] = useState<
     Record<IeltsModuleId, boolean>
@@ -232,6 +252,8 @@ export function IeltsHubClient({
     stamp: number;
   } | null>(null);
   const filterDiffTimerRef = useRef<number | null>(null);
+  const dossierDialogRef = useRef<HTMLDivElement | null>(null);
+  const dossierPreviousFocusRef = useRef<HTMLElement | null>(null);
 
   const triggerFilterDiff = (
     prevTrack: IeltsActiveTrack,
@@ -336,23 +358,6 @@ export function IeltsHubClient({
     };
   }, []);
 
-  useEffect(() => {
-    if (!activeDossierId) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        stopSpeechPlayback();
-        setActiveDossierId(null);
-        setForgeDebateIndex(0);
-        setForgeDraft('');
-        setForgeVerified(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeDossierId]);
-
   const lessonTitleById = useMemo(() => {
     const map: Record<string, string> = {};
     for (const mod of catalog.modules) {
@@ -387,13 +392,87 @@ export function IeltsHubClient({
     setActiveDossierId(dossierId);
   };
 
-  const closeDossierModal = () => {
+  const closeDossierModal = useCallback(() => {
     stopSpeechPlayback();
     setActiveDossierId(null);
     setForgeDebateIndex(0);
     setForgeDraft('');
     setForgeVerified(false);
-  };
+  }, []);
+
+  const isDossierOpen = Boolean(activeDossier);
+
+  useEffect(() => {
+    if (!isDossierOpen) return;
+
+    const overlayId = 'ielts-dossier-modal';
+    pushOverlay(overlayId);
+    document.body.style.overflow = 'hidden';
+
+    dossierPreviousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const dialog = dossierDialogRef.current;
+    if (dialog) {
+      const closeBtn = dialog.querySelector<HTMLElement>(
+        '.ielts-dossier-close-btn'
+      );
+      const firstFocusable =
+        closeBtn ??
+        dialog.querySelector<HTMLElement>(DOSSIER_FOCUSABLE_SELECTOR);
+      if (firstFocusable) {
+        firstFocusable.focus();
+      } else {
+        dialog.focus();
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!isTopmostOverlay(overlayId)) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeDossierModal();
+        return;
+      }
+
+      if (event.key === 'Tab' && dossierDialogRef.current) {
+        const focusable = Array.from(
+          dossierDialogRef.current.querySelectorAll<HTMLElement>(
+            DOSSIER_FOCUSABLE_SELECTOR
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      removeOverlay(overlayId);
+      document.body.style.overflow =
+        getActiveOverlayCount() === 0 ? '' : 'hidden';
+      if (dossierPreviousFocusRef.current) {
+        dossierPreviousFocusRef.current.focus();
+        dossierPreviousFocusRef.current = null;
+      }
+    };
+  }, [closeDossierModal, isDossierOpen]);
 
   const forgeEvaluation = useMemo(() => {
     if (!activeDossier) return null;
@@ -518,6 +597,18 @@ export function IeltsHubClient({
   const overallTone = getProgressTone(overallStats.overallPct);
   const coreProgressTone = getProgressTone(readiness.completionPct);
 
+  const syncIeltsUrl = (
+    nextTrack: IeltsActiveTrack,
+    nextBand: number,
+    nextScope: 'my_track' | 'all'
+  ) => {
+    const params = new URLSearchParams();
+    params.set('track', nextTrack);
+    params.set('band', nextBand.toFixed(1));
+    params.set('scope', nextScope);
+    router.replace(`/ielts?${params.toString()}`, { scroll: false });
+  };
+
   const handleTrackSwitch = (nextTrack: IeltsActiveTrack) => {
     if (nextTrack === selectedTrack) return;
     triggerFilterDiff(
@@ -528,6 +619,7 @@ export function IeltsHubClient({
       'track'
     );
     setSelectedTrack(nextTrack);
+    syncIeltsUrl(nextTrack, targetBand, trackViewScope);
     startSavingPref(async () => {
       const res = await updateIeltsTrackPreferenceAction({
         track: nextTrack,
@@ -556,10 +648,12 @@ export function IeltsHubClient({
       'scope'
     );
     setTrackViewScope(nextScope);
+    syncIeltsUrl(selectedTrack, targetBand, nextScope);
   };
 
   const handleTargetBandChange = (nextBand: number) => {
     setTargetBand(nextBand);
+    syncIeltsUrl(selectedTrack, nextBand, trackViewScope);
     startSavingPref(async () => {
       const res = await updateIeltsTrackPreferenceAction({
         track: selectedTrack,
@@ -1809,10 +1903,12 @@ export function IeltsHubClient({
           }}
         >
           <div
+            ref={dossierDialogRef}
             className="ielts-dossier-modal"
             role="dialog"
             aria-modal="true"
             aria-labelledby="ielts-dossier-modal-title"
+            tabIndex={-1}
           >
             <header className="ielts-dossier-modal-header">
               <div className="ielts-dossier-modal-topbar">

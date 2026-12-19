@@ -27,7 +27,14 @@ import {
   createAudioRecorder,
   mapAudioError,
   type AudioRecorderController,
+  type RecordedAudioResult,
 } from '@/lib/audio/recorder';
+import {
+  isAbortTimeoutError,
+  resolveApiClientError,
+  resolveNetworkCatchError,
+  TRANSCRIBE_UPLOAD_TIMEOUT_MS,
+} from '@/lib/ui/api-client-error';
 import {
   dispatchFluencyXpUpdate,
   subscribeLabSignOut,
@@ -373,6 +380,9 @@ export function IeltsMockSimulatorClient({
   const [transcribingPromptId, setTranscribingPromptId] = useState<
     string | null
   >(null);
+  const [failedRecordingsByPromptId, setFailedRecordingsByPromptId] = useState<
+    Record<string, RecordedAudioResult>
+  >({});
   const [micError, setMicError] = useState<string | null>(null);
 
   // Submission & TRF Scorecard state
@@ -488,6 +498,7 @@ export function IeltsMockSimulatorClient({
       setWritingTask1Draft('');
       setWritingTask2Draft('');
       setSpeakingDrafts({});
+      setFailedRecordingsByPromptId({});
       setPart2Notepad('');
       setResult(null);
       setIsClockRunning(false);
@@ -495,6 +506,7 @@ export function IeltsMockSimulatorClient({
       setRecordingPromptId(null);
       setPlayingListeningLessonId(null);
       setShowCommonwealthGuide(false);
+      recorderRef.current?.clearLastBlob();
     });
 
     return () => {
@@ -502,9 +514,33 @@ export function IeltsMockSimulatorClient({
       dialogueCtrlRef.current?.stop();
       dialogueCtrlRef.current = null;
       recorderRef.current?.cancel();
+      recorderRef.current?.clearLastBlob();
       stopSpeechPlayback();
     };
   }, [storageKey]);
+
+  // Active-exam accidental tab-close / navigation guard
+  const hasUnsavedExamProgress =
+    !result &&
+    (isClockRunning ||
+      Object.keys(listeningAnswers).length > 0 ||
+      Object.keys(readingAnswers).length > 0 ||
+      writingTask1Draft.trim().length > 0 ||
+      writingTask2Draft.trim().length > 0 ||
+      Object.keys(speakingDrafts).length > 0 ||
+      Object.keys(failedRecordingsByPromptId).length > 0);
+
+  useEffect(() => {
+    if (!hasUnsavedExamProgress) return;
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, [hasUnsavedExamProgress]);
 
   // Exam countdown clock
   useEffect(() => {
@@ -816,6 +852,144 @@ export function IeltsMockSimulatorClient({
     });
   };
 
+  const uploadRecordedSpeakingAttempt = async (
+    slot: SimSpeakingPromptSlot,
+    recorded: RecordedAudioResult
+  ) => {
+    setMicError(null);
+    setTranscribingPromptId(slot.promptId);
+
+    const ext = recorded.mimeType.includes('mp4')
+      ? 'm4a'
+      : recorded.mimeType.includes('ogg')
+        ? 'ogg'
+        : 'webm';
+    const file = new File([recorded.blob], `${slot.promptId}.${ext}`, {
+      type: recorded.mimeType || 'audio/webm',
+    });
+    const formData = new FormData();
+    formData.append('audio', file);
+    formData.append(
+      'clientDurationSec',
+      String(Math.max(1, recorded.durationSec))
+    );
+    if (recorded.vadTelemetry) {
+      formData.append(
+        'vadPhonationRatio',
+        String(recorded.vadTelemetry.phonationRatio)
+      );
+      formData.append(
+        'vadSampledFrames',
+        String(recorded.vadTelemetry.sampledFrames)
+      );
+    }
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      TRANSCRIBE_UPLOAD_TIMEOUT_MS
+    );
+
+    try {
+      const resp = await fetch('/api/speaking/transcribe', {
+        method: 'POST',
+        body: formData,
+        signal: controller.signal,
+      });
+
+      let data: {
+        error?: string;
+        transcript?: string;
+        verifiedDurationSec?: number;
+      } = {};
+      try {
+        data = (await resp.json()) as typeof data;
+      } catch {
+        data = {};
+      }
+
+      if (!resp.ok) {
+        setFailedRecordingsByPromptId((prev) => ({
+          ...prev,
+          [slot.promptId]: recorded,
+        }));
+        const resolved = resolveApiClientError({
+          status: resp.status,
+          retryAfterHeader: resp.headers.get('Retry-After'),
+          payloadError: data.error,
+          fallbackMessage:
+            'Could not transcribe speech on school Wi-Fi — your recording is safe. Click Retry Upload or use Quiet-Lab Typed Mode.',
+        });
+        setMicError(resolved.message);
+        showToast(resolved.message, 'warn');
+        return;
+      }
+
+      setFailedRecordingsByPromptId((prev) => {
+        if (!prev[slot.promptId]) return prev;
+        const next = { ...prev };
+        delete next[slot.promptId];
+        return next;
+      });
+      recorderRef.current?.clearLastBlob();
+
+      const transcript = (data.transcript ?? '').trim();
+      const verifiedSec =
+        typeof data.verifiedDurationSec === 'number'
+          ? data.verifiedDurationSec
+          : 0;
+      if (!transcript || verifiedSec <= 0) {
+        const silentMsg =
+          'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
+        setMicError(silentMsg);
+        setSpeakingDrafts((prev) => {
+          if (!prev[slot.promptId]) return prev;
+          const next = { ...prev };
+          delete next[slot.promptId];
+          return next;
+        });
+        showToast(silentMsg, 'warn');
+        return;
+      }
+      setSpeakingDrafts((prev) => ({
+        ...prev,
+        [slot.promptId]: {
+          transcript,
+          durationSec: verifiedSec,
+          inputMode: 'voice',
+          phonationRatio: recorded.vadTelemetry?.phonationRatio,
+          longPauseCount: recorded.vadTelemetry?.longPauseCount,
+        },
+      }));
+      showToast(`Voice captured (${verifiedSec}s verified).`, 'success');
+    } catch (err) {
+      setFailedRecordingsByPromptId((prev) => ({
+        ...prev,
+        [slot.promptId]: recorded,
+      }));
+      const friendly = isAbortTimeoutError(err)
+        ? resolveNetworkCatchError(
+            err,
+            'School Wi-Fi dropped during upload — your recording is preserved. Click Retry Upload.'
+          )
+        : resolveNetworkCatchError(
+            err,
+            'School Wi-Fi dropped during upload — your recording is preserved. Click Retry Upload.'
+          );
+      setMicError(friendly);
+      showToast(friendly, 'warn');
+    } finally {
+      window.clearTimeout(timeoutId);
+      setTranscribingPromptId(null);
+    }
+  };
+
+  const handleRetrySpeakingUpload = async (slot: SimSpeakingPromptSlot) => {
+    const savedRecording = failedRecordingsByPromptId[slot.promptId];
+    if (!savedRecording) return;
+    await uploadRecordedSpeakingAttempt(slot, savedRecording);
+  };
+
   const handleToggleSpeakingRecord = async (slot: SimSpeakingPromptSlot) => {
     setMicError(null);
     if (recordingPromptId === slot.promptId) {
@@ -841,83 +1015,11 @@ export function IeltsMockSimulatorClient({
           return;
         }
 
-        setTranscribingPromptId(slot.promptId);
-        const ext = recorded.mimeType.includes('mp4')
-          ? 'm4a'
-          : recorded.mimeType.includes('ogg')
-            ? 'ogg'
-            : 'webm';
-        const file = new File([recorded.blob], `${slot.promptId}.${ext}`, {
-          type: recorded.mimeType || 'audio/webm',
-        });
-        const formData = new FormData();
-        formData.append('audio', file);
-        formData.append(
-          'clientDurationSec',
-          String(Math.max(1, recorded.durationSec))
-        );
-        if (recorded.vadTelemetry) {
-          formData.append(
-            'vadPhonationRatio',
-            String(recorded.vadTelemetry.phonationRatio)
-          );
-          formData.append(
-            'vadSampledFrames',
-            String(recorded.vadTelemetry.sampledFrames)
-          );
-        }
-        const resp = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
-        const data = (await resp.json()) as {
-          error?: string;
-          transcript?: string;
-          verifiedDurationSec?: number;
-        };
-        const transcript = (data.transcript ?? '').trim();
-        const verifiedSec =
-          typeof data.verifiedDurationSec === 'number'
-            ? data.verifiedDurationSec
-            : 0;
-        if (!resp.ok) {
-          const msg =
-            data.error ??
-            'Could not transcribe speech — retry recording or use Quiet-Lab Typed Mode.';
-          setMicError(msg);
-          showToast(msg, 'warn');
-          return;
-        }
-        if (!transcript || verifiedSec <= 0) {
-          const silentMsg =
-            'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
-          setMicError(silentMsg);
-          setSpeakingDrafts((prev) => {
-            if (!prev[slot.promptId]) return prev;
-            const next = { ...prev };
-            delete next[slot.promptId];
-            return next;
-          });
-          showToast(silentMsg, 'warn');
-          return;
-        }
-        setSpeakingDrafts((prev) => ({
-          ...prev,
-          [slot.promptId]: {
-            transcript,
-            durationSec: verifiedSec,
-            inputMode: 'voice',
-            phonationRatio: recorded.vadTelemetry?.phonationRatio,
-            longPauseCount: recorded.vadTelemetry?.longPauseCount,
-          },
-        }));
-        showToast(`Voice captured (${verifiedSec}s verified).`, 'success');
+        await uploadRecordedSpeakingAttempt(slot, recorded);
       } catch (err) {
         const friendly = mapAudioError(err);
         setMicError(friendly);
         showToast(friendly, 'warn');
-      } finally {
-        setTranscribingPromptId(null);
       }
       return;
     }
@@ -926,6 +1028,12 @@ export function IeltsMockSimulatorClient({
       getRecorder().cancel();
     }
     stopSpeechPlayback();
+    setFailedRecordingsByPromptId((prev) => {
+      if (!prev[slot.promptId]) return prev;
+      const next = { ...prev };
+      delete next[slot.promptId];
+      return next;
+    });
     try {
       await getRecorder().start();
       setRecordingPromptId(slot.promptId);
@@ -2007,6 +2115,18 @@ export function IeltsMockSimulatorClient({
                           </>
                         )}
                       </button>
+
+                      {failedRecordingsByPromptId[slot.promptId] && !isRec ? (
+                        <button
+                          type="button"
+                          disabled={Boolean(result) || isTrans}
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => void handleRetrySpeakingUpload(slot)}
+                        >
+                          <RotateCcw size={14} aria-hidden="true" />
+                          <span>{isTrans ? 'Retrying…' : 'Retry Upload'}</span>
+                        </button>
+                      ) : null}
 
                       <button
                         type="button"

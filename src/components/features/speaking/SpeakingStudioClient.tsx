@@ -64,6 +64,7 @@ import {
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
+import { resolveApiClientError } from '@/lib/ui/api-client-error';
 import { getActiveOverlayCount } from '@/lib/ui/overlay-stack';
 import type { MicModeDb } from '@/types/database';
 
@@ -283,7 +284,7 @@ export function SpeakingStudioClient({
           }),
         });
 
-        const payload = (await response.json()) as
+        let payload:
           | {
               error?: string;
               sessionId?: string;
@@ -295,6 +296,11 @@ export function SpeakingStudioClient({
               initialHints?: string[];
             }
           | undefined;
+        try {
+          payload = (await response.json()) as typeof payload;
+        } catch {
+          payload = undefined;
+        }
 
         if (
           (!timedOut && controller.signal.aborted) ||
@@ -304,10 +310,14 @@ export function SpeakingStudioClient({
         }
 
         if (!response.ok || !payload?.sessionId || !payload.openingTurn) {
-          setErrorMessage(
-            payload?.error ??
-              'Could not start speaking session. Check your connection and reload.'
-          );
+          const resolved = resolveApiClientError({
+            status: response.status,
+            retryAfterHeader: response.headers.get('Retry-After'),
+            payloadError: payload?.error,
+            fallbackMessage:
+              'Could not start speaking session. Check your connection and reload.',
+          });
+          setErrorMessage(resolved.message);
           setStudioState('upload_error');
           return;
         }
@@ -478,7 +488,7 @@ export function SpeakingStudioClient({
           window.clearTimeout(timeoutId);
         }
 
-        const payload = (await response.json()) as
+        let payload:
           | {
               error?: string;
               coachReply?: string;
@@ -490,6 +500,11 @@ export function SpeakingStudioClient({
               newTotalXp?: number;
             }
           | undefined;
+        try {
+          payload = (await response.json()) as typeof payload;
+        } catch {
+          payload = undefined;
+        }
 
         if (!response.ok || !payload?.coachReply) {
           setPendingTurnRetry({
@@ -497,10 +512,14 @@ export function SpeakingStudioClient({
             durationSec: clampedDuration,
             audioBlob,
           });
-          setErrorMessage(
-            payload?.error ??
-              'Could not reach SpeakUp Coach right now. Your transcript is saved — click Retry Coach Reply.'
-          );
+          const resolved = resolveApiClientError({
+            status: response.status,
+            retryAfterHeader: response.headers.get('Retry-After'),
+            payloadError: payload?.error,
+            fallbackMessage:
+              'Could not reach SpeakUp Coach right now. Your transcript is saved — click Retry Coach Reply.',
+          });
+          setErrorMessage(resolved.message);
           setStudioState('upload_error');
           return;
         }
@@ -619,19 +638,28 @@ export function SpeakingStudioClient({
           window.clearTimeout(timeoutId);
         }
 
-        const payload = (await response.json()) as
+        let payload:
           | {
               error?: string;
               transcript?: string;
               verifiedDurationSec?: number;
             }
           | undefined;
+        try {
+          payload = (await response.json()) as typeof payload;
+        } catch {
+          payload = undefined;
+        }
 
         if (!response.ok) {
-          setErrorMessage(
-            payload?.error ??
-              'Upload failed on lab Wi-Fi. Your recording is preserved — click Resend Saved Audio.'
-          );
+          const resolved = resolveApiClientError({
+            status: response.status,
+            retryAfterHeader: response.headers.get('Retry-After'),
+            payloadError: payload?.error,
+            fallbackMessage:
+              'Upload failed on lab Wi-Fi. Your recording is preserved — click Resend Saved Audio.',
+          });
+          setErrorMessage(resolved.message);
           setStudioState('upload_error');
           return;
         }
@@ -932,13 +960,22 @@ export function SpeakingStudioClient({
         window.clearTimeout(timeoutId);
       }
 
-      const payload = (await response.json()) as { error?: string } | undefined;
+      let payload: { error?: string } | undefined;
+      try {
+        payload = (await response.json()) as typeof payload;
+      } catch {
+        payload = undefined;
+      }
 
       if (!response.ok) {
-        setErrorMessage(
-          payload?.error ??
-            'Could not generate feedback right now. Your spoken turns are safely saved — click View Feedback again.'
-        );
+        const resolved = resolveApiClientError({
+          status: response.status,
+          retryAfterHeader: response.headers.get('Retry-After'),
+          payloadError: payload?.error,
+          fallbackMessage:
+            'Could not generate feedback right now. Your spoken turns are safely saved — click View Feedback again.',
+        });
+        setErrorMessage(resolved.message);
         setStudioState('upload_error');
         return;
       }

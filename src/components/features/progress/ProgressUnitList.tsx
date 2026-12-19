@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ChevronDown, Layers } from 'lucide-react';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { ProficiencyStage, ProgressUnitSummary } from '@/types/domain';
@@ -40,10 +41,26 @@ const STAGE_JEWEL_STYLES: Record<
 
 interface ProgressUnitListProps {
   unitSummaries: ProgressUnitSummary[];
+  initialStageFilter?: PassportStageFilter;
 }
 
-export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
-  const [stageFilter, setStageFilter] = useState<PassportStageFilter>('All');
+export function ProgressUnitList({
+  unitSummaries,
+  initialStageFilter = 'All',
+}: ProgressUnitListProps) {
+  const router = useRouter();
+  const [stageFilter, setStageFilter] =
+    useState<PassportStageFilter>(initialStageFilter);
+
+  const handleStageFilterChange = (nextStage: PassportStageFilter) => {
+    setStageFilter(nextStage);
+    router.replace(
+      nextStage === 'All'
+        ? '/progress'
+        : `/progress?stage=${encodeURIComponent(nextStage)}`,
+      { scroll: false }
+    );
+  };
 
   const visibleUnits = useMemo(() => {
     if (stageFilter === 'All') return unitSummaries;
@@ -82,7 +99,9 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
               className="game-unit-select passport-stage-select"
               value={stageFilter}
               onChange={(event) =>
-                setStageFilter(event.target.value as PassportStageFilter)
+                handleStageFilterChange(
+                  event.target.value as PassportStageFilter
+                )
               }
             >
               <option value="All">

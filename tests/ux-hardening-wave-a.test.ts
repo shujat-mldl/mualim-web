@@ -8,6 +8,12 @@ import {
   subscribeActiveMediaPing,
 } from '../src/lib/events/student-events.ts';
 import {
+  TRANSCRIBE_UPLOAD_TIMEOUT_MS,
+  isAbortTimeoutError,
+  resolveApiClientError,
+  resolveNetworkCatchError,
+} from '../src/lib/ui/api-client-error.ts';
+import {
   getActiveOverlayCount,
   isTopmostOverlay,
   pushOverlay,
@@ -179,5 +185,151 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     ];
     const forbiddenRegex = new RegExp(`\\b(${forbiddenTokens.join('|')})\\b`);
     assert.doesNotMatch(css, forbiddenRegex);
+  });
+});
+
+describe('Audit Wave A (F-01..F-05): IELTS Exam Safety, M7 Dialog Focus Trap, URL Filter Sync & 401/429 Recovery', () => {
+  it('resolveApiClientError, isAbortTimeoutError & resolveNetworkCatchError handle 401, 429, fallback, and AbortError cleanly', () => {
+    assert.equal(TRANSCRIBE_UPLOAD_TIMEOUT_MS, 25_000);
+
+    const err401 = resolveApiClientError({
+      status: 401,
+      payloadError: 'Unauthorized',
+      fallbackMessage: 'Fallback',
+    });
+    assert.equal(err401.isSessionExpired, true);
+    assert.equal(err401.isRateLimited, false);
+    assert.equal(err401.retryAfterSec, null);
+    assert.match(err401.message, /school-lab session expired/i);
+    assert.match(err401.message, /\/login/);
+
+    const err429Seconds = resolveApiClientError({
+      status: 429,
+      retryAfterHeader: '45',
+      fallbackMessage: 'Fallback',
+    });
+    assert.equal(err429Seconds.isSessionExpired, false);
+    assert.equal(err429Seconds.isRateLimited, true);
+    assert.equal(err429Seconds.retryAfterSec, 45);
+    assert.match(err429Seconds.message, /45 seconds/);
+
+    const err429Minutes = resolveApiClientError({
+      status: 429,
+      retryAfterHeader: '120',
+      fallbackMessage: 'Fallback',
+    });
+    assert.equal(err429Minutes.isRateLimited, true);
+    assert.equal(err429Minutes.retryAfterSec, 120);
+    assert.match(err429Minutes.message, /about 2 minutes/);
+
+    const err429Payload = resolveApiClientError({
+      status: 429,
+      retryAfterHeader: '30',
+      payloadError: 'Custom server cooldown message',
+      fallbackMessage: 'Fallback',
+    });
+    assert.equal(err429Payload.message, 'Custom server cooldown message');
+    assert.equal(err429Payload.retryAfterSec, 30);
+
+    const err500 = resolveApiClientError({
+      status: 500,
+      payloadError: '  ',
+      fallbackMessage: 'Fallback error message',
+    });
+    assert.equal(err500.isSessionExpired, false);
+    assert.equal(err500.isRateLimited, false);
+    assert.equal(err500.retryAfterSec, null);
+    assert.equal(err500.message, 'Fallback error message');
+
+    const abortErr = new Error('The operation was aborted');
+    abortErr.name = 'AbortError';
+    assert.equal(isAbortTimeoutError(abortErr), true);
+    assert.equal(isAbortTimeoutError(new Error('Network fail')), false);
+    assert.equal(isAbortTimeoutError('AbortError'), false);
+
+    assert.match(
+      resolveNetworkCatchError(abortErr, 'Generic fallback'),
+      /timed out after 25 seconds/i
+    );
+    assert.equal(
+      resolveNetworkCatchError(new Error('offline'), 'Generic fallback'),
+      'Generic fallback'
+    );
+  });
+
+  it('SpeakingStudioClient routes non-OK HTTP statuses through resolveApiClientError', () => {
+    const speakingStudio = readRepoFile(
+      'src/components/features/speaking/SpeakingStudioClient.tsx'
+    );
+    assert.match(speakingStudio, /resolveApiClientError/);
+    const matches = speakingStudio.match(/resolveApiClientError\(/g) ?? [];
+    assert.ok(
+      matches.length >= 4,
+      'SpeakingStudioClient should route session, turn, transcribe, and feedback errors through resolveApiClientError'
+    );
+  });
+
+  it('IeltsMockSimulatorClient enforces 25s AbortController, retained voice-blob Retry Upload, resolveApiClientError, and beforeunload guard', () => {
+    const mockSim = readRepoFile(
+      'src/components/features/ielts/IeltsMockSimulatorClient.tsx'
+    );
+    assert.match(mockSim, /TRANSCRIBE_UPLOAD_TIMEOUT_MS/);
+    assert.match(mockSim, /new AbortController\(\)/);
+    assert.match(mockSim, /signal:\s*controller\.signal/);
+    assert.match(mockSim, /failedRecordingsByPromptId/);
+    assert.match(mockSim, /Retry Upload/);
+    assert.match(mockSim, /resolveApiClientError\(/);
+    assert.match(mockSim, /hasUnsavedExamProgress/);
+    assert.match(mockSim, /addEventListener\('beforeunload'/);
+    assert.match(mockSim, /removeEventListener\('beforeunload'/);
+  });
+
+  it('IeltsSpeakingMasteryStudio enforces 25s AbortController, retained voice-blob Retry Upload, and resolveApiClientError', () => {
+    const ieltsSpeaking = readRepoFile(
+      'src/components/features/ielts/IeltsSpeakingMasteryStudio.tsx'
+    );
+    assert.match(ieltsSpeaking, /TRANSCRIBE_UPLOAD_TIMEOUT_MS/);
+    assert.match(ieltsSpeaking, /new AbortController\(\)/);
+    assert.match(ieltsSpeaking, /signal:\s*controller\.signal/);
+    assert.match(ieltsSpeaking, /failedRecordingsByPromptId/);
+    assert.match(ieltsSpeaking, /Retry Upload/);
+    assert.match(ieltsSpeaking, /resolveApiClientError\(/);
+  });
+
+  it('IeltsHubClient and /ielts page implement M7 dossier focus containment, scroll lock, and URL filter sync without useSearchParams', () => {
+    const ieltsHub = readRepoFile(
+      'src/components/features/ielts/IeltsHubClient.tsx'
+    );
+    const ieltsPage = readRepoFile('src/app/(student)/ielts/page.tsx');
+
+    assert.match(ieltsHub, /'ielts-dossier-modal'/);
+    assert.match(ieltsHub, /pushOverlay\(overlayId\)/);
+    assert.match(ieltsHub, /removeOverlay\(overlayId\)/);
+    assert.match(ieltsHub, /isTopmostOverlay\(overlayId\)/);
+    assert.match(ieltsHub, /getActiveOverlayCount\(\) === 0/);
+    assert.match(ieltsHub, /document\.body\.style\.overflow = 'hidden'/);
+    assert.match(ieltsHub, /dossierDialogRef/);
+    assert.match(ieltsHub, /dossierPreviousFocusRef/);
+    assert.match(ieltsHub, /event\.key === 'Tab'/);
+    assert.match(ieltsHub, /router\.replace\(/);
+    assert.doesNotMatch(ieltsHub, /\buseSearchParams\b/);
+
+    assert.match(ieltsPage, /searchParams\?:/);
+    assert.match(ieltsPage, /initialTrackViewScope/);
+  });
+
+  it('ProgressUnitList and /progress page hydrate initialStageFilter from server searchParams and sync via router.replace without useSearchParams', () => {
+    const progressList = readRepoFile(
+      'src/components/features/progress/ProgressUnitList.tsx'
+    );
+    const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
+
+    assert.match(progressList, /initialStageFilter/);
+    assert.match(progressList, /router\.replace\(/);
+    assert.match(progressList, /\/progress\?stage=/);
+    assert.doesNotMatch(progressList, /\buseSearchParams\b/);
+
+    assert.match(progressPage, /searchParams\?:/);
+    assert.match(progressPage, /initialStageFilter=\{parsedStage\}/);
   });
 });

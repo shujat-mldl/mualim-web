@@ -16,6 +16,22 @@ import { ProgressUnitList } from '@/components/features/progress/ProgressUnitLis
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { loadProgressViewModel } from '@/lib/dashboard/loader';
 import { getProgressTone } from '@/lib/ui/progress-tone';
+import type { ProficiencyStage } from '@/types/domain';
+
+const VALID_PROGRESS_STAGES: readonly ProficiencyStage[] = [
+  'Foundation',
+  'Developing',
+  'Intermediate',
+  'Advanced',
+];
+
+interface ProgressSearchParams {
+  stage?: string | string[];
+}
+
+interface ProgressPageProps {
+  searchParams?: Promise<ProgressSearchParams>;
+}
 
 function getPentagonPoint(
   index: number,
@@ -60,8 +76,19 @@ function getCompetencyTier(score: number): {
   return { label: 'Ready', toneClass: 'is-ready' };
 }
 
-export default async function ProgressPage() {
-  const data = await loadProgressViewModel();
+export default async function ProgressPage({
+  searchParams,
+}: ProgressPageProps) {
+  const [params, data] = await Promise.all([
+    searchParams ?? Promise.resolve<ProgressSearchParams>({}),
+    loadProgressViewModel(),
+  ]);
+  const rawStage = Array.isArray(params.stage) ? params.stage[0] : params.stage;
+  const parsedStage: 'All' | ProficiencyStage =
+    rawStage &&
+    (VALID_PROGRESS_STAGES as readonly string[]).includes(rawStage)
+      ? (rawStage as ProficiencyStage)
+      : 'All';
   const { student } = data;
   const speakingScore =
     data.competencies.find((c) => c.name === 'Speaking & Communication')
@@ -738,7 +765,10 @@ export default async function ProgressPage() {
       </section>
 
       {/* Stage-Filterable Unit Passport Grid */}
-      <ProgressUnitList unitSummaries={data.unitSummaries} />
+      <ProgressUnitList
+        unitSummaries={data.unitSummaries}
+        initialStageFilter={parsedStage}
+      />
     </div>
   );
 }

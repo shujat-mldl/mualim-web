@@ -30,7 +30,14 @@ import {
   createAudioRecorder,
   mapAudioError,
   type AudioRecorderController,
+  type RecordedAudioResult,
 } from '@/lib/audio/recorder';
+import {
+  isAbortTimeoutError,
+  resolveApiClientError,
+  resolveNetworkCatchError,
+  TRANSCRIBE_UPLOAD_TIMEOUT_MS,
+} from '@/lib/ui/api-client-error';
 import {
   dispatchFluencyXpUpdate,
   subscribeLabSignOut,
@@ -286,6 +293,9 @@ export function IeltsSpeakingMasteryStudio({
   const [transcribingPromptId, setTranscribingPromptId] = useState<
     string | null
   >(null);
+  const [failedRecordingsByPromptId, setFailedRecordingsByPromptId] = useState<
+    Record<string, RecordedAudioResult>
+  >({});
   const [recordingElapsedSec, setRecordingElapsedSec] = useState<number>(0);
   const [micBars, setMicBars] = useState<readonly number[]>(EMPTY_MIC_BARS);
   const [micError, setMicError] = useState<string | null>(null);
@@ -368,6 +378,7 @@ export function IeltsSpeakingMasteryStudio({
       setRecordingElapsedSec(0);
       setMicBars(EMPTY_MIC_BARS);
       setMicError(null);
+      setFailedRecordingsByPromptId({});
       setDraftsByPromptId({});
       setPart2NotepadNotes('');
       setEvaluation(null);
@@ -489,6 +500,153 @@ export function IeltsSpeakingMasteryStudio({
     return `${bridge.coreUnitId.toUpperCase()} · ${bridge.prerequisiteSkillLabel}`;
   };
 
+  const uploadRecordedPromptAudio = async (
+    slot: SpeakingPromptSlot,
+    recorded: RecordedAudioResult
+  ) => {
+    setMicError(null);
+    setTranscribingPromptId(slot.promptId);
+
+    const extension = recorded.mimeType.includes('mp4')
+      ? 'm4a'
+      : recorded.mimeType.includes('ogg')
+        ? 'ogg'
+        : 'webm';
+    const file = new File([recorded.blob], `${slot.promptId}.${extension}`, {
+      type: recorded.mimeType || 'audio/webm',
+    });
+
+    const formData = new FormData();
+    formData.append('audio', file);
+    formData.append(
+      'clientDurationSec',
+      String(Math.max(1, recorded.durationSec))
+    );
+    if (recorded.vadTelemetry) {
+      formData.append(
+        'vadPhonationRatio',
+        String(recorded.vadTelemetry.phonationRatio)
+      );
+      formData.append(
+        'vadSampledFrames',
+        String(recorded.vadTelemetry.sampledFrames)
+      );
+    }
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      TRANSCRIBE_UPLOAD_TIMEOUT_MS
+    );
+
+    try {
+      const response = await fetch('/api/speaking/transcribe', {
+        method: 'POST',
+        body: formData,
+        signal: controller.signal,
+      });
+
+      let payload:
+        | {
+            error?: string;
+            transcript?: string;
+            verifiedDurationSec?: number;
+          }
+        | undefined;
+      try {
+        payload = (await response.json()) as typeof payload;
+      } catch {
+        payload = undefined;
+      }
+
+      if (!response.ok) {
+        setFailedRecordingsByPromptId((prev) => ({
+          ...prev,
+          [slot.promptId]: recorded,
+        }));
+        const resolved = resolveApiClientError({
+          status: response.status,
+          retryAfterHeader: response.headers.get('Retry-After'),
+          payloadError: payload?.error,
+          fallbackMessage:
+            'Could not transcribe audio on school Wi-Fi — your recording is safe. Click Retry Upload or use Quiet-Lab Typed Mode.',
+        });
+        setMicError(resolved.message);
+        showToast(resolved.message, 'warn');
+        return;
+      }
+
+      setFailedRecordingsByPromptId((prev) => {
+        if (!prev[slot.promptId]) return prev;
+        const next = { ...prev };
+        delete next[slot.promptId];
+        return next;
+      });
+      recorderRef.current?.clearLastBlob();
+
+      const transcript = (payload?.transcript ?? '').trim();
+      const verifiedDurationSec =
+        typeof payload?.verifiedDurationSec === 'number'
+          ? payload.verifiedDurationSec
+          : 0;
+
+      if (!transcript || verifiedDurationSec <= 0) {
+        const emptyMsg =
+          'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
+        setMicError(emptyMsg);
+        setDraftsByPromptId((prev) => {
+          if (!prev[slot.promptId]) return prev;
+          const next = { ...prev };
+          delete next[slot.promptId];
+          return next;
+        });
+        showToast(emptyMsg, 'warn');
+        return;
+      }
+
+      setDraftsByPromptId((prev) => ({
+        ...prev,
+        [slot.promptId]: {
+          transcript,
+          durationSec: verifiedDurationSec,
+          inputMode: 'voice',
+          phonationRatio: recorded.vadTelemetry?.phonationRatio,
+          longPauseCount: recorded.vadTelemetry?.longPauseCount,
+        },
+      }));
+      showToast(
+        `Voice response transcribed (${verifiedDurationSec}s verified).`,
+        'success'
+      );
+    } catch (error) {
+      setFailedRecordingsByPromptId((prev) => ({
+        ...prev,
+        [slot.promptId]: recorded,
+      }));
+      const friendly = isAbortTimeoutError(error)
+        ? resolveNetworkCatchError(
+            error,
+            'School Wi-Fi dropped during upload — your recording is preserved. Click Retry Upload.'
+          )
+        : resolveNetworkCatchError(
+            error,
+            'School Wi-Fi dropped during upload — your recording is preserved. Click Retry Upload.'
+          );
+      setMicError(friendly);
+      showToast(friendly, 'warn');
+    } finally {
+      window.clearTimeout(timeoutId);
+      setTranscribingPromptId(null);
+      setRecordingElapsedSec(0);
+    }
+  };
+
+  const handleRetryUpload = async (slot: SpeakingPromptSlot) => {
+    const savedRecording = failedRecordingsByPromptId[slot.promptId];
+    if (!savedRecording) return;
+    await uploadRecordedPromptAudio(slot, savedRecording);
+  };
+
   const handleToggleRecording = async (slot: SpeakingPromptSlot) => {
     setMicError(null);
 
@@ -517,99 +675,15 @@ export function IeltsSpeakingMasteryStudio({
             return next;
           });
           showToast(silentMsg, 'warn');
+          setRecordingElapsedSec(0);
           return;
         }
 
-        setTranscribingPromptId(slot.promptId);
-
-        const extension = recorded.mimeType.includes('mp4')
-          ? 'm4a'
-          : recorded.mimeType.includes('ogg')
-            ? 'ogg'
-            : 'webm';
-        const file = new File([recorded.blob], `${slot.promptId}.${extension}`, {
-          type: recorded.mimeType || 'audio/webm',
-        });
-
-        const formData = new FormData();
-        formData.append('audio', file);
-        formData.append(
-          'clientDurationSec',
-          String(Math.max(1, recorded.durationSec))
-        );
-        if (recorded.vadTelemetry) {
-          formData.append(
-            'vadPhonationRatio',
-            String(recorded.vadTelemetry.phonationRatio)
-          );
-          formData.append(
-            'vadSampledFrames',
-            String(recorded.vadTelemetry.sampledFrames)
-          );
-        }
-
-        const response = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
-
-        const payload = (await response.json()) as
-          | {
-              error?: string;
-              transcript?: string;
-              verifiedDurationSec?: number;
-            }
-          | undefined;
-
-        if (!response.ok) {
-          const errMsg =
-            payload?.error ??
-            'Could not transcribe audio right now. You can retry recording or use Quiet-Lab Typed Mode.';
-          setMicError(errMsg);
-          showToast(errMsg, 'warn');
-          return;
-        }
-
-        const transcript = (payload?.transcript ?? '').trim();
-        const verifiedDurationSec =
-          typeof payload?.verifiedDurationSec === 'number'
-            ? payload.verifiedDurationSec
-            : 0;
-
-        if (!transcript || verifiedDurationSec <= 0) {
-          const emptyMsg =
-            'No speech detected — check your microphone and speak clearly in English rather than remaining silent.';
-          setMicError(emptyMsg);
-          setDraftsByPromptId((prev) => {
-            if (!prev[slot.promptId]) return prev;
-            const next = { ...prev };
-            delete next[slot.promptId];
-            return next;
-          });
-          showToast(emptyMsg, 'warn');
-          return;
-        }
-
-        setDraftsByPromptId((prev) => ({
-          ...prev,
-          [slot.promptId]: {
-            transcript,
-            durationSec: verifiedDurationSec,
-            inputMode: 'voice',
-            phonationRatio: recorded.vadTelemetry?.phonationRatio,
-            longPauseCount: recorded.vadTelemetry?.longPauseCount,
-          },
-        }));
-        showToast(
-          `Voice response transcribed (${verifiedDurationSec}s verified).`,
-          'success'
-        );
+        await uploadRecordedPromptAudio(slot, recorded);
       } catch (error) {
         const friendly = mapAudioError(error);
         setMicError(friendly);
         showToast(friendly, 'warn');
-      } finally {
-        setTranscribingPromptId(null);
         setRecordingElapsedSec(0);
       }
       return;
@@ -624,6 +698,12 @@ export function IeltsSpeakingMasteryStudio({
     stopSpeechPlayback();
     setRecordingElapsedSec(0);
     setMicBars(EMPTY_MIC_BARS);
+    setFailedRecordingsByPromptId((prev) => {
+      if (!prev[slot.promptId]) return prev;
+      const next = { ...prev };
+      delete next[slot.promptId];
+      return next;
+    });
 
     try {
       await getRecorder().start({
@@ -1245,6 +1325,21 @@ export function IeltsSpeakingMasteryStudio({
                     </>
                   )}
                 </button>
+
+                {failedRecordingsByPromptId[slot.promptId] &&
+                !isThisRecording ? (
+                  <button
+                    type="button"
+                    disabled={isThisTranscribing}
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => void handleRetryUpload(slot)}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    <span>
+                      {isThisTranscribing ? 'Retrying…' : 'Retry Upload'}
+                    </span>
+                  </button>
+                ) : null}
 
                 <button
                   type="button"
