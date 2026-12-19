@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import {
   getTtsPlaybackSnapshot,
@@ -251,5 +251,148 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
     assert.match(teacher, /router\.replace\(/);
     assert.match(teacher, /WebkitOverflowScrolling:\s*'touch'/);
     assert.doesNotMatch(teacher, /#1D4ED8|--cobalt-|\bcobalt\b/i);
+  });
+});
+
+function walkTsxFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkTsxFiles(full));
+    } else if (entry.name.endsWith('.tsx')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-ARIA Keys & Sequential Headings', () => {
+  it('enforces a strict 12px minimum font-size floor in globals.css and all active non-orphaned TSX files', () => {
+    const css = readRepoFile('src/app/globals.css').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const sub12Css = [...css.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(
+      (m) => m[1] !== undefined && parseFloat(m[1]) < 12
+    );
+    assert.deepEqual(
+      sub12Css.map((m) => m[0]),
+      [],
+      'globals.css must have zero font-size declarations below 12px'
+    );
+
+    const tsxFiles = walkTsxFiles(resolve(ROOT, 'src')).filter(
+      (f) => !f.endsWith('HeroLessonCard.tsx')
+    );
+    const sub12Tsx: string[] = [];
+    for (const filePath of tsxFiles) {
+      const content = readFileSync(filePath, 'utf8');
+      for (const m of content.matchAll(
+        /fontSize:\s*['"](\d+(?:\.\d+)?)px['"]/g
+      )) {
+        if (m[1] !== undefined && parseFloat(m[1]) < 12) {
+          sub12Tsx.push(`${filePath}: ${m[0]}`);
+        }
+      }
+    }
+    assert.deepEqual(
+      sub12Tsx,
+      [],
+      'Active TSX files must have zero inline fontSize below 12px'
+    );
+  });
+
+  it('globals.css defines 16px mobile input no-zoom floor, :focus-visible cobalt rings, 44px coarse touch targets, 100dvh fallbacks, and reduced-motion diff highlight', () => {
+    const css = readRepoFile('src/app/globals.css');
+
+    // F-09: :focus-visible high-contrast keyboard focus ring on form controls
+    assert.match(
+      css,
+      /\.form-input:focus-visible,[\s\S]*?\.mualim-textarea:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--cobalt-600\);/
+    );
+
+    // F-11 & F-14: 16px mobile input no-zoom floor & .today-unit-select anti-overflow
+    assert.match(
+      css,
+      /@media\s*\(max-width:\s*768px\)\s*\{[\s\S]*?\.ielts-sculpted-select\s*\{[^}]*font-size:\s*16px;/
+    );
+    assert.match(
+      css,
+      /@media\s*\(max-width:\s*768px\)\s*\{[\s\S]*?\.today-unit-select\s*\{[^}]*min-width:\s*0;[^}]*width:\s*100%;/
+    );
+
+    // F-13: coarse-pointer 44px touch targets (preserving desktop 36px rule)
+    assert.match(
+      css,
+      /@media\s*\(pointer:\s*coarse\)\s*\{[\s\S]*?\.today-vocab-open-link,[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/
+    );
+
+    // F-14: progressive 100dvh fallbacks
+    const dvhMatches = css.match(/100dvh/g) ?? [];
+    assert.ok(
+      dvhMatches.length >= 8,
+      `Expected at least 8 progressive 100dvh rules, found ${dvhMatches.length}`
+    );
+
+    // F-08: static reduced-motion fallback for .is-just-added
+    assert.match(
+      css,
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.ielts-preview-lesson-chip\.is-just-added,[\s\S]*?\.ielts-lesson-card\.is-just-added\s*\{[^}]*border-color:\s*#D97706 !important;[^}]*background-color:\s*#FFFBEB !important;/
+    );
+  });
+
+  it('Topbar.tsx implements ArrowDown, ArrowUp, Home, End, and Escape focus-restore on the More menu', () => {
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+
+    assert.match(topbar, /triggerButtonRef/);
+    assert.match(topbar, /menuContainerRef/);
+    assert.match(topbar, /event\.key\s*===\s*'ArrowDown'/);
+    assert.match(topbar, /event\.key\s*===\s*'ArrowUp'/);
+    assert.match(topbar, /event\.key\s*===\s*'Home'/);
+    assert.match(topbar, /event\.key\s*===\s*'End'/);
+    assert.match(topbar, /event\.key\s*===\s*'Escape'/);
+    assert.match(topbar, /triggerButtonRef\.current\?\.focus\(\)/);
+  });
+
+  it('IeltsHubClient.tsx wires M7 Dossier tablist roving focus, tabpanel linkage, and touch-visible lesson titles', () => {
+    const hub = readRepoFile('src/components/features/ielts/IeltsHubClient.tsx');
+
+    assert.match(hub, /aria-controls="ielts-dossier-panel-collocations"/);
+    assert.match(hub, /role="tabpanel"/);
+    assert.match(hub, /aria-labelledby=\{`ielts-dossier-tab-\$\{dossierTab\}`\}/);
+    assert.match(hub, /event\.key\s*===\s*'ArrowRight'/);
+    assert.match(hub, /event\.key\s*===\s*'ArrowLeft'/);
+    assert.match(
+      hub,
+      /aria-label=\{`\$\{formatLinkedLessonChip\(lid\)\}: \$\{lessonTitleById\[lid\] \?\? lid\}`\}/
+    );
+    assert.match(
+      hub,
+      /\{lessonTitleById\[lid\] \? ` · \$\{lessonTitleById\[lid\]\}` : ''\}/
+    );
+  });
+
+  it('zero skipped <h4> headings remain in the 4 IELTS sub-studio components', () => {
+    const studios = [
+      'src/components/features/ielts/IeltsListeningMasteryStudio.tsx',
+      'src/components/features/ielts/IeltsSpeakingMasteryStudio.tsx',
+      'src/components/features/ielts/IeltsTask1VisualCanvas.tsx',
+      'src/components/features/ielts/IeltsWritingMasteryStudio.tsx',
+    ];
+
+    for (const studio of studios) {
+      const source = readRepoFile(studio);
+      assert.doesNotMatch(
+        source,
+        /<h4[\s>]/i,
+        `${studio} must not contain skipped <h4> headings`
+      );
+      assert.match(
+        source,
+        /<h3[\s>]/i,
+        `${studio} must use sequential <h3> headings`
+      );
+    }
   });
 });

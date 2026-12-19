@@ -131,7 +131,7 @@ function ListeningNorthUpMapCanvas({
       <div className="ielts-listening-map-head">
         <div className="ielts-listening-map-title-row">
           <Compass size={16} aria-hidden="true" />
-          <h4>{spec.title}</h4>
+          <h3>{spec.title}</h3>
         </div>
         <span className="badge badge-teal mono">North-Up Plan</span>
       </div>

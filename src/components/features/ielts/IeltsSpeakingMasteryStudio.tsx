@@ -1840,7 +1840,7 @@ export function IeltsSpeakingMasteryStudio({
             <div className="ielts-contrast-card is-shift">
               <div className="ielts-contrast-head">
                 <CheckCircle2 size={16} aria-hidden="true" />
-                <h4>Speaking Strengths</h4>
+                <h3>Speaking Strengths</h3>
               </div>
               <ul className="ielts-writing-feedback-list">
                 {evaluation.strengths.map((s, idx) => (
@@ -1852,7 +1852,7 @@ export function IeltsSpeakingMasteryStudio({
             <div className="ielts-contrast-card is-trap">
               <div className="ielts-contrast-head">
                 <Sparkles size={16} aria-hidden="true" />
-                <h4>Band 7.5+ Upgrade Actions</h4>
+                <h3>Band 7.5+ Upgrade Actions</h3>
               </div>
               <ul className="ielts-writing-feedback-list">
                 {evaluation.upgradeActions.map((u, idx) => (

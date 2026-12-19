@@ -549,7 +549,7 @@ export function IeltsTask1VisualCanvas({
             ) : (
               <BarChart3 size={16} aria-hidden="true" />
             )}
-            <h4 className="ielts-chart-title">{visualDataset.chartTitle}</h4>
+            <h3 className="ielts-chart-title">{visualDataset.chartTitle}</h3>
           </div>
           <span className="ielts-chart-unit mono">
             Unit: {visualDataset.unitLabel}
@@ -613,9 +613,9 @@ export function IeltsTask1VisualCanvas({
           <div className="ielts-chart-head">
             <div className="ielts-chart-title-row">
               <BarChart3 size={16} aria-hidden="true" />
-              <h4 className="ielts-chart-title">
+              <h3 className="ielts-chart-title">
                 {visualDataset.secondaryChart.chartTitle}
-              </h4>
+              </h3>
             </div>
             <span className="ielts-chart-unit mono">
               Unit: {visualDataset.secondaryChart.unitLabel}

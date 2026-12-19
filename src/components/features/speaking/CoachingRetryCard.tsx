@@ -586,7 +586,7 @@ export function CoachingRetryCard({
             <div className="coaching-step-label" style={{ margin: 0 }}>
               1. What You Said
             </div>
-            <span className="badge badge-amber" style={{ fontSize: '10.5px' }}>
+            <span className="badge badge-amber" style={{ fontSize: '12px' }}>
               Area to Polish
             </span>
           </div>
@@ -613,7 +613,7 @@ export function CoachingRetryCard({
             <div className="coaching-step-label" style={{ margin: 0 }}>
               2. Try Saying It Like This
             </div>
-            <span className="badge badge-emerald" style={{ fontSize: '10.5px' }}>
+            <span className="badge badge-emerald" style={{ fontSize: '12px' }}>
               Coach Target
             </span>
           </div>
@@ -646,7 +646,7 @@ export function CoachingRetryCard({
             <button
               type="button"
               className={`btn ${isSlowActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
-              style={{ padding: '4px 10px', fontSize: '11.5px' }}
+              style={{ padding: '4px 10px', fontSize: '12px' }}
               aria-label="Listen to model at 0.85x Slow speed"
               aria-pressed={isSlowActive}
               onClick={() => handleHearModelAtRate(0.85)}
@@ -668,7 +668,7 @@ export function CoachingRetryCard({
             <button
               type="button"
               className={`btn ${isNaturalActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
-              style={{ padding: '4px 10px', fontSize: '11.5px' }}
+              style={{ padding: '4px 10px', fontSize: '12px' }}
               aria-label="Listen to model at 1.0x Natural speed"
               aria-pressed={isNaturalActive}
               onClick={() => handleHearModelAtRate(1.0)}
@@ -691,7 +691,7 @@ export function CoachingRetryCard({
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                style={{ padding: '4px 10px', fontSize: '11.5px' }}
+                style={{ padding: '4px 10px', fontSize: '12px' }}
                 aria-pressed={isPlayingRetry}
                 aria-label={
                   isPlayingRetry
@@ -838,7 +838,7 @@ export function CoachingRetryCard({
             <strong>Your retry:</strong> &ldquo;{lastRetryTranscript}&rdquo;
           </span>
           {wordMatchPct !== null ? (
-            <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
+            <span className="badge badge-emerald" style={{ fontSize: '12px' }}>
               <Check size={12} aria-hidden="true" />
               <span>
                 {wordMatchPct >= 75

@@ -494,7 +494,7 @@ export function IeltsWritingMasteryStudio({
 
               {showIdeaHints ? (
                 <div className="ielts-writing-hints-box">
-                  <h4>Analytical Mechanism Ideas (Band 7.5+ TR)</h4>
+                  <h3>Analytical Mechanism Ideas (Band 7.5+ TR)</h3>
                   <ul>
                     {mastery.ideaSupportHints.map((hint, idx) => (
                       <li key={idx}>{hint}</li>
@@ -558,7 +558,7 @@ export function IeltsWritingMasteryStudio({
                   <div className="ielts-writing-model-content">
                     <div className="ielts-contrast-head">
                       <Sparkles size={16} aria-hidden="true" />
-                      <h4>Band 8.0 Examiner Benchmark Response</h4>
+                      <h3>Band 8.0 Examiner Benchmark Response</h3>
                     </div>
                     {band8ModelText.split(/\n\n+/).map((para, idx) => (
                       <p key={idx}>{para}</p>
@@ -717,7 +717,7 @@ export function IeltsWritingMasteryStudio({
                 <div className="ielts-contrast-card is-shift">
                   <div className="ielts-contrast-head">
                     <CheckCircle2 size={16} aria-hidden="true" />
-                    <h4>What Worked Well</h4>
+                    <h3>What Worked Well</h3>
                   </div>
                   <ul className="ielts-writing-feedback-list">
                     {evaluation.strengths.map((s, idx) => (
@@ -729,7 +729,7 @@ export function IeltsWritingMasteryStudio({
                 <div className="ielts-contrast-card is-trap">
                   <div className="ielts-contrast-head">
                     <Sparkles size={16} aria-hidden="true" />
-                    <h4>Band 7.5+ Upgrade Actions</h4>
+                    <h3>Band 7.5+ Upgrade Actions</h3>
                   </div>
                   <ul className="ielts-writing-feedback-list">
                     {evaluation.upgradeActions.map((u, idx) => (

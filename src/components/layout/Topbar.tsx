@@ -195,6 +195,8 @@ export function Topbar({
   const [openForPathname, setOpenForPathname] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const dropdownOpen = openForPathname === pathname;
 
   useEffect(() => {
@@ -234,6 +236,7 @@ export function Topbar({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpenForPathname(null);
+        triggerButtonRef.current?.focus();
       }
     };
 
@@ -304,6 +307,7 @@ export function Topbar({
 
               <div className="topbar-dropdown-wrap" ref={dropdownRef}>
                 <button
+                  ref={triggerButtonRef}
                   type="button"
                   className={`topbar-nav-pill topbar-dropdown-trigger ${activeDropdownItem ? 'active' : ''} ${dropdownOpen ? 'is-open' : ''}`}
                   aria-haspopup="true"
@@ -313,6 +317,22 @@ export function Topbar({
                     setOpenForPathname((prev) =>
                       prev === pathname ? null : pathname
                     );
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                      event.preventDefault();
+                      setSearchQuery(window.location.search);
+                      setOpenForPathname(pathname);
+                      const focusLast = event.key === 'ArrowUp';
+                      window.requestAnimationFrame(() => {
+                        const items =
+                          menuContainerRef.current?.querySelectorAll<HTMLElement>(
+                            '[role="menuitem"]'
+                          );
+                        if (!items || items.length === 0) return;
+                        (focusLast ? items[items.length - 1] : items[0])?.focus();
+                      });
+                    }
                   }}
                 >
                   <span>More</span>
@@ -325,9 +345,44 @@ export function Topbar({
 
                 {dropdownOpen ? (
                   <div
+                    ref={menuContainerRef}
                     className="topbar-dropdown-menu"
                     role="menu"
                     aria-label="More"
+                    onKeyDown={(event) => {
+                      const items = Array.from(
+                        menuContainerRef.current?.querySelectorAll<HTMLElement>(
+                          '[role="menuitem"]'
+                        ) ?? []
+                      );
+                      if (items.length === 0) return;
+                      const currentIdx = items.indexOf(
+                        document.activeElement as HTMLElement
+                      );
+                      if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        const nextIdx =
+                          currentIdx >= 0 ? (currentIdx + 1) % items.length : 0;
+                        items[nextIdx]?.focus();
+                      } else if (event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        const prevIdx =
+                          currentIdx >= 0
+                            ? (currentIdx - 1 + items.length) % items.length
+                            : items.length - 1;
+                        items[prevIdx]?.focus();
+                      } else if (event.key === 'Home') {
+                        event.preventDefault();
+                        items[0]?.focus();
+                      } else if (event.key === 'End') {
+                        event.preventDefault();
+                        items[items.length - 1]?.focus();
+                      } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        setOpenForPathname(null);
+                        triggerButtonRef.current?.focus();
+                      }
+                    }}
                   >
                     {STUDIO_DROPDOWN_ITEMS.map((item) => {
                       const itemActive = item.isActive(pathname, isPartnerMode);

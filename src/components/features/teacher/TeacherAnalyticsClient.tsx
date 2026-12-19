@@ -780,7 +780,7 @@ export function TeacherAnalyticsClient({
                       borderBottom: '1px solid var(--border-subtle)',
                       textAlign: 'left',
                       color: 'var(--ink-500)',
-                      fontSize: '11.5px',
+                      fontSize: '12px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
                     }}
@@ -820,7 +820,7 @@ export function TeacherAnalyticsClient({
                               border: '1px solid var(--teal-100)',
                               color: 'var(--teal-700)',
                               fontWeight: 700,
-                              fontSize: '11.5px',
+                              fontSize: '12px',
                               display: 'inline-flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -840,7 +840,7 @@ export function TeacherAnalyticsClient({
                             </div>
                             <div
                               style={{
-                                fontSize: '11.5px',
+                                fontSize: '12px',
                                 color: 'var(--ink-500)',
                               }}
                             >
@@ -870,7 +870,7 @@ export function TeacherAnalyticsClient({
                         </div>
                         <div
                           className="mono"
-                          style={{ fontSize: '11.5px', color: 'var(--ink-500)' }}
+                          style={{ fontSize: '12px', color: 'var(--ink-500)' }}
                         >
                           {student.verifiedSpeakingMinTotal} min total
                         </div>
@@ -885,7 +885,7 @@ export function TeacherAnalyticsClient({
                         </div>
                         <div
                           className="mono"
-                          style={{ fontSize: '11.5px', color: 'var(--ink-500)' }}
+                          style={{ fontSize: '12px', color: 'var(--ink-500)' }}
                         >
                           {student.lessonsInProgressCount} in progress
                         </div>

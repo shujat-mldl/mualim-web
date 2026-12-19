@@ -217,6 +217,7 @@ button {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .sidebar {
@@ -232,6 +233,7 @@ button {
   top: 0;
   left: 0;
   height: 100vh;
+  height: 100dvh;
   transform: translateX(-104%);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.2s ease, visibility 0.22s ease;
   z-index: 90;
@@ -342,7 +344,7 @@ button {
 }
 
 .brand-sub {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--teal-700);
   text-transform: uppercase;
@@ -516,7 +518,7 @@ button {
 
 .nav-badge {
   margin-left: auto;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   padding: 3px 9px;
@@ -1046,7 +1048,7 @@ button {
 
 /* Reusable KPI Micro-Typography & Semantic Micro-Tiles */
 .kpi-eyebrow {
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1385,6 +1387,16 @@ select.form-select:not(.game-unit-select) {
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
 
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible,
+.mualim-input:focus-visible,
+.mualim-textarea:focus-visible {
+  outline: 2px solid var(--cobalt-600);
+  outline-offset: 2px;
+  border-color: var(--teal-600);
+}
+
 /* Urdu RTL Support Gloss */
 .urdu-gloss {
   display: flex;
@@ -1417,7 +1429,7 @@ select.form-select:not(.game-unit-select) {
   direction: ltr;
   unicode-bidi: isolate;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 2px 7px;
@@ -1434,6 +1446,7 @@ select.form-select:not(.game-unit-select) {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .login-hero {
@@ -1491,7 +1504,7 @@ select.form-select:not(.game-unit-select) {
   background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%);
   border: 1.5px solid #F59E0B;
   color: #78350F;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1591,7 +1604,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .login-visual-eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1736,7 +1749,7 @@ select.form-select:not(.game-unit-select) {
   background: #FEF3C7;
   border: 1px solid #F59E0B;
   color: #78350F;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2412,6 +2425,7 @@ select.form-select:not(.game-unit-select) {
   grid-template-columns: 310px minmax(0, 1fr);
   gap: 18px;
   height: calc(100vh - var(--topbar-h) - 36px);
+  height: calc(100dvh - var(--topbar-h) - 36px);
   min-height: 600px;
 }
 
@@ -2487,7 +2501,7 @@ select.form-select:not(.game-unit-select) {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-500);
   margin-bottom: 6px;
   font-weight: 600;
@@ -2569,7 +2583,7 @@ select.form-select:not(.game-unit-select) {
   gap: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   background: var(--cobalt-50);
   color: var(--cobalt-700);
@@ -2645,7 +2659,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .coaching-step-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -3387,7 +3401,7 @@ select.form-select:not(.game-unit-select) {
   background: #064E3B;
   border: 1px solid #F59E0B;
   color: #FEF3C7;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
   margin-bottom: 4px;
@@ -3538,7 +3552,7 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -3709,7 +3723,7 @@ select.form-select:not(.game-unit-select) {
   background: rgba(9, 17, 30, 0.88);
   border: 1.5px solid #FBBF24;
   color: #FEF3C7;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
   box-shadow: 0 3px 10px rgba(9, 17, 30, 0.35);
@@ -3770,7 +3784,7 @@ select.form-select:not(.game-unit-select) {
   background: #FFFFFF;
   border: 1.5px solid #CBD5E1;
   color: #1E293B;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -4013,7 +4027,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .today-step-count {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-500);
 }
@@ -4178,6 +4192,7 @@ select.form-select:not(.game-unit-select) {
 .today-analytics-sheet {
   width: min(640px, 100vw);
   height: 100vh;
+  height: 100dvh;
   background: var(--surface-canvas);
   border-left: 1px solid var(--border-subtle);
   box-shadow: -16px 0 48px rgba(2, 10, 20, 0.34);
@@ -4544,7 +4559,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .coach-dock-eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -4582,7 +4597,7 @@ select.form-select:not(.game-unit-select) {
   min-height: 30px;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -5039,7 +5054,7 @@ select.form-select:not(.game-unit-select) {
   padding: 2px 8px;
   min-height: 22px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -5663,7 +5678,7 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   justify-content: center;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   background: var(--surface-muted);
   border: 1px solid var(--border);
@@ -6067,6 +6082,7 @@ select.form-select:not(.game-unit-select) {
 .studio-shell-stack .studio-workspace-grid {
   grid-template-columns: 320px minmax(0, 1fr);
   height: calc(100vh - var(--topbar-h) - 120px);
+  height: calc(100dvh - var(--topbar-h) - 120px);
   min-height: 580px;
 }
 
@@ -6187,7 +6203,7 @@ select.form-select:not(.game-unit-select) {
   gap: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
   background: rgba(16, 185, 129, 0.16);
@@ -6231,7 +6247,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .studio-turn-label {
-  font-size: 11px;
+  font-size: 12px;
   color: #CBD5E1;
   margin-left: 5px;
 }
@@ -6314,7 +6330,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .partner-name-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -6476,7 +6492,7 @@ select.form-select:not(.game-unit-select) {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--emerald-800);
   margin-bottom: 4px;
 }
@@ -6562,7 +6578,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .fluency-radar-pill-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -6633,7 +6649,7 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
 }
@@ -6833,7 +6849,7 @@ select.form-select:not(.game-unit-select) {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -7380,7 +7396,7 @@ select.form-select:not(.game-unit-select) {
 
 .world-map-overall-kicker {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   color: #A7F3D0;
   text-transform: uppercase;
@@ -7751,7 +7767,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .milestone-badge-detail {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-600);
   margin-top: 3px;
   line-height: 1.38;
@@ -8194,7 +8210,7 @@ select.form-select:not(.game-unit-select) {
   background: rgba(9, 17, 30, 0.88);
   border: 1px solid #FBBF24;
   color: #FEF3C7;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
@@ -8435,6 +8451,13 @@ select.form-select:not(.game-unit-select) {
     animation: none !important;
     transition: none !important;
   }
+  .ielts-preview-lesson-chip.is-just-added,
+  .ielts-lesson-card.is-just-added {
+    animation: none !important;
+    border-color: #D97706 !important;
+    background-color: #FFFBEB !important;
+    box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.28) !important;
+  }
 }
 
 /* ==========================================================================
@@ -8491,6 +8514,7 @@ select.form-select:not(.game-unit-select) {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 78;
   pointer-events: none;
   overflow: visible;
@@ -8550,6 +8574,7 @@ select.form-select:not(.game-unit-select) {
   z-index: 79;
   width: min(344px, calc(100vw - 24px));
   max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -8638,7 +8663,7 @@ select.form-select:not(.game-unit-select) {
   background: #FEF3C7;
   border: 1.5px solid #F59E0B;
   color: #92400E;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
@@ -8652,7 +8677,7 @@ select.form-select:not(.game-unit-select) {
   background: #ECFDF5;
   border: 1px solid #A7F3D0;
   color: #065F46;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -9073,7 +9098,7 @@ select.form-select:not(.game-unit-select) {
   background: #FEF3C7;
   border: 1.5px solid #F59E0B;
   color: #92400E;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
 }
@@ -12508,6 +12533,7 @@ select.form-select:not(.game-unit-select) {
   gap: 10px;
 }
 
+.ielts-writing-hints-box h3,
 .ielts-writing-hints-box h4 {
   font-size: 0.94rem;
   font-weight: 800;
@@ -12568,6 +12594,7 @@ select.form-select:not(.game-unit-select) {
   color: #0F172A;
 }
 
+.ielts-writing-model-content h3,
 .ielts-writing-model-content h4 {
   font-size: 0.96rem;
   font-weight: 800;
@@ -13144,6 +13171,7 @@ select.form-select:not(.game-unit-select) {
   color: #0D6930;
 }
 
+.ielts-listening-map-title-row h3,
 .ielts-listening-map-title-row h4 {
   margin: 0;
   font-size: 0.96rem;
@@ -13783,15 +13811,23 @@ select.form-select:not(.game-unit-select) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 4px 9px;
   border-radius: 999px;
   background: #F2FAF5;
   border: 1px solid rgba(19, 133, 62, 0.28);
   color: #0D6930;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.ielts-dossier-lesson-pill > span {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ielts-dossier-lesson-pill:hover {
@@ -14963,7 +14999,7 @@ select.form-select:not(.game-unit-select) {
   background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
   border: 1.5px solid #F59E0B;
   color: #78350F;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
@@ -15113,7 +15149,7 @@ select.form-select:not(.game-unit-select) {
 
 .login-ielts-eyebrow {
   display: inline-block;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
   color: #FDE68A;
@@ -15608,8 +15644,7 @@ select.form-select:not(.game-unit-select) {
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.mualim-input:focus,
-.mualim-input:focus-visible {
+.mualim-input:focus {
   outline: none;
   border-color: #0D6930;
   box-shadow: 0 0 0 3px rgba(13, 105, 48, 0.16);
@@ -15635,8 +15670,7 @@ select.form-select:not(.game-unit-select) {
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.mualim-textarea:focus,
-.mualim-textarea:focus-visible {
+.mualim-textarea:focus {
   outline: none;
   border-color: #0D6930;
   box-shadow: 0 0 0 3px rgba(13, 105, 48, 0.16);
@@ -16808,7 +16842,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .passport-unit-status-pill {
-  font-size: 11px;
+  font-size: 12px;
   padding: 2px 8px;
   font-weight: 800;
 }
@@ -16847,7 +16881,7 @@ select.form-select:not(.game-unit-select) {
   border-radius: 999px;
   background: #F1F5F9;
   border: 1px solid #E2E8F0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #334155;
 }
@@ -16946,7 +16980,7 @@ select.form-select:not(.game-unit-select) {
 
 .competencies-compact-card .fluency-radar-pill {
   padding: 3px 9px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .competencies-compact-card .competency-skill-list {
@@ -17038,7 +17072,7 @@ select.form-select:not(.game-unit-select) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #1E293B;
   min-width: 0;
@@ -17053,7 +17087,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .today-pulse-skill-pct {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   flex-shrink: 0;
 }
@@ -17337,7 +17371,7 @@ select.form-select:not(.game-unit-select) {
   background: #ECFDF5;
   border: 1.5px solid #6EE7B7;
   color: #065F46;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -17367,7 +17401,7 @@ select.form-select:not(.game-unit-select) {
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid #CBD5E1;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #334155;
 }
@@ -17593,7 +17627,7 @@ select.form-select:not(.game-unit-select) {
   height: 100%;
   background: linear-gradient(180deg, #0F766E 0%, #04483C 100%);
   color: #FFFFFF;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   flex-shrink: 0;
@@ -17861,4 +17895,48 @@ select.form-select:not(.game-unit-select) {
   border-color: #064E3B;
   color: #FFFFFF;
   box-shadow: 0 2px 0 #022C22;
+}
+
+/* Wave B (F-11 & F-14): iOS Safari 16px Mobile Input No-Zoom Floor & Anti-Overflow */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea,
+  .form-input,
+  .form-select,
+  .form-textarea,
+  .mualim-input,
+  .mualim-textarea,
+  .game-unit-select,
+  .today-unit-select,
+  .ielts-sculpted-select {
+    font-size: 16px;
+  }
+
+  .today-unit-selector-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .today-unit-select {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Wave B (F-13): Coarse-Pointer 44x44px Touch Targets (preserving desktop 36px contract) */
+@media (pointer: coarse) {
+  .today-vocab-open-link,
+  .today-vocab-audio-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn-sm,
+  .topbar-nav-pill {
+    min-height: 40px;
+  }
 }

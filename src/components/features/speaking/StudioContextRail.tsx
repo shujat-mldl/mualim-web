@@ -162,7 +162,7 @@ export function StudioContextRail({
             <label
               htmlFor="studioTopicSelector"
               className="form-label"
-              style={{ fontSize: '11px', marginBottom: '4px' }}
+              style={{ fontSize: '12px', marginBottom: '4px' }}
             >
               Switch Topic (before Turn 1)
             </label>
@@ -246,7 +246,7 @@ export function StudioContextRail({
               className="btn btn-ghost btn-sm"
               style={{
                 padding: '2px 6px',
-                fontSize: '11.5px',
+                fontSize: '12px',
                 color: 'var(--teal-700)',
               }}
               onClick={() => setRevealedCount(hints.length)}
@@ -353,7 +353,7 @@ export function StudioContextRail({
               <div
                 className="meta-inline"
                 style={{
-                  fontSize: '11.5px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   color: 'var(--ink-500)',
                   marginBottom: '5px',
@@ -378,7 +378,7 @@ export function StudioContextRail({
                   aria-pressed={micMode === 'click'}
                   disabled={studioState === 'recording'}
                   onClick={() => onMicModeChange('click')}
-                  style={{ fontSize: '11.5px', padding: '5px 6px' }}
+                  style={{ fontSize: '12px', padding: '5px 6px' }}
                 >
                   Click to Speak
                 </button>
@@ -388,7 +388,7 @@ export function StudioContextRail({
                   aria-pressed={micMode === 'hold'}
                   disabled={studioState === 'recording'}
                   onClick={() => onMicModeChange('hold')}
-                  style={{ fontSize: '11.5px', padding: '5px 6px' }}
+                  style={{ fontSize: '12px', padding: '5px 6px' }}
                 >
                   Hold to Speak
                 </button>

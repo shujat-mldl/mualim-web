@@ -1483,7 +1483,7 @@ export function WritingGrammarLabClient({
                     <span className="kpi-eyebrow">Live Keyword Radar</span>
                     <span
                       className="badge badge-emerald mono"
-                      style={{ fontSize: '11px' }}
+                      style={{ fontSize: '12px' }}
                     >
                       {matchedKeywordsCount}/{activeKeywords.length} lit
                     </span>

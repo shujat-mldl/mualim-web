@@ -107,7 +107,7 @@ export function SpeakUpCoachAvatar({
             borderRadius: '999px',
             background: '#F59E0B',
             color: '#09111E',
-            fontSize: '10px',
+            fontSize: '12px',
             fontWeight: 800,
             border: '2px solid #FFFFFF',
             boxShadow: '0 2px 6px rgba(9, 17, 30, 0.25)',

@@ -803,7 +803,7 @@ export function UnitOverviewClient({
                           {stress ? (
                             <span
                               className="badge badge-teal mono"
-                              style={{ fontSize: '11.5px' }}
+                              style={{ fontSize: '12px' }}
                             >
                               {stress.stressPatternLabel}
                             </span>

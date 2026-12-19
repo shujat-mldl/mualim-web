@@ -1957,9 +1957,13 @@ export function IeltsHubClient({
                       href={`/ielts/lessons/${lid}`}
                       className="ielts-dossier-lesson-pill mono"
                       title={lessonTitleById[lid] ?? lid}
+                      aria-label={`${formatLinkedLessonChip(lid)}: ${lessonTitleById[lid] ?? lid}`}
                       onClick={closeDossierModal}
                     >
-                      <span>{formatLinkedLessonChip(lid)}</span>
+                      <span>
+                        {formatLinkedLessonChip(lid)}
+                        {lessonTitleById[lid] ? ` · ${lessonTitleById[lid]}` : ''}
+                      </span>
                       <ArrowRight size={11} aria-hidden="true" />
                     </Link>
                   ))}
@@ -1971,11 +1975,47 @@ export function IeltsHubClient({
               className="ielts-dossier-tabs"
               role="tablist"
               aria-label="M7 theme dossier sections"
+              onKeyDown={(event) => {
+                const DOSSIER_TAB_ORDER = [
+                  'collocations',
+                  'debates',
+                  'speaking',
+                  'forge',
+                ] as const;
+                const currentIdx = DOSSIER_TAB_ORDER.indexOf(dossierTab);
+                let nextIdx = -1;
+                if (event.key === 'ArrowRight') {
+                  nextIdx = (currentIdx + 1) % DOSSIER_TAB_ORDER.length;
+                } else if (event.key === 'ArrowLeft') {
+                  nextIdx =
+                    (currentIdx - 1 + DOSSIER_TAB_ORDER.length) %
+                    DOSSIER_TAB_ORDER.length;
+                } else if (event.key === 'Home') {
+                  nextIdx = 0;
+                } else if (event.key === 'End') {
+                  nextIdx = DOSSIER_TAB_ORDER.length - 1;
+                }
+                if (nextIdx >= 0) {
+                  const nextTab = DOSSIER_TAB_ORDER[nextIdx];
+                  if (!nextTab) return;
+                  event.preventDefault();
+                  stopSpeechPlayback();
+                  setDossierTab(nextTab);
+                  window.requestAnimationFrame(() => {
+                    document
+                      .getElementById(`ielts-dossier-tab-${nextTab}`)
+                      ?.focus();
+                  });
+                }
+              }}
             >
               <button
                 type="button"
+                id="ielts-dossier-tab-collocations"
                 role="tab"
                 aria-selected={dossierTab === 'collocations'}
+                aria-controls="ielts-dossier-panel-collocations"
+                tabIndex={dossierTab === 'collocations' ? 0 : -1}
                 className={`ielts-dossier-tab-btn ${dossierTab === 'collocations' ? 'active' : ''}`}
                 onClick={() => {
                   stopSpeechPlayback();
@@ -1987,8 +2027,11 @@ export function IeltsHubClient({
               </button>
               <button
                 type="button"
+                id="ielts-dossier-tab-debates"
                 role="tab"
                 aria-selected={dossierTab === 'debates'}
+                aria-controls="ielts-dossier-panel-debates"
+                tabIndex={dossierTab === 'debates' ? 0 : -1}
                 className={`ielts-dossier-tab-btn ${dossierTab === 'debates' ? 'active' : ''}`}
                 onClick={() => {
                   stopSpeechPlayback();
@@ -2000,8 +2043,11 @@ export function IeltsHubClient({
               </button>
               <button
                 type="button"
+                id="ielts-dossier-tab-speaking"
                 role="tab"
                 aria-selected={dossierTab === 'speaking'}
+                aria-controls="ielts-dossier-panel-speaking"
+                tabIndex={dossierTab === 'speaking' ? 0 : -1}
                 className={`ielts-dossier-tab-btn ${dossierTab === 'speaking' ? 'active' : ''}`}
                 onClick={() => {
                   stopSpeechPlayback();
@@ -2013,8 +2059,11 @@ export function IeltsHubClient({
               </button>
               <button
                 type="button"
+                id="ielts-dossier-tab-forge"
                 role="tab"
                 aria-selected={dossierTab === 'forge'}
+                aria-controls="ielts-dossier-panel-forge"
+                tabIndex={dossierTab === 'forge' ? 0 : -1}
                 className={`ielts-dossier-tab-btn ${dossierTab === 'forge' ? 'active' : ''}`}
                 onClick={() => {
                   stopSpeechPlayback();
@@ -2025,7 +2074,12 @@ export function IeltsHubClient({
               </button>
             </div>
 
-            <div className="ielts-dossier-modal-body">
+            <div
+              className="ielts-dossier-modal-body"
+              role="tabpanel"
+              id={`ielts-dossier-panel-${dossierTab}`}
+              aria-labelledby={`ielts-dossier-tab-${dossierTab}`}
+            >
               {dossierTab === 'collocations' ? (
                 <div className="ielts-collocation-grid">
                   {activeDossier.content.collocationClusters.map(

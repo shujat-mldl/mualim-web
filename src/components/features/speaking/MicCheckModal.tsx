@@ -327,7 +327,7 @@ export function MicCheckModal({
 
             <span
               style={{
-                fontSize: '11.5px',
+                fontSize: '12px',
                 color: 'var(--amber-700)',
                 fontWeight: 600,
               }}

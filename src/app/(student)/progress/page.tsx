@@ -481,7 +481,7 @@ export default async function ProgressPage({
                     {badge.earned ? (
                       <span
                         className="badge badge-emerald"
-                        style={{ fontSize: '10px', padding: '1px 6px' }}
+                        style={{ fontSize: '12px', padding: '1px 6px' }}
                       >
                         <Check size={10} aria-hidden="true" />
                         <span>Earned</span>

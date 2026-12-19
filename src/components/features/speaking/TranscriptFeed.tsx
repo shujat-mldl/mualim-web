@@ -124,7 +124,7 @@ export function TranscriptFeed({
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
-                  style={{ padding: '2px 7px', fontSize: '11.5px' }}
+                  style={{ padding: '2px 7px', fontSize: '12px' }}
                   aria-label={
                     playingStudentMessageId === msg.id
                       ? 'Stop playing your recorded voice'
@@ -162,7 +162,7 @@ export function TranscriptFeed({
                   <button
                     type="button"
                     className={`btn ${isCoachActive ? 'btn-outline-teal' : 'btn-ghost'} btn-sm`}
-                    style={{ padding: '2px 7px', fontSize: '11.5px' }}
+                    style={{ padding: '2px 7px', fontSize: '12px' }}
                     aria-label="Listen to coach reply again"
                     aria-pressed={isCoachActive}
                     onClick={() => {

@@ -904,7 +904,7 @@ export default function LoginPage() {
               <div
                 id="studentIdHint"
                 style={{
-                  fontSize: '11.5px',
+                  fontSize: '12px',
                   color: 'var(--ink-500)',
                   marginTop: '5px',
                 }}
@@ -967,7 +967,7 @@ export default function LoginPage() {
               {authMode === 'signin' ? (
                 <div
                   style={{
-                    fontSize: '11.5px',
+                    fontSize: '12px',
                     color: 'var(--ink-500)',
                     marginTop: '5px',
                   }}

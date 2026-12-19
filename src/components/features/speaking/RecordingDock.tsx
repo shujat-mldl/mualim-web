@@ -280,7 +280,7 @@ export function RecordingDock({
               {spaceShortcut && !isBusy ? (
                 <span
                   className="badge badge-neutral mono"
-                  style={{ fontSize: '11px', alignSelf: 'flex-start' }}
+                  style={{ fontSize: '12px', alignSelf: 'flex-start' }}
                 >
                   [Space] shortcut active
                 </span>
