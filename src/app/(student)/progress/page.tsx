@@ -127,7 +127,7 @@ export default async function ProgressPage({
       progressPct: Math.min(100, Math.round((student.fluencyXp / 100) * 100)),
       detail:
         student.fluencyXp >= 100
-          ? `${student.fluencyXp.toLocaleString()} Fluency XP earned`
+          ? `${student.fluencyXp.toLocaleString('en-US')} Fluency XP earned`
           : `${student.fluencyXp} / 100 Fluency XP`,
       icon: Zap,
     },
@@ -322,7 +322,7 @@ export default async function ProgressPage({
                 <span className="passport-hero-chip">
                   <Sparkles size={14} aria-hidden="true" />
                   <span className="mono">
-                    {student.fluencyXp.toLocaleString()} Fluency XP
+                    {student.fluencyXp.toLocaleString('en-US')} Fluency XP
                   </span>
                 </span>
                 <span className="passport-hero-chip is-mint">
@@ -381,7 +381,7 @@ export default async function ProgressPage({
             <span className="kpi-eyebrow">Fluency XP Earned</span>
           </div>
           <div className="kpi-value" style={{ color: '#92400E' }}>
-            {student.fluencyXp.toLocaleString()} XP
+            {student.fluencyXp.toLocaleString('en-US')} XP
           </div>
           <div className="passport-kpi-footer">
             <div className="passport-kpi-mini-track" aria-hidden="true">

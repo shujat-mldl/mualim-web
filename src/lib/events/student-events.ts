@@ -5,6 +5,28 @@ export const ACTIVE_MEDIA_PING_EVENT = 'mualim:active-media-ping';
 export const OPEN_CONTEXTUAL_GUIDE_EVENT = 'mualim:open-contextual-guide';
 export const CLOSE_CONTEXTUAL_GUIDE_EVENT = 'mualim:close-contextual-guide';
 
+const HUD_SYNC_CHANNEL_NAME = 'mualim_hud_sync';
+const TAB_INSTANCE_ID = `tab_${Math.random().toString(36).slice(2)}_${Date.now().toString(36)}`;
+
+let hudBroadcastChannel: BroadcastChannel | null = null;
+
+function getHudBroadcastChannel(): BroadcastChannel | null {
+  if (
+    typeof window === 'undefined' ||
+    typeof BroadcastChannel === 'undefined'
+  ) {
+    return null;
+  }
+  if (!hudBroadcastChannel) {
+    try {
+      hudBroadcastChannel = new BroadcastChannel(HUD_SYNC_CHANNEL_NAME);
+    } catch {
+      return null;
+    }
+  }
+  return hudBroadcastChannel;
+}
+
 export interface FluencyXpUpdateDetail {
   delta?: number;
   newTotalXp?: number;
@@ -30,6 +52,15 @@ export function dispatchFluencyXpUpdate(detail: FluencyXpUpdateDetail): void {
       detail,
     })
   );
+  try {
+    getHudBroadcastChannel()?.postMessage({
+      type: FLUENCY_XP_UPDATE_EVENT,
+      senderId: TAB_INSTANCE_ID,
+      detail,
+    });
+  } catch {
+    // Ignore BroadcastChannel postMessage failures in restricted contexts.
+  }
 }
 
 export function subscribeFluencyXpUpdate(
@@ -45,7 +76,27 @@ export function subscribeFluencyXpUpdate(
   };
 
   window.addEventListener(FLUENCY_XP_UPDATE_EVENT, listener);
-  return () => window.removeEventListener(FLUENCY_XP_UPDATE_EVENT, listener);
+
+  const channel = getHudBroadcastChannel();
+  const onChannelMessage = (msg: MessageEvent) => {
+    const payload = msg.data as
+      | { type?: string; senderId?: string; detail?: FluencyXpUpdateDetail }
+      | undefined;
+    if (
+      payload?.type === FLUENCY_XP_UPDATE_EVENT &&
+      payload.senderId !== TAB_INSTANCE_ID &&
+      payload.detail
+    ) {
+      handler(payload.detail);
+    }
+  };
+
+  channel?.addEventListener('message', onChannelMessage);
+
+  return () => {
+    window.removeEventListener(FLUENCY_XP_UPDATE_EVENT, listener);
+    channel?.removeEventListener('message', onChannelMessage);
+  };
 }
 
 /**
@@ -75,6 +126,15 @@ export function dispatchUrduSupportUpdate(enabled: boolean): void {
       detail: { enabled },
     })
   );
+  try {
+    getHudBroadcastChannel()?.postMessage({
+      type: URDU_SUPPORT_UPDATE_EVENT,
+      senderId: TAB_INSTANCE_ID,
+      detail: { enabled },
+    });
+  } catch {
+    // Ignore BroadcastChannel postMessage failures in restricted contexts.
+  }
 }
 
 export function subscribeUrduSupportUpdate(
@@ -90,7 +150,28 @@ export function subscribeUrduSupportUpdate(
   };
 
   window.addEventListener(URDU_SUPPORT_UPDATE_EVENT, listener);
-  return () => window.removeEventListener(URDU_SUPPORT_UPDATE_EVENT, listener);
+
+  const channel = getHudBroadcastChannel();
+  const onChannelMessage = (msg: MessageEvent) => {
+    const payload = msg.data as
+      | { type?: string; senderId?: string; detail?: UrduSupportUpdateDetail }
+      | undefined;
+    if (
+      payload?.type === URDU_SUPPORT_UPDATE_EVENT &&
+      payload.senderId !== TAB_INSTANCE_ID &&
+      payload.detail &&
+      typeof payload.detail.enabled === 'boolean'
+    ) {
+      handler(payload.detail.enabled);
+    }
+  };
+
+  channel?.addEventListener('message', onChannelMessage);
+
+  return () => {
+    window.removeEventListener(URDU_SUPPORT_UPDATE_EVENT, listener);
+    channel?.removeEventListener('message', onChannelMessage);
+  };
 }
 
 /**

@@ -8,10 +8,12 @@ import { useToast } from '@/components/ui/Toast';
 
 interface PlacementInviteBannerProps {
   initialVisible: boolean;
+  compact?: boolean;
 }
 
 export function PlacementInviteBanner({
   initialVisible,
+  compact = false,
 }: PlacementInviteBannerProps) {
   const router = useRouter();
   const { showToast } = useToast();
@@ -70,14 +72,15 @@ export function PlacementInviteBanner({
       className="mualim-card"
       aria-label="Optional 3-Minute Spoken Placement Check"
       style={{
-        marginBottom: '20px',
+        marginBottom: compact ? '12px' : '20px',
+        padding: compact ? '12px 16px' : undefined,
         background:
           'linear-gradient(to right, var(--teal-50), var(--surface) 64%)',
         borderColor: 'var(--teal-100)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: '16px',
+        gap: compact ? '12px' : '16px',
         flexWrap: 'wrap',
       }}
     >
@@ -88,7 +91,7 @@ export function PlacementInviteBanner({
             alignItems: 'center',
             gap: '8px',
             flexWrap: 'wrap',
-            marginBottom: '6px',
+            marginBottom: compact ? '4px' : '6px',
           }}
         >
           <span className="badge badge-teal">
@@ -101,22 +104,30 @@ export function PlacementInviteBanner({
           </span>
         </div>
 
-        <h2 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--ink-900)' }}>
-          Find your ideal starting stage in 3 minutes
-        </h2>
-        <p
+        <h2
           style={{
-            fontSize: '13.5px',
-            color: 'var(--ink-700)',
-            marginTop: '4px',
-            lineHeight: 1.5,
+            fontSize: compact ? '15.5px' : '17px',
+            fontWeight: 800,
+            color: 'var(--ink-900)',
           }}
         >
-          New to SpeakUp by Mualim? Take an optional 3-minute spoken check (3
-          short voice prompts) to start at <strong>Foundation</strong>,{' '}
-          <strong>Developing</strong>, or <strong>Intermediate</strong> — or
-          jump straight into Unit 1.
-        </p>
+          Find your ideal starting stage in 3 minutes
+        </h2>
+        {!compact ? (
+          <p
+            style={{
+              fontSize: '13.5px',
+              color: 'var(--ink-700)',
+              marginTop: '4px',
+              lineHeight: 1.5,
+            }}
+          >
+            New to SpeakUp by Mualim? Take an optional 3-minute spoken check (3
+            short voice prompts) to start at <strong>Foundation</strong>,{' '}
+            <strong>Developing</strong>, or <strong>Intermediate</strong> — or
+            jump straight into Unit 1.
+          </p>
+        ) : null}
       </div>
 
       <div

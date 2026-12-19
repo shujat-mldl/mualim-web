@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
+import {
+  dispatchFluencyXpUpdate,
+  subscribeFluencyXpUpdate,
+} from '../src/lib/events/student-events.ts';
+import { getStartOfTodayPktIso } from '../src/lib/progress/streak.ts';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -207,16 +212,12 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
     const assignments = readRepoFile(
       'src/components/features/dashboard/AssignmentsRetriesCard.tsx'
     );
-    const warmup = readRepoFile(
-      'src/components/features/dashboard/SpeakingWarmUpCard.tsx'
-    );
     const competencies = readRepoFile(
       'src/components/features/dashboard/CompetenciesCard.tsx'
     );
 
     for (const [label, source] of [
       ['AssignmentsRetriesCard', assignments],
-      ['SpeakingWarmUpCard', warmup],
       ['CompetenciesCard', competencies],
     ] as const) {
       assert.match(source, /<h2\b/, `${label} must use semantic <h2>`);
@@ -282,9 +283,7 @@ describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-
       'globals.css must have zero font-size declarations below 12px'
     );
 
-    const tsxFiles = walkTsxFiles(resolve(ROOT, 'src')).filter(
-      (f) => !f.endsWith('HeroLessonCard.tsx')
-    );
+    const tsxFiles = walkTsxFiles(resolve(ROOT, 'src'));
     const sub12Tsx: string[] = [];
     for (const filePath of tsxFiles) {
       const content = readFileSync(filePath, 'utf8');
@@ -394,5 +393,145 @@ describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-
         `${studio} must use sequential <h3> headings`
       );
     }
+  });
+});
+
+describe('Audit Wave C (F-10 & F-16..F-26): A4 Print TRF, Urdu + Typo-Tolerant Search, PKT Midnight, BroadcastChannel & Orphaned Cleanup', () => {
+  it('deletes all 3 orphaned legacy components cleanly', () => {
+    for (const dead of [
+      'src/components/features/dashboard/HeroLessonCard.tsx',
+      'src/components/features/dashboard/SpeakingWarmUpCard.tsx',
+      'src/components/ui/MilestonePlaceholder.tsx',
+    ]) {
+      assert.equal(
+        existsSync(resolve(ROOT, dead)),
+        false,
+        `Orphaned legacy file must be deleted: ${dead}`
+      );
+    }
+  });
+
+  it('aligns speaking session daily cutoff to Asia/Karachi (PKT) midnight via getStartOfTodayPktIso', () => {
+    // 2026-12-19T21:30:00.000Z === 2026-12-20T02:30:00+05:00 in Lahore/Karachi
+    // Start of 2026-12-20 PKT is 2026-12-19T19:00:00.000Z
+    assert.equal(
+      getStartOfTodayPktIso(new Date('2026-12-19T21:30:00.000Z')),
+      '2026-12-19T19:00:00.000Z'
+    );
+
+    const loader = readRepoFile('src/lib/speaking/loader.ts');
+    assert.match(loader, /getStartOfTodayPktIso/);
+    assert.match(loader, /\.gte\('started_at',\s*getStartOfTodayPktIso\(\)\)/);
+    assert.doesNotMatch(loader, /startOfToday\.setHours\(0,\s*0,\s*0,\s*0\)/);
+  });
+
+  it('VocabularyLabClient.tsx supports Nastaliq Urdu gloss search and 1-edit-distance ESL typo fallback', () => {
+    const vocab = readRepoFile(
+      'src/components/features/practice/VocabularyLabClient.tsx'
+    );
+
+    assert.match(vocab, /export function isWithinOneEditDistance\(/);
+    assert.match(vocab, /card\.urdu!\.includes\(rawTrimmed\)/);
+    assert.match(vocab, /isWithinOneEditDistance\(q,\s*w\)/);
+    assert.match(vocab, /placeholder="Search word, Urdu, or example\.\.\."/);
+
+    // Evaluate the exact exported helper logic in isolation
+    const fnMatch = vocab.match(
+      /function isDamerauLevenshteinAtMostOne[\s\S]*?export function isWithinOneEditDistance[\s\S]*?\n\}/
+    );
+    assert.ok(fnMatch, 'isWithinOneEditDistance definition must be present');
+    const jsBody = fnMatch[0]
+      .replace(/:\s*string/g, '')
+      .replace(/:\s*boolean/g, '')
+      .replace(/^export\s+/m, '');
+    const isWithinOneEditDistance = new Function(
+      `${jsBody}\nreturn isWithinOneEditDistance;`
+    )() as (a: string, b: string) => boolean;
+
+    assert.equal(isWithinOneEditDistance('etikette', 'etiquette'), true);
+    assert.equal(isWithinOneEditDistance('verfy', 'verify'), true);
+    assert.equal(isWithinOneEditDistance('recieve', 'receive'), true);
+    assert.equal(isWithinOneEditDistance('planet', 'verify'), false);
+  });
+
+  it('student-events.ts wires cross-tab BroadcastChannel sync safely for Node/SSR', () => {
+    const events = readRepoFile('src/lib/events/student-events.ts');
+
+    assert.match(events, /const HUD_SYNC_CHANNEL_NAME = 'mualim_hud_sync';/);
+    assert.match(events, /typeof BroadcastChannel === 'undefined'/);
+    assert.match(events, /new BroadcastChannel\(HUD_SYNC_CHANNEL_NAME\)/);
+    assert.match(events, /senderId !== TAB_INSTANCE_ID/);
+
+    // Calling dispatch/subscribe in Node (window === undefined) must not throw
+    assert.doesNotThrow(() => {
+      dispatchFluencyXpUpdate({ delta: 5 });
+      const unsub = subscribeFluencyXpUpdate(() => {});
+      unsub();
+    });
+  });
+
+  it('globals.css locks light color-scheme, forced-colors, tabular timers, and A4 print resets while PrintReportButton is wired into Progress and IELTS M8 TRF', () => {
+    const css = readRepoFile('src/app/globals.css');
+    const progressList = readRepoFile(
+      'src/components/features/progress/ProgressUnitList.tsx'
+    );
+    const mockSim = readRepoFile(
+      'src/components/features/ielts/IeltsMockSimulatorClient.tsx'
+    );
+    const printBtn = readRepoFile('src/components/ui/PrintReportButton.tsx');
+
+    assert.match(css, /:root\s*\{[^}]*color-scheme:\s*light;/);
+    assert.match(
+      css,
+      /@media\s*\(forced-colors:\s*active\)\s*\{[\s\S]*?border:\s*1px solid CanvasText;/
+    );
+    assert.match(
+      css,
+      /\.listen-repeat-timer,[\s\S]*?\.today-stat-pill\s*\{[^}]*font-variant-numeric:\s*tabular-nums;/
+    );
+    assert.match(
+      css,
+      /@media print\s*\{[\s\S]*?\.today-unified-command-card,[\s\S]*?\.ielts-hero,[\s\S]*?\.ielts-mock-trf/
+    );
+    assert.match(printBtn, /window\.print\(\)/);
+    assert.match(printBtn, /print-hide/);
+    assert.match(progressList, /<PrintReportButton\b/);
+    assert.match(mockSim, /<PrintReportButton\b/);
+  });
+
+  it('pins .toLocaleString("en-US") across XP counters and unifies Learning Path route label + compact zero-progress banner', () => {
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const today = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const progress = readRepoFile('src/app/(student)/progress/page.tsx');
+    const banner = readRepoFile(
+      'src/components/features/placement/PlacementInviteBanner.tsx'
+    );
+
+    for (const [name, src] of [
+      ['Topbar.tsx', topbar],
+      ['TodayStudioClient.tsx', today],
+      ['progress/page.tsx', progress],
+    ] as const) {
+      assert.match(
+        src,
+        /\.toLocaleString\('en-US'\)/,
+        `${name} must pin .toLocaleString('en-US')`
+      );
+      assert.doesNotMatch(
+        src,
+        /\.toLocaleString\(\s*\)/,
+        `${name} must not contain bare .toLocaleString()`
+      );
+    }
+
+    assert.match(
+      topbar,
+      /if \(pathname\.startsWith\('\/learning-path'\)\) return 'Learning Path';/
+    );
+    assert.doesNotMatch(topbar, /Quest Learning Path/);
+    assert.match(banner, /compact\?:\s*boolean;/);
+    assert.match(today, /compact=\{Boolean\(student\.hasZeroProgress\)\}/);
   });
 });

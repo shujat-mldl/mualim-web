@@ -151,7 +151,7 @@ interface TopbarProps {
 
 function getCurrentRouteLabel(pathname: string): string {
   if (pathname === '/dashboard') return "Today's Studio";
-  if (pathname.startsWith('/learning-path')) return 'Quest Learning Path';
+  if (pathname.startsWith('/learning-path')) return 'Learning Path';
   if (pathname.startsWith('/units/')) return 'Unit Classroom';
   if (pathname.startsWith('/lessons/')) return '5-Step Lesson';
   if (pathname.startsWith('/speaking-studio')) return 'AI Speaking Studio';
@@ -470,7 +470,7 @@ export function Topbar({
               aria-live="polite"
             >
               <Sparkles size={15} aria-hidden="true" />
-              <span>{fluencyXp.toLocaleString()} XP</span>
+              <span>{fluencyXp.toLocaleString('en-US')} XP</span>
             </span>
 
             <button

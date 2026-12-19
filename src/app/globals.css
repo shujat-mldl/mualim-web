@@ -7,6 +7,7 @@
      and keyboard :focus-visible outlines.
    ========================================================================== */
 :root {
+  color-scheme: light;
   /* Official SpeakUp by Mualim Brand Tokens */
   --brand-forest: #04483C;
   --brand-teal: #0F766E;
@@ -10211,6 +10212,12 @@ select.form-select:not(.game-unit-select) {
   .today-analytics-backdrop,
   .modal-backdrop,
   .studio-mic-btn,
+  .print-hide,
+  .vocab-pagination-bar,
+  .passport-header-controls,
+  .ielts-vault-result-actions,
+  .today-welcome-controls,
+  .ielts-hub-controls-card,
   .tour-leader-arrow-svg,
   .tour-target-pointer-tag,
   .progressive-subguide-strip,
@@ -10231,12 +10238,18 @@ select.form-select:not(.game-unit-select) {
   }
 
   .today-mission-hero,
+  .today-unified-command-card,
   .partner-arena-banner,
   .vocab-studio-hero,
   .skill-gym-hero,
   .world-map-hero,
   .passport-hero,
-  .feedback-hero-banner {
+  .feedback-hero-banner,
+  .ielts-hero,
+  .ielts-mock-header,
+  .ielts-mock-trf,
+  .ielts-mock-trf-band-plaque,
+  .ielts-mock-trf-paper-card {
     background: #FFFFFF !important;
     color: #0F172A !important;
     border: 2px solid #0F172A !important;
@@ -10251,12 +10264,16 @@ select.form-select:not(.game-unit-select) {
 
   :is(
       .today-mission-hero,
+      .today-unified-command-card,
       .partner-arena-banner,
       .vocab-studio-hero,
       .skill-gym-hero,
       .world-map-hero,
       .passport-hero,
-      .feedback-hero-banner
+      .feedback-hero-banner,
+      .ielts-hero,
+      .ielts-mock-header,
+      .ielts-mock-trf
     )
     :is(h1, h2, h3, p, span, strong, a, button) {
     color: #0F172A !important;
@@ -17938,5 +17955,29 @@ select.form-select:not(.game-unit-select) {
   .btn-sm,
   .topbar-nav-pill {
     min-height: 40px;
+  }
+}
+
+/* Wave C (F-20, F-22, F-25): Tabular Numerals, Urdu Embedded LTR Isolation & Forced-Colors */
+.listen-repeat-timer,
+.ielts-mock-clock,
+.today-spine-mastery-pct,
+.today-stat-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+.urdu-text bdi,
+.urdu-gloss-text bdi {
+  unicode-bidi: isolate;
+}
+
+@media (forced-colors: active) {
+  .mualim-card,
+  .btn,
+  .form-input,
+  .form-select,
+  .form-textarea,
+  .ielts-mock-trf-paper-card {
+    border: 1px solid CanvasText;
   }
 }

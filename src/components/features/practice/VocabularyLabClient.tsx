@@ -179,6 +179,64 @@ function renderHighlightedSentence(sentence: string, word: string) {
   );
 }
 
+function isDamerauLevenshteinAtMostOne(a: string, b: string): boolean {
+  if (a === b) return true;
+  const lenA = a.length;
+  const lenB = b.length;
+  if (Math.abs(lenA - lenB) > 1) return false;
+
+  if (lenA === lenB) {
+    let diff1 = -1;
+    let diff2 = -1;
+    for (let i = 0; i < lenA; i += 1) {
+      if (a[i] !== b[i]) {
+        if (diff1 === -1) {
+          diff1 = i;
+        } else if (diff2 === -1) {
+          diff2 = i;
+        } else {
+          return false;
+        }
+      }
+    }
+    if (diff2 === -1) return true;
+    return (
+      diff2 === diff1 + 1 &&
+      a[diff1] === b[diff2] &&
+      a[diff2] === b[diff1]
+    );
+  }
+
+  const shorter = lenA < lenB ? a : b;
+  const longer = lenA < lenB ? b : a;
+  let i = 0;
+  let j = 0;
+  let skipped = false;
+  while (i < shorter.length && j < longer.length) {
+    if (shorter[i] === longer[j]) {
+      i += 1;
+      j += 1;
+    } else {
+      if (skipped) return false;
+      skipped = true;
+      j += 1;
+    }
+  }
+  return true;
+}
+
+export function isWithinOneEditDistance(a: string, b: string): boolean {
+  const normA = a.toLowerCase();
+  const normB = b.toLowerCase();
+  if (isDamerauLevenshteinAtMostOne(normA, normB)) return true;
+  const phoneticA = normA.replace(/qu/g, 'k');
+  const phoneticB = normB.replace(/qu/g, 'k');
+  if (phoneticA !== normA || phoneticB !== normB) {
+    return isDamerauLevenshteinAtMostOne(phoneticA, phoneticB);
+  }
+  return false;
+}
+
 export function VocabularyLabClient({
   studentId = 'student',
   hasZeroProgress = false,
@@ -576,8 +634,7 @@ export function VocabularyLabClient({
   }, [unlockedUnits]);
 
   const visibleCards = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return allCards.filter((card) => {
+    const basePool = allCards.filter((card) => {
       if (filterUnitId !== 'all' && card.unitId !== filterUnitId) {
         return false;
       }
@@ -591,15 +648,39 @@ export function VocabularyLabClient({
       if (statusFilter === 'verified' && !pronunciationMap[key]) {
         return false;
       }
-      if (
-        q &&
-        !card.word.toLowerCase().includes(q) &&
-        !card.ex.toLowerCase().includes(q)
-      ) {
-        return false;
-      }
       return true;
     });
+
+    const rawTrimmed = searchQuery.trim();
+    const q = rawTrimmed.toLowerCase();
+    if (!q) {
+      return basePool;
+    }
+
+    // Pass 1: Exact substring + Nastaliq Urdu gloss match
+    const exactMatches = basePool.filter(
+      (card) =>
+        card.word.toLowerCase().includes(q) ||
+        card.ex.toLowerCase().includes(q) ||
+        (Boolean(card.urdu) && card.urdu!.includes(rawTrimmed))
+    );
+    if (exactMatches.length > 0) {
+      return exactMatches;
+    }
+
+    // Pass 2: 1-typo ESL spelling fallback for alphabetic queries (>= 4 chars)
+    if (q.length >= 4 && /^[a-z]+$/.test(q)) {
+      return basePool.filter((card) => {
+        const w = card.word.toLowerCase();
+        return (
+          isWithinOneEditDistance(q, w) ||
+          (w.length > q.length &&
+            isWithinOneEditDistance(q, w.slice(0, q.length)))
+        );
+      });
+    }
+
+    return exactMatches;
   }, [
     allCards,
     filterUnitId,
@@ -1807,7 +1888,7 @@ export function VocabularyLabClient({
               autoComplete="off"
               className="form-input"
               aria-label="Search vocabulary words"
-              placeholder="Search word or example..."
+              placeholder="Search word, Urdu, or example..."
               value={searchQuery}
               onChange={(event) => {
                 setSearchQuery(event.target.value);

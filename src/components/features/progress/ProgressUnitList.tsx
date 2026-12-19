@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, Layers } from 'lucide-react';
+import { PrintReportButton } from '@/components/ui/PrintReportButton';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { ProficiencyStage, ProgressUnitSummary } from '@/types/domain';
 
@@ -116,6 +117,10 @@ export function ProgressUnitList({
               <ChevronDown size={17} strokeWidth={2.5} />
             </span>
           </label>
+          <PrintReportButton
+            label="Print / Save PDF"
+            ariaLabel="Print or save 24-unit mastery passport as PDF"
+          />
         </div>
       </div>
 

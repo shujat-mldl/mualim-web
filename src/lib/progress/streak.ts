@@ -40,6 +40,14 @@ export function getTodayDatePkt(now: Date = new Date()): string {
 }
 
 /**
+ * Returns the ISO UTC timestamp for 00:00:00.000 Asia/Karachi (+05:00) of the
+ * current PKT calendar day so speaking totals align with PKT daily streaks.
+ */
+export function getStartOfTodayPktIso(now: Date = new Date()): string {
+  return new Date(`${getTodayDatePkt(now)}T00:00:00.000+05:00`).toISOString();
+}
+
+/**
  * Computes the student's next PKT (Asia/Karachi) daily streak from YYYY-MM-DD
  * calendar dates:
  * - Same day: preserves streak (at least 1) with changed = false

@@ -468,6 +468,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
       {/* Optional 3-Minute Spoken Placement Invite Banner */}
       <PlacementInviteBanner
         initialVisible={Boolean(data.showPlacementInvite)}
+        compact={Boolean(student.hasZeroProgress)}
       />
 
       {/* BAND 1 — Full-Width Today Command Studio Card (Guided Lesson Quest) */}
@@ -1042,7 +1043,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                   Feedback &amp; Readiness
                 </span>
                 <span className="badge badge-amber mono">
-                  {displayedFluencyXp.toLocaleString()} XP
+                  {displayedFluencyXp.toLocaleString('en-US')} XP
                 </span>
               </div>
               <h2 className="card-title" style={{ marginTop: '2px' }}>

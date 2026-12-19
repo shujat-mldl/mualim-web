@@ -22,6 +22,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { IeltsTask1VisualCanvas } from '@/components/features/ielts/IeltsTask1VisualCanvas';
+import { PrintReportButton } from '@/components/ui/PrintReportButton';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -2373,6 +2374,10 @@ export function IeltsMockSimulatorClient({
                 <RotateCcw size={14} aria-hidden="true" />
                 <span>Retake Fresh Simulation</span>
               </button>
+              <PrintReportButton
+                label="Print / Save TRF PDF"
+                ariaLabel="Print or save IELTS Test Report Form as PDF"
+              />
               <Link href="/ielts" className="btn btn-primary btn-sm">
                 <span>Return to IELTS Studio →</span>
               </Link>

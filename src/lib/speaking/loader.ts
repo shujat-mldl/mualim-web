@@ -4,6 +4,7 @@ import {
   speakingFeedbackDimensionSchema,
   type PersistedCoachingCard,
 } from '@/lib/groq/schemas';
+import { getStartOfTodayPktIso } from '@/lib/progress/streak';
 import { getDevPreviewSessionStore } from '@/lib/speaking/api-auth';
 import { parseSpeakingQueryParams } from '@/lib/speaking/helpers';
 import {
@@ -192,9 +193,6 @@ export async function loadSpeakingStudioContext(searchParams: {
       throw new Error('Authentication required for Speaking Studio.');
     }
 
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-
     const [profileRes, sessionsRes] = await Promise.all([
       supabase
         .from('profiles')
@@ -207,7 +205,7 @@ export async function loadSpeakingStudioContext(searchParams: {
         .from('speaking_sessions')
         .select('active_speaking_sec')
         .eq('user_id', user.id)
-        .gte('started_at', startOfToday.toISOString()),
+        .gte('started_at', getStartOfTodayPktIso()),
     ]);
 
     const profile = profileRes.data;
