@@ -18517,7 +18517,75 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
+/* Wave 2: IELTS Hub 4-Pill Quick-Jump Anchor Bar */
+.ielts-quick-jump-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ielts-quick-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1.5px solid #A7F3D0;
+  background: #FFFFFF;
+  color: #04483C;
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(4, 72, 60, 0.1);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.ielts-quick-jump-pill:hover {
+  background: #ECFDF5;
+  border-color: #0F766E;
+  color: #064E3B;
+}
+
+.ielts-quick-jump-pill.is-due {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #92400E;
+  box-shadow: 0 2px 0 rgba(217, 119, 6, 0.18);
+}
+
+.ielts-quick-jump-pill.is-due:hover {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.ielts-module-card,
+#ielts-m8-recall-vault,
+#ielts-m8-full-mocks {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 960px) {
+  .ielts-quick-jump-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ielts-quick-jump-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
+  .ielts-quick-jump-bar,
   .partner-pair-lobby-card,
   .partner-mode-topic-bar,
   .partner-live-connected-actions {

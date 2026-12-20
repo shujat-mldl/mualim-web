@@ -192,13 +192,20 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const recallVault = readRepoFile(
       'src/components/features/ielts/IeltsRecallVaultClient.tsx'
     );
+    const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
     const css = readRepoFile('src/app/globals.css');
 
-    // (a) LearningPathClient: all 4 stages start collapsed, exposes .stage-accordion-trigger + aria-expanded + Expand All Stages, keeps <h2 and zero <h3
-    assert.match(learningPath, /Foundation:\s*initialStageFilter === 'Foundation'/);
-    assert.match(learningPath, /Developing:\s*initialStageFilter === 'Developing'/);
-    assert.match(learningPath, /Intermediate:\s*initialStageFilter === 'Intermediate'/);
-    assert.match(learningPath, /Advanced:\s*initialStageFilter === 'Advanced'/);
+    // (a) LearningPathClient: auto-expands active stage via defaultExpandedStage, surfaces Current Unit + conditional /placement rescue pill, keeps <h2 and zero <h3
+    assert.match(
+      learningPath,
+      /const defaultExpandedStage:\s*ProficiencyStage\s*=\s*initialStageFilter === 'All' \? currentStage : initialStageFilter;/
+    );
+    assert.match(learningPath, /Foundation:\s*defaultExpandedStage === 'Foundation'/);
+    assert.match(learningPath, /Developing:\s*defaultExpandedStage === 'Developing'/);
+    assert.match(learningPath, /Intermediate:\s*defaultExpandedStage === 'Intermediate'/);
+    assert.match(learningPath, /Advanced:\s*defaultExpandedStage === 'Advanced'/);
+    assert.match(learningPath, /Jump to Current Unit →/);
+    assert.match(learningPath, /!placementCompleted && !isStaff[\s\S]*?href="\/placement"/);
     assert.match(learningPath, /className="stage-accordion-trigger"/);
     assert.match(learningPath, /aria-expanded=\{isStageExpanded\}/);
     assert.match(learningPath, /Expand All Stages/);
@@ -206,18 +213,27 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(learningPath, /<h2\b/);
     assert.doesNotMatch(learningPath, /<h3\b/);
 
-    // (b) IeltsHubClient: all 8 modules m1..m8 start collapsed (false), exposes .ielts-module-accordion-trigger + aria-expanded + Expand All Modules
-    for (const modId of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']) {
-      assert.match(
-        ieltsHub,
-        new RegExp(`\\b${modId}:\\s*false\\b`),
-        `IeltsHubClient must initialize ${modId} collapsed (false)`
-      );
-    }
+    // (b) IeltsHubClient: smart default expansion (firstIncompleteSkillModuleId + due M8 Recall), 4-pill .ielts-quick-jump-bar, keeps Expand/Collapse All Modules
+    assert.match(ieltsHub, /firstIncompleteSkillModuleId/);
+    assert.match(ieltsHub, /m8:\s*m8Summary\.dueRecallCount > 0/);
+    assert.match(ieltsHub, /className="ielts-quick-jump-bar"/);
+    assert.match(ieltsHub, /M7 Lexis Dossiers/);
+    assert.match(ieltsHub, /M8 Spaced Recall/);
+    assert.match(ieltsHub, /M8 Full Mocks/);
     assert.match(ieltsHub, /ielts-module-accordion-trigger/);
     assert.match(ieltsHub, /aria-expanded=\{isExpanded\}/);
     assert.match(ieltsHub, /Expand All Modules/);
     assert.match(ieltsHub, /Collapse All Modules/);
+
+    // (b2) Progress Passport cross-links: Latest Speaking Radar -> /feedback/latest & conditional /placement rescue
+    assert.match(
+      progressPage,
+      /href="\/feedback\/latest"[\s\S]*?Latest Speaking Radar/
+    );
+    assert.match(
+      progressPage,
+      /!student\.placementCompleted[\s\S]*?href="\/placement"/
+    );
 
     // (c) IeltsRecallVaultClient: unified card wraps both sim-header & sim-papers, uses upsized tactile classes, zero tiny inline overrides
     assert.match(recallVault, /className="mualim-card ielts-vault-unified-card"/);

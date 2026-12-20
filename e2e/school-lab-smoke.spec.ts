@@ -982,15 +982,20 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByRole('button', { name: 'Intermediate · Current' })
     ).toBeVisible();
 
-    // All 4 Stage Command Cards start collapsed by default; Expand All Stages reveals all units cleanly
+    // Current active stage (Intermediate, nth 2) auto-expands on arrival while Foundation/Developing/Advanced start collapsed
     const stageTriggers = page.locator('.stage-accordion-trigger');
     await expect(stageTriggers).toHaveCount(4);
-    for (let i = 0; i < 4; i += 1) {
-      await expect(stageTriggers.nth(i)).toHaveAttribute(
-        'aria-expanded',
-        'false'
-      );
-    }
+    await expect(stageTriggers.nth(0)).toHaveAttribute('aria-expanded', 'false');
+    await expect(stageTriggers.nth(1)).toHaveAttribute('aria-expanded', 'false');
+    await expect(stageTriggers.nth(2)).toHaveAttribute('aria-expanded', 'true');
+    await expect(stageTriggers.nth(3)).toHaveAttribute('aria-expanded', 'false');
+
+    const jumpToCurrentUnit = page.getByRole('link', {
+      name: /Jump to Current Unit/i,
+    });
+    await expect(jumpToCurrentUnit).toBeVisible();
+    await expect(jumpToCurrentUnit).toHaveAttribute('href', '/units/u4');
+
     await page.getByRole('button', { name: 'Expand All Stages' }).click();
     await expect(
       page.getByRole('button', { name: 'Collapse All Stages' })

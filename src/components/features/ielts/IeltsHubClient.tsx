@@ -225,18 +225,33 @@ export function IeltsHubClient({
   const [trackViewScope, setTrackViewScope] = useState<'my_track' | 'all'>(
     initialTrackViewScope
   );
+  const firstIncompleteSkillModuleId: IeltsModuleId = useMemo(() => {
+    const skillModIds: IeltsModuleId[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+    for (const modId of skillModIds) {
+      const mod = catalog.modules.find((m) => m.id === modId);
+      const lessons = mod?.lessons ?? [];
+      const hasIncomplete = lessons.some(
+        (lesson) =>
+          normalizeIeltsCompletedStages(
+            progressByLessonId[lesson.id]?.completedStages ?? []
+          ).length < 5
+      );
+      if (hasIncomplete) return modId;
+    }
+    return 'm1';
+  }, [catalog.modules, progressByLessonId]);
   const [expandedModules, setExpandedModules] = useState<
     Record<IeltsModuleId, boolean>
-  >({
-    m1: false,
-    m2: false,
-    m3: false,
-    m4: false,
-    m5: false,
-    m6: false,
+  >(() => ({
+    m1: firstIncompleteSkillModuleId === 'm1',
+    m2: firstIncompleteSkillModuleId === 'm2',
+    m3: firstIncompleteSkillModuleId === 'm3',
+    m4: firstIncompleteSkillModuleId === 'm4',
+    m5: firstIncompleteSkillModuleId === 'm5',
+    m6: firstIncompleteSkillModuleId === 'm6',
     m7: false,
-    m8: false,
-  });
+    m8: m8Summary.dueRecallCount > 0,
+  }));
   const [activeDossierId, setActiveDossierId] = useState<string | null>(null);
   const [dossierTab, setDossierTab] = useState<
     'collocations' | 'debates' | 'speaking' | 'forge'
@@ -674,6 +689,19 @@ export function IeltsHubClient({
     }));
   };
 
+  const jumpToIeltsSection = (
+    modId: IeltsModuleId,
+    targetDomId?: string
+  ) => {
+    setExpandedModules((prev) => ({ ...prev, [modId]: true }));
+    window.requestAnimationFrame(() => {
+      const targetEl =
+        (targetDomId ? document.getElementById(targetDomId) : null) ??
+        document.getElementById(`ielts-mod-${modId}`);
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
   const allModulesExpanded =
     catalog.modules.length > 0 &&
     catalog.modules.every((mod) => expandedModules[mod.id]);
@@ -946,6 +974,45 @@ export function IeltsHubClient({
         ) : null}
       </section>
 
+      {/* 4-Pill Quick-Jump Anchor Bar */}
+      <nav
+        className="ielts-quick-jump-bar"
+        aria-label="Quick jump to IELTS studios"
+      >
+        <button
+          type="button"
+          className="ielts-quick-jump-pill"
+          onClick={() => jumpToIeltsSection(firstIncompleteSkillModuleId)}
+        >
+          <BookOpen size={15} aria-hidden="true" />
+          <span>Skill Modules (M1–M6)</span>
+        </button>
+        <button
+          type="button"
+          className="ielts-quick-jump-pill"
+          onClick={() => jumpToIeltsSection('m7', 'ielts-mod-m7')}
+        >
+          <Layers size={15} aria-hidden="true" />
+          <span>M7 Lexis Dossiers (12)</span>
+        </button>
+        <button
+          type="button"
+          className={`ielts-quick-jump-pill${m8Summary.dueRecallCount > 0 ? ' is-due' : ''}`}
+          onClick={() => jumpToIeltsSection('m8', 'ielts-m8-recall-vault')}
+        >
+          <Sparkles size={15} aria-hidden="true" />
+          <span>M8 Spaced Recall ({m8Summary.dueRecallCount} Due)</span>
+        </button>
+        <button
+          type="button"
+          className="ielts-quick-jump-pill"
+          onClick={() => jumpToIeltsSection('m8', 'ielts-m8-full-mocks')}
+        >
+          <Trophy size={15} aria-hidden="true" />
+          <span>M8 Full Mocks &amp; Retakes (6)</span>
+        </button>
+      </nav>
+
       {/* Module Accordion Utility Bar */}
       <div className="accordion-utility-bar">
         <div className="accordion-utility-copy">
@@ -1020,6 +1087,7 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
+                id={`ielts-mod-${mod.id}`}
                 className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'} ${modAddedCount > 0 ? 'has-filter-added' : ''} ${modDroppedCount > 0 ? 'has-filter-dropped' : ''}`}
               >
                 <header className="ielts-module-header">
@@ -1424,6 +1492,7 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
+                id={`ielts-mod-${mod.id}`}
                 className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
               >
                 <header className="ielts-module-header">
@@ -1586,6 +1655,7 @@ export function IeltsHubClient({
             return (
               <article
                 key={mod.id}
+                id={`ielts-mod-${mod.id}`}
                 className={`mualim-card ielts-module-card ${stageTheme.themeClass} ${isExpanded ? 'is-expanded' : 'is-collapsed'}`}
               >
                 {/* M8 Dark-Forest & Royal-Gold Championship Header Banner */}
@@ -1671,7 +1741,10 @@ export function IeltsHubClient({
                           Tier 1 · Daily Closed-Book Memory Retention Engine
                         </span>
                       </div>
-                      <div className="ielts-mock-card is-live-m8 ielts-m8-vault-hero">
+                      <div
+                        id="ielts-m8-recall-vault"
+                        className="ielts-mock-card is-live-m8 ielts-m8-vault-hero"
+                      >
                         <div className="ielts-m8-vault-hero-copy">
                           <div className="ielts-lesson-card-top">
                             <span className="ielts-m8-vault-kicker mono">
@@ -1722,7 +1795,7 @@ export function IeltsHubClient({
 
                   {/* Tier 2: 2-Column Championship Full 165m Mock Exams */}
                   {fullMockSlots.length > 0 ? (
-                    <div className="ielts-m8-tier-block">
+                    <div id="ielts-m8-full-mocks" className="ielts-m8-tier-block">
                       <div className="ielts-m8-tier-label">
                         <Trophy size={14} aria-hidden="true" />
                         <span>

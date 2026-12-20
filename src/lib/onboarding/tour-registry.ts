@@ -645,7 +645,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'world-stages',
         eyebrow: '4 Proficiency Stages',
         title: 'Filter Across 4 Jewel-Toned Stages',
-        body: 'All 4 stages start neatly collapsed — tap any Stage card, filter pill, or Expand All Stages to reveal units.',
+        body: 'Your active stage opens automatically — tap any Stage card, filter pill, or Expand All Stages anytime.',
         highlights: [
           'Collapsible Stage Command Cards: tap any color-coded Stage dropdown card or Expand All Stages to reveal units cleanly',
           'One-Click Filtering: focus on a single stage to auto-expand its units without losing your spot',
@@ -2051,7 +2051,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-hub-modules',
         eyebrow: 'M1–M8 Exam Roadmap',
         title: 'Explore All 8 Modules, M7 Synthesis Forge & 40-Item M8 Mocks',
-        body: 'Tap any collapsed M1–M8 Module card or Expand All Modules to launch lessons, M7 dossiers, or 40-item mocks.',
+        body: 'Use the Quick-Jump pills or tap any M1–M8 Module card to open lessons, M7 dossiers, or M8 recall and mocks.',
         highlights: [
           'Collapsible Module Command Cards: click any M1–M8 dropdown card or Expand All Modules to open lessons, dossiers, or capstone simulators on demand',
           'M7 Active Synthesis Forge & M8 Endurance Mocks: draft Band 7.5+ concession-refutation paragraphs and launch 40-item mocks or the Spaced Recall Vault',

@@ -60,21 +60,26 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     ).toBeVisible();
     await expect(page.getByText(/40 live 5-stage lessons/i)).toBeVisible();
 
-    // All 8 IELTS Module Command Cards (M1–M8) start collapsed by default
+    // Smart default expansion: M1 auto-expands on arrival while M2–M7 start collapsed
     const moduleTriggers = page.locator('.ielts-module-accordion-trigger');
     await expect(moduleTriggers).toHaveCount(8);
-    for (let i = 0; i < 8; i += 1) {
+    await expect(moduleTriggers.nth(0)).toHaveAttribute('aria-expanded', 'true');
+    for (let i = 1; i <= 6; i += 1) {
       await expect(moduleTriggers.nth(i)).toHaveAttribute(
         'aria-expanded',
         'false'
       );
     }
 
-    // Expand M8 Grand Capstone Arena and verify Tier 1 Spaced Vault hero stays horizontal (<= 190px)
+    // Use the 4-pill Quick-Jump bar to expand M8 Grand Capstone Arena and verify Tier 1 Spaced Vault hero stays horizontal (<= 190px)
+    const quickJumpBar = page.locator('.ielts-quick-jump-bar');
+    await expect(quickJumpBar).toBeVisible();
+    await quickJumpBar
+      .getByRole('button', { name: /M8 Spaced Recall/i })
+      .click();
     const m8Trigger = page.locator(
       '.ielts-module-theme-m8-capstone .ielts-module-accordion-trigger'
     );
-    await m8Trigger.click();
     await expect(m8Trigger).toHaveAttribute('aria-expanded', 'true');
 
     // Desktop 1440x900 geometry check: M8 Tier 1 Spaced Vault hero must stay horizontal (<= 190px)
@@ -96,11 +101,13 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await trackSelect.selectOption('academic');
     await expect(trackSelect).toHaveValue('academic');
 
-    // Expand M7 Global Lexis Treasury and open Theme 1 interactive Dossier Reader Modal
+    // Use the Quick-Jump bar to expand M7 Global Lexis Treasury and open Theme 1 interactive Dossier Reader Modal
+    await quickJumpBar
+      .getByRole('button', { name: /M7 Lexis Dossiers/i })
+      .click();
     const m7Trigger = page.locator(
       '.ielts-module-theme-m7 .ielts-module-accordion-trigger'
     );
-    await m7Trigger.click();
     await expect(m7Trigger).toHaveAttribute('aria-expanded', 'true');
 
     const openDossierBtns = page.getByRole('button', {

@@ -340,6 +340,14 @@ export default async function ProgressPage({
               <Compass size={14} aria-hidden="true" />
               <span>{"← Today's Studio"}</span>
             </Link>
+            {!student.placementCompleted &&
+            student.role !== 'teacher' &&
+            student.role !== 'coordinator' ? (
+              <Link href="/placement" className="btn btn-outline-white btn-sm">
+                <Sparkles size={14} aria-hidden="true" />
+                <span>3-Min Placement Check (+30 XP)</span>
+              </Link>
+            ) : null}
             <Link href="/speaking-studio" className="btn btn-white btn-sm">
               <Mic size={14} aria-hidden="true" />
               <span>AI Speaking Studio</span>
@@ -520,6 +528,10 @@ export default async function ProgressPage({
             <span className="badge badge-emerald mono">
               Avg {avgCompetencyPct}%
             </span>
+            <Link href="/feedback/latest" className="btn btn-secondary btn-sm">
+              <Mic size={14} aria-hidden="true" />
+              <span>Latest Speaking Radar &amp; Retries →</span>
+            </Link>
           </div>
         </div>
 

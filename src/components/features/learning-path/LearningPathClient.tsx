@@ -111,6 +111,8 @@ interface LearningPathClientProps {
   activeUnitId: string;
   initialStageFilter: StageFilter;
   initialViewMode?: ViewMode;
+  placementCompleted?: boolean;
+  isStaff?: boolean;
 }
 
 export function LearningPathClient({
@@ -121,18 +123,22 @@ export function LearningPathClient({
   activeUnitId,
   initialStageFilter,
   initialViewMode = 'roadmap',
+  placementCompleted = true,
+  isStaff = false,
 }: LearningPathClientProps) {
   const router = useRouter();
   const [stageFilter, setStageFilter] =
     useState<StageFilter>(initialStageFilter);
   const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
+  const defaultExpandedStage: ProficiencyStage =
+    initialStageFilter === 'All' ? currentStage : initialStageFilter;
   const [expandedStages, setExpandedStages] = useState<
     Record<ProficiencyStage, boolean>
   >(() => ({
-    Foundation: initialStageFilter === 'Foundation',
-    Developing: initialStageFilter === 'Developing',
-    Intermediate: initialStageFilter === 'Intermediate',
-    Advanced: initialStageFilter === 'Advanced',
+    Foundation: defaultExpandedStage === 'Foundation',
+    Developing: defaultExpandedStage === 'Developing',
+    Intermediate: defaultExpandedStage === 'Intermediate',
+    Advanced: defaultExpandedStage === 'Advanced',
   }));
 
   // Sync stage filter & display mode on Browser Back/Forward navigation
@@ -254,10 +260,10 @@ export function LearningPathClient({
       setExpandedStages((prev) => ({ ...prev, [nextStage]: true }));
     } else {
       setExpandedStages({
-        Foundation: false,
-        Developing: false,
-        Intermediate: false,
-        Advanced: false,
+        Foundation: currentStage === 'Foundation',
+        Developing: currentStage === 'Developing',
+        Intermediate: currentStage === 'Intermediate',
+        Advanced: currentStage === 'Advanced',
       });
     }
     syncPathUrl(nextStage, viewMode);
@@ -299,6 +305,11 @@ export function LearningPathClient({
   const overallTone = getProgressTone(overallPct);
   const heroRingOffset =
     heroRingCirc - (overallTone.ringEffectivePct / 100) * heroRingCirc;
+  const activeUnitMeta =
+    units.find((u) => u.id === activeUnitId) ?? units[0];
+  const currentUnitHref = `/units/${encodeURIComponent(
+    activeUnitMeta?.id ?? activeUnitId
+  )}`;
 
   return (
     <div className="world-map-shell">
@@ -434,20 +445,45 @@ export function LearningPathClient({
           </div>
         </div>
 
-        {/* Next Milestone IELTS Progression Strip */}
+        {/* Current Focus, Placement Rescue & IELTS Bridge Strip */}
         <div className="world-map-ielts-bridge-strip">
           <div className="world-map-ielts-bridge-copy">
             <Sparkles size={15} aria-hidden="true" />
             <span>
-              <strong>Next Milestone After Unit 24:</strong> Full IELTS Academic
-              &amp; General Training Prep (40 Lessons · AI Examiners · 165m
-              Mocks)
+              {activeUnitMeta ? (
+                <>
+                  <strong>Current Focus:</strong> Unit{' '}
+                  {activeUnitMeta.orderIndex} · {activeUnitMeta.title} (
+                  {currentStage} Stage)
+                </>
+              ) : (
+                <>
+                  <strong>Current Focus:</strong> {currentStage} Stage
+                </>
+              )}
             </span>
           </div>
-          <Link href="/ielts" className="world-ielts-hero-pill">
-            <GraduationCap size={14} aria-hidden="true" />
-            <span>Explore IELTS Studio (Band 7.5+) →</span>
-          </Link>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <Link href={currentUnitHref} className="world-ielts-hero-pill">
+              <span>Jump to Current Unit →</span>
+            </Link>
+            {!placementCompleted && !isStaff ? (
+              <Link href="/placement" className="world-ielts-hero-pill">
+                <span>3-Min Placement Check</span>
+              </Link>
+            ) : null}
+            <Link href="/ielts" className="world-ielts-hero-pill">
+              <GraduationCap size={14} aria-hidden="true" />
+              <span>IELTS Band 7.5+ →</span>
+            </Link>
+          </div>
         </div>
 
         {/* Stage Filter Pill Bar synced with ?stage= */}
@@ -483,7 +519,7 @@ export function LearningPathClient({
               </strong>
               <span className="accordion-utility-line-secondary">
                 {stageFilter === 'All'
-                  ? 'Click any stage card below — or tap Expand All Stages — to open its units and start practicing.'
+                  ? 'Your active stage opens automatically below — click any stage card or tap Expand All Stages anytime.'
                   : 'Click the stage card below to collapse or explore its 6 guided units.'}
               </span>
             </div>

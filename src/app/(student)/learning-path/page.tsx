@@ -62,6 +62,10 @@ export default async function LearningPathPage({
       activeUnitId={activeUnit?.id ?? 'u1'}
       initialStageFilter={parseStageParam(params.stage)}
       initialViewMode={parseViewParam(params.view)}
+      placementCompleted={Boolean(student.placementCompleted)}
+      isStaff={
+        student.role === 'teacher' || student.role === 'coordinator'
+      }
     />
   );
 }
