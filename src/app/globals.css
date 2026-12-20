@@ -18920,6 +18920,302 @@ select.form-select:not(.game-unit-select) {
   padding: 5px 8px;
 }
 
+/* Learning Path High-Signal Declutter & Compact Cards (P1–P6) */
+.world-map-hero {
+  padding: 14px 18px;
+  gap: 10px;
+}
+
+.world-map-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.world-map-focus-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: #ECFDF5;
+}
+
+.world-map-focus-label {
+  color: #ECFDF5;
+}
+
+.world-map-command-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.world-map-overall-box {
+  padding: 7px 12px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 188px;
+}
+
+.world-map-filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.accordion-expand-all-btn.is-inline-hero {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.accordion-expand-all-btn.is-inline-hero:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.world-stage-banner {
+  padding: 11px 16px;
+  min-height: 0;
+}
+
+.stage-accordion-trigger {
+  padding: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+.stage-command-title {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.stage-command-subtitle {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.stage-checkpoint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.roadmap-node.quest-unit-node {
+  padding: 14px 16px;
+  gap: 10px;
+  border-radius: 16px;
+  position: relative;
+}
+
+.quest-node-title {
+  font-size: 18.5px;
+  font-weight: 800;
+  color: #09111E;
+  margin: 4px 0 0;
+  line-height: 1.24;
+}
+
+.quest-node-summary {
+  font-size: 14px;
+  color: #334155;
+  margin: 0;
+  line-height: 1.44;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.quest-segmented-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quest-segmented-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.quest-segmented-count {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.quest-lesson-segments {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+}
+
+.quest-lesson-segment {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quest-lesson-segment-bar {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  border: 1px solid #CBD5E1;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.quest-lesson-segment.is-completed .quest-lesson-segment-bar {
+  background: #15803D;
+  border-color: #166534;
+}
+
+.quest-lesson-segment.is-active .quest-lesson-segment-bar {
+  background: #D97706;
+  border-color: #B45309;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+}
+
+.quest-lesson-segment:hover .quest-lesson-segment-bar {
+  transform: scaleY(1.28);
+  border-color: #0F766E;
+  background: #0F766E;
+}
+
+.quest-lesson-segment.is-completed:hover .quest-lesson-segment-bar {
+  background: #166534;
+  border-color: #14532D;
+}
+
+.quest-pin-today-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.roadmap-node.quest-unit-node:hover .quest-pin-today-btn,
+.roadmap-node.quest-unit-node:focus-within .quest-pin-today-btn,
+.quest-pin-today-btn.is-pinned {
+  opacity: 1;
+}
+
+.quest-pin-today-btn:hover,
+.quest-pin-today-btn.is-pinned {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+}
+
+@media (pointer: coarse) {
+  .quest-pin-today-btn {
+    min-width: 44px;
+    min-height: 44px;
+    opacity: 1;
+  }
+
+  .quest-lesson-segment {
+    min-height: 36px;
+  }
+}
+
+.quest-node-actions {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.quest-primary-cta {
+  width: 100%;
+  justify-content: center;
+}
+
+.structured-stage-ribbon {
+  padding: 11px 16px;
+}
+
+.structured-stage-ribbon .stage-accordion-heading {
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+}
+
+.structured-stage-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.structured-unit-card,
+.mualim-card.structured-unit-card {
+  padding: 14px 16px;
+}
+
+.structured-unit-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--teal-700);
+}
+
+@media (max-width: 900px) {
+  .world-map-hero-main {
+    grid-template-columns: 1fr;
+  }
+
+  .world-map-command-right {
+    justify-content: flex-start;
+  }
+}
+
 @media print {
   .today-unit-context-bar,
   .ielts-quick-jump-bar,

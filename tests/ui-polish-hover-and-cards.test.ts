@@ -83,7 +83,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     );
     assert.match(
       css,
-      /\.world-map-hero-main\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(275px,\s*320px\);/
+      /\.world-map-hero-main\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+auto;/
     );
   });
 
@@ -205,12 +205,12 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(learningPath, /Developing:\s*defaultExpandedStage === 'Developing'/);
     assert.match(learningPath, /Intermediate:\s*defaultExpandedStage === 'Intermediate'/);
     assert.match(learningPath, /Advanced:\s*defaultExpandedStage === 'Advanced'/);
-    assert.match(learningPath, /Jump to Current Unit →/);
+    assert.match(learningPath, /Continue Unit \{activeUnitMeta/);
     assert.match(learningPath, /!placementCompleted && !isStaff[\s\S]*?href="\/placement"/);
     assert.match(learningPath, /className="stage-accordion-trigger"/);
     assert.match(learningPath, /aria-expanded=\{isStageExpanded\}/);
-    assert.match(learningPath, /Expand All Stages/);
-    assert.match(learningPath, /Collapse All Stages/);
+    assert.match(learningPath, /'Expand All'/);
+    assert.match(learningPath, /'Collapse All'/);
     assert.match(learningPath, /<h2\b/);
     assert.doesNotMatch(learningPath, /<h3\b/);
 
@@ -334,26 +334,39 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       /\.topbar-dropdown-trigger\.active:hover\s*\{[^}]*color:\s*#FFFFFF;/
     );
 
-    // SS3: Stage-scoped resolveStageActiveUnit + sibling Stage Command Card button + clean Checkpoint 1 & 2 banners
+    // SS3: Stage-scoped resolveStageActiveUnit + active-collapsed Stage Command Card button + inline Checkpoint 1 & 2 chips
     assert.match(learningPath, /export function resolveStageActiveUnit\(/);
     assert.match(learningPath, /className="stage-banner-quick-action"/);
     assert.match(learningPath, /stage-go-active-btn/);
-    assert.match(learningPath, /Go to Active Unit →/);
+    assert.match(learningPath, /Continue U\{stageActiveUnit\.orderIndex\} →/);
+    assert.match(learningPath, /group\.stage === currentStage &&\s*!isStageExpanded/);
+    assert.match(learningPath, /stage-checkpoint-chip/);
+    assert.doesNotMatch(learningPath, /checkpoint-banner/);
     assert.match(learningPath, /href=\{`\/units\/\$\{stageActiveUnit\.id\}`\}/);
-    assert.doesNotMatch(
-      learningPath,
-      /<button[^>]*stage-accordion-trigger[\s\S]*?stage-go-active-btn[\s\S]*?<\/button>/,
-      'stage-go-active-btn must NOT be nested inside <button className="stage-accordion-trigger">'
+    const stageTriggerBlocks =
+      learningPath.match(
+        /<button[^>]*stage-accordion-trigger[\s\S]*?<\/button>/g
+      ) ?? [];
+    assert.ok(
+      stageTriggerBlocks.length >= 1,
+      'Expected stage-accordion-trigger button block'
     );
+    for (const block of stageTriggerBlocks) {
+      assert.doesNotMatch(
+        block,
+        /stage-go-active-btn/,
+        'stage-go-active-btn must NOT be nested inside <button className="stage-accordion-trigger">'
+      );
+    }
     assert.doesNotMatch(
       learningPath,
       /href=\{`\/units\/\$\{activeUnitId\}`\}/,
-      'Checkpoint banners must not hardcode global activeUnitId'
+      'Stage quick CTA must not hardcode global activeUnitId'
     );
     assert.doesNotMatch(
       learningPath,
-      /'Go to Active Unit'(?!\s*→)/,
-      'Checkpoint banners must not render redundant bare Go to Active Unit buttons'
+      /Go to Active Unit/,
+      'Stage banners must not render redundant Go to Active Unit buttons on inactive stages'
     );
 
     // SS4: ProgressUnitList dropdown, stage top accents & live lesson/vocab telemetry
@@ -490,16 +503,12 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     );
     assert.doesNotMatch(todayStudio, /today-vocab-card|today-vocab-footer/);
 
-    // SS2 & SS3: Stage Command Cards keep Go to Active Unit →, checkpoint banners only link to View Trophy Passport when passed
+    // SS2 & SS3: Active-collapsed stage quick CTA + inline Checkpoint 1 & 2 chips (zero standalone checkpoint banners)
     assert.match(learningPath, /stage-go-active-btn/);
-    assert.match(learningPath, /Go to Active Unit →/);
-    const checkpointBlocks = learningPath.match(
-      /className=\{`checkpoint-banner[\s\S]*?View Trophy Passport[\s\S]*?<\/div>/g
-    );
-    assert.ok(checkpointBlocks && checkpointBlocks.length === 2);
-    for (const block of checkpointBlocks) {
-      assert.doesNotMatch(block, /Go to Active Unit/);
-    }
+    assert.match(learningPath, /Continue U\{stageActiveUnit\.orderIndex\} →/);
+    assert.match(learningPath, /group\.stage === currentStage &&\s*!isStageExpanded/);
+    assert.match(learningPath, /stage-checkpoint-chip/);
+    assert.doesNotMatch(learningPath, /checkpoint-banner/);
 
     // SS4: Pixel-aligned Today welcome bar + 40px / 12px radius stat pill & unit selector
     assert.match(
@@ -596,15 +605,19 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
     const css = readRepoFile('src/app/globals.css');
 
-    // SS1 & SS2: LearningPathClient labels, URL param preservation, and 2-line utility copy
-    assert.match(learningPath, /Learning Path Map/);
-    assert.match(learningPath, /Units &amp; Lessons List|Units & Lessons List/);
+    // P1, P3 & P6: Compact Map | Syllabus toggle, URL reset, 7-segment clickable bars, subtle Pin to Today & collapsible Syllabus
+    assert.match(learningPath, /<span>Map<\/span>/);
+    assert.match(learningPath, /<span>Syllabus<\/span>/);
     assert.doesNotMatch(learningPath, /Quest World Map/);
     assert.doesNotMatch(learningPath, /Structured Index/);
     assert.match(learningPath, /params\.set\('view', 'structured'\)/);
-    assert.match(learningPath, /className="accordion-utility-copy is-two-line"/);
-    assert.match(learningPath, /4 progressive stages/);
-    assert.match(learningPath, /6 guided units/);
+    assert.match(learningPath, /params\.delete\('view'\)/);
+    assert.match(learningPath, /quest-lesson-segment/);
+    assert.match(learningPath, /quest-pin-today-btn/);
+    assert.match(learningPath, /expandedStructuredUnits/);
+    assert.doesNotMatch(learningPath, /accordion-utility-bar/);
+    assert.doesNotMatch(learningPath, /Open Quest/);
+    assert.doesNotMatch(learningPath, /ielts-pathway-launch-card/);
 
     // SS3: TodayStudioClient stage badge bound & linked to selectedSnapshot.unit.stage
     const eyebrowMatch = todayStudio.match(
@@ -620,10 +633,11 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.doesNotMatch(eyebrowMatch[0], /\{student\.currentStage\} Stage/);
 
     // Tour registry synchronization
-    assert.match(tourRegistry, /Learning Path Map/);
-    assert.match(tourRegistry, /Units & Lessons List/);
+    assert.match(tourRegistry, /Switch Between Map & Collapsible Syllabus/);
+    assert.match(tourRegistry, /7-Segment Clickable Lesson Bar/);
     assert.doesNotMatch(tourRegistry, /Quest World Map/);
     assert.doesNotMatch(tourRegistry, /Structured Index/);
+    assert.doesNotMatch(tourRegistry, /Units & Lessons List/);
 
     // Scoped CSS & balanced braces
     assert.match(css, /\.accordion-utility-copy\.is-two-line\s*\{/);
@@ -646,8 +660,8 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
     const css = readRepoFile('src/app/globals.css');
 
-    // SS1: LearningPathClient Explore All Units toggle label
-    assert.match(learningPath, /Explore All Units/);
+    // SS1: LearningPathClient compact Explore toggle label
+    assert.match(learningPath, /'Explore'/);
     assert.doesNotMatch(learningPath, /Show \$\{group\.units\.length\} Units/);
 
     // SS2: IeltsHubClient hero badge cleanup (while keeping advisory banner intact)

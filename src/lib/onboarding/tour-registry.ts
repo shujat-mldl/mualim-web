@@ -604,59 +604,59 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'learning-path': {
     routeKey: 'learning-path',
-    tourTitle: 'Learning Path Map Guide',
+    tourTitle: 'Learning Path Guide',
     tourBadge: 'Learning Path',
     steps: [
       {
         id: 'world-stages',
         eyebrow: '4 Proficiency Stages',
         title: 'Filter Across 4 Jewel-Toned Stages',
-        body: 'Your active stage opens automatically — tap any Stage card, filter pill, or Expand All Stages anytime.',
+        body: 'Your active stage opens automatically — tap any Stage card, filter pill, or Expand All anytime.',
         highlights: [
-          'Collapsible Stage Command Cards: tap any color-coded Stage dropdown card or Expand All Stages to reveal units cleanly',
+          'Collapsible Stage Command Cards: tap any color-coded Stage card or Expand All in the hero bar to reveal units cleanly',
           'One-Click Filtering: focus on a single stage to auto-expand its units without losing your spot',
-          'Royal Gold Current Badge: highlights your recommended active stage and live Stage Mastery Ring at a glance',
+          'Royal Gold Current Badge & Inline Milestones: highlights your active stage, Mastery Ring, and Checkpoint goals at a glance',
         ],
         urduBody:
           'کسی بھی مرحلے کے کارڈ یا اوپر فلٹر پر کلک کر کے اپنے لیول کے تمام یونٹس فوراً کھولیں۔',
         tryItHint:
-          'Tap any Stage dropdown card, Expand All Stages, or a stage filter pill above to reveal its units.',
+          'Tap any Stage card, Expand All, or a stage filter pill above to reveal its units.',
         targetSelector: '[data-tour="world-stage-filters"]',
         fallbackSelector: '.world-map-stage-filters',
       },
       {
         id: 'world-quest',
         eyebrow: 'Direct Lesson Access',
-        title: 'Track Unit Lesson Orbs & Jump Right In',
-        body: 'Each card shows live lesson orbs and a mastery ring — jump straight in or tap Focus Today to pin it.',
+        title: 'Track Segmented Lesson Progress & Jump Right In',
+        body: 'Tap any segment on the 7-segment lesson bar to open a lesson, or use Start/Continue Unit and Pin to Today.',
         highlights: [
-          'Unit Lesson Orbs: see completed, active, and upcoming lessons inside each unit at a glance',
+          '7-Segment Clickable Lesson Bar: tap any segment to jump directly into that lesson and see completed, active, or upcoming bars',
           '4-Band Mastery Ring: shifts smoothly from Red -> Orange -> Light Green -> Dark Green',
-          'Play Unit Quest or Focus Today: enter the Unit Classroom directly or pin the unit onto Today’s Studio',
+          'Start / Continue Unit & Pin to Today: open the Unit Classroom directly or pin the unit to Today’s Studio with the compass icon',
         ],
         urduBody:
-          'ہر یونٹ کارڈ پر اسباق کے نشانات اور مہارت کا دائرہ دیکھیں، پھر فوراً یونٹ کھولیں یا Focus Today دبائیں۔',
+          'ہر یونٹ کارڈ پر 7 اسباق کی بار اور مہارت کا دائرہ دیکھیں، کسی بھی سبق پر کلک کریں یا یونٹ کو Today پر پن کریں۔',
         tryItHint:
-          'Click Continue Unit or Focus Today on any unit card to set your study target.',
+          'Tap any bar segment to open a lesson directly, or click Start/Continue Unit or Pin to Today.',
         targetSelector: '[data-tour="world-active-quest"]',
         fallbackSelector: '.roadmap-node.quest-unit-node',
       },
       {
         id: 'world-view',
-        eyebrow: 'Visual or Syllabus Layout',
-        title: 'Switch Between Learning Path Map & Units & Lessons List',
-        body: 'Flip between the visual Learning Path Map and the full Units & Lessons List anytime without losing your filter.',
+        eyebrow: 'Map or Syllabus Layout',
+        title: 'Switch Between Map & Collapsible Syllabus',
+        body: 'Flip between the visual Map and the collapsible Syllabus with per-unit lesson drawers without losing your filter.',
         highlights: [
-          'Learning Path Map: collapsible stage cards with unit mastery rings and checkpoints',
-          'Units & Lessons List: scan every unit objective and lesson spine across all 4 stages in one click',
-          'Browser History Sync: Back/Forward remembers your selected view cleanly',
+          'Map: compact collapsible stage cards with unit mastery rings, inline checkpoints, and 7-segment lesson bars',
+          'Syllabus: collapsible stages and per-unit lesson drawers so you can scan objectives and lessons on demand',
+          'Browser History Sync: switching back to Map cleans the URL while Back/Forward remembers your selected view',
         ],
         urduBody:
-          'مکمل اسباق کی فہرست دیکھنے کے لیے یہاں سے Learning Path Map یا Units & Lessons List پر سوئچ کریں۔',
+          'مکمل اسباق اور اہداف دیکھنے کے لیے یہاں سے Map یا Syllabus پر سوئچ کریں۔',
         tryItHint:
-          'Try toggling between Learning Path Map and Units & Lessons List right now.',
+          'Try toggling between Map and Syllabus right now to expand any unit’s lesson drawer.',
         targetSelector: '[data-tour="world-view-toggle"]',
-        fallbackSelector: '.world-map-hero-top',
+        fallbackSelector: '.world-map-hero',
       },
     ],
   },

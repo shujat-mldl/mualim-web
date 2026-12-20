@@ -96,9 +96,10 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     assert.doesNotMatch(stageBar, /<Modal\b/);
     assert.doesNotMatch(learningPath, /lockedUnitTitle/);
     assert.doesNotMatch(learningPath, /<Modal\b/);
-    assert.match(learningPath, /Play Unit Quest →/);
-    assert.match(learningPath, /Stage Checkpoint 1 Trophy/);
-    assert.match(learningPath, /Stage Checkpoint 2 Trophy/);
+    assert.match(learningPath, /Start Unit →/);
+    assert.match(learningPath, /Checkpoint 1 Goal/);
+    assert.match(learningPath, /Checkpoint 2 Goal/);
+    assert.doesNotMatch(learningPath, /className=\{`checkpoint-banner/);
     assert.doesNotMatch(unitOverview, /\bLock\b/);
     assert.doesNotMatch(progressList, /lockedTitle/);
     assert.doesNotMatch(progressList, /<Modal\b/);

@@ -179,19 +179,15 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
     const globalsCss = readRepoFile('src/app/globals.css');
 
     assert.match(sidebar, /href:\s*'\/ielts'/);
-    assert.match(learningPath, /href="\/ielts"/);
-    assert.match(learningPath, /world-map-ielts-bridge-strip/);
-    assert.match(learningPath, /ielts-pathway-launch-card/);
-    assert.match(learningPath, /ielts-finale-feature-grid/);
+    assert.doesNotMatch(
+      learningPath,
+      /ielts-pathway-launch-card|ielts-finale-feature-grid/
+    );
+    assert.doesNotMatch(learningPath, /IELTS Band 7\.5\+ →/);
     assert.doesNotMatch(
       learningPath,
       /<h3\b/,
       'LearningPathClient must not use <h3> tags (semantic heading hierarchy lock)'
-    );
-    assert.doesNotMatch(
-      learningPath,
-      /className="[^"]*roadmap-node[^"]*ielts-pathway-launch-card|className="[^"]*ielts-pathway-launch-card[^"]*roadmap-node/,
-      'LearningPathClient must NOT attach .roadmap-node to the IELTS launch card'
     );
 
     assert.match(loginPage, /login-feature-tile-ielts/);

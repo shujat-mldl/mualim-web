@@ -1014,20 +1014,30 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(stageTriggers.nth(2)).toHaveAttribute('aria-expanded', 'true');
     await expect(stageTriggers.nth(3)).toHaveAttribute('aria-expanded', 'false');
 
-    const jumpToCurrentUnit = page.getByRole('link', {
-      name: /Jump to Current Unit/i,
+    const continueCurrentUnit = page.getByRole('link', {
+      name: /Continue Unit 13/i,
     });
-    await expect(jumpToCurrentUnit).toBeVisible();
-    await expect(jumpToCurrentUnit).toHaveAttribute('href', '/units/u4');
+    await expect(continueCurrentUnit).toBeVisible();
+    await expect(continueCurrentUnit).toHaveAttribute('href', '/units/u4');
 
-    await page.getByRole('button', { name: 'Expand All Stages' }).click();
+    // P1–P5 declutter assertions on /learning-path
+    await expect(page.locator('.ielts-pathway-launch-card')).toHaveCount(0);
+    await expect(page.locator('.accordion-utility-bar')).toHaveCount(0);
+    await expect(page.locator('.checkpoint-banner')).toHaveCount(0);
+    await expect(page.locator('.stage-checkpoint-chip')).toHaveCount(2);
+    await expect(page.locator('.stage-go-active-btn')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Expand All' }).click();
     await expect(
-      page.getByRole('button', { name: 'Collapse All Stages' })
+      page.getByRole('button', { name: 'Collapse All' })
     ).toBeVisible();
 
-    const activeNode = page.locator('.roadmap-node.active');
+    const activeNode = page.locator(
+      '#stage-units-Intermediate .roadmap-node.active'
+    );
     await expect(activeNode).toHaveCount(1);
-    await expect(activeNode).toContainText('Intermediate');
+    await expect(activeNode.locator('.quest-lesson-segment')).toHaveCount(7);
+    await expect(page.getByText('Open Quest')).toHaveCount(0);
     await expect(
       activeNode.getByRole('link', { name: 'Continue Unit →' })
     ).toHaveAttribute('href', '/units/u4');
@@ -1043,8 +1053,15 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     const lockedNodes = page.locator('.roadmap-node.locked');
     await expect(lockedNodes).toHaveCount(0);
     await expect(
-      page.locator('.roadmap-node:not(.locked)', { hasText: 'Advanced' }).first()
+      page.locator('#stage-units-Advanced .roadmap-node:not(.locked)').first()
     ).toBeVisible();
+
+    // P6: Syllabus (?view=structured) defaults to 1 expanded unit drawer & switching back to Map cleans ?view=structured
+    await page.getByRole('button', { name: /^Syllabus$/i }).click();
+    await expect(page).toHaveURL(/view=structured/);
+    await expect(page.locator('.structured-unit-grid')).toHaveCount(1);
+    await page.getByRole('button', { name: /^Map$/i }).click();
+    await expect(page).not.toHaveURL(/view=structured/);
 
     // 5. Returning to /dashboard hides the placement invite banner (persisted dev_preview state) & Guided Lesson Spine sits directly < 390px
     await page.goto('/dashboard');
