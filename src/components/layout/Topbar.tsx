@@ -111,7 +111,7 @@ const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = [
     href: '/speaking-studio?mode=partner',
     isActive: (pathname, isPartnerMode) =>
       pathname.startsWith('/speaking-studio') && isPartnerMode,
-    description: 'Shared PC or Online Pair Key Co-Op',
+    description: 'Online Pair Key Co-Op · 4 Rounds',
     icon: Users,
   },
   {

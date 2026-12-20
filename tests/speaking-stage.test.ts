@@ -93,7 +93,7 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.match(rail, /Practice Cue/);
   });
 
-  it('PartnerTurnStage wires shared-PC 2-up baton rehearsal with transcribe API, autoComplete="off", sign-out cleanup, and recording-only blue', () => {
+  it('PartnerTurnStage wires online-only Pair Key Co-Op with transcribe API, autoComplete="off", sign-out cleanup, decluttered cards, and recording-only blue', () => {
     const partner = readRepoFile(
       'src/components/features/speaking/PartnerTurnStage.tsx'
     );
@@ -102,10 +102,16 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.match(partner, /autoComplete="off"/);
     assert.match(partner, /subscribeLabSignOut/);
     assert.match(partner, /SpeakUpCoachAvatar/);
-    assert.match(partner, /Pass Mic to Partner/);
-    assert.match(partner, /Continue with 1-on-1 AI Coach/);
-    assert.match(partner, /<InlineListenRepeatRow\b/);
-    assert.match(partner, /Practice Starter/);
+    assert.match(partner, /Generate Pair Key/);
+    assert.match(partner, /Pair &amp; Join/);
+    assert.match(partner, /Quiet-Lab Typed Turn/);
+    // Retired Shared-PC, redundant footer button, and Starter Idea clutter must remain gone
+    assert.doesNotMatch(partner, /Shared PC \(1 Device\)/);
+    assert.doesNotMatch(partner, /Continue with 1-on-1 AI Coach/);
+    assert.doesNotMatch(partner, /Starter Idea/);
+    assert.doesNotMatch(partner, /Hear Starter Example/);
+    assert.doesNotMatch(partner, /Practice Starter/);
+    assert.doesNotMatch(partner, /Pass Mic to Partner/);
     // Cobalt/active-recording blue must appear only inside active recording branches
     assert.match(partner, /isRecording\s*\?[\s\S]{0,300}--cobalt-600/);
     assert.match(
@@ -479,7 +485,6 @@ describe('2-Up Classmate Partner Strengthening & Cross-Account Temporary Pair Ke
       'src/lib/speaking/partner-evaluator.ts',
       'src/lib/speaking/partner-room-store.ts',
       'src/app/api/speaking/partner-room/route.ts',
-      'src/app/api/speaking/partner-complete/route.ts',
       'src/components/features/speaking/PartnerTurnStage.tsx',
       'src/components/features/speaking/SpeakingStudioClient.tsx',
       'src/lib/onboarding/tour-registry.ts',

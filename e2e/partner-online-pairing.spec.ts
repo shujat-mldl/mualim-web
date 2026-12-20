@@ -44,13 +44,13 @@ test.describe('SpeakUp by Mualim — Cross-Account Temporary Pair Key Online Co-
         dismissTourIfVisible(guestPage),
       ]);
 
-      // Both classmates switch to Connect Online (Pair Key)
-      await hostPage
-        .getByRole('button', { name: /Connect Online \(Pair Key\)/i })
-        .click();
-      await guestPage
-        .getByRole('button', { name: /Connect Online \(Pair Key\)/i })
-        .click();
+      // Online-only Pair Key lobby opens directly with no Shared-PC toggle or redundant AI Coach footer button
+      await expect(
+        hostPage.getByRole('button', { name: /Shared PC/i })
+      ).toHaveCount(0);
+      await expect(
+        hostPage.getByRole('button', { name: /Continue with 1-on-1 AI Coach/i })
+      ).toHaveCount(0);
 
       // Host enters name 'Hamza' and generates a 6-character temporary Pair Key
       await hostPage.getByLabel('Your display name as Host').fill('Hamza');
@@ -89,7 +89,11 @@ test.describe('SpeakUp by Mualim — Cross-Account Temporary Pair Key Online Co-
         'Bilal'
       );
 
-      // Verify Round 1 gating: Host owns Seat A; Guest sees Waiting indicator
+      // Verify Round 1 gating: Host owns Seat A; Guest sees Waiting indicator; Starter Idea clutter is removed
+      await expect(hostPage.getByText('Starter Idea')).toHaveCount(0);
+      await expect(
+        hostPage.getByRole('button', { name: /Practice Starter/i })
+      ).toHaveCount(0);
       await expect(
         guestPage.locator('.partner-online-waiting-turn')
       ).toContainText(/Waiting for Hamza to submit Round 1/i);

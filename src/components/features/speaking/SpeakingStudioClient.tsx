@@ -883,16 +883,6 @@ export function SpeakingStudioClient({
     setMicCheckOpen(true);
   }, [cleanupHardware]);
 
-  const handleNavigateToAiCoach = useCallback(() => {
-    if (recorderRef.current?.isRecording()) {
-      cleanupHardware();
-      setStudioState('idle');
-    }
-    stopSpeechPlayback();
-    stopStudentAudioPlayback();
-    router.push('/speaking-studio');
-  }, [cleanupHardware, router, stopStudentAudioPlayback]);
-
   const handleMicModeChange = useCallback(
     (nextMode: MicModeDb) => {
       if (nextMode === micMode) return;
@@ -1114,7 +1104,6 @@ export function SpeakingStudioClient({
           urduSupport={urduSupport}
           studentFirstName={context.studentFirstName}
           playbackRate={playbackRate}
-          hints={hints}
           persistedState={partnerStateByTopicId[selectedTopic.id]}
           onPersistedStateChange={(next) =>
             setPartnerStateByTopicId((prev) => ({
@@ -1122,7 +1111,6 @@ export function SpeakingStudioClient({
               [selectedTopic.id]: next,
             }))
           }
-          onSwitchToAiCoach={handleNavigateToAiCoach}
         />
       ) : (
         <div className="studio-workspace-grid">

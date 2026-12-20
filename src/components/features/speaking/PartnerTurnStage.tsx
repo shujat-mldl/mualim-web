@@ -9,7 +9,6 @@ import {
   useSyncExternalStore,
 } from 'react';
 import {
-  ArrowRight,
   Check,
   Copy,
   KeyRound,
@@ -30,7 +29,6 @@ import {
   Wifi,
   X,
 } from 'lucide-react';
-import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
@@ -71,14 +69,12 @@ import {
 
 type PartnerSide = 'A' | 'B';
 type PartnerMicState = 'idle' | 'recording' | 'transcribing' | 'upload_error';
-type PartnerConnectionMode = 'shared_pc' | 'online_pair';
 
 interface PartnerRoundDef {
   roundNumber: number;
   speaker: PartnerSide;
   roleBadge: string;
   instruction: string;
-  starterExample: string;
 }
 
 export interface PartnerTurnResult {
@@ -103,10 +99,8 @@ interface PartnerTurnStageProps {
   urduSupport?: boolean;
   studentFirstName: string;
   playbackRate: number;
-  hints: string[];
   persistedState?: PartnerLabPersistedState;
   onPersistedStateChange?: (next: PartnerLabPersistedState) => void;
-  onSwitchToAiCoach: () => void;
 }
 
 const PARTNER_CLIENT_ID_STORAGE_KEY = 'mualim_partner_client_id';
@@ -134,34 +128,14 @@ export function PartnerTurnStage({
   urduSupport = false,
   studentFirstName,
   playbackRate,
-  hints,
-  persistedState,
-  onPersistedStateChange,
-  onSwitchToAiCoach,
 }: PartnerTurnStageProps) {
   const { showToast } = useToast();
 
-  // Dual-Mode State: Shared PC (1 Device) vs Online Pair Key (2 Devices)
-  const [connectionMode, setConnectionMode] =
-    useState<PartnerConnectionMode>('shared_pc');
-  const [partnerAName, setPartnerAName] = useState(
-    persistedState?.partnerAName ?? (studentFirstName || 'Partner A')
-  );
-  const [partnerBName, setPartnerBName] = useState(
-    persistedState?.partnerBName ?? 'Classmate Partner'
-  );
-  const [activeRoundIdx, setActiveRoundIdx] = useState(
-    persistedState?.activeRoundIdx ?? 0
-  );
   const [micState, setMicState] = useState<PartnerMicState>('idle');
   const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
-  const [completedTurns, setCompletedTurns] = useState<
-    Record<number, PartnerTurnResult>
-  >(persistedState?.completedTurns ?? {});
-  const [sharedPcXpAwarded, setSharedPcXpAwarded] = useState(false);
 
   // Online Pair Key State
   const [hostNameInput, setHostNameInput] = useState(
@@ -182,7 +156,6 @@ export function PartnerTurnStage({
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const timerRef = useRef<number | null>(null);
   const clientIdRef = useRef<string | null>(null);
-  const sharedPcXpClaimKeyRef = useRef<string | null>(null);
   const onlineXpDispatchedKeysRef = useRef<Set<string>>(new Set());
   const realtimeChannelRef = useRef<{
     send: (payload: {
@@ -217,33 +190,13 @@ export function PartnerTurnStage({
     return fallback;
   }, []);
 
-  const persistSnapshot = useCallback(
-    (patch: Partial<PartnerLabPersistedState>) => {
-      onPersistedStateChange?.({
-        partnerAName: patch.partnerAName ?? partnerAName,
-        partnerBName: patch.partnerBName ?? partnerBName,
-        activeRoundIdx: patch.activeRoundIdx ?? activeRoundIdx,
-        completedTurns: patch.completedTurns ?? completedTurns,
-      });
-    },
-    [
-      activeRoundIdx,
-      completedTurns,
-      onPersistedStateChange,
-      partnerAName,
-      partnerBName,
-    ]
-  );
-
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
     getTtsPlaybackSnapshot,
     getServerTtsSnapshot
   );
 
-  const isOnlineMode = connectionMode === 'online_pair';
   const isOnlineConnected =
-    isOnlineMode &&
     onlineRoom !== null &&
     (onlineRoom.status === 'active' || onlineRoom.status === 'completed');
 
@@ -255,28 +208,13 @@ export function PartnerTurnStage({
     : topic.taskPrompt;
   const activeTopicId = isOnlineConnected ? onlineRoom.topicId : topic.id;
 
-  const rounds = useMemo<PartnerRoundDef[]>(() => {
-    const useTopicHints = !isOnlineConnected || onlineRoom.topicId === topic.id;
-    const hint1 =
-      (useTopicHints ? hints[0] : undefined) ??
-      `In my view, ${activeTopicTitle.toLowerCase()} matters because it helps students build confidence.`;
-    const hint2 =
-      (useTopicHints ? hints[1] : undefined) ??
-      `I see what you mean. Could you tell me why that example stood out to you?`;
-    const hint3 =
-      (useTopicHints ? hints[2] : undefined) ??
-      `For example, last term at our school we worked together and noticed a big improvement.`;
-    const hint4 =
-      (useTopicHints ? hints[3] : undefined) ??
-      `So putting both of our ideas together, practicing clearly step by step makes the biggest difference.`;
-
-    return [
+  const rounds = useMemo<PartnerRoundDef[]>(
+    () => [
       {
         roundNumber: 1,
         speaker: 'A',
         roleBadge: 'Round 1 · Open the Topic',
         instruction: `Share your main idea on "${activeTopicTitle}" in 2–3 clear sentences.`,
-        starterExample: hint1,
       },
       {
         roundNumber: 2,
@@ -284,7 +222,6 @@ export function PartnerTurnStage({
         roleBadge: 'Round 2 · Respond & Ask Why/How',
         instruction:
           'Paraphrase one detail your partner shared, add your own thought, and ask a polite "Why" or "How" question.',
-        starterExample: hint2,
       },
       {
         roundNumber: 3,
@@ -292,7 +229,6 @@ export function PartnerTurnStage({
         roleBadge: 'Round 3 · Give a Concrete Example',
         instruction:
           'Answer your partner’s question with a real school, family, or community example.',
-        starterExample: hint3,
       },
       {
         roundNumber: 4,
@@ -300,34 +236,34 @@ export function PartnerTurnStage({
         roleBadge: 'Round 4 · Summarize Together',
         instruction:
           'Connect both viewpoints in 2–3 smooth closing sentences to wrap up your pair conversation.',
-        starterExample: hint4,
       },
-    ];
-  }, [activeTopicTitle, hints, isOnlineConnected, onlineRoom?.topicId, topic.id]);
+    ],
+    [activeTopicTitle]
+  );
 
-  const effectiveTurns: Record<number, PartnerTurnResult> = isOnlineConnected
-    ? onlineRoom.turns
-    : completedTurns;
-  const effectiveRoundIdx = isOnlineConnected
-    ? onlineRoom.activeRoundIdx
-    : activeRoundIdx;
+  const effectiveTurns: Record<number, PartnerTurnResult> = useMemo(
+    () => (isOnlineConnected ? onlineRoom.turns : {}),
+    [isOnlineConnected, onlineRoom]
+  );
+  const effectiveRoundIdx = isOnlineConnected ? onlineRoom.activeRoundIdx : 0;
 
   const currentRound = rounds[effectiveRoundIdx] ?? rounds[0]!;
   const activeSpeaker = currentRound.speaker;
 
   const displayPartnerAName = isOnlineConnected
     ? onlineRoom.hostDisplayName
-    : partnerAName.trim() || 'Partner A';
+    : hostNameInput.trim() || studentFirstName || 'Partner A';
   const displayPartnerBName = isOnlineConnected
     ? onlineRoom.guestDisplayName ?? 'Classmate Partner'
-    : partnerBName.trim() || 'Classmate Partner';
+    : 'Classmate Partner';
 
   const activeSpeakerName =
     activeSpeaker === 'A' ? displayPartnerAName : displayPartnerBName;
 
-  const canRecordCurrentRound = isOnlineConnected
-    ? onlineRoom.status === 'active' && activeSpeaker === onlineRoom.mySeat
-    : !isOnlineMode;
+  const canRecordCurrentRound =
+    isOnlineConnected &&
+    onlineRoom.status === 'active' &&
+    activeSpeaker === onlineRoom.mySeat;
 
   const completedCount = Object.keys(effectiveTurns).length;
   const allRoundsCompleted = completedCount === rounds.length;
@@ -421,7 +357,7 @@ export function PartnerTurnStage({
 
   // Background polling while waiting for classmate or active online session
   useEffect(() => {
-    if (!isOnlineMode || !onlineRoom) return;
+    if (!onlineRoom) return;
     if (onlineRoom.status !== 'waiting' && onlineRoom.status !== 'active') {
       return;
     }
@@ -442,11 +378,11 @@ export function PartnerTurnStage({
     return () => {
       window.clearInterval(timerId);
     };
-  }, [isOnlineMode, onlineRoom, pollOnlineRoom]);
+  }, [onlineRoom, pollOnlineRoom]);
 
   // Optional Supabase Realtime instant broadcast acceleration when configured
   useEffect(() => {
-    if (!isOnlineMode || !onlineRoom || onlineRoom.status === 'closed') return;
+    if (!onlineRoom || onlineRoom.status === 'closed') return;
     if (!isSupabaseConfigured()) return;
 
     const roomId = onlineRoom.roomId;
@@ -473,7 +409,7 @@ export function PartnerTurnStage({
     } catch {
       return undefined;
     }
-  }, [isOnlineMode, onlineRoom, pollOnlineRoom]);
+  }, [onlineRoom, pollOnlineRoom]);
 
   // Live expiry countdown while waiting for a classmate to enter the Pair Key
   useEffect(() => {
@@ -490,14 +426,13 @@ export function PartnerTurnStage({
     return () => window.clearInterval(id);
   }, [onlineRoom]);
 
-  // Shared Computer Lab sign-out cleanup
+  // Lab sign-out cleanup
   useEffect(() => {
     const unsubscribe = subscribeLabSignOut(() => {
       releaseHardware();
       setMeterBars(EMPTY_BARS);
       setElapsedSec(0);
       setHasRecoverableBlob(false);
-      setCompletedTurns({});
       setOnlineRoom(null);
       setOnlineError(null);
       setTypedTurnDraft('');
@@ -517,56 +452,6 @@ export function PartnerTurnStage({
     }
     return recorderRef.current;
   }, []);
-
-  const claimSharedPcCompletionXp = useCallback(
-    async (
-      turnsMap: Record<number, PartnerTurnResult>,
-      completedTopicTitle: string
-    ) => {
-      const claimKey = `${topic.id}:${[1, 2, 3, 4]
-        .map((n) => turnsMap[n]?.transcript.slice(0, 24) ?? '')
-        .join('|')}`;
-      if (sharedPcXpClaimKeyRef.current === claimKey) return;
-      sharedPcXpClaimKeyRef.current = claimKey;
-
-      try {
-        const response = await fetch('/api/speaking/partner-complete', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            completionKey: claimKey.slice(0, 110),
-            topicTitle: completedTopicTitle,
-            turns: [1, 2, 3, 4].map((roundNumber) => ({
-              roundNumber,
-              transcript: turnsMap[roundNumber]?.transcript ?? '',
-            })),
-          }),
-        });
-        if (!response.ok) return;
-        const data = (await response.json()) as {
-          ok?: boolean;
-          xpAwarded?: number;
-          newTotalXp?: number;
-        };
-        if (data.ok && (data.xpAwarded ?? 0) > 0) {
-          setSharedPcXpAwarded(true);
-          dispatchFluencyXpUpdate({
-            delta: data.xpAwarded,
-            ...(typeof data.newTotalXp === 'number'
-              ? { newTotalXp: data.newTotalXp }
-              : {}),
-          });
-          showToast(
-            `4/4 Co-Op Trophy unlocked! +${data.xpAwarded} Fluency XP earned.`,
-            'success'
-          );
-        }
-      } catch {
-        // Non-blocking XP telemetry
-      }
-    },
-    [showToast, topic.id]
-  );
 
   const submitTurnToOnlineRoom = useCallback(
     async (
@@ -618,13 +503,18 @@ export function PartnerTurnStage({
 
   const uploadAndVerifyTurn = useCallback(
     async (recording: RecordedAudioResult, round: PartnerRoundDef) => {
+      if (!isOnlineConnected || !onlineRoom) {
+        setMicState('idle');
+        return;
+      }
+
       // Pre-reject purely silent recordings using WebAudio VAD telemetry
       const vad = recording.vadTelemetry;
       if (vad && vad.sampledFrames >= 12 && vad.phonationRatio < 0.02) {
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
         setErrorMsg(
-          "We didn't catch clear speech — pass the headset closer and try recording that turn again."
+          "We didn't catch clear speech — move the microphone closer and try recording that turn again."
         );
         setMicState('idle');
         return;
@@ -708,64 +598,25 @@ export function PartnerTurnStage({
 
         if (!transcript || verifiedDurationSec <= 0) {
           setErrorMsg(
-            "We didn't catch clear speech — pass the headset closer and try recording that turn again."
+            "We didn't catch clear speech — move the microphone closer and try recording that turn again."
           );
           setMicState('idle');
           return;
         }
 
-        if (isOnlineConnected && onlineRoom) {
-          const synced = await submitTurnToOnlineRoom(
-            onlineRoom.roomId,
-            round.roundNumber,
-            transcript,
-            verifiedDurationSec,
-            'voice'
-          );
-          setMicState(synced ? 'idle' : 'upload_error');
-          if (synced) {
-            showToast(
-              `Round ${round.roundNumber} sent live to your partner (${verifiedDurationSec}s)`,
-              'success'
-            );
-          }
-          return;
-        }
-
-        const speakerName =
-          round.speaker === 'A'
-            ? partnerAName.trim() || 'Partner A'
-            : partnerBName.trim() || 'Classmate Partner';
-
-        const nextCompletedTurns: Record<number, PartnerTurnResult> = {
-          ...completedTurns,
-          [round.roundNumber]: {
-            roundNumber: round.roundNumber,
-            speaker: round.speaker,
-            speakerName,
-            transcript,
-            verifiedDurationSec,
-          },
-        };
-        const nextRoundIdx =
-          [0, 1, 2, 3].find((idx) => !nextCompletedTurns[idx + 1]) ??
-          activeRoundIdx;
-
-        setCompletedTurns(nextCompletedTurns);
-        setActiveRoundIdx(nextRoundIdx);
-        persistSnapshot({
-          completedTurns: nextCompletedTurns,
-          activeRoundIdx: nextRoundIdx,
-        });
-        setMicState('idle');
-
-        showToast(
-          `Round ${round.roundNumber} verified for ${speakerName} (${verifiedDurationSec}s)`,
-          'success'
+        const synced = await submitTurnToOnlineRoom(
+          onlineRoom.roomId,
+          round.roundNumber,
+          transcript,
+          verifiedDurationSec,
+          'voice'
         );
-
-        if (Object.keys(nextCompletedTurns).length === rounds.length) {
-          void claimSharedPcCompletionXp(nextCompletedTurns, topic.topicTitle);
+        setMicState(synced ? 'idle' : 'upload_error');
+        if (synced) {
+          showToast(
+            `Round ${round.roundNumber} sent live to your partner (${verifiedDurationSec}s)`,
+            'success'
+          );
         }
       } catch (err) {
         setHasRecoverableBlob(Boolean(recorderRef.current?.getLastBlob()));
@@ -778,20 +629,7 @@ export function PartnerTurnStage({
         setMicState('upload_error');
       }
     },
-    [
-      activeRoundIdx,
-      claimSharedPcCompletionXp,
-      completedTurns,
-      isOnlineConnected,
-      onlineRoom,
-      partnerAName,
-      partnerBName,
-      persistSnapshot,
-      rounds.length,
-      showToast,
-      submitTurnToOnlineRoom,
-      topic.topicTitle,
-    ]
+    [isOnlineConnected, onlineRoom, showToast, submitTurnToOnlineRoom]
   );
 
   async function handleStartTurnRecording() {
@@ -866,21 +704,6 @@ export function PartnerTurnStage({
     setHasRecoverableBlob(false);
     setErrorMsg(null);
     setMicState('idle');
-  }
-
-  function handlePassBaton() {
-    if (
-      micState === 'recording' ||
-      micState === 'transcribing' ||
-      isOnlineConnected
-    ) {
-      return;
-    }
-    stopSpeechPlayback();
-    setErrorMsg(null);
-    const nextIdx = (activeRoundIdx + 1) % rounds.length;
-    setActiveRoundIdx(nextIdx);
-    persistSnapshot({ activeRoundIdx: nextIdx });
   }
 
   async function handleCreateOnlineRoom() {
@@ -1101,10 +924,6 @@ export function PartnerTurnStage({
       return;
     }
     if (!isOnlineConnected) {
-      setCompletedTurns({});
-      setActiveRoundIdx(0);
-      setSharedPcXpAwarded(false);
-      sharedPcXpClaimKeyRef.current = null;
       setErrorMsg(null);
     }
   }
@@ -1138,9 +957,7 @@ export function PartnerTurnStage({
 
   const isRecording = micState === 'recording';
   const isTranscribing = micState === 'transcribing';
-  const starterPlaying =
-    ttsSnapshot.phase !== 'idle' &&
-    ttsSnapshot.activeText === currentRound.starterExample.trim();
+  const isDialoguePlaying = ttsSnapshot.phase === 'playing';
 
   const topicSelectDisabled =
     isRecording ||
@@ -1151,9 +968,7 @@ export function PartnerTurnStage({
 
   const partnerALastTurn = effectiveTurns[3] ?? effectiveTurns[1] ?? null;
   const partnerBLastTurn = effectiveTurns[4] ?? effectiveTurns[2] ?? null;
-  const showXpBadge = isOnlineConnected
-    ? Boolean(onlineRoom.xpAwardedToMe)
-    : sharedPcXpAwarded || allRoundsCompleted;
+  const showXpBadge = isOnlineConnected && Boolean(onlineRoom.xpAwardedToMe);
 
   const previousTurn =
     currentRound.roundNumber > 1
@@ -1165,7 +980,7 @@ export function PartnerTurnStage({
       className="partner-stage-shell"
       aria-label="2-Up Classmate Partner Lab"
     >
-      {/* Illustrated 2-Student Co-Op Game Arena Banner */}
+      {/* Illustrated 2-Student Online Co-Op Game Arena Banner */}
       <div className="partner-arena-banner" data-tour="partner-arena-header">
         <div className="partner-arena-banner-left">
           <div className="partner-arena-art-frame">
@@ -1180,7 +995,7 @@ export function PartnerTurnStage({
             />
             <span className="partner-arena-art-pill">
               <Users size={12} aria-hidden="true" />
-              <span>{isOnlineMode ? 'ONLINE CO-OP' : '2-UP CO-OP'}</span>
+              <span>ONLINE CO-OP</span>
             </span>
           </div>
 
@@ -1196,7 +1011,7 @@ export function PartnerTurnStage({
               <SpeakUpCoachAvatar
                 size={56}
                 variant={allRoundsCompleted ? 'celebrating' : 'natural'}
-                isSpeaking={starterPlaying}
+                isSpeaking={isDialoguePlaying}
                 isRecording={isRecording}
               />
               <div
@@ -1261,50 +1076,14 @@ export function PartnerTurnStage({
                   lineHeight: 1.8,
                 }}
               >
-                {isOnlineMode
-                  ? 'آپ عارضی پیئر کی (Pair Key) کے ذریعے دوسرے کمپیوٹر یا فون پر ہم جماعت کے ساتھ باری باری انگلش بول سکتے ہیں۔'
-                  : 'ایک ہی کمپیوٹر پر ہم جماعت کے ساتھ 4 راؤنڈز باری باری بولیں اور +25 XP حاصل کریں۔'}
+                آپ عارضی پیئر کی (Pair Key) کے ذریعے دوسرے کمپیوٹر یا فون پر ہم
+                جماعت کے ساتھ باری باری انگلش بول سکتے ہیں۔
               </p>
             ) : null}
 
-            {/* Dual Co-Op Mode Selector & In-Header Topic Controls */}
-            <div className="partner-mode-topic-bar">
-              <div
-                className="partner-mode-segmented"
-                role="group"
-                aria-label="Partner Connection Mode"
-              >
-                <button
-                  type="button"
-                  disabled={isRecording || isTranscribing}
-                  className={`partner-mode-btn ${!isOnlineMode ? 'active' : ''}`}
-                  aria-pressed={!isOnlineMode}
-                  onClick={() => {
-                    stopSpeechPlayback();
-                    setErrorMsg(null);
-                    setConnectionMode('shared_pc');
-                  }}
-                >
-                  <Users size={14} aria-hidden="true" />
-                  <span>Shared PC (1 Device)</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={isRecording || isTranscribing}
-                  className={`partner-mode-btn ${isOnlineMode ? 'active' : ''}`}
-                  aria-pressed={isOnlineMode}
-                  onClick={() => {
-                    stopSpeechPlayback();
-                    setErrorMsg(null);
-                    setConnectionMode('online_pair');
-                  }}
-                >
-                  <Wifi size={14} aria-hidden="true" />
-                  <span>Connect Online (Pair Key)</span>
-                </button>
-              </div>
-
-              {curatedTopics.length > 1 ? (
+            {/* In-Header Topic Controls */}
+            {curatedTopics.length > 1 ? (
+              <div className="partner-mode-topic-bar">
                 <div className="partner-topic-picker-row">
                   <label className="partner-topic-select-wrap">
                     <span className="partner-topic-label">Co-Op Topic</span>
@@ -1335,299 +1114,187 @@ export function PartnerTurnStage({
                     <span>Shuffle Topic</span>
                   </button>
                 </div>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </div>
         </div>
 
-        {/* Shared-PC Name Pills (hidden while connected online because seats come from Pair Key room) */}
-        <div className="partner-name-pills" data-tour="partner-name-inputs">
-          {!isOnlineMode ? (
-            <>
-              <label className="partner-name-field">
-                <span className="partner-name-tag">Student 1</span>
-                <input
-                  type="text"
-                  value={partnerAName}
-                  onChange={(event) => {
-                    const next = event.target.value;
-                    setPartnerAName(next);
-                    persistSnapshot({ partnerAName: next });
-                  }}
-                  autoComplete="off"
-                  aria-label="Partner A name"
-                  className="partner-name-input"
-                />
-              </label>
-              <label className="partner-name-field">
-                <span className="partner-name-tag">Student 2</span>
-                <input
-                  type="text"
-                  value={partnerBName}
-                  onChange={(event) => {
-                    const next = event.target.value;
-                    setPartnerBName(next);
-                    persistSnapshot({ partnerBName: next });
-                  }}
-                  autoComplete="off"
-                  aria-label="Partner B name"
-                  className="partner-name-input"
-                />
-              </label>
-            </>
-          ) : (
-            <div className="partner-online-seat-summary">
-              <span className="badge badge-amber">
-                <KeyRound size={12} aria-hidden="true" />
-                <span>
-                  {isOnlineConnected
-                    ? `Seat ${onlineRoom.mySeat} Active`
-                    : onlineRoom?.status === 'waiting'
-                      ? `Key ${onlineRoom.pairCodeDisplay}`
-                      : 'Temporary Pair Key'}
-                </span>
-              </span>
-              <span
-                style={{
-                  fontSize: '13px',
-                  color: '#ECFDF5',
-                  fontWeight: 600,
-                }}
-              >
+        {/* Online Seat / Pair Key Summary */}
+        <div
+          className="partner-name-pills"
+          data-tour={isOnlineConnected ? 'partner-name-inputs' : undefined}
+        >
+          <div className="partner-online-seat-summary">
+            <span className="badge badge-amber">
+              <KeyRound size={12} aria-hidden="true" />
+              <span>
                 {isOnlineConnected
-                  ? `${displayPartnerAName} ↔ ${displayPartnerBName}`
-                  : 'Pair 2 student accounts across any devices'}
+                  ? `Seat ${onlineRoom.mySeat} Active`
+                  : onlineRoom?.status === 'waiting'
+                    ? `Key ${onlineRoom.pairCodeDisplay}`
+                    : 'Temporary Pair Key'}
               </span>
-            </div>
-          )}
+            </span>
+            <span
+              style={{
+                fontSize: '13px',
+                color: '#ECFDF5',
+                fontWeight: 600,
+              }}
+            >
+              {isOnlineConnected
+                ? `${displayPartnerAName} ↔ ${displayPartnerBName}`
+                : 'Pair 2 student accounts across any devices'}
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* Online Pair Key Connection Panel (when in Online Pair Key mode) */}
-      {isOnlineMode ? (
-        isOnlineConnected ? (
-          <div
-            className="partner-live-connected-bar"
-            role="status"
-            aria-live="polite"
-          >
-            <div className="partner-live-connected-info">
-              <span className="badge badge-emerald">
-                <Wifi size={12} aria-hidden="true" />
-                <span>Connected Online</span>
-              </span>
-              <span className="partner-live-connected-text">
-                Seat A: <strong>{onlineRoom.hostDisplayName}</strong> ↔ Seat B:{' '}
-                <strong>{onlineRoom.guestDisplayName ?? 'Classmate'}</strong> ·
-                You are <strong>Partner {onlineRoom.mySeat}</strong>
-              </span>
-            </div>
+      {/* Online Pair Key Connection Panel */}
+      {isOnlineConnected ? (
+        <div
+          className="partner-live-connected-bar"
+          data-tour="partner-pair-lobby"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="partner-live-connected-info">
+            <span className="badge badge-emerald">
+              <Wifi size={12} aria-hidden="true" />
+              <span>Connected Online</span>
+            </span>
+            <span className="partner-live-connected-text">
+              Seat A: <strong>{onlineRoom.hostDisplayName}</strong> ↔ Seat B:{' '}
+              <strong>{onlineRoom.guestDisplayName ?? 'Classmate'}</strong> ·
+              You are <strong>Partner {onlineRoom.mySeat}</strong>
+            </span>
+          </div>
 
-            <div className="partner-live-connected-actions">
-              {onlineRoom.status === 'completed' ? (
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  disabled={onlineBusy}
-                  onClick={() => void handleRematchOnlineRoom()}
-                >
-                  <RotateCcw size={14} aria-hidden="true" />
-                  <span>New Topic Rematch</span>
-                </button>
-              ) : null}
+          <div className="partner-live-connected-actions">
+            {onlineRoom.status === 'completed' ? (
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
-                disabled={onlineBusy || isRecording || isTranscribing}
-                onClick={() => void handleCloseOnlineRoom()}
+                className="btn btn-primary btn-sm"
+                disabled={onlineBusy}
+                onClick={() => void handleRematchOnlineRoom()}
               >
-                <Unplug size={14} aria-hidden="true" />
-                <span>Disconnect</span>
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>New Topic Rematch</span>
               </button>
-            </div>
-          </div>
-        ) : (
-          <section
-            className="partner-pair-lobby-card"
-            aria-label="Cross-Account Temporary Pair Key Setup"
-          >
-            <div className="partner-pair-lobby-head">
-              <div>
-                <div className="kpi-eyebrow">
-                  Cross-Account Online Co-Op · 10-Minute Temporary Key
-                </div>
-                <h2 className="partner-pair-lobby-title">
-                  Pair with a Classmate on Another Device
-                </h2>
-              </div>
-              <span className="badge badge-teal">
-                <Link2 size={12} aria-hidden="true" />
-                <span>No Permanent Friends List Required</span>
-              </span>
-            </div>
-
-            {onlineError ? (
-              <div
-                role="alert"
-                className="partner-pair-error-banner"
-              >
-                <span>{onlineError}</span>
-              </div>
             ) : null}
-
-            <div className="partner-pair-lobby-grid">
-              {/* Host Column */}
-              <div className="partner-pair-col">
-                <div className="partner-pair-col-head">
-                  <span className="badge badge-emerald">Seat A · Host</span>
-                  <h3>Host a Room</h3>
-                </div>
-                <p className="partner-pair-col-desc">
-                  Generate a temporary 6-character key and read or message it to
-                  your classmate.
-                </p>
-
-                <label className="partner-pair-field">
-                  <span className="partner-pair-field-label">
-                    Your Display Name (Seat A)
-                  </span>
-                  <input
-                    type="text"
-                    className="form-input"
-                    aria-label="Your display name as Host"
-                    autoComplete="off"
-                    maxLength={40}
-                    disabled={onlineRoom?.status === 'waiting' || onlineBusy}
-                    value={hostNameInput}
-                    onChange={(event) => setHostNameInput(event.target.value)}
-                    placeholder="Enter your first name"
-                  />
-                </label>
-
-                {onlineRoom?.status === 'waiting' ? (
-                  <div className="partner-pair-waiting-plaque" role="status">
-                    <div className="partner-pair-code-row">
-                      <span
-                        className="partner-pair-code-display mono"
-                        data-testid="partner-pair-code-display"
-                      >
-                        {onlineRoom.pairCodeDisplay}
-                      </span>
-                      <span className="badge badge-amber mono partner-pair-countdown">
-                        Expires in {formatCountdownMMSS(pairCountdownSec)}
-                      </span>
-                    </div>
-                    <p className="partner-pair-waiting-note">
-                      Waiting for your classmate to enter this Pair Key on their
-                      device…
-                    </p>
-                    <div className="partner-pair-waiting-actions">
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={handleCopyPairCode}
-                      >
-                        <Copy size={14} aria-hidden="true" />
-                        <span>Copy Key</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        disabled={onlineBusy}
-                        onClick={() => void handleCloseOnlineRoom()}
-                      >
-                        <X size={14} aria-hidden="true" />
-                        <span>Cancel Key</span>
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={onlineBusy}
-                    onClick={() => void handleCreateOnlineRoom()}
-                  >
-                    {onlineBusy ? (
-                      <>
-                        <Loader2
-                          size={15}
-                          className="animate-spin"
-                          aria-hidden="true"
-                        />
-                        <span>Generating Key…</span>
-                      </>
-                    ) : (
-                      <>
-                        <KeyRound size={15} aria-hidden="true" />
-                        <span>Generate Pair Key</span>
-                      </>
-                    )}
-                  </button>
-                )}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={onlineBusy || isRecording || isTranscribing}
+              onClick={() => void handleCloseOnlineRoom()}
+            >
+              <Unplug size={14} aria-hidden="true" />
+              <span>Disconnect</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <section
+          className="partner-pair-lobby-card"
+          data-tour="partner-pair-lobby"
+          aria-label="Cross-Account Temporary Pair Key Setup"
+        >
+          <div className="partner-pair-lobby-head">
+            <div>
+              <div className="kpi-eyebrow">
+                Cross-Account Online Co-Op · 10-Minute Temporary Key
               </div>
+              <h2 className="partner-pair-lobby-title">
+                Pair with a Classmate on Another Device
+              </h2>
+            </div>
+            <span className="badge badge-teal">
+              <Link2 size={12} aria-hidden="true" />
+              <span>No Permanent Friends List Required</span>
+            </span>
+          </div>
 
-              {/* Guest Column */}
-              <div className="partner-pair-col">
-                <div className="partner-pair-col-head">
-                  <span className="badge badge-amber">Seat B · Guest</span>
-                  <h3>Join with Pair Key</h3>
+          {onlineError ? (
+            <div role="alert" className="partner-pair-error-banner">
+              <span>{onlineError}</span>
+            </div>
+          ) : null}
+
+          <div
+            className="partner-pair-lobby-grid"
+            data-tour="partner-name-inputs"
+          >
+            {/* Host Column */}
+            <div className="partner-pair-col">
+              <div className="partner-pair-col-head">
+                <span className="badge badge-emerald">Seat A · Host</span>
+                <h3>Host a Room</h3>
+              </div>
+              <p className="partner-pair-col-desc">
+                Generate a temporary 6-character key and read or message it to
+                your classmate.
+              </p>
+
+              <label className="partner-pair-field">
+                <span className="partner-pair-field-label">
+                  Your Display Name (Seat A)
+                </span>
+                <input
+                  type="text"
+                  className="form-input"
+                  aria-label="Your display name as Host"
+                  autoComplete="off"
+                  maxLength={40}
+                  disabled={onlineRoom?.status === 'waiting' || onlineBusy}
+                  value={hostNameInput}
+                  onChange={(event) => setHostNameInput(event.target.value)}
+                  placeholder="Enter your first name"
+                />
+              </label>
+
+              {onlineRoom?.status === 'waiting' ? (
+                <div className="partner-pair-waiting-plaque" role="status">
+                  <div className="partner-pair-code-row">
+                    <span
+                      className="partner-pair-code-display mono"
+                      data-testid="partner-pair-code-display"
+                    >
+                      {onlineRoom.pairCodeDisplay}
+                    </span>
+                    <span className="badge badge-amber mono partner-pair-countdown">
+                      Expires in {formatCountdownMMSS(pairCountdownSec)}
+                    </span>
+                  </div>
+                  <p className="partner-pair-waiting-note">
+                    Waiting for your classmate to enter this Pair Key on their
+                    device…
+                  </p>
+                  <div className="partner-pair-waiting-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={handleCopyPairCode}
+                    >
+                      <Copy size={14} aria-hidden="true" />
+                      <span>Copy Key</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={onlineBusy}
+                      onClick={() => void handleCloseOnlineRoom()}
+                    >
+                      <X size={14} aria-hidden="true" />
+                      <span>Cancel Key</span>
+                    </button>
+                  </div>
                 </div>
-                <p className="partner-pair-col-desc">
-                  Enter your classmate’s 6-character key to connect live across
-                  accounts.
-                </p>
-
-                <label className="partner-pair-field">
-                  <span className="partner-pair-field-label">
-                    Your Display Name (Seat B)
-                  </span>
-                  <input
-                    type="text"
-                    className="form-input"
-                    aria-label="Your display name as Guest"
-                    autoComplete="off"
-                    maxLength={40}
-                    disabled={onlineRoom?.status === 'waiting' || onlineBusy}
-                    value={guestNameInput}
-                    onChange={(event) => setGuestNameInput(event.target.value)}
-                    placeholder="Enter your first name"
-                  />
-                </label>
-
-                <label className="partner-pair-field">
-                  <span className="partner-pair-field-label">
-                    6-Character Pair Key
-                  </span>
-                  <input
-                    type="text"
-                    className="form-input mono partner-pair-code-input"
-                    aria-label="Enter 6-character Pair Key"
-                    placeholder="e.g. 7K4-9M2"
-                    maxLength={7}
-                    autoComplete="off"
-                    disabled={onlineRoom?.status === 'waiting' || onlineBusy}
-                    value={joinCodeInput}
-                    onChange={(event) => {
-                      const raw = event.target.value.toUpperCase();
-                      setJoinCodeInput(
-                        raw.length >= 4 && !raw.includes('-')
-                          ? formatPartnerPairCodeDisplay(raw)
-                          : raw
-                      );
-                    }}
-                  />
-                </label>
-
+              ) : (
                 <button
                   type="button"
                   className="btn btn-primary"
-                  disabled={
-                    onlineBusy ||
-                    onlineRoom?.status === 'waiting' ||
-                    joinCodeInput.trim().length < 6
-                  }
-                  onClick={() => void handleJoinOnlineRoom()}
+                  disabled={onlineBusy}
+                  onClick={() => void handleCreateOnlineRoom()}
                 >
                   {onlineBusy ? (
                     <>
@@ -1636,25 +1303,112 @@ export function PartnerTurnStage({
                         className="animate-spin"
                         aria-hidden="true"
                       />
-                      <span>Pairing…</span>
+                      <span>Generating Key…</span>
                     </>
                   ) : (
                     <>
-                      <Link2 size={15} aria-hidden="true" />
-                      <span>Pair &amp; Join</span>
+                      <KeyRound size={15} aria-hidden="true" />
+                      <span>Generate Pair Key</span>
                     </>
                   )}
                 </button>
-              </div>
+              )}
             </div>
-          </section>
-        )
-      ) : null}
+
+            {/* Guest Column */}
+            <div className="partner-pair-col">
+              <div className="partner-pair-col-head">
+                <span className="badge badge-amber">Seat B · Guest</span>
+                <h3>Join with Pair Key</h3>
+              </div>
+              <p className="partner-pair-col-desc">
+                Enter your classmate’s 6-character key to connect live across
+                accounts.
+              </p>
+
+              <label className="partner-pair-field">
+                <span className="partner-pair-field-label">
+                  Your Display Name (Seat B)
+                </span>
+                <input
+                  type="text"
+                  className="form-input"
+                  aria-label="Your display name as Guest"
+                  autoComplete="off"
+                  maxLength={40}
+                  disabled={onlineRoom?.status === 'waiting' || onlineBusy}
+                  value={guestNameInput}
+                  onChange={(event) => setGuestNameInput(event.target.value)}
+                  placeholder="Enter your first name"
+                />
+              </label>
+
+              <label className="partner-pair-field">
+                <span className="partner-pair-field-label">
+                  6-Character Pair Key
+                </span>
+                <input
+                  type="text"
+                  className="form-input mono partner-pair-code-input"
+                  aria-label="Enter 6-character Pair Key"
+                  placeholder="e.g. 7K4-9M2"
+                  maxLength={7}
+                  autoComplete="off"
+                  disabled={onlineRoom?.status === 'waiting' || onlineBusy}
+                  value={joinCodeInput}
+                  onChange={(event) => {
+                    const raw = event.target.value.toUpperCase();
+                    setJoinCodeInput(
+                      raw.length >= 4 && !raw.includes('-')
+                        ? formatPartnerPairCodeDisplay(raw)
+                        : raw
+                    );
+                  }}
+                />
+              </label>
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={
+                  onlineBusy ||
+                  onlineRoom?.status === 'waiting' ||
+                  joinCodeInput.trim().length < 6
+                }
+                onClick={() => void handleJoinOnlineRoom()}
+              >
+                {onlineBusy ? (
+                  <>
+                    <Loader2
+                      size={15}
+                      className="animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Pairing…</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 size={15} aria-hidden="true" />
+                    <span>Pair &amp; Join</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Celebratory 4/4 Round Co-Op Trophy & Scorecard Banner */}
       {allRoundsCompleted && scorecard ? (
         <div className="partner-trophy-banner" role="status" aria-live="polite">
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', flex: '1 1 380px' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '12px',
+              flex: '1 1 380px',
+            }}
+          >
             <span className="partner-trophy-crest" aria-hidden="true">
               <Trophy size={22} />
             </span>
@@ -1689,31 +1443,34 @@ export function PartnerTurnStage({
                   </span>
                 ) : null}
               </div>
-              <div style={{ fontSize: '14.5px', color: '#1E293B', lineHeight: 1.5 }}>
+              <div
+                style={{
+                  fontSize: '14.5px',
+                  color: '#1E293B',
+                  lineHeight: 1.5,
+                }}
+              >
                 {scorecard.coachTip}
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            {isOnlineConnected ? (
-              <button
-                type="button"
-                className="btn btn-secondary"
-                disabled={onlineBusy}
-                onClick={() => void handleRematchOnlineRoom()}
-              >
-                <RotateCcw size={15} aria-hidden="true" />
-                <span>New Topic Rematch</span>
-              </button>
-            ) : null}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+            }}
+          >
             <button
               type="button"
               className="btn btn-primary"
-              onClick={onSwitchToAiCoach}
+              disabled={onlineBusy}
+              onClick={() => void handleRematchOnlineRoom()}
             >
-              <span>Continue with 1-on-1 AI Coach</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <RotateCcw size={15} aria-hidden="true" />
+              <span>New Topic Rematch</span>
             </button>
           </div>
         </div>
@@ -1733,16 +1490,11 @@ export function PartnerTurnStage({
             <button
               key={round.roundNumber}
               type="button"
-              disabled={isRecording || isTranscribing || isOnlineMode}
+              disabled
               className={`partner-round-pill ${isCurrent ? 'is-current' : ''} ${
                 done ? 'is-done' : ''
               }`}
               aria-pressed={isCurrent}
-              onClick={() => {
-                if (isOnlineMode) return;
-                setActiveRoundIdx(idx);
-                persistSnapshot({ activeRoundIdx: idx });
-              }}
             >
               <span className="mono">R{round.roundNumber}</span>
               <span>
@@ -1757,7 +1509,7 @@ export function PartnerTurnStage({
       </div>
 
       {/* 2-Up Side-by-Side Baton Cards (Partner A Left <-> Partner B Right) */}
-      {!isOnlineMode || isOnlineConnected ? (
+      {isOnlineConnected ? (
         <div className="partner-stage-grid">
           {(['A', 'B'] as const).map((side) => {
             const isTurnOwner = activeSpeaker === side;
@@ -1769,8 +1521,7 @@ export function PartnerTurnStage({
             const sideDoneCount = sideRounds.filter((r) =>
               Boolean(effectiveTurns[r.roundNumber])
             ).length;
-            const isMyOnlineSeat =
-              isOnlineConnected && onlineRoom.mySeat === side;
+            const isMyOnlineSeat = onlineRoom.mySeat === side;
 
             return (
               <article
@@ -1798,7 +1549,7 @@ export function PartnerTurnStage({
                             : 'calm'
                       }
                       isRecording={isTurnOwner && isRecording}
-                      isSpeaking={isTurnOwner && starterPlaying}
+                      isSpeaking={false}
                     />
                     <div>
                       <div className="kpi-eyebrow">
@@ -1838,34 +1589,6 @@ export function PartnerTurnStage({
                     >
                       {currentRound.instruction}
                     </p>
-                    <div className="partner-starter-box">
-                      <div className="partner-starter-head">
-                        <span className="kpi-eyebrow">Starter Idea</span>
-                      </div>
-                      <p
-                        style={{
-                          fontSize: '15.5px',
-                          color: 'var(--ink-900)',
-                          marginTop: '6px',
-                          fontWeight: 600,
-                        }}
-                      >
-                        &ldquo;{currentRound.starterExample}&rdquo;
-                      </p>
-                      <div style={{ marginTop: '8px' }}>
-                        <InlineListenRepeatRow
-                          key={`partner-starter-${activeTopicId}-${currentRound.roundNumber}-${currentRound.starterExample}`}
-                          targetText={currentRound.starterExample}
-                          mode="sentence"
-                          compact
-                          disabled={isRecording || isTranscribing}
-                          defaultRate={playbackRate}
-                          contextLabel={`Round ${currentRound.roundNumber} Starter Example`}
-                          listenLabel="Hear Starter Example"
-                          repeatLabel="Practice Starter"
-                        />
-                      </div>
-                    </div>
                   </div>
                 ) : (
                   <div className="partner-waiting-box">
@@ -1969,9 +1692,7 @@ export function PartnerTurnStage({
                 ) : null}
 
                 {isTurnOwner ? (
-                  isOnlineConnected &&
-                  !canRecordCurrentRound &&
-                  onlineRoom.status === 'active' ? (
+                  !canRecordCurrentRound && onlineRoom.status === 'active' ? (
                     <div
                       className="partner-online-waiting-turn"
                       role="status"
@@ -2011,7 +1732,7 @@ export function PartnerTurnStage({
                         </button>
                       ) : null}
                     </div>
-                  ) : !isOnlineConnected || canRecordCurrentRound ? (
+                  ) : canRecordCurrentRound ? (
                     <>
                       <div className="partner-baton-actions">
                         {isRecording ? (
@@ -2069,36 +1790,24 @@ export function PartnerTurnStage({
                               )}
                             </button>
 
-                            {isOnlineConnected ? (
-                              <button
-                                type="button"
-                                className="btn btn-secondary"
-                                style={{ minHeight: '46px' }}
-                                aria-expanded={showTypedTurn}
-                                disabled={isTranscribing || submittingTypedTurn}
-                                onClick={() =>
-                                  setShowTypedTurn((prev) => !prev)
-                                }
-                              >
-                                <Keyboard size={15} aria-hidden="true" />
-                                <span>Quiet-Lab Typed Turn</span>
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                className="btn btn-secondary"
-                                style={{ minHeight: '46px' }}
-                                disabled={isTranscribing}
-                                onClick={handlePassBaton}
-                              >
-                                <span>Pass Mic to Partner →</span>
-                              </button>
-                            )}
+                            <button
+                              type="button"
+                              className="btn btn-secondary"
+                              style={{ minHeight: '46px' }}
+                              aria-expanded={showTypedTurn}
+                              disabled={isTranscribing || submittingTypedTurn}
+                              onClick={() =>
+                                setShowTypedTurn((prev) => !prev)
+                              }
+                            >
+                              <Keyboard size={15} aria-hidden="true" />
+                              <span>Quiet-Lab Typed Turn</span>
+                            </button>
                           </>
                         )}
                       </div>
 
-                      {isOnlineConnected && showTypedTurn && !isRecording ? (
+                      {showTypedTurn && !isRecording ? (
                         <div className="partner-typed-turn-box">
                           <label className="partner-pair-field">
                             <span className="partner-pair-field-label">
@@ -2117,7 +1826,13 @@ export function PartnerTurnStage({
                             />
                           </label>
                           <div className="partner-typed-turn-actions">
-                            <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+                            <span
+                              className="mono"
+                              style={{
+                                fontSize: '12px',
+                                color: 'var(--ink-500)',
+                              }}
+                            >
                               {typedTurnDraft.trim().length} / 450 chars
                             </span>
                             <button
@@ -2184,7 +1899,13 @@ export function PartnerTurnStage({
           <div className="partner-timeline-head">
             <div>
               <div className="kpi-eyebrow">Live Co-Op Dialogue Script</div>
-              <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#04483C' }}>
+              <h2
+                style={{
+                  fontSize: '18px',
+                  fontWeight: 800,
+                  color: '#04483C',
+                }}
+              >
                 Conversation Replay ({completedCount} / {rounds.length} Rounds)
               </h2>
             </div>
@@ -2261,52 +1982,6 @@ export function PartnerTurnStage({
           </div>
         </section>
       ) : null}
-
-      {/* Bottom Partner Footer */}
-      <div className="partner-stage-footer" data-tour="partner-footer-handoff">
-        {isOnlineConnected ? (
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            disabled={isRecording || isTranscribing || onlineBusy}
-            onClick={() => void handleCloseOnlineRoom()}
-          >
-            <Unplug size={14} aria-hidden="true" />
-            <span>Disconnect Online Room</span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            disabled={isRecording || isTranscribing}
-            onClick={() => {
-              setCompletedTurns({});
-              setActiveRoundIdx(0);
-              setSharedPcXpAwarded(false);
-              sharedPcXpClaimKeyRef.current = null;
-              setErrorMsg(null);
-              persistSnapshot({ completedTurns: {}, activeRoundIdx: 0 });
-              showToast(
-                'Partner rounds reset — ready for another pair!',
-                'success'
-              );
-            }}
-          >
-            <RotateCcw size={14} aria-hidden="true" />
-            <span>Reset Pair Rounds</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={isRecording || isTranscribing}
-          onClick={onSwitchToAiCoach}
-        >
-          <span>Continue with 1-on-1 AI Coach</span>
-          <ArrowRight size={15} aria-hidden="true" />
-        </button>
-      </div>
     </section>
   );
 }

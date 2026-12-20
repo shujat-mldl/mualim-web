@@ -1186,7 +1186,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     // Open forced onboarding preview on standalone 2-Up Classmate Partner route
     await page.goto('/speaking-studio?mode=partner&onboarding=1');
     await expect(studioGuide).toContainText(
-      '2-Up Classmate Partner Co-Op Guide'
+      '2-Up Classmate Partner Online Co-Op Guide'
     );
 
     // Active contextual tour causes Topbar Guide button to blink (.is-active) and toggle closed on 1 click
@@ -1203,7 +1203,9 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(tourDock).toContainText('2-Up Partner Lab · Step 1 of 5');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
     await expect(tourDock).toContainText('Step 2 of 5');
-    await expect(tourDock).toContainText('Student 1 & Student 2 Names');
+    await expect(tourDock).toContainText(
+      'Pair Two Accounts with a Temporary Key'
+    );
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
     await expect(tourDock).toContainText('Step 3 of 5');
     await expect(tourDock).toContainText('4-Round Speaking Baton');

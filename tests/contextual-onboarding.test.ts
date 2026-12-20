@@ -857,7 +857,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'partner-name-inputs',
       'partner-rounds-strip',
       'partner-active-baton',
-      'partner-footer-handoff',
+      'partner-pair-lobby',
       'vocab-unit-filter',
       'vocab-view-switcher',
       'vocab-stage',
