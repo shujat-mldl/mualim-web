@@ -341,17 +341,32 @@ describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-
     );
   });
 
-  it('Topbar.tsx implements ArrowDown, ArrowUp, Home, End, and Escape focus-restore on the More menu', () => {
+  it('Topbar.tsx implements ArrowDown, ArrowUp, Home, End, and Escape focus-restore on domain dropdown menus and keeps nav visible down to 961px', () => {
     const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const css = readRepoFile('src/app/globals.css');
 
-    assert.match(topbar, /triggerButtonRef/);
-    assert.match(topbar, /menuContainerRef/);
+    assert.match(topbar, /triggerButtonRefs/);
+    assert.match(topbar, /menuContainerRefs/);
     assert.match(topbar, /event\.key\s*===\s*'ArrowDown'/);
     assert.match(topbar, /event\.key\s*===\s*'ArrowUp'/);
     assert.match(topbar, /event\.key\s*===\s*'Home'/);
     assert.match(topbar, /event\.key\s*===\s*'End'/);
     assert.match(topbar, /event\.key\s*===\s*'Escape'/);
-    assert.match(topbar, /triggerButtonRef\.current\?\.focus\(\)/);
+    assert.match(topbar, /triggerButtonRefs\.current\[[^\]]+\]\?\.focus\(\)/);
+
+    const media1199Match = css.match(
+      /@media\s*\(max-width:\s*1199px\)\s*\{([\s\S]*?)\n\}/
+    );
+    assert.ok(media1199Match, 'Expected @media (max-width: 1199px) block in globals.css');
+    assert.doesNotMatch(
+      media1199Match[1]!,
+      /\.topbar-primary-nav\s*\{[^}]*display:\s*none;/,
+      '@media (max-width: 1199px) must NOT hide .topbar-primary-nav'
+    );
+    assert.match(
+      css,
+      /@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*?\.topbar-primary-nav\s*\{\s*display:\s*none;\s*\}/
+    );
   });
 
   it('IeltsHubClient.tsx wires M7 Dossier tablist roving focus, tabpanel linkage, and touch-visible lesson titles', () => {

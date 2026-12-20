@@ -944,9 +944,70 @@ button {
   border-radius: 14px;
   font-size: 14.5px;
   font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 2px 0 rgba(217, 119, 6, 0.25);
   font-variant-numeric: tabular-nums;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.xp-pill-top:hover {
+  background: #FDE68A;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.xp-pill-top.active {
+  background: linear-gradient(180deg, #0F766E 0%, #04483C 100%);
+  border-color: #04483C;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #022C22;
+}
+
+.xp-pill-top.active:hover {
+  background: linear-gradient(180deg, #0D6930 0%, #043927 100%);
+  border-color: #043927;
+  color: #FFFFFF;
+}
+
+.xp-pill-top.active .xp-progress-label {
+  color: #CCFBF1;
+}
+
+.xp-progress-label {
+  font-family: var(--font-sans, inherit);
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.topbar-staff-return-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 2px solid #0F766E;
+  color: #064E3B;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(4, 72, 60, 0.18);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar-staff-return-pill:hover {
+  background: #D1FAE5;
+  border-color: #04483C;
+  color: #04483C;
 }
 
 .lab-neutral-pill {
@@ -2862,6 +2923,9 @@ select.form-select:not(.game-unit-select) {
     padding: 7px 11px;
     font-size: 13.5px;
   }
+  .xp-progress-label {
+    display: none;
+  }
 }
 
 @media (max-width: 1290px) {
@@ -2884,18 +2948,46 @@ select.form-select:not(.game-unit-select) {
 }
 
 @media (max-width: 1199px) {
+  .topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .topbar-left {
+    gap: 6px;
+  }
+  .topbar-right {
+    gap: 5px;
+  }
+  .hud-brand-link {
+    padding: 3px 7px;
+    min-height: 44px;
+  }
+  .hud-brand-link img {
+    height: 30px;
+    width: auto;
+  }
   .topbar-primary-nav {
+    gap: 2px;
+    padding: 3px;
+  }
+  .topbar-nav-pill {
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+  .xp-pill-top,
+  .urdu-hud-pill {
+    padding: 6px 9px;
+    font-size: 12.5px;
+  }
+  .guide-hud-pill,
+  .signout-pill-top {
+    padding: 7px 10px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  .guide-pill-label,
+  .signout-pill-label {
     display: none;
-  }
-  .hud-back-today-pill {
-    display: inline-flex;
-  }
-  .hud-map-trigger {
-    padding: 7px 12px;
-    min-width: auto;
-  }
-  .hud-map-label {
-    display: inline;
   }
 }
 
@@ -2949,6 +3041,19 @@ select.form-select:not(.game-unit-select) {
   .topbar {
     padding: 0 12px;
     gap: 8px;
+  }
+  .topbar-primary-nav {
+    display: none;
+  }
+  .hud-back-today-pill {
+    display: inline-flex;
+  }
+  .hud-map-trigger {
+    padding: 7px 12px;
+    min-width: auto;
+  }
+  .hud-map-label {
+    display: inline;
   }
   .hud-route-crumb {
     display: none;
@@ -16658,6 +16763,7 @@ select.form-select:not(.game-unit-select) {
   top: calc(100% + 10px);
   left: 0;
   min-width: 292px;
+  max-width: calc(100vw - 24px);
   padding: 8px;
   border-radius: 16px;
   background: #FFFFFF;

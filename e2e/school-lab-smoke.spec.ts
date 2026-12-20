@@ -153,52 +153,72 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(missionHero).toBeVisible();
     await expect(lessonSpine).toBeVisible();
 
-    // Verify Topbar primary nav and right HUD cluster NEVER overlap at 1280x800 and 1440x900
+    // Verify Topbar primary nav and right HUD cluster NEVER overlap across desktop, 125%-scaled school lab PC (1092px), and 1024px tablet
     for (const vp of [
-      { width: 1280, height: 800 },
       { width: 1440, height: 900 },
       { width: 1280, height: 800 },
+      { width: 1092, height: 768 },
+      { width: 1024, height: 768 },
     ]) {
       await page.setViewportSize(vp);
+      await expect(page.locator('.topbar-primary-nav')).toBeVisible();
       const navBox = await page.locator('.topbar-primary-nav').boundingBox();
       const rightBox = await page.locator('.topbar-right').boundingBox();
       expect(navBox).not.toBeNull();
       expect(rightBox).not.toBeNull();
       expect(navBox!.x + navBox!.width).toBeLessThanOrEqual(rightBox!.x - 4);
     }
+    await page.setViewportSize({ width: 1280, height: 800 });
 
-    // Verify collapsible "More" dropdown opens 1-on-1 AI Coach, 2-Up Classmate Partner, Practice & Progress and closes on Escape
-    const moreDropdownTrigger = page.getByRole('button', {
-      name: /^More$/i,
+    // Verify domain-named "Speaking" dropdown opens 1-on-1 AI Coach, 2-Up Classmate Partner & Speaking Feedback and closes on Escape
+    const speakingDropdownTrigger = page.getByRole('button', {
+      name: /^Speaking$/i,
     });
-    await expect(moreDropdownTrigger).toBeVisible();
-    await moreDropdownTrigger.click();
-    const moreDropdownMenu = page.locator('.topbar-dropdown-menu');
-    await expect(moreDropdownMenu).toBeVisible();
-    for (const itemLabel of [
-      '1-on-1 AI Coach',
-      '2-Up Classmate Partner',
-      'Practice',
-      'Progress',
-    ]) {
-      await expect(
-        moreDropdownMenu.getByRole('menuitem', {
-          name: new RegExp(itemLabel, 'i'),
-        })
-      ).toBeVisible();
+    await expect(speakingDropdownTrigger).toBeVisible();
+    await speakingDropdownTrigger.click();
+    const speakingDropdownMenu = page.getByRole('menu', { name: 'Speaking' });
+    await expect(speakingDropdownMenu).toBeVisible();
+    for (const [itemLabel, expectedHref] of [
+      ['1-on-1 AI Coach', '/speaking-studio'],
+      ['2-Up Classmate Partner', '/speaking-studio?mode=partner'],
+      ['Speaking Feedback', '/feedback/latest'],
+    ] as const) {
+      const menuItem = speakingDropdownMenu.getByRole('menuitem', {
+        name: new RegExp(itemLabel, 'i'),
+      });
+      await expect(menuItem).toBeVisible();
+      await expect(menuItem).toHaveAttribute('href', expectedHref);
     }
-    await expect(
-      moreDropdownMenu.getByRole('menuitem', {
-        name: /1-on-1 AI Coach/i,
-      })
-    ).toHaveAttribute('href', '/speaking-studio');
-    await expect(
-      moreDropdownMenu.getByRole('menuitem', {
-        name: /2-Up Classmate Partner/i,
-      })
-    ).toHaveAttribute('href', '/speaking-studio?mode=partner');
     await page.keyboard.press('Escape');
-    await expect(moreDropdownMenu).toBeHidden();
+    await expect(speakingDropdownMenu).toBeHidden();
+
+    // Verify domain-named "Practice" dropdown opens all 4 practice studios and closes on Escape
+    const practiceDropdownTrigger = page.getByRole('button', {
+      name: /^Practice$/i,
+    });
+    await expect(practiceDropdownTrigger).toBeVisible();
+    await practiceDropdownTrigger.click();
+    const practiceDropdownMenu = page.getByRole('menu', { name: 'Practice' });
+    await expect(practiceDropdownMenu).toBeVisible();
+    for (const [itemLabel, expectedHref] of [
+      ['Vocabulary Flashcards', '/practice/vocabulary'],
+      ['Sound & Stress Gym', '/practice/vocabulary?view=workout'],
+      ['Skill Gym', '/practice/writing-grammar'],
+      ['Listening Quests', '/practice/listening'],
+    ] as const) {
+      const menuItem = practiceDropdownMenu.getByRole('menuitem', {
+        name: new RegExp(itemLabel, 'i'),
+      });
+      await expect(menuItem).toBeVisible();
+      await expect(menuItem).toHaveAttribute('href', expectedHref);
+    }
+    await page.keyboard.press('Escape');
+    await expect(practiceDropdownMenu).toBeHidden();
+
+    // Verify Topbar Fluency XP pill is a 1-tap clickable link to /progress
+    const xpProgressLink = page.locator('a.xp-pill-top');
+    await expect(xpProgressLink).toBeVisible();
+    await expect(xpProgressLink).toHaveAttribute('href', '/progress');
 
     // Verify toggling Urdu: ON -> Urdu: OFF renders the English Speaking Focus card inside Today's hero
     const urduToggle = page.locator('.urdu-hud-pill');
@@ -1172,10 +1192,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.locator('[data-tour="studio-mode-switch"]')
     ).toHaveCount(0);
 
-    // Navigate to standalone 2-Up Classmate Partner via Topbar "More" dropdown
-    await page.getByRole('button', { name: /^More$/i }).click();
+    // Navigate to standalone 2-Up Classmate Partner via Topbar "Speaking" dropdown
+    await page.getByRole('button', { name: /^Speaking$/i }).click();
     await page
-      .locator('.topbar-dropdown-menu')
+      .getByRole('menu', { name: 'Speaking' })
       .getByRole('menuitem', { name: /2-Up Classmate Partner/i })
       .click();
     await expect(page).toHaveURL(/\/speaking-studio\?mode=partner/);

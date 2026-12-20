@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   BarChart3,
@@ -15,6 +16,7 @@ import {
   PenLine,
   Sparkles,
   Users,
+  Volume2,
   X,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -59,6 +61,28 @@ export function Sidebar({
 }: SidebarProps) {
   const isStaff =
     student.role === 'teacher' || student.role === 'coordinator';
+
+  const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    const syncSearch = () => {
+      setSearchQuery(window.location.search);
+    };
+    const frameId = window.requestAnimationFrame(syncSearch);
+    window.addEventListener('popstate', syncSearch);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('popstate', syncSearch);
+    };
+  }, [pathname, mobileOpen]);
+
+  const queryParams = new URLSearchParams(searchQuery);
+  const isPartnerMode =
+    pathname.startsWith('/speaking-studio') &&
+    queryParams.get('mode') === 'partner';
+  const isSoundStressMode =
+    pathname.startsWith('/practice/vocabulary') &&
+    queryParams.get('view') === 'workout';
 
   const groups: NavGroupConfig[] = [
     ...(isStaff
@@ -110,13 +134,14 @@ export function Sidebar({
       ],
     },
     {
-      title: 'Practice',
+      title: 'Speaking',
       items: [
         {
           label: '1-on-1 AI Coach',
           tooltip: '1-on-1 AI Coach',
           href: '/speaking-studio',
-          isActive: (path) => path.startsWith('/speaking-studio'),
+          isActive: (path) =>
+            path.startsWith('/speaking-studio') && !isPartnerMode,
           icon: Mic,
           tone: 'mint',
           badge: 'Studio',
@@ -125,9 +150,49 @@ export function Sidebar({
           label: '2-Up Classmate Partner',
           tooltip: '2-Up Classmate Partner',
           href: '/speaking-studio?mode=partner',
-          isActive: () => false,
+          isActive: (path) =>
+            path.startsWith('/speaking-studio') && isPartnerMode,
           icon: Users,
           tone: 'gold',
+        },
+        {
+          label: 'Speaking Feedback',
+          tooltip: 'Speaking Feedback & Retries',
+          href: '/feedback/latest',
+          isActive: (path) => path.startsWith('/feedback'),
+          icon: Sparkles,
+          tone: 'amber',
+        },
+      ],
+    },
+    {
+      title: 'Practice',
+      items: [
+        {
+          label: 'Vocabulary Flashcards',
+          tooltip: 'Vocabulary Flashcards',
+          href: '/practice/vocabulary',
+          isActive: (path) =>
+            path.startsWith('/practice/vocabulary') && !isSoundStressMode,
+          icon: Layers,
+          tone: 'berry',
+        },
+        {
+          label: 'Sound & Stress Gym',
+          tooltip: 'Sound & Stress Gym',
+          href: '/practice/vocabulary?view=workout',
+          isActive: (path) =>
+            path.startsWith('/practice/vocabulary') && isSoundStressMode,
+          icon: Volume2,
+          tone: 'emerald',
+        },
+        {
+          label: 'Skill Gym',
+          tooltip: 'Skill Gym · Grammar & Writing',
+          href: '/practice/writing-grammar',
+          isActive: (path) => path.startsWith('/practice/writing-grammar'),
+          icon: PenLine,
+          tone: 'amber',
         },
         {
           label: 'Listening Quests',
@@ -136,22 +201,6 @@ export function Sidebar({
           isActive: (path) => path.startsWith('/practice/listening'),
           icon: Headphones,
           tone: 'teal',
-        },
-        {
-          label: 'Skill Gym',
-          tooltip: 'Skill Gym · Writing & Grammar',
-          href: '/practice/writing-grammar',
-          isActive: (path) => path.startsWith('/practice/writing-grammar'),
-          icon: PenLine,
-          tone: 'amber',
-        },
-        {
-          label: 'Vocabulary Deck',
-          tooltip: 'Vocabulary Flashcard Studio',
-          href: '/practice/vocabulary',
-          isActive: (path) => path.startsWith('/practice/vocabulary'),
-          icon: Layers,
-          tone: 'berry',
         },
       ],
     },
@@ -173,16 +222,8 @@ export function Sidebar({
       title: 'My Progress',
       items: [
         {
-          label: 'Speaking Feedback',
-          tooltip: 'Speaking Feedback',
-          href: '/feedback/latest',
-          isActive: (path) => path.startsWith('/feedback'),
-          icon: Sparkles,
-          tone: 'gold',
-        },
-        {
           label: 'My Progress',
-          tooltip: 'My Progress',
+          tooltip: 'My Progress & Printable Report',
           href: '/progress',
           isActive: (path) => path.startsWith('/progress'),
           icon: BarChart3,
@@ -239,7 +280,13 @@ export function Sidebar({
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={onNavigate}
+                  onClick={() => {
+                    const queryIdx = item.href.indexOf('?');
+                    setSearchQuery(
+                      queryIdx >= 0 ? item.href.slice(queryIdx) : ''
+                    );
+                    onNavigate?.();
+                  }}
                   className={`nav-item ${active ? 'active' : ''}`}
                   data-tooltip={item.tooltip}
                   title={showCompactMark ? item.tooltip : undefined}

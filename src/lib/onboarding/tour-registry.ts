@@ -623,7 +623,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Switch Urdu glosses ON/OFF anytime, watch your XP climb live, and tap Guide whenever you want a quick tip.',
         highlights: [
           'Urdu: ON/OFF switches Nastaliq Urdu glosses live across every screen',
-          'Fluency XP updates instantly as you complete speaking turns and lessons',
+          'Fluency XP updates live — tap your XP pill anytime to open My Progress',
           'Tap Guide anytime on any page to launch that screen’s pointed walkthrough',
         ],
         urduBody:

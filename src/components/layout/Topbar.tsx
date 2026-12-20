@@ -1,21 +1,26 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  BarChart3,
   ChevronDown,
   Dumbbell,
   GraduationCap,
+  Headphones,
   HelpCircle,
   Languages,
+  Layers,
   Lock,
   LogOut,
   Menu,
   Mic,
+  PenLine,
   Sparkles,
   Trophy,
   Users,
+  Volume2,
   type LucideIcon,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -36,13 +41,20 @@ interface PrimaryNavItem {
   icon?: LucideIcon;
 }
 
-interface StudioDropdownItem {
+interface DropdownRouteFlags {
+  isPartnerMode: boolean;
+  isSoundStressMode: boolean;
+}
+
+interface DomainDropdownItem {
   label: string;
   href: string;
-  isActive: (pathname: string, isPartnerMode: boolean) => boolean;
+  isActive: (pathname: string, flags: DropdownRouteFlags) => boolean;
   description: string;
   icon: LucideIcon;
 }
+
+type DomainDropdownKey = 'speaking' | 'practice';
 
 const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   {
@@ -96,37 +108,62 @@ const DIRECT_BEFORE_DROPDOWN = PRIMARY_NAV_ITEMS.filter(
   (item) => item.group === 'direct' && item.href !== '/ielts'
 );
 
-const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = [
+export const SPEAKING_DROPDOWN_ITEMS: DomainDropdownItem[] = [
   {
     label: '1-on-1 AI Coach',
     href: '/speaking-studio',
-    isActive: (pathname, isPartnerMode) =>
-      (pathname.startsWith('/speaking-studio') && !isPartnerMode) ||
-      pathname.startsWith('/feedback'),
+    isActive: (pathname, { isPartnerMode }) =>
+      pathname.startsWith('/speaking-studio') && !isPartnerMode,
     description: 'Live AI Speaking Coach & 6-Skill Rubric',
     icon: Mic,
   },
   {
     label: '2-Up Classmate Partner',
     href: '/speaking-studio?mode=partner',
-    isActive: (pathname, isPartnerMode) =>
+    isActive: (pathname, { isPartnerMode }) =>
       pathname.startsWith('/speaking-studio') && isPartnerMode,
     description: 'Online Pair Key Co-Op · 4 Rounds',
     icon: Users,
   },
   {
-    label: 'Practice',
+    label: 'Speaking Feedback',
+    href: '/feedback/latest',
+    isActive: (pathname) => pathname.startsWith('/feedback'),
+    description: '6-Skill Radar & Voice-Duel Retries',
+    icon: Sparkles,
+  },
+];
+
+export const PRACTICE_DROPDOWN_ITEMS: DomainDropdownItem[] = [
+  {
+    label: 'Vocabulary Flashcards',
     href: '/practice/vocabulary',
-    isActive: (pathname) => pathname.startsWith('/practice/'),
-    description: 'Vocab Grid, Skill Gym & Listening',
-    icon: Dumbbell,
+    isActive: (pathname, { isSoundStressMode }) =>
+      pathname.startsWith('/practice/vocabulary') && !isSoundStressMode,
+    description: 'Bilingual Cards & Tactile Flip Deck',
+    icon: Layers,
   },
   {
-    label: 'Progress',
-    href: '/progress',
-    isActive: (pathname) => pathname.startsWith('/progress'),
-    description: 'Milestones & 24-Unit Summary',
-    icon: Trophy,
+    label: 'Sound & Stress Gym',
+    href: '/practice/vocabulary?view=workout',
+    isActive: (pathname, { isSoundStressMode }) =>
+      pathname.startsWith('/practice/vocabulary') && isSoundStressMode,
+    description: 'Minimal Pairs & Syllable Stress',
+    icon: Volume2,
+  },
+  {
+    label: 'Skill Gym',
+    href: '/practice/writing-grammar',
+    isActive: (pathname) => pathname.startsWith('/practice/writing-grammar'),
+    description: 'Grammar Patterns & Guided Writing',
+    icon: PenLine,
+  },
+  {
+    label: 'Listening Quests',
+    href: '/practice/listening',
+    isActive: (pathname) => pathname.startsWith('/practice/listening'),
+    description: 'Ear-First Dialogues & Summaries',
+    icon: Headphones,
   },
 ];
 
@@ -157,7 +194,8 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/speaking-studio')) return '1-on-1 AI Coach';
   if (pathname.startsWith('/practice/writing-grammar'))
     return 'Skill Gym · Writing & Grammar';
-  if (pathname.startsWith('/practice/vocabulary')) return 'Vocabulary Deck';
+  if (pathname.startsWith('/practice/vocabulary'))
+    return 'Vocabulary Flashcards';
   if (pathname.startsWith('/feedback')) return 'Speaking Feedback';
   if (pathname.startsWith('/progress')) return 'My Progress';
   if (pathname === '/ielts') return 'IELTS Preparation Studio';
@@ -167,6 +205,11 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
   return 'SpeakUp by Mualim';
+}
+
+function resolveSearchQueryFromHref(href: string): string {
+  const queryIdx = href.indexOf('?');
+  return queryIdx >= 0 ? href.slice(queryIdx) : '';
 }
 
 export function Topbar({
@@ -192,12 +235,35 @@ export function Topbar({
     student.role === 'teacher' ||
     student.role === 'coordinator';
 
-  const [openForPathname, setOpenForPathname] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState<{
+    pathname: string;
+    key: DomainDropdownKey;
+  } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
-  const menuContainerRef = useRef<HTMLDivElement | null>(null);
-  const dropdownOpen = openForPathname === pathname;
+
+  const dropdownRefs = useRef<Record<DomainDropdownKey, HTMLDivElement | null>>(
+    {
+      speaking: null,
+      practice: null,
+    }
+  );
+  const triggerButtonRefs = useRef<
+    Record<DomainDropdownKey, HTMLButtonElement | null>
+  >({
+    speaking: null,
+    practice: null,
+  });
+  const menuContainerRefs = useRef<
+    Record<DomainDropdownKey, HTMLDivElement | null>
+  >({
+    speaking: null,
+    practice: null,
+  });
+
+  const activeOpenKey: DomainDropdownKey | null =
+    openMenu && openMenu.pathname === pathname ? openMenu.key : null;
+  const speakingOpen = activeOpenKey === 'speaking';
+  const practiceOpen = activeOpenKey === 'practice';
 
   useEffect(() => {
     const syncSearch = () => {
@@ -211,32 +277,43 @@ export function Topbar({
     };
   }, [pathname]);
 
+  const queryParams = new URLSearchParams(searchQuery);
   const isPartnerMode =
     pathname.startsWith('/speaking-studio') &&
-    new URLSearchParams(searchQuery).get('mode') === 'partner';
+    queryParams.get('mode') === 'partner';
+  const isSoundStressMode =
+    pathname.startsWith('/practice/vocabulary') &&
+    queryParams.get('view') === 'workout';
+  const routeFlags: DropdownRouteFlags = {
+    isPartnerMode,
+    isSoundStressMode,
+  };
 
-  const activeDropdownItem = STUDIO_DROPDOWN_ITEMS.find((item) =>
-    item.isActive(pathname, isPartnerMode)
+  const speakingActive = SPEAKING_DROPDOWN_ITEMS.some((item) =>
+    item.isActive(pathname, routeFlags)
   );
+  const practiceActive = pathname.startsWith('/practice/');
 
   useEffect(() => {
-    if (!dropdownOpen) return;
+    if (!activeOpenKey) return;
 
     const handlePointerOutside = (event: MouseEvent | TouchEvent) => {
       const target = event.target;
+      const activeContainer = dropdownRefs.current[activeOpenKey];
       if (
-        dropdownRef.current &&
+        activeContainer &&
         target instanceof Node &&
-        !dropdownRef.current.contains(target)
+        !activeContainer.contains(target)
       ) {
-        setOpenForPathname(null);
+        setOpenMenu(null);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setOpenForPathname(null);
-        triggerButtonRef.current?.focus();
+        const closingKey = activeOpenKey;
+        setOpenMenu(null);
+        triggerButtonRefs.current[closingKey]?.focus();
       }
     };
 
@@ -249,13 +326,77 @@ export function Topbar({
       document.removeEventListener('touchstart', handlePointerOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [dropdownOpen]);
+  }, [activeOpenKey]);
 
   useEffect(() => {
     return subscribeLabSignOut(() => {
-      setOpenForPathname(null);
+      setOpenMenu(null);
     });
   }, []);
+
+  const handleToggleMenu = (key: DomainDropdownKey) => {
+    setSearchQuery(window.location.search);
+    setOpenMenu((prev) =>
+      prev && prev.pathname === pathname && prev.key === key
+        ? null
+        : { pathname, key }
+    );
+  };
+
+  const handleTriggerKeyDown = (
+    key: DomainDropdownKey,
+    event: ReactKeyboardEvent<HTMLButtonElement>
+  ) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setSearchQuery(window.location.search);
+      setOpenMenu({ pathname, key });
+      const focusLast = event.key === 'ArrowUp';
+      window.requestAnimationFrame(() => {
+        const items =
+          menuContainerRefs.current[key]?.querySelectorAll<HTMLElement>(
+            '[role="menuitem"]'
+          );
+        if (!items || items.length === 0) return;
+        (focusLast ? items[items.length - 1] : items[0])?.focus();
+      });
+    }
+  };
+
+  const handleMenuKeyDown = (
+    key: DomainDropdownKey,
+    event: ReactKeyboardEvent<HTMLDivElement>
+  ) => {
+    const items = Array.from(
+      menuContainerRefs.current[key]?.querySelectorAll<HTMLElement>(
+        '[role="menuitem"]'
+      ) ?? []
+    );
+    if (items.length === 0) return;
+    const currentIdx = items.indexOf(document.activeElement as HTMLElement);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % items.length : 0;
+      items[nextIdx]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prevIdx =
+        currentIdx >= 0
+          ? (currentIdx - 1 + items.length) % items.length
+          : items.length - 1;
+      items[prevIdx]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      items[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpenMenu(null);
+      triggerButtonRefs.current[key]?.focus();
+    }
+  };
 
   const routeLabel = getCurrentRouteLabel(pathname);
 
@@ -305,87 +446,43 @@ export function Topbar({
                 );
               })}
 
-              <div className="topbar-dropdown-wrap" ref={dropdownRef}>
+              <div
+                className="topbar-dropdown-wrap"
+                ref={(node) => {
+                  dropdownRefs.current.speaking = node;
+                }}
+              >
                 <button
-                  ref={triggerButtonRef}
+                  ref={(node) => {
+                    triggerButtonRefs.current.speaking = node;
+                  }}
                   type="button"
-                  className={`topbar-nav-pill topbar-dropdown-trigger ${activeDropdownItem ? 'active' : ''} ${dropdownOpen ? 'is-open' : ''}`}
+                  className={`topbar-nav-pill topbar-dropdown-trigger ${speakingActive ? 'active' : ''} ${speakingOpen ? 'is-open' : ''}`}
                   aria-haspopup="true"
-                  aria-expanded={dropdownOpen}
-                  onClick={() => {
-                    setSearchQuery(window.location.search);
-                    setOpenForPathname((prev) =>
-                      prev === pathname ? null : pathname
-                    );
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                      event.preventDefault();
-                      setSearchQuery(window.location.search);
-                      setOpenForPathname(pathname);
-                      const focusLast = event.key === 'ArrowUp';
-                      window.requestAnimationFrame(() => {
-                        const items =
-                          menuContainerRef.current?.querySelectorAll<HTMLElement>(
-                            '[role="menuitem"]'
-                          );
-                        if (!items || items.length === 0) return;
-                        (focusLast ? items[items.length - 1] : items[0])?.focus();
-                      });
-                    }
-                  }}
+                  aria-expanded={speakingOpen}
+                  onClick={() => handleToggleMenu('speaking')}
+                  onKeyDown={(event) => handleTriggerKeyDown('speaking', event)}
                 >
-                  <span>More</span>
+                  <span>Speaking</span>
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
-                    className={`topbar-dropdown-chevron ${dropdownOpen ? 'is-rotated' : ''}`}
+                    className={`topbar-dropdown-chevron ${speakingOpen ? 'is-rotated' : ''}`}
                   />
                 </button>
 
-                {dropdownOpen ? (
+                {speakingOpen ? (
                   <div
-                    ref={menuContainerRef}
+                    ref={(node) => {
+                      menuContainerRefs.current.speaking = node;
+                    }}
                     className="topbar-dropdown-menu"
                     role="menu"
-                    aria-label="More"
-                    onKeyDown={(event) => {
-                      const items = Array.from(
-                        menuContainerRef.current?.querySelectorAll<HTMLElement>(
-                          '[role="menuitem"]'
-                        ) ?? []
-                      );
-                      if (items.length === 0) return;
-                      const currentIdx = items.indexOf(
-                        document.activeElement as HTMLElement
-                      );
-                      if (event.key === 'ArrowDown') {
-                        event.preventDefault();
-                        const nextIdx =
-                          currentIdx >= 0 ? (currentIdx + 1) % items.length : 0;
-                        items[nextIdx]?.focus();
-                      } else if (event.key === 'ArrowUp') {
-                        event.preventDefault();
-                        const prevIdx =
-                          currentIdx >= 0
-                            ? (currentIdx - 1 + items.length) % items.length
-                            : items.length - 1;
-                        items[prevIdx]?.focus();
-                      } else if (event.key === 'Home') {
-                        event.preventDefault();
-                        items[0]?.focus();
-                      } else if (event.key === 'End') {
-                        event.preventDefault();
-                        items[items.length - 1]?.focus();
-                      } else if (event.key === 'Escape') {
-                        event.preventDefault();
-                        setOpenForPathname(null);
-                        triggerButtonRef.current?.focus();
-                      }
-                    }}
+                    aria-label="Speaking"
+                    onKeyDown={(event) => handleMenuKeyDown('speaking', event)}
                   >
-                    {STUDIO_DROPDOWN_ITEMS.map((item) => {
-                      const itemActive = item.isActive(pathname, isPartnerMode);
+                    {SPEAKING_DROPDOWN_ITEMS.map((item) => {
+                      const itemActive = item.isActive(pathname, routeFlags);
                       const Icon = item.icon;
                       return (
                         <Link
@@ -396,11 +493,82 @@ export function Topbar({
                           aria-current={itemActive ? 'page' : undefined}
                           onClick={() => {
                             setSearchQuery(
-                              item.href.includes('mode=partner')
-                                ? '?mode=partner'
-                                : ''
+                              resolveSearchQueryFromHref(item.href)
                             );
-                            setOpenForPathname(null);
+                            setOpenMenu(null);
+                          }}
+                        >
+                          <span
+                            className="topbar-dropdown-item-icon"
+                            aria-hidden="true"
+                          >
+                            <Icon size={16} />
+                          </span>
+                          <span className="topbar-dropdown-item-copy">
+                            <span className="topbar-dropdown-item-label">
+                              {item.label}
+                            </span>
+                            <span className="topbar-dropdown-item-desc">
+                              {item.description}
+                            </span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+
+              <div
+                className="topbar-dropdown-wrap"
+                ref={(node) => {
+                  dropdownRefs.current.practice = node;
+                }}
+              >
+                <button
+                  ref={(node) => {
+                    triggerButtonRefs.current.practice = node;
+                  }}
+                  type="button"
+                  className={`topbar-nav-pill topbar-dropdown-trigger ${practiceActive ? 'active' : ''} ${practiceOpen ? 'is-open' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded={practiceOpen}
+                  onClick={() => handleToggleMenu('practice')}
+                  onKeyDown={(event) => handleTriggerKeyDown('practice', event)}
+                >
+                  <span>Practice</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`topbar-dropdown-chevron ${practiceOpen ? 'is-rotated' : ''}`}
+                  />
+                </button>
+
+                {practiceOpen ? (
+                  <div
+                    ref={(node) => {
+                      menuContainerRefs.current.practice = node;
+                    }}
+                    className="topbar-dropdown-menu"
+                    role="menu"
+                    aria-label="Practice"
+                    onKeyDown={(event) => handleMenuKeyDown('practice', event)}
+                  >
+                    {PRACTICE_DROPDOWN_ITEMS.map((item) => {
+                      const itemActive = item.isActive(pathname, routeFlags);
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          className={`topbar-dropdown-item ${itemActive ? 'active' : ''}`}
+                          aria-current={itemActive ? 'page' : undefined}
+                          onClick={() => {
+                            setSearchQuery(
+                              resolveSearchQueryFromHref(item.href)
+                            );
+                            setOpenMenu(null);
                           }}
                         >
                           <span
@@ -459,19 +627,34 @@ export function Topbar({
 
       <div className="topbar-right">
         {isTeacherContext ? (
-          <span className="badge badge-teal">
-            School Analytics · Read-Only
-          </span>
+          isTeacherRoute ? (
+            <span className="badge badge-teal">
+              School Analytics · Read-Only
+            </span>
+          ) : (
+            <Link
+              href="/teacher"
+              className="topbar-staff-return-pill"
+              title="Return to Teacher Cohort Analytics"
+            >
+              <BarChart3 size={15} aria-hidden="true" />
+              <span>Cohort Analytics</span>
+            </Link>
+          )
         ) : (
           <>
-            <span
-              className="xp-pill-top mono"
-              title="Total Fluency XP earned from speaking turns, lessons, and coaching retries"
-              aria-live="polite"
+            <Link
+              href="/progress"
+              className={`xp-pill-top mono${pathname.startsWith('/progress') ? ' active' : ''}`}
+              aria-current={pathname.startsWith('/progress') ? 'page' : undefined}
+              title="Open My Progress, Fluency Milestones & Printable Report"
             >
-              <Sparkles size={15} aria-hidden="true" />
-              <span>{fluencyXp.toLocaleString('en-US')} XP</span>
-            </span>
+              <Trophy size={15} aria-hidden="true" />
+              <span aria-live="polite">
+                {fluencyXp.toLocaleString('en-US')} XP
+              </span>
+              <span className="xp-progress-label">· Progress</span>
+            </Link>
 
             <button
               type="button"

@@ -277,20 +277,45 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       /\.today-band-3\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
     );
 
-    // SS2: Collapsible Topbar "More" dropdown grouping Speaking Studio, 2-Up Classmate Partner, Practice & Progress
-    assert.match(topbar, /STUDIO_DROPDOWN_ITEMS/);
+    // SS2: Domain-named Topbar dropdowns ("Speaking" & "Practice") + 1-tap XP -> /progress link
+    assert.match(topbar, /SPEAKING_DROPDOWN_ITEMS/);
+    assert.match(topbar, /PRACTICE_DROPDOWN_ITEMS/);
     assert.match(topbar, /topbar-dropdown-trigger/);
     assert.match(topbar, /topbar-dropdown-menu/);
-    assert.match(topbar, /<span>More<\/span>/);
-    assert.match(topbar, /aria-label="More"/);
+    assert.match(topbar, /<span>Speaking<\/span>/);
+    assert.match(topbar, /aria-label="Speaking"/);
+    assert.match(topbar, /<span>Practice<\/span>/);
+    assert.match(topbar, /aria-label="Practice"/);
     assert.match(topbar, /label:\s*'Today'/);
     assert.match(topbar, /label:\s*'Learning Path'/);
     assert.match(topbar, /label:\s*'IELTS'/);
     assert.match(topbar, /label:\s*'1-on-1 AI Coach'/);
     assert.match(topbar, /label:\s*'2-Up Classmate Partner'/);
     assert.match(topbar, /href:\s*'\/speaking-studio\?mode=partner'/);
-    assert.match(topbar, /label:\s*'Practice'/);
-    assert.match(topbar, /label:\s*'Progress'/);
+    assert.match(
+      topbar,
+      /label:\s*'Speaking Feedback'[\s\S]*?href:\s*'\/feedback\/latest'/
+    );
+    assert.match(
+      topbar,
+      /label:\s*'Vocabulary Flashcards'[\s\S]*?href:\s*'\/practice\/vocabulary'/
+    );
+    assert.match(
+      topbar,
+      /label:\s*'Sound & Stress Gym'[\s\S]*?href:\s*'\/practice\/vocabulary\?view=workout'/
+    );
+    assert.match(
+      topbar,
+      /label:\s*'Skill Gym'[\s\S]*?href:\s*'\/practice\/writing-grammar'/
+    );
+    assert.match(
+      topbar,
+      /label:\s*'Listening Quests'[\s\S]*?href:\s*'\/practice\/listening'/
+    );
+    assert.match(
+      topbar,
+      /<Link[\s\S]*?href="\/progress"[\s\S]*?className=\{`xp-pill-top/
+    );
     assert.match(topbar, /subscribeLabSignOut/);
     assert.match(
       css,
