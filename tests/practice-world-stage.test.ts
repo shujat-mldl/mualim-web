@@ -47,6 +47,9 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     assert.match(client, /\/dashboard/);
     assert.match(client, /ArrowRight/);
     assert.match(client, /ArrowLeft/);
+    assert.match(client, /labInitiallyUntouched=\{false\}/);
+    assert.match(client, /'Sound & Stress Gym'/);
+    assert.match(client, /'Vocabulary Flashcard Studio'/);
   });
 
   it('WritingGrammarLabClient delivers Sweatband Coach Skill Gym, .puzzle-slot blanks, #writing hash support, and zero active-recording blue', () => {
@@ -64,6 +67,8 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     assert.match(gym, /Full Sheet/);
     assert.match(gym, /keyword-chip-live/);
     assert.match(gym, /autoComplete="off"/);
+    assert.match(gym, /labInitiallyUntouched=\{false\}/);
+    assert.doesNotMatch(gym, /Unit Vocab Deck/);
     assert.doesNotMatch(gym, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 
@@ -445,6 +450,10 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     assert.match(listeningClient, /URL\.createObjectURL/);
     assert.match(listeningClient, /URL\.revokeObjectURL/);
     assert.match(listeningClient, /subscribeLabSignOut/);
+    assert.match(listeningClient, /labInitiallyUntouched=\{false\}/);
+    assert.match(listeningClient, /No Speakers \/ Quiet-Lab/);
+    assert.doesNotMatch(listeningClient, /Unit Vocabulary Deck/);
+    assert.doesNotMatch(listeningClient, /My lab PC has no speakers/);
     assert.doesNotMatch(listeningClient, /\blocalStorage\b/);
     assert.doesNotMatch(
       listeningClient,

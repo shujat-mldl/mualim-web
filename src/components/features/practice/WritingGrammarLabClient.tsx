@@ -10,7 +10,6 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -112,9 +111,6 @@ export function WritingGrammarLabClient({
   const router = useRouter();
   const { showToast } = useToast();
 
-  const [labInitiallyUntouched] = useState(() =>
-    Object.values(initialExtraWritingByUnit).every((rec) => !rec.feedbackText)
-  );
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>(initialTab);
@@ -897,37 +893,13 @@ export function WritingGrammarLabClient({
 
       {/* Sweatband Coach Skill Gym Hero Banner */}
       <section className="skill-gym-hero">
-        <div className="skill-gym-hero-top">
-          <div className="skill-gym-links">
-            <Link
-              href={`/units/${selectedUnit.id}`}
-              className="lesson-node-link"
-            >
-              <MapPin size={14} aria-hidden="true" />
-              <span>Unit {selectedUnit.orderIndex} Quest Hub</span>
-            </Link>
-            <Link
-              href={`/practice/vocabulary?unit=${encodeURIComponent(selectedUnit.id)}`}
-              className="lesson-node-link"
-            >
-              <BookOpen size={14} aria-hidden="true" />
-              <span>Unit Vocab Deck</span>
-            </Link>
-          </div>
-
-          <span className="gym-streak-pill" aria-live="polite">
-            <Star size={14} aria-hidden="true" />
-            <span className="mono">★ {starStreak} Streak</span>
-          </span>
-        </div>
-
         <div className="skill-gym-hero-main">
           <div className="skill-gym-identity">
             <SpeakUpCoachAvatar
-              size={74}
+              size={48}
               variant={isCurrentUnitAced ? 'celebrating' : 'gym'}
             />
-            <div>
+            <div style={{ minWidth: 0, flex: 1 }}>
               <div
                 style={{
                   display: 'flex',
@@ -936,11 +908,6 @@ export function WritingGrammarLabClient({
                   flexWrap: 'wrap',
                 }}
               >
-                <h1
-                  style={{ fontSize: '23px', fontWeight: 800, color: '#FFFFFF' }}
-                >
-                  SpeakUp Skill Gym
-                </h1>
                 <span
                   className="badge"
                   style={{
@@ -951,18 +918,29 @@ export function WritingGrammarLabClient({
                 >
                   Zero-Penalty Practice
                 </span>
+                <span className="gym-streak-pill" aria-live="polite">
+                  <Star size={13} aria-hidden="true" />
+                  <span className="mono">★ {starStreak} Streak</span>
+                </span>
+                <Link
+                  href={`/units/${selectedUnit.id}`}
+                  className="lesson-node-link"
+                >
+                  <MapPin size={13} aria-hidden="true" />
+                  <span>Unit {selectedUnit.orderIndex} →</span>
+                </Link>
               </div>
-              <p
+              <h1
                 style={{
-                  fontSize: '13.5px',
-                  color: '#CBD5E1',
-                  marginTop: '4px',
+                  fontSize: '20.5px',
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  lineHeight: 1.2,
+                  margin: '3px 0 0',
                 }}
               >
-                Snap word tiles into grammar blanks and coach your writing with
-                live keyword lights — practice here never changes your active
-                unit.
-              </p>
+                SpeakUp Skill Gym
+              </h1>
             </div>
           </div>
 
@@ -1047,7 +1025,7 @@ export function WritingGrammarLabClient({
         variant="skill-gym"
         studentId={studentId}
         hasZeroProgress={hasZeroProgress}
-        labInitiallyUntouched={labInitiallyUntouched}
+        labInitiallyUntouched={false}
         activeTab={activeTab}
         drillChecked={isGrammarChecked}
         writingEvaluated={Boolean(currentFeedback)}
@@ -1060,7 +1038,7 @@ export function WritingGrammarLabClient({
         }
       />
 
-      <section className="mualim-card" style={{ padding: '24px' }}>
+      <section className="mualim-card skill-gym-workspace-card">
         {activeTab === 'grammar' ? (
           <div
             role="tabpanel"
@@ -1166,11 +1144,11 @@ export function WritingGrammarLabClient({
                   </button>
                 </div>
               </div>
-              <div className="instruction-strip-text">
-                {activeAiGrammar
-                  ? `Fresh 5-question practice drill targeting ${selectedUnit.focusSkills} (${selectedUnit.stage} Stage).`
-                  : extra.grammarLead}
-              </div>
+              {activeAiGrammar ? (
+                <div className="instruction-strip-text">
+                  {`Fresh 5-question practice drill targeting ${selectedUnit.focusSkills} (${selectedUnit.stage} Stage).`}
+                </div>
+              ) : null}
             </div>
 
             {/* Q1..Qn Jumper Pills in Card Deck Mode */}
@@ -1567,7 +1545,7 @@ export function WritingGrammarLabClient({
                   id="wlabWritingInput"
                   autoComplete="off"
                   className="form-textarea"
-                  rows={8}
+                  rows={7}
                   value={currentDraft}
                   placeholder={activeWritingPlaceholder}
                   aria-describedby="wlabWritingWordCount"

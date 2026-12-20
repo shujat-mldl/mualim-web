@@ -12,14 +12,12 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  BookOpen,
   Check,
   ChevronDown,
   Compass,
   Eye,
   EyeOff,
   Headphones,
-  Layers,
   Loader2,
   Lock,
   Mic,
@@ -916,30 +914,25 @@ export function ListeningQuestsClient({
         <div className="vocab-hero-left">
           <div className="vocab-hero-identity">
             <SpeakUpCoachAvatar
-              size={64}
+              size={48}
               variant={
                 isCurrentQuestSummaryMastered ? 'celebrating' : 'natural'
               }
               isSpeaking={isScenePlaying || ttsSnapshot.phase !== 'idle'}
               isRecording={isRecording}
             />
-            <div>
+            <div style={{ minWidth: 0, flex: 1 }}>
               <h1
-                style={{ fontSize: '23px', fontWeight: 800, color: '#FFFFFF' }}
+                style={{
+                  fontSize: '20.5px',
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  lineHeight: 1.2,
+                  margin: 0,
+                }}
               >
                 Ear-First Listening Quests
               </h1>
-              <p
-                style={{
-                  fontSize: '13.5px',
-                  color: '#CBD5E1',
-                  marginTop: '3px',
-                }}
-              >
-                Listen to multi-voice Pakistani scenes first, pass 2 quick
-                checks to unlock the synced transcript, then record a 20-second
-                spoken summary for +20 Fluency XP.
-              </p>
             </div>
           </div>
         </div>
@@ -969,7 +962,7 @@ export function ListeningQuestsClient({
         variant="listening"
         studentId={studentId}
         hasZeroProgress={hasZeroProgress}
-        labInitiallyUntouched={completedQuestsCount === 0}
+        labInitiallyUntouched={false}
         hasListened={hasListenedActiveQuest}
         transcriptUnlocked={isTranscriptUnlocked}
         summaryMastered={isCurrentQuestSummaryMastered}
@@ -1039,12 +1032,12 @@ export function ListeningQuestsClient({
                   type="button"
                   className={`studio-pill-btn ${isSelected ? 'active' : ''}`}
                   aria-pressed={isSelected}
+                  title={`Quest ${quest.questNumberInUnit}: ${quest.title}`}
+                  aria-label={`Quest ${quest.questNumberInUnit}: ${quest.title}`}
                   onClick={() => handleSelectQuest(quest.questId)}
                 >
                   {isDone ? <Check size={13} aria-hidden="true" /> : null}
-                  <span>
-                    Quest {quest.questNumberInUnit} · {quest.title}
-                  </span>
+                  <span>Quest {quest.questNumberInUnit}</span>
                 </button>
               );
             })}
@@ -1056,15 +1049,7 @@ export function ListeningQuestsClient({
             href={`/units/${selectedUnit.id}`}
             className="btn btn-secondary btn-sm"
           >
-            <BookOpen size={14} aria-hidden="true" />
-            <span>Unit {selectedUnit.orderIndex} Quest Hub</span>
-          </Link>
-          <Link
-            href={`/practice/vocabulary?unit=${encodeURIComponent(selectedUnit.id)}`}
-            className="btn btn-ghost btn-sm"
-          >
-            <Layers size={14} aria-hidden="true" />
-            <span>Unit Vocabulary Deck</span>
+            <span>Unit {selectedUnit.orderIndex} →</span>
           </Link>
         </div>
       </section>
@@ -1233,13 +1218,13 @@ export function ListeningQuestsClient({
         {!isTranscriptUnlocked ? (
           <div
             style={{
-              padding: '16px',
+              padding: '12px 14px',
               borderRadius: '14px',
               background: 'linear-gradient(180deg, #F0FDFA 0%, #F8FAFC 100%)',
               border: '1.5px dashed #5EEAD4',
               display: 'flex',
               flexDirection: 'column',
-              gap: '10px',
+              gap: '8px',
             }}
           >
             <div
@@ -1249,7 +1234,7 @@ export function ListeningQuestsClient({
                 gap: '8px',
                 color: 'var(--teal-700)',
                 fontWeight: 800,
-                fontSize: '14.5px',
+                fontSize: '14px',
               }}
             >
               <Lock size={15} aria-hidden="true" />
@@ -1261,9 +1246,9 @@ export function ListeningQuestsClient({
 
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-                gap: '8px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '6px',
               }}
             >
               {activeQuest.turns.map((turn, idx) => {
@@ -1272,13 +1257,13 @@ export function ListeningQuestsClient({
                   <div
                     key={`${turn.speaker}-${idx}`}
                     style={{
-                      padding: '9px 12px',
-                      borderRadius: '10px',
+                      padding: '5px 10px',
+                      borderRadius: '999px',
                       background: isActiveTurn ? '#CCFBF1' : '#FFFFFF',
                       border: isActiveTurn
                         ? '1.5px solid var(--teal-600)'
                         : '1px solid #E2E8F0',
-                      fontSize: '13.5px',
+                      fontSize: '13px',
                       fontWeight: isActiveTurn ? 800 : 600,
                       color: isActiveTurn ? 'var(--teal-700)' : '#334155',
                     }}
@@ -1288,33 +1273,6 @@ export function ListeningQuestsClient({
                 );
               })}
             </div>
-
-            <label
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '13.5px',
-                color: '#334155',
-                cursor: 'pointer',
-              }}
-            >
-              <input
-                type="checkbox"
-                checked={noSpeakersFallback}
-                onChange={(event) =>
-                  setNoSpeakersFallback(event.target.checked)
-                }
-                style={{
-                  accentColor: 'var(--teal-600)',
-                  width: '15px',
-                  height: '15px',
-                }}
-              />
-              <span>
-                My lab PC has no speakers — unlock reading transcript
-              </span>
-            </label>
           </div>
         ) : (
           <div
@@ -1437,7 +1395,7 @@ export function ListeningQuestsClient({
         className="mualim-card"
         data-tour="listening-comprehension"
         aria-label="Beat 2: Comprehension checks"
-        style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
+        style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
       >
         <div
           style={{
@@ -1489,7 +1447,7 @@ export function ListeningQuestsClient({
           </div>
         ) : null}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {activeQuest.comprehensionQs.map((q) => {
             const selectedOpt = currentAnswers[q.id];
             const isLockedRight = Boolean(currentLockedCorrect[q.id]);
@@ -1499,7 +1457,7 @@ export function ListeningQuestsClient({
               <div
                 key={q.id}
                 style={{
-                  padding: '14px',
+                  padding: '11px 13px',
                   borderRadius: '12px',
                   background: isLockedRight ? 'var(--emerald-50)' : '#F8FAFC',
                   border: isLockedRight
@@ -1509,7 +1467,7 @@ export function ListeningQuestsClient({
                       : '1.5px solid #E2E8F0',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '10px',
+                  gap: '8px',
                 }}
               >
                 <p
@@ -1527,7 +1485,7 @@ export function ListeningQuestsClient({
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '8px',
+                    gap: '6px',
                   }}
                   role="group"
                   aria-label={q.prompt}
@@ -1548,7 +1506,7 @@ export function ListeningQuestsClient({
                           alignItems: 'flex-start',
                           gap: '10px',
                           textAlign: 'left',
-                          padding: '10px 12px',
+                          padding: '8px 11px',
                           borderRadius: '10px',
                           fontSize: '14.5px',
                           lineHeight: 1.5,
@@ -1663,7 +1621,7 @@ export function ListeningQuestsClient({
         }`}
         data-tour="listening-summary-mic"
         aria-label="Beat 3: 20-second spoken summary challenge"
-        style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
+        style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
       >
         <div
           style={{
@@ -1702,7 +1660,7 @@ export function ListeningQuestsClient({
           </div>
 
           <div className="rehearsal-ring-wrap">
-            <svg width="78" height="78" viewBox="0 0 78 78" aria-hidden="true">
+            <svg width="66" height="66" viewBox="0 0 78 78" aria-hidden="true">
               <circle
                 cx="39"
                 cy="39"

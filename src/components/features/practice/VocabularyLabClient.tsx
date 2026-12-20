@@ -250,9 +250,6 @@ export function VocabularyLabClient({
   const router = useRouter();
   const { showToast } = useToast();
 
-  const [labInitiallyUntouched] = useState(() =>
-    initialVocabProgress.every((item) => !item.practiced)
-  );
   const [filterUnitId, setFilterUnitId] = useState(initialFilterUnitId);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [statusFilter, setStatusFilter] = useState<VocabStatusFilter>('all');
@@ -1665,7 +1662,7 @@ export function VocabularyLabClient({
         <div className="vocab-hero-left">
           <div className="vocab-hero-identity">
             <SpeakUpCoachAvatar
-              size={70}
+              size={48}
               variant={
                 micPhase === 'recording'
                   ? 'natural'
@@ -1677,32 +1674,34 @@ export function VocabularyLabClient({
               isRecording={micPhase === 'recording'}
             />
             <div style={{ minWidth: 0, flex: 1 }}>
-              <span className="hero-eyebrow-pill">
-                SPOKEN LEXICON · {allCards.length} WORDS
-              </span>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                  marginBottom: '3px',
+                }}
+              >
+                <span className="hero-eyebrow-pill" style={{ marginBottom: 0 }}>
+                  {viewMode === 'workout'
+                    ? 'PHONOLOGY & STRESS GYM'
+                    : `SPOKEN LEXICON · ${allCards.length} WORDS`}
+                </span>
+              </div>
               <h1
                 style={{
-                  fontSize: '24px',
+                  fontSize: '20.5px',
                   fontWeight: 800,
                   color: '#FFFFFF',
                   lineHeight: 1.2,
                   margin: 0,
                 }}
               >
-                Vocabulary Flashcard Studio
+                {viewMode === 'workout'
+                  ? 'Sound & Stress Gym'
+                  : 'Vocabulary Flashcard Studio'}
               </h1>
-              <p
-                style={{
-                  fontSize: '14.5px',
-                  color: '#ECFDF5',
-                  marginTop: '5px',
-                  lineHeight: 1.48,
-                }}
-              >
-                Scan words side-by-side in the grid, switch to Flashcard Deck to
-                flip and recall, or drill pronunciation at 0.85x slow and 1.0x
-                natural pace.
-              </p>
             </div>
           </div>
         </div>
@@ -1711,8 +1710,8 @@ export function VocabularyLabClient({
           {/* Live Progress Ring */}
           <div className="vocab-progress-pill">
             <svg
-              width="56"
-              height="56"
+              width="42"
+              height="42"
               viewBox="0 0 58 58"
               role="img"
               aria-label={`Vocabulary practiced: ${practicedCount} of ${allCards.length} words (${progressPct}%)`}
@@ -1750,18 +1749,17 @@ export function VocabularyLabClient({
                 {progressPct}%
               </text>
             </svg>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <span
                 className="mono"
-                style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF' }}
+                style={{ fontSize: '13.5px', fontWeight: 800, color: '#FFFFFF' }}
               >
-                {verifiedCount} verified · {practicedCount} of {allCards.length}
+                {verifiedCount} verified · {practicedCount}/{allCards.length}
               </span>
               <span
-                style={{ fontSize: '12.5px', fontWeight: 600, color: '#A7F3D0' }}
+                style={{ fontSize: '12px', fontWeight: 600, color: '#A7F3D0' }}
               >
-                {Math.max(0, allCards.length - practicedCount)} remaining ·
-                practiced aloud
+                {Math.max(0, allCards.length - practicedCount)} remaining
               </span>
             </div>
           </div>
@@ -1810,7 +1808,7 @@ export function VocabularyLabClient({
         variant="vocabulary"
         studentId={studentId}
         hasZeroProgress={hasZeroProgress}
-        labInitiallyUntouched={labInitiallyUntouched}
+        labInitiallyUntouched={false}
         practicedCount={practicedCount}
         totalCount={allCards.length}
         viewMode={viewMode}
@@ -2062,7 +2060,7 @@ export function VocabularyLabClient({
                       display: 'flex',
                       gap: '6px',
                       flexWrap: 'wrap',
-                      marginBottom: '12px',
+                      marginBottom: '8px',
                     }}
                     role="group"
                     aria-label="Filter minimal pairs by sound family"
@@ -2106,15 +2104,6 @@ export function VocabularyLabClient({
                       <span className="badge badge-teal">
                         {drill.familyLabel}
                       </span>
-                      <span
-                        style={{
-                          fontSize: '14px',
-                          fontWeight: 600,
-                          color: '#334155',
-                        }}
-                      >
-                        Ear &amp; Voice Contrast Drill
-                      </span>
                     </div>
                     {isPairVerified ? (
                       <span className="badge badge-emerald">
@@ -2130,8 +2119,8 @@ export function VocabularyLabClient({
                       display: 'grid',
                       gridTemplateColumns:
                         'repeat(auto-fit, minmax(220px, 1fr))',
-                      gap: '12px',
-                      marginTop: '14px',
+                      gap: '10px',
+                      marginTop: '10px',
                     }}
                   >
                     {[
@@ -2156,13 +2145,13 @@ export function VocabularyLabClient({
                         <div
                           key={side.slot}
                           style={{
-                            padding: '14px 16px',
+                            padding: '11px 14px',
                             borderRadius: '14px',
                             background: '#F8FAFC',
                             border: '1.5px solid #CBD5E1',
                             display: 'flex',
                             flexDirection: 'column',
-                            gap: '8px',
+                            gap: '6px',
                           }}
                         >
                           <div
@@ -3305,12 +3294,6 @@ export function VocabularyLabClient({
                   <span className="badge badge-neutral mono">
                     Card {safeDeckIndex + 1} of {orderedCards.length}
                   </span>
-                  <span
-                    style={{ fontSize: '12px', color: 'var(--ink-500)' }}
-                    aria-hidden="true"
-                  >
-                    Tip: use ← / → keys
-                  </span>
                   {shuffleOrder ? (
                     <button
                       type="button"
@@ -3395,7 +3378,7 @@ export function VocabularyLabClient({
                         gap: '8px',
                         flexWrap: 'wrap',
                         justifyContent: 'center',
-                        padding: '6px 12px',
+                        padding: '5px 12px',
                         borderRadius: '999px',
                         background: 'var(--teal-50)',
                         border: '1.5px solid var(--teal-100)',
@@ -3406,9 +3389,6 @@ export function VocabularyLabClient({
                       <strong className="mono">
                         Word Stress: {cardStress.stressPatternLabel}
                       </strong>
-                      <span style={{ color: '#334155', fontWeight: 600 }}>
-                        Make the CAPS syllable slightly louder &amp; longer
-                      </span>
                     </div>
                   ) : null}
 
@@ -3549,15 +3529,16 @@ export function VocabularyLabClient({
                       </div>
                       <p
                         style={{
-                          fontSize: '15px',
+                          fontSize: '14px',
                           color: '#1E293B',
-                          lineHeight: 1.55,
-                          marginTop: '4px',
+                          lineHeight: 1.45,
+                          marginTop: '2px',
+                          marginBottom: 0,
                         }}
                       >
                         {isVerified
-                          ? 'Whole sentence verified! Repeat the sentence aloud again anytime.'
-                          : `Repeat the whole example sentence aloud to verify "${card.word}" in context and earn +5 Fluency XP.`}
+                          ? 'Whole sentence verified — repeat aloud anytime.'
+                          : `Say the full example sentence aloud to verify "${card.word}" (+5 XP).`}
                       </p>
                     </div>
 
@@ -3869,7 +3850,7 @@ export function VocabularyLabClient({
                       }}
                     >
                       <span className="badge badge-neutral">
-                        Unit {card.unitNumber} · {card.stage}
+                        Unit {card.unitNumber}
                       </span>
                       {isVerified ? (
                         <span className="badge badge-emerald">

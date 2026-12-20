@@ -19637,6 +19637,119 @@ select.form-select:not(.game-unit-select) {
   border-radius: 12px;
 }
 
+/* Practice Dropdown Pages High-Signal Declutter (Vocabulary, Sound Gym, Skill Gym, Listening) */
+.practice-subnav {
+  padding: 4px 6px;
+  border-radius: 13px;
+}
+
+.practice-subnav-tabs {
+  gap: 4px;
+}
+
+.practice-subnav-link {
+  padding: 6px 12px;
+  font-size: 13.5px;
+  min-height: 36px;
+  border-radius: 9px;
+}
+
+@media (pointer: coarse) {
+  .practice-subnav-link {
+    min-height: 44px;
+  }
+}
+
+.vocab-studio-shell,
+.skill-gym-shell {
+  gap: 10px;
+}
+
+.vocab-studio-hero,
+.skill-gym-hero {
+  padding: 12px 16px;
+  border-radius: 16px;
+  gap: 12px;
+}
+
+.vocab-progress-pill {
+  padding: 6px 12px;
+  border-radius: 13px;
+  gap: 10px;
+}
+
+.vocab-toolbar-card {
+  padding: 9px 14px;
+  border-radius: 14px;
+  gap: 10px;
+}
+
+.vocab-deck-stage {
+  gap: 10px;
+}
+
+.vocab-deck-topbar {
+  padding: 8px 12px;
+  border-radius: 13px;
+}
+
+.vocab-flashcard {
+  padding: 16px 20px;
+  border-radius: 18px;
+  gap: 12px;
+}
+
+.vocab-flashcard-wordblock {
+  gap: 6px;
+  padding-bottom: 10px;
+}
+
+.vocab-flashcard-word {
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+}
+
+.vocab-mic-stage {
+  padding: 11px 14px;
+  border-radius: 14px;
+}
+
+.vocab-grid {
+  gap: 12px;
+}
+
+.vocab-card {
+  padding: 13px 15px;
+  border-radius: 15px;
+  gap: 8px;
+}
+
+.skill-gym-hero-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.skill-gym-workspace-card.mualim-card {
+  padding: 16px 18px;
+}
+
+.skill-gym-workspace-card .instruction-strip {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  gap: 6px;
+}
+
+.gym-writing-radar {
+  gap: 10px;
+}
+
+.gym-radar-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
 @media print {
   .today-unit-context-bar,
   .ielts-quick-jump-bar,

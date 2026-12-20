@@ -1408,5 +1408,35 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await modal.getByRole('button', { name: 'Done — Continue' }).click();
     await expect(modal).toBeHidden();
     await expect(page.getByText('Spoken Verified')).toBeVisible();
+
+    // Above-the-fold desktop compaction checks across Vocabulary, Skill Gym & Listening Quests
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const vocabStage = page.locator('[data-tour="vocab-stage"]');
+    await expect(vocabStage).toBeVisible();
+    const vocabStageBox = await vocabStage.boundingBox();
+    expect(vocabStageBox).not.toBeNull();
+    expect(vocabStageBox!.y).toBeLessThan(360);
+
+    await page.goto('/practice/writing-grammar?unit=u2');
+    const gymGrammarPanel = page.locator('#gym-panel-grammar');
+    await expect(gymGrammarPanel).toBeVisible();
+    await expect(
+      page.locator('.skill-gym-hero').getByRole('link', { name: /Unit Vocab Deck/i })
+    ).toHaveCount(0);
+    const gymGrammarBox = await gymGrammarPanel.boundingBox();
+    expect(gymGrammarBox).not.toBeNull();
+    expect(gymGrammarBox!.y).toBeLessThan(340);
+
+    await page.goto('/practice/listening?unit=u2');
+    const listeningAudioStage = page.locator(
+      '[data-tour="listening-audio-stage"]'
+    );
+    await expect(listeningAudioStage).toBeVisible();
+    await expect(
+      page.getByText(/My lab PC has no speakers/i)
+    ).toHaveCount(0);
+    const listeningAudioBox = await listeningAudioStage.boundingBox();
+    expect(listeningAudioBox).not.toBeNull();
+    expect(listeningAudioBox!.y).toBeLessThan(340);
   });
 });

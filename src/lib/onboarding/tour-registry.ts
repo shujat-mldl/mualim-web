@@ -1693,10 +1693,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-layout',
         eyebrow: 'Focused Deck or Full Sheet',
         title: 'Practice Card-by-Card or on One Full Sheet',
-        body: 'View all 5 puzzles at once on Full Sheet or switch to Card Deck for calm one-card-at-a-time focus.',
+        body: 'Full Sheet opens all 5 puzzles at once by default, or switch to Card Deck for calm one-card-at-a-time focus.',
         highlights: [
+          'Full Sheet (Default): view all 5 grammar questions together before clicking Check Extra Drill',
           'Card Deck: focus on one sentence puzzle at a time with Q1–Q5 jumper pills',
-          'Full Sheet: view all 5 grammar questions together before clicking Check Extra Drill',
           'Instant Color Feedback: see exact green matches and natural-form fixes after checking',
         ],
         urduBody:
@@ -1752,11 +1752,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'listening-audio',
         eyebrow: 'Beat 1 · Listen Before Reading',
         title: 'Hear Multi-Voice Audio First While the Transcript Stays Veiled',
-        body: 'Hit Play Scene Audio at 0.85x or 1.0x and train ear-first before unlocking the written dialogue.',
+        body: 'Hit Play Scene Audio at 0.85x or 1.0x ear-first, or tap No Speakers / Quiet-Lab in the top bar for text mode.',
         highlights: [
-          'Character-Matched Voices: distinct natural voices speak each turn while the active speaker highlights live',
+          'Character-Matched Voices: distinct natural voices speak each turn while the active turn pill highlights live',
           '0.85x Calm vs. 1.0x Natural: slow down tricky phrases anytime without losing clarity',
-          'No Speakers / Quiet-Lab Toggle: speakerless school PCs can toggle Quiet-Lab right in the top audio bar to reveal the reading transcript',
+          'No Speakers / Quiet-Lab Button: speakerless school PCs can toggle Quiet-Lab right in the Beat 1 top audio bar to unlock the reading transcript',
         ],
         urduBody:
           'پہلے Play Scene Audio سنیں اور بولنے والے کردار پر نظر رکھیں — تحریر بعد میں کھلے گی۔',
