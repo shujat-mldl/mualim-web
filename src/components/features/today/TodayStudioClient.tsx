@@ -157,7 +157,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     return (
       <section className="mualim-card">
         <p style={{ color: 'var(--ink-700)' }}>
-          Your study plan is loading. Visit your Learning Path to begin.
+          Your study plan is loading. Visit All Units to begin.
         </p>
       </section>
     );
@@ -184,7 +184,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             <Link
               href={`/learning-path?stage=${encodeURIComponent(selectedSnapshot.unit.stage)}`}
               className="badge badge-teal today-stage-badge-link"
-              title={`Explore ${selectedSnapshot.unit.stage} Stage on Learning Path`}
+              title={`Explore ${selectedSnapshot.unit.stage} Stage in All Units`}
             >
               {selectedSnapshot.unit.stage} Stage
             </Link>

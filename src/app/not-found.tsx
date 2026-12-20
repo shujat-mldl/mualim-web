@@ -88,7 +88,7 @@ export default function NotFound() {
           </Link>
           <Link href="/learning-path" className="btn btn-secondary">
             <Map size={16} aria-hidden="true" />
-            <span>Open Learning Path</span>
+            <span>Browse All Units</span>
           </Link>
         </div>
       </section>

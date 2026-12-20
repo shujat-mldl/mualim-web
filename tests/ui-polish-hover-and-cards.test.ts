@@ -223,8 +223,10 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(ieltsHub, /M8 Full Mocks/);
     assert.match(ieltsHub, /ielts-module-accordion-trigger/);
     assert.match(ieltsHub, /aria-expanded=\{isExpanded\}/);
-    assert.match(ieltsHub, /Expand All Modules/);
-    assert.match(ieltsHub, /Collapse All Modules/);
+    assert.match(ieltsHub, /'Expand All'/);
+    assert.match(ieltsHub, /'Collapse All'/);
+    assert.doesNotMatch(ieltsHub, /className="accordion-utility-bar"/);
+    assert.doesNotMatch(ieltsHub, /ielts-hero-urdu/);
 
     // (b2) Progress Passport cross-links: Latest Speaking Radar -> /feedback/latest & conditional /placement rescue
     assert.match(
@@ -299,7 +301,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(topbar, /<span>Practice<\/span>/);
     assert.match(topbar, /aria-label="Practice"/);
     assert.match(topbar, /label:\s*'Today'/);
-    assert.match(topbar, /label:\s*'Learning Path'/);
+    assert.match(topbar, /label:\s*'All Units'/);
     assert.match(topbar, /label:\s*'IELTS'/);
     assert.match(topbar, /label:\s*'1-on-1 AI Coach'/);
     assert.match(topbar, /label:\s*'2-Up Classmate Partner'/);
@@ -549,9 +551,10 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.doesNotMatch(ieltsHub, /Hear Coach Briefing/);
     assert.doesNotMatch(ieltsHub, /handlePlayHubBriefing/);
     assert.doesNotMatch(ieltsHub, /ielts-preview-track-meta/);
-    assert.match(ieltsHub, /Explore \$\{visibleLessons\.length\}/);
-    assert.match(ieltsHub, /Hide Lessons/);
+    assert.match(ieltsHub, /'Explore'/);
+    assert.match(ieltsHub, /'Hide'/);
     assert.match(ieltsHub, /ielts-preview-lesson-chip/);
+    assert.match(ieltsHub, /ielts-stage-segments/);
 
     // tour-registry.ts synchronization
     assert.doesNotMatch(tourRegistry, /Hear Coach Briefing/);
@@ -664,7 +667,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(learningPath, /'Explore'/);
     assert.doesNotMatch(learningPath, /Show \$\{group\.units\.length\} Units/);
 
-    // SS2: IeltsHubClient hero badge cleanup (while keeping advisory banner intact)
+    // SS2: IeltsHubClient hero badge cleanup (while keeping inline open-access readiness pill intact)
     const heroBadgesMatch = ieltsHub.match(
       /<div className="ielts-hero-badges">[\s\S]*?<\/div>/
     );
@@ -672,7 +675,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.doesNotMatch(heroBadgesMatch[0], /<span>100% Open Access<\/span>/);
     assert.match(
       ieltsHub,
-      /Advisory Readiness · 100% Open Access — Nothing Is Locked/
+      /100% Open Access — Nothing Is Locked/
     );
 
     // SS3: 3 sculpted accessible <select> dropdowns & live added/dropped diff cues

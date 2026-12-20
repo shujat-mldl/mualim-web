@@ -64,7 +64,7 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     group: 'direct',
   },
   {
-    label: 'Learning Path',
+    label: 'All Units',
     href: '/learning-path',
     isActive: (pathname) =>
       pathname.startsWith('/learning-path') || pathname.startsWith('/units/'),
@@ -188,7 +188,7 @@ interface TopbarProps {
 
 function getCurrentRouteLabel(pathname: string): string {
   if (pathname === '/dashboard') return "Today's Studio";
-  if (pathname.startsWith('/learning-path')) return 'Learning Path';
+  if (pathname.startsWith('/learning-path')) return 'All Units';
   if (pathname.startsWith('/units/')) return 'Unit Classroom';
   if (pathname.startsWith('/lessons/')) return '5-Step Lesson';
   if (pathname.startsWith('/speaking-studio')) return '1-on-1 AI Coach';

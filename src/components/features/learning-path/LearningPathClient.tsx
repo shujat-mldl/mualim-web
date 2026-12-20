@@ -335,7 +335,7 @@ export function LearningPathClient({
               style={{ minWidth: 0, flex: 1 }}
             >
               <h1 className="world-map-hero-title">
-                {units.length}-Unit Learning Path
+                All {units.length} Units
               </h1>
               <div className="world-map-focus-row">
                 <span className="world-map-focus-label">
@@ -410,7 +410,7 @@ export function LearningPathClient({
               <div
                 className="progress-track"
                 role="progressbar"
-                aria-label={`Overall ${units.length}-unit learning path mastery`}
+                aria-label={`Overall ${units.length}-unit mastery`}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={overallPct}
@@ -429,7 +429,7 @@ export function LearningPathClient({
             <div
               className="segmented"
               role="group"
-              aria-label="Learning Path Display Mode"
+              aria-label="All Units Display Mode"
               data-tour="world-view-toggle"
             >
               <button

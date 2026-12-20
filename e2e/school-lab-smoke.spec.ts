@@ -284,7 +284,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       )
     ).toBeVisible();
     await expect(
-      sidebar.locator('.nav-label', { hasText: 'Learning Path' })
+      sidebar.locator('.nav-label', { hasText: 'All Units' })
     ).toBeVisible();
     await expect(
       sidebar.locator('.nav-label', { hasText: 'Speaking' }).first()
@@ -304,7 +304,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       )
     ).toBeVisible();
     await expect(
-      sidebar.locator('.nav-label', { hasText: 'Learning Path' })
+      sidebar.locator('.nav-label', { hasText: 'All Units' })
     ).toBeVisible();
     await expect(
       sidebar.locator('.nav-label', { hasText: 'Speaking' }).first()
@@ -999,7 +999,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(startStageLink).toHaveAttribute('href', '/units/u4');
 
     // 4. Verify Learning Path reflects Intermediate (u4) as Active & earlier stages open while Advanced stays locked
-    await page.getByRole('link', { name: 'View Full Learning Path' }).click();
+    await page.getByRole('link', { name: 'Browse All Units' }).click();
     await page.waitForURL('**/learning-path');
 
     await expect(
@@ -1068,9 +1068,9 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(
       page.getByRole('link', { name: /Take 3-Min Spoken Check \(\+30 XP\)/ })
     ).toBeHidden();
-    const placedSpineBox = await page
-      .locator('.today-lesson-spine-card')
-      .boundingBox();
+    const placedSpine = page.locator('section.today-lesson-spine-card');
+    await expect(placedSpine).toBeVisible();
+    const placedSpineBox = await placedSpine.boundingBox();
     expect(placedSpineBox).not.toBeNull();
     expect(placedSpineBox!.y).toBeLessThan(390);
   });

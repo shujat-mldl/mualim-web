@@ -591,7 +591,7 @@ export function PlacementDiagnosticClient({
         >
           You have already completed or skipped the initial 3-minute placement
           check. Continue building real fluency in your active unit or explore
-          unlocked review units along your Learning Path.
+          unlocked review units in All Units.
         </p>
 
         <div
@@ -607,7 +607,7 @@ export function PlacementDiagnosticClient({
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <Link href="/learning-path" className="btn btn-secondary">
-            View Full Learning Path
+            Browse All Units
           </Link>
           <Link href="/dashboard" className="btn btn-ghost">
             Back to Today
@@ -676,7 +676,7 @@ export function PlacementDiagnosticClient({
             lineHeight: 1.55,
           }}
         >
-          Based on your verified spoken responses, your Learning Path now opens
+          Based on your verified spoken responses, All Units now opens
           at <strong>{result.unlockedUnitTitle}</strong>
           {result.recommendedStage !== 'foundation'
             ? ' — with earlier-stage units also open anytime for quick review.'
@@ -807,7 +807,7 @@ export function PlacementDiagnosticClient({
             </span>
           </Link>
           <Link href="/learning-path" className="btn btn-secondary">
-            View Full Learning Path
+            Browse All Units
           </Link>
         </div>
       </section>

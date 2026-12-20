@@ -60,6 +60,14 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     ).toBeVisible();
     await expect(page.getByText(/40 live 5-stage lessons/i)).toBeVisible();
 
+    // I1–I2 declutter & above-the-fold Module 1 geometry check
+    await expect(page.locator('.ielts-advisory-banner')).toHaveCount(0);
+    await expect(page.locator('.ielts-hero-urdu')).toHaveCount(0);
+    await expect(page.locator('.accordion-utility-bar')).toHaveCount(0);
+    const m1Box = await page.locator('#ielts-mod-m1').boundingBox();
+    expect(m1Box).not.toBeNull();
+    expect(m1Box!.y).toBeLessThan(430);
+
     // Smart default expansion: M1 auto-expands on arrival while M2–M7 start collapsed
     const moduleTriggers = page.locator('.ielts-module-accordion-trigger');
     await expect(moduleTriggers).toHaveCount(8);

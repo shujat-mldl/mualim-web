@@ -604,8 +604,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'learning-path': {
     routeKey: 'learning-path',
-    tourTitle: 'Learning Path Guide',
-    tourBadge: 'Learning Path',
+    tourTitle: 'All Units Guide',
+    tourBadge: 'All Units',
     steps: [
       {
         id: 'world-stages',
@@ -670,11 +670,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'unit-stage-strip',
         eyebrow: 'Stage Navigation Strip',
         title: 'Stage Unit Switcher',
-        body: 'Hop between sibling units in this stage in one tap, or return to the full 24-unit Learning Path anytime.',
+        body: 'Hop between sibling units in this stage in one tap, or return to All Units (24-unit map) anytime.',
         highlights: [
           'Jump instantly between all sibling units in this Proficiency Stage',
           'Green ✓ pills mark completed units in the stage',
-          'Tap All Units to return to the full Learning Path Map',
+          'Tap All Units to return to the full 24-unit All Units overview',
         ],
         urduBody:
           'اسی مرحلے کے یونٹس میں فوراً سوئچ کریں یا All Units دبا کر مکمل نقشے پر جائیں۔',
@@ -1985,31 +1985,31 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-hub-advisory',
         eyebrow: 'Post-Unit-24 Open Access',
         title: 'Check Your Core Readiness Without Any Hard Locks',
-        body: 'Track your 24-unit readiness here while enjoying 100% open access to every IELTS module from M1 to M8.',
+        body: 'Check your open-access readiness pill in the hero and launch Start M1 Lesson 1 → immediately with zero locks.',
         highlights: [
-          'Live Core Readiness Bar: tracks how many of the 24 core SpeakUp units you have mastered',
-          'Zero Hard Locks: launch M1 Lesson 1 immediately or jump back to your active core unit anytime',
+          'Inline Hero Open-Access Readiness Pill: tracks how many of the 24 core SpeakUp units you have mastered',
+          'Zero Hard Locks: click Start M1 Lesson 1 → right inside the Hero or jump back to your active Core Unit anytime',
         ],
         urduBody:
-          'اپنی بنیادی 24 یونٹس کی تیاری دیکھیں — تمام M1 تا M8 ماڈیولز پہلے دن سے کھلے ہیں۔',
+          'ہیرو بار میں اپنی بنیادی 24 یونٹس کی تیاری دیکھیں اور بغیر کسی لاک کے فوراً M1 Lesson 1 شروع کریں۔',
         tryItHint:
-          'Review your readiness count here or click Start M1 Lesson 1 to begin immediately.',
+          'Check the Open-Access Readiness pill in the Hero or click Start M1 Lesson 1 → to begin immediately.',
         targetSelector: '[data-tour="ielts-advisory-banner"]',
-        fallbackSelector: '.ielts-advisory-banner',
+        fallbackSelector: '.ielts-hero',
       },
       {
         id: 'ielts-hub-track',
         eyebrow: 'Academic vs. General Training',
         title: 'Choose Your IELTS Track, Target Band & Lesson Filter',
-        body: 'Select your Academic or General Training track, target band, and lesson filter from these three quick dropdowns.',
+        body: 'Choose track, band, and filter from three quick dropdowns, then use Quick-Jump pills or Expand All below.',
         highlights: [
           'Active IELTS Track & Lesson Filter Dropdowns: switch tracks anytime with live visual highlights showing added and filtered lessons',
-          'Target Band Goal Dropdown: saves your Band 6.5, 7.0, 7.5, or 8.0+ target across sessions',
+          'Co-Located Quick-Jump Pills & Expand All: jump directly to M1–M6, M7 Dossiers, M8 Recall/Mocks, or toggle all modules inline',
         ],
         urduBody:
-          'تینوں ڈراپ ڈاؤن مینو سے اپنا اکیڈمک یا جنرل ٹریننگ ٹریک، ہدف بینڈ اور اسباق کا فلٹر منتخب کریں۔',
+          'تینوں ڈراپ ڈاؤن مینو سے ٹریک، بینڈ اور فلٹر چنیں، اور نیچے Quick-Jump یا Expand All استعمال کریں۔',
         tryItHint:
-          'Open the Active IELTS Track or Lesson Filter dropdown to watch added and filtered lessons highlight live.',
+          'Switch Track or Filter above, or tap any Quick-Jump pill or Expand All right inside this bar.',
         targetSelector: '[data-tour="ielts-track-switcher"]',
         fallbackSelector: '.ielts-controls-card',
       },
@@ -2017,15 +2017,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-hub-modules',
         eyebrow: 'M1–M8 Exam Roadmap',
         title: 'Explore All 8 Modules, M7 Synthesis Forge & 40-Item M8 Mocks',
-        body: 'Use the Quick-Jump pills or tap any M1–M8 Module card to open lessons, M7 dossiers, or M8 recall and mocks.',
+        body: 'Use Quick-Jump pills, tap any M1–M8 Module card, or click Expand All to open lessons, dossiers, and mocks.',
         highlights: [
-          'Collapsible Module Command Cards: click any M1–M8 dropdown card or Expand All Modules to open lessons, dossiers, or capstone simulators on demand',
+          'Collapsible Module Command Cards: click any M1–M8 card or Expand All to open lessons, dossiers, or capstone simulators on demand',
           'M7 Active Synthesis Forge & M8 Endurance Mocks: draft Band 7.5+ concession-refutation paragraphs and launch 40-item mocks or the Spaced Recall Vault',
         ],
         urduBody:
-          'کسی بھی M1 تا M8 ماڈیول کارڈ یا Expand All Modules پر کلک کر کے اسباق اور امتحانات کھولیں۔',
+          'کسی بھی M1 تا M8 ماڈیول کارڈ یا Expand All پر کلک کر کے اسباق، ڈوزیئرز اور امتحانات کھولیں۔',
         tryItHint:
-          'Click any Module dropdown card or Expand All Modules, then launch M1 Lesson 1 to open the 9-band mechanics studio.',
+          'Click any Module card or Expand All, then launch M1 Lesson 1 to open the 9-band mechanics studio.',
         targetSelector: '[data-tour="ielts-module-grid"]',
         fallbackSelector: '.ielts-modules-stack',
       },
@@ -2033,15 +2033,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-hub-bridges',
         eyebrow: '1-Click Spiral Repair',
         title: 'Jump Back to Core SpeakUp Foundations Anytime',
-        body: 'Need a quick refresher? Every IELTS lesson links 1-click straight to its matching Core Unit 1–24 lesson.',
+        body: 'Need a refresher? Tap any Core Refresh: U1 → chip on a lesson card to open its matching core unit lesson.',
         highlights: [
-          'Verified Unit 1–24 Links: open the exact core refresher in one click without hunting',
+          'Verified Core Refresh: U1 → Chips: open the exact Unit 1–24 refresher in one click without hunting',
           'Zero Re-Teaching Bloat: IELTS lessons stay laser-focused on exam scoring strategy',
         ],
         urduBody:
-          'ضرورت پڑنے پر ایک کلک میں متعلقہ بنیادی یونٹ 1 تا 24 کا سبق کھول کر بنیاد مضبوط کریں۔',
+          'ضرورت پڑنے پر کسی بھی Core Refresh: U1 → چپ پر کلک کر کے متعلقہ بنیادی سبق کھولیں۔',
         tryItHint:
-          'Hover or click any Spiral Foundation Bridge chip to inspect its linked core SpeakUp lesson.',
+          'Hover or click any Core Refresh: U1 → chip to inspect its linked core SpeakUp lesson.',
         targetSelector: '[data-tour="ielts-spiral-bridges"]',
         fallbackSelector: '.ielts-spiral-bridges-wrap',
       },

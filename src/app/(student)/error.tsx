@@ -90,7 +90,7 @@ export default function StudentRouteError({ error, reset }: StudentErrorProps) {
         </Link>
         <Link href="/learning-path" className="btn btn-ghost">
           <Map size={16} aria-hidden="true" />
-          <span>Learning Path</span>
+          <span>All Units</span>
         </Link>
       </div>
     </section>

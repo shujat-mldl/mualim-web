@@ -115,8 +115,8 @@ export function Sidebar({
           tone: 'emerald',
         },
         {
-          label: 'Learning Path',
-          tooltip: 'Learning Path',
+          label: 'All Units',
+          tooltip: 'All Units',
           href: '/learning-path',
           isActive: (path) => path.startsWith('/learning-path'),
           icon: Map,

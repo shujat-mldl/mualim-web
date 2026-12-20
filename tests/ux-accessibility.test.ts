@@ -543,7 +543,7 @@ describe('Audit Wave C (F-10 & F-16..F-26): A4 Print TRF, Urdu + Typo-Tolerant S
 
     assert.match(
       topbar,
-      /if \(pathname\.startsWith\('\/learning-path'\)\) return 'Learning Path';/
+      /if \(pathname\.startsWith\('\/learning-path'\)\) return 'All Units';/
     );
     assert.doesNotMatch(topbar, /Quest Learning Path/);
     assert.match(banner, /compact\?:\s*boolean;/);
