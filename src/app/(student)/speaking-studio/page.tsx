@@ -37,6 +37,7 @@ export default async function SpeakingStudioPage({
 
   return (
     <SpeakingStudioClient
+      key={initialStudioMode}
       studentId={student.id}
       hasZeroProgress={Boolean(student.hasZeroProgress)}
       context={context}

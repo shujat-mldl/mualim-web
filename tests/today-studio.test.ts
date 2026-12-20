@@ -90,7 +90,7 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.match(topbar, /topbar-primary-nav/);
     assert.match(topbar, /label:\s*'Today'/);
     assert.match(topbar, /label:\s*'Learning Path'/);
-    assert.match(topbar, /label:\s*'Speaking Studio'/);
+    assert.match(topbar, /label:\s*'1-on-1 AI Coach'/);
     assert.match(topbar, /label:\s*'Practice'/);
     assert.match(topbar, /label:\s*'Progress'/);
     assert.match(topbar, /surface="light"/);

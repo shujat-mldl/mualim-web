@@ -98,7 +98,7 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     );
 
     assert.match(sidebar, /label:\s*'Today'/);
-    assert.match(sidebar, /label:\s*'Speaking Studio'/);
+    assert.match(sidebar, /label:\s*'1-on-1 AI Coach'/);
     assert.match(sidebar, /label:\s*'Skill Gym'/);
     assert.match(sidebar, /label:\s*'Vocabulary Deck'/);
 

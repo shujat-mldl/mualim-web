@@ -59,13 +59,13 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     group: 'direct',
   },
   {
-    label: 'Speaking Studio',
+    label: '1-on-1 AI Coach',
     href: '/speaking-studio',
     isActive: (pathname) =>
       pathname.startsWith('/speaking-studio') ||
       pathname.startsWith('/feedback'),
     group: 'studio',
-    description: '1-on-1 AI Coach & Guided Prompts',
+    description: 'Live AI Speaking Coach & 6-Skill Rubric',
     icon: Mic,
   },
   {
@@ -98,12 +98,12 @@ const DIRECT_BEFORE_DROPDOWN = PRIMARY_NAV_ITEMS.filter(
 
 const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = [
   {
-    label: 'Speaking Studio',
+    label: '1-on-1 AI Coach',
     href: '/speaking-studio',
     isActive: (pathname, isPartnerMode) =>
       (pathname.startsWith('/speaking-studio') && !isPartnerMode) ||
       pathname.startsWith('/feedback'),
-    description: '1-on-1 AI Coach & Guided Prompts',
+    description: 'Live AI Speaking Coach & 6-Skill Rubric',
     icon: Mic,
   },
   {
@@ -111,7 +111,7 @@ const STUDIO_DROPDOWN_ITEMS: StudioDropdownItem[] = [
     href: '/speaking-studio?mode=partner',
     isActive: (pathname, isPartnerMode) =>
       pathname.startsWith('/speaking-studio') && isPartnerMode,
-    description: '2 Students · 1 PC Co-Op Rounds',
+    description: 'Shared PC or Online Pair Key Co-Op',
     icon: Users,
   },
   {
@@ -154,7 +154,7 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/learning-path')) return 'Learning Path';
   if (pathname.startsWith('/units/')) return 'Unit Classroom';
   if (pathname.startsWith('/lessons/')) return '5-Step Lesson';
-  if (pathname.startsWith('/speaking-studio')) return 'AI Speaking Studio';
+  if (pathname.startsWith('/speaking-studio')) return '1-on-1 AI Coach';
   if (pathname.startsWith('/practice/writing-grammar'))
     return 'Skill Gym · Writing & Grammar';
   if (pathname.startsWith('/practice/vocabulary')) return 'Vocabulary Deck';

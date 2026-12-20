@@ -167,7 +167,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       expect(navBox!.x + navBox!.width).toBeLessThanOrEqual(rightBox!.x - 4);
     }
 
-    // Verify collapsible "More" dropdown opens Speaking Studio, 2-Up Classmate Partner, Practice & Progress and closes on Escape
+    // Verify collapsible "More" dropdown opens 1-on-1 AI Coach, 2-Up Classmate Partner, Practice & Progress and closes on Escape
     const moreDropdownTrigger = page.getByRole('button', {
       name: /^More$/i,
     });
@@ -176,7 +176,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     const moreDropdownMenu = page.locator('.topbar-dropdown-menu');
     await expect(moreDropdownMenu).toBeVisible();
     for (const itemLabel of [
-      'Speaking Studio',
+      '1-on-1 AI Coach',
       '2-Up Classmate Partner',
       'Practice',
       'Progress',
@@ -187,6 +187,11 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
         })
       ).toBeVisible();
     }
+    await expect(
+      moreDropdownMenu.getByRole('menuitem', {
+        name: /1-on-1 AI Coach/i,
+      })
+    ).toHaveAttribute('href', '/speaking-studio');
     await expect(
       moreDropdownMenu.getByRole('menuitem', {
         name: /2-Up Classmate Partner/i,
@@ -1163,8 +1168,23 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
     await expect(studioGuide).toBeVisible();
     await expect(studioGuide).toContainText('Before Your First Turn');
+    await expect(
+      page.locator('[data-tour="studio-mode-switch"]')
+    ).toHaveCount(0);
 
-    await page.getByRole('button', { name: '2-Up Partner Lab' }).click();
+    // Navigate to standalone 2-Up Classmate Partner via Topbar "More" dropdown
+    await page.getByRole('button', { name: /^More$/i }).click();
+    await page
+      .locator('.topbar-dropdown-menu')
+      .getByRole('menuitem', { name: /2-Up Classmate Partner/i })
+      .click();
+    await expect(page).toHaveURL(/\/speaking-studio\?mode=partner/);
+    await expect(
+      page.locator('[data-tour="partner-arena-header"]')
+    ).toBeVisible();
+
+    // Open forced onboarding preview on standalone 2-Up Classmate Partner route
+    await page.goto('/speaking-studio?mode=partner&onboarding=1');
     await expect(studioGuide).toContainText(
       '2-Up Classmate Partner Co-Op Guide'
     );

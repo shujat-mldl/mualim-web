@@ -67,8 +67,19 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.match(studio, /0\.85x Calm/);
     assert.match(studio, /1\.0x Natural/);
     assert.match(studio, /1\.15x Energetic/);
-    assert.match(studio, /1-on-1 AI Coach/);
-    assert.match(studio, /2-Up Partner Lab/);
+    assert.doesNotMatch(studio, /studio-mode-switch/);
+    assert.doesNotMatch(studio, /Speaking Studio Mode/);
+    assert.match(studio, /data-tour="studio-coach-spotlight"/);
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    assert.match(
+      topbar,
+      /STUDIO_DROPDOWN_ITEMS[\s\S]*label:\s*'1-on-1 AI Coach'[\s\S]*href:\s*'\/speaking-studio'/
+    );
+    assert.match(
+      topbar,
+      /STUDIO_DROPDOWN_ITEMS[\s\S]*label:\s*'2-Up Classmate Partner'[\s\S]*href:\s*'\/speaking-studio\?mode=partner'/
+    );
 
     assert.match(dock, /studio-mic-btn/);
     assert.match(dock, /Click to Speak/);

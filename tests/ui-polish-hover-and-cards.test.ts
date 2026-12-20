@@ -286,7 +286,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(topbar, /label:\s*'Today'/);
     assert.match(topbar, /label:\s*'Learning Path'/);
     assert.match(topbar, /label:\s*'IELTS'/);
-    assert.match(topbar, /label:\s*'Speaking Studio'/);
+    assert.match(topbar, /label:\s*'1-on-1 AI Coach'/);
     assert.match(topbar, /label:\s*'2-Up Classmate Partner'/);
     assert.match(topbar, /href:\s*'\/speaking-studio\?mode=partner'/);
     assert.match(topbar, /label:\s*'Practice'/);

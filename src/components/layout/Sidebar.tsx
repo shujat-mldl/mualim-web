@@ -113,8 +113,8 @@ export function Sidebar({
       title: 'Practice',
       items: [
         {
-          label: 'Speaking Studio',
-          tooltip: 'Speaking Studio',
+          label: '1-on-1 AI Coach',
+          tooltip: '1-on-1 AI Coach',
           href: '/speaking-studio',
           isActive: (path) => path.startsWith('/speaking-studio'),
           icon: Mic,

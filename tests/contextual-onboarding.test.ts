@@ -850,7 +850,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'step5-studio-handoff',
       'step5-metrics-grid',
       'step5-next-steps',
-      'studio-mode-switch',
+      'studio-coach-spotlight',
       'studio-audio-controls',
       'studio-stage',
       'partner-arena-header',

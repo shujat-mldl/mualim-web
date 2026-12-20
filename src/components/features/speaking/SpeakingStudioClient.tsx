@@ -15,9 +15,7 @@ import {
   Compass,
   Headphones,
   Loader2,
-  Mic,
   Square,
-  Users,
   Volume2,
 } from 'lucide-react';
 import { SpeakingStudioProgressiveGuide } from '@/components/features/onboarding/SpeakingStudioProgressiveGuide';
@@ -106,9 +104,7 @@ export function SpeakingStudioClient({
     () => context.todaySpeakingSec === 0
   );
   const [urduSupport, setUrduSupport] = useState<boolean>(context.urduSupport);
-  const [studioMode, setStudioMode] = useState<'coach' | 'partner'>(
-    initialStudioMode
-  );
+  const studioMode = initialStudioMode;
   const [partnerStateByTopicId, setPartnerStateByTopicId] = useState<
     Record<string, PartnerLabPersistedState>
   >({});
@@ -887,19 +883,15 @@ export function SpeakingStudioClient({
     setMicCheckOpen(true);
   }, [cleanupHardware]);
 
-  const handleSwitchStudioMode = useCallback(
-    (nextMode: 'coach' | 'partner') => {
-      if (nextMode === studioMode) return;
-      if (recorderRef.current?.isRecording()) {
-        cleanupHardware();
-        setStudioState('idle');
-      }
-      stopSpeechPlayback();
-      stopStudentAudioPlayback();
-      setStudioMode(nextMode);
-    },
-    [cleanupHardware, stopStudentAudioPlayback, studioMode]
-  );
+  const handleNavigateToAiCoach = useCallback(() => {
+    if (recorderRef.current?.isRecording()) {
+      cleanupHardware();
+      setStudioState('idle');
+    }
+    stopSpeechPlayback();
+    stopStudentAudioPlayback();
+    router.push('/speaking-studio');
+  }, [cleanupHardware, router, stopStudentAudioPlayback]);
 
   const handleMicModeChange = useCallback(
     (nextMode: MicModeDb) => {
@@ -1050,40 +1042,6 @@ export function SpeakingStudioClient({
           </Link>
 
           <span className="badge badge-teal">{context.stageLabel} Stage</span>
-
-          <div
-            className="segmented"
-            role="group"
-            aria-label="Speaking Studio Mode"
-            data-tour="studio-mode-switch"
-          >
-            <button
-              type="button"
-              className={`segmented-btn ${studioMode === 'coach' ? 'active' : ''}`}
-              aria-pressed={studioMode === 'coach'}
-              onClick={() => handleSwitchStudioMode('coach')}
-            >
-              <Mic
-                size={13}
-                aria-hidden="true"
-                style={{ display: 'inline', marginRight: '5px' }}
-              />
-              <span>1-on-1 AI Coach</span>
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${studioMode === 'partner' ? 'active' : ''}`}
-              aria-pressed={studioMode === 'partner'}
-              onClick={() => handleSwitchStudioMode('partner')}
-            >
-              <Users
-                size={13}
-                aria-hidden="true"
-                style={{ display: 'inline', marginRight: '5px' }}
-              />
-              <span>2-Up Partner Lab</span>
-            </button>
-          </div>
         </div>
 
         <div className="studio-top-hud-right" data-tour="studio-audio-controls">
@@ -1141,7 +1099,8 @@ export function SpeakingStudioClient({
         onOpenMicCheck={handleOpenMicCheck}
         onOpenFullTour={() =>
           dispatchOpenContextualGuide({
-            routeKey: 'speaking-studio',
+            routeKey:
+              studioMode === 'partner' ? 'speaking-partner' : 'speaking-studio',
             restart: true,
           })
         }
@@ -1163,7 +1122,7 @@ export function SpeakingStudioClient({
               [selectedTopic.id]: next,
             }))
           }
-          onSwitchToAiCoach={() => handleSwitchStudioMode('coach')}
+          onSwitchToAiCoach={handleNavigateToAiCoach}
         />
       ) : (
         <div className="studio-workspace-grid">
@@ -1189,6 +1148,7 @@ export function SpeakingStudioClient({
             {/* Face-to-Face Expressive Coach Spotlight */}
             <div
               className={`studio-coach-spotlight ${isRecording ? 'is-recording' : ''}`}
+              data-tour="studio-coach-spotlight"
             >
               <div className="studio-spotlight-avatar-wrap">
                 <SpeakUpCoachAvatar

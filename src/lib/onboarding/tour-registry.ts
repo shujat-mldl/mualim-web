@@ -1425,24 +1425,24 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
   'speaking-studio': {
     routeKey: 'speaking-studio',
     tourTitle: '1-on-1 AI Speaking Studio Guide',
-    tourBadge: 'Speaking Studio',
+    tourBadge: '1-on-1 AI Coach',
     steps: [
       {
-        id: 'studio-mode',
-        eyebrow: 'Solo or Co-Op Lab Mode',
-        title: 'Switch Between 1-on-1 AI Coach & 2-Up Partner Lab',
-        body: 'Speak solo with your AI Coach or switch to 2-Up Partner Lab when two classmates share one school PC.',
+        id: 'studio-coach-question',
+        eyebrow: 'Face-to-Face AI Coach',
+        title: 'Meet Your 1-on-1 AI Speaking Coach',
+        body: 'Read or listen to your AI Coach’s prompt here, and tap Replay Question anytime before recording your answer.',
         highlights: [
-          '1-on-1 AI Coach: real-time back-and-forth voice conversation with follow-up questions',
-          '2-Up Partner Lab: dedicated 4-round side-by-side co-op arena for two classmates at one PC',
-          'Switching modes keeps your chosen topic loaded and automatically opens the matching tour',
+          'Live Coach Prompt: see and hear your current speaking question inside the green Coach card',
+          'Replay Question: tap anytime to listen to the AI Coach repeat the prompt aloud',
+          '5-Turn Tracker: follow your progress across all 5 turns toward your 6-skill feedback report',
         ],
         urduBody:
-          'اکیلے بولنے کے لیے AI Coach چنیں یا ساتھی کے ساتھ 2-Up Partner Lab منتخب کریں۔',
+          'یہاں اپنے AI کوچ کا سوال پڑھیں یا سنیں، اور بولنے سے پہلے جب چاہیں Replay Question دبائیں۔',
         tryItHint:
-          'Switch between 1-on-1 AI Coach and 2-Up Partner Lab here anytime.',
-        targetSelector: '[data-tour="studio-mode-switch"]',
-        fallbackSelector: '[aria-label="Speaking Studio Mode"]',
+          'Tap Replay Question inside the green Coach card anytime you want to hear the prompt again.',
+        targetSelector: '[data-tour="studio-coach-spotlight"]',
+        fallbackSelector: '.studio-coach-spotlight',
       },
       {
         id: 'studio-audio',
