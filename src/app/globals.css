@@ -3276,13 +3276,13 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 48px;
-  min-height: 48px;
-  padding: 0 16px;
-  border-radius: 14px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
   border-width: 2px;
   border-style: solid;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
   box-sizing: border-box;
@@ -3295,9 +3295,9 @@ select.form-select:not(.game-unit-select) {
   align-items: stretch;
   gap: 0;
   position: relative;
-  height: 48px;
-  min-height: 48px;
-  border-radius: 14px;
+  height: 40px;
+  min-height: 40px;
+  border-radius: 12px;
   border: 2px solid #0F766E;
   background: #FFFFFF;
   box-shadow: 0 3px 0 rgba(15, 118, 110, 0.22);
@@ -3358,12 +3358,12 @@ select.form-select:not(.game-unit-select) {
 }
 
 .today-unit-selector-wrap .select-chevron-badge {
-  width: 32px;
-  height: 32px;
-  right: 6px;
+  width: 28px;
+  height: 28px;
+  right: 5px;
   top: 50%;
   transform: translateY(-50%);
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 .select-chevron-badge {
@@ -3963,11 +3963,11 @@ select.form-select:not(.game-unit-select) {
   padding: 7px 10px;
 }
 
-/* Band 2: 7-col Guided Lesson Spine + 5-col Unit Vocabulary (equal-height) */
+/* Band 2: Full-Width Guided Lesson Spine */
 .today-band-2 {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   align-items: stretch;
 }
 
@@ -18629,6 +18629,295 @@ select.form-select:not(.game-unit-select) {
   .today-gym-actions {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   App-Wide Viewport & Vertical Density Optimization (SS1–SS5)
+   ========================================================================== */
+:root {
+  --topbar-h: 64px;
+}
+
+.topbar,
+.topbar-elevated {
+  min-height: 64px;
+  padding: 6px 18px;
+  gap: 10px;
+}
+
+.topbar .hud-brand-link {
+  min-height: 42px;
+  padding: 3px 10px;
+}
+
+.topbar .hud-brand-link img {
+  height: 34px;
+  width: auto;
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  .topbar-primary-nav {
+    padding: 3px;
+    border-radius: 14px;
+    gap: 3px;
+  }
+
+  .topbar-nav-pill,
+  .hud-map-trigger,
+  .xp-pill-top,
+  .urdu-hud-pill,
+  .guide-hud-pill,
+  .signout-pill-top,
+  .topbar-staff-return-pill {
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 13.5px;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1290px) and (pointer: fine) {
+  .topbar,
+  .topbar-elevated {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .topbar .hud-brand-link {
+    padding: 3px 7px;
+    min-height: 38px;
+  }
+
+  .topbar .hud-brand-link img {
+    height: 28px;
+    width: auto;
+  }
+
+  .topbar-primary-nav {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .topbar-nav-pill {
+    padding: 5px 8px;
+    font-size: 12.5px;
+  }
+
+  .xp-pill-top,
+  .urdu-hud-pill {
+    padding: 5px 9px;
+    font-size: 12.5px;
+  }
+
+  .hud-map-trigger,
+  .guide-hud-pill,
+  .signout-pill-top {
+    padding: 5px 9px;
+    min-width: 38px;
+    justify-content: center;
+  }
+}
+
+.workspace-content {
+  max-width: 1400px;
+  padding: 14px 20px;
+}
+
+@media (max-width: 960px) {
+  .workspace-content {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace-content {
+    padding: 10px 12px;
+  }
+}
+
+/* Shared Card, Grid & Page-Shell Vertical Rhythm (All Modules) */
+.grid-12 {
+  gap: 16px;
+}
+
+.mualim-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+}
+
+.today-studio-shell,
+.world-map-shell,
+.unit-overview-shell,
+.lesson-workspace-shell,
+.lesson-stage-wrapper,
+.vocab-studio-shell,
+.skill-gym-shell,
+.listening-quests-shell,
+.speaking-studio-shell,
+.passport-shell,
+.ielts-hub-shell,
+.ielts-lesson-shell {
+  gap: 12px;
+}
+
+/* Today's Studio Compact Above-the-Fold Layout */
+.today-welcome-eyebrow {
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.today-welcome-title {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.today-studio-shell > [aria-label='Optional 3-Minute Spoken Placement Check'] {
+  margin-bottom: 0 !important;
+  padding: 10px 14px !important;
+}
+
+.today-unified-command-card {
+  padding: 14px 18px;
+  border-radius: 18px;
+  gap: 12px;
+}
+
+.today-unified-command-card .today-mission-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.today-unified-command-card .today-mission-identity-row {
+  flex: 1 1 440px;
+  min-width: 0;
+  gap: 12px;
+}
+
+.today-unified-command-card .today-mission-coach {
+  padding: 6px 8px;
+  border-radius: 14px;
+  gap: 3px;
+}
+
+.today-unified-command-card .today-mission-eyebrows {
+  margin-bottom: 4px;
+  gap: 6px;
+}
+
+.today-unified-command-card .today-mission-title {
+  font-size: 20.5px;
+  line-height: 1.22;
+}
+
+.today-unified-command-card .today-mission-summary {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  line-height: 1.42;
+}
+
+.today-unified-command-card .today-mission-actions {
+  margin: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .today-unified-command-card .today-mission-actions,
+  .today-unified-command-card .today-hero-start-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.today-unit-context-bar {
+  padding: 8px 14px;
+  border-radius: 14px;
+  gap: 10px;
+}
+
+.today-lesson-spine-card .today-card-head {
+  margin-bottom: 10px !important;
+}
+
+.today-spine-list {
+  gap: 7px;
+}
+
+.today-spine-row {
+  padding: 9px 13px;
+  gap: 12px;
+  border-radius: 13px;
+}
+
+.today-spine-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+/* App-Wide Module Hero & Header Compaction */
+.vocab-studio-hero,
+.skill-gym-hero,
+.world-map-hero,
+.passport-hero,
+.ielts-hero,
+.partner-arena-banner {
+  padding: 14px 18px;
+  border-radius: 18px;
+  gap: 10px;
+}
+
+.world-map-hero-main,
+.ielts-hero-main {
+  gap: 14px;
+}
+
+.world-map-hero-title {
+  font-size: 21px;
+  line-height: 1.22;
+}
+
+.world-map-hero-subtitle {
+  font-size: 14.5px;
+  margin-top: 3px;
+  line-height: 1.42;
+}
+
+.ielts-hero-title {
+  font-size: clamp(1.25rem, 1.85vw, 1.52rem);
+}
+
+.ielts-hero-lead {
+  font-size: 0.94rem;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.ielts-advisory-banner,
+.ielts-quick-jump-bar {
+  padding: 10px 14px;
+}
+
+.world-stage-banner {
+  padding: 12px 16px;
+}
+
+.partner-arena-art-frame {
+  width: 156px;
+  height: 96px;
+}
+
+.lesson-stage-header {
+  padding: 12px 16px;
+  gap: 8px;
+  border-radius: 15px;
+}
+
+.practice-subnav-bar {
+  padding: 5px 8px;
 }
 
 @media print {

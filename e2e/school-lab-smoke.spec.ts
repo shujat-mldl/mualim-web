@@ -220,34 +220,40 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(xpProgressLink).toBeVisible();
     await expect(xpProgressLink).toHaveAttribute('href', '/progress');
 
-    // Verify toggling Urdu: ON -> Urdu: OFF renders the English Speaking Focus card inside Today's hero
+    // Verify toggling Urdu: ON -> Urdu: OFF -> Urdu: ON cleanly in Topbar HUD
     const urduToggle = page.locator('.urdu-hud-pill');
     await expect(urduToggle).toContainText('Urdu: ON');
     await urduToggle.click();
     await expect(urduToggle).toContainText('Urdu: OFF');
-    await expect(
-      missionHero.locator('.today-mission-focus-card')
-    ).toBeVisible();
     await urduToggle.click();
     await expect(urduToggle).toContainText('Urdu: ON');
 
-    // Verify co-located Unit Context Bar contains the grouped 24-unit selector and Band 3 exposes Sound & Stress Gym + Full Progress & Report
+    // Verify SS1–SS4 Today Home Screen simplifications (no Band 3, Today Vocab, Urdu/readiness boxes, or Unit Overview button)
+    await expect(page.locator('.today-band-3')).toHaveCount(0);
+    await expect(page.locator('.today-vocab-card')).toHaveCount(0);
+    await expect(missionHero.locator('.today-mission-urdu-wrap')).toHaveCount(0);
+    await expect(missionHero.locator('.today-readiness-box')).toHaveCount(0);
+    await expect(
+      missionHero.getByRole('link', { name: /Unit Overview/i })
+    ).toHaveCount(0);
+
+    // Verify co-located Unit Context Bar contains the grouped 24-unit selector
     const unitContextBar = page.locator('.today-unit-context-bar');
     await expect(unitContextBar).toBeVisible();
     await expect(unitContextBar.getByLabel('Select study unit')).toBeVisible();
 
-    const band3 = page.locator('.today-band-3');
-    const soundStressLink = band3.getByRole('link', {
-      name: /Sound & Stress Gym/i,
+    // Verify SS5 viewport efficiency: Guided Lesson Spine starts well above the fold on desktop (< 390px excluding optional 1-time placement banner)
+    const placementBanner = page.getByRole('region', {
+      name: 'Optional 3-Minute Spoken Placement Check',
     });
-    await expect(soundStressLink).toBeVisible();
-    await expect(soundStressLink).toHaveAttribute('href', /view=workout/);
-
-    const fullProgressLink = band3.getByRole('link', {
-      name: /Full Progress & Report/i,
-    });
-    await expect(fullProgressLink).toBeVisible();
-    await expect(fullProgressLink).toHaveAttribute('href', '/progress');
+    const placementBox = (await placementBanner.isVisible())
+      ? await placementBanner.boundingBox()
+      : null;
+    const spineBox = await lessonSpine.boundingBox();
+    expect(spineBox).not.toBeNull();
+    const effectiveSpineTop =
+      spineBox!.y - (placementBox ? placementBox.height + 12 : 0);
+    expect(effectiveSpineTop).toBeLessThan(390);
 
     // Switch to Unit 1 via the grouped 24-unit selector and open Lesson 1 from the Guided Unit Spine
     await unitContextBar.getByLabel('Select study unit').selectOption('u1');
@@ -1040,11 +1046,16 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.locator('.roadmap-node:not(.locked)', { hasText: 'Advanced' }).first()
     ).toBeVisible();
 
-    // 5. Returning to /dashboard hides the placement invite banner (persisted dev_preview state)
+    // 5. Returning to /dashboard hides the placement invite banner (persisted dev_preview state) & Guided Lesson Spine sits directly < 390px
     await page.goto('/dashboard');
     await expect(
       page.getByRole('link', { name: /Take 3-Min Spoken Check \(\+30 XP\)/ })
     ).toBeHidden();
+    const placedSpineBox = await page
+      .locator('.today-lesson-spine-card')
+      .boundingBox();
+    expect(placedSpineBox).not.toBeNull();
+    expect(placedSpineBox!.y).toBeLessThan(390);
   });
 
   test('8. Zero-progress contextual onboarding, non-blocking spotlight tour, sub-beat progressive disclosure & session-reset guarantee', async ({
@@ -1064,10 +1075,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     await expect(starterQuestHeading).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Start 6-Step Page Tour' })
+      page.getByRole('button', { name: 'Start 4-Step Page Tour' })
     ).toBeVisible();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 6');
+    await expect(tourDock).toContainText('Step 1 of 4');
     await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
     await expect(page.locator('.tour-target-pointer-tag')).toBeVisible();
 
@@ -1115,27 +1126,23 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(lessonSpine).toContainText(/Unit 2:/);
     await expect(tourDock).toBeVisible();
 
-    // 3. Step through all 6 detailed steps (verifying Inside-Unit Guided Lesson Spine step) and finish
+    // 3. Step through all 4 focused steps (verifying Inside-Unit Guided Lesson Spine step) and finish
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 2 of 6');
+    await expect(tourDock).toContainText('Step 2 of 4');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 3 of 6');
+    await expect(tourDock).toContainText('Step 3 of 4');
     await expect(tourDock).toContainText(
       'Inside Your Unit: The Guided Lesson Spine'
     );
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 4 of 6');
-    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 5 of 6');
-    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 6 of 6');
+    await expect(tourDock).toContainText('Step 4 of 4');
     await tourDock.getByRole('button', { name: 'Finish Guide ✓' }).click();
     await expect(tourDock).toBeHidden();
 
-    // 4. Topbar Guide launcher replays the 6-step page tour cleanly from Step 1 of 6
+    // 4. Topbar Guide launcher replays the 4-step page tour cleanly from Step 1 of 4
     await page.getByRole('button', { name: 'Open page guide' }).click();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 6');
+    await expect(tourDock).toContainText('Step 1 of 4');
 
     // 5. Dismiss both tour and starter quest, then verify sign-out session reset brings both back automatically
     await tourDock.getByRole('button', { name: 'Skip Guide' }).click();
@@ -1151,7 +1158,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.goto('/dashboard?onboarding=1');
     await expect(starterQuestHeading).toBeVisible();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 6');
+    await expect(tourDock).toContainText('Step 1 of 4');
 
     // 6. Unit Classroom 6-Step Inside-Unit Guide (/units/u1?onboarding=1)
     await page.goto('/units/u1?onboarding=1');

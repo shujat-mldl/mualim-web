@@ -58,7 +58,8 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
 
     assert.match(todayStudio, /className="today-unified-command-card"/);
     assert.match(todayStudio, /data-tour="today-mission-hero"/);
-    assert.match(todayStudio, /today-mission-focus-card/);
+    assert.doesNotMatch(todayStudio, /today-mission-focus-card/);
+    assert.doesNotMatch(todayStudio, /today-mission-urdu-wrap/);
     assert.doesNotMatch(todayStudio, /data-tour="today-partner-arena"/);
 
     assert.match(loadingSkeleton, /today-unified-command-card/);
@@ -273,24 +274,19 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
     const css = readRepoFile('src/app/globals.css');
 
-    // SS1: Equal-height Band 2 + 2-column Band 3 + bottom Unit Mastery footer + synced loading skeleton
+    // SS1: Full-width Band 2 + bottom Unit Mastery footer + simplified loading skeleton (zero Band 3 / Today Vocab)
     assert.match(todayStudio, /className="today-band-2"/);
     assert.match(todayStudio, /className="today-spine-footer"/);
     assert.match(todayStudio, /Unit Mastery/);
     assert.match(todayStudio, /Unit Classroom →/);
-    assert.match(
-      todayStudio,
-      /className="today-band-3"\s+data-tour="today-practice-retries"/
-    );
+    assert.doesNotMatch(todayStudio, /today-band-3/);
+    assert.doesNotMatch(todayStudio, /today-vocab-card/);
     assert.match(loadingSkeleton, /className="today-band-2"/);
-    assert.match(loadingSkeleton, /className="today-band-3"/);
+    assert.doesNotMatch(loadingSkeleton, /today-band-3/);
+    assert.doesNotMatch(loadingSkeleton, /today-vocab-card/);
     assert.match(
       css,
-      /\.today-band-2\s*\{[^}]*align-items:\s*stretch;/
-    );
-    assert.match(
-      css,
-      /\.today-band-3\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+      /\.today-band-2\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*align-items:\s*stretch;/
     );
 
     // SS2: Domain-named Topbar dropdowns ("Speaking" & "Practice") + 1-tap XP -> /progress link
@@ -492,9 +488,7 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       css,
       /\.today-vocab-card\s+\.today-vocab-mini-list\s*\{[^}]*justify-content:\s*flex-start;/
     );
-    assert.match(todayStudio, /\.slice\(0,\s*4\)/);
-    assert.match(todayStudio, /className="today-vocab-footer"/);
-    assert.match(todayStudio, /All \{selectedSnapshot\.unit\.totalVocabCount\} Words →/);
+    assert.doesNotMatch(todayStudio, /today-vocab-card|today-vocab-footer/);
 
     // SS2 & SS3: Stage Command Cards keep Go to Active Unit →, checkpoint banners only link to View Trophy Passport when passed
     assert.match(learningPath, /stage-go-active-btn/);
@@ -507,18 +501,18 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       assert.doesNotMatch(block, /Go to Active Unit/);
     }
 
-    // SS4: Pixel-aligned Today welcome bar + 48px / 14px radius stat pill & unit selector
+    // SS4: Pixel-aligned Today welcome bar + 40px / 12px radius stat pill & unit selector
     assert.match(
       css,
       /\.today-welcome-bar\s*\{[^}]*align-items:\s*center;/
     );
     assert.match(
       css,
-      /\.today-stat-pill\s*\{[^}]*height:\s*48px;[^}]*border-radius:\s*14px;/
+      /\.today-stat-pill\s*\{[^}]*height:\s*40px;[^}]*border-radius:\s*12px;/
     );
     assert.match(
       css,
-      /\.today-unit-selector-wrap\s*\{[^}]*height:\s*48px;[^}]*border-radius:\s*14px;/
+      /\.today-unit-selector-wrap\s*\{[^}]*height:\s*40px;[^}]*border-radius:\s*12px;/
     );
   });
 
@@ -535,9 +529,9 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.doesNotMatch(todayStudio, /Hear Coach Briefing/);
     assert.doesNotMatch(todayStudio, /All \{data\.unitSnapshots\.length\} Units/);
     assert.doesNotMatch(todayStudio, /<span>Flashcard Deck →<\/span>/);
-    assert.match(todayStudio, /Unit Overview/);
+    assert.doesNotMatch(todayStudio, /Unit Overview/);
     assert.match(todayStudio, /Unit Classroom →/);
-    assert.match(
+    assert.doesNotMatch(
       todayStudio,
       /All \{selectedSnapshot\.unit\.totalVocabCount\} Words →/
     );
@@ -563,19 +557,14 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     );
     const css = readRepoFile('src/app/globals.css');
 
-    // SS1: TodayStudioClient Band-3 right card telemetry & coach avatar
-    assert.match(todayStudio, /className="today-pulse-head"/);
-    assert.match(
-      todayStudio,
-      /<SpeakUpCoachAvatar\s+variant="celebrating"\s+size=\{60\}\s*\/>/
-    );
-    assert.match(todayStudio, /className="today-pulse-skill-grid"/);
-    assert.match(todayStudio, /className="today-pulse-skill-tile"/);
-    assert.match(todayStudio, /data\.competencies\.map\(/);
+    // SS1: Compact Today Studio architecture & SS5 app-wide viewport density CSS
     assert.match(todayStudio, /today-unit-context-bar/);
-    assert.match(todayStudio, /view=workout/);
-    assert.match(todayStudio, /Practice Retries/);
-    assert.match(todayStudio, /Full Progress &amp; Report|Full Progress & Report/);
+    assert.match(todayStudio, /size=\{56\}/);
+    assert.match(todayStudio, /className="mualim-card today-lesson-spine-card"/);
+    assert.doesNotMatch(todayStudio, /today-band-3/);
+    assert.doesNotMatch(todayStudio, /today-vocab-card/);
+    assert.match(css, /--topbar-h:\s*64px;/);
+    assert.match(css, /\.workspace-content\s*\{[^}]*max-width:\s*1400px;/);
 
     // SS2: LearningPathClient Structured Index SpeakUp theme
     assert.match(learningPath, /className="structured-index-shell"/);

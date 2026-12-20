@@ -58,7 +58,11 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     const progress = readRepoFile('src/app/(student)/progress/page.tsx');
 
     assert.doesNotMatch(today, /today-partner-arena/);
-    assert.match(today, /today-mission-focus-card/);
+    assert.doesNotMatch(today, /today-mission-focus-card/);
+    assert.doesNotMatch(today, /today-mission-urdu-wrap/);
+    assert.doesNotMatch(today, /today-readiness-box/);
+    assert.doesNotMatch(today, /today-vocab-card/);
+    assert.doesNotMatch(today, /today-band-3/);
     assert.doesNotMatch(today, /Day Streak/);
     assert.doesNotMatch(today, /Today[’']s Speaking Goal/);
 

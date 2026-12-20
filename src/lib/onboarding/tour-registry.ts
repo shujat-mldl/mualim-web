@@ -534,17 +534,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'today-mission',
         eyebrow: 'Guided Daily Launchpad',
-        title: 'Your Active Unit & 5-Step Lesson Quest',
-        body: 'Your active unit and next 5-step lesson live here — tap Start Lesson to jump in or Unit Overview to inspect.',
+        title: 'Your Active Unit & Next Guided Lesson',
+        body: 'Your next 5-step speaking lesson sits right at the top — tap Start Lesson or Continue Lesson to jump straight in.',
         highlights: [
-          '5-Step Readiness Pills: track Warm-Up -> Concept -> Rehearsal -> Practice -> Summary',
-          'Start / Continue Lesson: jump straight to your next unmastered step',
-          'Unit Overview: open the full Unit Classroom to review every lesson and vocabulary list',
+          'UP NEXT & Speaking Minutes: see your active unit, current lesson number, and target speaking duration at a glance',
+          'Start / Continue Lesson: jump straight into your next unmastered step with one click',
+          'Full Unit Classroom: open the complete unit workspace anytime from the Guided Lesson Spine footer below',
         ],
         urduBody:
-          'یہاں آپ کا فعال یونٹ اور اگلا سبق موجود ہے — فوراً Start Lesson یا Unit Overview دبائیں۔',
+          'یہاں آپ کا فعال یونٹ اور اگلا سبق موجود ہے — فوراً Start Lesson یا Continue Lesson دبائیں۔',
         tryItHint:
-          'Try clicking Start Lesson or Unit Overview right inside this highlighted card.',
+          'Click Start Lesson → or Continue Lesson → inside this highlighted banner to begin.',
         targetSelector: '[data-tour="today-mission-hero"]',
         fallbackSelector: '.today-mission-hero',
       },
@@ -552,14 +552,14 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'today-units',
         eyebrow: 'Open-Access Curriculum',
         title: 'Stage-Grouped Unit Picker (100% Unlocked)',
-        body: 'Pick any open unit across 4 stages here — your lesson spine, vocabulary, and drills update instantly.',
+        body: 'Pick any open unit across 4 stages here — your Guided Lesson Spine below updates right away.',
         highlights: [
           '4 Stages Open Day 1: Foundation, Developing, Intermediate & Advanced',
           'Status Markers: ★ Current marks your recommended quest and ✓ marks mastered units',
-          'Live Workspace Sync: switching units updates the Guided Lesson Spine, Vocab & Skill Gym below',
+          'Live Workspace Sync: switching units updates the Guided Lesson Spine below immediately',
         ],
         urduBody:
-          'چاروں مراحل کے تمام یونٹس کھلے ہیں — کوئی بھی یونٹ چنیں اور نیچے پورا اسٹوڈیو فوراً اپڈیٹ دیکھیں۔',
+          'چاروں مراحل کے تمام یونٹس کھلے ہیں — کوئی بھی یونٹ چنیں اور نیچے تمام اسباق فوراً اپڈیٹ دیکھیں۔',
         tryItHint:
           'Open the Unit menu right now to preview another unit — nothing is locked!',
         targetSelector: '[data-tour="today-unit-selector"]',
@@ -583,48 +583,14 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         fallbackSelector: '.today-lesson-spine-card',
       },
       {
-        id: 'today-vocab',
-        eyebrow: 'Inside Your Unit · Spoken Words',
-        title: 'Inside Your Unit: Word Stress, Whole-Sentence Repeat (+5 XP) & 3D Deck',
-        body: 'Tap a speaker icon to hear word stress, then hit Hear Sentence & Repeat Sentence for instant feedback and +5 XP.',
-        highlights: [
-          'Word Audio & Syllable Stress: tap the speaker button and check the CAPS beat & IPA guide first',
-          'Hear Sentence & Repeat Sentence (+5 XP): repeat the full example sentence aloud with instant diagnostic feedback',
-          'All Unit Words Footer: jump straight into All Cards Grid, 3D Flashcard Deck & Sound & Stress Gym',
-        ],
-        urduBody:
-          'لفظ کی آواز اور زور سنیں، پھر Repeat Sentence (+5 XP) کے ساتھ پورا جملہ بول کر فوری فیڈبیک پائیں۔',
-        tryItHint:
-          'Tap the speaker button for the word first, then click Hear Sentence and Repeat Sentence (+5 XP) right inside this card.',
-        targetSelector: '[data-tour="today-vocab-preview"]',
-        fallbackSelector: '.today-vocab-card',
-      },
-      {
-        id: 'today-gym-retries',
-        eyebrow: 'Inside Your Unit · Drills & Retries',
-        title: 'Inside Your Unit: Skill Gym & Coaching Retries',
-        body: 'Drill grammar puzzles, writing, and listening zero-penalty here, or replay past coaching retries for bonus XP.',
-        highlights: [
-          'Zero-Penalty Drills: launch Grammar Puzzle Deck, Guided Writing Studio, Ear-First Listening Quests, or Sound & Stress Gym without losing your lesson spot',
-          'Voice Coaching Retries: re-record improved sentences from past speaking sessions for bonus XP',
-          'Full Progress & Report: jump straight to your 5-Skill Mastery Pentagon, milestones, and printable report',
-        ],
-        urduBody:
-          'اسکل جم میں اضافی گرامر و رائٹنگ مشق کریں یا پچھلے بہتر جملے دہرا کر بونس XP کمائیں۔',
-        tryItHint:
-          'Try opening Sound & Stress Gym, Guided Writing Studio, or Full Progress & Report right here.',
-        targetSelector: '[data-tour="today-practice-retries"]',
-        fallbackSelector: '.today-band-3',
-      },
-      {
         id: 'today-urdu-guide',
         eyebrow: 'Bilingual Support & Replay',
         title: 'Live Nastaliq Urdu Toggle, Fluency XP & Guide Replay',
         body: 'Switch Urdu glosses ON/OFF anytime, watch your XP climb live, and tap Guide whenever you want a quick tip.',
         highlights: [
           'Urdu: ON/OFF switches Nastaliq Urdu glosses live across every screen',
-          'Fluency XP updates live — tap your XP pill anytime to open My Progress',
-          'Tap Guide anytime on any page to launch that screen’s pointed walkthrough',
+          'Fluency XP updates live — tap your XP · Progress pill anytime to open My Progress',
+          'Speaking & Practice Topbar menus open AI Coach, Partner, Vocabulary, and Skill Gym from any screen, and Guide replays this tour anytime',
         ],
         urduBody:
           'اوپر سے جب چاہیں اردو مدد آن یا آف کریں، XP بڑھتا دیکھیں، اور کسی بھی صفحے پر Guide کھولیں۔',

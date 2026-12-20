@@ -434,7 +434,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(resolveOnboardingRouteKey('/'), null);
 
     // Explicit deep-coverage step counts for enhanced & inside-lesson tours
-    assert.equal(getOnboardingTourForRoute('today').steps.length, 6);
+    assert.equal(getOnboardingTourForRoute('today').steps.length, 4);
     assert.equal(getOnboardingTourForRoute('unit-overview').steps.length, 6);
     assert.equal(getOnboardingTourForRoute('lesson').steps.length, 5);
     assert.equal(getOnboardingTourForRoute('lesson-step-1').steps.length, 5);
@@ -814,9 +814,9 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     // 4. Verify rock-solid [data-tour="..."] selectors across today, unit, lesson, studio, partner, practice & feedback tours
     const registrySource = readRepoFile('src/lib/onboarding/tour-registry.ts');
     for (const dataTour of [
+      'today-mission-hero',
+      'today-unit-selector',
       'today-lesson-spine',
-      'today-vocab-preview',
-      'today-practice-retries',
       'unit-stage-strip',
       'unit-checkpoint-banner',
       'unit-objectives-vocab',
