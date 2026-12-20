@@ -15,6 +15,7 @@ import {
   Compass,
   Headphones,
   Loader2,
+  Sparkles,
   Square,
   Volume2,
 } from 'lucide-react';
@@ -1062,6 +1063,11 @@ export function SpeakingStudioClient({
             <Headphones size={14} aria-hidden="true" />
             <span>Mic &amp; Speakers Check</span>
           </button>
+
+          <Link href="/feedback/latest" className="btn btn-secondary btn-sm">
+            <Sparkles size={14} aria-hidden="true" />
+            <span>Latest Feedback</span>
+          </Link>
 
           {micChecked ? (
             <span className="badge badge-emerald">✓ Mic Ready</span>

@@ -1152,6 +1152,17 @@ export function ListeningQuestsClient({
                 </>
               )}
             </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${noSpeakersFallback ? 'btn-outline-teal' : 'btn-secondary'}`}
+              aria-pressed={noSpeakersFallback}
+              onClick={() => setNoSpeakersFallback((prev) => !prev)}
+            >
+              <Unlock size={13} aria-hidden="true" />
+              <span>
+                {noSpeakersFallback ? 'Quiet-Lab: ON' : 'No Speakers / Quiet-Lab'}
+              </span>
+            </button>
           </div>
         </div>
 

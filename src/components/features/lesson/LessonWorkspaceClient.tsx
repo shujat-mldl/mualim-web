@@ -7,10 +7,10 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Compass,
   Dumbbell,
+  Headphones,
   Layers,
-  Map,
+  Volume2,
 } from 'lucide-react';
 import { ConceptExamples } from '@/components/features/lesson/ConceptExamples';
 import { FiveStepStepper } from '@/components/features/lesson/FiveStepStepper';
@@ -374,21 +374,17 @@ export function LessonWorkspaceClient({
       className="lesson-stage-wrapper"
       data-stage={unit.stage}
       data-active-lesson-step={activeStep + 1}
+      data-today-href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
     >
       {/* Guided Lesson Stage Header — strictly NO premature Speaking Studio detour */}
       <header className="lesson-stage-header">
         <div className="lesson-stage-top-links">
           <div className="lesson-stage-node-pills">
-            <Link
-              href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
-              className="lesson-node-link"
-            >
-              <Compass size={13} aria-hidden="true" />
-              <span>{"← Today's Studio"}</span>
-            </Link>
             <Link href={`/units/${unit.id}`} className="lesson-node-link">
-              <Map size={13} aria-hidden="true" />
-              <span>Unit {unit.orderIndex} Quest Hub</span>
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>
+                Unit {unit.orderIndex}: {unit.title}
+              </span>
             </Link>
           </div>
 
@@ -398,7 +394,14 @@ export function LessonWorkspaceClient({
               className="lesson-node-link is-subtle"
             >
               <Layers size={13} aria-hidden="true" />
-              <span>Vocab Deck</span>
+              <span>Vocabulary Flashcards</span>
+            </Link>
+            <Link
+              href={`/practice/vocabulary?unit=${encodeURIComponent(unit.id)}&view=workout`}
+              className="lesson-node-link is-subtle"
+            >
+              <Volume2 size={13} aria-hidden="true" />
+              <span>Sound &amp; Stress Gym</span>
             </Link>
             <Link
               href={`/practice/writing-grammar?unit=${encodeURIComponent(unit.id)}`}
@@ -406,6 +409,13 @@ export function LessonWorkspaceClient({
             >
               <Dumbbell size={13} aria-hidden="true" />
               <span>Skill Gym</span>
+            </Link>
+            <Link
+              href={`/practice/listening?unit=${encodeURIComponent(unit.id)}`}
+              className="lesson-node-link is-subtle"
+            >
+              <Headphones size={13} aria-hidden="true" />
+              <span>Listening Quests</span>
             </Link>
           </div>
         </div>

@@ -27,15 +27,7 @@ export default function StudentWorkspaceLoading() {
         <div className="today-welcome-controls">
           <div
             className="skeleton-block pill"
-            style={{ width: '116px', height: '36px' }}
-          />
-          <div
-            className="skeleton-block pill"
-            style={{ width: '132px', height: '36px' }}
-          />
-          <div
-            className="skeleton-block pill"
-            style={{ width: '210px', height: '38px' }}
+            style={{ width: '132px', height: '48px' }}
           />
         </div>
       </div>
@@ -116,6 +108,27 @@ export default function StudentWorkspaceLoading() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Co-Located Unit Context Bar Skeleton */}
+      <div aria-hidden="true" className="today-unit-context-bar">
+        <div
+          className="today-unit-context-copy"
+          style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}
+        >
+          <div
+            className="skeleton-block"
+            style={{ width: '160px', height: '12px' }}
+          />
+          <div
+            className="skeleton-block"
+            style={{ width: '360px', maxWidth: '80vw', height: '16px' }}
+          />
+        </div>
+        <div
+          className="skeleton-block pill"
+          style={{ width: '240px', height: '48px' }}
+        />
       </div>
 
       {/* Band 2 (7+5): Equal-Height Guided Lesson Spine + Unit Vocabulary Skeleton */}

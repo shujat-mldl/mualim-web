@@ -231,8 +231,26 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await urduToggle.click();
     await expect(urduToggle).toContainText('Urdu: ON');
 
+    // Verify co-located Unit Context Bar contains the grouped 24-unit selector and Band 3 exposes Sound & Stress Gym + Full Progress & Report
+    const unitContextBar = page.locator('.today-unit-context-bar');
+    await expect(unitContextBar).toBeVisible();
+    await expect(unitContextBar.getByLabel('Select study unit')).toBeVisible();
+
+    const band3 = page.locator('.today-band-3');
+    const soundStressLink = band3.getByRole('link', {
+      name: /Sound & Stress Gym/i,
+    });
+    await expect(soundStressLink).toBeVisible();
+    await expect(soundStressLink).toHaveAttribute('href', /view=workout/);
+
+    const fullProgressLink = band3.getByRole('link', {
+      name: /Full Progress & Report/i,
+    });
+    await expect(fullProgressLink).toBeVisible();
+    await expect(fullProgressLink).toHaveAttribute('href', '/progress');
+
     // Switch to Unit 1 via the grouped 24-unit selector and open Lesson 1 from the Guided Unit Spine
-    await page.getByLabel('Select study unit').selectOption('u1');
+    await unitContextBar.getByLabel('Select study unit').selectOption('u1');
     await expect(lessonSpine).toContainText(/Unit 1:/);
 
     const lessonLink = lessonSpine.locator('a[href="/lessons/u1-l1"]');
@@ -1274,6 +1292,20 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
 
     await page.goto('/practice/vocabulary?unit=u2&q=in%20my%20view');
+    const practiceSubnav = page.locator('.practice-subnav');
+    await expect(practiceSubnav).toBeVisible();
+    await expect(practiceSubnav.getByRole('link')).toHaveCount(4);
+    await expect(
+      practiceSubnav.getByRole('link', { name: /Today['’]s Studio/i })
+    ).toHaveCount(0);
+    await practiceSubnav
+      .getByRole('link', { name: /Sound & Stress Gym/i })
+      .click();
+    await expect(page).toHaveURL(/view=workout/);
+    await practiceSubnav
+      .getByRole('link', { name: /Vocabulary Flashcards/i })
+      .click();
+
     const allCardsGridBtn = page.getByRole('button', {
       name: 'All Cards Grid',
     });

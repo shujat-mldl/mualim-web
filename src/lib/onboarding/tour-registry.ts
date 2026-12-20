@@ -605,14 +605,14 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Inside Your Unit: Skill Gym & Coaching Retries',
         body: 'Drill grammar puzzles, writing, and listening zero-penalty here, or replay past coaching retries for bonus XP.',
         highlights: [
-          'Zero-Penalty Skill Gym & Ear-First Listening Quests: drill grammar puzzles, guided writing, and multi-voice listening scenes without losing your lesson spot',
+          'Zero-Penalty Drills: launch Grammar Puzzle Deck, Guided Writing Studio, Ear-First Listening Quests, or Sound & Stress Gym without losing your lesson spot',
           'Voice Coaching Retries: re-record improved sentences from past speaking sessions for bonus XP',
-          '5-Skill Breakdown: open your live Speaking, Listening, Grammar, Vocabulary & Reading drawer',
+          'Full Progress & Report: jump straight to your 5-Skill Mastery Pentagon, milestones, and printable report',
         ],
         urduBody:
           'اسکل جم میں اضافی گرامر و رائٹنگ مشق کریں یا پچھلے بہتر جملے دہرا کر بونس XP کمائیں۔',
         tryItHint:
-          'Try opening Grammar Puzzle Deck, Guided Writing Pad, or 5-Skill Breakdown right here.',
+          'Try opening Sound & Stress Gym, Guided Writing Studio, or Full Progress & Report right here.',
         targetSelector: '[data-tour="today-practice-retries"]',
         fallbackSelector: '.today-band-3',
       },
@@ -1452,7 +1452,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           'Mic & Speakers Check: 10-second workstation check confirms audio input and shows ✓ Mic Ready',
           '3 Coach Speeds: switch between 0.85x Calm, 1.0x Natural, and 1.15x Energetic anytime',
-          'Live Verified Timer: tracks real spoken seconds verified in this session',
+          'Latest Feedback & Verified Timer: open your 6-Skill Radar & Voice-Duel retries anytime alongside the live verified speaking clock',
         ],
         urduBody:
           'بولنے سے پہلے Mic & Speakers چیک کریں اور ضرورت پر 0.85x Calm رفتار منتخب کریں۔',
@@ -1790,7 +1790,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           'Character-Matched Voices: distinct natural voices speak each turn while the active speaker highlights live',
           '0.85x Calm vs. 1.0x Natural: slow down tricky phrases anytime without losing clarity',
-          'Accessible No-Speakers Option: labs without speakers can tick the checkbox to reveal the reading transcript',
+          'No Speakers / Quiet-Lab Toggle: speakerless school PCs can toggle Quiet-Lab right in the top audio bar to reveal the reading transcript',
         ],
         urduBody:
           'پہلے Play Scene Audio سنیں اور بولنے والے کردار پر نظر رکھیں — تحریر بعد میں کھلے گی۔',

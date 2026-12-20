@@ -4,7 +4,6 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
   useSyncExternalStore,
 } from 'react';
@@ -27,11 +26,7 @@ import {
   Square,
   Trophy,
   Volume2,
-  X,
 } from 'lucide-react';
-import { AssignmentsRetriesCard } from '@/components/features/dashboard/AssignmentsRetriesCard';
-import { CompetenciesCard } from '@/components/features/dashboard/CompetenciesCard';
-import { StageProgressBar } from '@/components/features/dashboard/StageProgressBar';
 import { FirstStepsQuestCard } from '@/components/features/onboarding/FirstStepsQuestCard';
 import { PlacementInviteBanner } from '@/components/features/placement/PlacementInviteBanner';
 import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
@@ -52,12 +47,6 @@ import {
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
-import {
-  getActiveOverlayCount,
-  isTopmostOverlay,
-  pushOverlay,
-  removeOverlay,
-} from '@/lib/ui/overlay-stack';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   ProficiencyStage,
@@ -152,23 +141,11 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     selectedUnitOverride.baseUnitId === data.selectedUnitId
       ? selectedUnitOverride.value
       : data.selectedUnitId;
-  const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [urduSupport, setUrduSupport] = useState(student.urduSupport);
   const [xpOverride, setXpOverride] = useState<{
     baseXp: number;
     value: number;
   } | null>(null);
-
-  const analyticsDialogRef = useRef<HTMLElement | null>(null);
-  const analyticsTriggerRef = useRef<HTMLButtonElement | null>(null);
-
-  const openAnalyticsSheet = useCallback(() => {
-    analyticsTriggerRef.current =
-      document.activeElement instanceof HTMLButtonElement
-        ? document.activeElement
-        : null;
-    setAnalyticsOpen(true);
-  }, []);
 
   const isHydrated = useSyncExternalStore(
     subscribeHydration,
@@ -212,71 +189,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
       });
     });
   }, [student.fluencyXp]);
-
-  // Stack-coordinated focus trap, scroll lock & Escape dismissal for the 5-Skill Mastery sheet
-  useEffect(() => {
-    if (!analyticsOpen) return;
-
-    const overlayId = 'today-analytics-sheet';
-    pushOverlay(overlayId);
-    document.body.style.overflow = 'hidden';
-
-    const focusableSelector =
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-    const dialogEl = analyticsDialogRef.current;
-    if (dialogEl) {
-      const closeButton = dialogEl.querySelector<HTMLElement>(
-        'button[aria-label="Close analytics panel"]'
-      );
-      if (closeButton) {
-        closeButton.focus();
-      } else {
-        dialogEl.focus();
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (!isTopmostOverlay(overlayId)) return;
-
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        setAnalyticsOpen(false);
-        return;
-      }
-
-      if (event.key === 'Tab' && analyticsDialogRef.current) {
-        const focusable = Array.from(
-          analyticsDialogRef.current.querySelectorAll<HTMLElement>(
-            focusableSelector
-          )
-        ).filter((el) => el.offsetParent !== null);
-        if (focusable.length === 0) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (!first || !last) return;
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      removeOverlay(overlayId);
-      document.body.style.overflow =
-        getActiveOverlayCount() === 0 ? '' : 'hidden';
-      analyticsTriggerRef.current?.focus();
-    };
-  }, [analyticsOpen]);
 
   const selectedSnapshot = useMemo(() => {
     return (
@@ -413,46 +325,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             <Trophy size={16} aria-hidden="true" />
             <span className="mono">{data.overallProgressPct}% Mastery</span>
           </span>
-
-          <label
-            className="today-unit-selector-wrap"
-            data-tour="today-unit-selector"
-          >
-            <span className="today-unit-selector-tag" aria-hidden="true">
-              <Compass size={16} />
-              <span>UNIT</span>
-            </span>
-            <span className="sr-only">Select study unit</span>
-            <select
-              aria-label="Select study unit"
-              className="today-unit-select"
-              disabled={!isHydrated}
-              value={selectedSnapshot.unit.id}
-              onChange={(event) => handleSelectUnit(event.target.value)}
-            >
-              {snapshotsByStage.map((group) => (
-                <optgroup key={group.stage} label={`${group.stage} Stage`}>
-                  {group.items.map((snap) => {
-                    const suffix =
-                      snap.unit.status === 'completed'
-                        ? ' ✓'
-                        : snap.unit.id === student.activeUnitId
-                          ? ' ★ Current'
-                          : '';
-                    return (
-                      <option key={snap.unit.id} value={snap.unit.id}>
-                        Unit {snap.unit.orderIndex}: {snap.unit.title}
-                        {suffix}
-                      </option>
-                    );
-                  })}
-                </optgroup>
-              ))}
-            </select>
-            <span className="select-chevron-badge" aria-hidden="true">
-              <ChevronDown size={19} strokeWidth={2.6} />
-            </span>
-          </label>
         </div>
       </header>
 
@@ -621,6 +493,65 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             ) : null}
           </section>
         </div>
+      </div>
+
+      {/* Co-Located Unit Context & Switcher Bar directly above Band 2 */}
+      <div className="today-unit-context-bar">
+        <div className="today-unit-context-copy">
+          <span className="today-unit-context-eyebrow">
+            <BookOpen
+              size={13}
+              aria-hidden="true"
+              style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }}
+            />
+            ACTIVE UNIT WORKSPACE
+          </span>
+          <span className="today-unit-context-title">
+            Unit {selectedSnapshot.unit.orderIndex}:{' '}
+            {selectedSnapshot.unit.title} — switching units updates your
+            lessons, vocabulary, and drills below.
+          </span>
+        </div>
+
+        <label
+          className="today-unit-selector-wrap"
+          data-tour="today-unit-selector"
+        >
+          <span className="today-unit-selector-tag" aria-hidden="true">
+            <Compass size={16} />
+            <span>UNIT</span>
+          </span>
+          <span className="sr-only">Select study unit</span>
+          <select
+            aria-label="Select study unit"
+            className="today-unit-select"
+            disabled={!isHydrated}
+            value={selectedSnapshot.unit.id}
+            onChange={(event) => handleSelectUnit(event.target.value)}
+          >
+            {snapshotsByStage.map((group) => (
+              <optgroup key={group.stage} label={`${group.stage} Stage`}>
+                {group.items.map((snap) => {
+                  const suffix =
+                    snap.unit.status === 'completed'
+                      ? ' ✓'
+                      : snap.unit.id === student.activeUnitId
+                        ? ' ★ Current'
+                        : '';
+                  return (
+                    <option key={snap.unit.id} value={snap.unit.id}>
+                      Unit {snap.unit.orderIndex}: {snap.unit.title}
+                      {suffix}
+                    </option>
+                  );
+                })}
+              </optgroup>
+            ))}
+          </select>
+          <span className="select-chevron-badge" aria-hidden="true">
+            <ChevronDown size={19} strokeWidth={2.6} />
+          </span>
+        </label>
       </div>
 
       {/* BAND 2 — Equal-Height Guided Lesson Unit Spine (7 cols) + Unit Vocabulary (5 cols) */}
@@ -1018,7 +949,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               className="btn btn-secondary btn-sm"
             >
               <PenLine size={15} aria-hidden="true" />
-              <span>Guided Writing Pad</span>
+              <span>Guided Writing Studio</span>
             </Link>
             <Link
               href={`/practice/listening?unit=${encodeURIComponent(practiceTargetUnitId)}`}
@@ -1026,6 +957,13 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             >
               <Headphones size={15} aria-hidden="true" />
               <span>Ear-First Listening Quests</span>
+            </Link>
+            <Link
+              href={`/practice/vocabulary?unit=${encodeURIComponent(practiceTargetUnitId)}&view=workout`}
+              className="btn btn-secondary btn-sm"
+            >
+              <Volume2 size={15} aria-hidden="true" />
+              <span>Sound &amp; Stress Gym</span>
             </Link>
           </div>
         </section>
@@ -1104,77 +1042,13 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               <span>Practice Retries ({data.pendingRetriesCount})</span>
             </Link>
 
-            <button
-              type="button"
-              className="btn btn-outline-teal btn-sm"
-              onClick={openAnalyticsSheet}
-            >
+            <Link href="/progress" className="btn btn-outline-teal btn-sm">
               <Activity size={15} aria-hidden="true" />
-              <span>5-Skill Breakdown</span>
-            </button>
+              <span>Full Progress &amp; Report →</span>
+            </Link>
           </div>
         </section>
       </div>
-
-      {/* Accessible 5-Skill Mastery & Stage Readiness Slide-Over Sheet */}
-      {analyticsOpen ? (
-        <div
-          className="today-analytics-backdrop"
-          role="presentation"
-          onClick={() => setAnalyticsOpen(false)}
-        >
-          <aside
-            ref={analyticsDialogRef}
-            className="today-analytics-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="today-analytics-title"
-            tabIndex={-1}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="today-analytics-header">
-              <div>
-                <span className="kpi-eyebrow">Live Progress Snapshot</span>
-                <h2 id="today-analytics-title" className="card-title">
-                  5-Skill Mastery &amp; Stage Map
-                </h2>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Link
-                  href="/progress"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => setAnalyticsOpen(false)}
-                >
-                  Full Progress →
-                </Link>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  aria-label="Close analytics panel"
-                  onClick={() => setAnalyticsOpen(false)}
-                  style={{ minWidth: '38px', minHeight: '38px', padding: '6px' }}
-                >
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="today-analytics-body">
-              <div className="pulse-drawer-stack">
-                <StageProgressBar stages={data.stages} />
-                <CompetenciesCard competencies={data.competencies} />
-                <AssignmentsRetriesCard
-                  assignments={data.assignments}
-                  retriesSummary={data.retriesSummary}
-                  pendingRetriesCount={data.pendingRetriesCount}
-                  latestFeedbackSessionId={data.latestFeedbackSessionId}
-                />
-              </div>
-            </div>
-          </aside>
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -1654,9 +1654,10 @@ export function VocabularyLabClient({
   return (
     <div className="vocab-studio-shell">
       <PracticeSubNav
-        activeStudio="vocabulary"
+        activeStudio={viewMode === 'workout' ? 'sound-stress' : 'vocabulary'}
         unitId={filterUnitId !== 'all' ? filterUnitId : undefined}
         todayHref={todayHref}
+        onSelectVocabularyView={(mode) => handleViewModeChange(mode)}
       />
 
       {/* Vocabulary Flashcard Studio Hero */}

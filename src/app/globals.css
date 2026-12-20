@@ -4264,7 +4264,12 @@ select.form-select:not(.game-unit-select) {
   line-height: 1.45;
 }
 
-.today-gym-actions,
+.today-gym-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
 .today-pulse-actions {
   display: flex;
   align-items: center;
@@ -4272,7 +4277,6 @@ select.form-select:not(.game-unit-select) {
   flex-wrap: wrap;
 }
 
-.today-gym-actions > *,
 .today-pulse-actions > * {
   flex: 1 1 140px;
 }
@@ -18584,7 +18588,51 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
+/* Wave 3: Today Co-Located Unit Context Bar & Responsive 2x2 Skill Gym Grid */
+.today-unit-context-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #A7F3D0;
+  box-shadow: 0 2px 8px rgba(4, 72, 60, 0.06);
+}
+
+.today-unit-context-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.today-unit-context-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0F766E;
+}
+
+.today-unit-context-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.35;
+}
+
+@media (max-width: 560px) {
+  .today-gym-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
+  .today-unit-context-bar,
   .ielts-quick-jump-bar,
   .partner-pair-lobby-card,
   .partner-mode-topic-bar,

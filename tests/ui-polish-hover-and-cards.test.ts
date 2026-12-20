@@ -572,8 +572,10 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(todayStudio, /className="today-pulse-skill-grid"/);
     assert.match(todayStudio, /className="today-pulse-skill-tile"/);
     assert.match(todayStudio, /data\.competencies\.map\(/);
+    assert.match(todayStudio, /today-unit-context-bar/);
+    assert.match(todayStudio, /view=workout/);
     assert.match(todayStudio, /Practice Retries/);
-    assert.match(todayStudio, /5-Skill Breakdown/);
+    assert.match(todayStudio, /Full Progress &amp; Report|Full Progress & Report/);
 
     // SS2: LearningPathClient Structured Index SpeakUp theme
     assert.match(learningPath, /className="structured-index-shell"/);

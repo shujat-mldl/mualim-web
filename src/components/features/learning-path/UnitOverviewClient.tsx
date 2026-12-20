@@ -11,15 +11,16 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Compass,
   Dumbbell,
   Headphones,
   Layers,
   Loader2,
   Mic,
+  PenLine,
   Play,
   Search,
   Square,
+  Users,
   Volume2,
 } from 'lucide-react';
 import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
@@ -198,6 +199,7 @@ export function UnitOverviewClient({
       <nav
         aria-label={`${unit.stage} Stage Units`}
         data-tour="unit-stage-strip"
+        data-today-href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -428,11 +430,11 @@ export function UnitOverviewClient({
           ) : null}
 
           <Link
-            href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
+            href={`/speaking-studio?mode=partner&topic=${studioTopicParam}`}
             className="btn btn-outline-teal"
           >
-            <Compass size={15} aria-hidden="true" />
-            <span>{"← Today's Studio"}</span>
+            <Users size={15} aria-hidden="true" />
+            <span>2-Up Classmate Partner</span>
           </Link>
 
           <Link
@@ -928,7 +930,15 @@ export function UnitOverviewClient({
                 style={{ flex: '1 1 160px' }}
               >
                 <Layers size={14} aria-hidden="true" />
-                <span>Open Full Vocab Studio</span>
+                <span>Vocabulary Flashcards</span>
+              </Link>
+              <Link
+                href={`/practice/vocabulary?unit=${encodeURIComponent(unit.id)}&view=workout`}
+                className="btn btn-outline-teal btn-sm"
+                style={{ flex: '1 1 160px' }}
+              >
+                <Volume2 size={14} aria-hidden="true" />
+                <span>Sound &amp; Stress Gym</span>
               </Link>
               <Link
                 href={`/practice/writing-grammar?unit=${encodeURIComponent(unit.id)}`}
@@ -936,7 +946,15 @@ export function UnitOverviewClient({
                 style={{ flex: '1 1 160px' }}
               >
                 <Dumbbell size={14} aria-hidden="true" />
-                <span>Enter Unit Skill Gym</span>
+                <span>Grammar Pattern Gym</span>
+              </Link>
+              <Link
+                href={`/practice/writing-grammar?unit=${encodeURIComponent(unit.id)}#writing`}
+                className="btn btn-secondary btn-sm"
+                style={{ flex: '1 1 160px' }}
+              >
+                <PenLine size={14} aria-hidden="true" />
+                <span>Guided Writing Studio</span>
               </Link>
               <Link
                 href={`/practice/listening?unit=${encodeURIComponent(unit.id)}`}
@@ -944,7 +962,7 @@ export function UnitOverviewClient({
                 style={{ flex: '1 1 160px' }}
               >
                 <Headphones size={14} aria-hidden="true" />
-                <span>Open Listening Quests</span>
+                <span>Listening Quests</span>
               </Link>
             </div>
           </section>

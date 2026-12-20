@@ -108,17 +108,18 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.match(toast, /minHeight:\s*'36px'/);
   });
 
-  it('TodayStudioClient implements focus trap, overlay-stack, BiDi bdi isolation, removes SpeakingGoalRing/WeeklySpeakingChart, and has zero Cobalt', () => {
+  it('TodayStudioClient co-locates unit context bar, surfaces Sound & Stress Gym + direct /progress link, enforces BiDi bdi isolation, removes duplicate analytics sheet, and has zero Cobalt', () => {
     const today = readRepoFile(
       'src/components/features/today/TodayStudioClient.tsx'
     );
 
-    assert.match(today, /'today-analytics-sheet'/);
-    assert.match(today, /pushOverlay\(overlayId\)/);
-    assert.match(today, /isTopmostOverlay\(overlayId\)/);
-    assert.match(today, /analyticsDialogRef/);
-    assert.match(today, /analyticsTriggerRef/);
+    assert.match(today, /className="today-unit-context-bar"/);
+    assert.match(today, /view=workout/);
+    assert.match(today, /Sound &amp; Stress Gym|Sound & Stress Gym/);
+    assert.match(today, /href="\/progress"/);
+    assert.match(today, /Full Progress &amp; Report|Full Progress & Report/);
     assert.match(today, /<bdi className="urdu-gloss-text">\{item\.urdu\}<\/bdi>/);
+    assert.doesNotMatch(today, /today-analytics-sheet/);
     assert.doesNotMatch(today, /<SpeakingGoalRing\b/);
     assert.doesNotMatch(today, /<WeeklySpeakingChart\b/);
 

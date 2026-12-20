@@ -10,19 +10,22 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('UX Hardening Wave B — PracticeSubNav, Lesson Step URL, Partner Persistence, Live Speaking, Roving Tablists & popstate Sync', () => {
-  it('PracticeSubNav.tsx links all three practice studios carrying ?unit= with zero Cobalt strings', () => {
+  it('PracticeSubNav.tsx links all four practice studios carrying ?unit=, drops duplicate Today link, and has zero Cobalt strings', () => {
     const subnav = readRepoFile(
       'src/components/features/practice/PracticeSubNav.tsx'
     );
 
     assert.match(subnav, /\/practice\/vocabulary/);
+    assert.match(subnav, /view=workout/);
     assert.match(subnav, /\/practice\/writing-grammar/);
     assert.match(subnav, /\/practice\/listening/);
     assert.match(subnav, /\?unit=/);
     assert.match(subnav, /Vocabulary Flashcards/);
+    assert.match(subnav, /Sound &amp; Stress Gym|Sound & Stress Gym/);
     assert.match(subnav, /Skill Gym/);
     assert.match(subnav, /Listening Quests/);
     assert.match(subnav, /aria-current=/);
+    assert.doesNotMatch(subnav, /practice-subnav-today-link/);
     assert.doesNotMatch(subnav, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 
