@@ -61,7 +61,8 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.match(studio, /PartnerTurnStage/);
     assert.match(studio, /subscribeTtsPlayback/);
     assert.match(studio, /subscribeLabSignOut/);
-    assert.match(studio, /\/dashboard/);
+    assert.doesNotMatch(studio, /Today's Studio/);
+    assert.match(studio, /studioInitiallyUntouched=\{false\}/);
     assert.match(studio, /Mic &amp; Speakers Check/);
     assert.match(studio, /✓ Mic Ready/);
     assert.match(studio, /0\.85x Calm/);
@@ -95,6 +96,7 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
 
     assert.match(rail, /<InlineListenRepeatRow\b/);
     assert.match(rail, /Practice Cue/);
+    assert.doesNotMatch(rail, /studio-goal-mini-card|Active Session Time/);
   });
 
   it('PartnerTurnStage wires online-only Pair Key Co-Op with transcribe API, autoComplete="off", sign-out cleanup, decluttered cards, and recording-only blue', () => {
@@ -116,6 +118,7 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.doesNotMatch(partner, /Hear Starter Example/);
     assert.doesNotMatch(partner, /Practice Starter/);
     assert.doesNotMatch(partner, /Pass Mic to Partner/);
+    assert.doesNotMatch(partner, /No Permanent Friends List Required/);
     // Cobalt/active-recording blue must appear only inside active recording branches
     assert.match(partner, /isRecording\s*\?[\s\S]{0,300}--cobalt-600/);
     assert.match(
@@ -142,7 +145,11 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     );
     assert.match(feedback, /All Cards \(\{cards\.length\}\)/);
     assert.match(feedback, /Needs Retry \(\{pendingCount\}\)/);
-    assert.match(feedback, /Today's Studio/);
+    assert.doesNotMatch(feedback, /Today's Studio/);
+    assert.doesNotMatch(
+      feedback,
+      /<span className="kpi-eyebrow">(Active Speaking|Retries Mastered)<\/span>/
+    );
 
     assert.match(retry, /1\. What You Said/);
     assert.match(retry, /2\. Try Saying It Like This/);

@@ -548,18 +548,27 @@ export function CoachingRetryCard({
         style={{
           display: 'flex',
           justifyContent: 'space-between',
-          alignItems: 'flex-start',
+          alignItems: 'center',
           gap: '10px',
           flexWrap: 'wrap',
         }}
       >
-        <div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+            minWidth: 0,
+            flex: 1,
+          }}
+        >
           <span
             className={`badge ${card.retried ? 'badge-emerald' : 'badge-amber'}`}
           >
             {card.focusArea}
           </span>
-          <h3 style={{ fontSize: '15.5px', fontWeight: 700, marginTop: '6px' }}>
+          <h3 style={{ fontSize: '15px', fontWeight: 800, margin: 0 }}>
             {card.title}
           </h3>
         </div>
@@ -586,9 +595,6 @@ export function CoachingRetryCard({
             <div className="coaching-step-label" style={{ margin: 0 }}>
               1. What You Said
             </div>
-            <span className="badge badge-amber" style={{ fontSize: '12px' }}>
-              Area to Polish
-            </span>
           </div>
           <div style={{ fontSize: '14px', color: 'var(--ink-900)' }}>
             <span className="sr-only">Original spoken phrase: </span>
@@ -598,7 +604,7 @@ export function CoachingRetryCard({
             style={{
               fontSize: '12.5px',
               color: 'var(--ink-700)',
-              marginTop: '8px',
+              marginTop: '6px',
             }}
           >
             <strong>What to notice:</strong> {card.mistakeSummary}
@@ -613,9 +619,6 @@ export function CoachingRetryCard({
             <div className="coaching-step-label" style={{ margin: 0 }}>
               2. Try Saying It Like This
             </div>
-            <span className="badge badge-emerald" style={{ fontSize: '12px' }}>
-              Coach Target
-            </span>
           </div>
           <div
             style={{
@@ -632,7 +635,7 @@ export function CoachingRetryCard({
             style={{
               fontSize: '12.5px',
               color: 'var(--ink-700)',
-              marginTop: '8px',
+              marginTop: '6px',
             }}
           >
             <strong>Why it helps:</strong> {card.explanation}
@@ -858,16 +861,14 @@ export function CoachingRetryCard({
           justifyContent: 'space-between',
           gap: '12px',
           flexWrap: 'wrap',
-          paddingTop: '10px',
+          paddingTop: '8px',
           borderTop: '1px solid var(--border-subtle)',
-          marginTop: '6px',
+          marginTop: '4px',
         }}
       >
-        <div style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
-          {card.retried
-            ? 'Mastered! You can practice saying it again anytime.'
-            : 'Speak the recommended phrasing aloud to earn +35 Fluency XP.'}
-        </div>
+        <span className="badge badge-teal mono">
+          {card.retried ? '✓ Mastered' : '+35 XP Retry'}
+        </span>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {isRecording ? (

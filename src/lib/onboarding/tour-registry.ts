@@ -1431,16 +1431,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'studio-topic-hints',
         eyebrow: 'Mission & Starter Cues',
         title: 'Choose Your Topic, Mic Mode & Practice Cue Chips',
-        body: 'Pick your topic, choose Click or Hold to Speak, and warm up on any starter chip with Hear & Practice Cue.',
+        body: 'Pick your topic, tap any starter chip for single-cue warm-up, or expand the Lab Mic pill for Hold/Space.',
         highlights: [
           'Topic Switcher: pick from stage-curated school topics before your first spoken turn',
-          'Hear Cue & Practice Cue: listen to any starter cue and rehearse it aloud with instant spoken feedback',
-          'Lab Mic Controls: choose Click to Speak or Hold to Speak for noisy computer labs',
+          'Single-Active-Cue Warm-Up: tap any starter chip to reveal Hear Cue and Practice Cue with instant spoken feedback',
+          'Collapsed Lab Mic Pill: expand anytime to switch Click/Hold to Speak or toggle the Spacebar shortcut',
         ],
         urduBody:
-          'یہاں سے موضوع بدلیں، Hold to Speak چنیں، یا Hear & Practice Cue سے وارم اپ کریں۔',
+          'یہاں سے موضوع بدلیں، کسی ایک کیو چپ پر وارم اپ کریں، یا Lab Mic کھول کر Hold to Speak چنیں۔',
         tryItHint:
-          'Try Hear Cue and Practice Cue on a starter chip on the left before pressing the main microphone.',
+          'Tap any starter chip on the left to warm up with Hear Cue and Practice Cue, or expand Lab Mic.',
         targetSelector: '.studio-context-rail',
         fallbackSelector: '[data-tour="studio-stage"]',
       },
@@ -1507,16 +1507,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'partner-names',
         eyebrow: 'Cross-Account Temporary Pairing',
         title: 'Pair Two Accounts with a Temporary Key',
-        body: 'Host clicks Generate Pair Key to share a 10-minute 6-character code, while Guest enters that key and taps Pair & Join.',
+        body: 'Host clicks Generate Pair Key for a 10-minute 6-character code, while Guest enters that key and taps Pair & Join.',
         highlights: [
           'Seat A (Host) enters a display name and clicks Generate Pair Key for a 10-minute 6-character code',
-          'Seat B (Guest) enters their display name and the Pair Key, then taps Pair & Join',
-          'No permanent friends list is required — rooms close cleanly when you disconnect or sign out',
+          'Seat B (Guest) enters their display name and the 6-character key, then taps Pair & Join',
+          'Instant Clean Disconnect: rooms close cleanly when you disconnect or sign out on shared lab PCs',
         ],
         urduBody:
           'میزبان Generate Pair Key دبائے اور مہمان 6 حروف کی Pair Key درج کر کے Pair & Join پر کلک کرے۔',
         tryItHint:
-          'Click Generate Pair Key on Seat A or enter your classmate’s Pair Key on Seat B to connect.',
+          'Click Generate Pair Key on Seat A or enter your classmate’s 6-character key on Seat B to connect.',
         targetSelector: '[data-tour="partner-name-inputs"]',
         fallbackSelector: '.partner-pair-lobby-card',
       },
@@ -1811,16 +1811,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'feedback-rubric',
         eyebrow: 'Clarity Over Accent',
         title: 'Understand Your 6-Skill Spoken Rubric',
-        body: 'Spot your top strength and #1 Focus Next bar across 6 accent-neutral skills — clarity beats accent every time.',
+        body: 'Check your Strongest and Focus Next tiles plus 6 accent-neutral skill bars — clarity beats accent every time.',
         highlights: [
-          '6-Axis Fluency Radar: visualize your strongest skill and your #1 Focus Next area instantly',
+          '6-Axis Fluency Radar + Strongest & Focus Next Tiles: pinpoint your top skill and #1 next upgrade immediately',
           'Color-Graded Bars: Red -> Orange -> Light Green -> Dark Green bands highlight exact growth',
           'Accent-Neutral Scoring: focuses on clear, steady communication rather than imitating foreign accents',
         ],
         urduBody:
-          'SpeakUp لہجے کے بجائے واضح تلفظ اور روانی پرکھتا ہے — کم ترین بار پر پہلے توجہ دیں۔',
+          'Strongest اور Focus Next ٹائلز کے ساتھ 6 مہارتوں کے بارز دیکھیں — واضح تلفظ لہجے سے زیادہ اہم ہے۔',
         tryItHint:
-          'Review each of the 6 skill rows here to spot your strongest skill and next focus.',
+          'Check your Strongest and Focus Next tiles and review the 6 skill rows here.',
         targetSelector: '[data-tour="feedback-rubric"]',
         fallbackSelector: '.skill-row',
       },

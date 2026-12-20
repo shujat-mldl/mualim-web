@@ -19460,6 +19460,183 @@ select.form-select:not(.game-unit-select) {
   justify-content: center;
 }
 
+/* Speaking Dropdown Pages High-Signal Declutter (AI Coach, Partner, Feedback) */
+.studio-shell-stack {
+  gap: 10px;
+}
+
+.studio-top-hud {
+  padding: 8px 14px;
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+.progressive-subguide-strip {
+  padding: 10px 14px;
+  gap: 12px;
+  border-radius: 14px;
+}
+
+.studio-shell-stack .studio-workspace-grid {
+  gap: 12px;
+  align-items: start;
+}
+
+.studio-mission-rail {
+  gap: 10px;
+}
+
+.studio-mission-card,
+.studio-cue-deck {
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.studio-coach-spotlight {
+  padding: 12px 16px;
+  border-radius: 16px;
+  gap: 14px;
+  align-items: center;
+}
+
+.studio-spotlight-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.studio-spotlight-question {
+  font-size: 16px;
+  line-height: 1.42;
+  margin: 4px 0 0;
+  flex: 1 1 320px;
+}
+
+.studio-glass-stream.transcript-scroll-area {
+  max-height: 290px;
+  min-height: 170px;
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.recording-dock,
+.studio-tactile-dock {
+  padding: 10px 14px;
+  border-radius: 16px;
+  gap: 8px;
+}
+
+.studio-mic-btn {
+  width: 56px;
+  height: 56px;
+}
+
+.partner-stage-shell {
+  gap: 10px;
+}
+
+.partner-arena-banner {
+  padding: 12px 16px;
+  border-radius: 16px;
+  gap: 14px;
+  align-items: center;
+}
+
+.partner-arena-art-frame {
+  width: 112px;
+  height: 70px;
+  border-radius: 12px;
+}
+
+.partner-arena-banner-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.partner-mode-topic-bar {
+  margin-top: 0;
+}
+
+.partner-pair-lobby-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  gap: 10px;
+}
+
+.partner-pair-lobby-grid {
+  gap: 12px;
+}
+
+.partner-pair-col {
+  padding: 12px 14px;
+  border-radius: 14px;
+  gap: 8px;
+}
+
+.partner-rounds-strip {
+  padding: 5px 8px;
+  border-radius: 12px;
+  gap: 6px;
+}
+
+.partner-round-pill {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+.partner-baton-card {
+  padding: 14px 16px;
+  gap: 10px;
+  border-radius: 16px;
+}
+
+.feedback-hero-banner {
+  padding: 14px 18px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+.fluency-radar-wrap {
+  padding: 6px 0;
+  margin-bottom: 8px;
+}
+
+.skill-row {
+  margin-bottom: 9px;
+}
+
+.feedback-deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.coaching-card {
+  padding: 13px 15px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  gap: 9px;
+}
+
+.voice-duel-grid {
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.voice-duel-panel {
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
 @media print {
   .today-unit-context-bar,
   .ielts-quick-jump-bar,

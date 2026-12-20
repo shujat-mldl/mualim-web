@@ -636,6 +636,12 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     const coachBubbles = page.locator('.msg-bubble.ai');
     await expect(coachBubbles.first()).toContainText('SpeakUp AI Coach');
 
+    // Decluttered AI Coach HUD & left rail assertions
+    await expect(page.locator('.studio-goal-mini-card')).toHaveCount(0);
+    await expect(
+      page.locator('.studio-top-hud').getByText(/Today's Studio/i)
+    ).toHaveCount(0);
+
     // Open and cleanly close School Lab Mic & Headset Check modal
     await page.getByRole('button', { name: 'Mic & Speakers Check' }).click();
     await expect(
@@ -701,6 +707,12 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(
       page.getByText(/SpeakUp by Mualim focuses on clear pronunciation/i)
     ).toBeVisible();
+    await expect(
+      page.locator('.feedback-hero-banner').getByText(/Today's Studio/i)
+    ).toHaveCount(0);
+    await expect(
+      page.locator('[data-tour="feedback-rubric"] .micro-tile')
+    ).toHaveCount(2);
     await expect(
       page.getByRole('heading', { name: 'Sentences to Practice Again' })
     ).toBeVisible();
@@ -1249,6 +1261,12 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(
       page.locator('[data-tour="partner-arena-header"]')
     ).toBeVisible();
+    await expect(
+      page.locator('.partner-arena-banner .urdu-text')
+    ).toHaveCount(0);
+    await expect(
+      page.getByText('No Permanent Friends List Required')
+    ).toHaveCount(0);
 
     // Open forced onboarding preview on standalone 2-Up Classmate Partner route
     await page.goto('/speaking-studio?mode=partner&onboarding=1');

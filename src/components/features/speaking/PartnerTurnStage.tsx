@@ -125,7 +125,6 @@ export function PartnerTurnStage({
   topic,
   curatedTopics = [],
   onSelectTopic,
-  urduSupport = false,
   studentFirstName,
   playbackRate,
 }: PartnerTurnStageProps) {
@@ -957,7 +956,6 @@ export function PartnerTurnStage({
 
   const isRecording = micState === 'recording';
   const isTranscribing = micState === 'transcribing';
-  const isDialoguePlaying = ttsSnapshot.phase === 'playing';
 
   const topicSelectDisabled =
     isRecording ||
@@ -1004,149 +1002,108 @@ export function PartnerTurnStage({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '7px',
                 flexWrap: 'wrap',
               }}
             >
-              <SpeakUpCoachAvatar
-                size={56}
-                variant={allRoundsCompleted ? 'celebrating' : 'natural'}
-                isSpeaking={isDialoguePlaying}
-                isRecording={isRecording}
-              />
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '5px',
-                  minWidth: 0,
-                  flex: 1,
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '7px',
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <span className="badge badge-amber mono">
-                    CO-OP ROUND {currentRound.roundNumber} OF {rounds.length}
-                  </span>
-                  <span className="badge badge-teal">
-                    <Users size={12} aria-hidden="true" />
-                    <span>2-Up Classmate Partner</span>
-                  </span>
-                  <span className="badge badge-emerald mono">
-                    {completedCount} / {rounds.length} verified
-                  </span>
-                </div>
-                <h1
-                  style={{
-                    fontSize: '24px',
-                    fontWeight: 800,
-                    color: '#FFFFFF',
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {activeTopicTitle}
-                </h1>
-              </div>
+              <span className="badge badge-amber mono">
+                CO-OP ROUND {currentRound.roundNumber} OF {rounds.length}
+              </span>
+              <span className="badge badge-teal">
+                <Users size={12} aria-hidden="true" />
+                <span>2-Up Classmate Partner</span>
+              </span>
+              <span className="badge badge-emerald mono">
+                {completedCount} / {rounds.length} verified
+              </span>
             </div>
+            <h1
+              style={{
+                fontSize: '20px',
+                fontWeight: 800,
+                color: '#FFFFFF',
+                lineHeight: 1.22,
+                marginTop: '4px',
+              }}
+            >
+              {activeTopicTitle}
+            </h1>
             <p
               style={{
-                fontSize: '15.5px',
+                fontSize: '14px',
                 color: '#ECFDF5',
-                marginTop: '8px',
-                lineHeight: 1.5,
+                marginTop: '3px',
+                lineHeight: 1.4,
               }}
             >
               {activeTaskPrompt}
             </p>
-            {urduSupport ? (
-              <p
-                className="urdu-text"
-                dir="rtl"
-                lang="ur"
-                style={{
-                  fontSize: '15px',
-                  color: '#FEF3C7',
-                  marginTop: '6px',
-                  lineHeight: 1.8,
-                }}
-              >
-                آپ عارضی پیئر کی (Pair Key) کے ذریعے دوسرے کمپیوٹر یا فون پر ہم
-                جماعت کے ساتھ باری باری انگلش بول سکتے ہیں۔
-              </p>
-            ) : null}
-
-            {/* In-Header Topic Controls */}
-            {curatedTopics.length > 1 ? (
-              <div className="partner-mode-topic-bar">
-                <div className="partner-topic-picker-row">
-                  <label className="partner-topic-select-wrap">
-                    <span className="partner-topic-label">Co-Op Topic</span>
-                    <select
-                      aria-label="Select partner topic"
-                      className="partner-topic-select"
-                      value={activeTopicId}
-                      disabled={topicSelectDisabled}
-                      onChange={(event) =>
-                        handleSelectPartnerTopic(event.target.value)
-                      }
-                    >
-                      {curatedTopics.map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {item.topicTitle}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <button
-                    type="button"
-                    className="partner-shuffle-btn"
-                    disabled={topicSelectDisabled}
-                    onClick={handleShufflePartnerTopic}
-                    title="Pick a different Co-Op speaking topic"
-                  >
-                    <Shuffle size={14} aria-hidden="true" />
-                    <span>Shuffle Topic</span>
-                  </button>
-                </div>
-              </div>
-            ) : null}
           </div>
         </div>
 
-        {/* Online Seat / Pair Key Summary */}
+        {/* Right Side: Topic Picker & Active Online Status Pill */}
         <div
-          className="partner-name-pills"
+          className="partner-arena-banner-right"
           data-tour={isOnlineConnected ? 'partner-name-inputs' : undefined}
         >
-          <div className="partner-online-seat-summary">
-            <span className="badge badge-amber">
-              <KeyRound size={12} aria-hidden="true" />
-              <span>
-                {isOnlineConnected
-                  ? `Seat ${onlineRoom.mySeat} Active`
-                  : onlineRoom?.status === 'waiting'
-                    ? `Key ${onlineRoom.pairCodeDisplay}`
-                    : 'Temporary Pair Key'}
+          {curatedTopics.length > 1 ? (
+            <div className="partner-mode-topic-bar">
+              <div className="partner-topic-picker-row">
+                <label className="partner-topic-select-wrap">
+                  <span className="partner-topic-label">Co-Op Topic</span>
+                  <select
+                    aria-label="Select partner topic"
+                    className="partner-topic-select"
+                    value={activeTopicId}
+                    disabled={topicSelectDisabled}
+                    onChange={(event) =>
+                      handleSelectPartnerTopic(event.target.value)
+                    }
+                  >
+                    {curatedTopics.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.topicTitle}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  className="partner-shuffle-btn"
+                  disabled={topicSelectDisabled}
+                  onClick={handleShufflePartnerTopic}
+                  title="Pick a different Co-Op speaking topic"
+                >
+                  <Shuffle size={14} aria-hidden="true" />
+                  <span>Shuffle Topic</span>
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {isOnlineConnected || onlineRoom?.status === 'waiting' ? (
+            <div className="partner-online-seat-summary">
+              <span className="badge badge-amber">
+                <KeyRound size={12} aria-hidden="true" />
+                <span>
+                  {isOnlineConnected
+                    ? `Seat ${onlineRoom.mySeat} Active`
+                    : `Key ${onlineRoom.pairCodeDisplay}`}
+                </span>
               </span>
-            </span>
-            <span
-              style={{
-                fontSize: '13px',
-                color: '#ECFDF5',
-                fontWeight: 600,
-              }}
-            >
-              {isOnlineConnected
-                ? `${displayPartnerAName} ↔ ${displayPartnerBName}`
-                : 'Pair 2 student accounts across any devices'}
-            </span>
-          </div>
+              {isOnlineConnected ? (
+                <span
+                  style={{
+                    fontSize: '13px',
+                    color: '#ECFDF5',
+                    fontWeight: 600,
+                  }}
+                >
+                  {displayPartnerAName} ↔ {displayPartnerBName}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
 
@@ -1200,18 +1157,9 @@ export function PartnerTurnStage({
           aria-label="Cross-Account Temporary Pair Key Setup"
         >
           <div className="partner-pair-lobby-head">
-            <div>
-              <div className="kpi-eyebrow">
-                Cross-Account Online Co-Op · 10-Minute Temporary Key
-              </div>
-              <h2 className="partner-pair-lobby-title">
-                Pair with a Classmate on Another Device
-              </h2>
-            </div>
-            <span className="badge badge-teal">
-              <Link2 size={12} aria-hidden="true" />
-              <span>No Permanent Friends List Required</span>
-            </span>
+            <h2 className="partner-pair-lobby-title">
+              Pair with a Classmate (Temporary 6-Character Key)
+            </h2>
           </div>
 
           {onlineError ? (
@@ -1231,8 +1179,7 @@ export function PartnerTurnStage({
                 <h3>Host a Room</h3>
               </div>
               <p className="partner-pair-col-desc">
-                Generate a temporary 6-character key and read or message it to
-                your classmate.
+                Generate a 10-minute key and share it with your classmate.
               </p>
 
               <label className="partner-pair-field">
@@ -1322,8 +1269,7 @@ export function PartnerTurnStage({
                 <h3>Join with Pair Key</h3>
               </div>
               <p className="partner-pair-col-desc">
-                Enter your classmate’s 6-character key to connect live across
-                accounts.
+                Enter your classmate’s 6-character key to connect live.
               </p>
 
               <label className="partner-pair-field">

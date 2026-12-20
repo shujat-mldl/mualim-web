@@ -12,7 +12,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Clock,
-  Compass,
   Headphones,
   Loader2,
   Sparkles,
@@ -101,9 +100,6 @@ export function SpeakingStudioClient({
   const router = useRouter();
   const { showToast } = useToast();
 
-  const [studioInitiallyUntouched] = useState(
-    () => context.todaySpeakingSec === 0
-  );
   const [urduSupport, setUrduSupport] = useState<boolean>(context.urduSupport);
   const studioMode = initialStudioMode;
   const [partnerStateByTopicId, setPartnerStateByTopicId] = useState<
@@ -1008,10 +1004,6 @@ export function SpeakingStudioClient({
           ? 'Connecting Coach…'
           : 'Your Turn to Speak';
 
-  const todayStudioHref = selectedTopic.unitId
-    ? `/dashboard?unit=${encodeURIComponent(selectedTopic.unitId)}`
-    : '/dashboard';
-
   const isLatestPromptPlaying = Boolean(
     latestCoachMessage &&
       ttsSnapshot.phase !== 'idle' &&
@@ -1027,12 +1019,12 @@ export function SpeakingStudioClient({
       {/* Top Studio Mode & Playback Bar */}
       <div className="studio-top-hud">
         <div className="studio-top-hud-left">
-          <Link href={todayStudioHref} className="lesson-node-link">
-            <Compass size={13} aria-hidden="true" />
-            <span>{"← Today's Studio"}</span>
-          </Link>
-
-          <span className="badge badge-teal">{context.stageLabel} Stage</span>
+          <span className="badge badge-teal">
+            {studioMode === 'partner'
+              ? '2-Up Classmate Partner'
+              : '1-on-1 AI Coach'}
+          </span>
+          <span className="badge badge-neutral">{context.stageLabel} Stage</span>
         </div>
 
         <div className="studio-top-hud-right" data-tour="studio-audio-controls">
@@ -1087,7 +1079,7 @@ export function SpeakingStudioClient({
       <SpeakingStudioProgressiveGuide
         studentId={studentId}
         hasZeroProgress={hasZeroProgress}
-        studioInitiallyUntouched={studioInitiallyUntouched}
+        studioInitiallyUntouched={false}
         studioMode={studioMode}
         studentTurnCount={studentTurnCount}
         micChecked={micChecked}
@@ -1146,7 +1138,7 @@ export function SpeakingStudioClient({
             >
               <div className="studio-spotlight-avatar-wrap">
                 <SpeakUpCoachAvatar
-                  size={104}
+                  size={64}
                   variant={coachAvatarVariant}
                   isSpeaking={isCoachSpeaking}
                   isRecording={isRecording}
@@ -1190,25 +1182,25 @@ export function SpeakingStudioClient({
                   </div>
                 </div>
 
-                <p className="studio-spotlight-question">
-                  {latestCoachMessage ? (
-                    latestCoachMessage.transcript
-                  ) : studioState === 'initializing' ? (
-                    <span className="meta-inline">
-                      <Loader2
-                        size={14}
-                        className="animate-spin"
-                        aria-hidden="true"
-                      />
-                      <span>Preparing your opening question…</span>
-                    </span>
-                  ) : (
-                    selectedTopic.taskPrompt
-                  )}
-                </p>
+                <div className="studio-spotlight-main-row">
+                  <p className="studio-spotlight-question">
+                    {latestCoachMessage ? (
+                      latestCoachMessage.transcript
+                    ) : studioState === 'initializing' ? (
+                      <span className="meta-inline">
+                        <Loader2
+                          size={14}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Preparing your opening question…</span>
+                      </span>
+                    ) : (
+                      selectedTopic.taskPrompt
+                    )}
+                  </p>
 
-                {latestCoachMessage ? (
-                  <div className="studio-spotlight-actions">
+                  {latestCoachMessage ? (
                     <button
                       type="button"
                       className="btn btn-outline-white btn-sm"
@@ -1230,8 +1222,8 @@ export function SpeakingStudioClient({
                         </>
                       )}
                     </button>
-                  </div>
-                ) : null}
+                  ) : null}
+                </div>
               </div>
             </div>
 

@@ -255,12 +255,12 @@ export function RecordingDock({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '14px',
+          gap: '10px',
           flexWrap: 'wrap',
         }}
       >
         {/* Left slot: Cancel button while recording */}
-        <div style={{ minWidth: '128px' }}>
+        <div style={{ minWidth: '120px' }}>
           {isRecording ? (
             <button
               type="button"
@@ -271,7 +271,7 @@ export function RecordingDock({
               <span>Cancel</span>
             </button>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
                 {micMode === 'hold'
                   ? 'Hold ≥2s in noisy labs'
@@ -295,7 +295,7 @@ export function RecordingDock({
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '5px',
+            gap: '4px',
           }}
         >
           {micMode === 'hold' ? (
@@ -340,9 +340,9 @@ export function RecordingDock({
               }}
             >
               {isBusy ? (
-                <Loader2 size={24} className="animate-spin" aria-hidden="true" />
+                <Loader2 size={22} className="animate-spin" aria-hidden="true" />
               ) : (
-                <Mic size={26} aria-hidden="true" />
+                <Mic size={24} aria-hidden="true" />
               )}
             </button>
           ) : (
@@ -354,11 +354,11 @@ export function RecordingDock({
               onClick={onClickMic}
             >
               {isBusy ? (
-                <Loader2 size={24} className="animate-spin" aria-hidden="true" />
+                <Loader2 size={22} className="animate-spin" aria-hidden="true" />
               ) : isRecording ? (
-                <Square size={22} aria-hidden="true" />
+                <Square size={20} aria-hidden="true" />
               ) : (
-                <Mic size={26} aria-hidden="true" />
+                <Mic size={24} aria-hidden="true" />
               )}
             </button>
           )}
@@ -376,7 +376,7 @@ export function RecordingDock({
         {/* Right slot: View Feedback CTA */}
         <div
           style={{
-            minWidth: '150px',
+            minWidth: '140px',
             display: 'flex',
             justifyContent: 'flex-end',
           }}

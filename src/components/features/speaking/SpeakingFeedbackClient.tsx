@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Award,
-  Compass,
   Layers,
   Mic,
   RefreshCw,
@@ -80,10 +79,6 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
   if (data.unitId) practiceAgainParams.set('unit', data.unitId);
   if (data.lessonId) practiceAgainParams.set('lesson', data.lessonId);
 
-  const campusHref = data.unitId
-    ? `/dashboard?unit=${encodeURIComponent(data.unitId)}`
-    : '/dashboard';
-
   // 6-Axis Spoken Fluency Radar Geometry (viewBox 0 0 260 220)
   const radarCx = 130;
   const radarCy = 110;
@@ -130,7 +125,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
           >
             <div className="feedback-hero-visuals">
               <SpeakUpCoachAvatar
-                size={84}
+                size={56}
                 variant={
                   scorePct >= 80 || allRetriesMastered
                     ? 'celebrating'
@@ -140,8 +135,8 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
 
               {/* Accessible Fluency Score Ring */}
               <svg
-                width="98"
-                height="98"
+                width="68"
+                height="68"
                 viewBox="0 0 98 98"
                 role="img"
                 aria-label={`Overall speaking fluency score: ${scorePct} out of 100`}
@@ -184,10 +179,10 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                 </text>
                 <text
                   x="49"
-                  y="63"
+                  y="64"
                   textAnchor="middle"
                   fontFamily="var(--font-ibm-plex-mono), monospace"
-                  fontSize="10.5"
+                  fontSize="12"
                   fontWeight="600"
                   fill="#94A3B8"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -204,7 +199,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                   background: 'rgba(11, 18, 32, 0.55)',
                   border: '1px solid rgba(52, 211, 153, 0.3)',
                   color: '#6EE7B7',
-                  marginBottom: '8px',
+                  marginBottom: '6px',
                 }}
               >
                 Speaking Feedback · {data.topicTitle}
@@ -212,14 +207,15 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
               <h1
                 style={{
                   color: '#FFFFFF',
-                  fontSize: '23px',
+                  fontSize: '20px',
                   fontWeight: 800,
                   letterSpacing: '-0.02em',
+                  lineHeight: 1.24,
                 }}
               >
                 Great effort, {data.studentFirstName}! ({data.stageLabel} Stage)
               </h1>
-              <p style={{ color: '#CBD5E1', fontSize: '14px', marginTop: '5px' }}>
+              <p style={{ color: '#CBD5E1', fontSize: '13.5px', marginTop: '4px' }}>
                 Verified active speaking:{' '}
                 <strong className="mono" style={{ color: '#FFFFFF' }}>
                   {formatDurationMMSS(data.activeSpeakingSec)}
@@ -234,18 +230,13 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
           </div>
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <Link href={campusHref} className="btn btn-outline-white">
-              <Compass size={15} aria-hidden="true" />
-              <span>{"← Today's Studio"}</span>
-            </Link>
-
             {data.lessonId ? (
-              <Link href={`/lessons/${data.lessonId}`} className="btn btn-white">
+              <Link href={`/lessons/${data.lessonId}`} className="btn btn-white btn-sm">
                 <span>Back to Lesson</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             ) : data.unitId ? (
-              <Link href={`/units/${data.unitId}`} className="btn btn-white">
+              <Link href={`/units/${data.unitId}`} className="btn btn-white btn-sm">
                 <span>Back to Unit</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -253,7 +244,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
 
             <Link
               href={`/speaking-studio?${practiceAgainParams.toString()}`}
-              className="btn btn-outline-white"
+              className="btn btn-outline-white btn-sm"
             >
               <RefreshCw size={15} aria-hidden="true" />
               <span>Practice Again</span>
@@ -265,25 +256,18 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
       <div className="grid-12">
         {/* 6-Dimension Speaking Rubric + 6-Axis Radar — Pure-White Elevated Card */}
         <section className="mualim-card col-5" data-tour="feedback-rubric">
-          <div className="card-header">
-            <div>
-              <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-                Session Rubric
-              </div>
-              <h2
-                className="card-title"
-                style={{
-                  fontSize: '22px',
-                  fontWeight: 800,
-                  color: '#064E3B',
-                }}
-              >
-                How You Did
-              </h2>
-              <div className="card-subtitle">
-                Six key areas of clear spoken English
-              </div>
-            </div>
+          <div className="card-header" style={{ marginBottom: '6px' }}>
+            <h2
+              className="card-title"
+              style={{
+                fontSize: '19px',
+                fontWeight: 800,
+                color: '#064E3B',
+                margin: 0,
+              }}
+            >
+              How You Did
+            </h2>
           </div>
 
           {/* 6-Axis Spoken Fluency Radar Chart */}
@@ -404,7 +388,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                       y={(labelPt.y + dy).toFixed(1)}
                       textAnchor={anchor}
                       fontFamily="var(--font-plus-jakarta-sans), sans-serif"
-                      fontSize="10.5"
+                      fontSize="12"
                       fontWeight="700"
                       fill="#334155"
                     >
@@ -416,47 +400,8 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
             </div>
           ) : null}
 
-          {/* Semantic Micro-Tile Highlights */}
-          <div className="micro-tile-grid" style={{ marginBottom: '18px' }}>
-            <div className="micro-tile">
-              <div className="micro-tile-header">
-                <span className="status-dot emerald" aria-hidden="true" />
-                <span className="kpi-eyebrow">Active Speaking</span>
-              </div>
-              <div
-                className="mono"
-                style={{
-                  fontSize: '19px',
-                  fontWeight: 800,
-                  color: '#0F172A',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                {formatDurationMMSS(data.activeSpeakingSec)}
-              </div>
-            </div>
-
-            <div className="micro-tile">
-              <div className="micro-tile-header">
-                <span
-                  className={`status-dot ${allRetriesMastered || cards.length === 0 ? 'emerald' : 'amber'}`}
-                  aria-hidden="true"
-                />
-                <span className="kpi-eyebrow">Retries Mastered</span>
-              </div>
-              <div
-                className="mono"
-                style={{
-                  fontSize: '19px',
-                  fontWeight: 800,
-                  color: '#0F172A',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                {masteredCount} / {cards.length}
-              </div>
-            </div>
-
+          {/* Diagnostic Micro-Tiles: Strongest & Focus Next */}
+          <div className="micro-tile-grid" style={{ marginBottom: '14px' }}>
             {strongestDim ? (
               <div className="micro-tile">
                 <div className="micro-tile-header">
@@ -643,24 +588,16 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
           ) : null}
 
           <div className="feedback-deck-header">
-            <div>
-              <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-                Voice-Duel Guided Coaching
-              </div>
-              <h2
-                style={{
-                  fontSize: '22px',
-                  fontWeight: 800,
-                  color: '#064E3B',
-                }}
-              >
-                Sentences to Practice Again
-              </h2>
-              <p style={{ fontSize: '14.5px', color: '#334155', lineHeight: 1.5 }}>
-                Compare slow and natural coach audio, then speak each sentence
-                aloud to earn Fluency XP.
-              </p>
-            </div>
+            <h2
+              style={{
+                fontSize: '19px',
+                fontWeight: 800,
+                color: '#064E3B',
+                margin: 0,
+              }}
+            >
+              Sentences to Practice Again
+            </h2>
 
             {cards.length > 0 ? (
               <div

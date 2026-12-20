@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -12,10 +12,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
-import {
-  formatDurationMMSS,
-  type StudioMachineState,
-} from '@/lib/speaking/helpers';
+import type { StudioMachineState } from '@/lib/speaking/helpers';
 import type { CuratedSpeakingTopic } from '@/lib/speaking/loader';
 import type { MicModeDb } from '@/types/database';
 
@@ -24,8 +21,8 @@ interface StudioContextRailProps {
   curatedTopics: CuratedSpeakingTopic[];
   canChangeTopic: boolean;
   onSelectTopic: (topicId: string) => void;
-  activeSpeakingSec: number;
-  studentTurnCount: number;
+  activeSpeakingSec?: number;
+  studentTurnCount?: number;
   studioState: StudioMachineState;
   micMode: MicModeDb;
   spaceShortcut: boolean;
@@ -33,22 +30,6 @@ interface StudioContextRailProps {
   onSpaceShortcutToggle: () => void;
   onSpeakHint: (hint: string) => void;
   hints: string[];
-}
-
-function subscribeStackedViewport(callback: () => void): () => void {
-  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
-  const mq = window.matchMedia('(max-width: 1120px)');
-  mq.addEventListener('change', callback);
-  return () => mq.removeEventListener('change', callback);
-}
-
-function getStackedViewportSnapshot(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false;
-  return window.matchMedia('(max-width: 1120px)').matches;
-}
-
-function getServerStackedViewportSnapshot(): boolean {
-  return false;
 }
 
 function extractSpeakableCue(rawHint: string): {
@@ -95,8 +76,6 @@ export function StudioContextRail({
   curatedTopics,
   canChangeTopic,
   onSelectTopic,
-  activeSpeakingSec,
-  studentTurnCount,
   studioState,
   micMode,
   spaceShortcut,
@@ -105,22 +84,20 @@ export function StudioContextRail({
   onSpeakHint,
   hints,
 }: StudioContextRailProps) {
-  const isStackedViewport = useSyncExternalStore(
-    subscribeStackedViewport,
-    getStackedViewportSnapshot,
-    getServerStackedViewportSnapshot
-  );
-  const [controlsOverride, setControlsOverride] = useState<boolean | null>(null);
-  const controlsExpanded = controlsOverride ?? !isStackedViewport;
+  const [controlsExpanded, setControlsExpanded] = useState(false);
   const [hintsExpanded, setHintsExpanded] = useState(true);
   const [revealedCount, setRevealedCount] = useState(3);
   const [selectedHint, setSelectedHint] = useState<string | null>(null);
 
   const visibleHints = hints.slice(0, Math.min(hints.length, revealedCount));
+  const activeHint =
+    selectedHint && visibleHints.includes(selectedHint)
+      ? selectedHint
+      : (visibleHints[0] ?? null);
 
   return (
     <aside
-      className="studio-rail studio-mission-rail"
+      className="studio-rail studio-mission-rail studio-context-rail"
       aria-label="Speaking Session Mission and Cue Deck"
     >
       {/* Compact Mission Ticket Card */}
@@ -138,27 +115,24 @@ export function StudioContextRail({
             <Sparkles size={11} aria-hidden="true" />
             <span>Mission Prompt</span>
           </span>
-          <span className="badge badge-neutral mono">
-            Turn {Math.min(studentTurnCount + 1, 5)} / 5
-          </span>
         </div>
 
-        <h1 style={{ fontSize: '16.5px', fontWeight: 800, lineHeight: 1.3 }}>
+        <h1 style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.3 }}>
           {selectedTopic.topicTitle}
         </h1>
         <p
           style={{
             fontSize: '13px',
             color: 'var(--ink-700)',
-            marginTop: '6px',
-            lineHeight: 1.48,
+            marginTop: '5px',
+            lineHeight: 1.44,
           }}
         >
           {selectedTopic.taskPrompt}
         </p>
 
         {canChangeTopic && curatedTopics.length > 1 ? (
-          <div style={{ marginTop: '10px' }}>
+          <div style={{ marginTop: '8px' }}>
             <label
               htmlFor="studioTopicSelector"
               className="form-label"
@@ -184,42 +158,7 @@ export function StudioContextRail({
         ) : null}
       </div>
 
-      {/* Active Session Time Card */}
-      <div className="studio-goal-mini-card">
-        <div
-          aria-hidden="true"
-          style={{
-            width: '46px',
-            height: '46px',
-            borderRadius: '14px',
-            background: 'linear-gradient(135deg, #0F766E 0%, #04483C 100%)',
-            color: '#FFFFFF',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            boxShadow: '0 3px 0 #022C22',
-          }}
-        >
-          <Mic size={20} />
-        </div>
-
-        <div style={{ minWidth: 0, flex: 1 }}>
-          <div className="kpi-eyebrow">Active Session Time</div>
-          <div
-            className="mono"
-            style={{ fontSize: '16px', fontWeight: 800, color: 'var(--teal-700)' }}
-          >
-            {formatDurationMMSS(activeSpeakingSec)}
-          </div>
-          <div style={{ fontSize: '12.5px', color: 'var(--ink-500)', fontWeight: 600 }}>
-            {studentTurnCount}{' '}
-            {studentTurnCount === 1 ? 'spoken turn' : 'spoken turns'} completed
-          </div>
-        </div>
-      </div>
-
-      {/* Interactive Tap-to-Use Speaking Cue Chips */}
+      {/* Interactive Tap-to-Use Speaking Cue Chips (Single Active Warm-Up) */}
       <div className="studio-cue-deck">
         <div
           style={{
@@ -264,7 +203,7 @@ export function StudioContextRail({
               </div>
             ) : (
               visibleHints.map((hint) => {
-                const isSelected = selectedHint === hint;
+                const isSelected = activeHint === hint;
                 const cue = extractSpeakableCue(hint);
                 return (
                   <div
@@ -273,7 +212,7 @@ export function StudioContextRail({
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '6px',
+                      gap: '5px',
                     }}
                   >
                     <button
@@ -281,7 +220,7 @@ export function StudioContextRail({
                       className={`studio-cue-chip ${isSelected ? 'is-selected' : ''}`}
                       disabled={studioState === 'recording'}
                       aria-pressed={isSelected}
-                      title="Tap to hear this starter cue aloud"
+                      title="Tap to select and hear this starter cue aloud"
                       onClick={() => {
                         setSelectedHint(hint);
                         onSpeakHint(hint);
@@ -298,17 +237,19 @@ export function StudioContextRail({
                       />
                       <span>{hint}</span>
                     </button>
-                    <InlineListenRepeatRow
-                      key={`cue-${hint}`}
-                      targetText={cue.text}
-                      mode={cue.mode}
-                      compact
-                      showSlowButton={false}
-                      disabled={studioState !== 'idle'}
-                      contextLabel="Speaking Cue Warm-Up"
-                      listenLabel="Hear Cue"
-                      repeatLabel="Practice Cue"
-                    />
+                    {hint === activeHint ? (
+                      <InlineListenRepeatRow
+                        key={`cue-${hint}`}
+                        targetText={cue.text}
+                        mode={cue.mode}
+                        compact
+                        showSlowButton={false}
+                        disabled={studioState !== 'idle'}
+                        contextLabel="Speaking Cue Warm-Up"
+                        listenLabel="Hear Cue"
+                        repeatLabel="Practice Cue"
+                      />
+                    ) : null}
                   </div>
                 );
               })
@@ -317,14 +258,14 @@ export function StudioContextRail({
         ) : null}
       </div>
 
-      {/* Collapsible Lab Microphone Controls */}
+      {/* Collapsible Lab Microphone Controls (Collapsed by Default) */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <button
           type="button"
           className="btn btn-ghost btn-sm"
           aria-expanded={controlsExpanded}
           aria-controls="studioSessionControlsPanel"
-          onClick={() => setControlsOverride(!controlsExpanded)}
+          onClick={() => setControlsExpanded((prev) => !prev)}
           style={{
             justifyContent: 'space-between',
             border: '1px solid var(--border-subtle)',
@@ -335,7 +276,10 @@ export function StudioContextRail({
         >
           <span className="meta-inline">
             <SlidersHorizontal size={13} aria-hidden="true" />
-            <span>Lab Mic Settings</span>
+            <span>
+              Lab Mic · {micMode === 'hold' ? 'Hold' : 'Click'}
+              {spaceShortcut ? ' · Space ON' : ''}
+            </span>
           </span>
           {controlsExpanded ? (
             <ChevronUp size={14} aria-hidden="true" />
