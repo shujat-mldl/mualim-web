@@ -494,7 +494,7 @@ describe('IELTS Phase 3D — M5 Single-Play Listening Lab, M6 3-Part Speaking Ex
     const workspace = readRepoFile(
       'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx'
     );
-    const globalsCss = readRepoFile('src/app/globals.css');
+    const globalsCss = readRepoFile('src/app/(student)/ielts/ielts.css');
 
     // Zero imports from generated-ielts or speaking-groq-grader in client studios
     for (const [name, src] of [

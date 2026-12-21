@@ -2,7 +2,7 @@
 
 import type { MouseEvent } from 'react';
 import Link from 'next/link';
-import { Dumbbell, Headphones, Layers, Volume2 } from 'lucide-react';
+import { Headphones, Layers, PenLine, Volume2 } from 'lucide-react';
 
 interface PracticeSubNavProps {
   activeStudio: 'vocabulary' | 'sound-stress' | 'skill-gym' | 'listening';
@@ -75,8 +75,8 @@ export function PracticeSubNav({
           }`}
           aria-current={activeStudio === 'skill-gym' ? 'page' : undefined}
         >
-          <Dumbbell size={15} aria-hidden="true" />
-          <span>Skill Gym · Grammar &amp; Writing</span>
+          <PenLine size={15} aria-hidden="true" />
+          <span>Skill Gym</span>
         </Link>
 
         <Link

@@ -807,7 +807,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'یہ بار واضح اہداف دکھاتی ہے — جیسے ہی ہر ہدف پورا ہوگا چپ سبز ہو جائے گی۔',
         tryItHint:
           'Glance at the goal chips here before tapping Record or Check My Answers.',
-        targetSelector: '[role="region"][aria-label="Step mastery criteria"]',
+        targetSelector: '[data-tour="lesson-mastery-criteria"]',
         fallbackSelector: '[data-tour="lesson-stage-shell"]',
       },
       {
@@ -901,7 +901,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Keep an eye on these 3 goal chips — they will flip emerald green as soon as you complete each part.',
         targetSelector: '[data-tour="step1-pass-criteria"]',
-        fallbackSelector: '[aria-label="Step mastery criteria"]',
+        fallbackSelector: '[data-tour="lesson-mastery-criteria"]',
       },
       {
         id: 's1-briefing',
@@ -977,7 +977,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Listen to or say 2 words or model sentences and watch this Step 2 Pass Criteria bar turn dark green.',
         targetSelector: '[data-tour="step2-pass-criteria"]',
-        fallbackSelector: '[aria-label="Step mastery criteria"]',
+        fallbackSelector: '[data-tour="lesson-mastery-criteria"]',
       },
       {
         id: 's2-beats',
@@ -1070,7 +1070,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Review these 3 targets first so you know exactly how to turn the whole bar dark green.',
         targetSelector: '[data-tour="step3-pass-criteria"]',
-        fallbackSelector: '[aria-label="Step mastery criteria"]',
+        fallbackSelector: '[data-tour="lesson-mastery-criteria"]',
       },
       {
         id: 's3-cues',
@@ -1180,7 +1180,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Watch this bar update immediately after you click Check My Answers below.',
         targetSelector: '[data-tour="step4-grammar-criteria"]',
-        fallbackSelector: '[aria-label="Step mastery criteria"]',
+        fallbackSelector: '[data-tour="lesson-mastery-criteria"]',
       },
       {
         id: 's4g-layout',
@@ -1256,7 +1256,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Check these 3 target pills — the word-count and keyword chips turn green live while you type!',
         targetSelector: '[data-tour="step4-writing-criteria"]',
-        fallbackSelector: '[aria-label="Step mastery criteria"]',
+        fallbackSelector: '[data-tour="lesson-mastery-criteria"]',
       },
       {
         id: 's4w-sidebar',
@@ -1598,18 +1598,18 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'vocab-view',
-        eyebrow: '3 Interactive Study Modes',
-        title: 'Switch Between All Cards Grid, Flashcard Deck & Sound & Stress Gym',
-        body: 'Scan words on All Cards Grid, flip 1-by-1 in Flashcard Deck, or train sounds in Sound & Stress Gym.',
+        eyebrow: '2 Flashcard Layout Modes',
+        title: 'Switch Between All Cards Grid & Flashcard Deck',
+        body: 'Scan words side-by-side on All Cards Grid, or flip 1-by-1 in Flashcard Deck (Sound & Stress Gym lives in Practice).',
         highlights: [
           'All Cards Grid (Default): skim meanings, IPA guides, and Nastaliq Urdu translations side-by-side with instant audio and voice checks',
           'Flashcard Deck: focused 1-card view with Recall Flip Challenge & ← / → keyboard navigation',
-          'Sound & Stress Gym: drill 12 Pakistani minimal pairs and interactive unit syllable-stress beats',
+          'Sound & Stress Gym: launch anytime from the Practice menu or sub-nav bar',
         ],
         urduBody:
-          'All Cards Grid، Flashcard Deck یا Sound & Stress Gym کے درمیان کسی بھی وقت سوئچ کریں۔',
+          'All Cards Grid اور Flashcard Deck کے درمیان کسی بھی وقت سوئچ کریں۔',
         tryItHint:
-          'Switch between All Cards Grid, Flashcard Deck, and Sound & Stress Gym here anytime.',
+          'Switch between All Cards Grid and Flashcard Deck here anytime.',
         targetSelector: '[data-tour="vocab-view-switcher"]',
         fallbackSelector: '.deck-view-switcher',
       },

@@ -271,7 +271,7 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
       'src/components/features/practice/VocabularyLabClient.tsx'
     );
     assert.match(vocabPage, /'workout'/);
-    assert.match(vocabClient, /Sound &amp; Stress Gym/);
+    assert.match(vocabClient, /Sound & Stress Gym/);
     assert.match(vocabClient, /Play My Voice/);
     assert.match(vocabClient, /Compare \(Coach → Me\)/);
     assert.match(vocabClient, /URL\.createObjectURL/);

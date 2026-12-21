@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { IeltsTask1VisualCanvas } from '@/components/features/ielts/IeltsTask1VisualCanvas';
 import { useToast } from '@/components/ui/Toast';
+import { UrduGloss } from '@/components/ui/UrduGloss';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import { submitIeltsWritingMasteryAction } from '@/lib/ielts/actions';
 import {
@@ -45,6 +46,7 @@ type WritingPaneLayout = 'split' | 'prompt' | 'editor';
 
 interface IeltsWritingMasteryStudioProps {
   lessonId: string;
+  urduSupport?: boolean;
   mastery: WritingMasteryPayload;
   spiralBridges: readonly IeltsSpiralBridgeRef[];
   spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
@@ -78,8 +80,17 @@ function parseInitialEvaluation(
   return null;
 }
 
+const WRITING_CRITERION_URDU_TIPS: Record<string, string> = {
+  TA: 'ٹاسک اچیومنٹ (TA): بصری چارٹ کے نمایاں رجحانات کا واضح Overview لکھیں اور درست اعداد و شمار سے موازنہ کریں۔',
+  TR: 'ٹاسک رسپانس (TR): سوال کے ہر حصے کا واضح موقف کے ساتھ جواب دیں اور ہر پیراگراف میں ٹھوس وجہ اور مثال دیں۔',
+  CC: 'ربط و تسلسل (CC): ہر پیراگراف میں ایک مرکزی خیال رکھیں اور فطری ربط الفاظ استعمال کریں۔',
+  LR: 'ذخیرۂ الفاظ (LR): موضوع کے مطابق فطری collocations استعمال کریں اور سوال کے الفاظ ہو بہو نقل نہ کریں۔',
+  GRA: 'گرامر (GRA): سادہ اور پیچیدہ جملوں کا متوازن امتزاج رکھیں اور punctuation و فعل کی غلطیوں سے بچیں۔',
+};
+
 export function IeltsWritingMasteryStudio({
   lessonId,
+  urduSupport = false,
   mastery,
   spiralBridges,
   spiralBridgeLookup,
@@ -100,6 +111,7 @@ export function IeltsWritingMasteryStudio({
   const [paneLayout, setPaneLayout] = useState<WritingPaneLayout>('split');
   const [spellCheckEnabled, setSpellCheckEnabled] = useState<boolean>(false);
   const [showIdeaHints, setShowIdeaHints] = useState<boolean>(false);
+  const [showUrduRubricTips, setShowUrduRubricTips] = useState<boolean>(false);
   const [showBand8Model, setShowBand8Model] = useState<boolean>(false);
 
   const [draftText, setDraftText] = useState<string>(() => {
@@ -520,14 +532,37 @@ export function IeltsWritingMasteryStudio({
 
           {/* 4-Criterion Rubric Focus Notes */}
           <div className="ielts-writing-rubric-notes">
-            <span className="ielts-kpi-label">Examiner Rubric Focus Notes</span>
+            <div className="ielts-rubric-notes-head">
+              <span className="ielts-kpi-label">Examiner Rubric Focus Notes</span>
+              {urduSupport ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm ielts-urdu-strategy-toggle"
+                  aria-expanded={showUrduRubricTips}
+                  onClick={() => setShowUrduRubricTips((prev) => !prev)}
+                >
+                  <Lightbulb size={14} aria-hidden="true" />
+                  <span>
+                    {showUrduRubricTips
+                      ? 'Hide Urdu Rubric Tips'
+                      : 'Urdu Rubric Tips'}
+                  </span>
+                </button>
+              ) : null}
+            </div>
             <div className="ielts-annotations-grid">
-              {Object.entries(mastery.rubricFocusNotes).map(([key, note]) => (
-                <div key={key} className="ielts-annotation-card">
-                  <span className="ielts-criterion-chip mono">{key}</span>
-                  <p>{note}</p>
-                </div>
-              ))}
+              {Object.entries(mastery.rubricFocusNotes).map(([key, note]) => {
+                const urduTip = WRITING_CRITERION_URDU_TIPS[key.toUpperCase()];
+                return (
+                  <div key={key} className="ielts-annotation-card">
+                    <span className="ielts-criterion-chip mono">{key}</span>
+                    <p>{note}</p>
+                    {urduSupport && showUrduRubricTips && urduTip ? (
+                      <UrduGloss text={urduTip} />
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
 

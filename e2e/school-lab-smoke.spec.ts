@@ -1333,6 +1333,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       });
     });
 
+    await page.setViewportSize({ width: 900, height: 800 });
     await page.goto('/practice/vocabulary?unit=u2&q=in%20my%20view');
     const practiceSubnav = page.locator('.practice-subnav');
     await expect(practiceSubnav).toBeVisible();

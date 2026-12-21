@@ -24,6 +24,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
+import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
   dispatchFluencyXpUpdate,
   subscribeLabSignOut,
@@ -53,6 +54,7 @@ type SinglePlayPhase = 'ready' | 'playing' | 'completed';
 
 interface IeltsListeningMasteryStudioProps {
   lessonId: string;
+  urduSupport?: boolean;
   mastery: ListeningMasteryPayload;
   spiralBridges: readonly IeltsSpiralBridgeRef[];
   spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
@@ -284,6 +286,7 @@ function ListeningNorthUpMapCanvas({
 
 export function IeltsListeningMasteryStudio({
   lessonId,
+  urduSupport = false,
   mastery,
   spiralBridges,
   spiralBridgeLookup,
@@ -314,6 +317,7 @@ export function IeltsListeningMasteryStudio({
   );
   const [activeTurnIndex, setActiveTurnIndex] = useState<number | null>(null);
   const [captionsEnabled, setCaptionsEnabled] = useState<boolean>(false);
+  const [showUrduStrategy, setShowUrduStrategy] = useState<boolean>(false);
   const [usedTranscriptFallback, setUsedTranscriptFallback] = useState<boolean>(
     () => Boolean(initialPayload.usedTranscriptFallback)
   );
@@ -649,6 +653,29 @@ export function IeltsListeningMasteryStudio({
 
         <p className="ielts-listening-context">{mastery.contextSummary}</p>
 
+        {urduSupport ? (
+          <div className="ielts-urdu-strategy-bar">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm ielts-urdu-strategy-toggle"
+              aria-expanded={showUrduStrategy}
+              onClick={() => setShowUrduStrategy((prev) => !prev)}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>
+                {showUrduStrategy
+                  ? 'Hide Urdu Listening & Distractor Strategy'
+                  : 'Urdu Listening & Distractor Strategy'}
+              </span>
+            </button>
+            {showUrduStrategy ? (
+              <UrduGloss
+                text="لسننگ حکمتِ عملی: آڈیو صرف ایک بار چلے گی۔ مقرر اکثر پہلے ایک غلط اطلاع بول کر فوراً Sorry / Actually کہہ کر تصحیح کرتا ہے—ہمیشہ آخری تصحیح شدہ جواب اور درست ہجے لکھیں۔"
+              />
+            ) : null}
+          </div>
+        ) : null}
+
         {/* Single-Play Multi-Voice Orpheus Audio Deck */}
         <div className="ielts-listening-audio-deck">
           <div className="ielts-listening-audio-main">
@@ -949,6 +976,16 @@ export function IeltsListeningMasteryStudio({
                     <strong>Distractor Audit:</strong>{' '}
                     {itemEval.distractorTrapNote}
                   </p>
+                  {urduSupport ? (
+                    <UrduGloss
+                      text={
+                        itemEval.highMortalitySpellingSlip ||
+                        itemEval.nearMissSpellingOrPlural
+                          ? 'ہجے اور واحد/جمع کا جال: IELTS لسننگ میں معمولی ہجے کی غلطی پر بھی نمبر صفر ملتا ہے—الفاظ کی حد اور ہجے دوبارہ چیک کریں۔'
+                          : 'ڈسٹریکٹر چیک: گفتگو میں بدلے گئے بیان (self-correction) اور مترادف الفاظ پر توجہ دیں۔'
+                      }
+                    />
+                  ) : null}
                 </div>
               ) : null}
             </article>

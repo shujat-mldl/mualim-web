@@ -36,6 +36,7 @@ export function MasteryCriteriaBar({
     <div
       role="region"
       aria-label="Step mastery criteria"
+      data-tour="lesson-mastery-criteria"
       style={{
         marginTop: '14px',
         marginBottom: '16px',

@@ -60,9 +60,24 @@ function getStageBadgeClass(stage: ProficiencyStage): string {
   return 'badge-neutral';
 }
 
-function getScoreColor(score: number | null): string {
-  if (score === null) return 'var(--ink-400)';
-  return getProgressTone(score).textHex;
+function getScoreToneClass(score: number | null): string {
+  if (score === null) return 'teacher-tone-muted';
+  const hex = getProgressTone(score).textHex.toUpperCase();
+  if (hex === '#14532D' || hex === '#065F46' || hex === '#047857') {
+    return 'teacher-tone-emerald';
+  }
+  if (hex === '#15803D' || hex === '#0F766E') {
+    return 'teacher-tone-teal';
+  }
+  if (hex === '#92400E' || hex === '#B45309') {
+    return 'teacher-tone-amber';
+  }
+  return 'teacher-tone-crimson';
+}
+
+function getWidthStepClass(pct: number): string {
+  const clamped = Math.max(0, Math.min(100, Math.round(pct / 5) * 5));
+  return `teacher-bar-w-${clamped}`;
 }
 
 function sortStudentRows(
@@ -298,30 +313,9 @@ export function TeacherAnalyticsClient({
   return (
     <>
       {/* Header Banner */}
-      <section
-        className="mualim-card"
-        style={{
-          marginBottom: '20px',
-          background:
-            'linear-gradient(to right, var(--teal-50), var(--surface) 62%)',
-          borderColor: 'var(--teal-100)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '16px',
-          flexWrap: 'wrap',
-        }}
-      >
+      <section className="mualim-card teacher-header-banner">
         <div>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              flexWrap: 'wrap',
-              marginBottom: '6px',
-            }}
-          >
+          <div className="teacher-header-badges">
             <span className="badge badge-teal">
               <GraduationCap size={13} aria-hidden="true" />
               <span>{data.viewerRoleLabel}</span>
@@ -340,16 +334,10 @@ export function TeacherAnalyticsClient({
             ) : null}
           </div>
 
-          <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#064E3B' }}>
+          <h1 className="teacher-header-title">
             {data.schoolName} — Cohort &amp; Lab Analytics
           </h1>
-          <p
-            style={{
-              fontSize: '13.5px',
-              color: 'var(--ink-700)',
-              marginTop: '4px',
-            }}
-          >
+          <p className="teacher-header-subtitle">
             Read-only speaking fluency overview for{' '}
             <strong>{data.viewerName}</strong>. Student studio transcripts
             remain private while cohort progress and coaching themes guide class
@@ -357,7 +345,7 @@ export function TeacherAnalyticsClient({
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="teacher-header-actions">
           <button
             type="button"
             className="btn btn-primary"
@@ -370,40 +358,21 @@ export function TeacherAnalyticsClient({
       </section>
 
       {/* 4 KPI Cards */}
-      <div className="grid-12" style={{ marginBottom: '20px' }}>
+      <div className="grid-12 teacher-kpi-grid">
         <div className="mualim-card col-3">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '8px',
-            }}
-          >
+          <div className="teacher-kpi-head">
             <span className="kpi-eyebrow">Active Learners (7d PKT)</span>
             <Users
               size={16}
-              style={{ color: 'var(--teal-700)' }}
+              className="teacher-icon-teal"
               aria-hidden="true"
             />
           </div>
-          <div
-            className="mono"
-            style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink-900)' }}
-          >
+          <div className="mono teacher-kpi-value">
             {data.kpis.activeStudents7d} / {data.kpis.totalStudents}
           </div>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '6px',
-              marginTop: '8px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+          <div className="teacher-kpi-foot-split">
+            <span className="teacher-kpi-note">
               {data.kpis.activeStudents7dPct}% active
             </span>
             {data.kpis.atRiskStudentsCount > 0 ? (
@@ -417,32 +386,20 @@ export function TeacherAnalyticsClient({
         </div>
 
         <div className="mualim-card col-3">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '8px',
-            }}
-          >
+          <div className="teacher-kpi-head">
             <span className="kpi-eyebrow">Verified Lab Speaking</span>
             <Mic
               size={16}
-              style={{ color: 'var(--teal-700)' }}
+              className="teacher-icon-teal"
               aria-hidden="true"
             />
           </div>
-          <div
-            className="mono"
-            style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink-900)' }}
-          >
+          <div className="mono teacher-kpi-value">
             {data.kpis.totalVerifiedSpeakingMin} min
           </div>
-          <div
-            style={{ fontSize: '12px', color: 'var(--ink-500)', marginTop: '8px' }}
-          >
+          <div className="teacher-kpi-note teacher-kpi-note-spaced">
             Avg{' '}
-            <strong className="mono" style={{ color: 'var(--teal-700)' }}>
+            <strong className="mono teacher-icon-teal">
               {data.kpis.avgSpeakingMinPerStudent} min
             </strong>{' '}
             / student
@@ -450,132 +407,69 @@ export function TeacherAnalyticsClient({
         </div>
 
         <div className="mualim-card col-3">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '8px',
-            }}
-          >
+          <div className="teacher-kpi-head">
             <span className="kpi-eyebrow">Lessons Mastered</span>
             <BookCheck
               size={16}
-              style={{ color: 'var(--emerald-700)' }}
+              className="teacher-icon-emerald"
               aria-hidden="true"
             />
           </div>
-          <div
-            className="mono"
-            style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink-900)' }}
-          >
+          <div className="mono teacher-kpi-value">
             {data.kpis.totalLessonsMastered}
           </div>
-          <div
-            style={{ fontSize: '12px', color: 'var(--ink-500)', marginTop: '8px' }}
-          >
+          <div className="teacher-kpi-note teacher-kpi-note-spaced">
             Completed 5-step lessons across cohort
           </div>
         </div>
 
         <div className="mualim-card col-3">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '8px',
-            }}
-          >
+          <div className="teacher-kpi-head">
             <span className="kpi-eyebrow">Avg Speaking Rubric</span>
             <Award
               size={16}
-              style={{ color: 'var(--teal-700)' }}
+              className="teacher-icon-teal"
               aria-hidden="true"
             />
           </div>
           <div
-            className="mono"
-            style={{
-              fontSize: '26px',
-              fontWeight: 800,
-              color: getScoreColor(data.kpis.avgRubricScore),
-            }}
+            className={`mono teacher-kpi-value ${getScoreToneClass(data.kpis.avgRubricScore)}`}
           >
             {data.kpis.avgRubricScore !== null
               ? `${data.kpis.avgRubricScore}%`
               : '—'}
           </div>
-          <div
-            style={{ fontSize: '12px', color: 'var(--ink-500)', marginTop: '8px' }}
-          >
+          <div className="teacher-kpi-note teacher-kpi-note-spaced">
             Mean across completed Studio evaluations
           </div>
         </div>
       </div>
 
       {/* Interactive Filter & Search Bar */}
-      <section className="mualim-card" style={{ marginBottom: '20px' }}>
-        <div
-          style={{
-            display: 'flex',
-            gap: '10px',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              gap: '10px',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              flex: '1 1 420px',
-            }}
-          >
-            <div
-              style={{
-                position: 'relative',
-                minWidth: '210px',
-                flex: '1 1 220px',
-                maxWidth: '300px',
-              }}
-            >
+      <section className="mualim-card teacher-filter-card">
+        <div className="teacher-filter-top-row">
+          <div className="teacher-filter-inputs">
+            <div className="teacher-search-wrap">
               <Search
                 size={15}
                 aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: '11px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: 'var(--ink-400)',
-                  pointerEvents: 'none',
-                }}
+                className="teacher-search-icon"
               />
               <input
                 type="search"
-                className="form-input"
+                className="form-input teacher-search-input"
                 aria-label="Search students by name"
                 placeholder="Search student name..."
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                style={{ paddingLeft: '34px', height: '38px', fontSize: '13px' }}
               />
             </div>
 
             <select
               aria-label="Filter by cohort"
-              className="form-select"
+              className="form-select teacher-cohort-select"
               value={selectedCohort}
               onChange={(event) => handleCohortChange(event.target.value)}
-              style={{
-                width: 'auto',
-                minWidth: '148px',
-                height: '38px',
-                fontSize: '13px',
-              }}
             >
               <option value="ALL">All Cohorts</option>
               {data.cohorts.map((cohort) => (
@@ -587,17 +481,11 @@ export function TeacherAnalyticsClient({
 
             <select
               aria-label="Sort students"
-              className="form-select"
+              className="form-select teacher-sort-select"
               value={sortBy}
               onChange={(event) =>
                 handleSortChange(event.target.value as SortOption)
               }
-              style={{
-                width: 'auto',
-                minWidth: '172px',
-                height: '38px',
-                fontSize: '13px',
-              }}
             >
               <option value="speaking_7d">Sort: 7d Speaking Time</option>
               <option value="speaking_total">Sort: Total Speaking Time</option>
@@ -633,22 +521,11 @@ export function TeacherAnalyticsClient({
         </div>
 
         {/* Stage Pills + Reset */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '10px',
-            flexWrap: 'wrap',
-            marginTop: '12px',
-            paddingTop: '12px',
-            borderTop: '1px solid var(--border-subtle)',
-          }}
-        >
+        <div className="teacher-filter-bottom-row">
           <div
             role="group"
             aria-label="Filter by proficiency stage"
-            style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}
+            className="teacher-stage-pills"
           >
             {STAGE_FILTERS.map((stage) => {
               const active = selectedStage === stage;
@@ -666,10 +543,10 @@ export function TeacherAnalyticsClient({
             })}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
+          <div className="teacher-filter-count-group">
+            <span className="teacher-filter-count">
               Showing{' '}
-              <strong className="mono" style={{ color: 'var(--ink-900)' }}>
+              <strong className="mono teacher-text-strong">
                 {filteredStudents.length}
               </strong>{' '}
               of {data.students.length} learners
@@ -691,24 +568,11 @@ export function TeacherAnalyticsClient({
       {/* Main Analytics Grid */}
       <div className="grid-12">
         {/* Left: Cohort Roster Table */}
-        <section className="mualim-card col-8" style={{ padding: '20px' }}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '10px',
-              marginBottom: '14px',
-              flexWrap: 'wrap',
-            }}
-          >
+        <section className="mualim-card col-8 teacher-section-card">
+          <div className="teacher-roster-head">
             <div>
-              <h2
-                style={{ fontSize: '20px', fontWeight: 800, color: '#064E3B' }}
-              >
-                School Cohort Roster
-              </h2>
-              <p style={{ fontSize: '14px', color: '#334155' }}>
+              <h2 className="teacher-roster-title">School Cohort Roster</h2>
+              <p className="teacher-roster-subtitle">
                 Verified speaking time reflects real Whisper-transcribed lab
                 speech only.
               </p>
@@ -720,32 +584,11 @@ export function TeacherAnalyticsClient({
           </div>
 
           {filteredStudents.length === 0 ? (
-            <div
-              style={{
-                padding: '32px 18px',
-                textAlign: 'center',
-                borderRadius: '12px',
-                background: 'var(--surface-muted)',
-                border: '1px solid var(--border-subtle)',
-              }}
-            >
-              <p
-                style={{
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  color: 'var(--ink-900)',
-                  marginBottom: '6px',
-                }}
-              >
+            <div className="teacher-empty-state">
+              <p className="teacher-empty-title">
                 No learners match the current filters
               </p>
-              <p
-                style={{
-                  fontSize: '13px',
-                  color: 'var(--ink-500)',
-                  marginBottom: '14px',
-                }}
-              >
+              <p className="teacher-empty-desc">
                 Try clearing the search box or switching cohort, stage, or
                 activity filters.
               </p>
@@ -759,91 +602,38 @@ export function TeacherAnalyticsClient({
               </button>
             </div>
           ) : (
-            <div
-              style={{
-                overflowX: 'auto',
-                WebkitOverflowScrolling: 'touch',
-              }}
-            >
+            <div className="teacher-table-scroll">
               <table
                 aria-label="School cohort learner progress"
-                style={{
-                  width: '100%',
-                  borderCollapse: 'collapse',
-                  minWidth: '640px',
-                  fontSize: '13px',
-                }}
+                className="teacher-roster-table"
               >
                 <thead>
-                  <tr
-                    style={{
-                      borderBottom: '1px solid var(--border-subtle)',
-                      textAlign: 'left',
-                      color: 'var(--ink-500)',
-                      fontSize: '12px',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    <th style={{ padding: '8px 10px' }}>Student &amp; Cohort</th>
-                    <th style={{ padding: '8px 10px' }}>Stage</th>
-                    <th style={{ padding: '8px 10px' }}>Speaking (7d / Total)</th>
-                    <th style={{ padding: '8px 10px' }}>Lessons Mastered</th>
-                    <th style={{ padding: '8px 10px' }}>Avg Rubric</th>
-                    <th style={{ padding: '8px 10px' }}>PKT Streak</th>
-                    <th style={{ padding: '8px 10px' }}>Status</th>
+                  <tr className="teacher-table-head-row">
+                    <th>Student &amp; Cohort</th>
+                    <th>Stage</th>
+                    <th>Speaking (7d / Total)</th>
+                    <th>Lessons Mastered</th>
+                    <th>Avg Rubric</th>
+                    <th>PKT Streak</th>
+                    <th>Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredStudents.map((student) => (
-                    <tr
-                      key={student.id}
-                      style={{
-                        borderBottom: '1px solid var(--border-subtle)',
-                      }}
-                    >
-                      <td style={{ padding: '11px 10px' }}>
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                          }}
-                        >
+                    <tr key={student.id} className="teacher-table-row">
+                      <td>
+                        <div className="teacher-student-cell">
                           <div
                             aria-hidden="true"
-                            style={{
-                              width: '32px',
-                              height: '32px',
-                              borderRadius: '999px',
-                              background: 'var(--teal-50)',
-                              border: '1px solid var(--teal-100)',
-                              color: 'var(--teal-700)',
-                              fontWeight: 700,
-                              fontSize: '12px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              flexShrink: 0,
-                            }}
+                            className="teacher-student-initials"
                           >
                             {student.initials}
                           </div>
                           <div>
-                            <div
-                              style={{
-                                fontWeight: 700,
-                                color: 'var(--ink-900)',
-                              }}
-                            >
+                            <div className="teacher-student-name">
                               {student.fullName}
                             </div>
-                            <div
-                              style={{
-                                fontSize: '12px',
-                                color: 'var(--ink-500)',
-                              }}
-                            >
+                            <div className="teacher-student-sub">
                               {student.cohortLabel} ·{' '}
                               <span className="mono">
                                 {student.fluencyXp} XP
@@ -853,7 +643,7 @@ export function TeacherAnalyticsClient({
                         </div>
                       </td>
 
-                      <td style={{ padding: '11px 10px' }}>
+                      <td>
                         <span
                           className={`badge ${getStageBadgeClass(student.currentStage)}`}
                         >
@@ -861,110 +651,73 @@ export function TeacherAnalyticsClient({
                         </span>
                       </td>
 
-                      <td style={{ padding: '11px 10px' }}>
-                        <div
-                          className="mono"
-                          style={{ fontWeight: 700, color: 'var(--ink-900)' }}
-                        >
+                      <td>
+                        <div className="mono teacher-metric-primary">
                           {student.verifiedSpeakingMin7d} min
                         </div>
-                        <div
-                          className="mono"
-                          style={{ fontSize: '12px', color: 'var(--ink-500)' }}
-                        >
+                        <div className="mono teacher-metric-secondary">
                           {student.verifiedSpeakingMinTotal} min total
                         </div>
                       </td>
 
-                      <td style={{ padding: '11px 10px' }}>
-                        <div
-                          className="mono"
-                          style={{ fontWeight: 700, color: 'var(--ink-900)' }}
-                        >
+                      <td>
+                        <div className="mono teacher-metric-primary">
                           {student.lessonsMasteredCount} mastered
                         </div>
-                        <div
-                          className="mono"
-                          style={{ fontSize: '12px', color: 'var(--ink-500)' }}
-                        >
+                        <div className="mono teacher-metric-secondary">
                           {student.lessonsInProgressCount} in progress
                         </div>
                       </td>
 
-                      <td style={{ padding: '11px 10px' }}>
+                      <td>
                         {student.avgSpeakingScore !== null ? (
                           (() => {
                             const scoreTone = getProgressTone(
                               student.avgSpeakingScore
                             );
                             return (
-                              <div
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '5px',
-                                  minWidth: '84px',
-                                }}
-                              >
+                              <div className="teacher-score-cell">
                                 <span
-                                  className="mono"
-                                  style={{
-                                    fontWeight: 800,
-                                    color: scoreTone.textHex,
-                                  }}
+                                  className={`mono teacher-score-label ${getScoreToneClass(student.avgSpeakingScore)}`}
                                 >
                                   {student.avgSpeakingScore}%
                                 </span>
                                 <div
-                                  className="progress-track"
+                                  className="progress-track teacher-score-track"
                                   role="progressbar"
                                   aria-label={`${student.fullName} average speaking rubric`}
                                   aria-valuemin={0}
                                   aria-valuemax={100}
                                   aria-valuenow={scoreTone.clampedPct}
-                                  style={{ height: '7px' }}
                                 >
                                   <div
-                                    className={scoreTone.fillClass}
-                                    style={{ width: scoreTone.barWidthCss }}
+                                    className={`${scoreTone.fillClass} ${getWidthStepClass(scoreTone.clampedPct)}`}
                                   />
                                 </div>
                               </div>
                             );
                           })()
                         ) : (
-                          <span
-                            className="mono"
-                            style={{
-                              fontWeight: 700,
-                              color: 'var(--ink-400)',
-                            }}
-                          >
+                          <span className="mono teacher-tone-muted teacher-score-label">
                             —
                           </span>
                         )}
                       </td>
 
-                      <td style={{ padding: '11px 10px' }}>
+                      <td>
                         <span
-                          className="mono"
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            fontWeight: 600,
-                            color:
-                              student.streakDays > 0
-                                ? 'var(--amber-700)'
-                                : 'var(--ink-400)',
-                          }}
+                          className={`mono teacher-streak-pill ${
+                            student.streakDays > 0
+                              ? 'is-active'
+                              : 'teacher-tone-muted'
+                          }`}
                         >
                           <Flame size={13} aria-hidden="true" />
                           <span>{student.streakDays}d</span>
                         </span>
                       </td>
 
-                      <td style={{ padding: '11px 10px' }}>
+                      <td>
                         {student.isAtRiskInactive ? (
                           <span className="badge badge-crimson">
                             <AlertCircle size={12} aria-hidden="true" />
@@ -983,84 +736,37 @@ export function TeacherAnalyticsClient({
         </section>
 
         {/* Right: Two Stacked Insight Cards */}
-        <div
-          className="col-4"
-          style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
-        >
+        <div className="col-4 teacher-insights-col">
           {/* Card 1: Top Coaching Focus Areas */}
-          <section className="mualim-card" style={{ padding: '20px' }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '6px',
-              }}
-            >
+          <section className="mualim-card teacher-section-card">
+            <div className="teacher-insight-head">
               <Lightbulb
                 size={16}
-                style={{ color: 'var(--teal-700)' }}
+                className="teacher-icon-teal"
                 aria-hidden="true"
               />
-              <h2
-                style={{ fontSize: '19px', fontWeight: 800, color: '#064E3B' }}
-              >
+              <h2 className="teacher-insight-title">
                 Top Coaching Focus Areas
               </h2>
             </div>
-            <p
-              style={{
-                fontSize: '12.5px',
-                color: 'var(--ink-500)',
-                marginBottom: '14px',
-              }}
-            >
+            <p className="teacher-insight-desc">
               Recurring patterns from Speaking Studio coaching cards — ideal for
               a 3-minute class board warm-up.
             </p>
 
             {data.topFocusAreas.length === 0 ? (
-              <div
-                style={{
-                  padding: '16px',
-                  borderRadius: '10px',
-                  background: 'var(--surface-muted)',
-                  border: '1px solid var(--border-subtle)',
-                  fontSize: '13px',
-                  color: 'var(--ink-500)',
-                }}
-              >
+              <div className="teacher-focus-empty">
                 Coaching focus insights will appear once students complete their
                 first Speaking Studio evaluations.
               </div>
             ) : (
-              <div
-                style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
-              >
+              <div className="teacher-focus-list">
                 {data.topFocusAreas.map((focus) => {
                   const focusTone = getProgressTone(focus.retryRatePct);
                   return (
-                    <div
-                      key={focus.focusArea}
-                      style={{
-                        padding: '12px',
-                        borderRadius: '11px',
-                        background: 'var(--surface-muted)',
-                        border: '1px solid var(--border-subtle)',
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'flex-start',
-                          gap: '8px',
-                          marginBottom: '6px',
-                        }}
-                      >
-                        <strong
-                          style={{ fontSize: '14.5px', color: '#09111E' }}
-                        >
+                    <div key={focus.focusArea} className="teacher-focus-card">
+                      <div className="teacher-focus-top">
+                        <strong className="teacher-focus-name">
                           {focus.focusArea}
                         </strong>
                         <span className="badge badge-teal mono">
@@ -1072,68 +778,37 @@ export function TeacherAnalyticsClient({
                         </span>
                       </div>
 
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          fontSize: '13px',
-                          color: '#334155',
-                          marginBottom: '5px',
-                        }}
-                      >
+                      <div className="teacher-focus-rate-row">
                         <span>Spoken Retry Mastery</span>
                         <span
-                          className="mono"
-                          style={{ fontWeight: 800, color: focusTone.textHex }}
+                          className={`mono teacher-score-label ${getScoreToneClass(focus.retryRatePct)}`}
                         >
                           {focus.retryRatePct}% ({focus.retriedCount}/
                           {focus.totalOccurrences})
                         </span>
                       </div>
                       <div
-                        className="progress-track"
+                        className="progress-track teacher-focus-track"
                         role="progressbar"
                         aria-label={`${focus.focusArea} spoken retry mastery`}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={focusTone.clampedPct}
-                        style={{ marginBottom: '8px' }}
                       >
                         <div
-                          className={focusTone.fillClass}
-                          style={{
-                            width: focusTone.barWidthCss,
-                          }}
+                          className={`${focusTone.fillClass} ${getWidthStepClass(focusTone.clampedPct)}`}
                         />
                       </div>
 
                       {focus.sampleMistakeSummary ? (
-                        <div
-                          style={{
-                            fontSize: '13px',
-                            color: '#1E293B',
-                            marginBottom: '5px',
-                          }}
-                        >
-                          <strong style={{ color: 'var(--amber-700)' }}>
-                            Slip:
-                          </strong>{' '}
+                        <div className="teacher-focus-slip">
+                          <strong className="teacher-tone-amber">Slip:</strong>{' '}
                           {focus.sampleMistakeSummary}
                         </div>
                       ) : null}
 
                       {focus.sampleImprovedText ? (
-                        <div
-                          style={{
-                            fontSize: '13px',
-                            color: 'var(--emerald-700)',
-                            background: 'var(--emerald-50)',
-                            border: '1px solid var(--emerald-100)',
-                            borderRadius: '8px',
-                            padding: '7px 10px',
-                            marginTop: '4px',
-                          }}
-                        >
+                        <div className="teacher-focus-target">
                           <strong>Target:</strong> &ldquo;
                           {focus.sampleImprovedText}&rdquo;
                         </div>
@@ -1146,48 +821,27 @@ export function TeacherAnalyticsClient({
           </section>
 
           {/* Card 2: Proficiency Stage Distribution */}
-          <section className="mualim-card" style={{ padding: '20px' }}>
-            <h2
-              style={{
-                fontSize: '19px',
-                fontWeight: 800,
-                color: '#064E3B',
-                marginBottom: '6px',
-              }}
-            >
+          <section className="mualim-card teacher-section-card">
+            <h2 className="teacher-insight-title teacher-stage-dist-title">
               Proficiency Stage Distribution
             </h2>
-            <p
-              style={{
-                fontSize: '13.5px',
-                color: '#334155',
-                marginBottom: '14px',
-              }}
-            >
+            <p className="teacher-stage-dist-desc">
               Unified school progression across Foundation, Developing,
               Intermediate, and Advanced stages.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="teacher-focus-list">
               {data.stageDistribution.map((item) => {
                 const stageTone = getProgressTone(item.pct);
                 return (
                   <div
                     key={item.stage}
-                    className="skill-row"
-                    style={{ marginBottom: 0 }}
+                    className="skill-row teacher-stage-dist-row"
                   >
                     <div className="skill-row-top">
-                      <span style={{ fontWeight: 700, color: '#09111E' }}>
-                        {item.stage}
-                      </span>
+                      <span className="teacher-stage-name">{item.stage}</span>
                       <span
-                        className="mono"
-                        style={{
-                          fontSize: '13px',
-                          fontWeight: 800,
-                          color: stageTone.textHex,
-                        }}
+                        className={`mono teacher-stage-share ${getScoreToneClass(item.pct)}`}
                       >
                         {item.count}{' '}
                         {item.count === 1 ? 'student' : 'students'} ({item.pct}
@@ -1203,8 +857,7 @@ export function TeacherAnalyticsClient({
                       aria-valuenow={stageTone.clampedPct}
                     >
                       <div
-                        className={stageTone.fillClass}
-                        style={{ width: stageTone.barWidthCss }}
+                        className={`${stageTone.fillClass} ${getWidthStepClass(stageTone.clampedPct)}`}
                       />
                     </div>
                   </div>

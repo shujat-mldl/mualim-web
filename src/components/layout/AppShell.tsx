@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { usePathname } from 'next/navigation';
 import { ContextualTourOverlay } from '@/components/features/onboarding/ContextualTourOverlay';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import {
   SharedLabGuard,
   useSharedLabMode,
@@ -230,6 +231,9 @@ export function AppShell({ student, children }: AppShellProps) {
         collapsed={false}
         mobileOpen={drawerOpen}
         student={student}
+        sharedLabMode={sharedLabMode}
+        onOpenLabInfo={() => setLabInfoOpen(true)}
+        onSignOut={handleSignOut}
         onNavigate={handleCloseDrawer}
         onClose={handleScrimCloseDrawer}
       />
@@ -261,6 +265,8 @@ export function AppShell({ student, children }: AppShellProps) {
         <main id="main-content" tabIndex={-1} className={mainClassName}>
           {children}
         </main>
+
+        <MobileBottomNav pathname={pathname} />
       </div>
 
       <SharedLabGuard

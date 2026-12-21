@@ -23,6 +23,7 @@ import {
   Target,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
+import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
   submitIeltsReadingMasteryAction,
   type SubmitIeltsReadingMasteryResult,
@@ -46,6 +47,7 @@ type ReadingPaneLayout = 'split' | 'passage' | 'questions';
 interface IeltsReadingMasteryStudioProps {
   lessonId: string;
   track: IeltsTrack;
+  urduSupport?: boolean;
   mastery: ReadingMasteryPayload;
   spiralBridges: readonly IeltsSpiralBridgeRef[];
   spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
@@ -100,9 +102,37 @@ function parseInitialProofRecord(raw: unknown): Record<string, string | null> {
   return out;
 }
 
+const READING_ARCHETYPE_URDU_TIPS: Record<IeltsReadingQuestionArchetype, string> = {
+  true_false_not_given:
+    'جال سے بچاؤ: FALSE صرف تب چنیں جب عبارت میں واضح الٹ بات لکھی ہو؛ اگر ذکر ہی نہ ہو تو NOT GIVEN چنیں۔',
+  yes_no_not_given:
+    'جال سے بچاؤ: NO مصنف کی رائے سے براہِ راست تضاد پر چنیں؛ جہاں مصنف کی رائے موجود نہ ہو وہاں NOT GIVEN چنیں۔',
+  matching_headings:
+    'حکمتِ عملی: صرف ایک لفظ ملنے پر عنوان نہ چنیں بلکہ پورے پیراگراف کا مرکزی خیال (main idea) ملائیں۔',
+  matching_paragraph_info:
+    'حکمتِ عملی: مطلوبہ ثبوت والے مخصوص جملے کو تلاش کریں اور Proof Highlighter سے نشان زد کریں۔',
+  matching_features:
+    'حکمتِ عملی: پہلے ناموں یا ماہرین کو نشان زد کریں اور ان کے دعووں کے مترادف الفاظ (paraphrases) ملائیں۔',
+  matching_sentence_endings:
+    'حکمتِ عملی: جملے کا اختتام گرامر اور عبارت کے اصل مفہوم دونوں کے مطابق ہونا ضروری ہے۔',
+  multiple_choice_single:
+    'جال سے بچاؤ: distractors اکثر عبارت کے اصل الفاظ دہراتے ہیں لیکن معنی بدل دیتے ہیں—پہلے ثبوت چیک کریں۔',
+  multiple_choice_multi:
+    'حکمتِ عملی: ہر درست انتخاب کے لیے عبارت میں الگ واضح ثبوت تلاش کریں۔',
+  summary_completion_text:
+    'حکمتِ عملی: الفاظ کی حد (word limit) کا سخت خیال رکھیں اور عبارت سے ہو بہو ہجے نقل کریں۔',
+  summary_completion_box:
+    'حکمتِ عملی: خلاصے کے خالی مقام کی گرامر (اسم/فعل) اور مترادف الفاظ کی مدد سے باکس سے درست لفظ چنیں۔',
+  note_table_flowchart_diagram:
+    'حکمتِ عملی: ترتیب وار اشاروں (signposts) کو فالو کریں اور الفاظ کی مقررہ حد سے تجاوز نہ کریں۔',
+  short_answer:
+    'حکمتِ عملی: سوالیہ لفظ (What / Where / How many) پر غور کریں اور عبارت کے اصل الفاظ میں مختصر جواب لکھیں۔',
+};
+
 export function IeltsReadingMasteryStudio({
   lessonId,
   track,
+  urduSupport = false,
   mastery,
   spiralBridges,
   spiralBridgeLookup,
@@ -116,6 +146,7 @@ export function IeltsReadingMasteryStudio({
   const totalClockSec = mastery.timeLimitMin * 60;
 
   const [secondsLeft, setSecondsLeft] = useState<number>(totalClockSec);
+  const [showUrduStrategy, setShowUrduStrategy] = useState<boolean>(false);
   const [isClockRunning, setIsClockRunning] = useState<boolean>(false);
   const [paneLayout, setPaneLayout] = useState<ReadingPaneLayout>('split');
   const [activeTaggingQId, setActiveTaggingQId] = useState<string>(
@@ -598,6 +629,29 @@ export function IeltsReadingMasteryStudio({
           </div>
         </div>
 
+        {urduSupport ? (
+          <div className="ielts-urdu-strategy-bar">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm ielts-urdu-strategy-toggle"
+              aria-expanded={showUrduStrategy}
+              onClick={() => setShowUrduStrategy((prev) => !prev)}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>
+                {showUrduStrategy
+                  ? 'Hide Urdu Reading Strategy & Trap Tips'
+                  : 'Urdu Reading Strategy & Trap Tips'}
+              </span>
+            </button>
+            {showUrduStrategy ? (
+              <UrduGloss
+                text="ریڈنگ حکمتِ عملی: امتحانی عبارت اصل انگریزی میں ہی پڑھیں، ہر جواب کا ثبوت پیراگراف میں Proof Tag سے نشان زد کریں، اور TRUE/FALSE بمقابلہ NOT GIVEN کے جال میں اندازہ نہ لگائیں۔"
+              />
+            ) : null}
+          </div>
+        ) : null}
+
         {/* Question Navigator + Pane Layout Switcher */}
         <div className="ielts-reading-nav-bar">
           <div
@@ -937,6 +991,11 @@ export function IeltsReadingMasteryStudio({
                       </div>
 
                       <p>{q.explanation}</p>
+                      {urduSupport ? (
+                        <UrduGloss
+                          text={READING_ARCHETYPE_URDU_TIPS[q.archetype]}
+                        />
+                      ) : null}
 
                       {q.proofParagraphLabel ? (
                         <button

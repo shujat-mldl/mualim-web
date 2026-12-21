@@ -84,6 +84,7 @@ export function StudioContextRail({
   onSpeakHint,
   hints,
 }: StudioContextRailProps) {
+  const [tabletDrawerOpen, setTabletDrawerOpen] = useState(false);
   const [controlsExpanded, setControlsExpanded] = useState(false);
   const [hintsExpanded, setHintsExpanded] = useState(true);
   const [revealedCount, setRevealedCount] = useState(3);
@@ -97,270 +98,306 @@ export function StudioContextRail({
 
   return (
     <aside
-      className="studio-rail studio-mission-rail studio-context-rail"
+      className={`studio-rail studio-mission-rail studio-context-rail ${tabletDrawerOpen ? 'is-mobile-open' : 'is-mobile-collapsed'}`}
       aria-label="Speaking Session Mission and Cue Deck"
     >
-      {/* Compact Mission Ticket Card */}
-      <div className="studio-mission-card">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '8px',
-            marginBottom: '6px',
-          }}
-        >
+      {/* <= 1120px Collapsible Top Mission & Cues Accordion Trigger */}
+      <button
+        type="button"
+        className="studio-rail-mobile-toggle"
+        aria-expanded={tabletDrawerOpen}
+        aria-controls="studioContextRailBody"
+        onClick={() => setTabletDrawerOpen((prev) => !prev)}
+      >
+        <span className="studio-rail-mobile-summary">
           <span className="badge badge-teal">
             <Sparkles size={11} aria-hidden="true" />
-            <span>Mission Prompt</span>
+            <span>Mission &amp; Cues</span>
           </span>
-        </div>
+          <span className="studio-rail-mobile-title">
+            {selectedTopic.topicTitle}
+          </span>
+        </span>
+        <span className="studio-rail-mobile-meta">
+          <span>
+            {hints.length > 0 ? `${hints.length} cues` : 'Lab Mic'}
+          </span>
+          {tabletDrawerOpen ? (
+            <ChevronUp size={16} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={16} aria-hidden="true" />
+          )}
+        </span>
+      </button>
 
-        <h1 style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.3 }}>
-          {selectedTopic.topicTitle}
-        </h1>
-        <p
-          style={{
-            fontSize: '13px',
-            color: 'var(--ink-700)',
-            marginTop: '5px',
-            lineHeight: 1.44,
-          }}
-        >
-          {selectedTopic.taskPrompt}
-        </p>
-
-        {canChangeTopic && curatedTopics.length > 1 ? (
-          <div style={{ marginTop: '8px' }}>
-            <label
-              htmlFor="studioTopicSelector"
-              className="form-label"
-              style={{ fontSize: '12px', marginBottom: '4px' }}
-            >
-              Switch Topic (before Turn 1)
-            </label>
-            <select
-              id="studioTopicSelector"
-              className="form-select"
-              value={selectedTopic.id}
-              onChange={(event) => onSelectTopic(event.target.value)}
-              disabled={studioState !== 'idle'}
-              style={{ fontSize: '12.5px', padding: '6px 10px', minHeight: '36px' }}
-            >
-              {curatedTopics.map((topic) => (
-                <option key={topic.id} value={topic.id}>
-                  {topic.topicTitle}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : null}
-      </div>
-
-      {/* Interactive Tap-to-Use Speaking Cue Chips (Single Active Warm-Up) */}
-      <div className="studio-cue-deck">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '8px',
-          }}
-        >
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            aria-expanded={hintsExpanded}
-            onClick={() => setHintsExpanded((prev) => !prev)}
-            style={{ padding: '2px 4px', fontSize: '12.5px', fontWeight: 700 }}
+      <div id="studioContextRailBody" className="studio-rail-collapsible-body">
+        {/* Compact Mission Ticket Card */}
+        <div className="studio-mission-card">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              marginBottom: '6px',
+            }}
           >
-            <Lightbulb size={14} aria-hidden="true" />
-            <span>Speaking Cue Chips</span>
-          </button>
+            <span className="badge badge-teal">
+              <Sparkles size={11} aria-hidden="true" />
+              <span>Mission Prompt</span>
+            </span>
+          </div>
 
-          {hintsExpanded && revealedCount < hints.length ? (
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              style={{
-                padding: '2px 6px',
-                fontSize: '12px',
-                color: 'var(--teal-700)',
-              }}
-              onClick={() => setRevealedCount(hints.length)}
-            >
-              + More
-            </button>
+          <h1 style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.3 }}>
+            {selectedTopic.topicTitle}
+          </h1>
+          <p
+            style={{
+              fontSize: '13px',
+              color: 'var(--ink-700)',
+              marginTop: '5px',
+              lineHeight: 1.44,
+            }}
+          >
+            {selectedTopic.taskPrompt}
+          </p>
+
+          {canChangeTopic && curatedTopics.length > 1 ? (
+            <div style={{ marginTop: '8px' }}>
+              <label
+                htmlFor="studioTopicSelector"
+                className="form-label"
+                style={{ fontSize: '12px', marginBottom: '4px' }}
+              >
+                Switch Topic (before Turn 1)
+              </label>
+              <select
+                id="studioTopicSelector"
+                className="form-select"
+                value={selectedTopic.id}
+                onChange={(event) => onSelectTopic(event.target.value)}
+                disabled={studioState !== 'idle'}
+                style={{
+                  fontSize: '12.5px',
+                  padding: '6px 10px',
+                  minHeight: '36px',
+                }}
+              >
+                {curatedTopics.map((topic) => (
+                  <option key={topic.id} value={topic.id}>
+                    {topic.topicTitle}
+                  </option>
+                ))}
+              </select>
+            </div>
           ) : null}
         </div>
 
-        {hintsExpanded ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            {visibleHints.length === 0 ? (
-              <div style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
-                Helpful sentence starters will appear once your coach greets you.
-              </div>
-            ) : (
-              visibleHints.map((hint) => {
-                const isSelected = activeHint === hint;
-                const cue = extractSpeakableCue(hint);
-                return (
-                  <div
-                    key={hint}
-                    className="studio-cue-card"
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '5px',
-                    }}
-                  >
-                    <button
-                      type="button"
-                      className={`studio-cue-chip ${isSelected ? 'is-selected' : ''}`}
-                      disabled={studioState === 'recording'}
-                      aria-pressed={isSelected}
-                      title="Tap to select and hear this starter cue aloud"
-                      onClick={() => {
-                        setSelectedHint(hint);
-                        onSpeakHint(hint);
-                      }}
-                    >
-                      <Volume2
-                        size={13}
-                        aria-hidden="true"
-                        style={{
-                          flexShrink: 0,
-                          marginTop: '2px',
-                          color: 'var(--teal-700)',
-                        }}
-                      />
-                      <span>{hint}</span>
-                    </button>
-                    {hint === activeHint ? (
-                      <InlineListenRepeatRow
-                        key={`cue-${hint}`}
-                        targetText={cue.text}
-                        mode={cue.mode}
-                        compact
-                        showSlowButton={false}
-                        disabled={studioState !== 'idle'}
-                        contextLabel="Speaking Cue Warm-Up"
-                        listenLabel="Hear Cue"
-                        repeatLabel="Practice Cue"
-                      />
-                    ) : null}
-                  </div>
-                );
-              })
-            )}
-          </div>
-        ) : null}
-      </div>
-
-      {/* Collapsible Lab Microphone Controls (Collapsed by Default) */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          aria-expanded={controlsExpanded}
-          aria-controls="studioSessionControlsPanel"
-          onClick={() => setControlsExpanded((prev) => !prev)}
-          style={{
-            justifyContent: 'space-between',
-            border: '1px solid var(--border-subtle)',
-            background: 'var(--surface-muted)',
-            color: 'var(--ink-700)',
-            fontSize: '12px',
-          }}
-        >
-          <span className="meta-inline">
-            <SlidersHorizontal size={13} aria-hidden="true" />
-            <span>
-              Lab Mic · {micMode === 'hold' ? 'Hold' : 'Click'}
-              {spaceShortcut ? ' · Space ON' : ''}
-            </span>
-          </span>
-          {controlsExpanded ? (
-            <ChevronUp size={14} aria-hidden="true" />
-          ) : (
-            <ChevronDown size={14} aria-hidden="true" />
-          )}
-        </button>
-
-        {controlsExpanded ? (
+        {/* Interactive Tap-to-Use Speaking Cue Chips (Single Active Warm-Up) */}
+        <div className="studio-cue-deck">
           <div
-            id="studioSessionControlsPanel"
-            style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+            }}
           >
-            <div>
-              <div
-                className="meta-inline"
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: 'var(--ink-500)',
-                  marginBottom: '5px',
-                }}
-              >
-                <Mic size={13} aria-hidden="true" />
-                <span>Microphone Mode</span>
-              </div>
-              <div
-                className="segmented"
-                role="group"
-                aria-label="Microphone Mode"
-                style={{
-                  width: '100%',
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                }}
-              >
-                <button
-                  type="button"
-                  className={`segmented-btn ${micMode === 'click' ? 'active' : ''}`}
-                  aria-pressed={micMode === 'click'}
-                  disabled={studioState === 'recording'}
-                  onClick={() => onMicModeChange('click')}
-                  style={{ fontSize: '12px', padding: '5px 6px' }}
-                >
-                  Click to Speak
-                </button>
-                <button
-                  type="button"
-                  className={`segmented-btn ${micMode === 'hold' ? 'active' : ''}`}
-                  aria-pressed={micMode === 'hold'}
-                  disabled={studioState === 'recording'}
-                  onClick={() => onMicModeChange('hold')}
-                  style={{ fontSize: '12px', padding: '5px 6px' }}
-                >
-                  Hold to Speak
-                </button>
-              </div>
-            </div>
-
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              role="switch"
-              aria-checked={spaceShortcut}
-              onClick={onSpaceShortcutToggle}
-              style={{
-                justifyContent: 'space-between',
-                border: '1px solid var(--border-subtle)',
-                background: spaceShortcut ? 'var(--teal-50)' : 'var(--surface)',
-                color: spaceShortcut ? 'var(--teal-700)' : 'var(--ink-700)',
-                fontSize: '12px',
-              }}
+              aria-expanded={hintsExpanded}
+              onClick={() => setHintsExpanded((prev) => !prev)}
+              style={{ padding: '2px 4px', fontSize: '12.5px', fontWeight: 700 }}
             >
-              <span className="meta-inline">
-                <Keyboard size={14} aria-hidden="true" />
-                <span>Spacebar Shortcut</span>
-              </span>
-              <strong>{spaceShortcut ? 'ON' : 'OFF'}</strong>
+              <Lightbulb size={14} aria-hidden="true" />
+              <span>Speaking Cue Chips</span>
             </button>
+
+            {hintsExpanded && revealedCount < hints.length ? (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                style={{
+                  padding: '2px 6px',
+                  fontSize: '12px',
+                  color: 'var(--teal-700)',
+                }}
+                onClick={() => setRevealedCount(hints.length)}
+              >
+                + More
+              </button>
+            ) : null}
           </div>
-        ) : null}
+
+          {hintsExpanded ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {visibleHints.length === 0 ? (
+                <div style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+                  Helpful sentence starters will appear once your coach greets
+                  you.
+                </div>
+              ) : (
+                visibleHints.map((hint) => {
+                  const isSelected = activeHint === hint;
+                  const cue = extractSpeakableCue(hint);
+                  return (
+                    <div
+                      key={hint}
+                      className="studio-cue-card"
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '5px',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className={`studio-cue-chip ${isSelected ? 'is-selected' : ''}`}
+                        disabled={studioState === 'recording'}
+                        aria-pressed={isSelected}
+                        title="Tap to select and hear this starter cue aloud"
+                        onClick={() => {
+                          setSelectedHint(hint);
+                          onSpeakHint(hint);
+                        }}
+                      >
+                        <Volume2
+                          size={13}
+                          aria-hidden="true"
+                          style={{
+                            flexShrink: 0,
+                            marginTop: '2px',
+                            color: 'var(--teal-700)',
+                          }}
+                        />
+                        <span>{hint}</span>
+                      </button>
+                      {hint === activeHint ? (
+                        <InlineListenRepeatRow
+                          key={`cue-${hint}`}
+                          targetText={cue.text}
+                          mode={cue.mode}
+                          compact
+                          showSlowButton={false}
+                          disabled={studioState !== 'idle'}
+                          contextLabel="Speaking Cue Warm-Up"
+                          listenLabel="Hear Cue"
+                          repeatLabel="Practice Cue"
+                        />
+                      ) : null}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Collapsible Lab Microphone Controls (Collapsed by Default) */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            aria-expanded={controlsExpanded}
+            aria-controls="studioSessionControlsPanel"
+            onClick={() => setControlsExpanded((prev) => !prev)}
+            style={{
+              justifyContent: 'space-between',
+              border: '1px solid var(--border-subtle)',
+              background: 'var(--surface-muted)',
+              color: 'var(--ink-700)',
+              fontSize: '12px',
+            }}
+          >
+            <span className="meta-inline">
+              <SlidersHorizontal size={13} aria-hidden="true" />
+              <span>
+                Lab Mic · {micMode === 'hold' ? 'Hold' : 'Click'}
+                {spaceShortcut ? ' · Space ON' : ''}
+              </span>
+            </span>
+            {controlsExpanded ? (
+              <ChevronUp size={14} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={14} aria-hidden="true" />
+            )}
+          </button>
+
+          {controlsExpanded ? (
+            <div
+              id="studioSessionControlsPanel"
+              style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
+            >
+              <div>
+                <div
+                  className="meta-inline"
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    color: 'var(--ink-500)',
+                    marginBottom: '5px',
+                  }}
+                >
+                  <Mic size={13} aria-hidden="true" />
+                  <span>Microphone Mode</span>
+                </div>
+                <div
+                  className="segmented"
+                  role="group"
+                  aria-label="Microphone Mode"
+                  style={{
+                    width: '100%',
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                  }}
+                >
+                  <button
+                    type="button"
+                    className={`segmented-btn ${micMode === 'click' ? 'active' : ''}`}
+                    aria-pressed={micMode === 'click'}
+                    disabled={studioState === 'recording'}
+                    onClick={() => onMicModeChange('click')}
+                    style={{ fontSize: '12px', padding: '5px 6px' }}
+                  >
+                    Click to Speak
+                  </button>
+                  <button
+                    type="button"
+                    className={`segmented-btn ${micMode === 'hold' ? 'active' : ''}`}
+                    aria-pressed={micMode === 'hold'}
+                    disabled={studioState === 'recording'}
+                    onClick={() => onMicModeChange('hold')}
+                    style={{ fontSize: '12px', padding: '5px 6px' }}
+                  >
+                    Hold to Speak
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                role="switch"
+                aria-checked={spaceShortcut}
+                onClick={onSpaceShortcutToggle}
+                style={{
+                  justifyContent: 'space-between',
+                  border: '1px solid var(--border-subtle)',
+                  background: spaceShortcut ? 'var(--teal-50)' : 'var(--surface)',
+                  color: spaceShortcut ? 'var(--teal-700)' : 'var(--ink-700)',
+                  fontSize: '12px',
+                }}
+              >
+                <span className="meta-inline">
+                  <Keyboard size={14} aria-hidden="true" />
+                  <span>Spacebar Shortcut</span>
+                </span>
+                <strong>{spaceShortcut ? 'ON' : 'OFF'}</strong>
+              </button>
+            </div>
+          ) : null}
+        </div>
       </div>
     </aside>
   );

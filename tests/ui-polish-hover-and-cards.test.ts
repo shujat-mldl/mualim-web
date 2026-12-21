@@ -18,7 +18,10 @@ function readRepoFile(relativePath: string): string {
 
 describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', () => {
   it('SS1: enforces paired high-contrast hover and active+hover CSS rules across tabs, zone buttons, dark-hero buttons, secondary toggles, and segmented controls', () => {
-    const css = readRepoFile('src/app/globals.css');
+    const css =
+      readRepoFile('src/app/globals.css') +
+      '\n' +
+      readRepoFile('src/app/(student)/ielts/ielts.css');
 
     assert.match(
       css,
@@ -104,13 +107,12 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
 
     const switcherStart = vocabClient.indexOf('data-tour="vocab-view-switcher"');
     assert.ok(switcherStart > 0);
-    const switcherSlice = vocabClient.slice(switcherStart, switcherStart + 2000);
+    const switcherSlice = vocabClient.slice(switcherStart, switcherStart + 1600);
     const gridIdx = switcherSlice.indexOf('All Cards Grid');
     const deckIdx = switcherSlice.indexOf('Flashcard Deck');
-    const gymIdx = switcherSlice.indexOf('Sound &amp; Stress Gym');
     assert.ok(
-      gridIdx > 0 && deckIdx > gridIdx && gymIdx > deckIdx,
-      'Vocabulary view switcher must order All Cards Grid -> Flashcard Deck -> Sound & Stress Gym'
+      gridIdx > 0 && deckIdx > gridIdx,
+      'Vocabulary view switcher must order All Cards Grid -> Flashcard Deck while Sound & Stress Gym lives in PracticeSubNav / Topbar'
     );
 
     assert.match(css, /\.vocab-hero-identity[\s\S]*?flex-wrap:\s*nowrap;/);
@@ -118,9 +120,6 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
 
   it('SS6 & SS7: upgrades Progress Passport KPIs, milestone progress meters, enlarged 300x252 Pentagon SVG, cushioned .skill-row cards, and keeps zero forbidden terms or stray blue tokens', () => {
     const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
-    const competenciesCard = readRepoFile(
-      'src/components/features/dashboard/CompetenciesCard.tsx'
-    );
 
     assert.match(progressPage, /passport-kpi-grid/);
     assert.match(progressPage, /passport-kpi-card/);
@@ -129,12 +128,6 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(progressPage, /<polygon[\s\S]*?stroke="#0F766E"/);
     assert.match(progressPage, /className="skill-row competency-skill-card"/);
     assert.match(progressPage, /fluency-radar-legend/);
-
-    assert.match(
-      competenciesCard,
-      /className="skill-row competency-skill-card"/
-    );
-    assert.match(competenciesCard, /competency-tier-pill/);
 
     const forbiddenTerms = [
       'N' + 'CP',
@@ -163,7 +156,6 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       'src/components/features/practice/VocabularyLabClient.tsx',
       'src/components/features/onboarding/PracticeLabProgressiveGuide.tsx',
       'src/app/(student)/progress/page.tsx',
-      'src/components/features/dashboard/CompetenciesCard.tsx',
       'src/components/features/ielts/IeltsHubClient.tsx',
       'src/components/features/ielts/IeltsRecallVaultClient.tsx',
     ]) {
@@ -194,7 +186,10 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       'src/components/features/ielts/IeltsRecallVaultClient.tsx'
     );
     const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
-    const css = readRepoFile('src/app/globals.css');
+    const css =
+      readRepoFile('src/app/globals.css') +
+      '\n' +
+      readRepoFile('src/app/(student)/ielts/ielts.css');
 
     // (a) LearningPathClient: auto-expands active stage via defaultExpandedStage, surfaces Current Unit + conditional /placement rescue pill, keeps <h2 and zero <h3
     assert.match(
@@ -268,9 +263,6 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       'src/components/features/progress/ProgressUnitList.tsx'
     );
     const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
-    const competenciesCard = readRepoFile(
-      'src/components/features/dashboard/CompetenciesCard.tsx'
-    );
     const domainTypes = readRepoFile('src/types/domain.ts');
     const loader = readRepoFile('src/lib/dashboard/loader.ts');
     const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
@@ -388,10 +380,8 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.doesNotMatch(progressPage, /Unit World Map/);
     assert.doesNotMatch(progressPage, /Passport Stamps/);
     assert.doesNotMatch(progressPage, /Live Mastery/);
-    assert.doesNotMatch(competenciesCard, /Live Mastery/);
     assert.match(progressPage, /milestones-showcase-card/);
     assert.match(progressPage, /competencies-compact-card/);
-    assert.match(competenciesCard, /competencies-compact-card/);
     assert.match(progressPage, /viewBox="0 0 374 190"/);
     assert.match(progressPage, /<polygon[\s\S]*?stroke="#0F766E"/);
     assert.match(css, /\.milestones-showcase-card\s*\{[^}]*padding:\s*24px 26px;/);
@@ -661,7 +651,10 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
       'src/components/features/ielts/IeltsHubClient.tsx'
     );
     const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
-    const css = readRepoFile('src/app/globals.css');
+    const css =
+      readRepoFile('src/app/globals.css') +
+      '\n' +
+      readRepoFile('src/app/(student)/ielts/ielts.css');
 
     // SS1: LearningPathClient compact Explore toggle label
     assert.match(learningPath, /'Explore'/);

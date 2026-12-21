@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type RefObject,
+} from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -646,7 +652,9 @@ export function Topbar({
             <Link
               href="/progress"
               className={`xp-pill-top mono${pathname.startsWith('/progress') ? ' active' : ''}`}
-              aria-current={pathname.startsWith('/progress') ? 'page' : undefined}
+              aria-current={
+                pathname.startsWith('/progress') ? 'page' : undefined
+              }
               title="Open My Progress, Fluency Milestones & Printable Report"
             >
               <Trophy size={15} aria-hidden="true" />
@@ -661,12 +669,20 @@ export function Topbar({
               className={`urdu-hud-pill ${urduSupport ? 'is-on' : 'is-off'}`}
               data-tour="topbar-urdu-xp"
               aria-pressed={urduSupport}
+              aria-label={urduSupport ? 'Urdu: ON' : 'Urdu: OFF'}
               disabled={urduUpdating}
               onClick={onToggleUrduSupport}
               title="Toggle Nastaliq Urdu glosses across the app"
             >
               <Languages size={15} aria-hidden="true" />
-              <span>{urduSupport ? 'Urdu: ON' : 'Urdu: OFF'}</span>
+              <span className="urdu-pill-label-full">
+                {urduSupport ? 'Urdu: ON' : 'Urdu: OFF'}
+              </span>
+              <span className="urdu-pill-label-compact" aria-hidden="true">
+                <bdi lang="ur" dir="rtl">
+                  اردو
+                </bdi>
+              </span>
             </button>
 
             <button

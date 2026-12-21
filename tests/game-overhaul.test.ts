@@ -78,10 +78,7 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     assert.doesNotMatch(progress, /WeeklySpeakingChart/);
   });
 
-  it('StageProgressBar, LearningPathClient, UnitOverviewClient, and ProgressUnitList remove all lock modals and lock gates', () => {
-    const stageBar = readRepoFile(
-      'src/components/features/dashboard/StageProgressBar.tsx'
-    );
+  it('LearningPathClient, UnitOverviewClient, and ProgressUnitList remove all lock modals and lock gates', () => {
     const learningPath = readRepoFile(
       'src/components/features/learning-path/LearningPathClient.tsx'
     );
@@ -91,9 +88,6 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     const progressList = readRepoFile(
       'src/components/features/progress/ProgressUnitList.tsx'
     );
-
-    assert.doesNotMatch(stageBar, /lockedStage/);
-    assert.doesNotMatch(stageBar, /<Modal\b/);
     assert.doesNotMatch(learningPath, /lockedUnitTitle/);
     assert.doesNotMatch(learningPath, /<Modal\b/);
     assert.match(learningPath, /Start Unit →/);
@@ -133,7 +127,6 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
   it('enforces zero Cobalt in non-recording Stage 2 files and zero forbidden curriculum terms across Stage 2 and design spec', () => {
     const cobaltPattern = /#1D4ED8|--cobalt-|\bcobalt\b/i;
     const nonRecordingFiles = [
-      'src/components/features/dashboard/StageProgressBar.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/components/features/learning-path/UnitOverviewClient.tsx',
       'src/components/features/progress/ProgressUnitList.tsx',

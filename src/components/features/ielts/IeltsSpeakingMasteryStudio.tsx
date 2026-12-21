@@ -26,6 +26,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
+import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
   createAudioRecorder,
   mapAudioError,
@@ -90,6 +91,7 @@ interface PromptDraftEntry {
 
 interface IeltsSpeakingMasteryStudioProps {
   lessonId: string;
+  urduSupport?: boolean;
   mastery: SpeakingMasteryPayload;
   spiralBridges: readonly IeltsSpiralBridgeRef[];
   spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
@@ -219,8 +221,16 @@ function formatPartFocusTitle(partFocus: SpeakingMasteryPayload['partFocus']): s
   }
 }
 
+const SPEAKING_CRITERION_URDU_TIPS: Record<string, string> = {
+  FC: 'روانی اور ربط (FC): رٹے ہوئے جملوں سے گریز کریں؛ بات کو فطری ربط کے ساتھ دلیل اور مثال سے آگے بڑھائیں۔',
+  LR: 'ذخیرۂ الفاظ (LR): روزمرہ موضوعات کو اپنے الفاظ اور فطری محاورات (collocations) میں بیان کریں۔',
+  GRA: 'گرامر (GRA): ماضی، حال اور شرطیہ جملوں کو درست سیاق و سباق کے ساتھ استعمال کریں۔',
+  P: 'تلفظ (P): الفاظ کے دباؤ (word stress) اور آواز کے اتار چڑھاؤ کو واضح رکھیں تاکہ بات آسانی سے سمجھ آئے۔',
+};
+
 export function IeltsSpeakingMasteryStudio({
   lessonId,
+  urduSupport = false,
   mastery,
   spiralBridges,
   spiralBridgeLookup,
@@ -269,6 +279,7 @@ export function IeltsSpeakingMasteryStudio({
 
   // 2-Up School-Lab Live IELTS Viva Co-Op state
   const [vivaMode, setVivaMode] = useState<VivaLabMode>('solo');
+  const [showUrduStrategy, setShowUrduStrategy] = useState<boolean>(false);
   const [seatAExaminer, setSeatAExaminer] = useState<string>('Examiner A');
   const [seatBCandidate, setSeatBCandidate] = useState<string>('Candidate B');
   const [peerChecklistByPrompt, setPeerChecklistByPrompt] = useState<
@@ -859,6 +870,29 @@ export function IeltsSpeakingMasteryStudio({
     <div className="ielts-speaking-studio">
       {/* Live Fluency & Anti-Memorization Telemetry HUD */}
       <div className="ielts-speaking-hud">
+        {urduSupport ? (
+          <div className="ielts-urdu-strategy-bar">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm ielts-urdu-strategy-toggle"
+              aria-expanded={showUrduStrategy}
+              onClick={() => setShowUrduStrategy((prev) => !prev)}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>
+                {showUrduStrategy
+                  ? 'Hide Urdu Speaking Rubric Strategy'
+                  : 'Urdu Speaking Rubric Strategy'}
+              </span>
+            </button>
+            {showUrduStrategy ? (
+              <UrduGloss
+                text="اسپیکنگ حکمتِ عملی: رٹے ہوئے جوابات سے بچیں۔ Part 1 میں مختصر جواب کے ساتھ ایک واضح وجہ یا مثال جوڑیں، Part 2 میں پورے دو منٹ مسلسل بولیں، اور Part 3 میں تجزیاتی موازنہ پیش کریں۔"
+              />
+            ) : null}
+          </div>
+        ) : null}
+
         <div className="ielts-speaking-hud-top">
           <div className="ielts-speaking-hud-title-group">
             <span className="badge badge-emerald">
@@ -1831,6 +1865,9 @@ export function IeltsSpeakingMasteryStudio({
                     />
                   </div>
                   <p className="ielts-writing-criterion-note">{c.note}</p>
+                  {urduSupport && SPEAKING_CRITERION_URDU_TIPS[c.code] ? (
+                    <UrduGloss text={SPEAKING_CRITERION_URDU_TIPS[c.code]!} />
+                  ) : null}
                 </div>
               );
             })}

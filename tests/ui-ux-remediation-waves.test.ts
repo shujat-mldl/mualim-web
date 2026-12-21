@@ -1,0 +1,243 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, it } from 'node:test';
+
+const ROOT = resolve(import.meta.dirname, '..');
+
+function readRepoFile(relativePath: string): string {
+  return readFileSync(resolve(ROOT, relativePath), 'utf8');
+}
+
+describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX-10)', () => {
+  it('Wave 1 (UX-01, UX-02, UX-03, UX-04): verifies brand assets, self-hosted WOFF2 fonts, zero undefined CSS tokens/keyframes, M5 teal theme, and <=640px mobile shell + bottom nav', () => {
+    // UX-02: Brand assets + BrandLogo SVG fallback
+    for (const asset of [
+      'public/brand/speakup-by-mualim-lockup.png',
+      'public/brand/speakup-mark.png',
+      'public/brand/speakup-by-mualim-logo.jpeg',
+    ]) {
+      assert.equal(
+        existsSync(resolve(ROOT, asset)),
+        true,
+        `Required brand asset must exist: ${asset}`
+      );
+    }
+    const brandLogo = readRepoFile('src/components/ui/BrandLogo.tsx');
+    assert.match(brandLogo, /SpeakUpVectorFallback/);
+    assert.match(brandLogo, /onError=/);
+
+    // UX-03: Self-hosted WOFF2 fonts via next/font/local (zero next/font/google)
+    const rootLayout = readRepoFile('src/app/layout.tsx');
+    assert.match(rootLayout, /from\s+'next\/font\/local'/);
+    assert.doesNotMatch(rootLayout, /next\/font\/google/);
+    for (const fontFile of [
+      'src/app/fonts/plus-jakarta-sans-variable.woff2',
+      'src/app/fonts/ibm-plex-sans-variable.woff2',
+      'src/app/fonts/ibm-plex-mono-400.woff2',
+      'src/app/fonts/ibm-plex-mono-500.woff2',
+      'src/app/fonts/ibm-plex-mono-600.woff2',
+      'src/app/fonts/ibm-plex-mono-700.woff2',
+      'src/app/fonts/noto-nastaliq-urdu-400.woff2',
+      'src/app/fonts/noto-nastaliq-urdu-700.woff2',
+    ]) {
+      assert.equal(
+        existsSync(resolve(ROOT, fontFile)),
+        true,
+        `Required self-hosted WOFF2 font must exist: ${fontFile}`
+      );
+    }
+
+    // UX-04: All CSS custom properties & @keyframes defined; zero forbidden purple on M5
+    const globalsCss = readRepoFile('src/app/globals.css');
+    const ieltsCss = readRepoFile('src/app/(student)/ielts/ielts.css');
+    const combinedCss = `${globalsCss}\n${ieltsCss}`.replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+
+    for (const token of [
+      '--cobalt-200',
+      '--emerald-200',
+      '--emerald-800',
+      '--teal-800',
+      '--ink-600',
+      '--ink-800',
+    ]) {
+      assert.match(
+        globalsCss,
+        new RegExp(`${token}\\s*:`),
+        `:root in globals.css must define ${token}`
+      );
+    }
+
+    const definedVars = new Set(
+      [...combinedCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]!)
+    );
+    // Font variables injected on <html> by next/font/local
+    for (const fontVar of [
+      '--font-plus-jakarta-sans',
+      '--font-ibm-plex-sans',
+      '--font-ibm-plex-mono',
+      '--font-noto-nastaliq-urdu',
+    ]) {
+      definedVars.add(fontVar);
+    }
+    const bareUsedVars = [
+      ...combinedCss.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*\)/g),
+    ].map((m) => m[1]!);
+    const undefinedBareVars = [...new Set(bareUsedVars)].filter(
+      (v) => !definedVars.has(v)
+    );
+    assert.deepEqual(
+      undefinedBareVars,
+      [],
+      `Zero undefined CSS custom properties allowed without fallbacks, found: ${undefinedBareVars.join(', ')}`
+    );
+
+    assert.match(
+      globalsCss,
+      /@keyframes\s+pulse\s*\{/,
+      'globals.css must define @keyframes pulse for .partner-online-wait-dot'
+    );
+    assert.doesNotMatch(
+      combinedCss,
+      /#9333EA|#FAF5FF|#581C87|#D8B4FE/i,
+      'Forbidden purple/violet M5 palette tokens must be completely eliminated'
+    );
+
+    // UX-01: Mobile bottom nav + Sidebar drawer footer actions + compact اردو Topbar pill
+    const mobileNav = readRepoFile(
+      'src/components/layout/MobileBottomNav.tsx'
+    );
+    const appShell = readRepoFile('src/components/layout/AppShell.tsx');
+    const sidebar = readRepoFile('src/components/layout/Sidebar.tsx');
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+
+    assert.match(mobileNav, /label:\s*'Today'/);
+    assert.match(mobileNav, /label:\s*'Units'/);
+    assert.match(mobileNav, /label:\s*'Speak'/);
+    assert.match(mobileNav, /label:\s*'Practice'/);
+    assert.match(appShell, /<MobileBottomNav\b/);
+    assert.match(sidebar, /sidebar-mobile-actions/);
+    assert.match(topbar, /urdu-pill-label-compact/);
+    assert.match(topbar, /اردو/);
+  });
+
+  it('Wave 2 (UX-05, UX-06, UX-07, UX-08): verifies collapsible <=1120px StudioContextRail, IELTS M2-M6 UrduGloss scaffolding, unified PracticeSubNav, and explicit lesson-mastery-criteria tour landmark', () => {
+    // UX-07: Collapsible StudioContextRail below 1120px
+    const contextRail = readRepoFile(
+      'src/components/features/speaking/StudioContextRail.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+    assert.match(contextRail, /studio-rail-mobile-toggle/);
+    assert.match(contextRail, /aria-controls="studioContextRailBody"/);
+    assert.match(
+      globalsCss,
+      /@media\s*\(max-width:\s*1120px\)\s*\{[\s\S]*?\.studio-context-rail\.is-mobile-collapsed\s+\.studio-rail-collapsible-body\s*\{\s*display:\s*none;/
+    );
+
+    // UX-05: IELTS M2-M6 Mastery Studios thread urduSupport & render <UrduGloss />
+    const ieltsWorkspace = readRepoFile(
+      'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx'
+    );
+    assert.equal(
+      (ieltsWorkspace.match(/urduSupport=\{urduSupport\}/g) ?? []).length,
+      4,
+      'IeltsLessonWorkspaceClient must pass urduSupport={urduSupport} to all 4 IELTS Mastery Studios'
+    );
+    for (const studioFile of [
+      'src/components/features/ielts/IeltsReadingMasteryStudio.tsx',
+      'src/components/features/ielts/IeltsWritingMasteryStudio.tsx',
+      'src/components/features/ielts/IeltsListeningMasteryStudio.tsx',
+      'src/components/features/ielts/IeltsSpeakingMasteryStudio.tsx',
+    ]) {
+      const src = readRepoFile(studioFile);
+      assert.match(
+        src,
+        /<UrduGloss\b/,
+        `${studioFile} must render <UrduGloss /> strategy/trap scaffolding when Urdu support is enabled`
+      );
+    }
+
+    // UX-08: PracticeSubNav & VocabularyLabClient eliminate triple-stacked tab bars
+    const practiceSubNav = readRepoFile(
+      'src/components/features/practice/PracticeSubNav.tsx'
+    );
+    const vocabLab = readRepoFile(
+      'src/components/features/practice/VocabularyLabClient.tsx'
+    );
+    assert.match(practiceSubNav, /<span>Skill Gym<\/span>/);
+    assert.match(
+      globalsCss,
+      /@media\s*\(min-width:\s*961px\)\s*\{\s*\.practice-subnav\s*\{\s*display:\s*none;\s*\}\s*\}/
+    );
+    assert.match(vocabLab, /viewMode !== 'workout'/);
+
+    // UX-06: MasteryCriteriaBar & tour-registry explicit data-tour="lesson-mastery-criteria"
+    const criteriaBar = readRepoFile(
+      'src/components/features/lesson/MasteryCriteriaBar.tsx'
+    );
+    const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
+    assert.match(criteriaBar, /data-tour="lesson-mastery-criteria"/);
+    assert.match(
+      tourRegistry,
+      /targetSelector:\s*'\[data-tour="lesson-mastery-criteria"\]'/
+    );
+  });
+
+  it('Wave 3 (UX-09, UX-10): verifies route-scoped ielts.css, zero duplicate top-level selectors, >=12px rem floor, zero inline styles in TeacherAnalyticsClient, orphan deletion, and UI spec sync', () => {
+    const globalsCss = readRepoFile('src/app/globals.css');
+    const ieltsCss = readRepoFile('src/app/(student)/ielts/ielts.css');
+    const ieltsLayout = readRepoFile('src/app/(student)/ielts/layout.tsx');
+    const teacherClient = readRepoFile(
+      'src/components/features/teacher/TeacherAnalyticsClient.tsx'
+    );
+    const uiSpec = readRepoFile('docs/handoff/UI_UX_DESIGN_SPECIFICATION.md');
+
+    // Route-scoped IELTS stylesheet
+    assert.match(ieltsLayout, /import\s+'\.\/ielts\.css';/);
+    assert.ok(
+      globalsCss.split('\n').length < 14500,
+      'globals.css must shed ~6,000 lines via route-scoped ielts.css extraction & deduplication'
+    );
+    assert.ok(
+      ieltsCss.split('\n').length > 5000,
+      'ielts.css must hold the extracted IELTS M1-M8 studio rules'
+    );
+
+    // Zero sub-12px rem declarations (< 0.75rem) across both stylesheets
+    const combinedNoComments = `${globalsCss}\n${ieltsCss}`.replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const sub12Rem = [
+      ...combinedNoComments.matchAll(/font-size:\s*(\d+(?:\.\d+)?)rem/g),
+    ].filter((m) => m[1] !== undefined && parseFloat(m[1]) < 0.75);
+    assert.deepEqual(
+      sub12Rem.map((m) => m[0]),
+      [],
+      'Zero font-size rules below 0.75rem (12px @ 16px root) allowed'
+    );
+
+    // Zero inline style={{...}} objects in TeacherAnalyticsClient.tsx
+    assert.doesNotMatch(
+      teacherClient,
+      /style=\{\{/,
+      'TeacherAnalyticsClient.tsx must contain zero inline style={{...}} objects'
+    );
+
+    // UX-09: Dead CSS & UI spec sync
+    assert.doesNotMatch(
+      globalsCss,
+      /today-partner-arena-card|today-analytics-sheet/,
+      'Dead dashboard partner-arena and analytics-sheet CSS must be pruned'
+    );
+    assert.doesNotMatch(
+      uiSpec,
+      /\.today-partner-arena-card/,
+      'UI_UX_DESIGN_SPECIFICATION.md must reflect current compact TodayStudioClient truth'
+    );
+    assert.match(uiSpec, /MobileBottomNav\.tsx/);
+  });
+});

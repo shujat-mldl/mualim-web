@@ -1764,42 +1764,35 @@ export function VocabularyLabClient({
             </div>
           </div>
 
-          <div className="vocab-hero-controls">
-            <div
-              className="deck-view-switcher"
-              role="group"
-              aria-label="Vocabulary view mode"
-              data-tour="vocab-view-switcher"
-            >
-              <button
-                type="button"
-                className={`deck-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
-                aria-pressed={viewMode === 'grid'}
-                onClick={() => handleViewModeChange('grid')}
+          {viewMode !== 'workout' ? (
+            <div className="vocab-hero-controls">
+              <div
+                className="deck-view-switcher"
+                role="group"
+                aria-label="Vocabulary view mode"
+                data-tour="vocab-view-switcher"
               >
-                <LayoutGrid size={17} aria-hidden="true" />
-                <span>All Cards Grid</span>
-              </button>
-              <button
-                type="button"
-                className={`deck-view-btn ${viewMode === 'deck' ? 'active' : ''}`}
-                aria-pressed={viewMode === 'deck'}
-                onClick={() => handleViewModeChange('deck')}
-              >
-                <GalleryHorizontalEnd size={17} aria-hidden="true" />
-                <span>Flashcard Deck</span>
-              </button>
-              <button
-                type="button"
-                className={`deck-view-btn ${viewMode === 'workout' ? 'active' : ''}`}
-                aria-pressed={viewMode === 'workout'}
-                onClick={() => handleViewModeChange('workout')}
-              >
-                <AudioLines size={17} aria-hidden="true" />
-                <span>Sound &amp; Stress Gym</span>
-              </button>
+                <button
+                  type="button"
+                  className={`deck-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                  aria-pressed={viewMode === 'grid'}
+                  onClick={() => handleViewModeChange('grid')}
+                >
+                  <LayoutGrid size={17} aria-hidden="true" />
+                  <span>All Cards Grid</span>
+                </button>
+                <button
+                  type="button"
+                  className={`deck-view-btn ${viewMode === 'deck' ? 'active' : ''}`}
+                  aria-pressed={viewMode === 'deck'}
+                  onClick={() => handleViewModeChange('deck')}
+                >
+                  <GalleryHorizontalEnd size={17} aria-hidden="true" />
+                  <span>Flashcard Deck</span>
+                </button>
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </section>
 

@@ -10,6 +10,8 @@ import {
   Headphones,
   Home,
   Layers,
+  Lock,
+  LogOut,
   Map,
   Mic,
   PanelLeftOpen,
@@ -28,6 +30,9 @@ interface SidebarProps {
   collapsed: boolean;
   mobileOpen: boolean;
   student: StudentShellProfile;
+  sharedLabMode?: boolean;
+  onOpenLabInfo?: () => void;
+  onSignOut?: () => void;
   onNavigate?: () => void;
   onClose?: () => void;
   onExpandRail?: () => void;
@@ -55,6 +60,9 @@ export function Sidebar({
   collapsed,
   mobileOpen,
   student,
+  sharedLabMode = false,
+  onOpenLabInfo,
+  onSignOut,
   onNavigate,
   onClose,
   onExpandRail,
@@ -351,6 +359,40 @@ export function Sidebar({
             </div>
           </div>
         </div>
+
+        {(sharedLabMode || onSignOut) && !showCompactMark ? (
+          <div className="sidebar-mobile-actions">
+            {sharedLabMode && onOpenLabInfo ? (
+              <button
+                type="button"
+                className="sidebar-drawer-action-btn"
+                onClick={() => {
+                  onNavigate?.();
+                  onOpenLabInfo();
+                }}
+                aria-label="Shared Lab Mode"
+              >
+                <Lock size={15} aria-hidden="true" />
+                <span>Shared Lab Mode</span>
+              </button>
+            ) : null}
+
+            {onSignOut ? (
+              <button
+                type="button"
+                className="sidebar-drawer-action-btn sidebar-drawer-signout-btn"
+                onClick={() => {
+                  onNavigate?.();
+                  onSignOut();
+                }}
+                aria-label="Sign Out"
+              >
+                <LogOut size={15} aria-hidden="true" />
+                <span>Sign Out</span>
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </aside>
   );

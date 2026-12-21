@@ -208,27 +208,15 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
     assert.doesNotMatch(login, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 
-  it('Dashboard cards use semantic h2 headings (zero skipped h3 headings) and progressbar semantics', () => {
-    const assignments = readRepoFile(
-      'src/components/features/dashboard/AssignmentsRetriesCard.tsx'
+  it('TodayStudioClient and Progress page use semantic h2 headings and progressbar semantics while orphan dashboard cards stay pruned', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
     );
-    const competencies = readRepoFile(
-      'src/components/features/dashboard/CompetenciesCard.tsx'
-    );
+    const progressPage = readRepoFile('src/app/(student)/progress/page.tsx');
 
-    for (const [label, source] of [
-      ['AssignmentsRetriesCard', assignments],
-      ['CompetenciesCard', competencies],
-    ] as const) {
-      assert.match(source, /<h2\b/, `${label} must use semantic <h2>`);
-      assert.doesNotMatch(
-        source,
-        /<h3\b/,
-        `${label} must not skip heading levels with <h3>`
-      );
-    }
-
-    assert.match(competencies, /role="progressbar"/);
+    assert.match(todayStudio, /<h2\b/, 'TodayStudioClient must use semantic <h2>');
+    assert.match(progressPage, /<h2\b/, 'progress/page.tsx must use semantic <h2>');
+    assert.match(progressPage, /role="progressbar"/);
   });
 
   it('LearningPathClient syncs viewMode (?view=structured) and uses h2 unit headings without opacity: 0.74', () => {
@@ -244,13 +232,15 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
     assert.match(lp, /role="progressbar"/);
   });
 
-  it('TeacherAnalyticsClient syncs URL filter params via router.replace and contains zero cobalt strings', () => {
+  it('TeacherAnalyticsClient syncs URL filter params via router.replace, uses semantic .teacher-table-scroll touch scrolling, and contains zero cobalt strings', () => {
     const teacher = readRepoFile(
       'src/components/features/teacher/TeacherAnalyticsClient.tsx'
     );
+    const css = readRepoFile('src/app/globals.css');
 
     assert.match(teacher, /router\.replace\(/);
-    assert.match(teacher, /WebkitOverflowScrolling:\s*'touch'/);
+    assert.match(teacher, /teacher-table-scroll/);
+    assert.match(css, /\.teacher-table-scroll\s*\{[^}]*-webkit-overflow-scrolling:\s*touch;/);
     assert.doesNotMatch(teacher, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 });
@@ -269,8 +259,12 @@ function walkTsxFiles(dir: string): string[] {
 }
 
 describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-ARIA Keys & Sequential Headings', () => {
-  it('enforces a strict 12px minimum font-size floor in globals.css and all active non-orphaned TSX files', () => {
-    const css = readRepoFile('src/app/globals.css').replace(
+  it('enforces a strict 12px minimum font-size floor across globals.css, ielts.css, and all active TSX files', () => {
+    const css = (
+      readRepoFile('src/app/globals.css') +
+      '\n' +
+      readRepoFile('src/app/(student)/ielts/ielts.css')
+    ).replace(
       /\/\*[\s\S]*?\*\//g,
       ''
     );
@@ -302,8 +296,11 @@ describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-
     );
   });
 
-  it('globals.css defines 16px mobile input no-zoom floor, :focus-visible cobalt rings, 44px coarse touch targets, 100dvh fallbacks, and reduced-motion diff highlight', () => {
-    const css = readRepoFile('src/app/globals.css');
+  it('globals.css and ielts.css define 16px mobile input no-zoom floor, :focus-visible cobalt rings, 44px coarse touch targets, 100dvh fallbacks, and reduced-motion diff highlight', () => {
+    const css =
+      readRepoFile('src/app/globals.css') +
+      '\n' +
+      readRepoFile('src/app/(student)/ielts/ielts.css');
 
     // F-09: :focus-visible high-contrast keyboard focus ring on form controls
     assert.match(
@@ -412,10 +409,13 @@ describe('Audit Wave B (F-06..F-09 & F-11..F-15): Mobile Floors, 12px Type, WAI-
 });
 
 describe('Audit Wave C (F-10 & F-16..F-26): A4 Print TRF, Urdu + Typo-Tolerant Search, PKT Midnight, BroadcastChannel & Orphaned Cleanup', () => {
-  it('deletes all 3 orphaned legacy components cleanly', () => {
+  it('deletes all orphaned legacy dashboard components cleanly', () => {
     for (const dead of [
       'src/components/features/dashboard/HeroLessonCard.tsx',
       'src/components/features/dashboard/SpeakingWarmUpCard.tsx',
+      'src/components/features/dashboard/AssignmentsRetriesCard.tsx',
+      'src/components/features/dashboard/CompetenciesCard.tsx',
+      'src/components/features/dashboard/StageProgressBar.tsx',
       'src/components/ui/MilestonePlaceholder.tsx',
     ]) {
       assert.equal(

@@ -1665,6 +1665,7 @@ export function IeltsLessonWorkspaceClient({
             <IeltsReadingMasteryStudio
               lessonId={slot.id}
               track={slot.track}
+              urduSupport={urduSupport}
               mastery={content.mastery}
               spiralBridges={content.overview.spiralBridges}
               spiralBridgeLookup={spiralBridgeLookup}
@@ -1680,6 +1681,7 @@ export function IeltsLessonWorkspaceClient({
             content.mastery.kind === 'writing_task2' ? (
             <IeltsWritingMasteryStudio
               lessonId={slot.id}
+              urduSupport={urduSupport}
               mastery={content.mastery}
               spiralBridges={content.overview.spiralBridges}
               spiralBridgeLookup={spiralBridgeLookup}
@@ -1694,6 +1696,7 @@ export function IeltsLessonWorkspaceClient({
           ) : content.mastery.kind === 'listening' ? (
             <IeltsListeningMasteryStudio
               lessonId={slot.id}
+              urduSupport={urduSupport}
               mastery={content.mastery}
               spiralBridges={content.overview.spiralBridges}
               spiralBridgeLookup={spiralBridgeLookup}
@@ -1708,6 +1711,7 @@ export function IeltsLessonWorkspaceClient({
           ) : (
             <IeltsSpeakingMasteryStudio
               lessonId={slot.id}
+              urduSupport={urduSupport}
               mastery={content.mastery}
               spiralBridges={content.overview.spiralBridges}
               spiralBridgeLookup={spiralBridgeLookup}

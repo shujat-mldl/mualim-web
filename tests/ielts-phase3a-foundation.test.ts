@@ -176,7 +176,10 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
     const lessonClient = readRepoFile(
       'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx'
     );
-    const globalsCss = readRepoFile('src/app/globals.css');
+    const globalsCss =
+      readRepoFile('src/app/globals.css') +
+      '\n' +
+      readRepoFile('src/app/(student)/ielts/ielts.css');
 
     assert.match(sidebar, /href:\s*'\/ielts'/);
     assert.doesNotMatch(

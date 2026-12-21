@@ -1,39 +1,71 @@
 import type { Metadata } from 'next';
-import {
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  Noto_Nastaliq_Urdu,
-  Plus_Jakarta_Sans,
-} from 'next/font/google';
+import localFont from 'next/font/local';
 import { ToastProvider } from '@/components/ui/Toast';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const plusJakartaSans = localFont({
+  src: './fonts/plus-jakarta-sans-variable.woff2',
+  weight: '400 800',
+  style: 'normal',
   variable: '--font-plus-jakarta-sans',
   display: 'swap',
+  fallback: [
+    '-apple-system',
+    'BlinkMacSystemFont',
+    'Segoe UI',
+    'Roboto',
+    'sans-serif',
+  ],
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const ibmPlexSans = localFont({
+  src: './fonts/ibm-plex-sans-variable.woff2',
+  weight: '400 700',
+  style: 'normal',
   variable: '--font-ibm-plex-sans',
   display: 'swap',
+  fallback: [
+    '-apple-system',
+    'BlinkMacSystemFont',
+    'Segoe UI',
+    'Roboto',
+    'sans-serif',
+  ],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const ibmPlexMono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-ibm-plex-mono',
   display: 'swap',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
 });
 
-const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
-  subsets: ['arabic'],
-  weight: ['400', '600', '700'],
+const notoNastaliqUrdu = localFont({
+  src: [
+    {
+      path: './fonts/noto-nastaliq-urdu-400.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './fonts/noto-nastaliq-urdu-700.woff2',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: './fonts/noto-nastaliq-urdu-700.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
   variable: '--font-noto-nastaliq-urdu',
   display: 'swap',
+  fallback: ['Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Tahoma', 'serif'],
 });
 
 function resolveMetadataBase(): URL {
