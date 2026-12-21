@@ -9,7 +9,6 @@ import {
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -35,6 +34,7 @@ import {
 import type { SchoolSummary } from '@/types/domain';
 
 type AuthMode = 'signin' | 'signup';
+type SignupRole = 'student' | 'teacher';
 
 const AUTH_FETCH_TIMEOUT_MS = 15_000;
 const AUTH_TIMEOUT_MESSAGE =
@@ -87,6 +87,8 @@ export default function LoginPage() {
   const { showToast } = useToast();
 
   const [authMode, setAuthMode] = useState<AuthMode>('signin');
+  const [signupRole, setSignupRole] = useState<SignupRole>('student');
+  const [forgotHelpOpen, setForgotHelpOpen] = useState(false);
 
   const [schoolCode, setSchoolCode] = useState('');
   const [verifiedSchool, setVerifiedSchool] = useState<SchoolSummary | null>(
@@ -106,9 +108,7 @@ export default function LoginPage() {
   const [cohortLabel, setCohortLabel] = useState('Cohort A');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [sharedLabMode, setSharedLabMode] = useState(true);
 
   const [formError, setFormError] = useState<string | null>(null);
@@ -121,11 +121,11 @@ export default function LoginPage() {
   function handleModeChange(nextMode: AuthMode) {
     if (nextMode === authMode) return;
     setAuthMode(nextMode);
+    setSignupRole('student');
+    setForgotHelpOpen(false);
     setFormError(null);
     setShowSignInShortcut(false);
-    setConfirmPassword('');
     setShowPassword(false);
-    setShowConfirmPassword(false);
   }
 
   function handleAuthTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
@@ -281,7 +281,6 @@ export default function LoginPage() {
           'success'
         );
         setShowPassword(false);
-        setShowConfirmPassword(false);
         router.push(resolvePostAuthRedirect(false));
         return;
       }
@@ -342,7 +341,6 @@ export default function LoginPage() {
         profile.role === 'teacher' || profile.role === 'coordinator';
       showToast(`Welcome back to ${activeSchool.name}`, 'success');
       setShowPassword(false);
-      setShowConfirmPassword(false);
       router.push(resolvePostAuthRedirect(isSchoolStaff));
       router.refresh();
     } catch {
@@ -384,11 +382,6 @@ export default function LoginPage() {
 
     if (password.length > 72) {
       setFormError('Password must be 72 characters or fewer.');
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setFormError('Passwords do not match. Please re-enter both fields.');
       return;
     }
 
@@ -439,7 +432,6 @@ export default function LoginPage() {
           'success'
         );
         setShowPassword(false);
-        setShowConfirmPassword(false);
         router.push(resolvePostAuthRedirect(false));
         return;
       }
@@ -464,7 +456,6 @@ export default function LoginPage() {
         'success'
       );
       setShowPassword(false);
-      setShowConfirmPassword(false);
       router.push(resolvePostAuthRedirect(false));
       router.refresh();
     } catch (error) {
@@ -540,147 +531,145 @@ export default function LoginPage() {
           <rect width="100%" height="100%" fill="url(#archGrid)" />
         </svg>
 
-        <div className="login-hero-content">
-          <div className="login-brand-showcase">
-            <BrandLogo
-              variant="lockup"
-              size={68}
-              surface="on-dark"
-              priority
-              className="login-brand-hero-pill"
-            />
-            <div className="login-gold-kicker">
-              <Sparkles size={13} aria-hidden="true" />
-              <span>PAKISTAN&apos;S SPEAKING-FIRST ENGLISH STUDIO</span>
+        <div className="login-hero-inner">
+          <div className="login-hero-content">
+            <div className="login-brand-showcase">
+              <div className="login-brand-hero-pill">
+                <BrandLogo
+                  variant="lockup"
+                  size={40}
+                  surface="light"
+                  priority
+                />
+              </div>
+              <div className="login-gold-kicker">
+                <Sparkles size={13} aria-hidden="true" />
+                <span>Pakistan&apos;s Speaking-First Studio</span>
+              </div>
             </div>
-          </div>
 
-          <h1>
-            Speak confident, natural English in every school lab session.
-          </h1>
-          <p className="login-hero-lead">
-            One joyful English studio designed for Pakistani school labs —
-            guiding learners seamlessly from <strong>Foundation</strong> to{' '}
-            <strong>Advanced</strong> open-access mastery and full{' '}
-            <strong>IELTS Band 7.5+</strong> exam readiness.
-          </p>
+            <h1>
+              Speak confident, natural English in every school lab session.
+            </h1>
+            <p className="login-hero-lead">
+              One joyful English studio designed for Pakistani school labs —
+              guiding learners from{' '}
+              <span className="login-lead-underline">
+                Foundation to Advanced
+              </span>{' '}
+              open-access mastery and full{' '}
+              <span className="login-lead-gold">IELTS Band 7.5+</span> exam
+              readiness.
+            </p>
 
-          <div className="login-feature-tile login-feature-tile-ielts">
-            <span
-              className="login-feature-icon login-feature-icon-gold"
-              aria-hidden="true"
-            >
-              <GraduationCap size={17} />
-            </span>
-            <div>
-              <span className="login-ielts-eyebrow mono">
-                BAND 6.0 → 7.5+ · OPEN DAY 1
+            {/* Tier 1: Flagship IELTS Studio Card (1 + 2 Bento) */}
+            <div className="login-feature-tile login-feature-tile-ielts">
+              <span
+                className="login-feature-icon login-feature-icon-gold"
+                aria-hidden="true"
+              >
+                <GraduationCap size={20} />
               </span>
-              <div className="login-feature-title">
-                IELTS Academic &amp; General Training Studio
-              </div>
-              <div className="login-feature-desc">
-                40 5-Stage exam lessons, AI Writing &amp; 3-Part Live Speaking
-                Examiner, Single-Play Listening &amp; Full 165m Mock Exams.
+              <div className="login-ielts-card-body">
+                <span className="login-ielts-eyebrow mono">
+                  Band 6.0 – 7.5+ · Open Day 1
+                </span>
+                <div className="login-feature-title">
+                  IELTS Academic &amp; General Training Studio
+                </div>
+                <div className="login-ielts-cap-grid">
+                  <span className="login-ielts-cap-chip">
+                    <span className="login-cap-dot" aria-hidden="true" />
+                    <span>40 5-Stage Exam Lessons</span>
+                  </span>
+                  <span className="login-ielts-cap-chip">
+                    <span className="login-cap-dot" aria-hidden="true" />
+                    <span>AI Writing &amp; 3-Part Examiner</span>
+                  </span>
+                  <span className="login-ielts-cap-chip">
+                    <span className="login-cap-dot" aria-hidden="true" />
+                    <span>Single-Play Lab Listening</span>
+                  </span>
+                  <span className="login-ielts-cap-chip">
+                    <span className="login-cap-dot" aria-hidden="true" />
+                    <span>Full 165m Mock Exams</span>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="login-visual-stage">
-            <div className="login-visual-pair">
-              <div className="login-visual-medallion">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/illustrations/coach-mascot.webp"
-                  alt="3D AI English Coach mascot"
-                  width={88}
-                  height={88}
-                  loading="eager"
-                />
-              </div>
-              <div className="login-visual-duo-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/illustrations/partner-duo.webp"
-                  alt="Two classmates practicing English side by side"
-                  width={124}
-                  height={88}
-                  loading="eager"
-                />
-              </div>
-            </div>
-            <div className="login-visual-copy">
+            {/* Tier 2: Consolidated 2-Column Speaking Modes */}
+            <div className="login-visual-stage">
               <span className="login-visual-eyebrow">
                 Two Ways to Speak Every Period
               </span>
-              <strong>
-                1-on-1 AI Voice Coach &amp; 2-Up Classmate Partner Co-Op
-              </strong>
-              <span>
-                Practice solo with calm Orpheus voice modeling or share 1 lab PC
-                with a classmate across 4 guided speaking rounds.
-              </span>
+              <span className="login-visual-divider-line" aria-hidden="true" />
+            </div>
+
+            <div className="login-feature-grid">
+              <div className="login-mode-card">
+                <div className="login-mode-card-top">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/coach-mascot.webp"
+                    alt="3D AI English Coach mascot"
+                    width={48}
+                    height={48}
+                    loading="eager"
+                    className="login-mode-avatar-round"
+                  />
+                  <div className="login-mode-card-meta">
+                    <span className="login-mode-tag-mint">
+                      <Mic size={12} aria-hidden="true" />
+                      <span>Solo Lab Practice</span>
+                    </span>
+                    <div className="login-mode-card-title">
+                      1-on-1 AI Voice Coach
+                    </div>
+                  </div>
+                </div>
+                <p className="login-mode-card-desc">
+                  0.85× Calm Orpheus voice modeling, live mic checks &amp;
+                  instant word-stress and sentence feedback.
+                </p>
+              </div>
+
+              <div className="login-mode-card">
+                <div className="login-mode-card-top">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/partner-duo.webp"
+                    alt="Two classmates practicing English side by side"
+                    width={56}
+                    height={48}
+                    loading="eager"
+                    className="login-mode-avatar-rect"
+                  />
+                  <div className="login-mode-card-meta">
+                    <span className="login-mode-tag-gold">
+                      <Users size={13} aria-hidden="true" />
+                      <span>2 Students · 1 PC</span>
+                    </span>
+                    <div className="login-mode-card-title">
+                      2-Up Classmate Co-Op
+                    </div>
+                  </div>
+                </div>
+                <p className="login-mode-card-desc">
+                  Share 1 school lab computer with a classmate across 4
+                  structured, turn-by-turn speaking rounds.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="login-feature-grid">
-            <div className="login-feature-tile">
-              <span className="login-feature-icon" aria-hidden="true">
-                <Mic size={16} />
-              </span>
-              <div>
-                <div className="login-feature-title">
-                  Word Stress &amp; Whole-Sentence Voice Coach
-                </div>
-                <div className="login-feature-desc">
-                  0.85x Calm Orpheus voice, live mic checks &amp; instant
-                  word-by-word feedback.
-                </div>
-              </div>
-            </div>
-
-            <div className="login-feature-tile">
-              <span className="login-feature-icon" aria-hidden="true">
-                <Users size={16} />
-              </span>
-              <div>
-                <div className="login-feature-title">
-                  2-Up Classmate Partner Lab
-                </div>
-                <div className="login-feature-desc">
-                  2 students · 1 computer across 4 structured speaking rounds.
-                </div>
-              </div>
-            </div>
-
-            <div className="login-feature-tile">
-              <span className="login-feature-icon" aria-hidden="true">
-                <BookOpen size={16} />
-              </span>
-              <div>
-                <div className="login-feature-title">
-                  24 Open Units + Nastaliq Urdu Support
-                </div>
-                <div className="login-feature-desc">
-                  Foundation → Advanced quests &amp; 48 Listening Quests open
-                  Day 1.
-                </div>
-              </div>
-            </div>
+          <div className="login-hero-footer">
+            <span>Built for Pakistani School Computer Labs</span>
+            <span className="login-hero-ready-indicator">
+              <span className="login-hero-ready-dot" aria-hidden="true" />
+              <span>Headset &amp; Shared-PC Ready</span>
+            </span>
           </div>
-        </div>
-
-        <div className="login-hero-footer">
-          <span className="login-hero-chip login-hero-chip-gold">
-            IELTS Band 7.5+ Studio Included
-          </span>
-          <span className="login-hero-chip">
-            50%+ Active Speaking Standard
-          </span>
-          <span className="login-hero-chip">
-            Foundation → Advanced Open Access
-          </span>
-          <span className="login-hero-chip">School Computer Lab Ready</span>
         </div>
       </section>
 
@@ -689,11 +678,20 @@ export default function LoginPage() {
         tabIndex={-1}
         className="login-form-side"
       >
+        <div className="login-mobile-brand-strip">
+          <div className="login-mobile-logo-pill">
+            <BrandLogo variant="lockup" size={34} surface="light" />
+          </div>
+          <span className="login-mobile-studio-pill">Speaking Studio</span>
+        </div>
+
         <div className="login-card">
-          <div className="login-card-brand-header">
-            <BrandLogo variant="lockup" size={56} surface="light" priority />
+          <div className="login-card-accent-bar" aria-hidden="true" />
+
+          <div className="login-card-portal-header">
             <span className="login-card-brand-pill">
-              BY MUALIM · STUDENT &amp; TEACHER PORTAL
+              <span className="login-portal-dot" aria-hidden="true" />
+              <span>Student &amp; Teacher Portal</span>
             </span>
           </div>
 
@@ -731,375 +729,377 @@ export default function LoginPage() {
           <div className="login-card-heading">
             <h2>
               {authMode === 'signin'
-                ? 'Sign in to SpeakUp by Mualim'
-                : 'Create your SpeakUp account'}
+                ? 'Sign in to SpeakUp'
+                : 'Create your studio account'}
             </h2>
             <p>
               {authMode === 'signin'
-                ? 'Enter your school code and Roll ID or email to begin'
-                : 'Verify your school code to join your SpeakUp English lab'}
+                ? 'Enter your school code and Roll ID or email to start your session.'
+                : 'Join your school English lab with your verified school code.'}
             </p>
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            autoComplete={sharedLabMode ? 'off' : 'on'}
-            noValidate
-          >
-            <div className="form-group">
-              <label className="form-label" htmlFor="schoolCodeInput">
-                School Code
-              </label>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <input
-                  id="schoolCodeInput"
-                  className="form-input mono"
-                  type="text"
-                  placeholder="e.g. LHR-094"
-                  value={schoolCode}
-                  onChange={(event) => {
-                    setSchoolCode(event.target.value.toUpperCase());
-                    if (verifiedSchool) setVerifiedSchool(null);
-                    if (schoolError) setSchoolError(null);
-                    if (lastFailedSchoolCode) setLastFailedSchoolCode(null);
-                  }}
-                  onBlur={() => {
-                    if (
-                      !shouldSkipBlurSchoolVerify({
-                        rawCode: schoolCode,
-                        verifiedCode: verifiedSchool?.code ?? null,
-                        lastFailedCode: lastFailedSchoolCode,
-                        isVerifying: verifyingSchool,
-                      })
-                    ) {
-                      void verifySchoolCode(schoolCode);
-                    }
-                  }}
-                  autoComplete={sharedLabMode ? 'off' : 'organization'}
-                  aria-invalid={Boolean(schoolError)}
-                  aria-describedby={
-                    schoolError
-                      ? 'schoolCodeError'
-                      : verifiedSchool
-                        ? 'verifiedSchoolStatus'
-                        : undefined
-                  }
-                  required
-                />
+          {authMode === 'signup' ? (
+            <div className="login-role-picker">
+              <span className="login-role-picker-label">I am joining as</span>
+              <div
+                className="login-role-toggle-grid"
+                role="group"
+                aria-label="Select account role"
+              >
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
-                  disabled={verifyingSchool || !schoolCode.trim()}
-                  onClick={() => void verifySchoolCode(schoolCode)}
+                  className={`login-role-toggle-btn${
+                    signupRole === 'student' ? ' is-active' : ''
+                  }`}
+                  aria-pressed={signupRole === 'student'}
+                  onClick={() => {
+                    setSignupRole('student');
+                    setFormError(null);
+                  }}
                 >
-                  {verifyingSchool ? (
-                    <Loader2 size={14} className="animate-spin" />
-                  ) : (
-                    'Verify'
-                  )}
+                  <GraduationCap size={15} aria-hidden="true" />
+                  <span>Student</span>
                 </button>
-              </div>
-
-              {verifiedSchool ? (
-                <div
-                  id="verifiedSchoolStatus"
-                  aria-live="polite"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontSize: '12px',
-                    color: 'var(--teal-700)',
-                    marginTop: '6px',
-                    fontWeight: 600,
-                  }}
-                >
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  <span>Verified: {verifiedSchool.name}</span>
-                </div>
-              ) : null}
-
-              {schoolError ? (
-                <div
-                  id="schoolCodeError"
-                  role="alert"
-                  style={{
-                    background: 'var(--crimson-50)',
-                    border: '1px solid var(--crimson-200)',
-                    color: 'var(--crimson-700)',
-                    borderRadius: '8px',
-                    padding: '8px 10px',
-                    fontSize: '12px',
-                    marginTop: '8px',
-                    fontWeight: 500,
-                  }}
-                >
-                  {schoolError}
-                </div>
-              ) : null}
-            </div>
-
-            {authMode === 'signup' ? (
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)',
-                  gap: '10px',
-                }}
-              >
-                <div className="form-group">
-                  <label className="form-label" htmlFor="fullNameInput">
-                    Full Name
-                  </label>
-                  <input
-                    id="fullNameInput"
-                    className="form-input"
-                    type="text"
-                    placeholder="e.g. Amina Tariq"
-                    value={fullName}
-                    onChange={(event) => setFullName(event.target.value)}
-                    autoComplete={sharedLabMode ? 'off' : 'name'}
-                    maxLength={80}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label" htmlFor="cohortLabelInput">
-                    Cohort / Section
-                  </label>
-                  <input
-                    id="cohortLabelInput"
-                    className="form-input"
-                    type="text"
-                    placeholder="Cohort A"
-                    value={cohortLabel}
-                    onChange={(event) => setCohortLabel(event.target.value)}
-                    autoComplete="off"
-                    maxLength={32}
-                  />
-                </div>
-              </div>
-            ) : null}
-
-            <div className="form-group">
-              <label className="form-label" htmlFor="studentIdInput">
-                Student ID or School Email
-              </label>
-              <input
-                id="studentIdInput"
-                className="form-input"
-                type="text"
-                inputMode="email"
-                autoCapitalize="none"
-                spellCheck={false}
-                placeholder="2026-042 or student@school.edu.pk"
-                value={identifier}
-                onChange={(event) => setIdentifier(event.target.value)}
-                autoComplete={sharedLabMode ? 'off' : 'username'}
-                aria-describedby="studentIdHint"
-                maxLength={120}
-                required
-              />
-              <div
-                id="studentIdHint"
-                style={{
-                  fontSize: '12px',
-                  color: 'var(--ink-500)',
-                  marginTop: '5px',
-                }}
-              >
-                Use your school email or Roll ID like 2026-042
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label className="form-label" htmlFor="passwordInput">
-                Password
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  id="passwordInput"
-                  className="form-input"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder={
-                    authMode === 'signin'
-                      ? 'Enter your password'
-                      : 'At least 8 characters'
-                  }
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  autoComplete={
-                    sharedLabMode
-                      ? 'off'
-                      : authMode === 'signin'
-                        ? 'current-password'
-                        : 'new-password'
-                  }
-                  minLength={authMode === 'signup' ? 8 : undefined}
-                  maxLength={72}
-                  style={{ paddingRight: '46px' }}
-                  required
-                />
                 <button
                   type="button"
-                  className="btn btn-ghost btn-sm"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  aria-pressed={showPassword}
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  style={{
-                    position: 'absolute',
-                    right: '4px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    padding: '6px',
-                    minWidth: '36px',
-                    minHeight: '36px',
+                  className={`login-role-toggle-btn${
+                    signupRole === 'teacher' ? ' is-active' : ''
+                  }`}
+                  aria-pressed={signupRole === 'teacher'}
+                  onClick={() => {
+                    setSignupRole('teacher');
+                    setFormError(null);
                   }}
                 >
-                  {showPassword ? (
-                    <EyeOff size={16} aria-hidden="true" />
-                  ) : (
-                    <Eye size={16} aria-hidden="true" />
-                  )}
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  <span>Lab Teacher</span>
                 </button>
               </div>
-              {authMode === 'signin' ? (
-                <div
-                  style={{
-                    fontSize: '12px',
-                    color: 'var(--ink-500)',
-                    marginTop: '5px',
-                  }}
-                >
-                  Forgot your password? Ask your school lab teacher for help.
-                </div>
-              ) : null}
             </div>
+          ) : null}
 
-            {authMode === 'signup' ? (
+          {authMode === 'signup' && signupRole === 'teacher' ? (
+            <div className="login-teacher-provision-card" role="note">
+              <div className="login-teacher-provision-title">
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>School-Provisioned Teacher Access</span>
+              </div>
+              <p className="login-teacher-provision-copy">
+                Lab Teacher &amp; Coordinator accounts are provisioned by your
+                school administrator to protect student analytics. Already
+                provisioned? Sign in directly with your school code and teacher
+                email.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm login-teacher-switch-btn"
+                onClick={() => handleModeChange('signin')}
+              >
+                <span>Switch to Teacher Sign In →</span>
+              </button>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              autoComplete={sharedLabMode ? 'off' : 'on'}
+              noValidate
+            >
               <div className="form-group">
-                <label className="form-label" htmlFor="confirmPasswordInput">
-                  Confirm Password
-                </label>
-                <div style={{ position: 'relative' }}>
+                <div className="login-field-label-row">
+                  <label className="form-label" htmlFor="schoolCodeInput">
+                    School Code
+                  </label>
+                  {verifiedSchool ? (
+                    <span
+                      id="verifiedSchoolStatus"
+                      className="login-verified-school-pill"
+                      aria-live="polite"
+                    >
+                      <CheckCircle2 size={12} aria-hidden="true" />
+                      <span>
+                        {verifiedSchool.code} · {verifiedSchool.name}
+                      </span>
+                    </span>
+                  ) : null}
+                </div>
+                <div className="login-input-with-action">
                   <input
-                    id="confirmPasswordInput"
-                    className="form-input"
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    placeholder="Re-enter your password"
-                    value={confirmPassword}
-                    onChange={(event) => setConfirmPassword(event.target.value)}
-                    autoComplete={sharedLabMode ? 'off' : 'new-password'}
-                    minLength={8}
-                    maxLength={72}
-                    style={{ paddingRight: '46px' }}
+                    id="schoolCodeInput"
+                    className="form-input mono login-input-has-verify"
+                    type="text"
+                    placeholder="e.g. LHR-094"
+                    value={schoolCode}
+                    onChange={(event) => {
+                      setSchoolCode(event.target.value.toUpperCase());
+                      if (verifiedSchool) setVerifiedSchool(null);
+                      if (schoolError) setSchoolError(null);
+                      if (lastFailedSchoolCode) setLastFailedSchoolCode(null);
+                    }}
+                    onBlur={() => {
+                      if (
+                        !shouldSkipBlurSchoolVerify({
+                          rawCode: schoolCode,
+                          verifiedCode: verifiedSchool?.code ?? null,
+                          lastFailedCode: lastFailedSchoolCode,
+                          isVerifying: verifyingSchool,
+                        })
+                      ) {
+                        void verifySchoolCode(schoolCode);
+                      }
+                    }}
+                    autoComplete={sharedLabMode ? 'off' : 'organization'}
+                    aria-invalid={Boolean(schoolError)}
+                    aria-describedby={
+                      schoolError
+                        ? 'schoolCodeError'
+                        : verifiedSchool
+                          ? 'verifiedSchoolStatus'
+                          : undefined
+                    }
                     required
                   />
                   <button
                     type="button"
-                    className="btn btn-ghost btn-sm"
-                    aria-label={
-                      showConfirmPassword
-                        ? 'Hide confirm password'
-                        : 'Show confirm password'
-                    }
-                    aria-pressed={showConfirmPassword}
-                    onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    style={{
-                      position: 'absolute',
-                      right: '4px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      padding: '6px',
-                      minWidth: '36px',
-                      minHeight: '36px',
-                    }}
+                    className={`login-inline-verify-btn${
+                      verifiedSchool &&
+                      verifiedSchool.code === schoolCode.trim().toUpperCase()
+                        ? ' is-verified'
+                        : ''
+                    }`}
+                    disabled={verifyingSchool || !schoolCode.trim()}
+                    onClick={() => void verifySchoolCode(schoolCode)}
                   >
-                    {showConfirmPassword ? (
+                    {verifyingSchool ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : verifiedSchool &&
+                      verifiedSchool.code ===
+                        schoolCode.trim().toUpperCase() ? (
+                      'Verified ✓'
+                    ) : (
+                      'Verify'
+                    )}
+                  </button>
+                </div>
+
+                {schoolError ? (
+                  <div
+                    id="schoolCodeError"
+                    role="alert"
+                    className="login-field-error-box"
+                  >
+                    {schoolError}
+                  </div>
+                ) : null}
+              </div>
+
+              {authMode === 'signup' ? (
+                <div className="login-signup-name-grid">
+                  <div className="form-group">
+                    <div className="login-field-label-row">
+                      <label className="form-label" htmlFor="fullNameInput">
+                        Full Name
+                      </label>
+                      <span className="login-field-micro-hint">
+                        Appears on reports
+                      </span>
+                    </div>
+                    <input
+                      id="fullNameInput"
+                      className="form-input"
+                      type="text"
+                      placeholder="e.g. Amina Tariq"
+                      value={fullName}
+                      onChange={(event) => setFullName(event.target.value)}
+                      autoComplete={sharedLabMode ? 'off' : 'name'}
+                      maxLength={80}
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="cohortLabelInput">
+                      Cohort / Section
+                    </label>
+                    <input
+                      id="cohortLabelInput"
+                      className="form-input"
+                      type="text"
+                      placeholder="Cohort A"
+                      value={cohortLabel}
+                      onChange={(event) => setCohortLabel(event.target.value)}
+                      autoComplete="off"
+                      maxLength={32}
+                    />
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="form-group">
+                <div className="login-field-label-row">
+                  <label className="form-label" htmlFor="studentIdInput">
+                    {authMode === 'signup'
+                      ? 'Roll ID or School Email'
+                      : 'Student ID or School Email'}
+                  </label>
+                  <span id="studentIdHint" className="login-field-micro-hint">
+                    Roll ID e.g. <strong>2026-042</strong>
+                  </span>
+                </div>
+                <input
+                  id="studentIdInput"
+                  className="form-input"
+                  type="text"
+                  inputMode="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="2026-042 or student@school.edu.pk"
+                  value={identifier}
+                  onChange={(event) => setIdentifier(event.target.value)}
+                  autoComplete={sharedLabMode ? 'off' : 'username'}
+                  aria-describedby="studentIdHint"
+                  maxLength={120}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <div className="login-field-label-row">
+                  <label className="form-label" htmlFor="passwordInput">
+                    {authMode === 'signup' ? 'Create Password' : 'Password'}
+                  </label>
+                  {authMode === 'signin' ? (
+                    <button
+                      type="button"
+                      className="login-forgot-btn"
+                      aria-expanded={forgotHelpOpen}
+                      onClick={() => setForgotHelpOpen((prev) => !prev)}
+                    >
+                      Forgot password?
+                    </button>
+                  ) : null}
+                </div>
+                <div className="login-input-with-action">
+                  <input
+                    id="passwordInput"
+                    className="form-input login-input-has-eye"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder={
+                      authMode === 'signin'
+                        ? 'Enter your password'
+                        : 'At least 8 characters'
+                    }
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    autoComplete={
+                      sharedLabMode
+                        ? 'off'
+                        : authMode === 'signin'
+                          ? 'current-password'
+                          : 'new-password'
+                    }
+                    minLength={authMode === 'signup' ? 8 : undefined}
+                    maxLength={72}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="login-password-eye-btn"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((prev) => !prev)}
+                  >
+                    {showPassword ? (
                       <EyeOff size={16} aria-hidden="true" />
                     ) : (
                       <Eye size={16} aria-hidden="true" />
                     )}
                   </button>
                 </div>
-              </div>
-            ) : null}
-
-            <label className="checkbox-card login-lab-guard-card">
-              <input
-                id="sharedLabToggle"
-                type="checkbox"
-                checked={sharedLabMode}
-                onChange={(event) => setSharedLabMode(event.target.checked)}
-              />
-              <div>
-                <div className="login-lab-guard-title">
-                  <ShieldCheck size={15} aria-hidden="true" />
-                  <span>Shared Computer Lab Mode</span>
-                </div>
-                <div style={{ fontSize: '12px', color: 'var(--ink-700)' }}>
-                  Automatically signs you out after 10 minutes of inactivity to
-                  protect your account on shared school computers.
-                </div>
-              </div>
-            </label>
-
-            {formError ? (
-              <div
-                id="loginFormError"
-                role="alert"
-                style={{
-                  background: 'var(--crimson-50)',
-                  border: '1px solid var(--crimson-200)',
-                  color: 'var(--crimson-700)',
-                  borderRadius: '10px',
-                  padding: '10px 12px',
-                  fontSize: '13px',
-                  marginBottom: '12px',
-                }}
-              >
-                <div>{formError}</div>
-                {showSignInShortcut && authMode === 'signup' ? (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{ marginTop: '8px' }}
-                    onClick={() => handleModeChange('signin')}
-                  >
-                    Switch to Sign In
-                  </button>
+                {authMode === 'signin' && forgotHelpOpen ? (
+                  <div className="login-forgot-help-box" role="status">
+                    Ask your school lab teacher to issue a password reset from
+                    the Teacher Portal.
+                  </div>
                 ) : null}
               </div>
-            ) : null}
 
-            <button
-              type="submit"
-              className="btn btn-primary btn-lg login-submit-cta"
-              disabled={submitting}
-            >
-              {submitting ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" />
-                  <span>
-                    {authMode === 'signin'
-                      ? 'Signing In…'
-                      : 'Creating Account…'}
-                  </span>
-                </>
-              ) : authMode === 'signin' ? (
-                <>
-                  <span>Sign In to Lab</span>
-                  <ArrowRight size={17} aria-hidden="true" />
-                </>
-              ) : (
-                <>
-                  <UserPlus size={17} aria-hidden="true" />
-                  <span>Create Student Account</span>
-                </>
-              )}
-            </button>
-          </form>
+              <label
+                className="checkbox-card login-lab-guard-card"
+                data-active={sharedLabMode ? 'true' : 'false'}
+              >
+                <input
+                  id="sharedLabToggle"
+                  type="checkbox"
+                  checked={sharedLabMode}
+                  onChange={(event) => setSharedLabMode(event.target.checked)}
+                />
+                <div className="login-lab-guard-body">
+                  <div className="login-lab-guard-top">
+                    <span className="login-lab-guard-title">
+                      <ShieldCheck size={14} aria-hidden="true" />
+                      <span>Shared Computer Lab Mode</span>
+                    </span>
+                    <span className="login-lab-guard-status">
+                      {sharedLabMode ? '10m idle lock' : 'Personal device'}
+                    </span>
+                  </div>
+                  <div className="login-lab-guard-desc">
+                    {sharedLabMode
+                      ? 'Auto-signs you out after 10 minutes of inactivity on shared school PCs.'
+                      : 'Extended session active — recommended only on your personal home computer.'}
+                  </div>
+                </div>
+              </label>
+
+              {formError ? (
+                <div
+                  id="loginFormError"
+                  role="alert"
+                  className="login-form-error-box"
+                >
+                  <div>{formError}</div>
+                  {showSignInShortcut && authMode === 'signup' ? (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ marginTop: '8px' }}
+                      onClick={() => handleModeChange('signin')}
+                    >
+                      Switch to Sign In
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <button
+                type="submit"
+                className="btn btn-primary btn-lg login-submit-cta"
+                disabled={submitting}
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    <span>
+                      {authMode === 'signin'
+                        ? 'Signing In…'
+                        : 'Creating Account…'}
+                    </span>
+                  </>
+                ) : authMode === 'signin' ? (
+                  <>
+                    <span>Sign In to Studio</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <UserPlus size={16} aria-hidden="true" />
+                    <span>Create Student Account</span>
+                  </>
+                )}
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </div>

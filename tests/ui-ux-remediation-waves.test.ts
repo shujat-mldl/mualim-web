@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
+import { assignVoicesForListeningScript } from '../src/lib/ielts/listening-evaluator.ts';
+import {
+  inferSpeakerGender,
+  isFemaleOrpheusVoice,
+} from '../src/lib/speech/normalize-tts.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -504,5 +509,63 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
       globalsCss,
       /@media print\s*\{[\s\S]*?\.roadmap-node\.is-stage-collapsed-extra,\s*\.structured-unit-card\.is-stage-collapsed-extra\s*\{\s*display:\s*flex !important;/
     );
+  });
+
+  it('Wave 9 Portal Login Redesign, Slim Elongated Onboarding Guide & Distinct Male/Female Character Voices: verifies /login 1+2 bento + mobile-first card, 464px 30px-button tour dock, and multi-character Orpheus + browser voice separation', () => {
+    const loginPage = readRepoFile('src/app/(auth)/login/page.tsx');
+    const tourOverlay = readRepoFile(
+      'src/components/features/onboarding/ContextualTourOverlay.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+    const ttsClient = readRepoFile('src/lib/speech/tts.ts');
+
+    // (A) /login Portal Redesign contracts
+    assert.match(loginPage, /login-mobile-brand-strip/);
+    assert.match(loginPage, /login-ielts-cap-grid/);
+    assert.match(loginPage, /login-inline-verify-btn/);
+    assert.match(loginPage, /login-forgot-help-box/);
+    assert.match(loginPage, /signupRole/);
+    assert.doesNotMatch(loginPage, /confirmPasswordInput/);
+    assert.doesNotMatch(loginPage, /openUxDrawerBtn|UX Notes/);
+    assert.doesNotMatch(loginPage, /#1D4ED8|#2563EB|--cobalt-|\bcobalt\b/i);
+
+    // (B) Slim elongated onboarding guide + autofill-blue suppression
+    assert.match(globalsCss, /:-webkit-autofill/);
+    assert.match(
+      globalsCss,
+      /\.contextual-tour-dock\s*\{[\s\S]*?464px/
+    );
+    assert.match(
+      globalsCss,
+      /\.contextual-tour-primary-btn\s*\{[\s\S]*?min-height:\s*30px;/
+    );
+    assert.doesNotMatch(tourOverlay, /contextual-tour-drag-hint/);
+    assert.match(tourOverlay, /contextual-tour-grip-icon/);
+    assert.doesNotMatch(tourOverlay, /#1D4ED8|#2563EB|--cobalt-|\bcobalt\b/i);
+
+    // (C) Distinct male/female character AI voices
+    assert.equal(inferSpeakerGender('Campus Coordinator Hannah'), 'female');
+    assert.equal(inferSpeakerGender('Curator Elena'), 'female');
+    assert.equal(inferSpeakerGender('Prof. Alistair Nair'), 'male');
+    assert.equal(inferSpeakerGender('Dr. Karim'), 'male');
+
+    const listeningVoices = assignVoicesForListeningScript([
+      { speaker: 'Curator Elena', line: 'Welcome to the archive gallery.' },
+      { speaker: 'Prof. Alistair Nair', line: 'Thank you for hosting our seminar.' },
+    ]);
+    assert.equal(listeningVoices.length, 2);
+    assert.equal(
+      isFemaleOrpheusVoice(listeningVoices[0]!),
+      true,
+      `Expected female Orpheus voice for Curator Elena, got ${listeningVoices[0]}`
+    );
+    assert.equal(
+      isFemaleOrpheusVoice(listeningVoices[1]!),
+      false,
+      `Expected male Orpheus voice for Prof. Alistair Nair, got ${listeningVoices[1]}`
+    );
+
+    assert.match(ttsClient, /export function selectBrowserSynthesisVoice/);
+    assert.match(ttsClient, /utterance\.voice\s*=/);
   });
 });

@@ -11,6 +11,10 @@ const FEMALE_ORPHEUS_VOICES: readonly TtsVoice[] = [
 ];
 const MALE_ORPHEUS_VOICES: readonly TtsVoice[] = ['daniel', 'austin', 'troy'];
 
+export function isFemaleOrpheusVoice(voice: TtsVoice): boolean {
+  return voice === 'diana' || voice === 'hannah' || voice === 'autumn';
+}
+
 const FEMALE_HONORIFICS = new Set([
   'miss',
   'mrs',
@@ -77,6 +81,16 @@ const FEMALE_GIVEN_NAMES = new Set([
   'laiba',
   'hafsa',
   'eman',
+  'hannah',
+  'elena',
+  'eleanor',
+  'mei',
+  'claire',
+  'sophie',
+  'lucy',
+  'emma',
+  'chloe',
+  'maya',
 ]);
 
 const MALE_GIVEN_NAMES = new Set([
@@ -129,6 +143,16 @@ const MALE_GIVEN_NAMES = new Set([
   'shahid',
   'asif',
   'amir',
+  'ben',
+  'david',
+  'karim',
+  'liam',
+  'owen',
+  'alistair',
+  'mercer',
+  'arthur',
+  'james',
+  'oliver',
 ]);
 
 /**

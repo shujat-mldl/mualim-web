@@ -1,4 +1,5 @@
 import type { TtsVoice } from '../groq/schemas.ts';
+import { inferSpeakerGender } from '../speech/normalize-tts.ts';
 import type {
   IeltsListeningQuestion,
   IeltsListeningScriptTurn,
@@ -497,33 +498,78 @@ export function assignVoicesForListeningScript(
   let femaleIdx = 0;
   let maleIdx = 0;
   let unhintedSpeakerCount = 0;
+  let lastAssignedVoice: TtsVoice | null = null;
+  let lastSpeakerKey: string | null = null;
+
+  const pickFromPool = (pool: readonly TtsVoice[], cursor: number): { voice: TtsVoice; nextCursor: number } => {
+    let idx = cursor;
+    let candidate = pool[idx % pool.length]!;
+    idx += 1;
+    if (pool.length > 1 && candidate === lastAssignedVoice) {
+      candidate = pool[idx % pool.length]!;
+      idx += 1;
+    }
+    return { voice: candidate, nextCursor: idx };
+  };
 
   return turns.map((turn) => {
     const speakerKey = turn.speaker.trim().toLowerCase() || 'speaker';
     const cached = voiceBySpeaker.get(speakerKey);
     if (cached) {
+      lastAssignedVoice = cached;
+      lastSpeakerKey = speakerKey;
       return cached;
     }
 
     let assigned: TtsVoice;
     if (turn.voiceHint === 'female') {
-      assigned = FEMALE_VOICE_POOL[femaleIdx % FEMALE_VOICE_POOL.length]!;
-      femaleIdx += 1;
+      const pick = pickFromPool(FEMALE_VOICE_POOL, femaleIdx);
+      assigned = pick.voice;
+      femaleIdx = pick.nextCursor;
     } else if (turn.voiceHint === 'male') {
-      assigned = MALE_VOICE_POOL[maleIdx % MALE_VOICE_POOL.length]!;
-      maleIdx += 1;
+      const pick = pickFromPool(MALE_VOICE_POOL, maleIdx);
+      assigned = pick.voice;
+      maleIdx = pick.nextCursor;
     } else {
-      if (unhintedSpeakerCount % 2 === 0) {
-        assigned = FEMALE_VOICE_POOL[femaleIdx % FEMALE_VOICE_POOL.length]!;
-        femaleIdx += 1;
+      const inferred = inferSpeakerGender(turn.speaker);
+      if (inferred === 'female') {
+        const pick = pickFromPool(FEMALE_VOICE_POOL, femaleIdx);
+        assigned = pick.voice;
+        femaleIdx = pick.nextCursor;
+      } else if (inferred === 'male') {
+        const pick = pickFromPool(MALE_VOICE_POOL, maleIdx);
+        assigned = pick.voice;
+        maleIdx = pick.nextCursor;
+      } else if (unhintedSpeakerCount % 2 === 0) {
+        const pick = pickFromPool(FEMALE_VOICE_POOL, femaleIdx);
+        assigned = pick.voice;
+        femaleIdx = pick.nextCursor;
+        unhintedSpeakerCount += 1;
       } else {
-        assigned = MALE_VOICE_POOL[maleIdx % MALE_VOICE_POOL.length]!;
-        maleIdx += 1;
+        const pick = pickFromPool(MALE_VOICE_POOL, maleIdx);
+        assigned = pick.voice;
+        maleIdx = pick.nextCursor;
+        unhintedSpeakerCount += 1;
       }
-      unhintedSpeakerCount += 1;
+    }
+
+    if (
+      lastSpeakerKey !== null &&
+      lastSpeakerKey !== speakerKey &&
+      assigned === lastAssignedVoice
+    ) {
+      const altPool = FEMALE_VOICE_POOL.includes(assigned)
+        ? FEMALE_VOICE_POOL
+        : MALE_VOICE_POOL;
+      const alt = altPool.find((v) => v !== lastAssignedVoice);
+      if (alt) {
+        assigned = alt;
+      }
     }
 
     voiceBySpeaker.set(speakerKey, assigned);
+    lastAssignedVoice = assigned;
+    lastSpeakerKey = speakerKey;
     return assigned;
   });
 }

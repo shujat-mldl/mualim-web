@@ -7,6 +7,7 @@ import {
 import type { TtsVoice } from '../groq/schemas.ts';
 import {
   DEFAULT_COACH_VOICE,
+  isFemaleOrpheusVoice,
   normalizeTextForNaturalSpeech,
   resolveDialogueVoicesForTurns,
 } from './normalize-tts.ts';
@@ -75,6 +76,123 @@ let activeAudio: HTMLAudioElement | null = null;
 let activeFetchController: AbortController | null = null;
 let activePlaybackToken = 0;
 let signOutListenerAttached = false;
+let voicesListenerAttached = false;
+
+const FEMALE_BROWSER_VOICE_RE =
+  /\b(female|woman|girl|samantha|victoria|karen|moira|tessa|fiona|veena|serena|kate|olivia|ava|allison|susan|zira|hazel|heera|aria|jenny|sonia|libby|maisie|natasha|clara|emily|sarah|hannah|diana|autumn)\b/i;
+const MALE_BROWSER_VOICE_RE =
+  /\b(male|man|boy|daniel|alex|tom|fred|ralph|albert|bruce|junior|oliver|arthur|rishi|malcolm|jamie|david|mark|george|richard|james|ryan|guy|christopher|eric|steffan|liam|connor|prabhat|troy|austin)\b/i;
+
+const FEMALE_PERSONA_ORDER: readonly TtsVoice[] = ['diana', 'hannah', 'autumn'];
+const MALE_PERSONA_ORDER: readonly TtsVoice[] = ['troy', 'daniel', 'austin'];
+
+const FALLBACK_PITCH_BY_VOICE: Record<TtsVoice, number> = {
+  diana: 1.08,
+  hannah: 1.12,
+  autumn: 1.04,
+  troy: 0.94,
+  daniel: 0.9,
+  austin: 0.97,
+};
+
+function scoreBrowserVoicePreference(v: SpeechSynthesisVoice): number {
+  const lang = (v.lang || '').toLowerCase();
+  const name = (v.name || '').toLowerCase();
+  let score = 0;
+  if (lang.startsWith('en-gb')) score += 50;
+  else if (lang.startsWith('en-pk') || lang.startsWith('en-in')) score += 45;
+  else if (lang.startsWith('en-au')) score += 40;
+  else if (lang.startsWith('en-us')) score += 35;
+  else if (lang.startsWith('en')) score += 25;
+  if (/natural|neural|online|google|microsoft/.test(name)) score += 15;
+  return score;
+}
+
+function ensureVoicesPrimed(): void {
+  if (
+    voicesListenerAttached ||
+    typeof window === 'undefined' ||
+    !('speechSynthesis' in window)
+  ) {
+    return;
+  }
+  voicesListenerAttached = true;
+  try {
+    window.speechSynthesis.getVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', () => {
+        try {
+          window.speechSynthesis.getVoices();
+        } catch {
+          // Ignore browser synthesis errors.
+        }
+      });
+    }
+  } catch {
+    // Ignore browser synthesis priming errors.
+  }
+}
+
+ensureVoicesPrimed();
+
+export function selectBrowserSynthesisVoice(targetVoice: TtsVoice): {
+  voice: SpeechSynthesisVoice | null;
+  pitch: number;
+} {
+  const fallbackPitch = FALLBACK_PITCH_BY_VOICE[targetVoice] ?? 1.0;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return { voice: null, pitch: fallbackPitch };
+  }
+
+  let allVoices: SpeechSynthesisVoice[] = [];
+  try {
+    allVoices = window.speechSynthesis.getVoices() ?? [];
+  } catch {
+    return { voice: null, pitch: fallbackPitch };
+  }
+
+  if (allVoices.length === 0) {
+    return { voice: null, pitch: fallbackPitch };
+  }
+
+  const englishVoices = allVoices.filter((v) => /^en(-|_|$)/i.test(v.lang));
+  const pool = (englishVoices.length > 0 ? englishVoices : allVoices)
+    .slice()
+    .sort(
+      (a, b) => scoreBrowserVoicePreference(b) - scoreBrowserVoicePreference(a)
+    );
+
+  const wantFemale = isFemaleOrpheusVoice(targetVoice);
+  const femalePool = pool.filter(
+    (v) =>
+      FEMALE_BROWSER_VOICE_RE.test(v.name) && !MALE_BROWSER_VOICE_RE.test(v.name)
+  );
+  const malePool = pool.filter(
+    (v) =>
+      MALE_BROWSER_VOICE_RE.test(v.name) && !FEMALE_BROWSER_VOICE_RE.test(v.name)
+  );
+
+  const matchedPool = wantFemale ? femalePool : malePool;
+  const personaOrder = wantFemale ? FEMALE_PERSONA_ORDER : MALE_PERSONA_ORDER;
+  const slotIndex = Math.max(0, personaOrder.indexOf(targetVoice));
+
+  if (matchedPool.length > 0) {
+    const selected = matchedPool[slotIndex % matchedPool.length] ?? null;
+    const hasDistinctGenders = femalePool.length > 0 && malePool.length > 0;
+    return {
+      voice: selected,
+      pitch: hasDistinctGenders ? (wantFemale ? 1.03 : 0.97) : fallbackPitch,
+    };
+  }
+
+  const fallbackIndex = wantFemale
+    ? slotIndex % pool.length
+    : (slotIndex + 1) % pool.length;
+  return {
+    voice: pool[fallbackIndex] ?? pool[0] ?? null,
+    pitch: fallbackPitch,
+  };
+}
 
 function revokeObjectUrlSafe(url: string): void {
   if (typeof URL === 'undefined' || typeof URL.revokeObjectURL !== 'function') {
@@ -213,6 +331,7 @@ function speakWithBrowserSynthesis(
   rate: number,
   options?: {
     activeText?: string;
+    voice?: TtsVoice;
     pitch?: number;
     onEnd?: () => void;
     onError?: () => void;
@@ -229,9 +348,13 @@ function speakWithBrowserSynthesis(
     const utterance = new SpeechSynthesisUtterance(spokenText);
     utterance.lang = 'en-GB';
     utterance.rate = clampPlaybackRate(rate);
-    if (options?.pitch !== undefined) {
-      utterance.pitch = options.pitch;
+    const targetVoice = options?.voice ?? DEFAULT_TTS_VOICE;
+    const selected = selectBrowserSynthesisVoice(targetVoice);
+    if (selected.voice) {
+      utterance.voice = selected.voice;
+      utterance.lang = selected.voice.lang || 'en-GB';
     }
+    utterance.pitch = options?.pitch ?? selected.pitch;
     utterance.onend = () => {
       if (token === activePlaybackToken) {
         setTtsPlaybackState('idle', null);
@@ -441,7 +564,10 @@ export function speakEnglishText(
   const token = activePlaybackToken;
 
   if (!canUseHtmlAudio || spokenText.length > MAX_TTS_INPUT_CHARS) {
-    return speakWithBrowserSynthesis(spokenText, rate, { activeText: trimmed });
+    return speakWithBrowserSynthesis(spokenText, rate, {
+      activeText: trimmed,
+      voice,
+    });
   }
 
   void (async () => {
@@ -467,6 +593,7 @@ export function speakEnglishText(
     if (token === activePlaybackToken) {
       const fallbackStarted = speakWithBrowserSynthesis(spokenText, rate, {
         activeText: trimmed,
+        voice,
       });
       if (!fallbackStarted && token === activePlaybackToken) {
         setTtsPlaybackState('idle', null);
@@ -609,10 +736,7 @@ export function playDialogueSequence(
 
     const fallbackStarted = speakWithBrowserSynthesis(spokenLine, rate, {
       activeText: trimmed,
-      pitch:
-        voice === 'diana' || voice === 'hannah' || voice === 'autumn'
-          ? 1.06
-          : 0.98,
+      voice,
       onEnd: advanceToNext,
       onError: failSequence,
     });

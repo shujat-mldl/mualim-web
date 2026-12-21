@@ -262,11 +262,11 @@ function clampDockPosition(
   const w =
     dockEl && dockEl.offsetWidth > 0
       ? dockEl.offsetWidth
-      : Math.min(344, Math.max(260, vw - 24));
+      : Math.min(464, Math.max(260, vw - 24));
   const h =
     dockEl && dockEl.offsetHeight > 0
       ? dockEl.offsetHeight
-      : Math.min(220, Math.max(175, vh - 104));
+      : Math.min(180, Math.max(148, vh - 104));
   return {
     left: Math.min(Math.max(12, left), Math.max(12, vw - w - 12)),
     top: Math.min(Math.max(12, top), Math.max(12, vh - h - 12)),
@@ -282,11 +282,11 @@ function buildCandidateDockBoxes(
   const width =
     dockEl && dockEl.offsetWidth > 0
       ? dockEl.offsetWidth
-      : Math.min(344, Math.max(260, vw - 24));
+      : Math.min(464, Math.max(260, vw - 24));
   const height =
     dockEl && dockEl.offsetHeight > 0
       ? dockEl.offsetHeight
-      : Math.min(215, Math.max(175, vh - visibleTopFloor - 36));
+      : Math.min(180, Math.max(148, vh - visibleTopFloor - 36));
 
   const topAnchor = Math.max(78, visibleTopFloor + 10);
   const bottomAnchor = Math.max(topAnchor, vh - 18 - height);
@@ -644,11 +644,11 @@ export function ContextualTourOverlay({
                 width:
                   currentDockEl && currentDockEl.offsetWidth > 0
                     ? currentDockEl.offsetWidth
-                    : prev.dockRect?.width ?? 344,
+                    : prev.dockRect?.width ?? 464,
                 height:
                   currentDockEl && currentDockEl.offsetHeight > 0
                     ? currentDockEl.offsetHeight
-                    : prev.dockRect?.height ?? 215,
+                    : prev.dockRect?.height ?? 180,
               },
               viewportWidth: vw,
               viewportHeight: vh,
@@ -827,11 +827,11 @@ export function ContextualTourOverlay({
             width:
               dockEl && dockEl.offsetWidth > 0
                 ? dockEl.offsetWidth
-                : Math.min(344, Math.max(260, vw - 24)),
+                : Math.min(464, Math.max(260, vw - 24)),
             height:
               dockEl && dockEl.offsetHeight > 0
                 ? dockEl.offsetHeight
-                : Math.min(215, Math.max(175, vh - visibleWorkspaceTop - 36)),
+                : Math.min(180, Math.max(148, vh - visibleWorkspaceTop - 36)),
           };
         }
         if (dockEl && dockEl.classList.contains(`dock-${placement}`)) {
@@ -1099,22 +1099,18 @@ export function ContextualTourOverlay({
         <div className="contextual-tour-head">
           <div className="contextual-tour-identity">
             <SpeakUpCoachAvatar
-              size={38}
+              size={30}
               variant="natural"
               isSpeaking={isGuideAudioPlaying}
             />
             <div style={{ minWidth: 0, flex: 1 }}>
               <div className="contextual-tour-badge-row">
                 <span className="contextual-tour-gold-badge">
-                  <Sparkles size={12} aria-hidden="true" />
+                  <Sparkles size={11} aria-hidden="true" />
                   <span>
                     {tour.tourBadge} · Step {activeStepIndex + 1} of{' '}
                     {totalSteps}
                   </span>
-                </span>
-                <span className="contextual-tour-drag-hint" aria-hidden="true">
-                  <GripHorizontal size={13} />
-                  <span>Drag to move</span>
                 </span>
               </div>
               <h2 className="contextual-tour-title">{currentStep.title}</h2>
@@ -1122,6 +1118,11 @@ export function ContextualTourOverlay({
           </div>
 
           <div className="contextual-tour-head-actions">
+            <span className="contextual-tour-grip-icon" title="Drag to move">
+              <GripHorizontal size={14} aria-hidden="true" />
+              <span className="sr-only">Drag to move</span>
+            </span>
+
             {activeDragPos !== null ? (
               <button
                 type="button"
@@ -1130,7 +1131,7 @@ export function ContextualTourOverlay({
                 title="Snap guide back to default corner"
                 onClick={handleResetPosition}
               >
-                <RotateCcw size={14} aria-hidden="true" />
+                <RotateCcw size={13} aria-hidden="true" />
               </button>
             ) : null}
 
@@ -1141,7 +1142,7 @@ export function ContextualTourOverlay({
               title="Minimize guide for this session"
               onClick={handleDismiss}
             >
-              <X size={16} aria-hidden="true" />
+              <X size={14} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -1182,7 +1183,7 @@ export function ContextualTourOverlay({
               {isGuideAudioLoading ? (
                 <>
                   <Loader2
-                    size={14}
+                    size={12}
                     className="animate-spin"
                     aria-hidden="true"
                   />
@@ -1190,12 +1191,12 @@ export function ContextualTourOverlay({
                 </>
               ) : isGuideAudioPlaying ? (
                 <>
-                  <Square size={13} aria-hidden="true" />
+                  <Square size={12} aria-hidden="true" />
                   <span>Stop Audio</span>
                 </>
               ) : (
                 <>
-                  <Volume2 size={14} aria-hidden="true" />
+                  <Volume2 size={12} aria-hidden="true" />
                   <span>Hear Guide</span>
                 </>
               )}
@@ -1217,7 +1218,7 @@ export function ContextualTourOverlay({
                 className="contextual-tour-back-btn"
                 onClick={() => handleStepTo(activeStepIndex - 1)}
               >
-                <ArrowLeft size={14} aria-hidden="true" />
+                <ArrowLeft size={12} aria-hidden="true" />
                 <span>Back</span>
               </button>
             ) : null}

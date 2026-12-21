@@ -35,6 +35,7 @@ export async function POST(request: Request) {
       {
         error:
           'Speech synthesis rate limit reached. Falling back to device voice.',
+        reason: 'rate_limited',
       },
       {
         status: 429,
@@ -65,8 +66,14 @@ export async function POST(request: Request) {
 
   if (!process.env.GROQ_API_KEY) {
     return NextResponse.json(
-      { error: 'Natural speech synthesis is not configured.' },
-      { status: 503 }
+      {
+        error: 'Natural speech synthesis is not configured.',
+        reason: 'missing_api_key',
+      },
+      {
+        status: 503,
+        headers: { 'X-TTS-Fallback-Reason': 'missing_api_key' },
+      }
     );
   }
 
@@ -116,9 +123,25 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     logSanitizedGroqError('/api/speech/tts', error);
+    const errText =
+      error instanceof Error
+        ? `${error.name} ${error.message}`.toLowerCase()
+        : String(error ?? '').toLowerCase();
+    const reason =
+      errText.includes('terms') || errText.includes('model_terms_required')
+        ? 'model_terms_required'
+        : errText.includes('429') || errText.includes('rate_limit')
+          ? 'rate_limited'
+          : 'upstream_unavailable';
     return NextResponse.json(
-      { error: 'Natural speech synthesis is temporarily unavailable.' },
-      { status: 503 }
+      {
+        error: 'Natural speech synthesis is temporarily unavailable.',
+        reason,
+      },
+      {
+        status: 503,
+        headers: { 'X-TTS-Fallback-Reason': reason },
+      }
     );
   }
 }
