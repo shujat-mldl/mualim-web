@@ -600,6 +600,7 @@ export function LessonWorkspaceClient({
       <LessonCoachDock
         activeStep={activeStep}
         lesson={lesson}
+        urduSupport={urduSupport}
         coachRate={coachRate}
         onChangeCoachRate={setCoachRate}
       />

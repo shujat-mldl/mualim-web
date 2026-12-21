@@ -82,7 +82,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     selectedUnitOverride.baseUnitId === data.selectedUnitId
       ? selectedUnitOverride.value
       : data.selectedUnitId;
-  const [urduSupport, setUrduSupport] = useState(student.urduSupport);
+  const [, setUrduSupport] = useState(student.urduSupport);
   const [xpOverride, setXpOverride] = useState<{
     baseXp: number;
     value: number;

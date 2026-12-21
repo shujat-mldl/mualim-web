@@ -247,4 +247,53 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
       'FirstStepsQuestCard.tsx must be removed so Today opens cleanly without the First-Time Learner Guide wall'
     );
   });
+
+  it('Wave 4 Screen-by-Screen Polish: verifies zero unused ESLint vars on Today, mobile /login fold compaction, Urdu-gated LessonCoachDock, guided /feedback/latest Turn-1 invitation, and 8-unit mobile /progress collapse with print parity', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const lessonWorkspace = readRepoFile(
+      'src/components/features/lesson/LessonWorkspaceClient.tsx'
+    );
+    const coachDock = readRepoFile(
+      'src/components/features/lesson/LessonCoachDock.tsx'
+    );
+    const feedbackPage = readRepoFile(
+      'src/app/(student)/feedback/[sessionId]/page.tsx'
+    );
+    const progressList = readRepoFile(
+      'src/components/features/progress/ProgressUnitList.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+
+    // Zero unused urduSupport binding in TodayStudioClient
+    assert.doesNotMatch(todayStudio, /const\s+\[urduSupport,\s*setUrduSupport\]/);
+    assert.match(todayStudio, /subscribeUrduSupportUpdate/);
+
+    // LessonCoachDock respects global Urdu: OFF toggle
+    assert.match(
+      lessonWorkspace,
+      /<LessonCoachDock[\s\S]*?urduSupport=\{urduSupport\}/
+    );
+    assert.match(coachDock, /urduSupport\s*\?\s*\(/);
+
+    // /feedback/latest guided Turn-1 empty-state invitation card (zero inline styles)
+    assert.match(feedbackPage, /feedback-empty-invitation-card/);
+    assert.match(feedbackPage, /Start Turn 1 with AI Coach →/);
+    assert.doesNotMatch(feedbackPage, /style=\{\{/);
+
+    // /progress 8-unit default view when filter is All + print override
+    assert.match(progressList, /is-passport-collapsed-extra/);
+    assert.match(progressList, /Show All \$\{visibleUnits\.length\} Units/);
+    assert.match(
+      globalsCss,
+      /@media print\s*\{[\s\S]*?\.passport-unit-card\.is-passport-collapsed-extra\s*\{\s*display:\s*flex !important;/
+    );
+
+    // /login <= 980px mobile hero compaction
+    assert.match(
+      globalsCss,
+      /@media\s*\(max-width:\s*980px\)\s*\{[\s\S]*?\.login-visual-stage,\s*\.login-feature-grid,\s*\.login-hero-footer\s*\{\s*display:\s*none;/
+    );
+  });
 });

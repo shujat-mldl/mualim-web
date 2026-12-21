@@ -52,9 +52,12 @@ export function ProgressUnitList({
   const router = useRouter();
   const [stageFilter, setStageFilter] =
     useState<PassportStageFilter>(initialStageFilter);
+  const [showAllPassportUnits, setShowAllPassportUnits] =
+    useState<boolean>(false);
 
   const handleStageFilterChange = (nextStage: PassportStageFilter) => {
     setStageFilter(nextStage);
+    setShowAllPassportUnits(false);
     router.replace(
       nextStage === 'All'
         ? '/progress'
@@ -158,10 +161,15 @@ export function ProgressUnitList({
               ? 'Continue Unit →'
               : 'Open Unit →';
 
+          const isCollapsedOverflowCard =
+            stageFilter === 'All' && !showAllPassportUnits && unit.orderIndex > 8;
+
           return (
             <article
               key={unit.id}
-              className={`passport-unit-card ${effectiveStatus} ${stageStyle.stageClass}`}
+              className={`passport-unit-card ${effectiveStatus} ${stageStyle.stageClass}${
+                isCollapsedOverflowCard ? ' is-passport-collapsed-extra' : ''
+              }`}
             >
               <div className="passport-unit-top">
                 <svg
@@ -284,6 +292,23 @@ export function ProgressUnitList({
           );
         })}
       </div>
+
+      {stageFilter === 'All' && visibleUnits.length > 8 ? (
+        <div className="passport-expand-footer print-hide">
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            aria-expanded={showAllPassportUnits}
+            onClick={() => setShowAllPassportUnits((prev) => !prev)}
+          >
+            <span>
+              {showAllPassportUnits
+                ? 'Show Compact 8-Unit View'
+                : `Show All ${visibleUnits.length} Units (${visibleUnits.length - 8} more)`}
+            </span>
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

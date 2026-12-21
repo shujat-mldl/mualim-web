@@ -13417,3 +13417,139 @@ select.form-select:not(.game-unit-select) {
 .teacher-bar-w-90 { width: 90%; }
 .teacher-bar-w-95 { width: 95%; }
 .teacher-bar-w-100 { width: 100%; }
+
+
+/* ==========================================================================
+   WAVE 4 SCREEN-BY-SCREEN POLISH
+   - /login (<= 980px): Compact mobile brand header so auth inputs sit above fold
+   - /feedback/latest: Guided Turn-1 empty-state invitation card
+   - /progress: Mobile-friendly 8-unit initial grid with A4 print full-24 parity
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .login-hero {
+    padding: 16px 18px;
+    gap: 8px;
+  }
+
+  .login-hero h1 {
+    font-size: 21px;
+    margin: 8px 0 4px;
+  }
+
+  .login-hero-lead {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .login-visual-stage,
+  .login-feature-grid,
+  .login-hero-footer {
+    display: none;
+  }
+
+  .login-feature-tile-ielts {
+    margin-top: 8px;
+    padding: 9px 12px;
+  }
+
+  .login-form-side {
+    padding: 16px 14px 28px;
+  }
+}
+
+.mualim-card.feedback-empty-invitation-card {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 2px solid var(--teal-100);
+  background: linear-gradient(155deg, #F0FDFA 0%, #FFFFFF 55%, #FFFBEB 100%);
+}
+
+.feedback-empty-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.feedback-empty-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.feedback-empty-title {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--emerald-800);
+}
+
+.feedback-empty-desc {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.feedback-empty-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.feedback-empty-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--ink-700);
+}
+
+.feedback-empty-step strong {
+  font-size: 12.5px;
+  color: var(--teal-700);
+}
+
+.feedback-empty-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .feedback-empty-head {
+    flex-direction: column;
+  }
+
+  .feedback-empty-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.passport-unit-card.is-passport-collapsed-extra {
+  display: none;
+}
+
+.passport-expand-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media print {
+  .passport-unit-card.is-passport-collapsed-extra {
+    display: flex !important;
+  }
+}

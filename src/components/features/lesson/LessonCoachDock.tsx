@@ -20,6 +20,7 @@ export type CoachRate = 0.85 | 1.0 | 1.15;
 interface LessonCoachDockProps {
   activeStep: number;
   lesson: CurriculumLesson;
+  urduSupport?: boolean;
   coachRate: CoachRate;
   onChangeCoachRate: (rate: CoachRate) => void;
 }
@@ -94,12 +95,13 @@ function getStepCoachCopy(
 export function LessonCoachDock({
   activeStep,
   lesson,
+  urduSupport = true,
   coachRate,
   onChangeCoachRate,
 }: LessonCoachDockProps) {
   const { showToast } = useToast();
   const [hintOpenStep, setHintOpenStep] = useState<number | null>(null);
-  const showHintPopover = hintOpenStep === activeStep;
+  const showHintPopover = urduSupport && hintOpenStep === activeStep;
 
   useEffect(() => {
     if (!showHintPopover) return;
@@ -231,24 +233,28 @@ export function LessonCoachDock({
             ))}
           </div>
 
-          <button
-            type="button"
-            className={`btn btn-sm ${
-              showHintPopover ? 'btn-outline-teal' : 'btn-secondary'
-            }`}
-            aria-expanded={showHintPopover}
-            aria-controls="coach-urdu-hint-popover"
-            onClick={() =>
-              setHintOpenStep((prev) => (prev === activeStep ? null : activeStep))
-            }
-          >
-            <Languages size={14} aria-hidden="true" />
-            <span>
-              {showHintPopover
-                ? 'Hide Coach Urdu Hint'
-                : 'Show Coach Urdu Hint'}
-            </span>
-          </button>
+          {urduSupport ? (
+            <button
+              type="button"
+              className={`btn btn-sm ${
+                showHintPopover ? 'btn-outline-teal' : 'btn-secondary'
+              }`}
+              aria-expanded={showHintPopover}
+              aria-controls="coach-urdu-hint-popover"
+              onClick={() =>
+                setHintOpenStep((prev) =>
+                  prev === activeStep ? null : activeStep
+                )
+              }
+            >
+              <Languages size={14} aria-hidden="true" />
+              <span>
+                {showHintPopover
+                  ? 'Hide Coach Urdu Hint'
+                  : 'Show Coach Urdu Hint'}
+              </span>
+            </button>
+          ) : null}
         </div>
       </div>
     </aside>
