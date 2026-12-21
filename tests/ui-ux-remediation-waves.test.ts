@@ -407,4 +407,74 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
       `Expected >= 4 urduSupport={urduSupport} studio props in IeltsLessonWorkspaceClient.tsx, found ${urduPropMatches.length}`
     );
   });
+
+  it('Wave 7 Calm Today, Zero User-Facing Prompt Jargon, Default Urdu OFF & Prominent Stage Headings: verifies all Wave 7 UX & default-preference contracts', () => {
+    // 1. Default Urdu: OFF across loaders, register route, LessonCoachDock, and SQL migration
+    const dashboardLoader = readRepoFile('src/lib/dashboard/loader.ts');
+    const speakingLoader = readRepoFile('src/lib/speaking/loader.ts');
+    const coachDock = readRepoFile(
+      'src/components/features/lesson/LessonCoachDock.tsx'
+    );
+    const registerRoute = readRepoFile('src/app/api/auth/register/route.ts');
+    const urduMigration = readRepoFile(
+      'supabase/migrations/0010_default_urdu_support_off.sql'
+    );
+
+    assert.match(dashboardLoader, /urduSupport:\s*false/);
+    assert.doesNotMatch(dashboardLoader, /urduSupport:\s*true/);
+    assert.match(speakingLoader, /let urduSupport = false;/);
+    assert.match(coachDock, /urduSupport = false,/);
+    assert.match(registerRoute, /urdu_support:\s*false/);
+    assert.match(urduMigration, /ALTER COLUMN urdu_support SET DEFAULT false/i);
+    assert.match(urduMigration, /SET urdu_support = false/i);
+
+    // 2. Zero user-facing "Prompt" AI jargon across scoped UI surfaces
+    const zeroPromptFiles = [
+      'src/components/features/placement/PlacementDiagnosticClient.tsx',
+      'src/components/features/placement/PlacementInviteBanner.tsx',
+      'src/components/features/speaking/StudioContextRail.tsx',
+      'src/components/features/lesson/GrammarWritingTabs.tsx',
+      'src/components/features/practice/WritingGrammarLabClient.tsx',
+      'src/components/features/ielts/IeltsHubClient.tsx',
+      'src/components/features/ielts/IeltsSpeakingMasteryStudio.tsx',
+      'src/components/features/ielts/IeltsWritingMasteryStudio.tsx',
+      'src/app/(student)/feedback/[sessionId]/page.tsx',
+    ];
+    const forbiddenPromptCopy =
+      /Listen to Prompt|Next Prompt|Pick a Prompt|Mission Prompt|Generate Fresh Writing Prompt|Speaking Part 3 Prompts|Prompt 1\b|Prompts Answered|Deliver Prompt Cue|Writing Prompt —/;
+    for (const filePath of zeroPromptFiles) {
+      const src = readRepoFile(filePath);
+      assert.doesNotMatch(
+        src,
+        forbiddenPromptCopy,
+        `${filePath} must not contain user-facing Prompt jargon`
+      );
+    }
+
+    // 3. Calm Daylight Today Studio, 3-lesson collapsed playlist, no Standard badge, prominent stage crest
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    assert.match(todayStudio, /showAllLessons/);
+    assert.match(todayStudio, /Show All \$\{selectedSnapshot\.lessons\.length\} Lessons/);
+    assert.match(todayStudio, /badge-stage-prominent/);
+    assert.match(todayStudio, /is-today-collapsed-extra/);
+    assert.doesNotMatch(todayStudio, /return 'Standard'/);
+
+    // 4. Prominent Stage Headings & Stage Crest CSS in globals.css and ielts.css
+    const globalsCss = readRepoFile('src/app/globals.css');
+    const ieltsCss = readRepoFile('src/app/(student)/ielts/ielts.css');
+    assert.match(
+      globalsCss,
+      /\.stage-command-title\s*\{[\s\S]*?26px/
+    );
+    assert.match(
+      globalsCss,
+      /\.badge-stage-prominent\s*\{[\s\S]*?font-size:\s*14px;/
+    );
+    assert.match(
+      ieltsCss,
+      /\.ielts-module-title\s*\{[\s\S]*?24px/
+    );
+  });
 });

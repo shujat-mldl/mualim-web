@@ -123,7 +123,7 @@ export function PlacementInviteBanner({
             }}
           >
             New to SpeakUp by Mualim? Take an optional 3-minute spoken check (3
-            short voice prompts) to start at <strong>Foundation</strong>,{' '}
+            short voice questions) to start at <strong>Foundation</strong>,{' '}
             <strong>Developing</strong>, or <strong>Intermediate</strong> — or
             jump straight into Unit 1.
           </p>

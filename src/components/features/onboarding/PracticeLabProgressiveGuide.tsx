@@ -202,10 +202,10 @@ function buildPracticeSubBeat(
     if (props.writingEvaluated) {
       return {
         badge: 'SKILL GYM · WRITING CHECKED',
-        title: 'Writing Feedback Ready — Polish or Try a Fresh Prompt!',
-        body: 'Review your coaching notes below, refine your draft risk-free, or tap Generate Fresh Writing Prompt.',
+        title: 'Writing Feedback Ready — Polish or Try a Fresh Topic!',
+        body: 'Review your coaching notes below, refine your draft risk-free, or tap Generate Fresh Writing Topic.',
         urduBody:
-          'کوچ کے مشورے دیکھیں، تحریر بہتر بنائیں یا نیا موضوع حاصل کرنے کے لیے Generate Fresh Writing Prompt دبائیں۔',
+          'کوچ کے مشورے دیکھیں، تحریر بہتر بنائیں یا نیا موضوع حاصل کرنے کے لیے Generate Fresh Writing Topic دبائیں۔',
         isMastered: true,
       };
     }

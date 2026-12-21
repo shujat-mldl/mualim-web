@@ -137,10 +137,10 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     ).toBeVisible();
 
     await dialog
-      .getByRole('tab', { name: /Speaking Part 3 Prompts/i })
+      .getByRole('tab', { name: /Speaking Part 3 Questions/i })
       .click();
     await expect(
-      dialog.getByRole('button', { name: /Listen to Prompt/i }).first()
+      dialog.getByRole('button', { name: /Listen to Question/i }).first()
     ).toBeVisible();
 
     // Open 4th tab: Active Synthesis Forge, deploy 2 dossier collocations in a 65+ word concession-refutation draft & verify

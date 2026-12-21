@@ -545,8 +545,8 @@ export function LearningPathClient({
                       >
                         <span className="stage-command-left">
                           <svg
-                            width="44"
-                            height="44"
+                            width="52"
+                            height="52"
                             viewBox="0 0 48 48"
                             aria-hidden="true"
                             className="stage-mastery-ring-svg"
@@ -937,8 +937,8 @@ export function LearningPathClient({
                     >
                       <span className="structured-stage-ribbon-left">
                         <svg
-                          width="44"
-                          height="44"
+                          width="52"
+                          height="52"
                           viewBox="0 0 48 48"
                           aria-hidden="true"
                           className="stage-mastery-ring-svg"

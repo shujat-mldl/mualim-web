@@ -114,7 +114,7 @@ function buildDevPreviewProfile(
     speakingTodayMin: 0,
     activeUnitId,
     sharedLabTimeoutSec: 600,
-    urduSupport: true,
+    urduSupport: false,
     hasZeroProgress,
   };
 }
@@ -430,7 +430,7 @@ const loadAggregatedStudentContext = cache(
       speakingTodayMin,
       activeUnitId,
       sharedLabTimeoutSec: school?.shared_lab_timeout_sec ?? 600,
-      urduSupport: profile.urdu_support,
+      urduSupport: profile.urdu_support ?? false,
       hasZeroProgress,
     };
 

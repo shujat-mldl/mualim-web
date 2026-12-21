@@ -220,13 +220,13 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(xpProgressLink).toBeVisible();
     await expect(xpProgressLink).toHaveAttribute('href', '/progress');
 
-    // Verify toggling Urdu: ON -> Urdu: OFF -> Urdu: ON cleanly in Topbar HUD
+    // Verify toggling default Urdu: OFF -> Urdu: ON -> Urdu: OFF cleanly in Topbar HUD
     const urduToggle = page.locator('.urdu-hud-pill');
-    await expect(urduToggle).toContainText('Urdu: ON');
-    await urduToggle.click();
     await expect(urduToggle).toContainText('Urdu: OFF');
     await urduToggle.click();
     await expect(urduToggle).toContainText('Urdu: ON');
+    await urduToggle.click();
+    await expect(urduToggle).toContainText('Urdu: OFF');
 
     // Verify SS1–SS4 Today Home Screen simplifications (no Band 3, Today Vocab, Urdu/readiness boxes, or Unit Overview button)
     await expect(page.locator('.today-band-3')).toHaveCount(0);
@@ -952,7 +952,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     // 2. Record all 3 graduated spoken prompts via fake mic stream
     for (let promptIdx = 0; promptIdx < 3; promptIdx += 1) {
       await expect(
-        page.getByText(`Prompt ${promptIdx + 1} of 3`, { exact: true })
+        page.getByText(`Question ${promptIdx + 1} of 3`, { exact: true })
       ).toBeVisible();
 
       const startBtn = page.getByRole('button', { name: 'Start Recording' });
@@ -968,7 +968,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       await expect(page.getByText(/18s verified/)).toBeVisible();
 
       if (promptIdx < 2) {
-        await page.getByRole('button', { name: 'Next Prompt →' }).click();
+        await page.getByRole('button', { name: 'Next Question →' }).click();
       }
     }
 

@@ -603,7 +603,7 @@ export function GuidedCountdown({
     const spoken = speakEnglishText(trimmed, rate);
     if (!spoken) {
       showToast(
-        'Audio playback is unavailable in this browser — read the prompt line aloud slowly.',
+        'Audio playback is unavailable in this browser — read the speaking question aloud slowly.',
         'warn'
       );
     }
@@ -709,7 +709,7 @@ export function GuidedCountdown({
           {cueTab === 'frame' || !hasShadowLines ? (
             <div className="mission-ticket-card" data-tour="step3-starter-frame">
               <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '6px' }}>
-                Your Rehearsal Prompt
+                Your Speaking Question
               </div>
               <p className="mission-ticket-lead">{content.speakPrompt}</p>
 

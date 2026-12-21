@@ -89,7 +89,7 @@ function getStepCoachCopy(
 export function LessonCoachDock({
   activeStep,
   lesson,
-  urduSupport = true,
+  urduSupport = false,
   coachRate,
   onChangeCoachRate,
 }: LessonCoachDockProps) {

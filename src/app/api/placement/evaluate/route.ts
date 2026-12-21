@@ -90,7 +90,7 @@ export async function POST(request: Request) {
       {
         error:
           parsed.error.issues[0]?.message ??
-          'Please complete at least one spoken prompt before finishing.',
+          'Please complete at least one spoken question before finishing.',
       },
       { status: 400 }
     );

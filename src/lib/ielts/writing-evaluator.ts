@@ -634,7 +634,7 @@ export function scanIeltsWritingDraft(
   }
   if (copiedWordCount > 0) {
     ceilingWarnings.push(
-      `${copiedWordCount} copied prompt words discounted from your net word count.`
+      `${copiedWordCount} copied question words discounted from your net word count.`
     );
   }
   if (!meetsNetWordMinimum && rawWordCount > 0) {
@@ -733,7 +733,7 @@ export function enforceIeltsWritingRubricCeilings(params: {
       overallBand: 0.0,
       passed: false,
       ceilingAlerts: [
-        'Official IELTS Band 0.0: no assessable English writing was submitted. Write full original sentences addressing the prompt to receive a band rating.',
+        'Official IELTS Band 0.0: no assessable English writing was submitted. Write full original sentences addressing the task question to receive a band rating.',
       ],
     };
   }
@@ -751,7 +751,7 @@ export function enforceIeltsWritingRubricCeilings(params: {
     LR = Math.min(LR, 1.0);
     GRA = Math.min(GRA, 1.0);
     ceilingAlerts.push(
-      'All criteria capped at Band 1.0: wholly copied prompt text contains zero original language and cannot be rated above Band 1.0.'
+      'All criteria capped at Band 1.0: wholly copied task question text contains zero original language and cannot be rated above Band 1.0.'
     );
   } else if (scan.effectiveNetWords <= 20) {
     first = Math.min(first, 1.0);
@@ -880,7 +880,7 @@ export function buildDeterministicIeltsWritingEvaluation(
       firstCriterionKey,
       criteriaBands: { first: 0.0, CC: 0.0, LR: 0.0, GRA: 0.0 },
       criteriaNotes: {
-        first: `No assessable English writing was detected (${scan.validWordCount} valid words). Write a complete ${params.minWords}+ word ${params.kind === 'writing_task1' ? 'Task 1 report or letter' : 'Task 2 essay'} addressing the prompt.`,
+        first: `No assessable English writing was detected (${scan.validWordCount} valid words). Write a complete ${params.minWords}+ word ${params.kind === 'writing_task1' ? 'Task 1 report or letter' : 'Task 2 essay'} addressing the task question.`,
         CC: 'No paragraph progression or cohesive structure can be assessed until full English sentences are submitted.',
         LR: 'No valid English lexical range could be evaluated from this submission.',
         GRA: 'No grammatical sentence structures were detected for assessment.',
@@ -889,17 +889,17 @@ export function buildDeterministicIeltsWritingEvaluation(
       passed: false,
       scan,
       ceilingAlerts: [
-        'Official IELTS Band 0.0: no assessable English writing was submitted. Write full original sentences addressing the prompt to receive a band rating.',
+        'Official IELTS Band 0.0: no assessable English writing was submitted. Write full original sentences addressing the task question to receive a band rating.',
       ],
       strengths: [
         'No assessable English writing was detected in this submission.',
       ],
       upgradeActions: [
-        `Write at least ${params.minWords} original English words directly answering every part of the prompt.`,
+        `Write at least ${params.minWords} original English words directly answering every part of the task question.`,
         params.kind === 'writing_task1'
           ? 'Structure your Task 1 response into clear paragraphs: Introduction, Macro Overview (or Opening Purpose), and 2 Body Paragraphs.'
           : 'Structure your Task 2 essay into 4 clear paragraphs: Introduction with thesis, Body 1, Body 2, and Conclusion.',
-        'Avoid placeholder text, single fragments, or copying the prompt verbatim.',
+        'Avoid placeholder text, single fragments, or copying the task question verbatim.',
       ],
       evaluatedBy: 'deterministic_rubric',
     };
@@ -1021,8 +1021,8 @@ export function buildDeterministicIeltsWritingEvaluation(
             ? `Net length (${scan.discountedWordCount} words) meets the ${params.minWords}-word target with macro trend synthesis present. Verify every key peak, boundary, and comparison figure.`
             : `Add ${scan.wordDeficit} more net original words while keeping comparisons anchored to the visual data.`
         : scan.meetsNetWordMinimum
-          ? `Net length (${scan.discountedWordCount} original words${scan.copiedWordCount > 0 ? ` after -${scan.copiedWordCount} copied prompt words` : ''}) satisfies the ${params.minWords}-word floor. Ensure your thesis position remains explicit across both body paragraphs and the conclusion.`
-          : `Expand your analytical reasoning by ${scan.wordDeficit} net words (avoiding verbatim prompt copying) so Task Response clears Band 6.5+.`,
+          ? `Net length (${scan.discountedWordCount} original words${scan.copiedWordCount > 0 ? ` after -${scan.copiedWordCount} copied question words` : ''}) satisfies the ${params.minWords}-word floor. Ensure your thesis position remains explicit across both body paragraphs and the conclusion.`
+          : `Expand your analytical reasoning by ${scan.wordDeficit} net words (avoiding verbatim question copying) so Task Response clears Band 6.5+.`,
     CC:
       scan.paragraphCount < 2
         ? 'Your draft is a single block of text. Separate into 4 focused paragraphs (Intro, Overview/Body 1, Body 2, Conclusion) to unlock Band 6.5+ Cohesion.'
@@ -1041,7 +1041,7 @@ export function buildDeterministicIeltsWritingEvaluation(
             )?.fixHint ?? 'Use transitive verbs without redundant prepositions.'
           }`
         : scan.copiedWordCount > 0
-          ? `Rebuild the ${scan.copiedWordCount} copied prompt words in fresh syntactic structures and precise academic collocations to raise Lexical Resource.`
+          ? `Rebuild the ${scan.copiedWordCount} copied question words in fresh syntactic structures and precise academic collocations to raise Lexical Resource.`
           : enforced.overallBand < 5.0
             ? `Draft length (${scan.effectiveNetWords} net words) is too limited to demonstrate reliable Band 5.0+ lexical range. Expand with precise topic-specific vocabulary and collocations.`
             : `Solid lexical variety (${Math.round(uniqueValidRatio * 100)}% unique tokens, ${Math.round(advancedRatio * 100)}% multi-syllable academic words). Keep collocations natural and domain-specific.`,
@@ -1075,7 +1075,7 @@ export function buildDeterministicIeltsWritingEvaluation(
   }
   if (scan.copiedWordCount === 0 && scan.rawWordCount >= 40) {
     strengths.push(
-      'Avoided verbatim prompt copying so 100% of your draft counts toward your net word score.'
+      'Avoided verbatim question copying so 100% of your draft counts toward your net word score.'
     );
   }
   if (strengths.length === 0) {
@@ -1106,7 +1106,7 @@ export function buildDeterministicIeltsWritingEvaluation(
   }
   if (scan.copiedWordCount > 0) {
     upgradeActions.push(
-      'Paraphrase flagged prompt strings using clause restructuring so zero words are subtracted from your net count.'
+      'Paraphrase flagged question strings using clause restructuring so zero words are subtracted from your net count.'
     );
   }
   if (scan.detectedMechanicalLinkers.length > 0) {

@@ -241,6 +241,7 @@ export async function POST(request: Request) {
         school_id: school.id,
         full_name: fullName,
         cohort_label: cohortLabel,
+        urdu_support: false,
       },
       {
         onConflict: 'id',

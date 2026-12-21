@@ -943,7 +943,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Quick 15-Second Spoken Warm-Up (+10 Fluency XP)',
         body: 'Tap Record 15-Sec Warm-Up, speak 1–2 calm sentences (5s+ & 8+ words), and earn your first +10 Fluency XP.',
         highlights: [
-          'Read the italic speaking prompt, then click Record 15-Sec Warm-Up and watch the 16-bar live voice meter',
+          'Read the italic speaking question, then click Record 15-Sec Warm-Up and watch the 16-bar live voice meter',
           'Click Finish & Verify Warm-Up after 1–2 clear sentences (at least 5 seconds & 8 words)',
           'Review "What we heard" below the mic and use Try Warm-Up Again freely anytime',
         ],
@@ -1079,7 +1079,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Want a quick warm-up first? Flip to Echo & Shadow Lines to practice full sentences before recording.',
         highlights: [
           'Echo & Shadow Lines Tab: listen at 0.85x or 1.0x and click Repeat Line to check full-sentence delivery automatically',
-          'Speaking Frame & Target Words Tab: combines your prompt, Hear Starter / Repeat Starter, 3-step outline, and keyword radar',
+          'Speaking Frame & Target Words Tab: combines your speaking question, Hear Starter / Repeat Starter, 3-step outline, and keyword radar',
           'Switch freely between tabs before pressing Start 30-Second Rehearsal',
         ],
         urduBody:
@@ -1092,7 +1092,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 's3-frame',
         eyebrow: 'Never Freeze Mid-Sentence',
-        title: 'Rehearsal Prompt, Hear & Repeat Starter & 3-Step Frame',
+        title: 'Rehearsal Question, Hear & Repeat Starter & 3-Step Frame',
         body: 'Test your opener with Hear & Repeat Starter, then follow the numbered 1 -> 2 -> 3 cues so you never stall.',
         highlights: [
           'Hear Starter & Repeat Starter: listen to the opening line and test saying the full sentence aloud before rehearsing',
@@ -1249,7 +1249,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           '40–120 Words: a crisp 3–5 sentence paragraph is the exact sweet spot',
           'At Least 2 Target Keywords: weave today’s lesson vocabulary naturally into your sentences',
-          'Coach Rubric Score ≥ 70%: evaluates clarity, tense accuracy, and prompt focus',
+          'Coach Rubric Score ≥ 70%: evaluates clarity, tense accuracy, and topic focus',
         ],
         urduBody:
           'لکھائی پاس کرنے کے لیے 40 تا 120 الفاظ، 2 ہدف الفاظ اور 70%+ کوچ اسکور حاصل کریں۔',
@@ -1397,16 +1397,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'studio-coach-question',
         eyebrow: 'Face-to-Face AI Coach',
         title: 'Meet Your 1-on-1 AI Speaking Coach',
-        body: 'Read or listen to your AI Coach’s prompt here, and tap Replay Question anytime before recording your answer.',
+        body: 'Read or listen to your AI Coach’s question here, and tap Replay Question anytime before recording your answer.',
         highlights: [
-          'Live Coach Prompt: see and hear your current speaking question inside the green Coach card',
-          'Replay Question: tap anytime to listen to the AI Coach repeat the prompt aloud',
+          'Live Coach Question: see and hear your current speaking question inside the green Coach card',
+          'Replay Question: tap anytime to listen to the AI Coach repeat the question aloud',
           '5-Turn Tracker: follow your progress across all 5 turns toward your 6-skill feedback report',
         ],
         urduBody:
           'یہاں اپنے AI کوچ کا سوال پڑھیں یا سنیں، اور بولنے سے پہلے جب چاہیں Replay Question دبائیں۔',
         tryItHint:
-          'Tap Replay Question inside the green Coach card anytime you want to hear the prompt again.',
+          'Tap Replay Question inside the green Coach card anytime you want to hear the question again.',
         targetSelector: '[data-tour="studio-coach-spotlight"]',
         fallbackSelector: '.studio-coach-spotlight',
       },
@@ -1710,10 +1710,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-drill',
         eyebrow: 'Endless Fresh Practice',
         title: 'Generate Fresh 5-Question Drills Anytime',
-        body: 'Finished this set? Tap Generate Fresh Drill anytime for a brand-new 5-question round or writing prompt.',
+        body: 'Finished this set? Tap Generate Fresh Drill anytime for a brand-new 5-question round or writing topic.',
         highlights: [
           'Fresh 5-Question Sets: generates new contextual sentences aligned to the chosen unit’s skills',
-          'Fresh Writing Prompts: creates a new paragraph mission with updated rubric keywords',
+          'Fresh Writing Topics: creates a new paragraph mission with updated rubric keywords',
           'Unit Default Reset: return to the curated core unit drill anytime in one click',
         ],
         urduBody:
@@ -1926,17 +1926,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'placement-hero',
         eyebrow: 'Stress-Free Starting Recommendation',
-        title: '3 Short Voice Prompts (+30 Fluency XP)',
-        body: 'Answer 3 relaxed voice prompts (~3 min) to get your ideal starting stage and +30 XP — all 24 units stay open.',
+        title: '3 Short Voice Questions (+30 Fluency XP)',
+        body: 'Answer 3 relaxed voice questions (~3 min) to get your ideal starting stage and +30 XP — all 24 units stay open.',
         highlights: [
-          '3 Graduated Prompts: takes about 3 minutes and awards +30 bonus Fluency XP',
+          '3 Graduated Questions: takes about 3 minutes and awards +30 bonus Fluency XP',
           'Personalized Stage Recommendation: highlights Foundation, Developing, or Intermediate as your active start',
           '100% Open Access: all open units across 4 stages remain unlocked regardless of your recommendation',
         ],
         urduBody:
           '3 مختصر سوالات کے جواب بولیں، بہترین آغاز پائیں اور +30 XP کمائیں — تمام یونٹس کھلے رہیں گے۔',
         tryItHint:
-          'Tap Listen to Prompt to hear the question clearly before you record.',
+          'Tap Listen to Question to hear the question clearly before you record.',
         targetSelector: '[data-tour="placement-hero"]',
         fallbackSelector: '.mualim-card',
       },
@@ -1944,16 +1944,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'placement-recorder',
         eyebrow: 'Speak Naturally for 15–30s',
         title: 'Record, Review Your Voice & Re-Record Anytime',
-        body: 'Speak 2–4 natural sentences per prompt — listen back and re-record as often as you like before submitting.',
+        body: 'Speak 2–4 natural sentences per question — listen back and re-record as often as you like before submitting.',
         highlights: [
           '1-Click Start & Stop Recording with instant verified duration feedback',
-          'Re-Record Freely: try any prompt again before moving to the next question',
+          'Re-Record Freely: try any question again before moving to the next question',
           'Honest 3-Bar Skill Preview: see Fluency, Grammar & Vocabulary range at the finish',
         ],
         urduBody:
           'ہر سوال پر 2 سے 4 قدرتی جملے بولیں، سنیں اور چاہیں تو دوبارہ ریکارڈ کریں۔',
         tryItHint:
-          'Click the microphone below when ready to try Prompt 1.',
+          'Click the microphone below when ready to try Question 1.',
         targetSelector: '[data-tour="placement-recorder"]',
         fallbackSelector: 'button',
       },
@@ -2148,7 +2148,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Control your timed exam clock or Vault metrics up top, and toggle Academic vs. General Training before starting.',
         highlights: [
           'Unified Command Header: inspect your countdown clock and compact 4-cell retention metrics in one space-efficient command card',
-          'Track Parity: dual-track Reading and Writing retakes swap Academic visuals and General Training prompts cleanly',
+          'Track Parity: dual-track Reading and Writing retakes swap Academic visuals and General Training tasks cleanly',
         ],
         urduBody:
           'اوپر سے امتحان کا ٹائمر چلائیں یا اکیڈمک اور جنرل ٹریننگ ٹریک منتخب کریں۔',
@@ -2179,7 +2179,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Execute 40-Item Endurance Papers, 90s/Item Pacing & Commonwealth Ear Rules',
         body: 'Train under real 40-item pacing with single-play Listening, 90s/item Reading, Writing, and 3-part Speaking.',
         highlights: [
-          'Real Rubric & Orthography Guardrails: 90s/item endurance pacing gauge, dual UK/US Commonwealth spelling support, and copied-prompt discounting stay live',
+          'Real Rubric & Orthography Guardrails: 90s/item endurance pacing gauge, dual UK/US Commonwealth spelling support, and copied-question word discounting stay live',
           'Quiet-Lab Friendly: captions and typed speaking fallback remain available for shared school computer labs',
         ],
         urduBody:

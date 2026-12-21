@@ -628,7 +628,7 @@ export function IeltsRecallVaultClient({
                       onClick={() => speakEnglishText(card.prompt, 0.95)}
                     >
                       <Volume2 size={14} aria-hidden="true" />
-                      <span>Listen to Prompt</span>
+                      <span>Listen to Question</span>
                     </button>
                   </div>
 

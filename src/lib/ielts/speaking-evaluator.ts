@@ -336,7 +336,7 @@ export function enforceIeltsSpeakingRubricCeilings(
       criteria: { FC: 0.0, LR: 0.0, GRA: 0.0, P: 0.0 },
       overallBand: 0.0,
       ceilingAppliedReasons: [
-        'Official IELTS Speaking Band 0.0: no assessable spoken English was detected (silent recording, unanswered prompts, or unintelligible input).',
+        'Official IELTS Speaking Band 0.0: no assessable spoken English was detected (silent recording, unanswered questions, or unintelligible input).',
       ],
     };
   }
@@ -386,7 +386,7 @@ export function enforceIeltsSpeakingRubricCeilings(
   if (scan.promptCount > 0 && scan.answeredPromptCount < scan.promptCount) {
     FC = Math.min(FC, 5.5);
     ceilingAppliedReasons.push(
-      `Unanswered prompts (${scan.answeredPromptCount}/${scan.promptCount} completed): Fluency & Coherence (FC) is capped at Band 5.5.`
+      `Unanswered questions (${scan.answeredPromptCount}/${scan.promptCount} completed): Fluency & Coherence (FC) is capped at Band 5.5.`
     );
   }
 
@@ -521,11 +521,11 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
       ],
       upgradeActions: [
         'Verify your headset microphone is unmuted and speak clearly in English rather than remaining silent.',
-        'Answer each examiner prompt with 3 connected sentences (Direct Anchor -> Specific Reason -> Concrete Example).',
+        'Answer each examiner question with 3 connected sentences (Direct Anchor -> Specific Reason -> Concrete Example).',
         'Review the Band 8.0 spoken exemplar before recording your next attempt.',
       ],
       ceilingAppliedReasons: [
-        'Official IELTS Speaking Band 0.0: no assessable spoken English was detected (silent recording, unanswered prompts, or unintelligible input).',
+        'Official IELTS Speaking Band 0.0: no assessable spoken English was detected (silent recording, unanswered questions, or unintelligible input).',
       ],
     };
   }
@@ -660,10 +660,10 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
 
   const fcNote =
     scan.answeredPromptCount < scan.promptCount
-      ? `Complete all ${scan.promptCount} prompts (${scan.answeredPromptCount} answered) to unlock full Fluency & Coherence credit.`
+      ? `Complete all ${scan.promptCount} questions (${scan.answeredPromptCount} answered) to unlock full Fluency & Coherence credit.`
       : scan.shortClippedAnswerCount > 0
         ? `${scan.shortClippedAnswerCount} response(s) were short/clipped. Expand each answer using the 3-Sentence Arc (Direct Anchor -> Reason -> Micro-Example).`
-        : `Consistent turn development (${scan.averageWordsPerPrompt} words/prompt avg, ${scan.discourseMarkersFound.length} natural discourse signals). ${params.rubricFocusNotes.FC}`;
+        : `Consistent turn development (${scan.averageWordsPerPrompt} words/question avg, ${scan.discourseMarkersFound.length} natural discourse signals). ${params.rubricFocusNotes.FC}`;
 
   const lrNote =
     scan.memorizedClichesFound.length > 0
@@ -694,7 +694,7 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   const strengths: string[] = [];
   if (scan.answeredPromptCount === scan.promptCount && scan.promptCount > 0) {
     strengths.push(
-      `Answered all ${scan.promptCount} examiner prompts (${scan.totalWords} total spoken words).`
+      `Answered all ${scan.promptCount} examiner questions (${scan.totalWords} total spoken words).`
     );
   }
   if (scan.memorizedClichesFound.length === 0 && scan.totalWords >= 30) {
@@ -715,7 +715,7 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   if (strengths.length === 0) {
     strengths.push(
       enforced.overallBand < 5.0
-        ? `Captured ${scan.validWords} valid spoken word${scan.validWords === 1 ? '' : 's'} — expand each prompt into 3 full connected sentences to build a Band 6.0+ profile.`
+        ? `Captured ${scan.validWords} valid spoken word${scan.validWords === 1 ? '' : 's'} — expand each question into 3 full connected sentences to build a Band 6.0+ profile.`
         : 'Completed an initial speaking rehearsal ready for targeted 3-sentence expansion.'
     );
   }
@@ -749,7 +749,7 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
   }
   if (scan.voiceRecordedCount === 0) {
     upgradeActions.push(
-      'Switch from Quiet-Lab typed mode to live microphone capture on at least one prompt so Pronunciation (P) can rise above Band 6.0.'
+      'Switch from Quiet-Lab typed mode to live microphone capture on at least one question so Pronunciation (P) can rise above Band 6.0.'
     );
   }
   if (scan.part2DurationUnderRun) {
@@ -766,7 +766,7 @@ export function buildDeterministicIeltsSpeakingEvaluation(params: {
     const defaults = [
       'Pause briefly at natural clause boundaries (thought groups) rather than mid-phrase to sharpen Pronunciation rhythm.',
       'Ground abstract habits with one brief concrete time anchor ("last Tuesday", "during exam week") to make answers sound effortless.',
-      'Re-listen to the examiner prompt audio and practice starting your direct answer within one calm beat.',
+      'Re-listen to the examiner question audio and practice starting your direct answer within one calm beat.',
     ];
     upgradeActions.push(defaults[upgradeActions.length] ?? defaults[0]!);
   }

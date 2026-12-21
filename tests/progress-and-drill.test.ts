@@ -98,7 +98,8 @@ describe('Progress Spectrum, 5-Question Drills, Student Terminology & Skill Gym 
     );
 
     assert.match(gym, /Generate Fresh Drill/);
-    assert.match(gym, /Generate Fresh Writing Prompt/);
+    assert.match(gym, /Generate Fresh Writing Topic/);
+    assert.doesNotMatch(gym, /Generate Fresh Writing Prompt/);
     assert.match(gym, /btn-feature-gold/);
     assert.match(gym, /deck-view-switcher/);
     assert.match(gym, /getProgressTone/);

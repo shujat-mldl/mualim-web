@@ -2030,7 +2030,7 @@ export function IeltsMockSimulatorClient({
                           onClick={() => speakEnglishText(slot.promptText, 0.95)}
                         >
                           <Volume2 size={14} aria-hidden="true" />
-                          <span>Listen to Prompt</span>
+                          <span>Listen to Question</span>
                         </button>
                         {slot.partLabel === 'part2' ? (
                           <button

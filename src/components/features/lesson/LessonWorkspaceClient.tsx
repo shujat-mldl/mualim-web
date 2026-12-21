@@ -465,7 +465,7 @@ export function LessonWorkspaceClient({
               Unit {unit.orderIndex} · {lesson.title}
             </h1>
             <div className="lesson-stage-meta">
-              <span className="badge badge-teal">{unit.stage} Stage</span>
+              <span className="badge badge-stage-prominent">{unit.stage} Stage</span>
               <span>
                 {lesson.speakingMin} min speaking / {lesson.totalMin} min total
               </span>

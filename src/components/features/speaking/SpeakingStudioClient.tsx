@@ -367,7 +367,7 @@ export function SpeakingStudioClient({
       const ok = speakEnglishText(trimmed, playbackRate);
       if (!ok) {
         showToast(
-          'Audio playback is unavailable in this browser — read your coach’s prompt above.',
+          'Audio playback is unavailable in this browser — read your coach’s question above.',
           'warn'
         );
       }
@@ -1039,7 +1039,7 @@ export function SpeakingStudioClient({
               ? '2-Up Classmate Partner'
               : '1-on-1 AI Coach'}
           </span>
-          <span className="badge badge-neutral">{context.stageLabel} Stage</span>
+          <span className="badge badge-stage-prominent">{context.stageLabel} Stage</span>
         </div>
 
         <div className="studio-top-hud-right" data-tour="studio-audio-controls">

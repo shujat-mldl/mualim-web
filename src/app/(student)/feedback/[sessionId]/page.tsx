@@ -49,7 +49,7 @@ export default async function SpeakingFeedbackPage({
 
         <div className="feedback-empty-steps">
           <div className="feedback-empty-step">
-            <strong className="mono">1. Pick a Prompt</strong>
+            <strong className="mono">1. Pick a Topic</strong>
             <span>Choose any familiar unit topic or keep today&apos;s starter mission.</span>
           </div>
           <div className="feedback-empty-step">

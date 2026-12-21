@@ -563,6 +563,8 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     assert.match(todayStudio, /today-unit-selector-wrap/);
     assert.match(todayStudio, /data-tour="today-unit-selector"/);
     assert.match(todayStudio, /today-quick-launch-bar/);
+    assert.match(todayStudio, /today-spine-expand-btn/);
+    assert.match(todayStudio, /badge-stage-prominent/);
     assert.doesNotMatch(todayStudio, /today-unit-context-bar/);
     assert.match(todayStudio, /size=\{56\}/);
     assert.match(todayStudio, /className="mualim-card today-lesson-spine-card"/);

@@ -215,9 +215,9 @@ export function ProgressUnitList({
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="passport-unit-badge-row">
                     <span
-                      className="badge"
+                      className="badge passport-unit-stage-pill"
                       style={{
-                        fontSize: '12px',
+                        fontSize: '13.5px',
                         fontWeight: 800,
                         background: stageStyle.badgeBg,
                         border: `1.5px solid ${stageStyle.badgeBorder}`,

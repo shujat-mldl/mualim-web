@@ -458,7 +458,7 @@ export function WritingGrammarLabClient({
         !payload.sampleTip
       ) {
         showToast(
-          'Received an incomplete writing prompt. Please try generating again.',
+          'Received an incomplete writing topic. Please try generating again.',
           'warn'
         );
         return;
@@ -478,7 +478,7 @@ export function WritingGrammarLabClient({
         delete next[uid];
         return next;
       });
-      showToast('Fresh guided writing prompt ready!', 'success');
+      showToast('Fresh guided writing topic ready!', 'success');
     } catch {
       showToast(
         'School Wi-Fi dropped while generating a fresh drill. You can still use the unit drill or retry.',
@@ -1349,7 +1349,7 @@ export function WritingGrammarLabClient({
                     </div>
                     {activeAiWriting ? (
                       <span className="badge badge-amber">
-                        Fresh Writing Prompt
+                        Fresh Writing Topic
                       </span>
                     ) : null}
                   </div>
@@ -1383,7 +1383,7 @@ export function WritingGrammarLabClient({
                       ) : (
                         <>
                           <WandSparkles size={18} aria-hidden="true" />
-                          <span>Generate Fresh Writing Prompt</span>
+                          <span>Generate Fresh Writing Topic</span>
                         </>
                       )}
                     </button>

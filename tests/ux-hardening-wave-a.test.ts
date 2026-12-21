@@ -116,6 +116,8 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.match(today, /today-unit-selector-wrap/);
     assert.match(today, /data-tour="today-unit-selector"/);
     assert.match(today, /today-quick-launch-bar/);
+    assert.match(today, /today-spine-expand-btn/);
+    assert.match(today, /badge-stage-prominent/);
     assert.doesNotMatch(today, /today-unit-context-bar/);
     assert.match(today, /className="mualim-card today-lesson-spine-card"/);
     assert.doesNotMatch(today, /today-band-3/);

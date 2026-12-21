@@ -144,7 +144,7 @@ export function StudioContextRail({
           >
             <span className="badge badge-teal">
               <Sparkles size={11} aria-hidden="true" />
-              <span>Mission Prompt</span>
+              <span>Speaking Topic</span>
             </span>
           </div>
 

@@ -238,9 +238,8 @@ export function UnitOverviewClient({
         />
 
         <span
-          className="badge badge-current-stage"
+          className="badge badge-current-stage badge-stage-prominent"
           style={{
-            fontSize: '13px',
             flexShrink: 0,
           }}
         >
@@ -324,7 +323,7 @@ export function UnitOverviewClient({
                   marginBottom: '8px',
                 }}
               >
-                <span className="badge badge-current-stage">
+                <span className="badge badge-current-stage badge-stage-prominent">
                   Unit {unit.orderIndex} · {unit.stage} Stage
                 </span>
                 <span className="badge badge-neutral" style={{ fontSize: '13.5px' }}>

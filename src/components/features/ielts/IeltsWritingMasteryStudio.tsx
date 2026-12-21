@@ -375,7 +375,7 @@ export function IeltsWritingMasteryStudio({
           >
             Net Words: {liveScan.discountedWordCount} / {mastery.minWords}+
             {liveScan.copiedWordCount > 0
-              ? ` (Raw: ${liveScan.rawWordCount} · -${liveScan.copiedWordCount} copied prompt words)`
+              ? ` (Raw: ${liveScan.rawWordCount} · -${liveScan.copiedWordCount} copied question words)`
               : ''}
           </span>
 
@@ -449,7 +449,7 @@ export function IeltsWritingMasteryStudio({
               onClick={() => setPaneLayout('prompt')}
             >
               <BookOpen size={14} aria-hidden="true" />
-              <span>Prompt &amp; Chart</span>
+              <span>Question &amp; Chart</span>
             </button>
             <button
               type="button"
@@ -469,15 +469,15 @@ export function IeltsWritingMasteryStudio({
         {/* LEFT PANE — Prompt, Visual Canvas / Idea Scaffolds & Band 8.0 Model */}
         <section
           className="ielts-writing-prompt-pane"
-          aria-label="IELTS Writing Task Prompt and Reference"
+          aria-label="IELTS Writing Task Question and Reference"
         >
           <div className="ielts-writing-prompt-card">
             <span className="badge badge-teal">
               {mastery.kind === 'writing_task1'
                 ? mastery.track === 'academic'
-                  ? 'Official Academic Task 1 Prompt'
-                  : 'Official General Training Letter Prompt'
-                : 'Official IELTS Writing Task 2 Prompt'}
+                  ? 'Official Academic Task 1 Question'
+                  : 'Official General Training Letter Task'
+                : 'Official IELTS Writing Task 2 Question'}
             </span>
             <p className="ielts-writing-prompt-text">{mastery.prompt}</p>
           </div>
@@ -515,7 +515,7 @@ export function IeltsWritingMasteryStudio({
 
                   <div className="ielts-writing-watchlist-block">
                     <span className="ielts-kpi-label">
-                      Do-Not-Copy Prompt Phrases (Discounted From Net Count):
+                      Do-Not-Copy Question Phrases (Discounted From Net Count):
                     </span>
                     <div className="ielts-criteria-row">
                       {mastery.copiedPromptPhrasesToDiscount.map((phrase) => (

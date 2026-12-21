@@ -1054,7 +1054,7 @@ export function GrammarWritingTabs({
             >
               <div className="mission-ticket-card">
                 <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '8px' }}>
-                  Writing Prompt — Unit {unit.orderIndex}
+                  Writing Topic — Unit {unit.orderIndex}
                 </div>
                 <p
                   style={{

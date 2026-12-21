@@ -51,10 +51,10 @@ const CANONICAL_STAGES: ProficiencyStage[] = [
 
 function getLessonTypeLabel(
   lessonType: TodayLessonSnap['lessonType']
-): string {
+): string | null {
   if (lessonType === 'checkpoint') return 'Unit Checkpoint';
   if (lessonType === 'roleplay') return 'Roleplay';
-  return 'Standard';
+  return null;
 }
 
 function pickFocusLesson(snapshot: TodayUnitSnapshot): TodayLessonSnap | null {
@@ -84,6 +84,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
       ? selectedUnitOverride.value
       : data.selectedUnitId;
   const [, setUrduSupport] = useState(student.urduSupport);
+  const [expandedUnitId, setExpandedUnitId] = useState<string | null>(null);
   const [xpOverride, setXpOverride] = useState<{
     baseXp: number;
     value: number;
@@ -168,12 +169,49 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     ? Math.min(5, Math.max(0, focusLesson.completedStepsCount))
     : 0;
   const overallMasteryTone = getProgressTone(data.overallProgressPct);
+  const masteryPillStyle =
+    data.overallProgressPct < 20
+      ? {
+          background: '#F0FDF4',
+          borderColor: '#BBF7D0',
+          color: '#065F46',
+        }
+      : {
+          background: overallMasteryTone.pillBgHex,
+          borderColor: overallMasteryTone.pillBorderHex,
+          color: overallMasteryTone.textHex,
+        };
   const unitMasteryTone = getProgressTone(selectedSnapshot.unit.progressPct);
   const isRecommendedMatch =
     focusLesson !== null && focusLesson.id === data.recommendedLesson.lessonId;
   const missionSummary = isRecommendedMatch
     ? data.recommendedLesson.summary
     : selectedSnapshot.unit.summary;
+
+  const showAllLessons = expandedUnitId === selectedSnapshot.unit.id;
+  const focusIdx = focusLesson
+    ? Math.max(
+        0,
+        selectedSnapshot.lessons.findIndex((l) => l.id === focusLesson.id)
+      )
+    : 0;
+  const collapsedLessonIds = new Set<string>();
+  if (selectedSnapshot.lessons.length <= 3) {
+    for (const l of selectedSnapshot.lessons) collapsedLessonIds.add(l.id);
+  } else if (focusIdx <= 2) {
+    for (const l of selectedSnapshot.lessons.slice(0, 3)) {
+      collapsedLessonIds.add(l.id);
+    }
+  } else {
+    const first = selectedSnapshot.lessons[0];
+    const current = selectedSnapshot.lessons[focusIdx];
+    const neighbor =
+      selectedSnapshot.lessons[focusIdx + 1] ??
+      selectedSnapshot.lessons[focusIdx - 1];
+    if (first) collapsedLessonIds.add(first.id);
+    if (current) collapsedLessonIds.add(current.id);
+    if (neighbor) collapsedLessonIds.add(neighbor.id);
+  }
 
   return (
     <div className="today-studio-shell">
@@ -183,7 +221,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
           <div className="today-welcome-eyebrow">
             <Link
               href={`/learning-path?stage=${encodeURIComponent(selectedSnapshot.unit.stage)}`}
-              className="badge badge-teal today-stage-badge-link"
+              className="badge badge-stage-prominent today-stage-badge-link"
               title={`Explore ${selectedSnapshot.unit.stage} Stage in All Units`}
             >
               {selectedSnapshot.unit.stage} Stage
@@ -202,11 +240,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
           <span
             className="badge today-stat-pill"
             title={`${data.overallProgressPct}% overall path mastery · ${displayedFluencyXp.toLocaleString('en-US')} Fluency XP`}
-            style={{
-              background: overallMasteryTone.pillBgHex,
-              borderColor: overallMasteryTone.pillBorderHex,
-              color: overallMasteryTone.textHex,
-            }}
+            style={masteryPillStyle}
           >
             <Trophy size={16} aria-hidden="true" />
             <span className="mono">{data.overallProgressPct}% Mastery</span>
@@ -280,7 +314,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               <div className="today-mission-actions">
                 <Link
                   href={`/lessons/${focusLesson.id}`}
-                  className="btn btn-white today-hero-start-btn"
+                  className="btn btn-primary today-hero-start-btn"
                 >
                   <span>
                     {completedStepsCount > 0
@@ -291,33 +325,33 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               </div>
             ) : null}
           </section>
+
+          {/* Integrated Hero-Footer Quick Practice & Studio Strip */}
+          <nav
+            className="today-quick-launch-bar"
+            aria-label="Quick practice shortcuts"
+          >
+            <Link
+              href={`/speaking-studio?unit=${encodeURIComponent(selectedSnapshot.unit.id)}`}
+              className="today-quick-chip"
+            >
+              <Mic size={14} aria-hidden="true" />
+              <span>2-Min AI Voice Chat</span>
+            </Link>
+            <Link
+              href={`/practice/vocabulary?unit=${encodeURIComponent(selectedSnapshot.unit.id)}`}
+              className="today-quick-chip"
+            >
+              <Layers size={14} aria-hidden="true" />
+              <span>Unit Vocabulary Deck</span>
+            </Link>
+            <Link href="/ielts" className="today-quick-chip">
+              <GraduationCap size={14} aria-hidden="true" />
+              <span>IELTS Band 7.5+ Studio</span>
+            </Link>
+          </nav>
         </div>
       </div>
-
-      {/* Quick Practice & Studio Strip */}
-      <nav
-        className="today-quick-launch-bar"
-        aria-label="Quick practice shortcuts"
-      >
-        <Link
-          href={`/speaking-studio?unit=${encodeURIComponent(selectedSnapshot.unit.id)}`}
-          className="today-quick-chip"
-        >
-          <Mic size={14} aria-hidden="true" />
-          <span>2-Min AI Voice Chat</span>
-        </Link>
-        <Link
-          href={`/practice/vocabulary?unit=${encodeURIComponent(selectedSnapshot.unit.id)}`}
-          className="today-quick-chip"
-        >
-          <Layers size={14} aria-hidden="true" />
-          <span>Unit Vocabulary Deck</span>
-        </Link>
-        <Link href="/ielts" className="today-quick-chip">
-          <GraduationCap size={14} aria-hidden="true" />
-          <span>IELTS Band 7.5+ Studio</span>
-        </Link>
-      </nav>
 
       {/* BAND 2 — Full-Width Guided Lesson Unit Spine (100% Open Access) */}
       <div className="today-band-2">
@@ -328,9 +362,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
           <div className="today-card-head today-spine-head">
             <div style={{ minWidth: 0 }}>
               <div className="today-spine-eyebrow-row">
-                <span className="badge badge-teal">
-                  {selectedSnapshot.unit.stage} Stage
-                </span>
                 <span className="badge badge-neutral mono">
                   {selectedSnapshot.unit.lessonsCompleted}/
                   {selectedSnapshot.unit.totalLessons} Lessons Mastered
@@ -400,11 +431,16 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 5,
                 Math.max(0, lesson.completedStepsCount)
               );
+              const lessonTypeLabel = getLessonTypeLabel(lesson.lessonType);
+              const isCollapsedExtra =
+                !showAllLessons && !collapsedLessonIds.has(lesson.id);
 
               return (
                 <article
                   key={lesson.id}
-                  className={`today-spine-row ${rowState}`}
+                  className={`today-spine-row ${rowState}${
+                    isCollapsedExtra ? ' is-today-collapsed-extra' : ''
+                  }`}
                 >
                   <div className="today-spine-rail" aria-hidden="true">
                     <span className={`today-spine-orb ${rowState}`}>
@@ -418,17 +454,20 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
                   <div className="today-spine-body">
                     <div className="today-spine-meta-top">
-                      <span
-                        className={`badge ${
-                          lesson.lessonType === 'checkpoint'
-                            ? 'badge-amber'
-                            : lesson.lessonType === 'roleplay'
-                              ? 'badge-teal'
-                              : 'badge-neutral'
-                        }`}
-                      >
-                        {getLessonTypeLabel(lesson.lessonType)}
-                      </span>
+                      {isNext ? (
+                        <span className="badge badge-teal">Up Next</span>
+                      ) : null}
+                      {lessonTypeLabel ? (
+                        <span
+                          className={`badge ${
+                            lesson.lessonType === 'checkpoint'
+                              ? 'badge-amber'
+                              : 'badge-teal'
+                          }`}
+                        >
+                          {lessonTypeLabel}
+                        </span>
+                      ) : null}
                       <span className="today-spine-time">
                         {lesson.speakingMin}m speaking · {lesson.totalMin}m total
                       </span>
@@ -461,13 +500,15 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                     <Link
                       href={`/lessons/${lesson.id}`}
                       className={`btn ${
-                        isNext ? 'btn-primary' : 'btn-secondary'
+                        isNext ? 'btn-outline-teal' : 'btn-secondary'
                       } btn-sm`}
                     >
                       {isCompleted
                         ? 'Review'
-                        : isNext && stepsDone > 0
-                          ? 'Continue →'
+                        : isNext
+                          ? stepsDone > 0
+                            ? 'Continue'
+                            : 'Open Steps'
                           : 'Start →'}
                     </Link>
                   </div>
@@ -475,6 +516,25 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               );
             })}
           </div>
+
+          {selectedSnapshot.lessons.length > 3 ? (
+            <button
+              type="button"
+              className="today-spine-expand-btn print-hide"
+              aria-expanded={showAllLessons}
+              onClick={() =>
+                setExpandedUnitId((prev) =>
+                  prev === selectedSnapshot.unit.id
+                    ? null
+                    : selectedSnapshot.unit.id
+                )
+              }
+            >
+              {showAllLessons
+                ? 'Show Focused 3-Lesson View ▲'
+                : `Show All ${selectedSnapshot.lessons.length} Lessons in Unit ${selectedSnapshot.unit.orderIndex} ▾`}
+            </button>
+          ) : null}
 
           {/* Bottom Unit Mastery Summary Footer */}
           <div className="today-spine-footer">

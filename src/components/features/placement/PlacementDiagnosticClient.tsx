@@ -856,7 +856,7 @@ export function PlacementDiagnosticClient({
             marginTop: '4px',
           }}
         >
-          Answer 3 short voice prompts aloud so SpeakUp by Mualim can recommend
+          Answer 3 short voice questions aloud so SpeakUp by Mualim can recommend
           whether you start at <strong>Foundation</strong>,{' '}
           <strong>Developing</strong>, or <strong>Intermediate</strong> Stage.
         </p>
@@ -905,7 +905,7 @@ export function PlacementDiagnosticClient({
                 }
               >
                 <span>
-                  {answered ? '✓ ' : ''}Prompt {promptItem.stepNumber} ·{' '}
+                  {answered ? '✓ ' : ''}Question {promptItem.stepNumber} ·{' '}
                   {promptItem.shortTitle}
                 </span>
               </button>
@@ -932,7 +932,7 @@ export function PlacementDiagnosticClient({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span className="badge badge-teal">
-                Prompt {currentPrompt.stepNumber} of {PLACEMENT_PROMPTS.length}
+                Question {currentPrompt.stepNumber} of {PLACEMENT_PROMPTS.length}
               </span>
               <span className="badge badge-neutral mono">
                 <Clock size={12} aria-hidden="true" />
@@ -960,10 +960,10 @@ export function PlacementDiagnosticClient({
               )}
               <span>
                 {isPromptLoading
-                  ? 'Loading Prompt…'
+                  ? 'Loading Question…'
                   : isPromptPlaying
-                    ? 'Stop Prompt'
-                    : 'Listen to Prompt'}
+                    ? 'Stop Question'
+                    : 'Listen to Question'}
               </span>
             </button>
           </div>
@@ -1312,7 +1312,7 @@ export function PlacementDiagnosticClient({
                   disabled={!canAdvance}
                   onClick={handleGoNextPrompt}
                 >
-                  <span>Next Prompt →</span>
+                  <span>Next Question →</span>
                 </button>
               )}
             </div>

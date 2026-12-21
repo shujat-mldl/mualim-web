@@ -282,7 +282,7 @@ export default async function ProgressPage({
             </svg>
 
             <div style={{ minWidth: 0, flex: 1 }}>
-              <span className="hero-eyebrow-pill">
+              <span className="hero-eyebrow-pill badge-stage-prominent">
                 SpeakUp Mastery Passport · {student.currentStage} Stage
               </span>
               <h1

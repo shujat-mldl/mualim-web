@@ -66,7 +66,7 @@ export const IELTS_ERROR_GENOME_FAMILY_LABELS: Readonly<
   },
   eg_macro_overview_prompt_omission: {
     code: 'EG-06',
-    title: 'Macro-Overview & Prompt Coverage',
+    title: 'Macro-Overview & Task Coverage',
     focusSummary:
       'Task 1 macro-trend synthesis, visual comparisons & complete dual-part Task 2 coverage',
   },
@@ -80,7 +80,7 @@ export const IELTS_ERROR_GENOME_FAMILY_LABELS: Readonly<
     code: 'EG-08',
     title: 'Memorized Cliche & Register Calibration',
     focusSummary:
-      'Eliminating canned essay idioms, prompt copying & GT letter tone mismatches',
+      'Eliminating canned essay idioms, question copying & GT letter tone mismatches',
   },
   eg_contrastive_valency_conjunction: {
     code: 'EG-09',

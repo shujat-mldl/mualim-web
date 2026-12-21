@@ -177,7 +177,7 @@ export async function loadSpeakingStudioContext(searchParams: {
   let todaySpeakingSec = 18 * 60;
   let initialMicMode: MicModeDb = 'click';
   let initialSpaceShortcut = false;
-  let urduSupport = true;
+  let urduSupport = false;
 
   if (!isSupabaseServerConfigured()) {
     if (process.env.NODE_ENV === 'production') {
@@ -216,7 +216,7 @@ export async function loadSpeakingStudioContext(searchParams: {
       fluencyXp = profile.fluency_xp;
       initialMicMode = profile.mic_mode;
       initialSpaceShortcut = profile.space_shortcut;
-      urduSupport = profile.urdu_support;
+      urduSupport = profile.urdu_support ?? false;
     }
 
     todaySpeakingSec = (sessionsRes.data ?? []).reduce(

@@ -936,7 +936,7 @@ export async function submitIeltsWritingMasteryAction(
     return {
       ok: false,
       error:
-        'Please write at least 30 valid English words addressing the prompt before grading.',
+        'Please write at least 30 valid English words addressing the task question before grading.',
       evaluation: null,
       completedStages: [],
     };
@@ -2281,7 +2281,7 @@ export async function submitIeltsMockSimulationAction(
               promptId: 'sim-part1-q1',
               partLabel: 'part1',
               promptText:
-                mastery.part1Questions?.[0] ?? 'Part 1 Interview Prompt',
+                mastery.part1Questions?.[0] ?? 'Part 1 Interview Question',
               transcript: '',
               durationSec: 0,
               inputMode: 'typed_quiet_lab',

@@ -249,7 +249,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'Could not verify the generated writing prompt cleanly. Click Generate Fresh Drill to try again.',
+            'Could not verify the generated writing topic cleanly. Click Generate Fresh Drill to try again.',
         },
         { status: 502 }
       );

@@ -205,7 +205,7 @@ function buildDefaultStrengthSummary(
       discourseMarkersMatched.length > 0
         ? ` using clear signposts like "${discourseMarkersMatched.slice(0, 2).join('" and "')}"`
         : '';
-    return `You sustained fluent, organized spoken answers across all three prompts${markerSnippet}, showing strong readiness for Intermediate discussion and academic explanation.`;
+    return `You sustained fluent, organized spoken answers across all three questions${markerSnippet}, showing strong readiness for Intermediate discussion and academic explanation.`;
   }
   if (stage === 'developing') {
     return 'You expressed clear everyday and past-event ideas aloud with steady pacing, showing strong readiness to start at the Developing Stage.';
@@ -218,7 +218,7 @@ function buildDefaultFocusNextTip(
   wasCappedBySpeechFloor: boolean
 ): string {
   if (wasCappedBySpeechFloor) {
-    return 'Your ideas were clear — aim to speak a little longer on each prompt with two supporting details and linking phrases like "because" and "as a result" as you progress.';
+    return 'Your ideas were clear — aim to speak a little longer on each question with two supporting details and linking phrases like "because" and "as a result" as you progress.';
   }
   if (stage === 'intermediate') {
     return 'Focus on polishing complex connectors, precise academic vocabulary, and balanced counter-arguments to earn your way into the Advanced Stage.';

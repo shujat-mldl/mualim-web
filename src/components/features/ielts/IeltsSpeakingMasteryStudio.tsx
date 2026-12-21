@@ -798,7 +798,7 @@ export function IeltsSpeakingMasteryStudio({
       showToast(
         res.evaluation.passed
           ? `Speaking Examiner Score: Band ${res.evaluation.overallBand.toFixed(1)} — Stage 4 Passed!`
-          : `Graded at Band ${res.evaluation.overallBand.toFixed(1)} — Answer every prompt with full 3-sentence expansion to pass.`,
+          : `Graded at Band ${res.evaluation.overallBand.toFixed(1)} — Answer every question with full 3-sentence expansion to pass.`,
         res.evaluation.passed ? 'success' : 'warn'
       );
     });
@@ -900,7 +900,7 @@ export function IeltsSpeakingMasteryStudio({
             </span>
             <span className="badge badge-gold mono">
               {liveTelemetry.answeredPromptCount} / {liveTelemetry.promptCount}{' '}
-              Prompts Answered
+              Questions Answered
             </span>
           </div>
 
@@ -1112,7 +1112,7 @@ export function IeltsSpeakingMasteryStudio({
           >
             3-Sentence Target:{' '}
             {liveTelemetry.answeredPromptCount === 0
-              ? 'Aim for 25–45 words/prompt'
+              ? 'Aim for 25–45 words/question'
               : liveTelemetry.shortClippedAnswerCount === 0
                 ? 'Well-Expanded ✓'
                 : `${liveTelemetry.shortClippedAnswerCount} Short / Clipped Answer(s)`}
@@ -1676,7 +1676,7 @@ export function IeltsSpeakingMasteryStudio({
                         }
                       >
                         <Volume2 size={12} aria-hidden="true" />
-                        <span>Deliver Prompt Cue</span>
+                        <span>Deliver Question Cue</span>
                       </button>
                       {slot.examinerPushbackProbe ? (
                         <button
@@ -1805,7 +1805,7 @@ export function IeltsSpeakingMasteryStudio({
                 {evaluation.overallBand.toFixed(1)} —{' '}
                 {evaluation.passed
                   ? 'Stage 4 Speaking Mastery Passed!'
-                  : 'Target: Band 6.0+ & All Prompts Expanded'}
+                  : 'Target: Band 6.0+ & All Questions Expanded'}
               </strong>
               <div className="ielts-reading-summary-metrics mono">
                 <span>Words: {evaluation.telemetry.totalWords}</span>

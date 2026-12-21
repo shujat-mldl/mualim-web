@@ -1968,7 +1968,7 @@ export function IeltsHubClient({
                   setDossierTab('speaking');
                 }}
               >
-                Speaking Part 3 Prompts (
+                Speaking Part 3 Questions (
                 {activeDossier.content.speakingPart3PracticePrompts.length})
               </button>
               <button
@@ -2130,7 +2130,7 @@ export function IeltsHubClient({
                         >
                           <div className="ielts-dossier-speaking-head">
                             <span className="badge badge-emerald mono">
-                              Part 3 Prompt {idx + 1}
+                              Part 3 Question {idx + 1}
                             </span>
                             <button
                               type="button"
@@ -2138,7 +2138,7 @@ export function IeltsHubClient({
                               onClick={() => speakEnglishText(prompt, 0.95)}
                             >
                               <Volume2 size={14} aria-hidden="true" />
-                              <span>Listen to Prompt</span>
+                              <span>Listen to Question</span>
                             </button>
                           </div>
 
@@ -2214,7 +2214,7 @@ export function IeltsHubClient({
                   <div className="ielts-debate-card">
                     <div className="ielts-debate-card-head">
                       <span className="badge badge-emerald">
-                        Concession–Refutation Prompt
+                        Concession–Refutation Question
                       </span>
                       <h3 className="ielts-debate-question">
                         {forgeEvaluation.activePair.debateQuestion}
