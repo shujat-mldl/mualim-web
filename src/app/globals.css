@@ -7580,7 +7580,6 @@ select.form-select:not(.game-unit-select) {
   .puzzle-opt-btn:active:not(:disabled),
   .gym-tile-option:active:not(:disabled),
   .btn-feature-gold:active:not(:disabled),
-  .first-steps-win-tile:hover,
   .contextual-tour-primary-btn:active:not(:disabled) {
     transform: none !important;
   }
@@ -8010,173 +8009,9 @@ select.form-select:not(.game-unit-select) {
 .contextual-tour-audio-btn:focus-visible,
 .contextual-tour-skip-btn:focus-visible,
 .contextual-tour-back-btn:focus-visible,
-.contextual-tour-primary-btn:focus-visible,
-.first-steps-dismiss-btn:focus-visible,
-.first-steps-win-tile:focus-visible {
+.contextual-tour-primary-btn:focus-visible {
   outline: 3px solid #F59E0B;
   outline-offset: 2px;
-}
-
-/* Zero-Progress "Your First 3 Wins" Starter Quest Card */
-.first-steps-quest-card {
-  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 54%, #FFFBEB 100%);
-  border: 2px solid #10B981;
-  border-radius: 22px;
-  padding: 20px 22px;
-  box-shadow:
-    0 8px 24px rgba(4, 72, 60, 0.08),
-    0 3px 0 rgba(16, 185, 129, 0.28);
-}
-
-.first-steps-quest-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.first-steps-quest-heading-wrap {
-  min-width: 0;
-  flex: 1 1 300px;
-}
-
-.first-steps-gold-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: #FEF3C7;
-  border: 1.5px solid #F59E0B;
-  color: #92400E;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.first-steps-quest-title {
-  font-size: 22px;
-  font-weight: 800;
-  color: #064E3B;
-  line-height: 1.25;
-  margin: 8px 0 0;
-}
-
-.first-steps-quest-controls {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.first-steps-dismiss-btn {
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: 12px;
-  border: 1.5px solid #CBD5E1;
-  background: #FFFFFF;
-  color: #334155;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.first-steps-dismiss-btn:hover {
-  background: #F1F5F9;
-  border-color: #64748B;
-  color: #0F172A;
-}
-
-.first-steps-urdu-wrap {
-  margin-top: 12px;
-}
-
-.first-steps-win-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-}
-
-.first-steps-win-tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 15px 16px;
-  border-radius: 16px;
-  background: #FFFFFF;
-  border: 2px solid #A7F3D0;
-  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.12);
-  text-decoration: none;
-  color: #0F172A;
-  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.first-steps-win-tile:hover {
-  border-color: #10B981;
-  transform: translateY(-2px);
-  box-shadow:
-    0 6px 16px rgba(4, 72, 60, 0.12),
-    0 3px 0 #10B981;
-}
-
-.first-steps-win-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.first-steps-win-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.first-steps-win-icon.is-emerald {
-  background: #D1FAE5;
-  color: #065F46;
-}
-
-.first-steps-win-icon.is-gold {
-  background: #FEF3C7;
-  color: #92400E;
-}
-
-.first-steps-win-icon.is-teal {
-  background: #CCFBF1;
-  color: #0F766E;
-}
-
-.first-steps-win-title {
-  font-size: 16px;
-  font-weight: 800;
-  color: #064E3B;
-  line-height: 1.3;
-}
-
-.first-steps-win-copy {
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #334155;
-  margin: 0;
-}
-
-.first-steps-win-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 14px;
-  font-weight: 800;
-  color: #0F766E;
-  margin-top: 2px;
 }
 
 /* Phase 2 — Inline Sub-Beat Progressive Disclosure Strips */
@@ -8372,12 +8207,6 @@ select.form-select:not(.game-unit-select) {
   outline-offset: 2px;
 }
 
-@media (max-width: 960px) {
-  .first-steps-win-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 720px) {
   .contextual-tour-dock.dock-bottom-right,
   .contextual-tour-dock.dock-bottom-left {
@@ -8398,12 +8227,6 @@ select.form-select:not(.game-unit-select) {
   }
   .contextual-tour-dock.is-custom-pos {
     width: min(344px, calc(100vw - 24px));
-  }
-  .first-steps-quest-card {
-    padding: 16px;
-  }
-  .first-steps-quest-title {
-    font-size: 19px;
   }
   .progressive-subguide-strip {
     padding: 13px 14px;
@@ -9344,7 +9167,6 @@ select.form-select:not(.game-unit-select) {
   .progressive-subguide-strip,
   .tour-spotlight-ring,
   .contextual-tour-dock,
-  .first-steps-quest-card,
   .guide-hud-pill {
     display: none !important;
   }

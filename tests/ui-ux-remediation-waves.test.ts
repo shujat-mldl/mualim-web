@@ -239,5 +239,12 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
       'UI_UX_DESIGN_SPECIFICATION.md must reflect current compact TodayStudioClient truth'
     );
     assert.match(uiSpec, /MobileBottomNav\.tsx/);
+    assert.equal(
+      existsSync(
+        resolve(ROOT, 'src/components/features/onboarding/FirstStepsQuestCard.tsx')
+      ),
+      false,
+      'FirstStepsQuestCard.tsx must be removed so Today opens cleanly without the First-Time Learner Guide wall'
+    );
   });
 });

@@ -542,7 +542,6 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'src/lib/onboarding/onboarding-state.ts',
       'src/lib/onboarding/tour-registry.ts',
       'src/components/features/onboarding/ContextualTourOverlay.tsx',
-      'src/components/features/onboarding/FirstStepsQuestCard.tsx',
       'src/components/features/onboarding/LessonStepProgressiveGuide.tsx',
       'src/components/features/onboarding/SpeakingStudioProgressiveGuide.tsx',
       'src/components/features/onboarding/PracticeLabProgressiveGuide.tsx',
@@ -608,16 +607,11 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.match(overlaySource, /Drag to move/);
     assert.match(overlaySource, /Reset guide position/);
 
-    // FirstStepsQuestCard semantic heading & session-only contracts
-    const starterCardSource = readRepoFile(
-      'src/components/features/onboarding/FirstStepsQuestCard.tsx'
+    // First-time learner banner card removed from TodayStudioClient to keep Today hero immediately above the fold
+    const todayStudioSource = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
     );
-    assert.match(starterCardSource, /<h2\b/);
-    assert.doesNotMatch(starterCardSource, /<h3\b/);
-    assert.match(starterCardSource, /dispatchOpenContextualGuide/);
-    assert.match(starterCardSource, /dismissStarterQuestForSession/);
-    assert.match(starterCardSource, /getOnboardingTourForRoute\('today'\)/);
-    assert.match(starterCardSource, /Start \{todayStepCount\}-Step Page Tour/);
+    assert.doesNotMatch(todayStudioSource, /FirstStepsQuestCard/);
 
     // Topbar & AppShell wiring
     const topbarSource = readRepoFile('src/components/layout/Topbar.tsx');
@@ -667,7 +661,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
     assert.match(
       cssSource,
-      /@media\s+print\s*\{[\s\S]*\.tour-leader-arrow-svg,[\s\S]*\.tour-target-pointer-tag,[\s\S]*\.progressive-subguide-strip,[\s\S]*\.tour-spotlight-ring,[\s\S]*\.contextual-tour-dock,[\s\S]*\.first-steps-quest-card,[\s\S]*\.guide-hud-pill\s*\{[\s\S]*display:\s*none !important;/,
+      /@media\s+print\s*\{[\s\S]*\.tour-leader-arrow-svg,[\s\S]*\.tour-target-pointer-tag,[\s\S]*\.progressive-subguide-strip,[\s\S]*\.tour-spotlight-ring,[\s\S]*\.contextual-tour-dock,[\s\S]*\.guide-hud-pill\s*\{[\s\S]*display:\s*none !important;/,
       'Onboarding chrome, leader arrow, pointer beak, and progressive sub-guides must be hidden in @media print'
     );
   });
@@ -677,9 +671,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     const overlaySource = readRepoFile(
       'src/components/features/onboarding/ContextualTourOverlay.tsx'
     );
-    const starterCardSource = readRepoFile(
-      'src/components/features/onboarding/FirstStepsQuestCard.tsx'
-    );
+
 
     assert.match(
       overlaySource,
@@ -692,16 +684,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'ContextualTourOverlay must not drop zero-progress onboarding at placement XP > 0'
     );
 
-    assert.match(
-      starterCardSource,
-      /Boolean\(student\.hasZeroProgress\)\s*&&\s*liveFluencyXp\s*<=\s*student\.fluencyXp/,
-      'FirstStepsQuestCard must keep starter quest visible when a zero-progress student has placement bonus XP'
-    );
-    assert.doesNotMatch(
-      starterCardSource,
-      /liveFluencyXp\s*===\s*0/,
-      'FirstStepsQuestCard must not drop zero-progress starter quest at placement XP > 0'
-    );
+
 
     // 2. Session-only sub-guide dismissal lifecycle (zero localStorage calls)
     const originalWindow = globalThis.window;

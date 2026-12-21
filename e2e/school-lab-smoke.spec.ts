@@ -1095,17 +1095,11 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     // 1. Open Today's Studio in deterministic zero-progress preview (?onboarding=1)
     await page.goto('/dashboard?onboarding=1');
 
-    const starterQuestHeading = page.getByRole('heading', {
-      name: 'Welcome to SpeakUp! Here Are Your First 3 Wins',
-    });
+    await expect(page.locator('.first-steps-quest-card')).toHaveCount(0);
     const tourDock = page.getByRole('region', {
       name: 'Interactive page guide',
     });
 
-    await expect(starterQuestHeading).toBeVisible();
-    await expect(
-      page.getByRole('button', { name: 'Start 4-Step Page Tour' })
-    ).toBeVisible();
     await expect(tourDock).toBeVisible();
     await expect(tourDock).toContainText('Step 1 of 4');
     await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
@@ -1173,19 +1167,14 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(tourDock).toBeVisible();
     await expect(tourDock).toContainText('Step 1 of 4');
 
-    // 5. Dismiss both tour and starter quest, then verify sign-out session reset brings both back automatically
+    // 5. Dismiss tour, then verify sign-out session reset brings the spotlight tour back automatically
     await tourDock.getByRole('button', { name: 'Skip Guide' }).click();
     await expect(tourDock).toBeHidden();
-    await page
-      .getByRole('button', { name: 'Hide for This Session' })
-      .click();
-    await expect(starterQuestHeading).toBeHidden();
 
     await page.evaluate(() => {
       window.dispatchEvent(new CustomEvent('mualim:signout'));
     });
     await page.goto('/dashboard?onboarding=1');
-    await expect(starterQuestHeading).toBeVisible();
     await expect(tourDock).toBeVisible();
     await expect(tourDock).toContainText('Step 1 of 4');
 

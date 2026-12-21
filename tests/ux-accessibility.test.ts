@@ -416,6 +416,7 @@ describe('Audit Wave C (F-10 & F-16..F-26): A4 Print TRF, Urdu + Typo-Tolerant S
       'src/components/features/dashboard/AssignmentsRetriesCard.tsx',
       'src/components/features/dashboard/CompetenciesCard.tsx',
       'src/components/features/dashboard/StageProgressBar.tsx',
+      'src/components/features/onboarding/FirstStepsQuestCard.tsx',
       'src/components/ui/MilestonePlaceholder.tsx',
     ]) {
       assert.equal(

@@ -17,7 +17,6 @@ import {
   Mic,
   Trophy,
 } from 'lucide-react';
-import { FirstStepsQuestCard } from '@/components/features/onboarding/FirstStepsQuestCard';
 import { PlacementInviteBanner } from '@/components/features/placement/PlacementInviteBanner';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import {
@@ -213,15 +212,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
           </span>
         </div>
       </header>
-
-      {/* Zero-Progress "Your First 3 Wins" Guided Starter Quest */}
-      <FirstStepsQuestCard
-        student={student}
-        firstLessonId={focusLesson?.id ?? data.recommendedLesson.lessonId}
-        showPlacementInvite={Boolean(data.showPlacementInvite)}
-        urduSupport={urduSupport}
-        liveFluencyXp={displayedFluencyXp}
-      />
 
       {/* Optional 3-Minute Spoken Placement Invite Banner */}
       <PlacementInviteBanner
