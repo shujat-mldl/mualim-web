@@ -179,6 +179,19 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     const stepper = page.locator('[data-tour="ielts-five-stage-stepper"]');
     await expect(stepper).toBeVisible();
 
+    // Stage 1 interactive Strategy Micro-Check gates "Mark Overview Understood & Continue →"
+    const stage1MicroCheck = page.locator('.ielts-overview-microcheck');
+    await expect(stage1MicroCheck).toBeVisible();
+    const markOverviewBtn = page.getByRole('button', {
+      name: /Mark Overview Understood & Continue/i,
+    });
+    await expect(markOverviewBtn).toBeDisabled();
+    await stage1MicroCheck.locator('[data-strategy-kind="shift"]').click();
+    await expect(
+      stage1MicroCheck.getByText(/Band 7\.5\+ Strategy Move Locked In/i)
+    ).toBeVisible();
+    await expect(markOverviewBtn).toBeEnabled();
+
     // Navigate freely through Stages 1 -> 2 -> 3 -> 4 -> 5 prior to starting Recall
     await stepper.getByRole('tab', { name: /ELI5/i }).click();
     await expect(page.locator('[data-tour="ielts-eli5-card"]')).toBeVisible();

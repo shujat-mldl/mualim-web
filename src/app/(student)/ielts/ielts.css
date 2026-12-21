@@ -6016,3 +6016,148 @@
   flex-wrap: wrap;
   margin-bottom: 8px;
 }
+
+/* ==========================================================================
+   Wave 6 — IELTS Stage 1 Quick Strategy Check & Collapsible Context Drawer
+   ========================================================================== */
+
+.ielts-overview-microcheck {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-overview-microcheck-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-overview-microcheck-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.ielts-overview-microcheck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ielts-overview-microcheck-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 12px 14px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  color: var(--ink-800);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ielts-overview-microcheck-btn:hover {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+}
+
+.ielts-overview-microcheck-btn.is-correct {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #064E3B;
+}
+
+.ielts-overview-microcheck-btn.is-wrong {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #78350F;
+}
+
+.ielts-overview-microcheck-tag {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal-700);
+}
+
+.ielts-overview-microcheck-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ielts-overview-microcheck-feedback {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ielts-overview-microcheck-feedback.is-trap {
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  color: #78350F;
+}
+
+.ielts-overview-microcheck-feedback.is-shift {
+  background: #ECFDF5;
+  border: 1.5px solid #86EFAC;
+  color: #14532D;
+}
+
+.ielts-overview-context-drawer {
+  margin-top: 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  padding: 10px 14px;
+}
+
+.ielts-overview-drawer-summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--teal-700);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+}
+
+.ielts-overview-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ielts-overview-drawer-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-stage-footer-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-600);
+}
+
+@media (max-width: 720px) {
+  .ielts-overview-microcheck-grid {
+    grid-template-columns: 1fr;
+  }
+}

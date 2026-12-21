@@ -27,6 +27,9 @@ interface RecordingDockProps {
   shouldWrapUp: boolean;
   errorMessage: string | null;
   recoveryStrategy: RetryRecoveryStrategy;
+  fastHoldTapHint?: boolean;
+  onSwitchToClickMode?: () => void;
+  onDismissFastHoldTapHint?: () => void;
   onClickMic: () => void;
   onHoldPointerDown: () => void;
   onHoldPointerUp: () => void;
@@ -49,6 +52,9 @@ export function RecordingDock({
   shouldWrapUp,
   errorMessage,
   recoveryStrategy,
+  fastHoldTapHint = false,
+  onSwitchToClickMode,
+  onDismissFastHoldTapHint,
   onClickMic,
   onHoldPointerDown,
   onHoldPointerUp,
@@ -163,6 +169,37 @@ export function RecordingDock({
                 </button>
               </>
             )}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Fast-tap Hold-Mode recovery banner */}
+      {fastHoldTapHint && micMode === 'hold' && !isRecording ? (
+        <div className="recording-fast-tap-banner" role="status">
+          <span className="recording-fast-tap-copy">
+            Tapped too fast! In Hold mode, keep pressing while you speak — or
+            switch to 1-tap Click mode.
+          </span>
+          <div className="recording-fast-tap-actions">
+            {onSwitchToClickMode ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={onSwitchToClickMode}
+              >
+                Switch to Click Mode
+              </button>
+            ) : null}
+            {onDismissFastHoldTapHint ? (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                aria-label="Dismiss hold tip"
+                onClick={onDismissFastHoldTapHint}
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}

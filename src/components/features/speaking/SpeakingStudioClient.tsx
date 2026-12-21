@@ -25,6 +25,7 @@ import {
   type PartnerLabPersistedState,
 } from '@/components/features/speaking/PartnerTurnStage';
 import { RecordingDock } from '@/components/features/speaking/RecordingDock';
+import { SpeakingSubNav } from '@/components/features/speaking/SpeakingSubNav';
 import { StudioContextRail } from '@/components/features/speaking/StudioContextRail';
 import {
   TranscriptFeed,
@@ -120,6 +121,7 @@ export function SpeakingStudioClient({
   const [shouldWrapUp, setShouldWrapUp] = useState(false);
 
   const [micMode, setMicMode] = useState<MicModeDb>(context.initialMicMode);
+  const [fastHoldTapHintVisible, setFastHoldTapHintVisible] = useState(false);
   const [spaceShortcut, setSpaceShortcut] = useState<boolean>(
     context.initialSpaceShortcut
   );
@@ -688,6 +690,7 @@ export function SpeakingStudioClient({
 
     stopSpeechPlayback();
     stopStudentAudioPlayback();
+    setFastHoldTapHintVisible(false);
     setSpeechNotice(null);
     setErrorMessage(null);
     setPendingTurnRetry(null);
@@ -739,6 +742,9 @@ export function SpeakingStudioClient({
         recorder.cancel();
         setRecordingElapsedSec(0);
         setStudioState('idle');
+        if (heldMs < 900) {
+          setFastHoldTapHintVisible(true);
+        }
         showToast(
           'Hold the microphone for at least 2 seconds while speaking, then release.',
           'warn'
@@ -762,6 +768,7 @@ export function SpeakingStudioClient({
 
   const handleCancelRecording = useCallback(() => {
     cleanupHardware();
+    setFastHoldTapHintVisible(false);
     setStudioState('idle');
     showToast('Recording cancelled — ready when you are', 'warn');
   }, [cleanupHardware, showToast]);
@@ -882,6 +889,7 @@ export function SpeakingStudioClient({
 
   const handleMicModeChange = useCallback(
     (nextMode: MicModeDb) => {
+      setFastHoldTapHintVisible(false);
       if (nextMode === micMode) return;
       setMicMode(nextMode);
       void updateSpeakingPreferencesAction({ micMode: nextMode });
@@ -1016,6 +1024,13 @@ export function SpeakingStudioClient({
       data-tour="studio-stage"
       data-studio-mode={studioMode}
     >
+      <SpeakingSubNav
+        activeSurface={studioMode === 'partner' ? 'partner' : 'coach'}
+        unitId={selectedTopic.unitId ?? undefined}
+        lessonId={selectedTopic.lessonId ?? undefined}
+        topicTitle={selectedTopic.topicTitle}
+      />
+
       {/* Top Studio Mode & Playback Bar */}
       <div className="studio-top-hud">
         <div className="studio-top-hud-left">
@@ -1248,6 +1263,12 @@ export function SpeakingStudioClient({
               shouldWrapUp={shouldWrapUp}
               errorMessage={errorMessage}
               recoveryStrategy={recoveryStrategy}
+              fastHoldTapHint={micMode === 'hold' && fastHoldTapHintVisible}
+              onSwitchToClickMode={() => {
+                setFastHoldTapHintVisible(false);
+                handleMicModeChange('click');
+              }}
+              onDismissFastHoldTapHint={() => setFastHoldTapHintVisible(false)}
               onClickMic={handleClickMic}
               onHoldPointerDown={handleHoldPointerDown}
               onHoldPointerUp={handleHoldPointerUp}

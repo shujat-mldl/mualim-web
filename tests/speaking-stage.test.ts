@@ -196,6 +196,7 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
 
     const nonRecordingFiles = [
       'src/app/(student)/speaking-studio/page.tsx',
+      'src/components/features/speaking/SpeakingSubNav.tsx',
       'src/components/features/speaking/StudioContextRail.tsx',
       'src/components/features/speaking/TranscriptFeed.tsx',
       'src/components/features/speaking/SpeakingFeedbackClient.tsx',
@@ -209,6 +210,31 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
         `${file} must not contain active-recording blue tokens`
       );
     }
+
+    // Wave 6: SpeakingSubNav mounting + RecordingDock fast-tap hold recovery
+    const speakingSubNav = readRepoFile(
+      'src/components/features/speaking/SpeakingSubNav.tsx'
+    );
+    const studioClient = readRepoFile(
+      'src/components/features/speaking/SpeakingStudioClient.tsx'
+    );
+    const feedbackClient = readRepoFile(
+      'src/components/features/speaking/SpeakingFeedbackClient.tsx'
+    );
+    const feedbackPage = readRepoFile(
+      'src/app/(student)/feedback/[sessionId]/page.tsx'
+    );
+    const recordingDock = readRepoFile(
+      'src/components/features/speaking/RecordingDock.tsx'
+    );
+
+    assert.match(speakingSubNav, /speaking-subnav/);
+    assert.doesNotMatch(speakingSubNav, /studio-mode-switch|Speaking Studio Mode/);
+    assert.match(studioClient, /<SpeakingSubNav\b/);
+    assert.match(feedbackClient, /<SpeakingSubNav\b/);
+    assert.match(feedbackPage, /<SpeakingSubNav\b/);
+    assert.match(recordingDock, /recording-fast-tap-banner/);
+    assert.match(recordingDock, /Switch to Click Mode/);
   });
 });
 

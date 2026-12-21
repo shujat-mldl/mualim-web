@@ -13664,3 +13664,97 @@ select.form-select:not(.game-unit-select) {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* ==========================================================================
+   WAVE 6 — RESPONSIVE SPEAKING SUB-NAV (<= 960px) & FAST-TAP HOLD RECOVERY
+   ========================================================================== */
+
+.speaking-subnav {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.speaking-subnav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.speaking-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-700);
+  text-decoration: none;
+  flex: 1 1 auto;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.speaking-subnav-link:hover {
+  background: var(--teal-50);
+  color: var(--teal-700);
+}
+
+.speaking-subnav-link.active {
+  background: var(--teal-600);
+  color: #FFFFFF;
+}
+
+.speaking-subnav-link.active:hover {
+  background: var(--teal-700);
+  color: #FFFFFF;
+}
+
+@media (min-width: 961px) {
+  .speaking-subnav {
+    display: none;
+  }
+}
+
+.feedback-empty-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recording-fast-tap-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  color: #78350F;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.recording-fast-tap-copy {
+  flex: 1 1 240px;
+}
+
+.recording-fast-tap-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}

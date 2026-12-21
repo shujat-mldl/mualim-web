@@ -11,6 +11,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { CoachingRetryCard } from '@/components/features/speaking/CoachingRetryCard';
+import { SpeakingSubNav } from '@/components/features/speaking/SpeakingSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
@@ -104,6 +105,13 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
 
   return (
     <>
+      <SpeakingSubNav
+        activeSurface="feedback"
+        unitId={data.unitId ?? undefined}
+        lessonId={data.lessonId ?? undefined}
+        topicTitle={data.topicTitle}
+      />
+
       {/* Overall Summary Band — Expressive Coach & Fluency Score Hero */}
       <section className="feedback-hero-banner">
         <div

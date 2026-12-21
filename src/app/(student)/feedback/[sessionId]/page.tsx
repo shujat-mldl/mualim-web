@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { Mic, Sparkles, Users } from 'lucide-react';
 import { SpeakingFeedbackClient } from '@/components/features/speaking/SpeakingFeedbackClient';
+import { SpeakingSubNav } from '@/components/features/speaking/SpeakingSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import {
   findLatestCompletedFeedbackSessionId,
@@ -22,10 +23,12 @@ export default async function SpeakingFeedbackPage({
     }
 
     return (
-      <section
-        className="mualim-card feedback-empty-invitation-card"
-        aria-label="Start your first speaking session"
-      >
+      <div className="feedback-empty-shell">
+        <SpeakingSubNav activeSurface="feedback" />
+        <section
+          className="mualim-card feedback-empty-invitation-card"
+          aria-label="Start your first speaking session"
+        >
         <div className="feedback-empty-head">
           <SpeakUpCoachAvatar size={64} variant="natural" />
           <div className="feedback-empty-copy">
@@ -76,6 +79,7 @@ export default async function SpeakingFeedbackPage({
           </Link>
         </div>
       </section>
+      </div>
     );
   }
 

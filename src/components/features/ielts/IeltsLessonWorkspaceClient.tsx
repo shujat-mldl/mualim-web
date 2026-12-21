@@ -112,6 +112,13 @@ export function IeltsLessonWorkspaceClient({
   const [completedStages, setCompletedStages] = useState<number[]>(() =>
     normalizeIeltsCompletedStages(initialProgress.completedStages)
   );
+  const [stage1CheckChoice, setStage1CheckChoice] = useState<
+    'shift' | 'trap' | null
+  >(() =>
+    normalizeIeltsCompletedStages(initialProgress.completedStages).includes(0)
+      ? 'shift'
+      : null
+  );
   const [coreMicroCheckPassed, setCoreMicroCheckPassed] = useState<boolean>(
     initialProgress.coreMicroCheckPassed
   );
@@ -452,6 +459,38 @@ export function IeltsLessonWorkspaceClient({
   const activeStageMeta =
     IELTS_FIVE_STAGES[activeStageIndex] ?? IELTS_FIVE_STAGES[0]!;
   const showUrduMentalModel = urduSupport || localShowUrduModel;
+  const resolvedStage1Choice: 'shift' | 'trap' | null =
+    completedStages.includes(0) ? 'shift' : stage1CheckChoice;
+
+  // Deterministic option order for Stage 1 Strategy Micro-Check (charCode parity)
+  const stage1IdParity =
+    Array.from(slot.id).reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 2;
+  const stage1MicroOptions =
+    stage1IdParity === 0
+      ? ([
+          {
+            kind: 'shift' as const,
+            optionLabel: 'Option A',
+            text: content.overview.band75TargetShift,
+          },
+          {
+            kind: 'trap' as const,
+            optionLabel: 'Option B',
+            text: content.overview.band6CeilingTrap,
+          },
+        ] as const)
+      : ([
+          {
+            kind: 'trap' as const,
+            optionLabel: 'Option A',
+            text: content.overview.band6CeilingTrap,
+          },
+          {
+            kind: 'shift' as const,
+            optionLabel: 'Option B',
+            text: content.overview.band75TargetShift,
+          },
+        ] as const);
 
   // Deterministic option order for Stage 3 Micro-Check (zero SSR hydration mismatch)
   const microCheckOptions =
@@ -798,38 +837,104 @@ export function IeltsLessonWorkspaceClient({
             </div>
           </div>
 
-          <div className="ielts-scope-note-box">
-            <strong>Post-Unit-24 Scope Note:</strong>{' '}
-            {content.overview.postU24ScopeNote}
+          <div
+            className="ielts-overview-microcheck"
+            role="group"
+            aria-label="Stage 1 Band 7.5+ strategy check"
+          >
+            <div className="ielts-overview-microcheck-head">
+              <span className="badge badge-teal">15-Sec Check</span>
+              <h3>Quick Strategy Check: Spot the Band 7.5+ Move</h3>
+            </div>
+
+            <div className="ielts-overview-microcheck-grid">
+              {stage1MicroOptions.map((opt) => {
+                const isSelected = resolvedStage1Choice === opt.kind;
+                const stateClass = isSelected
+                  ? opt.kind === 'shift'
+                    ? ' is-correct'
+                    : ' is-wrong'
+                  : '';
+                return (
+                  <button
+                    key={opt.kind}
+                    type="button"
+                    data-strategy-kind={opt.kind}
+                    aria-pressed={isSelected}
+                    className={`ielts-overview-microcheck-btn${stateClass}`}
+                    onClick={() => setStage1CheckChoice(opt.kind)}
+                  >
+                    <span className="ielts-overview-microcheck-tag mono">
+                      {opt.optionLabel}
+                    </span>
+                    <span className="ielts-overview-microcheck-text">
+                      {opt.text}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {resolvedStage1Choice === 'trap' ? (
+              <div
+                className="ielts-overview-microcheck-feedback is-trap"
+                role="status"
+              >
+                Not quite — that habit locks your score at the Band 6.0 ceiling.
+                Tap the Band 7.5+ strategy move to lock it in.
+              </div>
+            ) : resolvedStage1Choice === 'shift' ? (
+              <div
+                className="ielts-overview-microcheck-feedback is-shift"
+                role="status"
+              >
+                ✓ Band 7.5+ Strategy Move Locked In
+              </div>
+            ) : null}
           </div>
 
-          <div
-            className="ielts-spiral-bridges-wrap"
+          <details
+            className="ielts-overview-context-drawer ielts-spiral-bridges-wrap"
             data-tour="ielts-lesson-bridges"
           >
-            <span className="ielts-spiral-label">
-              1-Click Spiral Foundation Bridges (Jump to Core Units Anytime):
-            </span>
-            <div className="ielts-spiral-chips">
-              {content.overview.spiralBridges.map((bridge) => (
-                <Link
-                  key={bridge.coreLessonId}
-                  href={`/lessons/${bridge.coreLessonId}`}
-                  className="ielts-spiral-chip"
-                  title={bridge.prerequisiteSkillLabel}
-                >
-                  <span>{resolveBridgeLabel(bridge)}</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              ))}
+            <summary className="ielts-overview-drawer-summary">
+              <span>
+                Post-Unit-24 Scope &amp; {content.overview.spiralBridges.length}{' '}
+                Core Unit Bridges
+              </span>
+            </summary>
+            <div className="ielts-overview-drawer-body">
+              <div className="ielts-scope-note-box">
+                <strong>Post-Unit-24 Scope Note:</strong>{' '}
+                {content.overview.postU24ScopeNote}
+              </div>
+
+              <div className="ielts-spiral-chips">
+                {content.overview.spiralBridges.map((bridge) => (
+                  <Link
+                    key={bridge.coreLessonId}
+                    href={`/lessons/${bridge.coreLessonId}`}
+                    className="ielts-spiral-chip"
+                    title={bridge.prerequisiteSkillLabel}
+                  >
+                    <span>{resolveBridgeLabel(bridge)}</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          </details>
 
           <div className="ielts-stage-footer">
+            {resolvedStage1Choice !== 'shift' ? (
+              <span className="ielts-stage-footer-hint">
+                Select the Band 7.5+ move above to complete Stage 1
+              </span>
+            ) : null}
             <button
               type="button"
               className="btn btn-primary"
-              disabled={isSavingStage}
+              disabled={isSavingStage || resolvedStage1Choice !== 'shift'}
               onClick={() => handleCompleteStageAndAdvance(0, 1)}
             >
               <span>Mark Overview Understood &amp; Continue →</span>

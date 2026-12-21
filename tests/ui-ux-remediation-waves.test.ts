@@ -354,4 +354,57 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
       /\.mobile-bottom-nav\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/
     );
   });
+
+  it('Wave 6 SpeakingSubNav, Fast-Tap Hold Recovery & IELTS Stage 1 Strategy Micro-Check: verifies <=960px SpeakingSubNav, RecordingDock 1-click Switch to Click Mode, and interactive Stage 1 micro-check + collapsible context drawer', () => {
+    const speakingSubNav = readRepoFile(
+      'src/components/features/speaking/SpeakingSubNav.tsx'
+    );
+    const speakingStudio = readRepoFile(
+      'src/components/features/speaking/SpeakingStudioClient.tsx'
+    );
+    const speakingFeedback = readRepoFile(
+      'src/components/features/speaking/SpeakingFeedbackClient.tsx'
+    );
+    const feedbackPage = readRepoFile(
+      'src/app/(student)/feedback/[sessionId]/page.tsx'
+    );
+    const recordingDock = readRepoFile(
+      'src/components/features/speaking/RecordingDock.tsx'
+    );
+    const ieltsWorkspace = readRepoFile(
+      'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+
+    // SpeakingSubNav mounted on all 3 speaking/feedback routes, hidden above 960px, zero Cobalt
+    assert.match(speakingSubNav, /1-on-1 AI Coach/);
+    assert.match(speakingSubNav, /2-Up Classmate Partner/);
+    assert.match(speakingSubNav, /Speaking Feedback/);
+    assert.doesNotMatch(speakingSubNav, /#1D4ED8|--cobalt-|\bcobalt\b/i);
+    assert.doesNotMatch(speakingSubNav, /studio-mode-switch|Speaking Studio Mode/);
+    assert.match(speakingStudio, /<SpeakingSubNav\b/);
+    assert.match(speakingFeedback, /<SpeakingSubNav\b/);
+    assert.match(feedbackPage, /<SpeakingSubNav\b/);
+    assert.doesNotMatch(feedbackPage, /style=\{\{/);
+    assert.match(
+      globalsCss,
+      /@media\s*\(min-width:\s*961px\)\s*\{[\s\S]*?\.speaking-subnav\s*\{\s*display:\s*none;/
+    );
+
+    // RecordingDock sub-second Hold-mode fast-tap recovery
+    assert.match(recordingDock, /recording-fast-tap-banner/);
+    assert.match(recordingDock, /Switch to Click Mode/);
+    assert.match(speakingStudio, /fastHoldTapHintVisible/);
+
+    // IELTS Stage 1 Strategy Micro-Check & Collapsible Scope/Bridges Drawer
+    assert.match(ieltsWorkspace, /ielts-overview-microcheck/);
+    assert.match(ieltsWorkspace, /Spot the Band 7\.5\+ Move/);
+    assert.match(ieltsWorkspace, /ielts-overview-context-drawer/);
+    assert.match(ieltsWorkspace, /data-tour="ielts-lesson-bridges"/);
+    const urduPropMatches = ieltsWorkspace.match(/urduSupport=\{urduSupport\}/g) ?? [];
+    assert.ok(
+      urduPropMatches.length >= 4,
+      `Expected >= 4 urduSupport={urduSupport} studio props in IeltsLessonWorkspaceClient.tsx, found ${urduPropMatches.length}`
+    );
+  });
 });
