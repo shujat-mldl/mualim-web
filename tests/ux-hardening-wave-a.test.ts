@@ -113,7 +113,10 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
       'src/components/features/today/TodayStudioClient.tsx'
     );
 
-    assert.match(today, /className="today-unit-context-bar"/);
+    assert.match(today, /today-unit-selector-wrap/);
+    assert.match(today, /data-tour="today-unit-selector"/);
+    assert.match(today, /today-quick-launch-bar/);
+    assert.doesNotMatch(today, /today-unit-context-bar/);
     assert.match(today, /className="mualim-card today-lesson-spine-card"/);
     assert.doesNotMatch(today, /today-band-3/);
     assert.doesNotMatch(today, /today-vocab-card/);

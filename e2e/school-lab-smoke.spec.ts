@@ -237,10 +237,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       missionHero.getByRole('link', { name: /Unit Overview/i })
     ).toHaveCount(0);
 
-    // Verify co-located Unit Context Bar contains the grouped 24-unit selector
-    const unitContextBar = page.locator('.today-unit-context-bar');
-    await expect(unitContextBar).toBeVisible();
-    await expect(unitContextBar.getByLabel('Select study unit')).toBeVisible();
+    // Verify Wave 5 Quick-Launch strip & merged Unit Selector inside Guided Unit Spine header
+    await expect(page.locator('.today-quick-launch-bar')).toBeVisible();
+    await expect(page.locator('.today-unit-context-bar')).toHaveCount(0);
+    await expect(lessonSpine.getByLabel('Select study unit')).toBeVisible();
 
     // Verify SS5 viewport efficiency: Guided Lesson Spine starts well above the fold on desktop (< 390px excluding optional 1-time placement banner)
     const placementBanner = page.getByRole('region', {
@@ -256,7 +256,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     expect(effectiveSpineTop).toBeLessThan(390);
 
     // Switch to Unit 1 via the grouped 24-unit selector and open Lesson 1 from the Guided Unit Spine
-    await unitContextBar.getByLabel('Select study unit').selectOption('u1');
+    await lessonSpine.getByLabel('Select study unit').selectOption('u1');
     await expect(lessonSpine).toContainText(/Unit 1:/);
 
     const lessonLink = lessonSpine.locator('a[href="/lessons/u1-l1"]');

@@ -34,52 +34,20 @@ export function MasteryCriteriaBar({
 
   return (
     <div
+      className={`mastery-criteria-bar${passed ? ' is-passed' : ''}`}
       role="region"
       aria-label="Step mastery criteria"
       data-tour="lesson-mastery-criteria"
-      style={{
-        marginTop: '14px',
-        marginBottom: '16px',
-        padding: '14px 16px',
-        borderRadius: '14px',
-        background: passed ? '#ECFDF5' : '#F8FAFC',
-        border: `1.5px solid ${passed ? '#86EFAC' : '#CBD5E1'}`,
-      }}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '10px',
-          flexWrap: 'wrap',
-          marginBottom: '10px',
-        }}
-      >
-        <span
-          style={{
-            fontSize: '13.5px',
-            fontWeight: 800,
-            color: passed ? '#14532D' : '#064E3B',
-            letterSpacing: '0.03em',
-            textTransform: 'uppercase',
-          }}
-        >
-          {title}
-        </span>
+      <div className="mastery-criteria-head">
+        <span className="mastery-criteria-title">{title}</span>
 
         <div aria-live="polite" aria-atomic="true">
           <span
-            className="badge"
+            className="badge mastery-criteria-pill"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '5px 13px',
-              fontSize: '14px',
-              fontWeight: 800,
               background: tone.pillBgHex,
-              border: `1.5px solid ${tone.pillBorderHex}`,
+              borderColor: tone.pillBorderHex,
               color: tone.textHex,
             }}
           >
@@ -100,104 +68,58 @@ export function MasteryCriteriaBar({
         </div>
       </div>
 
-      <div
-        className="progress-track"
-        role="progressbar"
-        aria-label={`${title} completion`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={effectivePct}
-        style={{ height: '8px', marginBottom: '12px' }}
-      >
-        <div
-          className={tone.fillClass}
-          style={{ width: tone.barWidthCss }}
-        />
-      </div>
+      {!passed ? (
+        <>
+          <div
+            className="progress-track mastery-criteria-track"
+            role="progressbar"
+            aria-label={`${title} completion`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={effectivePct}
+          >
+            <div
+              className={tone.fillClass}
+              style={{ width: tone.barWidthCss }}
+            />
+          </div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '8px',
-        }}
-      >
-        {checks.map((item) => {
-          const highlightUnmet = !item.met && showHint;
-          return (
-            <span
-              key={item.id}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                padding: '7px 14px',
-                borderRadius: '999px',
-                fontSize: '14.5px',
-                fontWeight: 700,
-                background: item.met
-                  ? '#DCFCE7'
-                  : highlightUnmet
-                    ? 'var(--crimson-50)'
-                    : '#FFFFFF',
-                border: `1.5px solid ${
-                  item.met
-                    ? '#4ADE80'
-                    : highlightUnmet
-                      ? 'var(--crimson-200)'
-                      : '#CBD5E1'
-                }`,
-                color: item.met
-                  ? '#14532D'
-                  : highlightUnmet
-                    ? 'var(--crimson-700)'
-                    : '#0F172A',
-              }}
-            >
-              {item.met ? (
-                <Check size={15} aria-hidden="true" />
-              ) : (
-                <Circle size={14} aria-hidden="true" />
-              )}
-              <span>{item.label}</span>
-              {item.detail ? (
+          <div className="mastery-criteria-chips">
+            {checks.map((item) => {
+              const highlightUnmet = !item.met && showHint;
+              const chipStateClass = item.met
+                ? ' is-met'
+                : highlightUnmet
+                  ? ' is-unmet'
+                  : '';
+              return (
                 <span
-                  className="mono"
-                  style={{
-                    fontSize: '13.5px',
-                    fontWeight: 700,
-                    opacity: 0.92,
-                  }}
+                  key={item.id}
+                  className={`mastery-criteria-chip${chipStateClass}`}
                 >
-                  ({item.detail})
+                  {item.met ? (
+                    <Check size={15} aria-hidden="true" />
+                  ) : (
+                    <Circle size={14} aria-hidden="true" />
+                  )}
+                  <span>{item.label}</span>
+                  {item.detail ? (
+                    <span className="mono mastery-criteria-detail">
+                      ({item.detail})
+                    </span>
+                  ) : null}
                 </span>
-              ) : null}
-            </span>
-          );
-        })}
-      </div>
+              );
+            })}
+          </div>
+        </>
+      ) : null}
 
       {!passed && showHint && coachingHint ? (
-        <div
-          role="alert"
-          style={{
-            marginTop: '12px',
-            padding: '11px 14px',
-            borderRadius: '10px',
-            background: 'var(--crimson-50)',
-            border: '1.5px solid var(--crimson-200)',
-            color: 'var(--crimson-700)',
-            fontSize: '15px',
-            fontWeight: 600,
-            lineHeight: 1.55,
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '9px',
-          }}
-        >
+        <div role="alert" className="mastery-criteria-alert">
           <Lightbulb
             size={17}
-            style={{ flexShrink: 0, marginTop: '3px' }}
+            className="mastery-criteria-alert-icon"
             aria-hidden="true"
           />
           <span>{coachingHint}</span>

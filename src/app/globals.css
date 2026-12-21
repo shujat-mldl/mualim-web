@@ -3892,8 +3892,7 @@ select.form-select:not(.game-unit-select) {
   flex-wrap: wrap;
 }
 
-.lesson-stage-node-pills,
-.lesson-stage-quick-jumps {
+.lesson-stage-node-pills {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -4054,6 +4053,14 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lesson-transport-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .lesson-stage-counter {
@@ -4066,27 +4073,27 @@ select.form-select:not(.game-unit-select) {
 .coach-dock {
   background: linear-gradient(135deg, rgba(240, 253, 250, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
   border: 1px solid var(--teal-100);
-  border-radius: 18px;
-  padding: 13px 16px;
+  border-radius: 14px;
+  padding: 8px 14px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .coach-dock-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .coach-dock-identity {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex: 1 1 300px;
+  gap: 10px;
+  flex: 1 1 200px;
   min-width: 0;
 }
 
@@ -4100,13 +4107,6 @@ select.form-select:not(.game-unit-select) {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--teal-700);
-}
-
-.coach-dock-tip {
-  font-size: 13px;
-  color: var(--ink-700);
-  line-height: 1.45;
-  margin-top: 2px;
 }
 
 .coach-dock-controls {
@@ -4941,16 +4941,6 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   gap: 8px;
   margin-top: auto;
-}
-
-.beat-micro-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 /* Step 3: Cue Deck, Live-Lighting Keyword Chips & Echo Lines */
@@ -11497,30 +11487,7 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
-/* Wave 3: Today Co-Located Unit Context Bar & Responsive 2x2 Skill Gym Grid */
-
-.today-unit-context-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1 1 280px;
-}
-
-.today-unit-context-eyebrow {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #0F766E;
-}
-
-.today-unit-context-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #0F172A;
-  line-height: 1.35;
-}
+/* Responsive Skill Gym Grid */
 
 @media (max-width: 560px) {
   .today-gym-actions {
@@ -11821,19 +11788,6 @@ select.form-select:not(.game-unit-select) {
     width: 100%;
     justify-content: center;
   }
-}
-
-.today-unit-context-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 8px 14px;
-  border-radius: 14px;
-  background: #FFFFFF;
-  border: 1.5px solid #A7F3D0;
-  box-shadow: 0 2px 8px rgba(4, 72, 60, 0.06);
 }
 
 .today-lesson-spine-card .today-card-head {
@@ -12740,7 +12694,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 @media print {
-  .today-unit-context-bar,
+  .today-quick-launch-bar,
   .ielts-quick-jump-bar,
   .partner-pair-lobby-card,
   .partner-mode-topic-bar,
@@ -12842,9 +12796,9 @@ select.form-select:not(.game-unit-select) {
     bottom: 0;
     z-index: 85;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     background: rgba(255, 255, 255, 0.97);
     border-top: 1.5px solid var(--border);
     box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
@@ -12858,7 +12812,7 @@ select.form-select:not(.game-unit-select) {
     justify-content: center;
     gap: 2px;
     min-height: 48px;
-    padding: 4px 6px;
+    padding: 4px 2px;
     border-radius: 12px;
     text-decoration: none;
     font-size: 12px;
@@ -13552,4 +13506,161 @@ select.form-select:not(.game-unit-select) {
   .passport-unit-card.is-passport-collapsed-extra {
     display: flex !important;
   }
+}
+
+/* ==========================================================================
+   WAVE 5 FLOW & INTUITIVENESS ARCHITECTURE
+   - Compact MasteryCriteriaBar (collapses cleanly when mastered)
+   - Today Quick-Launch Strip & Merged Unit Spine Header
+   ========================================================================== */
+
+.mastery-criteria-bar {
+  margin-top: 12px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.mastery-criteria-bar.is-passed {
+  background: #ECFDF5;
+  border-color: #86EFAC;
+  padding: 8px 14px;
+}
+
+.mastery-criteria-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mastery-criteria-bar:not(.is-passed) .mastery-criteria-head {
+  margin-bottom: 8px;
+}
+
+.mastery-criteria-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #064E3B;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.mastery-criteria-bar.is-passed .mastery-criteria-title {
+  color: #14532D;
+}
+
+.mastery-criteria-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  border-width: 1.5px;
+  border-style: solid;
+}
+
+.mastery-criteria-track {
+  height: 8px;
+  margin-bottom: 10px;
+}
+
+.mastery-criteria-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.mastery-criteria-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #0F172A;
+}
+
+.mastery-criteria-chip.is-met {
+  background: #DCFCE7;
+  border-color: #4ADE80;
+  color: #14532D;
+}
+
+.mastery-criteria-chip.is-unmet {
+  background: var(--crimson-50);
+  border-color: var(--crimson-200);
+  color: var(--crimson-700);
+}
+
+.mastery-criteria-detail {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.mastery-criteria-alert {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--crimson-50);
+  border: 1.5px solid var(--crimson-200);
+  color: var(--crimson-700);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.mastery-criteria-alert-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.today-quick-launch-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.today-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  color: var(--ink-800);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.today-quick-chip:hover {
+  background: var(--teal-50);
+  border-color: var(--teal-600);
+  color: var(--teal-700);
+  transform: translateY(-1px);
+}
+
+.today-spine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }

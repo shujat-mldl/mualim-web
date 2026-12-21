@@ -1,18 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Dumbbell,
-  Headphones,
-  Layers,
-  Volume2,
-} from 'lucide-react';
-import { ConceptExamples } from '@/components/features/lesson/ConceptExamples';
+  ConceptExamples,
+  getAvailableConceptBeats,
+  type ConceptBeatId,
+} from '@/components/features/lesson/ConceptExamples';
 import { FiveStepStepper } from '@/components/features/lesson/FiveStepStepper';
 import { GrammarWritingTabs } from '@/components/features/lesson/GrammarWritingTabs';
 import { GuidedCountdown } from '@/components/features/lesson/GuidedCountdown';
@@ -94,6 +90,13 @@ export function LessonWorkspaceClient({
       initialStepIndex,
       normalizeCompletedSteps(initialProgress.completedSteps)
     )
+  );
+  const availableConceptBeats = useMemo(
+    () => getAvailableConceptBeats(lesson.content),
+    [lesson.content]
+  );
+  const [step2ActiveBeat, setStep2ActiveBeat] = useState<ConceptBeatId>(
+    () => availableConceptBeats[0]?.id ?? 'models'
   );
   const [step4ActiveTab, setStep4ActiveTab] = useState<'grammar' | 'writing'>(
     'grammar'
@@ -367,6 +370,73 @@ export function LessonWorkspaceClient({
     }
   }
 
+  const currentConceptBeatIdx = Math.max(
+    0,
+    availableConceptBeats.findIndex((beat) => beat.id === step2ActiveBeat)
+  );
+
+  const nextLesson = useMemo(() => {
+    const ordered = [...unit.lessons].sort(
+      (a, b) => a.orderIndex - b.orderIndex
+    );
+    const idx = ordered.findIndex((item) => item.id === lesson.id);
+    return idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
+  }, [lesson.id, unit.lessons]);
+
+  const shouldAdvanceStep2Beat =
+    activeStep === 1 &&
+    !conceptMastered &&
+    currentConceptBeatIdx < availableConceptBeats.length - 1;
+  const shouldStepBackStep2Beat =
+    activeStep === 1 && !conceptMastered && currentConceptBeatIdx > 0;
+  const shouldAdvanceStep4Writing =
+    activeStep === 3 &&
+    step4ActiveTab === 'grammar' &&
+    !writingEvaluated &&
+    !isStep4Complete(grammarChecked, writingEvaluated);
+  const shouldStepBackStep4Grammar =
+    activeStep === 3 && step4ActiveTab === 'writing';
+
+  function handlePreviousTransport() {
+    if (shouldStepBackStep2Beat) {
+      const prevBeat = availableConceptBeats[currentConceptBeatIdx - 1];
+      if (prevBeat) {
+        setStep2ActiveBeat(prevBeat.id);
+        focusStepPanel();
+        return;
+      }
+    }
+    if (shouldStepBackStep4Grammar) {
+      setStep4ActiveTab('grammar');
+      focusStepPanel();
+      return;
+    }
+    handleSelectStep(Math.max(0, activeStep - 1));
+  }
+
+  async function handleContinueTransport() {
+    if (shouldAdvanceStep2Beat) {
+      const nextBeat = availableConceptBeats[currentConceptBeatIdx + 1];
+      if (nextBeat) {
+        setStep2ActiveBeat(nextBeat.id);
+        focusStepPanel();
+        return;
+      }
+    }
+    if (shouldAdvanceStep4Writing) {
+      setStep4ActiveTab('writing');
+      focusStepPanel();
+      return;
+    }
+    await handleNextStep();
+  }
+
+  const continueLabel = shouldAdvanceStep2Beat
+    ? `Continue · Tab ${currentConceptBeatIdx + 2} of ${availableConceptBeats.length}`
+    : shouldAdvanceStep4Writing
+      ? 'Continue · Guided Writing (2/2)'
+      : 'Continue';
+
   const stepTone = getProgressTone((completedSteps.length / 5) * 100);
 
   return (
@@ -385,37 +455,6 @@ export function LessonWorkspaceClient({
               <span>
                 Unit {unit.orderIndex}: {unit.title}
               </span>
-            </Link>
-          </div>
-
-          <div className="lesson-stage-quick-jumps">
-            <Link
-              href={`/practice/vocabulary?unit=${encodeURIComponent(unit.id)}`}
-              className="lesson-node-link is-subtle"
-            >
-              <Layers size={13} aria-hidden="true" />
-              <span>Vocabulary Flashcards</span>
-            </Link>
-            <Link
-              href={`/practice/vocabulary?unit=${encodeURIComponent(unit.id)}&view=workout`}
-              className="lesson-node-link is-subtle"
-            >
-              <Volume2 size={13} aria-hidden="true" />
-              <span>Sound &amp; Stress Gym</span>
-            </Link>
-            <Link
-              href={`/practice/writing-grammar?unit=${encodeURIComponent(unit.id)}`}
-              className="lesson-node-link is-subtle"
-            >
-              <Dumbbell size={13} aria-hidden="true" />
-              <span>Skill Gym</span>
-            </Link>
-            <Link
-              href={`/practice/listening?unit=${encodeURIComponent(unit.id)}`}
-              className="lesson-node-link is-subtle"
-            >
-              <Headphones size={13} aria-hidden="true" />
-              <span>Listening Quests</span>
             </Link>
           </div>
         </div>
@@ -510,6 +549,8 @@ export function LessonWorkspaceClient({
             urduSupport={urduSupport}
             coachRate={coachRate}
             initialMastered={conceptMastered}
+            activeBeatExternal={step2ActiveBeat}
+            onActiveBeatChange={setStep2ActiveBeat}
             onConceptMasteryChange={handleConceptMasteryChange}
           />
         ) : null}
@@ -533,6 +574,7 @@ export function LessonWorkspaceClient({
             initialWritingDraft={writingDraft}
             initialWritingEvaluated={writingEvaluated}
             initialWritingFeedback={writingFeedback}
+            activeTabExternal={step4ActiveTab}
             onActiveTabChange={setStep4ActiveTab}
             onGrammarCompleted={({
               passed,
@@ -611,7 +653,7 @@ export function LessonWorkspaceClient({
           type="button"
           className="btn btn-secondary"
           disabled={activeStep === 0}
-          onClick={() => handleSelectStep(Math.max(0, activeStep - 1))}
+          onClick={handlePreviousTransport}
         >
           <ArrowLeft size={16} aria-hidden="true" />
           <span>Previous</span>
@@ -625,16 +667,27 @@ export function LessonWorkspaceClient({
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => void handleNextStep()}
+            onClick={() => void handleContinueTransport()}
           >
-            <span>Continue</span>
+            <span>{continueLabel}</span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
         ) : (
-          <Link href={studioHref} className="btn btn-primary">
-            <span>Go to Speaking Studio</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="lesson-transport-actions">
+            {nextLesson ? (
+              <Link
+                href={`/lessons/${nextLesson.id}`}
+                className="btn btn-secondary"
+              >
+                <span>Next Lesson · L{nextLesson.orderIndex}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            ) : null}
+            <Link href={studioHref} className="btn btn-primary">
+              <span>Go to Speaking Studio</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         )}
       </div>
     </div>

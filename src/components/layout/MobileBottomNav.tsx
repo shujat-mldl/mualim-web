@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Dumbbell, Home, Map, Mic } from 'lucide-react';
+import { Dumbbell, GraduationCap, Home, Map, Mic } from 'lucide-react';
 
 interface MobileBottomNavProps {
   pathname: string;
@@ -36,6 +36,12 @@ const MOBILE_BOTTOM_TABS = [
     href: '/practice/vocabulary',
     icon: Dumbbell,
     isActive: (pathname: string) => pathname.startsWith('/practice/'),
+  },
+  {
+    label: 'IELTS',
+    href: '/ielts',
+    icon: GraduationCap,
+    isActive: (pathname: string) => pathname.startsWith('/ielts'),
   },
 ] as const;
 

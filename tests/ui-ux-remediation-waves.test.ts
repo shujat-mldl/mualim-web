@@ -118,6 +118,7 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
     assert.match(mobileNav, /label:\s*'Units'/);
     assert.match(mobileNav, /label:\s*'Speak'/);
     assert.match(mobileNav, /label:\s*'Practice'/);
+    assert.match(mobileNav, /label:\s*'IELTS'/);
     assert.match(appShell, /<MobileBottomNav\b/);
     assert.match(sidebar, /sidebar-mobile-actions/);
     assert.match(topbar, /urdu-pill-label-compact/);
@@ -294,6 +295,63 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
     assert.match(
       globalsCss,
       /@media\s*\(max-width:\s*980px\)\s*\{[\s\S]*?\.login-visual-stage,\s*\.login-feature-grid,\s*\.login-hero-footer\s*\{\s*display:\s*none;/
+    );
+  });
+
+  it('Wave 5 Flow & Intuitiveness Architecture: verifies beat-aware Step 2/4 Continue, zero lesson-stage-quick-jumps, compact LessonCoachDock + collapsed-when-passed MasteryCriteriaBar, merged Today header + quick-launch strip, and 5-tab MobileBottomNav', () => {
+    const conceptExamples = readRepoFile(
+      'src/components/features/lesson/ConceptExamples.tsx'
+    );
+    const grammarWriting = readRepoFile(
+      'src/components/features/lesson/GrammarWritingTabs.tsx'
+    );
+    const lessonWorkspace = readRepoFile(
+      'src/components/features/lesson/LessonWorkspaceClient.tsx'
+    );
+    const coachDock = readRepoFile(
+      'src/components/features/lesson/LessonCoachDock.tsx'
+    );
+    const masteryBar = readRepoFile(
+      'src/components/features/lesson/MasteryCriteriaBar.tsx'
+    );
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const mobileNav = readRepoFile(
+      'src/components/layout/MobileBottomNav.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+
+    // Beat-aware Step 2 & Step 4 Continue + Step 5 Next Lesson
+    assert.match(conceptExamples, /export function getAvailableConceptBeats/);
+    assert.doesNotMatch(conceptExamples, /beat-micro-nav/);
+    assert.match(grammarWriting, /activeTabExternal\?:/);
+    assert.match(lessonWorkspace, /Continue · Tab /);
+    assert.match(lessonWorkspace, /Continue · Guided Writing \(2\/2\)/);
+    assert.match(lessonWorkspace, /Next Lesson · L/);
+    assert.doesNotMatch(lessonWorkspace, /lesson-stage-quick-jumps/);
+
+    // Compact LessonCoachDock & collapsed-when-passed MasteryCriteriaBar
+    assert.doesNotMatch(coachDock, /coach-dock-tip/);
+    assert.match(coachDock, /size=\{32\}/);
+    assert.match(masteryBar, /mastery-criteria-bar/);
+    assert.match(masteryBar, /is-passed/);
+    assert.match(masteryBar, /\{!passed \? \(/);
+
+    // Merged Today Studio header + Quick-Launch strip
+    assert.doesNotMatch(todayStudio, /today-unit-context-bar/);
+    assert.match(todayStudio, /today-quick-launch-bar/);
+    assert.match(todayStudio, /2-Min AI Voice Chat/);
+    assert.match(todayStudio, /Unit Vocabulary Deck/);
+    assert.match(todayStudio, /IELTS Band 7\.5\+ Studio/);
+    assert.match(todayStudio, /data-tour="today-unit-selector"/);
+
+    // 5-Tab MobileBottomNav with IELTS
+    assert.match(mobileNav, /label:\s*'IELTS'/);
+    assert.match(mobileNav, /href:\s*'\/ielts'/);
+    assert.match(
+      globalsCss,
+      /\.mobile-bottom-nav\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/
     );
   });
 });

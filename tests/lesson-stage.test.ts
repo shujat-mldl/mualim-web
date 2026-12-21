@@ -215,4 +215,26 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
       );
     }
   });
+
+  it('Wave 5: enforces beat-aware Step 2/4 Continue transport, Step 5 Next Lesson link, distraction-free header, and compact LessonCoachDock', () => {
+    const conceptExamples = readRepoFile(
+      'src/components/features/lesson/ConceptExamples.tsx'
+    );
+    const lessonWorkspace = readRepoFile(
+      'src/components/features/lesson/LessonWorkspaceClient.tsx'
+    );
+    const coachDock = readRepoFile(
+      'src/components/features/lesson/LessonCoachDock.tsx'
+    );
+
+    assert.match(conceptExamples, /export function getAvailableConceptBeats/);
+    assert.doesNotMatch(conceptExamples, /beat-micro-nav/);
+    assert.match(lessonWorkspace, /getAvailableConceptBeats/);
+    assert.match(lessonWorkspace, /Continue · Tab /);
+    assert.match(lessonWorkspace, /Continue · Guided Writing \(2\/2\)/);
+    assert.match(lessonWorkspace, /Next Lesson · L/);
+    assert.doesNotMatch(lessonWorkspace, /lesson-stage-quick-jumps/);
+    assert.doesNotMatch(coachDock, /coach-dock-tip/);
+    assert.match(coachDock, /size=\{32\}/);
+  });
 });

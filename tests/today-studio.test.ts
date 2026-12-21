@@ -33,8 +33,11 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.match(studio, /aria-label="Select study unit"/);
     assert.match(studio, /<optgroup\b/);
     assert.match(studio, /\/lessons\/\$\{lesson\.id\}/);
-    assert.match(studio, /today-unit-context-bar/);
+    assert.match(studio, /today-unit-selector-wrap/);
+    assert.match(studio, /data-tour="today-unit-selector"/);
+    assert.match(studio, /today-quick-launch-bar/);
     assert.match(studio, /today-lesson-spine-card/);
+    assert.doesNotMatch(studio, /today-unit-context-bar/);
     assert.match(studio, /subscribeUrduSupportUpdate/);
     assert.match(studio, /subscribeFluencyXpUpdate/);
     assert.doesNotMatch(studio, /today-vocab-card/);

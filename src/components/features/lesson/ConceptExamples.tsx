@@ -10,8 +10,6 @@ import {
   type ReactNode,
 } from 'react';
 import {
-  ArrowLeft,
-  ArrowRight,
   BookOpen,
   Check,
   MessageSquare,
@@ -40,11 +38,44 @@ import {
 } from '@/lib/speech/tts';
 import type { LessonContent } from '@/types/domain';
 
-type ConceptBeatId = 'stress' | 'models' | 'slips' | 'dialogue';
+export type ConceptBeatId = 'stress' | 'models' | 'slips' | 'dialogue';
 
-interface ConceptBeatDef {
+export interface ConceptBeatDef {
   id: ConceptBeatId;
   label: string;
+}
+
+export function getAvailableConceptBeats(
+  content: LessonContent
+): Array<{ id: ConceptBeatId; label: string }> {
+  const hasStress = Boolean(
+    (content.pronunciationFocus && content.pronunciationFocus.length > 0) ||
+      (content.connectedSpeech && content.connectedSpeech.length > 0)
+  );
+  const beats: Array<{ id: ConceptBeatId; label: string }> = [];
+  if (hasStress) {
+    beats.push({
+      id: 'stress',
+      label: '1. Stress & Pronunciation',
+    });
+  }
+  beats.push({
+    id: 'models',
+    label: `${beats.length + 1}. Rule & Model Voices`,
+  });
+  if (content.l1Traps && content.l1Traps.length > 0) {
+    beats.push({
+      id: 'slips',
+      label: `${beats.length + 1}. Common Speaking Slips`,
+    });
+  }
+  if (content.modelDialogue && content.modelDialogue.length > 0) {
+    beats.push({
+      id: 'dialogue',
+      label: `${beats.length + 1}. Karaoke Dialogue`,
+    });
+  }
+  return beats;
 }
 
 interface ConceptExamplesProps {
@@ -52,6 +83,8 @@ interface ConceptExamplesProps {
   urduSupport: boolean;
   coachRate?: CoachRate;
   initialMastered: boolean;
+  activeBeatExternal?: ConceptBeatId;
+  onActiveBeatChange?: (beatId: ConceptBeatId) => void;
   onConceptMasteryChange: (passed: boolean) => void;
 }
 
@@ -98,6 +131,8 @@ export function ConceptExamples({
   urduSupport,
   coachRate = 1.0,
   initialMastered,
+  activeBeatExternal,
+  onActiveBeatChange,
   onConceptMasteryChange,
 }: ConceptExamplesProps) {
   const { showToast } = useToast();
@@ -108,6 +143,9 @@ export function ConceptExamples({
   const [activeBeat, setActiveBeat] = useState<ConceptBeatId>(
     hasStressContent ? 'stress' : 'models'
   );
+  const [prevExternalBeat, setPrevExternalBeat] = useState<
+    ConceptBeatId | undefined
+  >(activeBeatExternal);
   const [visitedBeats, setVisitedBeats] = useState<Record<string, boolean>>(
     () => {
       if (initialMastered) {
@@ -198,36 +236,33 @@ export function ConceptExamples({
     [content.pronunciationFocus]
   );
 
-  const availableBeats = useMemo<ConceptBeatDef[]>(() => {
-    const beats: ConceptBeatDef[] = [];
-    if (hasStressContent) {
-      beats.push({
-        id: 'stress',
-        label: '1. Stress & Pronunciation',
-      });
+  const availableBeats = useMemo<ConceptBeatDef[]>(
+    () => getAvailableConceptBeats(content),
+    [content]
+  );
+
+  if (activeBeatExternal !== prevExternalBeat) {
+    setPrevExternalBeat(activeBeatExternal);
+    if (
+      activeBeatExternal &&
+      availableBeats.some((beat) => beat.id === activeBeatExternal)
+    ) {
+      setActiveBeat(activeBeatExternal);
+      setVisitedBeats((prev) =>
+        prev[activeBeatExternal] ? prev : { ...prev, [activeBeatExternal]: true }
+      );
     }
-    beats.push({
-      id: 'models',
-      label: `${beats.length + 1}. Rule & Model Voices`,
-    });
-    if (content.l1Traps && content.l1Traps.length > 0) {
-      beats.push({
-        id: 'slips',
-        label: `${beats.length + 1}. Common Speaking Slips`,
-      });
-    }
-    if (content.modelDialogue && content.modelDialogue.length > 0) {
-      beats.push({
-        id: 'dialogue',
-        label: `${beats.length + 1}. Karaoke Dialogue`,
-      });
-    }
-    return beats;
-  }, [content.l1Traps, content.modelDialogue, hasStressContent]);
+  }
+
+  const effectiveBeat =
+    activeBeatExternal &&
+    availableBeats.some((beat) => beat.id === activeBeatExternal)
+      ? activeBeatExternal
+      : activeBeat;
 
   const currentBeatIdx = Math.max(
     0,
-    availableBeats.findIndex((beat) => beat.id === activeBeat)
+    availableBeats.findIndex((beat) => beat.id === effectiveBeat)
   );
   const resolvedBeatId =
     availableBeats[currentBeatIdx]?.id ??
@@ -238,6 +273,7 @@ export function ConceptExamples({
     setVisitedBeats((prev) =>
       prev[beatId] ? prev : { ...prev, [beatId]: true }
     );
+    onActiveBeatChange?.(beatId);
   }
 
   const stressTotal =
@@ -1152,44 +1188,6 @@ export function ConceptExamples({
             Common Speaking Slips
           </span>
         </label>
-      ) : null}
-
-      {/* Micro Beat Navigation Bar */}
-      {availableBeats.length > 1 ? (
-        <div className="beat-micro-nav">
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            disabled={currentBeatIdx <= 0}
-            onClick={() => {
-              const prev = availableBeats[currentBeatIdx - 1];
-              if (prev) selectBeat(prev.id);
-            }}
-          >
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>Previous Beat</span>
-          </button>
-
-          <span
-            className="mono"
-            style={{ fontSize: '14px', fontWeight: 700, color: '#334155' }}
-          >
-            Beat {currentBeatIdx + 1} of {availableBeats.length}
-          </span>
-
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            disabled={currentBeatIdx >= availableBeats.length - 1}
-            onClick={() => {
-              const next = availableBeats[currentBeatIdx + 1];
-              if (next) selectBeat(next.id);
-            }}
-          >
-            <span>Next Beat</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </button>
-        </div>
       ) : null}
     </>
   );

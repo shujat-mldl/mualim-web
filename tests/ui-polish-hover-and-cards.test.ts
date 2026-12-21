@@ -560,7 +560,10 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     const css = readRepoFile('src/app/globals.css');
 
     // SS1: Compact Today Studio architecture & SS5 app-wide viewport density CSS
-    assert.match(todayStudio, /today-unit-context-bar/);
+    assert.match(todayStudio, /today-unit-selector-wrap/);
+    assert.match(todayStudio, /data-tour="today-unit-selector"/);
+    assert.match(todayStudio, /today-quick-launch-bar/);
+    assert.doesNotMatch(todayStudio, /today-unit-context-bar/);
     assert.match(todayStudio, /size=\{56\}/);
     assert.match(todayStudio, /className="mualim-card today-lesson-spine-card"/);
     assert.doesNotMatch(todayStudio, /today-band-3/);

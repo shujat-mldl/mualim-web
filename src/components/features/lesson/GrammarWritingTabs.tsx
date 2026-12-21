@@ -89,6 +89,7 @@ interface GrammarWritingTabsProps {
     feedbackText: string;
     completedSteps?: number[];
   }) => void;
+  activeTabExternal?: 'grammar' | 'writing';
   onActiveTabChange?: (tab: 'grammar' | 'writing') => void;
 }
 
@@ -139,16 +140,20 @@ export function GrammarWritingTabs({
   initialWritingFeedback,
   onGrammarCompleted,
   onWritingCompleted,
+  activeTabExternal,
   onActiveTabChange,
 }: GrammarWritingTabsProps) {
   const { showToast } = useToast();
   const lc = lesson.content;
-  const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>('grammar');
+  const [internalActiveTab, setInternalActiveTab] = useState<
+    'grammar' | 'writing'
+  >('grammar');
+  const activeTab = activeTabExternal ?? internalActiveTab;
   const grammarTabRef = useRef<HTMLButtonElement | null>(null);
   const writingTabRef = useRef<HTMLButtonElement | null>(null);
 
   function handleSelectTab(nextTab: 'grammar' | 'writing') {
-    setActiveTab(nextTab);
+    setInternalActiveTab(nextTab);
     onActiveTabChange?.(nextTab);
   }
 

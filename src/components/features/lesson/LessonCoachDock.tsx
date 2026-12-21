@@ -45,7 +45,6 @@ function getStepCoachCopy(
   lesson: CurriculumLesson
 ): {
   eyebrow: string;
-  tip: string;
   audioText: string;
   urduHint: string;
 } {
@@ -55,35 +54,30 @@ function getStepCoachCopy(
     case 0:
       return {
         eyebrow: 'Step 1 Coach · Voice Warm-Up',
-        tip: 'Check the quick slip card on the left, then speak 1–2 calm full sentences for at least 5 seconds.',
         audioText: lc.whatToDo,
         urduHint: lc.urduIntro,
       };
     case 1:
       return {
         eyebrow: 'Step 2 Coach · Model Listening',
-        tip: 'Compare the phrasing side by side and tap 2 model voice cards to train natural stress and rhythm.',
         audioText: lc.goodExample,
         urduHint: lc.urduConcept,
       };
     case 2:
       return {
         eyebrow: 'Step 3 Coach · 30s Rehearsal',
-        tip: 'Follow the speaking frame and try lighting up at least one emerald target keyword while you speak.',
         audioText: lc.speakStarter || lc.speakPrompt,
         urduHint: lc.urduIntro,
       };
     case 3:
       return {
         eyebrow: 'Step 4 Coach · Grammar & Writing',
-        tip: 'Snap the natural phrase into each blank, then weave at least 2 target keywords into a 40–120 word paragraph.',
         audioText: lc.writingPrompt,
         urduHint: lc.urduConcept,
       };
     default:
       return {
         eyebrow: 'Step 5 Coach · Ready for Live Talk',
-        tip: 'Brilliant progress! Step into the AI Speaking Studio to use these phrases in a real back-and-forth chat.',
         audioText:
           'Wonderful work! Let us try a live conversation in the Speaking Studio.',
         urduHint:
@@ -178,13 +172,12 @@ export function LessonCoachDock({
       <div className="coach-dock-row">
         <div className="coach-dock-identity">
           <SpeakUpCoachAvatar
-            size={44}
+            size={32}
             variant={avatarVariant}
             isSpeaking={isAnyTtsSpeaking}
           />
           <div className="coach-dock-copy">
             <div className="coach-dock-eyebrow">{coachCopy.eyebrow}</div>
-            <p className="coach-dock-tip">{coachCopy.tip}</p>
           </div>
         </div>
 

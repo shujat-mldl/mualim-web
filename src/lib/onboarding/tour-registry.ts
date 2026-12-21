@@ -970,7 +970,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           '2 Listens or Spoken Repeats Pass Automatically: works across stressed words, model sentences, and dialogue turns',
           'Instant Diagnostic Feedback: repeating any word or whole sentence highlights missed or close words right away',
-          'Silent Lab PC Fallback: tick "My lab PC has no speakers" above Previous/Next Beat from any tab if needed',
+          'Silent Lab PC Fallback: tick "My lab PC has no speakers" above the bottom Continue bar from any tab if needed',
         ],
         urduBody:
           'دوسرا مرحلہ پاس کرنے کے لیے کسی بھی 2 الفاظ یا ماڈل جملوں کو سنیں یا دہرائیں۔',

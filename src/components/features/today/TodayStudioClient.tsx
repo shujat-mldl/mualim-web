@@ -10,10 +10,11 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  BookOpen,
   Check,
   ChevronDown,
   Compass,
+  GraduationCap,
+  Layers,
   Mic,
   Trophy,
 } from 'lucide-react';
@@ -293,68 +294,30 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         </div>
       </div>
 
-      {/* Co-Located Unit Context & Switcher Bar directly above Band 2 */}
-      <div className="today-unit-context-bar">
-        <div className="today-unit-context-copy">
-          <span className="today-unit-context-eyebrow">
-            <BookOpen
-              size={13}
-              aria-hidden="true"
-              style={{
-                display: 'inline',
-                verticalAlign: '-2px',
-                marginRight: '5px',
-              }}
-            />
-            ACTIVE UNIT WORKSPACE
-          </span>
-          <span className="today-unit-context-title">
-            Unit {selectedSnapshot.unit.orderIndex}:{' '}
-            {selectedSnapshot.unit.title} — switching units updates your guided
-            lessons below.
-          </span>
-        </div>
-
-        <label
-          className="today-unit-selector-wrap"
-          data-tour="today-unit-selector"
+      {/* Quick Practice & Studio Strip */}
+      <nav
+        className="today-quick-launch-bar"
+        aria-label="Quick practice shortcuts"
+      >
+        <Link
+          href={`/speaking-studio?unit=${encodeURIComponent(selectedSnapshot.unit.id)}`}
+          className="today-quick-chip"
         >
-          <span className="today-unit-selector-tag" aria-hidden="true">
-            <Compass size={16} />
-            <span>UNIT</span>
-          </span>
-          <span className="sr-only">Select study unit</span>
-          <select
-            aria-label="Select study unit"
-            className="today-unit-select"
-            disabled={!isHydrated}
-            value={selectedSnapshot.unit.id}
-            onChange={(event) => handleSelectUnit(event.target.value)}
-          >
-            {snapshotsByStage.map((group) => (
-              <optgroup key={group.stage} label={`${group.stage} Stage`}>
-                {group.items.map((snap) => {
-                  const suffix =
-                    snap.unit.status === 'completed'
-                      ? ' ✓'
-                      : snap.unit.id === student.activeUnitId
-                        ? ' ★ Current'
-                        : '';
-                  return (
-                    <option key={snap.unit.id} value={snap.unit.id}>
-                      Unit {snap.unit.orderIndex}: {snap.unit.title}
-                      {suffix}
-                    </option>
-                  );
-                })}
-              </optgroup>
-            ))}
-          </select>
-          <span className="select-chevron-badge" aria-hidden="true">
-            <ChevronDown size={19} strokeWidth={2.6} />
-          </span>
-        </label>
-      </div>
+          <Mic size={14} aria-hidden="true" />
+          <span>2-Min AI Voice Chat</span>
+        </Link>
+        <Link
+          href={`/practice/vocabulary?unit=${encodeURIComponent(selectedSnapshot.unit.id)}`}
+          className="today-quick-chip"
+        >
+          <Layers size={14} aria-hidden="true" />
+          <span>Unit Vocabulary Deck</span>
+        </Link>
+        <Link href="/ielts" className="today-quick-chip">
+          <GraduationCap size={14} aria-hidden="true" />
+          <span>IELTS Band 7.5+ Studio</span>
+        </Link>
+      </nav>
 
       {/* BAND 2 — Full-Width Guided Lesson Unit Spine (100% Open Access) */}
       <div className="today-band-2">
@@ -362,7 +325,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
           className="mualim-card today-lesson-spine-card"
           data-tour="today-lesson-spine"
         >
-          <div className="today-card-head" style={{ marginBottom: '12px' }}>
+          <div className="today-card-head today-spine-head">
             <div style={{ minWidth: 0 }}>
               <div className="today-spine-eyebrow-row">
                 <span className="badge badge-teal">
@@ -378,6 +341,46 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 {selectedSnapshot.unit.title}
               </h2>
             </div>
+
+            <label
+              className="today-unit-selector-wrap"
+              data-tour="today-unit-selector"
+            >
+              <span className="today-unit-selector-tag" aria-hidden="true">
+                <Compass size={16} />
+                <span>UNIT</span>
+              </span>
+              <span className="sr-only">Select study unit</span>
+              <select
+                aria-label="Select study unit"
+                className="today-unit-select"
+                disabled={!isHydrated}
+                value={selectedSnapshot.unit.id}
+                onChange={(event) => handleSelectUnit(event.target.value)}
+              >
+                {snapshotsByStage.map((group) => (
+                  <optgroup key={group.stage} label={`${group.stage} Stage`}>
+                    {group.items.map((snap) => {
+                      const suffix =
+                        snap.unit.status === 'completed'
+                          ? ' ✓'
+                          : snap.unit.id === student.activeUnitId
+                            ? ' ★ Current'
+                            : '';
+                      return (
+                        <option key={snap.unit.id} value={snap.unit.id}>
+                          Unit {snap.unit.orderIndex}: {snap.unit.title}
+                          {suffix}
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                ))}
+              </select>
+              <span className="select-chevron-badge" aria-hidden="true">
+                <ChevronDown size={19} strokeWidth={2.6} />
+              </span>
+            </label>
           </div>
 
           <div className="today-spine-list">
