@@ -13811,3 +13811,92 @@ select.form-select:not(.game-unit-select) {
   gap: 6px;
   flex-wrap: wrap;
 }
+
+/* ==========================================================================
+   WAVE 8 — ALL UNITS FOCUSED 2-UNIT STAGE PREVIEW & STAGE MASTERY FOOTER
+   ========================================================================== */
+
+.is-stage-collapsed-extra {
+  display: none !important;
+}
+
+.stage-units-expand-btn {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px dashed #CBD5E1;
+  color: var(--teal-700);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.stage-units-expand-btn:hover {
+  background: var(--teal-50);
+  border-color: var(--teal-600);
+  color: #064E3B;
+}
+
+.stage-mastery-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stage-mastery-footer-main {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stage-mastery-footer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stage-mastery-footer-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #334155;
+}
+
+.stage-mastery-footer-pct {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.stage-mastery-footer-track {
+  height: 8px;
+}
+
+.stage-mastery-footer-link {
+  color: var(--teal-700);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+@media print {
+  .roadmap-node.is-stage-collapsed-extra,
+  .structured-unit-card.is-stage-collapsed-extra {
+    display: flex !important;
+  }
+
+  .stage-units-expand-btn {
+    display: none !important;
+  }
+}

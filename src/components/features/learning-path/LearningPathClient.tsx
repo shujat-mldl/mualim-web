@@ -99,6 +99,38 @@ export function resolveStageActiveUnit(
   return firstIncomplete ?? ordered[0];
 }
 
+function getFocusedStageUnitIds(
+  stageUnits: CurriculumUnitMetadata[],
+  unitStatuses: Record<string, UnitUnlockStatus>,
+  stageActiveUnit: CurriculumUnitMetadata | undefined
+): Set<string> {
+  if (stageUnits.length <= 2) {
+    return new Set(stageUnits.map((u) => u.id));
+  }
+  const activeIdx = stageUnits.findIndex(
+    (u) => (unitStatuses[u.id] ?? 'unlocked') === 'active'
+  );
+  const resolvedIdx =
+    activeIdx >= 0
+      ? activeIdx
+      : stageActiveUnit
+        ? Math.max(
+            0,
+            stageUnits.findIndex((u) => u.id === stageActiveUnit.id)
+          )
+        : 0;
+  if (resolvedIdx <= 1) {
+    return new Set(stageUnits.slice(0, 2).map((u) => u.id));
+  }
+  const focusUnit = stageUnits[resolvedIdx];
+  const neighborUnit =
+    stageUnits[resolvedIdx + 1] ?? stageUnits[resolvedIdx - 1];
+  const ids = new Set<string>();
+  if (focusUnit) ids.add(focusUnit.id);
+  if (neighborUnit) ids.add(neighborUnit.id);
+  return ids;
+}
+
 interface LearningPathClientProps {
   units: CurriculumUnitMetadata[];
   progressByLessonId: Record<string, LessonProgressRecord>;
@@ -136,6 +168,14 @@ export function LearningPathClient({
     Intermediate: defaultExpandedStage === 'Intermediate',
     Advanced: defaultExpandedStage === 'Advanced',
   }));
+  const [showAllUnitsByStage, setShowAllUnitsByStage] = useState<
+    Record<ProficiencyStage, boolean>
+  >({
+    Foundation: false,
+    Developing: false,
+    Intermediate: false,
+    Advanced: false,
+  });
   const [expandedStructuredUnits, setExpandedStructuredUnits] = useState<
     Record<string, boolean>
   >(() => ({ [activeUnitId]: true }));
@@ -286,6 +326,13 @@ export function LearningPathClient({
     }));
   }
 
+  function toggleShowAllStageUnits(stage: ProficiencyStage) {
+    setShowAllUnitsByStage((prev) => ({
+      ...prev,
+      [stage]: !prev[stage],
+    }));
+  }
+
   function toggleStructuredUnit(unitId: string) {
     setExpandedStructuredUnits((prev) => ({
       ...prev,
@@ -305,6 +352,12 @@ export function LearningPathClient({
         next[group.stage] = targetOpen;
       }
       return next;
+    });
+    setShowAllUnitsByStage({
+      Foundation: targetOpen,
+      Developing: targetOpen,
+      Intermediate: targetOpen,
+      Advanced: targetOpen,
     });
   }
 
@@ -677,46 +730,69 @@ export function LearningPathClient({
                   </div>
 
                   {/* 2-Column Winding Quest Grid (Rendered Only When Expanded) */}
-                  {isStageExpanded ? (
-                    <div
-                      id={`stage-units-${group.stage}`}
-                      className="stage-accordion-panel"
-                    >
-                      <div className="quest-winding-grid">
-                        {group.units.map((unit) => {
-                          const rawStatus =
-                            unitStatuses[unit.id] ?? 'unlocked';
-                          const status =
-                            rawStatus === 'locked' ? 'unlocked' : rawStatus;
-                          const isActive = status === 'active';
-                          const isDone = status === 'completed';
-                          const progressPct = getUnitProgressPct(
-                            unit,
-                            progressByLessonId
-                          );
-                          const hasStarted =
-                            isActive || (progressPct > 0 && !isDone);
-                          const unitTone = getProgressTone(progressPct);
-                          const ringOffset =
-                            miniRingCirc -
-                            (unitTone.ringEffectivePct / 100) * miniRingCirc;
-                          const completedLessonsInUnit = unit.lessons.filter(
-                            (lesson) =>
-                              getLessonStatus(
-                                lesson,
-                                progressByLessonId[lesson.id]
-                                  ?.completedSteps ?? []
-                              ) === 'completed'
-                          ).length;
+                  {isStageExpanded
+                    ? (() => {
+                        const showAllUnits = Boolean(
+                          showAllUnitsByStage[group.stage]
+                        );
+                        const focusedUnitIds = getFocusedStageUnitIds(
+                          group.units,
+                          unitStatuses,
+                          stageActiveUnit
+                        );
+                        return (
+                          <div
+                            id={`stage-units-${group.stage}`}
+                            className="stage-accordion-panel"
+                          >
+                            <div className="quest-winding-grid">
+                              {group.units.map((unit) => {
+                                const rawStatus =
+                                  unitStatuses[unit.id] ?? 'unlocked';
+                                const status =
+                                  rawStatus === 'locked'
+                                    ? 'unlocked'
+                                    : rawStatus;
+                                const isActive = status === 'active';
+                                const isDone = status === 'completed';
+                                const progressPct = getUnitProgressPct(
+                                  unit,
+                                  progressByLessonId
+                                );
+                                const hasStarted =
+                                  isActive || (progressPct > 0 && !isDone);
+                                const unitTone = getProgressTone(progressPct);
+                                const ringOffset =
+                                  miniRingCirc -
+                                  (unitTone.ringEffectivePct / 100) *
+                                    miniRingCirc;
+                                const completedLessonsInUnit =
+                                  unit.lessons.filter(
+                                    (lesson) =>
+                                      getLessonStatus(
+                                        lesson,
+                                        progressByLessonId[lesson.id]
+                                          ?.completedSteps ?? []
+                                      ) === 'completed'
+                                  ).length;
+                                const isCollapsedExtra =
+                                  !showAllUnits &&
+                                  !focusedUnitIds.has(unit.id);
 
-                          return (
-                            <article
-                              key={unit.id}
-                              className={`roadmap-node quest-unit-node ${status}`}
-                              data-tour={
-                                isActive ? 'world-active-quest' : undefined
-                              }
-                            >
+                                return (
+                                  <article
+                                    key={unit.id}
+                                    className={`roadmap-node quest-unit-node ${status}${
+                                      isCollapsedExtra
+                                        ? ' is-stage-collapsed-extra'
+                                        : ''
+                                    }`}
+                                    data-tour={
+                                      isActive
+                                        ? 'world-active-quest'
+                                        : undefined
+                                    }
+                                  >
                               <div className="quest-node-top">
                                 <svg
                                   width="46"
@@ -876,9 +952,72 @@ export function LearningPathClient({
                             </article>
                           );
                         })}
-                      </div>
-                    </div>
-                  ) : null}
+                            </div>
+
+                            {group.units.length > 2 ? (
+                              <button
+                                type="button"
+                                className="stage-units-expand-btn"
+                                aria-expanded={showAllUnits}
+                                onClick={() =>
+                                  toggleShowAllStageUnits(group.stage)
+                                }
+                              >
+                                {showAllUnits
+                                  ? 'Show Focused 2-Unit View ▲'
+                                  : `Show All ${group.units.length} Units in ${group.stage} Stage ▾`}
+                              </button>
+                            ) : null}
+
+                            <div className="stage-mastery-footer">
+                              <div className="stage-mastery-footer-main">
+                                <div className="stage-mastery-footer-head">
+                                  <span className="stage-mastery-footer-label">
+                                    STAGE MASTERY
+                                  </span>
+                                  <span
+                                    className="stage-mastery-footer-pct mono"
+                                    style={{
+                                      color:
+                                        stagePct < 20
+                                          ? '#065F46'
+                                          : stageTone.textHex,
+                                    }}
+                                  >
+                                    {stagePct}%
+                                  </span>
+                                </div>
+                                <div
+                                  className="progress-track stage-mastery-footer-track"
+                                  role="progressbar"
+                                  aria-label={`${group.stage} Stage mastery`}
+                                  aria-valuemin={0}
+                                  aria-valuemax={100}
+                                  aria-valuenow={stageTone.clampedPct}
+                                >
+                                  <div
+                                    className={
+                                      stagePct < 20
+                                        ? 'progress-fill-emerald'
+                                        : stageTone.fillClass
+                                    }
+                                    style={{ width: stageTone.barWidthCss }}
+                                  />
+                                </div>
+                              </div>
+                              {stageActiveUnit ? (
+                                <Link
+                                  href={`/units/${stageActiveUnit.id}`}
+                                  className="btn btn-ghost btn-sm stage-mastery-footer-link"
+                                >
+                                  Unit {stageActiveUnit.orderIndex} Classroom →
+                                </Link>
+                              ) : null}
+                            </div>
+                          </div>
+                        );
+                      })()
+                    : null}
                 </section>
               );
             })}
@@ -1066,43 +1205,61 @@ export function LearningPathClient({
                   ) : null}
                 </div>
 
-                {isStageExpanded ? (
-                  <div
-                    id={`structured-stage-units-${group.stage}`}
-                    className="structured-units-stack"
-                  >
-                    {group.units.map((unit) => {
-                      const rawStatus = unitStatuses[unit.id] ?? 'unlocked';
-                      const status =
-                        rawStatus === 'locked' ? 'unlocked' : rawStatus;
-                      const isActive = status === 'active';
-                      const isDone = status === 'completed';
-                      const progressPct = getUnitProgressPct(
-                        unit,
-                        progressByLessonId
+                {isStageExpanded
+                  ? (() => {
+                      const showAllUnits = Boolean(
+                        showAllUnitsByStage[group.stage]
                       );
-                      const hasStarted =
-                        isActive || (progressPct > 0 && !isDone);
-                      const unitTone = getProgressTone(progressPct);
-                      const ringOffset =
-                        miniRingCirc -
-                        (unitTone.ringEffectivePct / 100) * miniRingCirc;
-                      const completedLessonsInUnit = unit.lessons.filter(
-                        (lesson) =>
-                          getLessonStatus(
-                            lesson,
-                            progressByLessonId[lesson.id]?.completedSteps ?? []
-                          ) === 'completed'
-                      ).length;
-                      const isUnitExpanded = Boolean(
-                        expandedStructuredUnits[unit.id]
+                      const focusedUnitIds = getFocusedStageUnitIds(
+                        group.units,
+                        unitStatuses,
+                        stageActiveUnit
                       );
-
                       return (
-                        <article
-                          key={unit.id}
-                          className={`mualim-card structured-unit-card ${meta.themeClass} is-${status}`}
+                        <div
+                          id={`structured-stage-units-${group.stage}`}
+                          className="structured-units-stack"
                         >
+                          {group.units.map((unit) => {
+                            const rawStatus =
+                              unitStatuses[unit.id] ?? 'unlocked';
+                            const status =
+                              rawStatus === 'locked' ? 'unlocked' : rawStatus;
+                            const isActive = status === 'active';
+                            const isDone = status === 'completed';
+                            const progressPct = getUnitProgressPct(
+                              unit,
+                              progressByLessonId
+                            );
+                            const hasStarted =
+                              isActive || (progressPct > 0 && !isDone);
+                            const unitTone = getProgressTone(progressPct);
+                            const ringOffset =
+                              miniRingCirc -
+                              (unitTone.ringEffectivePct / 100) * miniRingCirc;
+                            const completedLessonsInUnit = unit.lessons.filter(
+                              (lesson) =>
+                                getLessonStatus(
+                                  lesson,
+                                  progressByLessonId[lesson.id]
+                                    ?.completedSteps ?? []
+                                ) === 'completed'
+                            ).length;
+                            const isUnitExpanded = Boolean(
+                              expandedStructuredUnits[unit.id]
+                            );
+                            const isCollapsedExtra =
+                              !showAllUnits && !focusedUnitIds.has(unit.id);
+
+                            return (
+                              <article
+                                key={unit.id}
+                                className={`mualim-card structured-unit-card ${meta.themeClass} is-${status}${
+                                  isCollapsedExtra
+                                    ? ' is-stage-collapsed-extra'
+                                    : ''
+                                }`}
+                              >
                           <div className="structured-unit-header">
                             <div className="structured-unit-identity">
                               <svg
@@ -1416,8 +1573,71 @@ export function LearningPathClient({
                         </article>
                       );
                     })}
-                  </div>
-                ) : null}
+
+                          {group.units.length > 2 ? (
+                            <button
+                              type="button"
+                              className="stage-units-expand-btn"
+                              aria-expanded={showAllUnits}
+                              onClick={() =>
+                                toggleShowAllStageUnits(group.stage)
+                              }
+                            >
+                              {showAllUnits
+                                ? 'Show Focused 2-Unit View ▲'
+                                : `Show All ${group.units.length} Units in ${group.stage} Stage ▾`}
+                            </button>
+                          ) : null}
+
+                          <div className="stage-mastery-footer">
+                            <div className="stage-mastery-footer-main">
+                              <div className="stage-mastery-footer-head">
+                                <span className="stage-mastery-footer-label">
+                                  STAGE MASTERY
+                                </span>
+                                <span
+                                  className="stage-mastery-footer-pct mono"
+                                  style={{
+                                    color:
+                                      stagePct < 20
+                                        ? '#065F46'
+                                        : stageTone.textHex,
+                                  }}
+                                >
+                                  {stagePct}%
+                                </span>
+                              </div>
+                              <div
+                                className="progress-track stage-mastery-footer-track"
+                                role="progressbar"
+                                aria-label={`${group.stage} Stage mastery`}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-valuenow={stageTone.clampedPct}
+                              >
+                                <div
+                                  className={
+                                    stagePct < 20
+                                      ? 'progress-fill-emerald'
+                                      : stageTone.fillClass
+                                  }
+                                  style={{ width: stageTone.barWidthCss }}
+                                />
+                              </div>
+                            </div>
+                            {stageActiveUnit ? (
+                              <Link
+                                href={`/units/${stageActiveUnit.id}`}
+                                className="btn btn-ghost btn-sm stage-mastery-footer-link"
+                              >
+                                Unit {stageActiveUnit.orderIndex} Classroom →
+                              </Link>
+                            ) : null}
+                          </div>
+                        </div>
+                      );
+                    })()
+                  : null}
               </section>
             );
           })}

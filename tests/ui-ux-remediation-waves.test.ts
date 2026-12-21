@@ -477,4 +477,32 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
       /\.ielts-module-title\s*\{[\s\S]*?24px/
     );
   });
+
+  it('Wave 8 All Units Focused 2-Unit Stage Preview & Stage Mastery Footer: verifies 2-unit default collapse, dashed Show All toggle, Stage Mastery footer, print parity, and zero <h3> or Cobalt leaks', () => {
+    const learningPath = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+
+    assert.match(learningPath, /showAllUnitsByStage/);
+    assert.match(learningPath, /function getFocusedStageUnitIds/);
+    assert.match(learningPath, /is-stage-collapsed-extra/);
+    assert.match(learningPath, /stage-units-expand-btn/);
+    assert.match(
+      learningPath,
+      /Show All \$\{group\.units\.length\} Units in \$\{group\.stage\} Stage/
+    );
+    assert.match(learningPath, /stage-mastery-footer/);
+    assert.match(learningPath, /STAGE MASTERY/);
+    assert.doesNotMatch(learningPath, /<h3\b/);
+    assert.doesNotMatch(learningPath, /#1D4ED8|--cobalt-|\bcobalt\b/i);
+
+    assert.match(globalsCss, /\.is-stage-collapsed-extra\s*\{/);
+    assert.match(globalsCss, /\.stage-units-expand-btn\s*\{/);
+    assert.match(globalsCss, /\.stage-mastery-footer\s*\{/);
+    assert.match(
+      globalsCss,
+      /@media print\s*\{[\s\S]*?\.roadmap-node\.is-stage-collapsed-extra,\s*\.structured-unit-card\.is-stage-collapsed-extra\s*\{\s*display:\s*flex !important;/
+    );
+  });
 });
