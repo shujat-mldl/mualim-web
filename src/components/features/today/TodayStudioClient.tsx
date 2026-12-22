@@ -168,19 +168,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
   const completedStepsCount = focusLesson
     ? Math.min(5, Math.max(0, focusLesson.completedStepsCount))
     : 0;
-  const overallMasteryTone = getProgressTone(data.overallProgressPct);
-  const masteryPillStyle =
-    data.overallProgressPct < 20
-      ? {
-          background: '#F0FDF4',
-          borderColor: '#BBF7D0',
-          color: '#065F46',
-        }
-      : {
-          background: overallMasteryTone.pillBgHex,
-          borderColor: overallMasteryTone.pillBorderHex,
-          color: overallMasteryTone.textHex,
-        };
   const unitMasteryTone = getProgressTone(selectedSnapshot.unit.progressPct);
   const isRecommendedMatch =
     focusLesson !== null && focusLesson.id === data.recommendedLesson.lessonId;
@@ -224,12 +211,16 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               className="badge badge-stage-prominent today-stage-badge-link"
               title={`Explore ${selectedSnapshot.unit.stage} Stage in All Units`}
             >
-              {selectedSnapshot.unit.stage} Stage
+              <Compass size={13} aria-hidden="true" />
+              <span>{selectedSnapshot.unit.stage} Stage</span>
             </Link>
-            <span aria-hidden="true">·</span>
-            <span>{student.cohortLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{student.schoolName}</span>
+            <span className="today-welcome-cohort-chip">
+              {student.cohortLabel}
+            </span>
+            <span className="today-welcome-dot" aria-hidden="true">
+              ·
+            </span>
+            <span className="today-welcome-school">{student.schoolName}</span>
           </div>
           <h1 className="today-welcome-title">
             Assalam-o-Alaikum, {student.firstName}
@@ -237,14 +228,33 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         </div>
 
         <div className="today-welcome-controls">
-          <span
+          <Link
+            href="/progress"
             className="badge today-stat-pill"
-            title={`${data.overallProgressPct}% overall path mastery · ${displayedFluencyXp.toLocaleString('en-US')} Fluency XP`}
-            style={masteryPillStyle}
+            title={`${data.overallProgressPct}% overall path mastery · ${displayedFluencyXp.toLocaleString('en-US')} Fluency XP — Open Mastery Passport`}
           >
-            <Trophy size={16} aria-hidden="true" />
-            <span className="mono">{data.overallProgressPct}% Mastery</span>
-          </span>
+            <span className="today-stat-trophy-wrap" aria-hidden="true">
+              <Trophy size={16} />
+            </span>
+            <span className="today-stat-copy">
+              <span className="today-stat-value mono">
+                {data.overallProgressPct}% Mastery
+              </span>
+              <span className="today-stat-meta">
+                <span className="today-stat-xp mono">
+                  {displayedFluencyXp.toLocaleString('en-US')} XP
+                </span>
+                <span className="today-stat-meter" aria-hidden="true">
+                  <span
+                    className="today-stat-meter-fill"
+                    style={{
+                      width: `${Math.min(100, Math.max(8, data.overallProgressPct))}%`,
+                    }}
+                  />
+                </span>
+              </span>
+            </span>
+          </Link>
         </div>
       </header>
 

@@ -568,4 +568,34 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
     assert.match(ttsClient, /export function selectBrowserSynthesisVoice/);
     assert.match(ttsClient, /utterance\.voice\s*=/);
   });
+
+  it('Wave 10 High-Contrast Today Welcome Banner & Dual-Surface Stage Crest Contrast: verifies Forest-Emerald & Warm-Gold Today header, clickable /progress telemetry card, AAA dual-surface .badge-stage-prominent, and print parity', () => {
+    const todayStudio = readRepoFile(
+      'src/components/features/today/TodayStudioClient.tsx'
+    );
+    const globalsCss = readRepoFile('src/app/globals.css');
+
+    assert.match(todayStudio, /today-welcome-cohort-chip/);
+    assert.match(todayStudio, /today-stat-trophy-wrap/);
+    assert.match(todayStudio, /today-stat-meter-fill/);
+    assert.match(
+      todayStudio,
+      /<Link[\s\S]*?href="\/progress"[\s\S]*?className="badge today-stat-pill"/
+    );
+    assert.doesNotMatch(todayStudio, /masteryPillStyle/);
+    assert.doesNotMatch(todayStudio, /#1D4ED8|#2563EB|--cobalt-|\bcobalt\b/i);
+
+    assert.match(
+      globalsCss,
+      /\.today-welcome-bar\s*\{[^}]*#072E27[^}]*#F5C469/
+    );
+    assert.match(
+      globalsCss,
+      /\.badge-stage-prominent\s*\{[^}]*font-size:\s*14px;[^}]*#0B4338[^}]*color:\s*#FFFFFF;/
+    );
+    assert.match(
+      globalsCss,
+      /@media print\s*\{[\s\S]*?\.today-welcome-bar\s*\{[^}]*background:\s*#FFFFFF !important;/
+    );
+  });
 });

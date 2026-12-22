@@ -3533,11 +3533,18 @@ select.form-select:not(.game-unit-select) {
 }
 
 .today-welcome-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 88% 16%, rgba(245, 196, 105, 0.17) 0%, transparent 46%), radial-gradient(circle at 12% 88%, rgba(45, 168, 126, 0.22) 0%, transparent 48%), linear-gradient(135deg, #072E27 0%, #0B4338 54%, #115E4F 100%);
+  border: 1px solid rgba(245, 196, 105, 0.38);
+  box-shadow: inset 3.5px 0 0 0 #F5C469, inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 26px -10px rgba(7, 46, 39, 0.24);
+  color: #FFFFFF;
 }
 
 .today-welcome-identity {
@@ -12149,26 +12156,65 @@ select.form-select:not(.game-unit-select) {
   gap: 12px;
 }
 
-/* Today's Studio Compact Above-the-Fold Layout */
+/* Today's Studio High-Contrast Forest-Emerald & Warm-Gold Header (Wave 10) */
 .today-welcome-eyebrow {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink-500);
-  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(236, 253, 245, 0.88);
+  margin-bottom: 5px;
 }
-
-.today-welcome-title {
-  font-size: 22px;
+.today-welcome-bar .badge-stage-prominent.today-stage-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--ink-900);
-  line-height: 1.2;
-  margin: 0;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(2, 24, 19, 0.22);
+  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
+.today-welcome-bar .badge-stage-prominent.today-stage-badge-link:hover {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FDE047 100%); border-color: #FBBF24; color: #451A03; transform: translateY(-1px);
+}
+.today-welcome-cohort-chip {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); color: #ECFDF5; font-size: 12px; font-weight: 700;
+}
+.today-welcome-dot { color: rgba(245, 196, 105, 0.75); font-weight: 800; }
+.today-welcome-school { color: rgba(236, 253, 245, 0.92); font-size: 13px; font-weight: 600; }
+.today-welcome-title {
+  font-size: clamp(22px, 2.15vw, 26px); font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.18; margin: 0;
+}
+.today-welcome-bar .today-stat-pill {
+  display: inline-flex; align-items: center; gap: 11px; height: auto; min-height: 48px; padding: 7px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.07) 100%);
+  border: 1.5px solid rgba(245, 196, 105, 0.46); color: #FFFFFF; text-decoration: none;
+  box-shadow: 0 6px 16px rgba(2, 24, 19, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.today-welcome-bar .today-stat-pill:hover {
+  background: rgba(255, 255, 255, 0.18); border-color: #F5C469; color: #FFFFFF; transform: translateY(-1px);
+}
+.today-stat-trophy-wrap {
+  width: 32px; height: 32px; border-radius: 10px; background: rgba(245, 196, 105, 0.20); border: 1px solid rgba(245, 196, 105, 0.45);
+  color: #FBD992; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.today-stat-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.today-stat-value { font-size: 14px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+.today-stat-meta { display: inline-flex; align-items: center; gap: 8px; }
+.today-stat-xp { font-size: 12px; font-weight: 700; color: #FBD992; line-height: 1; }
+.today-stat-meter { width: 48px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); overflow: hidden; display: inline-block; }
+.today-stat-meter-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F5C469 0%, #34D399 100%); }
+.today-welcome-bar .skeleton-block { background: rgba(255, 255, 255, 0.16); }
 
 .today-studio-shell > [aria-label='Optional 3-Minute Spoken Placement Check'] {
   margin-bottom: 0 !important;
@@ -12240,6 +12286,16 @@ select.form-select:not(.game-unit-select) {
 }
 
 @media (max-width: 640px) {
+  .today-welcome-bar {
+    padding: 14px 16px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+  .today-welcome-controls,
+  .today-welcome-bar .today-stat-pill {
+    width: 100%;
+    justify-content: flex-start;
+  }
   .today-unified-command-card .today-mission-actions,
   .today-unified-command-card .today-hero-start-btn {
     width: 100%;
@@ -14143,28 +14199,40 @@ select.form-select:not(.game-unit-select) {
 }
 
 @media print {
+  .today-welcome-bar {
+    background: #FFFFFF !important;
+    color: #09111E !important;
+    border: 1.5px solid #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+  .today-welcome-title,
+  .today-welcome-school,
+  .today-stat-value,
+  .today-stat-xp {
+    color: #09111E !important;
+  }
   .today-spine-row.is-today-collapsed-extra {
     display: flex !important;
   }
 }
 
-/* Wave 7: Prominent Stage Crest Badge */
+/* Wave 7 + Wave 10: Prominent Dual-Surface Stage Crest Badge */
 .badge-stage-prominent {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;
   padding: 5px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-  border: 1.5px solid #34D399;
-  color: #064E3B;
-  box-shadow: 0 2px 6px rgba(4, 72, 60, 0.08);
+  background: linear-gradient(135deg, #0B4338 0%, #0F766E 100%);
+  border: 1.5px solid #064E3B;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(7, 46, 39, 0.16);
 }
 
 .passport-hero .badge-stage-prominent {
-  background: rgba(236, 253, 245, 0.96);
-  border-color: #6EE7B7;
-  color: #064E3B;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-color: #F59E0B;
+  color: #78350F;
   margin-bottom: 6px;
 }
 
