@@ -288,7 +288,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 21 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, M8 Simulations, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
+  it('tour-registry.ts defines all 23 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, M8 Simulations, OET Healthcare Hub/Lesson, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
@@ -311,10 +311,12 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'ielts-hub',
       'ielts-lesson',
       'ielts-simulation',
+      'oet-hub',
+      'oet-lesson',
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 21);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 23);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -426,6 +428,11 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       resolveOnboardingRouteKey('/ielts/simulations/ielts-m8-s2'),
       'ielts-simulation'
     );
+    assert.equal(resolveOnboardingRouteKey('/oet'), 'oet-hub');
+    assert.equal(
+      resolveOnboardingRouteKey('/oet/lessons/o1-l1'),
+      'oet-lesson'
+    );
 
     // Non-student / teacher routes map to null
     assert.equal(resolveOnboardingRouteKey('/teacher'), null);
@@ -454,6 +461,8 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(getOnboardingTourForRoute('ielts-hub').steps.length, 4);
     assert.equal(getOnboardingTourForRoute('ielts-lesson').steps.length, 5);
     assert.equal(getOnboardingTourForRoute('ielts-simulation').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('oet-hub').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('oet-lesson').steps.length, 4);
 
     // Verify Full Sheet ('sheet') is default grammar layout in both Lesson Step 4 and Skill Gym
     const grammarTabsSource = readRepoFile(

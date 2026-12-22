@@ -1,0 +1,456 @@
+/**
+ * Pure domain types for the SpeakUp by Mualim OET 2.0 Healthcare Module (O1–O8).
+ * Zero runtime corpus imports so client bundles never pull in server blueprints.
+ */
+
+export type OetOfficialProfessionId =
+  | 'medicine'
+  | 'nursing'
+  | 'dentistry'
+  | 'dietetics'
+  | 'occupational_therapy'
+  | 'optometry'
+  | 'pharmacy'
+  | 'physiotherapy'
+  | 'podiatry'
+  | 'radiography'
+  | 'speech_pathology'
+  | 'veterinary_science';
+
+export type OetSelectableProfession =
+  | 'medicine'
+  | 'nursing'
+  | 'pharmacy'
+  | 'dentistry'
+  | 'physiotherapy';
+
+export type OetActiveProfession = 'medicine' | 'nursing';
+
+export type OetLessonTrackScope = 'shared' | 'profession_switched';
+
+export type OetModuleId = 'o1' | 'o2' | 'o3' | 'o4' | 'o5' | 'o6' | 'o7' | 'o8';
+
+export type OetSkillModuleId = 'o1' | 'o2' | 'o3' | 'o4' | 'o5' | 'o6';
+
+export type OetModuleCode =
+  | 'O1'
+  | 'O2'
+  | 'O3'
+  | 'O4'
+  | 'O5'
+  | 'O6'
+  | 'O7'
+  | 'O8';
+
+export type OetSubTestPaper =
+  | 'orientation'
+  | 'reading_part_a'
+  | 'reading_parts_bc'
+  | 'listening'
+  | 'writing'
+  | 'speaking'
+  | 'lexis_vault'
+  | 'recall_mock';
+
+export type OetDeliveryWave = 1 | 2 | 3 | 4 | 5;
+
+export type OetGradeLetter = 'A' | 'B' | 'C+' | 'C' | 'D' | 'E';
+
+export type OetRegulatorId =
+  | 'uk_gmc'
+  | 'australia_ahpra'
+  | 'uk_nmc'
+  | 'us_ecfmg'
+  | 'ireland_imc'
+  | 'ireland_nmbi'
+  | 'nz_mcnz';
+
+export type OetDeliveryMode = 'venue_paper_or_computer' | 'oet_at_home';
+
+export type OetWritingCriterionId =
+  | 'purpose'
+  | 'content'
+  | 'conciseness_clarity'
+  | 'genre_style'
+  | 'organisation_layout'
+  | 'language';
+
+export interface OetWritingCriteriaScores {
+  /** Official OET Purpose scale: 0..3 */
+  purpose: number;
+  /** Official OET Content scale: 0..7 */
+  content: number;
+  /** Official OET Conciseness & Clarity scale: 0..7 */
+  conciseness_clarity: number;
+  /** Official OET Genre & Style scale: 0..7 */
+  genre_style: number;
+  /** Official OET Organisation & Layout scale: 0..7 */
+  organisation_layout: number;
+  /** Official OET Language scale: 0..7 */
+  language: number;
+}
+
+export type OetSpeakingLinguisticCriterionId =
+  | 'intelligibility'
+  | 'fluency'
+  | 'appropriateness'
+  | 'grammar_expression';
+
+export type OetSpeakingClinicalCriterionId =
+  | 'relationship_building'
+  | 'patient_perspective'
+  | 'providing_structure'
+  | 'information_gathering'
+  | 'information_giving';
+
+export type OetClinicalIndicatorCode =
+  | 'A1'
+  | 'A2'
+  | 'A3'
+  | 'A4'
+  | 'B1'
+  | 'B2'
+  | 'B3'
+  | 'C1'
+  | 'C2'
+  | 'C3'
+  | 'D1'
+  | 'D2'
+  | 'D3'
+  | 'D4'
+  | 'D5'
+  | 'E1'
+  | 'E2'
+  | 'E3'
+  | 'E4'
+  | 'E5';
+
+export interface OetSpeakingCriteriaScores {
+  /** Official OET Speaking Linguistic criteria: each 0..6 */
+  linguistic: Record<OetSpeakingLinguisticCriterionId, number>;
+  /** Official OET Speaking Clinical Communication criteria: each 0..3 */
+  clinical: Record<OetSpeakingClinicalCriterionId, number>;
+}
+
+export type OetErrorGenomeId =
+  | 'eg_oet_01_jargon_leakage'
+  | 'eg_oet_02_chronological_case_dump'
+  | 'eg_oet_03_buried_letter_purpose'
+  | 'eg_oet_04_direct_imperative_advice'
+  | 'eg_oet_05_compound_leading_questions'
+  | 'eg_oet_06_robotic_empathy_template'
+  | 'eg_oet_07_info_dump_no_chunk_check'
+  | 'eg_oet_08_tense_shift_timeline'
+  | 'eg_oet_09_drug_dosage_si_orthography'
+  | 'eg_oet_10_part_a_overreading_pace'
+  | 'eg_oet_11_listening_distractor_latch'
+  | 'eg_oet_12_stance_reference_trap';
+
+export interface OetErrorGenomeFamily {
+  id: OetErrorGenomeId;
+  code: string;
+  title: string;
+  subTestTag: string;
+  criterionCodes: readonly string[];
+  diagnosticPattern: string;
+  microDrillRemedy: string;
+}
+
+export interface OetSpiralBridgeRef {
+  coreUnitId: string;
+  coreLessonId: string;
+  prerequisiteSkillLabel: string;
+}
+
+export interface CoreSpiralBridgeTarget {
+  coreUnitId: string;
+  coreUnitNumber: number;
+  coreUnitOrderIndex: number;
+  coreUnitTitle: string;
+  coreLessonId: string;
+  coreLessonTitle: string;
+}
+
+export interface OetSittingScores {
+  listening: number;
+  reading: number;
+  writing: number;
+  speaking: number;
+}
+
+export interface OetRegulatorProfile {
+  id: OetRegulatorId;
+  shortLabel: string;
+  fullName: string;
+  country: string;
+  professionFocus: string;
+  effectiveLabel: string;
+  targetCutoffs: OetSittingScores;
+  allowTwoSittings: boolean;
+  sittingWindowMonths: number | null;
+  twoSittingMinFloors: OetSittingScores | null;
+  acceptsOetAtHome: boolean;
+  summaryRule: string;
+}
+
+export interface OetRegulatorPaperVerdict {
+  paper: keyof OetSittingScores;
+  label: string;
+  requiredScore: number;
+  achievedScore: number;
+  passed: boolean;
+  floorBreached: boolean;
+  minFloor: number | null;
+}
+
+export interface OetRegulatorVerdict {
+  regulatorId: OetRegulatorId;
+  regulatorName: string;
+  passed: boolean;
+  usedTwoSittings: boolean;
+  deliveryBlocked: boolean;
+  headline: string;
+  reasons: string[];
+  paperVerdicts: OetRegulatorPaperVerdict[];
+}
+
+/* ============================================================================
+ * 5-Stage Clinical Apprenticeship Lesson Contracts
+ * 1. Ward Briefing -> 2. Pragmatic Shift -> 3. Triage Sprint ->
+ * 4. Clinical Studio -> 5. Genome Recall
+ * ========================================================================== */
+
+export interface OetWardBriefingStage {
+  clinicalContextLabel: string;
+  examPaperLabel: string;
+  timeBudgetLabel: string;
+  targetCriteria: string[];
+  cPlusPlateauTrap: string;
+  gradeBPlusClinicalShift: string;
+  briefingAudioScript: string;
+  strategyMicroCheck: {
+    question: string;
+    trapOption: string;
+    shiftOption: string;
+    explanation: string;
+  };
+  coreSpiralBridges: OetSpiralBridgeRef[];
+  urduBriefingGloss: string;
+}
+
+export interface OetPragmaticShiftStage {
+  title: string;
+  clinicalRationale: string;
+  opdTrapSpecimen: {
+    label: string;
+    quote: string;
+    whyItLosesMarks: string;
+  };
+  patientCenteredModel: {
+    label: string;
+    quote: string;
+    speakerGender: 'female' | 'male';
+    whyItScoresGradeBPlus: string;
+  };
+  urduContrastiveNote: string;
+  keyTakeawayRule: string;
+  verificationCheck: {
+    question: string;
+    options: [string, string, string];
+    correctAnswer: string;
+    explanation: string;
+  };
+}
+
+export interface OetTriageSprintItem {
+  id: string;
+  clinicalSnippet: string;
+  contextTag: string;
+  correctCategory: string;
+  criterionCode: string;
+  explanation: string;
+}
+
+export interface OetTriageSprintStage {
+  title: string;
+  instruction: string;
+  categories: [string, string] | [string, string, string];
+  items: OetTriageSprintItem[];
+}
+
+export interface OetOrientationScenarioItem {
+  id: string;
+  scenarioTitle: string;
+  clinicalCase: string;
+  options: string[];
+  correctAnswer: string;
+  criterionTag: string;
+  explanation: string;
+}
+
+export type OetClinicalStudioStage =
+  | {
+      kind: 'orientation_simulator';
+      title: string;
+      instructions: string;
+      passThresholdPct: number;
+      scenarios: OetOrientationScenarioItem[];
+    }
+  | {
+      kind: 'reading_part_a';
+      title: string;
+      instructions: string;
+      timeLimitMinutes: number;
+    }
+  | {
+      kind: 'reading_parts_bc';
+      title: string;
+      instructions: string;
+    }
+  | {
+      kind: 'listening';
+      title: string;
+      instructions: string;
+    }
+  | {
+      kind: 'writing_case_notes';
+      title: string;
+      instructions: string;
+    }
+  | {
+      kind: 'speaking_roleplay';
+      title: string;
+      instructions: string;
+    };
+
+export interface OetGenomeRecallItem {
+  id: string;
+  question: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  errorGenomeId: OetErrorGenomeId;
+  explanation: string;
+}
+
+export interface OetGenomeRecallStage {
+  title: string;
+  targetSeconds: number;
+  passThresholdPct: number;
+  items: OetGenomeRecallItem[];
+}
+
+export interface OetAuthoredLessonContent {
+  wardBriefing: OetWardBriefingStage;
+  pragmaticShift: OetPragmaticShiftStage;
+  triageSprint: OetTriageSprintStage;
+  clinicalStudio: OetClinicalStudioStage;
+  genomeRecall: OetGenomeRecallStage;
+}
+
+export interface OetLessonCatalogItem {
+  id: string;
+  moduleId: OetSkillModuleId;
+  orderIndex: number;
+  title: string;
+  summary: string;
+  paper: Exclude<OetSubTestPaper, 'lexis_vault' | 'recall_mock'>;
+  trackScope: OetLessonTrackScope;
+  deliveryWave: OetDeliveryWave;
+  estimatedTotalMin: number;
+  targetCriteria: string[];
+  errorGenomeFocus: OetErrorGenomeId[];
+  coreSpiralBridges: OetSpiralBridgeRef[];
+  contentStatus: 'authored' | 'upcoming';
+}
+
+export interface OetAuthoredLessonEntry {
+  slot: OetLessonCatalogItem;
+  content: OetAuthoredLessonContent;
+}
+
+export interface OetLayTranslationPair {
+  id: string;
+  biomedicalTerm: string;
+  patientLayPhrase: string;
+  gradedModalFrame: string;
+  speakerGender: 'female' | 'male';
+}
+
+export interface OetSpecialtyDossierSlot {
+  id: string;
+  moduleId: 'o7';
+  orderIndex: number;
+  specialtyTitle: string;
+  clinicalScope: string;
+  linkedModules: OetModuleCode[];
+  previewPairs: OetLayTranslationPair[];
+  contentStatus: 'preview_ready';
+}
+
+export type OetMockArenaMode =
+  | 'spaced_recall_vault'
+  | 'full_mock_medicine'
+  | 'full_mock_nursing'
+  | 'reading_part_a_blitz'
+  | 'case_note_triage_gauntlet'
+  | 'dual_card_osce';
+
+export interface OetRecallMockSlot {
+  id: string;
+  moduleId: 'o8';
+  orderIndex: number;
+  title: string;
+  mode: OetMockArenaMode;
+  durationMin: number;
+  professionScope: string;
+  summary: string;
+  contentStatus: 'upcoming';
+}
+
+export interface OetModuleCatalog {
+  id: OetModuleId;
+  orderIndex: number;
+  code: OetModuleCode;
+  stageNumber: number;
+  title: string;
+  subtitle: string;
+  paperFocus: OetSubTestPaper;
+  trackScope: OetLessonTrackScope;
+  deliveryWave: OetDeliveryWave;
+  lessons?: OetLessonCatalogItem[];
+  specialtyDossiers?: OetSpecialtyDossierSlot[];
+  mockSlots?: OetRecallMockSlot[];
+}
+
+export interface OetHubCatalogData {
+  officialProfessions: readonly OetOfficialProfessionId[];
+  errorGenomeFamilies: readonly OetErrorGenomeFamily[];
+  modules: readonly OetModuleCatalog[];
+  totalSkillLessons: number;
+  authoredSkillLessons: number;
+  spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
+}
+
+export interface OetStudentPreferences {
+  selectedProfession: OetSelectableProfession;
+  targetRegulator: OetRegulatorId;
+  targetScore: number;
+  triageCompletedAt: string | null;
+  weakestCriteria: string[];
+}
+
+export interface OetLessonProgressRecord {
+  lessonId: string;
+  moduleId: OetSkillModuleId;
+  professionTrack: OetSelectableProfession | 'shared';
+  completedStages: number[];
+  coreMicroCheckPassed: boolean;
+  masteryPassed: boolean;
+  masteryScorePct: number | null;
+  estimatedScaledScore: number | null;
+  masteryPayload: Record<string, unknown>;
+  recallPassed: boolean;
+  recallScorePct: number | null;
+  milestoneAwarded: boolean;
+  updatedAt: string | null;
+}

@@ -38,6 +38,36 @@ export type IeltsMockModeDb =
 
 export type IeltsMockStatusDb = 'in_progress' | 'completed';
 
+export type OetProfessionDb =
+  | 'medicine'
+  | 'nursing'
+  | 'pharmacy'
+  | 'dentistry'
+  | 'physiotherapy';
+
+export type OetProfessionTrackDb = 'shared' | OetProfessionDb;
+
+export type OetRegulatorDb =
+  | 'uk_gmc'
+  | 'australia_ahpra'
+  | 'uk_nmc'
+  | 'us_ecfmg'
+  | 'ireland_imc'
+  | 'ireland_nmbi'
+  | 'nz_mcnz';
+
+export type OetSkillModuleDb = 'o1' | 'o2' | 'o3' | 'o4' | 'o5' | 'o6';
+
+export type OetMockModeDb =
+  | 'spaced_recall_vault'
+  | 'full_mock_medicine'
+  | 'full_mock_nursing'
+  | 'reading_part_a_blitz'
+  | 'case_note_triage_gauntlet'
+  | 'dual_card_osce';
+
+export type OetMockStatusDb = 'in_progress' | 'completed';
+
 export type PartnerRoomStatusDb = 'waiting' | 'active' | 'completed' | 'closed';
 
 export interface Database {
@@ -646,6 +676,199 @@ export interface Database {
           },
         ];
       };
+      oet_preferences: {
+        Row: {
+          user_id: string;
+          selected_profession: OetProfessionDb;
+          target_regulator: OetRegulatorDb;
+          target_score: number;
+          triage_completed_at: string | null;
+          weakest_criteria: Json;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          selected_profession?: OetProfessionDb;
+          target_regulator?: OetRegulatorDb;
+          target_score?: number;
+          triage_completed_at?: string | null;
+          weakest_criteria?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          selected_profession?: OetProfessionDb;
+          target_regulator?: OetRegulatorDb;
+          target_score?: number;
+          triage_completed_at?: string | null;
+          weakest_criteria?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'oet_preferences_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      oet_lesson_progress: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: OetSkillModuleDb;
+          profession_track: OetProfessionTrackDb;
+          completed_stages: number[];
+          core_micro_check_passed: boolean;
+          mastery_passed: boolean;
+          mastery_score_pct: number | null;
+          estimated_scaled_score: number | null;
+          mastery_payload: Json;
+          recall_passed: boolean;
+          recall_score_pct: number | null;
+          milestone_awarded: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: OetSkillModuleDb;
+          profession_track?: OetProfessionTrackDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_scaled_score?: number | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          module_id?: OetSkillModuleDb;
+          profession_track?: OetProfessionTrackDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_scaled_score?: number | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'oet_lesson_progress_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      oet_recall_items: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index: number;
+          interval_days: number;
+          next_due_at: string;
+          last_reviewed_at: string | null;
+          mastered: boolean;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          item_key?: string;
+          error_genome_tag?: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'oet_recall_items_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      oet_mock_attempts: {
+        Row: {
+          id: string;
+          user_id: string;
+          slot_id: string;
+          mode: OetMockModeDb;
+          profession_track: OetProfessionTrackDb;
+          target_regulator: string;
+          paper_scores_json: Json;
+          regulator_passed: boolean | null;
+          status: OetMockStatusDb;
+          started_at: string;
+          completed_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          slot_id: string;
+          mode: OetMockModeDb;
+          profession_track: OetProfessionTrackDb;
+          target_regulator?: string;
+          paper_scores_json?: Json;
+          regulator_passed?: boolean | null;
+          status?: OetMockStatusDb;
+          started_at?: string;
+          completed_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          slot_id?: string;
+          mode?: OetMockModeDb;
+          profession_track?: OetProfessionTrackDb;
+          target_regulator?: string;
+          paper_scores_json?: Json;
+          regulator_passed?: boolean | null;
+          status?: OetMockStatusDb;
+          started_at?: string;
+          completed_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'oet_mock_attempts_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       partner_speaking_rooms: {
         Row: {
           id: string;
@@ -750,6 +973,13 @@ export interface Database {
           p_xp_bonus?: number;
         };
         Returns: Json;
+      };
+      award_oet_lesson_xp: {
+        Args: {
+          p_lesson_id: string;
+          p_amount?: number;
+        };
+        Returns: number;
       };
     };
     Enums: Record<string, never>;

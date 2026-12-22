@@ -19,7 +19,9 @@ export type OnboardingRouteKey =
   | 'placement'
   | 'ielts-hub'
   | 'ielts-lesson'
-  | 'ielts-simulation';
+  | 'ielts-simulation'
+  | 'oet-hub'
+  | 'oet-lesson';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -43,6 +45,8 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'ielts-hub',
   'ielts-lesson',
   'ielts-simulation',
+  'oet-hub',
+  'oet-lesson',
 ];
 
 export interface OnboardingTourStep {
@@ -443,6 +447,12 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath.startsWith('/ielts/simulations/')) {
     return 'ielts-simulation';
+  }
+  if (cleanPath === '/oet' || cleanPath === '/oet/') {
+    return 'oet-hub';
+  }
+  if (cleanPath.startsWith('/oet/lessons/')) {
+    return 'oet-lesson';
   }
   return null;
 }
@@ -2204,6 +2214,150 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Review your readiness summary here and submit when finished to generate your saved Band Report.',
         targetSelector: '[data-tour="ielts-sim-scorecard"]',
         fallbackSelector: '.ielts-mock-trf',
+      },
+    ],
+  },
+
+  'oet-hub': {
+    routeKey: 'oet-hub',
+    tourTitle: 'OET 2.0 Clinical Studio Guide',
+    tourBadge: 'OET Healthcare',
+    steps: [
+      {
+        id: 'oet-hub-hero',
+        eyebrow: 'Clinical Command Banner',
+        title: 'Track Clinical Lessons, Regulator Cutoffs & Profession Track',
+        body: 'Track mastered clinical lessons, target 2026 regulator cutoffs, and your active profession track at a glance.',
+        highlights: [
+          'Four Independent Sub-Test Cutoffs: OET never averages across Listening, Reading, Writing, and Speaking',
+          'Live Progress KPIs: see authored O1 lessons completed and launch Stage 1 Briefing in one click',
+        ],
+        urduBody:
+          'اوپر موجود بینر میں مکمل شدہ کلینیکل اسباق، ہدف ریگولیٹر کٹ آف اور منتخب پروفیشن ٹریک ایک نظر میں دیکھیں۔',
+        tryItHint:
+          'Review your active regulator cutoffs above or click Start Stage 1 Briefing to enter O1-L1.',
+        targetSelector: '[data-tour="oet-hub-hero"]',
+        fallbackSelector: '.oet-hero-banner',
+      },
+      {
+        id: 'oet-hub-controls',
+        eyebrow: 'Profession & 2026 Regulator',
+        title: 'Choose Your Profession Track & 2026 Healthcare Regulator',
+        body: 'Switch Medicine or Nursing cases and select your 2026 regulator to see live cutoffs and venue policies.',
+        highlights: [
+          'Medicine & Nursing Switching: switches Writing (O5) and Speaking (O6) cases while Listening and Reading remain shared',
+          'Verified 2026 Policies: displays AHPRA 360 R/S thresholds, clubbing floors, and OET@Home venue warnings live',
+        ],
+        urduBody:
+          'میڈیسن یا نرسنگ ٹریک منتخب کریں اور اپنے 2026 ہیلتھ کیئر ریگولیٹر کے عین مطابق اسکور اور سینٹر قوانین دیکھیں۔',
+        tryItHint:
+          'Switch between Medicine and Nursing or pick your target regulator from the dropdown above.',
+        targetSelector: '[data-tour="oet-track-controls"]',
+        fallbackSelector: '.oet-controls-card',
+      },
+      {
+        id: 'oet-hub-checker',
+        eyebrow: 'Live Clubbing & Venue Verdict',
+        title: 'Verify Your Sitting 1 & Sitting 2 Regulatory Eligibility',
+        body: 'Test Sitting 1 and optional Sitting 2 scores live against single-sitting, clubbing floor, and venue rules.',
+        highlights: [
+          'Instant Floor Validation: detects UK NMC and AHPRA minimum floor breaches across two sittings immediately',
+          'OET@Home Guardrail: warns whenever a selected regulator requires an official paper or computer test venue',
+        ],
+        urduBody:
+          'اپنی پہلی اور دوسری سٹنگ کے اسکور درج کر کے فوری جانیں کہ ریگولیٹر کی شرائط اور کم از کم فلور پورے ہوتے ہیں یا نہیں۔',
+        tryItHint:
+          'Click Test My OET Scores here to simulate single-sitting or 12-month two-sitting outcomes.',
+        targetSelector: '[data-tour="oet-regulator-checker"]',
+        fallbackSelector: '.oet-checker-card',
+      },
+      {
+        id: 'oet-hub-modules',
+        eyebrow: 'O1–O8 Clinical Curriculum',
+        title: 'Explore 44 Clinical Lessons, 12 Specialty Dossiers & 6 Arena Modes',
+        body: 'Launch interactive O1 clinical lessons now, preview O7 biomedical-to-lay dossiers, and inspect O2–O8 stages.',
+        highlights: [
+          'Focused 2-Lesson Stage Previews: expand any O1–O8 stage or click Expand All Stages for the complete 44-lesson roadmap',
+          'O7 Lay-Register Dossiers: open any specialty modal to hear patient-friendly translations and collaborative modal frames',
+        ],
+        urduBody:
+          'مرحلہ 1 کے فعال کلینیکل اسباق شروع کریں، O7 ڈوزیئرز میں آسان مریض زبان سنیں، اور O2 تا O8 کا مکمل خاکہ دیکھیں۔',
+        tryItHint:
+          'Click Open Lesson on O1-L1 or expand Stage 7 to preview any specialty lay-register dossier.',
+        targetSelector: '[data-tour="oet-modules-list"]',
+        fallbackSelector: '.oet-modules-stack',
+      },
+    ],
+  },
+
+  'oet-lesson': {
+    routeKey: 'oet-lesson',
+    tourTitle: 'OET 5-Stage Clinical Apprenticeship Guide',
+    tourBadge: '5-Stage Clinical Loop',
+    steps: [
+      {
+        id: 'oet-lesson-stepper',
+        eyebrow: '5-Stage Clinical Flow',
+        title: 'Progress Through Briefing, Pragmatic Shift, Triage, Studio & Recall',
+        body: 'Move across five clinical apprenticeship stages from Ward Briefing and Pragmatic Shift to Genome Recall.',
+        highlights: [
+          'Structured Clinical Progression: Ward Briefing -> Pragmatic Shift -> Triage Sprint -> Clinical Studio -> Genome Recall',
+          'Open Stage Navigation: inspect any stage freely while completed stages light up emerald green',
+        ],
+        urduBody:
+          'ہر کلینیکل سبق پانچ مربوط مراحل پر مشتمل ہے — کسی بھی مرحلے پر کلک کر کے آگے پیچھے جا سکتے ہیں۔',
+        tryItHint:
+          'Click any numbered stage tab above to inspect how the five clinical apprenticeship beats connect.',
+        targetSelector: '[data-tour="oet-lesson-stepper"]',
+        fallbackSelector: '.oet-stepper',
+      },
+      {
+        id: 'oet-lesson-workspace',
+        eyebrow: 'Contrastive Clinical Practice',
+        title: 'Unlearn Grade C+ Habits & Lock In Grade B+ Clinical Moves',
+        body: 'Contrast Grade C+ OPD habits against Grade B+ clinical models, hear audio, and pass each strategy check.',
+        highlights: [
+          'Audio Models at 1.0x & 0.85x: listen to natural patient-centered phrasing with male and female clinical voices',
+          'Instant Criterion Feedback: every triage item and simulator case explains the exact OET rubric rule',
+        ],
+        urduBody:
+          'گریڈ C+ کی عام عادات اور گریڈ B+ کے معیاری کلینیکل انداز کا موازنہ کریں، آڈیو سنیں اور فوری چیک پاس کریں۔',
+        tryItHint:
+          'Listen to the model audio and complete the interactive check inside this stage panel.',
+        targetSelector: '[data-tour="oet-stage-workspace"]',
+        fallbackSelector: '.oet-stage-panel',
+      },
+      {
+        id: 'oet-lesson-bridges',
+        eyebrow: 'Optional Core Refreshers',
+        title: 'Jump to Matched Core SpeakUp Foundation Lessons Anytime',
+        body: 'Open optional Core SpeakUp Foundation Bridges anytime to refresh underlying grammar or speaking skills.',
+        highlights: [
+          'Zero Re-Teaching Clutter: keeps OET focused on clinical assessment while linking back to Units 1–24 on demand',
+          '1-Click Skill Refresher: jump directly to matching formal writing, polite questioning, or summarizing lessons',
+        ],
+        urduBody:
+          'اگر کسی بنیادی گرامر یا گفتگو کے اصول کی دہرائی درکار ہو تو نیچے Core SpeakUp Bridges کھول کر فوری مشق کریں۔',
+        tryItHint:
+          'Expand the Core SpeakUp Foundation Bridges drawer whenever you want a quick foundation refresher.',
+        targetSelector: '[data-tour="oet-lesson-bridges"]',
+        fallbackSelector: '.oet-bridges-drawer',
+      },
+      {
+        id: 'oet-lesson-recall',
+        eyebrow: 'Stage 5 · 90s Genome Recall',
+        title: 'Prove Clinical Retention Under the Clock & Earn +45 Fluency XP',
+        body: 'Finish the 90-second closed-book recall check to tag Error-Genome gaps and earn +45 Fluency XP.',
+        highlights: [
+          '12-Family Clinical Error Genome: any missed question automatically queues into your 1d -> 3d -> 7d -> 14d spaced vault',
+          'One-Time +45 Fluency XP Milestone: awarded automatically once all five stages of the clinical lesson pass',
+        ],
+        urduBody:
+          'اسٹیج 5 میں 90 سیکنڈ کا ریکال چیک مکمل کر کے اپنی کمزوریاں محفوظ کریں اور +45 Fluency XP حاصل کریں۔',
+        tryItHint:
+          'Open Stage 5 when ready and click Start 90-Second Genome Recall Sprint to lock in mastery.',
+        targetSelector: '[data-tour="oet-recall-panel"]',
+        fallbackSelector: '.oet-stage-panel',
       },
     ],
   },
