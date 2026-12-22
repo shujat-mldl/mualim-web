@@ -67,23 +67,30 @@ import type {
 
 const OET_LESSON_XP_BONUS = 45;
 
+const OET_REGULATOR_ENUM = z.enum([
+  'uk_gmc',
+  'australia_ahpra',
+  'uk_nmc',
+  'us_ecfmg',
+  'ireland_imc',
+  'ireland_nmbi',
+  'nz_mcnz',
+  'uk_hcpc',
+  'uk_gphc',
+  'uk_gdc',
+]);
+
+const OET_PROFESSION_ENUM = z.enum([
+  'medicine',
+  'nursing',
+  'pharmacy',
+  'dentistry',
+  'physiotherapy',
+]);
+
 const updateOetPreferencesSchema = z.object({
-  selectedProfession: z.enum([
-    'medicine',
-    'nursing',
-    'pharmacy',
-    'dentistry',
-    'physiotherapy',
-  ]),
-  targetRegulator: z.enum([
-    'uk_gmc',
-    'australia_ahpra',
-    'uk_nmc',
-    'us_ecfmg',
-    'ireland_imc',
-    'ireland_nmbi',
-    'nz_mcnz',
-  ]),
+  selectedProfession: OET_PROFESSION_ENUM,
+  targetRegulator: OET_REGULATOR_ENUM,
   targetScore: z.number().int().min(300).max(500).optional(),
 });
 
@@ -117,7 +124,7 @@ const submitOetReceptiveMasterySchema = z.object({
 
 const submitOetWritingMasterySchema = z.object({
   lessonId: z.string().trim().min(1).max(40),
-  professionTrack: z.enum(['medicine', 'nursing']),
+  professionTrack: OET_PROFESSION_ENUM,
   triageDecisions: z
     .record(z.string().min(1).max(60), z.enum(['keep', 'synthesize', 'omit']))
     .optional(),
@@ -136,7 +143,7 @@ export interface SubmitOetWritingMasteryResult {
 
 const submitOetSpeakingMasterySchema = z.object({
   lessonId: z.string().trim().min(1).max(40),
-  professionTrack: z.enum(['medicine', 'nursing']),
+  professionTrack: OET_PROFESSION_ENUM,
   prepCheckedIds: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   turns: z
     .array(
@@ -309,7 +316,7 @@ export async function updateOetPreferencesAction(
   );
 
   if (error) {
-    if (isMissingOetTableError(error)) {
+    if (isMissingOetTableError(error) || error.code === '23514') {
       const store = getDevPreviewOetStore();
       store.preferences = {
         ...store.preferences,
@@ -318,6 +325,7 @@ export async function updateOetPreferencesAction(
         targetScore,
       };
     }
+    revalidatePath('/oet');
     return { ok: true, selectedProfession, targetRegulator, targetScore };
   }
 
@@ -1139,7 +1147,7 @@ export async function submitOetWritingMasteryAction(
     }
   }
 
-  const packet = studio.tracks[professionTrack];
+  const packet = studio.tracks[professionTrack] ?? studio.tracks.medicine;
   const triage = evaluateOetCaseNoteTriage(packet, triageDecisions);
   const evaluation = await gradeOetWritingSubmission({
     packet,
@@ -1380,7 +1388,7 @@ export async function submitOetRedlineSurgeryAction(
     }
   }
 
-  const packet = studio.tracks[challenge.profession];
+  const packet = studio.tracks[challenge.profession] ?? studio.tracks.medicine;
   const evaluation = evaluateOetRedlineSurgery({
     packet,
     challenge,
@@ -1633,7 +1641,7 @@ export async function submitOetSpeakingMasteryAction(
     }
   }
 
-  const card = studio.tracks[professionTrack];
+  const card = studio.tracks[professionTrack] ?? studio.tracks.medicine;
   const evaluation = await gradeOetSpeakingSubmission({
     card,
     turns,
@@ -1954,16 +1962,15 @@ const arenaSpeakingTurnSchema = z.object({
 
 const submitOetArenaMockSchema = z.object({
   slotId: z.string().trim().min(1).max(40),
-  professionTrack: z.enum(['shared', 'medicine', 'nursing']),
-  targetRegulator: z.enum([
-    'uk_gmc',
-    'australia_ahpra',
-    'uk_nmc',
-    'us_ecfmg',
-    'ireland_imc',
-    'ireland_nmbi',
-    'nz_mcnz',
+  professionTrack: z.enum([
+    'shared',
+    'medicine',
+    'nursing',
+    'pharmacy',
+    'dentistry',
+    'physiotherapy',
   ]),
+  targetRegulator: OET_REGULATOR_ENUM,
   listeningAnswers: z
     .record(z.string().min(1), z.string().max(400))
     .optional(),
@@ -2120,9 +2127,9 @@ export async function submitOetArenaMockAction(
       ? 'medicine'
       : slot.mode === 'full_mock_nursing'
         ? 'nursing'
-        : professionTrack === 'nursing'
-          ? 'nursing'
-          : 'medicine';
+        : professionTrack === 'shared'
+          ? 'medicine'
+          : professionTrack;
 
   const profile = OET_REGULATOR_PROFILES[targetRegulator];
   const paperScores: Partial<OetSittingScores> = {};
@@ -2179,7 +2186,9 @@ export async function submitOetArenaMockAction(
   }
 
   if (paperSet.writingCasePacketByProfession) {
-    const packet = paperSet.writingCasePacketByProfession[activeProfession];
+    const packet =
+      paperSet.writingCasePacketByProfession[activeProfession] ??
+      paperSet.writingCasePacketByProfession.medicine;
     writingTriage =
       writingTriageDecisions && Object.keys(writingTriageDecisions).length > 0
         ? evaluateOetCaseNoteTriage(packet, writingTriageDecisions)
@@ -2197,7 +2206,9 @@ export async function submitOetArenaMockAction(
   }
 
   if (paperSet.speakingCardsByProfession) {
-    const [card1, card2] = paperSet.speakingCardsByProfession[activeProfession];
+    const [card1, card2] =
+      paperSet.speakingCardsByProfession[activeProfession] ??
+      paperSet.speakingCardsByProfession.medicine;
     const [eval1, eval2] = await Promise.all([
       gradeOetSpeakingSubmission({
         card: card1,

@@ -3442,3 +3442,95 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================================
+ * Wave OET-D4 — 5-Profession Allied Health Track Selector,
+ * Recommended Regulator Chips & UK HCPC 1,400 Aggregate Meter
+ * Strictly route-scoped to /oet, >= 12px floor, Forest-Emerald & Warm-Gold.
+ * ========================================================================== */
+
+.oet-profession-toggle-five {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oet-profession-toggle-five .oet-prof-btn {
+  flex: 0 1 auto;
+  padding: 8px 12px;
+  font-size: 13px;
+  min-height: 38px;
+}
+
+.oet-reg-suggest-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.oet-reg-suggest-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.oet-reg-suggest-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.oet-reg-suggest-chip:hover {
+  border-color: #0F766E;
+  background: #F0FDF9;
+  color: #064E3B;
+}
+
+.oet-reg-suggest-chip.is-active {
+  border-color: #065F46;
+  background: #065F46;
+  color: #FFFFFF;
+}
+
+.oet-hcpc-aggregate-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-left: auto;
+}
+
+.oet-hcpc-aggregate-pill.is-pass {
+  background: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #065F46;
+}
+
+.oet-hcpc-aggregate-pill.is-fail {
+  background: #FEF2F2;
+  border: 1px solid #F87171;
+  color: #991B1B;
+}
+
+@media (max-width: 640px) {
+  .oet-profession-toggle-five .oet-prof-btn {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+
+  .oet-hcpc-aggregate-pill {
+    margin-left: 0;
+  }
+}

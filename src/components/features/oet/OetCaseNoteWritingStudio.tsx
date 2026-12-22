@@ -81,6 +81,37 @@ type StudioPhase = 'reading_triage' | 'writing_draft';
 type MobilePaneTab = 'notes' | 'editor';
 type WorkbenchModeTab = 'letter_studio' | 'redline_surgery' | 'blind_assessor';
 
+const ALL_ACTIVE_PROFESSIONS: readonly OetActiveProfession[] = [
+  'medicine',
+  'nursing',
+  'pharmacy',
+  'dentistry',
+  'physiotherapy',
+] as const;
+
+const PROFESSION_TRACK_LABELS: Record<OetActiveProfession, string> = {
+  medicine: 'Medicine',
+  nursing: 'Nursing',
+  pharmacy: 'Pharmacy',
+  dentistry: 'Dentistry',
+  physiotherapy: 'Physiotherapy',
+};
+
+const PROFESSION_SIGNOFF_ROLES: Record<OetActiveProfession, string> = {
+  medicine: 'Doctor',
+  nursing: 'Registered Nurse',
+  pharmacy: 'Pharmacist',
+  dentistry: 'Dentist',
+  physiotherapy: 'Physiotherapist',
+};
+
+function isOetActiveProfession(raw: unknown): raw is OetActiveProfession {
+  return (
+    typeof raw === 'string' &&
+    (ALL_ACTIVE_PROFESSIONS as readonly string[]).includes(raw)
+  );
+}
+
 const SERIAL_SIGNIFICANCE_LABELS = {
   critical_keep: 'Critical Keep',
   trend_synthesize: 'Synthesize Trend',
@@ -166,8 +197,7 @@ function buildFormalHeaderScaffold(
     headerLines.push('', `Re: ${packet.patientHeaderLine}`);
   }
 
-  const senderRole =
-    packet.profession === 'nursing' ? 'Registered Nurse' : 'Doctor';
+  const senderRole = PROFESSION_SIGNOFF_ROLES[packet.profession] ?? 'Doctor';
 
   headerLines.push(
     '',
@@ -211,11 +241,11 @@ export function OetCaseNoteWritingStudio({
   const { showToast } = useToast();
   const [isPending, startTransition] = useTransition();
 
-  const savedTrack: OetActiveProfession =
-    initialPayload.professionTrack === 'nursing' ||
-    initialPayload.professionTrack === 'medicine'
-      ? initialPayload.professionTrack
-      : initialProfession;
+  const savedTrack: OetActiveProfession = isOetActiveProfession(
+    initialPayload.professionTrack
+  )
+    ? initialPayload.professionTrack
+    : initialProfession;
   const savedDraft =
     typeof initialPayload.draftText === 'string'
       ? initialPayload.draftText
@@ -270,35 +300,47 @@ export function OetCaseNoteWritingStudio({
     studio.writingTimeSeconds
   );
 
-  // Separate per-track memory so switching Medicine <-> Nursing never loses drafts or tags
+  // Separate per-track memory so switching across all 5 professions never loses drafts or tags
   const [draftByTrack, setDraftByTrack] = useState<
     Record<OetActiveProfession, string>
   >({
     medicine: savedTrack === 'medicine' ? savedDraft : '',
     nursing: savedTrack === 'nursing' ? savedDraft : '',
+    pharmacy: savedTrack === 'pharmacy' ? savedDraft : '',
+    dentistry: savedTrack === 'dentistry' ? savedDraft : '',
+    physiotherapy: savedTrack === 'physiotherapy' ? savedDraft : '',
   });
   const [triageByTrack, setTriageByTrack] = useState<
     Record<OetActiveProfession, Record<string, OetCaseNoteTriageDecision>>
   >({
     medicine: savedTrack === 'medicine' ? savedTriageDecisions : {},
     nursing: savedTrack === 'nursing' ? savedTriageDecisions : {},
+    pharmacy: savedTrack === 'pharmacy' ? savedTriageDecisions : {},
+    dentistry: savedTrack === 'dentistry' ? savedTriageDecisions : {},
+    physiotherapy: savedTrack === 'physiotherapy' ? savedTriageDecisions : {},
   });
   const [triageCheckedByTrack, setTriageCheckedByTrack] = useState<
     Record<OetActiveProfession, OetCaseNoteTriageEvaluation | null>
   >({
     medicine: null,
     nursing: null,
+    pharmacy: null,
+    dentistry: null,
+    physiotherapy: null,
   });
   const [evaluationByTrack, setEvaluationByTrack] = useState<
     Record<OetActiveProfession, OetWritingEvaluationResult | null>
   >({
     medicine: savedTrack === 'medicine' ? savedEvaluation : null,
     nursing: savedTrack === 'nursing' ? savedEvaluation : null,
+    pharmacy: savedTrack === 'pharmacy' ? savedEvaluation : null,
+    dentistry: savedTrack === 'dentistry' ? savedEvaluation : null,
+    physiotherapy: savedTrack === 'physiotherapy' ? savedEvaluation : null,
   });
   const [showModelComparison, setShowModelComparison] = useState(false);
   const [isPlayingModelAudio, setIsPlayingModelAudio] = useState(false);
 
-  const packet = studio.tracks[activeProfession];
+  const packet = studio.tracks[activeProfession] ?? studio.tracks.medicine;
   const activeDraft = draftByTrack[activeProfession];
   const activeTriage = triageByTrack[activeProfession];
   const activeTriageResult = triageCheckedByTrack[activeProfession];
@@ -369,7 +411,7 @@ export function OetCaseNoteWritingStudio({
     readingSecondsLeft > 0;
 
   const redlinePacket = redlineChallenge
-    ? studio.tracks[redlineChallenge.profession]
+    ? (studio.tracks[redlineChallenge.profession] ?? studio.tracks.medicine)
     : null;
 
   const liveRedlinePreview = useMemo(() => {
@@ -627,25 +669,20 @@ export function OetCaseNoteWritingStudio({
           </div>
 
           <div
-            className="oet-profession-toggle"
+            className="oet-profession-toggle oet-profession-toggle-five"
             role="group"
-            aria-label="Switch Medicine or Nursing case-note track"
+            aria-label="Switch clinical profession case-note track"
           >
-            {(
-              [
-                { id: 'medicine', label: 'Medicine (Doctors)' },
-                { id: 'nursing', label: 'Nursing' },
-              ] as const
-            ).map((prof) => (
+            {ALL_ACTIVE_PROFESSIONS.map((prof) => (
               <button
-                key={prof.id}
+                key={prof}
                 type="button"
-                className={`oet-prof-btn${activeProfession === prof.id ? ' is-active' : ''}`}
-                aria-pressed={activeProfession === prof.id}
-                onClick={() => handleSwitchProfession(prof.id)}
+                className={`oet-prof-btn${activeProfession === prof ? ' is-active' : ''}`}
+                aria-pressed={activeProfession === prof}
+                onClick={() => handleSwitchProfession(prof)}
               >
-                <Stethoscope size={15} aria-hidden="true" />
-                <span>{prof.label}</span>
+                <Stethoscope size={14} aria-hidden="true" />
+                <span>{PROFESSION_TRACK_LABELS[prof]}</span>
               </button>
             ))}
           </div>

@@ -91,6 +91,30 @@ type ArenaPaperTab =
 
 const EMPTY_MIC_BARS: readonly number[] = Array.from({ length: 16 }, () => 0);
 
+const ALL_ACTIVE_PROFESSIONS: readonly OetActiveProfession[] = [
+  'medicine',
+  'nursing',
+  'pharmacy',
+  'dentistry',
+  'physiotherapy',
+] as const;
+
+const PROFESSION_TRACK_LABELS: Record<OetActiveProfession, string> = {
+  medicine: 'Medicine',
+  nursing: 'Nursing',
+  pharmacy: 'Pharmacy',
+  dentistry: 'Dentistry',
+  physiotherapy: 'Physiotherapy',
+};
+
+const PROFESSION_SIGNOFF_ROLES: Record<OetActiveProfession, string> = {
+  medicine: 'General Practitioner',
+  nursing: 'Registered Nurse',
+  pharmacy: 'Pharmacist',
+  dentistry: 'Dentist',
+  physiotherapy: 'Physiotherapist',
+};
+
 const COOP_PEER_CHECKLIST = [
   { id: 'warm_agenda', label: 'Warm Agenda & Role (A1 / C1)' },
   { id: 'single_stem_d3', label: 'Single-Stem Open Question (D3)' },
@@ -121,9 +145,7 @@ function buildFormalHeaderScaffold(
 ): string {
   const salutationName = packet.recipientNameAndTitle.split(',')[0]?.trim() ?? 'Colleague';
   const signOffRole =
-    packet.profession === 'nursing'
-      ? 'Registered Nurse'
-      : 'General Practitioner';
+    PROFESSION_SIGNOFF_ROLES[packet.profession] ?? 'General Practitioner';
   return [
     packet.recipientNameAndTitle,
     ...packet.recipientAddressLines,
@@ -204,13 +226,25 @@ export function OetMockSimulatorClient({
     Record<string, string>
   >({});
 
-  // Writing state (preserved per profession track)
+  // Writing state (preserved per profession track across all 5 active professions)
   const [triageByProf, setTriageByProf] = useState<
     Record<OetActiveProfession, Record<string, OetCaseNoteTriageDecision>>
-  >({ medicine: {}, nursing: {} });
+  >({
+    medicine: {},
+    nursing: {},
+    pharmacy: {},
+    dentistry: {},
+    physiotherapy: {},
+  });
   const [draftByProf, setDraftByProf] = useState<
     Record<OetActiveProfession, string>
-  >({ medicine: '', nursing: '' });
+  >({
+    medicine: '',
+    nursing: '',
+    pharmacy: '',
+    dentistry: '',
+    physiotherapy: '',
+  });
   const [showGradeAModel, setShowGradeAModel] = useState(false);
 
   // Dual-Card OSCE Speaking state (Card 1 + Card 2 preserved per profession track)
@@ -298,7 +332,8 @@ export function OetMockSimulatorClient({
 
   const activeWritingPacket: OetProfessionWritingCasePacket | null =
     paperSet.writingCasePacketByProfession
-      ? paperSet.writingCasePacketByProfession[activeProfession]
+      ? (paperSet.writingCasePacketByProfession[activeProfession] ??
+        paperSet.writingCasePacketByProfession.medicine)
       : null;
 
   const activeWritingDraft = draftByProf[activeProfession] ?? '';
@@ -320,7 +355,8 @@ export function OetMockSimulatorClient({
     OetProfessionRolePlayCard,
     OetProfessionRolePlayCard,
   ] | null = paperSet.speakingCardsByProfession
-    ? paperSet.speakingCardsByProfession[activeProfession]
+    ? (paperSet.speakingCardsByProfession[activeProfession] ??
+      paperSet.speakingCardsByProfession.medicine)
     : null;
 
   const activeOsceCard: OetProfessionRolePlayCard | null = activeOsceCards
@@ -699,11 +735,11 @@ export function OetMockSimulatorClient({
 
           {canSwitchProfession ? (
             <div
-              className="oet-profession-toggle"
+              className="oet-profession-toggle oet-profession-toggle-five"
               role="group"
               aria-label="Switch simulation profession track"
             >
-              {(['medicine', 'nursing'] as const).map((prof) => (
+              {ALL_ACTIVE_PROFESSIONS.map((prof) => (
                 <button
                   key={prof}
                   type="button"
@@ -712,9 +748,7 @@ export function OetMockSimulatorClient({
                   onClick={() => setActiveProfession(prof)}
                 >
                   <Stethoscope size={14} aria-hidden="true" />
-                  <span>
-                    {prof === 'medicine' ? 'Medicine (Doctors)' : 'Nursing'}
-                  </span>
+                  <span>{PROFESSION_TRACK_LABELS[prof]}</span>
                 </button>
               ))}
             </div>
@@ -1821,6 +1855,24 @@ export function OetMockSimulatorClient({
                   <AlertTriangle size={18} aria-hidden="true" />
                 )}
                 <span>{result.regulatorVerdict.headline}</span>
+                {typeof result.regulatorVerdict.requiredAggregateScore ===
+                  'number' &&
+                typeof result.regulatorVerdict.achievedAggregateScore ===
+                  'number' ? (
+                  <span
+                    className={`oet-hcpc-aggregate-pill mono${
+                      result.regulatorVerdict.achievedAggregateScore >=
+                      result.regulatorVerdict.requiredAggregateScore
+                        ? ' is-pass'
+                        : ' is-fail'
+                    }`}
+                  >
+                    4-Paper Total:{' '}
+                    {result.regulatorVerdict.achievedAggregateScore.toLocaleString()}{' '}
+                    /{' '}
+                    {result.regulatorVerdict.requiredAggregateScore.toLocaleString()}
+                  </span>
+                ) : null}
               </div>
               {!regulatorProfile.acceptsOetAtHome ? (
                 <p className="oet-regulator-rule-text">

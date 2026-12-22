@@ -69,9 +69,39 @@ const MODULE_THEME_CLASS: Record<OetModuleId, string> = {
   o8: 'oet-module-theme-o8-capstone',
 };
 
+const ALL_ACTIVE_PROFESSIONS: readonly OetActiveProfession[] = [
+  'medicine',
+  'nursing',
+  'pharmacy',
+  'dentistry',
+  'physiotherapy',
+] as const;
+
 const PROFESSION_LABELS: Record<OetActiveProfession, string> = {
+  medicine: 'Medicine',
+  nursing: 'Nursing',
+  pharmacy: 'Pharmacy',
+  dentistry: 'Dentistry',
+  physiotherapy: 'Physiotherapy',
+};
+
+const PROFESSION_FULL_LABELS: Record<OetActiveProfession, string> = {
   medicine: 'Medicine (Doctors)',
   nursing: 'Nursing',
+  pharmacy: 'Pharmacy (Pharmacists)',
+  dentistry: 'Dentistry (Dentists)',
+  physiotherapy: 'Physiotherapy (Physios)',
+};
+
+const RECOMMENDED_REGULATORS_BY_PROFESSION: Record<
+  OetActiveProfession,
+  readonly OetRegulatorId[]
+> = {
+  medicine: ['uk_gmc', 'australia_ahpra', 'us_ecfmg', 'ireland_imc', 'nz_mcnz'],
+  nursing: ['uk_nmc', 'australia_ahpra', 'ireland_nmbi'],
+  pharmacy: ['uk_gphc', 'australia_ahpra'],
+  dentistry: ['uk_gdc', 'australia_ahpra'],
+  physiotherapy: ['uk_hcpc', 'australia_ahpra'],
 };
 
 export function OetHubClient({
@@ -87,8 +117,8 @@ export function OetHubClient({
   const [isSavingPref, startPrefTransition] = useTransition();
 
   const initialActiveProf: OetActiveProfession =
-    initialPreferences.selectedProfession === 'nursing'
-      ? 'nursing'
+    ALL_ACTIVE_PROFESSIONS.includes(initialPreferences.selectedProfession)
+      ? initialPreferences.selectedProfession
       : 'medicine';
 
   const [activeProfession, setActiveProfession] =
@@ -444,10 +474,10 @@ export function OetHubClient({
           <div className="oet-hero-kpi-tile">
             <span className="oet-hero-kpi-label">Active Profession Track</span>
             <span className="oet-hero-kpi-value">
-              {PROFESSION_LABELS[activeProfession]}
+              {PROFESSION_FULL_LABELS[activeProfession]}
             </span>
             <span className="oet-hero-kpi-sub">
-              Switches Writing (O5) &amp; Speaking (O6) cases
+              Switches Writing (O5), Speaking (O6) &amp; Arena (O8) cases
             </span>
           </div>
         </div>
@@ -459,11 +489,11 @@ export function OetHubClient({
           <div className="oet-control-block">
             <span className="oet-control-label">1. Profession Track</span>
             <div
-              className="oet-profession-toggle"
+              className="oet-profession-toggle oet-profession-toggle-five"
               role="group"
               aria-label="Select OET Profession Track"
             >
-              {(['medicine', 'nursing'] as const).map((prof) => (
+              {ALL_ACTIVE_PROFESSIONS.map((prof) => (
                 <button
                   key={prof}
                   type="button"
@@ -472,7 +502,7 @@ export function OetHubClient({
                   disabled={isSavingPref}
                   onClick={() => handleSelectProfession(prof)}
                 >
-                  <Stethoscope size={15} aria-hidden="true" />
+                  <Stethoscope size={14} aria-hidden="true" />
                   <span>{PROFESSION_LABELS[prof]}</span>
                 </button>
               ))}
@@ -480,7 +510,9 @@ export function OetHubClient({
             <span className="oet-shared-note">
               <ShieldCheck size={15} aria-hidden="true" />
               <span>
-                Listening &amp; Reading shared across all 12 OET professions
+                5 active clinical tracks live (Medicine, Nursing, Pharmacy,
+                Dentistry, Physiotherapy) · Listening &amp; Reading shared
+                across all 12 OET professions
               </span>
             </span>
           </div>
@@ -512,6 +544,30 @@ export function OetHubClient({
                 <ChevronDown size={18} strokeWidth={2.5} />
               </span>
             </div>
+            <div className="oet-reg-suggest-row">
+              <span className="oet-reg-suggest-label">
+                Recommended for {PROFESSION_LABELS[activeProfession]}:
+              </span>
+              {RECOMMENDED_REGULATORS_BY_PROFESSION[activeProfession].map(
+                (regId) => {
+                  const recProf = OET_REGULATOR_PROFILES[regId];
+                  const isCurrent = targetRegulator === regId;
+                  return (
+                    <button
+                      key={regId}
+                      type="button"
+                      disabled={isSavingPref}
+                      className={`oet-reg-suggest-chip${isCurrent ? ' is-active' : ''}`}
+                      onClick={() => handleSelectRegulator(regId)}
+                    >
+                      {recProf.id === 'uk_hcpc'
+                        ? 'UK HCPC · 1,400 Total'
+                        : recProf.fullName.replace(/^UK /, 'UK ')}
+                    </button>
+                  );
+                }
+              )}
+            </div>
           </div>
         </div>
 
@@ -533,6 +589,13 @@ export function OetHubClient({
               S {regulatorProfile.targetCutoffs.speaking} (
               {mapOetScoreToGrade(regulatorProfile.targetCutoffs.speaking)})
             </span>
+            {typeof regulatorProfile.minAggregateScoreAcrossFour === 'number' ? (
+              <span className="oet-cutoff-chip is-gold mono">
+                Min Aggregate:{' '}
+                {regulatorProfile.minAggregateScoreAcrossFour.toLocaleString()}{' '}
+                Across 4 Papers
+              </span>
+            ) : null}
             <span className="oet-cutoff-chip is-gold">
               {regulatorProfile.allowTwoSittings
                 ? `2 Sittings Allowed (${regulatorProfile.sittingWindowMonths}m Window)`
@@ -678,6 +741,21 @@ export function OetHubClient({
                   <AlertTriangle size={18} aria-hidden="true" />
                 )}
                 <span>{liveVerdict.headline}</span>
+                {typeof liveVerdict.requiredAggregateScore === 'number' &&
+                typeof liveVerdict.achievedAggregateScore === 'number' ? (
+                  <span
+                    className={`oet-hcpc-aggregate-pill mono${
+                      liveVerdict.achievedAggregateScore >=
+                      liveVerdict.requiredAggregateScore
+                        ? ' is-pass'
+                        : ' is-fail'
+                    }`}
+                  >
+                    4-Paper Total:{' '}
+                    {liveVerdict.achievedAggregateScore.toLocaleString()} /{' '}
+                    {liveVerdict.requiredAggregateScore.toLocaleString()}
+                  </span>
+                ) : null}
               </div>
               {liveVerdict.reasons.length > 0 ? (
                 <ul className="oet-verdict-reasons">
@@ -723,7 +801,7 @@ export function OetHubClient({
           const themeClass = MODULE_THEME_CLASS[mod.id];
           const scopeLabel =
             mod.trackScope === 'profession_switched'
-              ? `Medicine & Nursing Switched (${PROFESSION_LABELS[activeProfession]})`
+              ? `5-Profession Track (${PROFESSION_FULL_LABELS[activeProfession]})`
               : 'All 12 OET Professions';
 
           const itemCount =

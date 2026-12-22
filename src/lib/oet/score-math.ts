@@ -394,12 +394,66 @@ export const OET_REGULATOR_PROFILES: Readonly<
     summaryRule:
       '350 in L/R/S and 300 (C+) in Writing across 1 sitting or 2 sittings within 12 months, with a minimum floor of 300 across all 4 papers in both sittings.',
   },
+  uk_hcpc: {
+    id: 'uk_hcpc',
+    shortLabel: 'UK HCPC · 1,400 Total (≥300 Floor)',
+    fullName: 'UK Health & Care Professions Council (HCPC)',
+    country: 'United Kingdom',
+    professionFocus: 'Physiotherapy, Radiography, Dietetics, OT, Podiatry & Speech Pathology',
+    effectiveLabel: '2026 Verified Policy',
+    targetCutoffs: { listening: 300, reading: 300, writing: 300, speaking: 300 },
+    minAggregateScoreAcrossFour: 1400,
+    allowTwoSittings: false,
+    sittingWindowMonths: null,
+    twoSittingMinFloors: null,
+    acceptsOetAtHome: true,
+    summaryRule:
+      'Minimum total of 1,400 across all 4 sub-tests in a single sitting with no sub-test below 300 (Grade C+) — e.g., 360+360+340+340 = 1,400 passes, whereas 350+350+340+340 = 1,380 fails.',
+  },
+  uk_gphc: {
+    id: 'uk_gphc',
+    shortLabel: 'UK GPhC · 350×4 (2 Sittings, ≥300 Floor)',
+    fullName: 'UK General Pharmaceutical Council (GPhC)',
+    country: 'United Kingdom',
+    professionFocus: 'Pharmacy',
+    effectiveLabel: '2026 Verified Policy',
+    targetCutoffs: { listening: 350, reading: 350, writing: 350, speaking: 350 },
+    allowTwoSittings: true,
+    sittingWindowMonths: 12,
+    twoSittingMinFloors: {
+      listening: 300,
+      reading: 300,
+      writing: 300,
+      speaking: 300,
+    },
+    acceptsOetAtHome: true,
+    summaryRule:
+      '350 (Grade B) in all 4 sub-tests across 1 sitting or 2 sittings within 12 months, with a mandatory minimum floor of 300 (Grade C+) across all 4 papers in both sittings.',
+  },
+  uk_gdc: {
+    id: 'uk_gdc',
+    shortLabel: 'UK GDC · 350×4 (1 Sitting, Venue)',
+    fullName: 'UK General Dental Council (GDC)',
+    country: 'United Kingdom',
+    professionFocus: 'Dentistry',
+    effectiveLabel: '2026 Verified Policy',
+    targetCutoffs: { listening: 350, reading: 350, writing: 350, speaking: 350 },
+    allowTwoSittings: false,
+    sittingWindowMonths: null,
+    twoSittingMinFloors: null,
+    acceptsOetAtHome: false,
+    summaryRule:
+      '350 (Grade B) across Listening, Reading, Writing, and Speaking in a single test sitting at an official venue. OET@Home is not accepted.',
+  },
 };
 
 export const OET_REGULATOR_ORDER: readonly OetRegulatorId[] = [
   'uk_gmc',
   'australia_ahpra',
   'uk_nmc',
+  'uk_hcpc',
+  'uk_gphc',
+  'uk_gdc',
   'us_ecfmg',
   'ireland_imc',
   'ireland_nmbi',
@@ -442,9 +496,16 @@ export function evaluateOetRegulatorPass(params: {
     );
   }
 
-  const singleSittingPasses = PAPER_KEYS.every(
-    (key) => s1[key] >= profile.targetCutoffs[key]
-  );
+  const requiredAggregateScore = profile.minAggregateScoreAcrossFour ?? null;
+  const s1AggregateScore =
+    s1.listening + s1.reading + s1.writing + s1.speaking;
+  const s1AggregateMet =
+    requiredAggregateScore === null ||
+    s1AggregateScore >= requiredAggregateScore;
+
+  const singleSittingPasses =
+    PAPER_KEYS.every((key) => s1[key] >= profile.targetCutoffs[key]) &&
+    s1AggregateMet;
 
   // Case A: Single-sitting evaluation (no second sitting supplied, OR regulator disallows clubbing, OR Sitting 1 already passes cleanly)
   if (!s2 || !profile.allowTwoSittings || singleSittingPasses) {
@@ -474,8 +535,15 @@ export function evaluateOetRegulatorPass(params: {
       };
     });
 
+    if (requiredAggregateScore !== null && !s1AggregateMet) {
+      const shortfall = requiredAggregateScore - s1AggregateScore;
+      reasons.push(
+        `4-paper total (${s1AggregateScore.toLocaleString('en-US')}) is ${shortfall} points below the ${profile.fullName} minimum aggregate of ${requiredAggregateScore.toLocaleString('en-US')}.`
+      );
+    }
+
     const allPapersPassed = paperVerdicts.every((item) => item.passed);
-    const passed = allPapersPassed && !deliveryBlocked;
+    const passed = allPapersPassed && s1AggregateMet && !deliveryBlocked;
 
     return {
       regulatorId: profile.id,
@@ -490,10 +558,12 @@ export function evaluateOetRegulatorPass(params: {
           : `Does not meet ${profile.fullName} single-sitting cutoffs`,
       reasons,
       paperVerdicts,
+      achievedAggregateScore: s1AggregateScore,
+      requiredAggregateScore,
     };
   }
 
-  // Case B: Two-sitting clubbing permitted (AHPRA, UK NMC, NZ MCNZ)
+  // Case B: Two-sitting clubbing permitted (AHPRA, UK NMC, UK GPhC, NZ MCNZ)
   const floors = profile.twoSittingMinFloors ?? profile.targetCutoffs;
   const paperVerdicts: OetRegulatorPaperVerdict[] = PAPER_KEYS.map((key) => {
     const requiredScore = profile.targetCutoffs[key];
@@ -526,6 +596,10 @@ export function evaluateOetRegulatorPass(params: {
 
   const allPapersPassed = paperVerdicts.every((item) => item.passed);
   const passed = allPapersPassed && !deliveryBlocked;
+  const bestAggregateScore = paperVerdicts.reduce(
+    (sum, item) => sum + item.achievedScore,
+    0
+  );
 
   return {
     regulatorId: profile.id,
@@ -540,6 +614,8 @@ export function evaluateOetRegulatorPass(params: {
         : `Does not satisfy ${profile.fullName} 2-sitting clubbing rules`,
     reasons,
     paperVerdicts,
+    achievedAggregateScore: bestAggregateScore,
+    requiredAggregateScore,
   };
 }
 

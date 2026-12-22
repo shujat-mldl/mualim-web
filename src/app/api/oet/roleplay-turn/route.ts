@@ -63,7 +63,13 @@ const vspStateSchema = z.object({
 const roleplayTurnRequestSchema = z.object({
   lessonOrSlotId: z.string().trim().min(1).max(40),
   cardIndex: z.union([z.literal(0), z.literal(1)]).optional(),
-  professionTrack: z.enum(['medicine', 'nursing']),
+  professionTrack: z.enum([
+    'medicine',
+    'nursing',
+    'pharmacy',
+    'dentistry',
+    'physiotherapy',
+  ]),
   currentState: vspStateSchema.optional(),
   conversationHistory: z
     .array(
@@ -97,12 +103,17 @@ function resolveAuthoritativeRolePlayCard(params: {
     authoredLesson &&
     authoredLesson.content.clinicalStudio.kind === 'speaking_roleplay'
   ) {
-    return authoredLesson.content.clinicalStudio.tracks[professionTrack];
+    return (
+      authoredLesson.content.clinicalStudio.tracks[professionTrack] ??
+      authoredLesson.content.clinicalStudio.tracks.medicine
+    );
   }
 
   const arenaPaperSet = OET_ARENA_PAPER_SETS_BY_SLOT_ID[lessonOrSlotId];
   if (arenaPaperSet?.speakingCardsByProfession) {
-    const pair = arenaPaperSet.speakingCardsByProfession[professionTrack];
+    const pair =
+      arenaPaperSet.speakingCardsByProfession[professionTrack] ??
+      arenaPaperSet.speakingCardsByProfession.medicine;
     return pair[cardIndex] ?? pair[0] ?? null;
   }
 

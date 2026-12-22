@@ -74,6 +74,9 @@ const ALLOWED_REGULATORS = new Set<OetRegulatorId>([
   'ireland_imc',
   'ireland_nmbi',
   'nz_mcnz',
+  'uk_hcpc',
+  'uk_gphc',
+  'uk_gdc',
 ]);
 
 function isSupabaseServerConfiguredEnv(): boolean {
@@ -374,9 +377,19 @@ export function resolveActiveOetProfession(
   const paramVal = Array.isArray(rawSearchProfession)
     ? rawSearchProfession[0]
     : rawSearchProfession;
-  if (paramVal === 'nursing') return 'nursing';
-  if (paramVal === 'medicine') return 'medicine';
-  return savedProfession === 'nursing' ? 'nursing' : 'medicine';
+  if (
+    typeof paramVal === 'string' &&
+    ALLOWED_PROFESSIONS.has(paramVal as OetSelectableProfession)
+  ) {
+    return paramVal as OetActiveProfession;
+  }
+  if (
+    typeof savedProfession === 'string' &&
+    ALLOWED_PROFESSIONS.has(savedProfession)
+  ) {
+    return savedProfession;
+  }
+  return 'medicine';
 }
 
 export const getStudentOetLessonProgress = cache(
@@ -618,7 +631,7 @@ export const getOetSimulationBundleBySlotId = cache(
         : slot.mode === 'full_mock_nursing'
           ? 'nursing'
           : professionOverride ??
-            (prefs.selectedProfession === 'nursing' ? 'nursing' : 'medicine');
+            resolveActiveOetProfession(undefined, prefs.selectedProfession);
 
     return {
       slot,

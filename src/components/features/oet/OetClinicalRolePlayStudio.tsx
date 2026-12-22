@@ -85,6 +85,37 @@ type RolePlayPhase = 'prep_card' | 'active_consultation';
 type ConsultationMode = 'adaptive_vsp' | 'solo' | 'coop';
 type MobileRolePlayTab = 'card' | 'consultation';
 
+const ALL_ACTIVE_PROFESSIONS: readonly OetActiveProfession[] = [
+  'medicine',
+  'nursing',
+  'pharmacy',
+  'dentistry',
+  'physiotherapy',
+] as const;
+
+const PROFESSION_TRACK_LABELS: Record<OetActiveProfession, string> = {
+  medicine: 'Medicine',
+  nursing: 'Nursing',
+  pharmacy: 'Pharmacy',
+  dentistry: 'Dentistry',
+  physiotherapy: 'Physiotherapy',
+};
+
+const PROFESSION_CLINICIAN_ROLES: Record<OetActiveProfession, string> = {
+  medicine: 'Doctor',
+  nursing: 'Nurse',
+  pharmacy: 'Pharmacist',
+  dentistry: 'Dentist',
+  physiotherapy: 'Physiotherapist',
+};
+
+function isOetActiveProfession(raw: unknown): raw is OetActiveProfession {
+  return (
+    typeof raw === 'string' &&
+    (ALL_ACTIVE_PROFESSIONS as readonly string[]).includes(raw)
+  );
+}
+
 interface AdaptiveVspMessage {
   id: string;
   speaker: 'patient' | 'clinician';
@@ -223,11 +254,11 @@ export function OetClinicalRolePlayStudio({
   const { showToast } = useToast();
   const [isEvaluating, startEvaluating] = useTransition();
 
-  const savedTrack: OetActiveProfession =
-    initialPayload.professionTrack === 'nursing' ||
-    initialPayload.professionTrack === 'medicine'
-      ? initialPayload.professionTrack
-      : initialProfession;
+  const savedTrack: OetActiveProfession = isOetActiveProfession(
+    initialPayload.professionTrack
+  )
+    ? initialPayload.professionTrack
+    : initialProfession;
   const savedTurnsMap = parseSavedTurns(initialPayload.turns);
   const savedEval = parseSavedEvaluation(initialPayload.evaluation);
 
@@ -240,24 +271,38 @@ export function OetClinicalRolePlayStudio({
   );
   const [mobileTab, setMobileTab] = useState<MobileRolePlayTab>('card');
 
+  const resolveTrackCard = (prof: OetActiveProfession) =>
+    studio.tracks[prof] ?? studio.tracks.medicine;
+
   // Adaptive Trust-Gated Virtual Standardized Patient (5-7 unscripted turns) state
   const [vspStateByTrack, setVspStateByTrack] = useState<
     Record<OetActiveProfession, OetVirtualPatientSessionState>
   >({
-    medicine: createInitialVirtualPatientState(studio.tracks.medicine),
-    nursing: createInitialVirtualPatientState(studio.tracks.nursing),
+    medicine: createInitialVirtualPatientState(resolveTrackCard('medicine')),
+    nursing: createInitialVirtualPatientState(resolveTrackCard('nursing')),
+    pharmacy: createInitialVirtualPatientState(resolveTrackCard('pharmacy')),
+    dentistry: createInitialVirtualPatientState(resolveTrackCard('dentistry')),
+    physiotherapy: createInitialVirtualPatientState(
+      resolveTrackCard('physiotherapy')
+    ),
   });
   const [vspMessagesByTrack, setVspMessagesByTrack] = useState<
     Record<OetActiveProfession, AdaptiveVspMessage[]>
   >({
-    medicine: buildInitialVspMessages(studio.tracks.medicine),
-    nursing: buildInitialVspMessages(studio.tracks.nursing),
+    medicine: buildInitialVspMessages(resolveTrackCard('medicine')),
+    nursing: buildInitialVspMessages(resolveTrackCard('nursing')),
+    pharmacy: buildInitialVspMessages(resolveTrackCard('pharmacy')),
+    dentistry: buildInitialVspMessages(resolveTrackCard('dentistry')),
+    physiotherapy: buildInitialVspMessages(resolveTrackCard('physiotherapy')),
   });
   const [vspTurnsByTrack, setVspTurnsByTrack] = useState<
     Record<OetActiveProfession, OetSpeakingTurnSubmission[]>
   >({
     medicine: [],
     nursing: [],
+    pharmacy: [],
+    dentistry: [],
+    physiotherapy: [],
   });
   const [vspDraftText, setVspDraftText] = useState('');
   const [vspSendingTurn, setVspSendingTurn] = useState(false);
@@ -283,26 +328,50 @@ export function OetClinicalRolePlayStudio({
   const [showSecretBrief, setShowSecretBrief] = useState(false);
   const [peerChecklistByTrack, setPeerChecklistByTrack] = useState<
     Record<OetActiveProfession, Record<string, boolean>>
-  >({ medicine: {}, nursing: {} });
+  >({
+    medicine: {},
+    nursing: {},
+    pharmacy: {},
+    dentistry: {},
+    physiotherapy: {},
+  });
 
-  // Per-track preserved state so Medicine <-> Nursing switching never loses progress
+  // Per-track preserved state so switching across all 5 professions never loses progress
   const [turnsByTrack, setTurnsByTrack] = useState<
     Record<OetActiveProfession, Record<string, OetSpeakingTurnSubmission>>
   >({
     medicine: savedTrack === 'medicine' ? savedTurnsMap : {},
     nursing: savedTrack === 'nursing' ? savedTurnsMap : {},
+    pharmacy: savedTrack === 'pharmacy' ? savedTurnsMap : {},
+    dentistry: savedTrack === 'dentistry' ? savedTurnsMap : {},
+    physiotherapy: savedTrack === 'physiotherapy' ? savedTurnsMap : {},
   });
   const [prepCheckedByTrack, setPrepCheckedByTrack] = useState<
     Record<OetActiveProfession, Record<string, boolean>>
-  >({ medicine: {}, nursing: {} });
+  >({
+    medicine: {},
+    nursing: {},
+    pharmacy: {},
+    dentistry: {},
+    physiotherapy: {},
+  });
   const [scratchpadByTrack, setScratchpadByTrack] = useState<
     Record<OetActiveProfession, string>
-  >({ medicine: '', nursing: '' });
+  >({
+    medicine: '',
+    nursing: '',
+    pharmacy: '',
+    dentistry: '',
+    physiotherapy: '',
+  });
   const [evaluationByTrack, setEvaluationByTrack] = useState<
     Record<OetActiveProfession, OetSpeakingEvaluationResult | null>
   >({
     medicine: savedTrack === 'medicine' ? savedEval : null,
     nursing: savedTrack === 'nursing' ? savedEval : null,
+    pharmacy: savedTrack === 'pharmacy' ? savedEval : null,
+    dentistry: savedTrack === 'dentistry' ? savedEval : null,
+    physiotherapy: savedTrack === 'physiotherapy' ? savedEval : null,
   });
 
   // Recorder & Quiet-Lab typed fallback state
@@ -329,7 +398,7 @@ export function OetClinicalRolePlayStudio({
     return recorderRef.current;
   };
 
-  const card = studio.tracks[activeProfession];
+  const card = studio.tracks[activeProfession] ?? studio.tracks.medicine;
   const activeTurnsMap = turnsByTrack[activeProfession];
   const activePrepChecked = prepCheckedByTrack[activeProfession];
   const activeScratchpad = scratchpadByTrack[activeProfession];
@@ -380,9 +449,27 @@ export function OetClinicalRolePlayStudio({
       setFailedRecordingsById({});
       setMicBars(EMPTY_MIC_BARS);
       setMicError(null);
-      setTurnsByTrack({ medicine: {}, nursing: {} });
-      setScratchpadByTrack({ medicine: '', nursing: '' });
-      setEvaluationByTrack({ medicine: null, nursing: null });
+      setTurnsByTrack({
+        medicine: {},
+        nursing: {},
+        pharmacy: {},
+        dentistry: {},
+        physiotherapy: {},
+      });
+      setScratchpadByTrack({
+        medicine: '',
+        nursing: '',
+        pharmacy: '',
+        dentistry: '',
+        physiotherapy: '',
+      });
+      setEvaluationByTrack({
+        medicine: null,
+        nursing: null,
+        pharmacy: null,
+        dentistry: null,
+        physiotherapy: null,
+      });
     });
   }, []);
 
@@ -1100,27 +1187,22 @@ export function OetClinicalRolePlayStudio({
           </div>
 
           <div className="oet-speaking-mode-controls">
-            {/* Medicine | Nursing Track Switcher */}
+            {/* 5-Profession OSCE Role-Play Track Switcher */}
             <div
-              className="oet-profession-toggle"
+              className="oet-profession-toggle oet-profession-toggle-five"
               role="group"
-              aria-label="Switch Medicine or Nursing OSCE Role-Play Card"
+              aria-label="Switch clinical profession OSCE Role-Play Card"
             >
-              {(
-                [
-                  { id: 'medicine', label: 'Medicine (Doctors)' },
-                  { id: 'nursing', label: 'Nursing' },
-                ] as const
-              ).map((prof) => (
+              {ALL_ACTIVE_PROFESSIONS.map((prof) => (
                 <button
-                  key={prof.id}
+                  key={prof}
                   type="button"
-                  className={`oet-prof-btn${activeProfession === prof.id ? ' is-active' : ''}`}
-                  aria-pressed={activeProfession === prof.id}
-                  onClick={() => handleSwitchProfession(prof.id)}
+                  className={`oet-prof-btn${activeProfession === prof ? ' is-active' : ''}`}
+                  aria-pressed={activeProfession === prof}
+                  onClick={() => handleSwitchProfession(prof)}
                 >
-                  <Stethoscope size={15} aria-hidden="true" />
-                  <span>{prof.label}</span>
+                  <Stethoscope size={14} aria-hidden="true" />
+                  <span>{PROFESSION_TRACK_LABELS[prof]}</span>
                 </button>
               ))}
             </div>
@@ -1259,7 +1341,7 @@ export function OetClinicalRolePlayStudio({
               <p className="oet-module-subtitle">
                 Reads ONLY the Official Clinician Role-Play Card below and
                 conducts the 5-minute consultation in{' '}
-                {activeProfession === 'medicine' ? 'Doctor' : 'Nurse'} role.
+                {PROFESSION_CLINICIAN_ROLES[activeProfession]} role.
               </p>
             </div>
             <div className="oet-coop-seat-card is-interlocutor">
@@ -1586,9 +1668,7 @@ export function OetClinicalRolePlayStudio({
                       <span className="oet-box-label">
                         {msg.speaker === 'patient'
                           ? card.patientPersonaName
-                          : activeProfession === 'medicine'
-                            ? 'Doctor (You)'
-                            : 'Nurse (You)'}
+                          : `${PROFESSION_CLINICIAN_ROLES[activeProfession]} (You)`}
                       </span>
                       {msg.speaker === 'patient' ? (
                         <button

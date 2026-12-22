@@ -54,7 +54,10 @@ export type OetRegulatorDb =
   | 'us_ecfmg'
   | 'ireland_imc'
   | 'ireland_nmbi'
-  | 'nz_mcnz';
+  | 'nz_mcnz'
+  | 'uk_hcpc'
+  | 'uk_gphc'
+  | 'uk_gdc';
 
 export type OetSkillModuleDb = 'o1' | 'o2' | 'o3' | 'o4' | 'o5' | 'o6';
 

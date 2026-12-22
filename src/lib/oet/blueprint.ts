@@ -1,5 +1,6 @@
 import type {
   CoreSpiralBridgeTarget,
+  OetArenaSimulationPaperSet,
   OetAuthoredLessonEntry,
   OetErrorGenomeFamily,
   OetLessonCatalogItem,
@@ -8,7 +9,13 @@ import type {
   OetRecallMockSlot,
 } from '../../types/oet.ts';
 import {
-  OET_ARENA_PAPER_SETS_BY_SLOT_ID,
+  OET_ALLIED_O5_WRITING_BY_LESSON_ID,
+  OET_ALLIED_O6_SPEAKING_BY_LESSON_ID,
+  OET_ALLIED_O8_M5_WRITING,
+  OET_ALLIED_O8_M6_SPEAKING,
+} from './corpus-allied.ts';
+import {
+  OET_ARENA_PAPER_SETS_BY_SLOT_ID as BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID,
   OET_AUTHORED_SPECIALTY_DOSSIERS,
   OET_DIAGNOSTIC_BASELINE_DRILLS,
 } from './corpus-dossiers-arena.ts';
@@ -16,11 +23,109 @@ import { buildReceptiveAuthoredLessons } from './corpus-receptive.ts';
 import { buildSpeakingAuthoredLessons } from './corpus-speaking.ts';
 import { buildWritingAuthoredLessons } from './corpus-writing.ts';
 
+export const OET_ARENA_PAPER_SETS_BY_SLOT_ID: Record<
+  string,
+  OetArenaSimulationPaperSet
+> = {
+  ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID,
+  ...(BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m5']
+    ? {
+        'o8-m5': {
+          ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m5'],
+          writingCasePacketByProfession: BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID[
+            'o8-m5'
+          ].writingCasePacketByProfession
+            ? {
+                ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m5']
+                  .writingCasePacketByProfession,
+                ...OET_ALLIED_O8_M5_WRITING,
+              }
+            : undefined,
+        },
+      }
+    : {}),
+  ...(BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m6']
+    ? {
+        'o8-m6': {
+          ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m6'],
+          speakingCardsByProfession: BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID[
+            'o8-m6'
+          ].speakingCardsByProfession
+            ? {
+                ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m6']
+                  .speakingCardsByProfession,
+                ...OET_ALLIED_O8_M6_SPEAKING,
+              }
+            : undefined,
+        },
+      }
+    : {}),
+};
+
 export {
-  OET_ARENA_PAPER_SETS_BY_SLOT_ID,
   OET_AUTHORED_SPECIALTY_DOSSIERS,
   OET_DIAGNOSTIC_BASELINE_DRILLS,
 };
+
+function mergeAlliedWritingTracks(
+  lessons: Record<string, OetAuthoredLessonEntry>
+): Record<string, OetAuthoredLessonEntry> {
+  const merged: Record<string, OetAuthoredLessonEntry> = {};
+  for (const [lessonId, entry] of Object.entries(lessons)) {
+    const allied = OET_ALLIED_O5_WRITING_BY_LESSON_ID[lessonId];
+    if (
+      allied &&
+      entry.content.clinicalStudio.kind === 'writing_case_notes'
+    ) {
+      merged[lessonId] = {
+        ...entry,
+        content: {
+          ...entry.content,
+          clinicalStudio: {
+            ...entry.content.clinicalStudio,
+            tracks: {
+              ...entry.content.clinicalStudio.tracks,
+              ...allied,
+            },
+          },
+        },
+      };
+    } else {
+      merged[lessonId] = entry;
+    }
+  }
+  return merged;
+}
+
+function mergeAlliedSpeakingTracks(
+  lessons: Record<string, OetAuthoredLessonEntry>
+): Record<string, OetAuthoredLessonEntry> {
+  const merged: Record<string, OetAuthoredLessonEntry> = {};
+  for (const [lessonId, entry] of Object.entries(lessons)) {
+    const allied = OET_ALLIED_O6_SPEAKING_BY_LESSON_ID[lessonId];
+    if (
+      allied &&
+      entry.content.clinicalStudio.kind === 'speaking_roleplay'
+    ) {
+      merged[lessonId] = {
+        ...entry,
+        content: {
+          ...entry.content,
+          clinicalStudio: {
+            ...entry.content.clinicalStudio,
+            tracks: {
+              ...entry.content.clinicalStudio.tracks,
+              ...allied,
+            },
+          },
+        },
+      };
+    } else {
+      merged[lessonId] = entry;
+    }
+  }
+  return merged;
+}
 
 /**
  * Complete Wave OET-1 Healthcare Curriculum Blueprint (O1–O8):
@@ -2373,6 +2478,7 @@ export const OET_AUTHORED_LESSONS_BY_ID: Record<string, OetAuthoredLessonEntry> 
     ...O3_LESSONS,
     ...O4_LESSONS,
   ]),
-  ...buildWritingAuthoredLessons(O5_LESSONS),
-  ...buildSpeakingAuthoredLessons(O6_LESSONS),
+  // Merge Wave OET-D4 Allied Health tracks into O5 Writing & O6 Speaking
+  ...mergeAlliedWritingTracks(buildWritingAuthoredLessons(O5_LESSONS)),
+  ...mergeAlliedSpeakingTracks(buildSpeakingAuthoredLessons(O6_LESSONS)),
 };

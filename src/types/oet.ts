@@ -24,7 +24,12 @@ export type OetSelectableProfession =
   | 'dentistry'
   | 'physiotherapy';
 
-export type OetActiveProfession = 'medicine' | 'nursing';
+export type OetActiveProfession =
+  | 'medicine'
+  | 'nursing'
+  | 'pharmacy'
+  | 'dentistry'
+  | 'physiotherapy';
 
 export type OetLessonTrackScope = 'shared' | 'profession_switched';
 
@@ -63,7 +68,10 @@ export type OetRegulatorId =
   | 'us_ecfmg'
   | 'ireland_imc'
   | 'ireland_nmbi'
-  | 'nz_mcnz';
+  | 'nz_mcnz'
+  | 'uk_hcpc'
+  | 'uk_gphc'
+  | 'uk_gdc';
 
 export type OetDeliveryMode = 'venue_paper_or_computer' | 'oet_at_home';
 
@@ -186,6 +194,8 @@ export interface OetRegulatorProfile {
   professionFocus: string;
   effectiveLabel: string;
   targetCutoffs: OetSittingScores;
+  /** Optional 4-paper aggregate total required in a single sitting (e.g., 1,400 for UK HCPC). */
+  minAggregateScoreAcrossFour?: number;
   allowTwoSittings: boolean;
   sittingWindowMonths: number | null;
   twoSittingMinFloors: OetSittingScores | null;
@@ -212,6 +222,8 @@ export interface OetRegulatorVerdict {
   headline: string;
   reasons: string[];
   paperVerdicts: OetRegulatorPaperVerdict[];
+  achievedAggregateScore?: number;
+  requiredAggregateScore?: number | null;
 }
 
 /* ============================================================================
@@ -547,6 +559,9 @@ export interface OetWritingCaseNotesStudioStage {
   tracks: {
     medicine: OetProfessionWritingCasePacket;
     nursing: OetProfessionWritingCasePacket;
+    pharmacy?: OetProfessionWritingCasePacket;
+    dentistry?: OetProfessionWritingCasePacket;
+    physiotherapy?: OetProfessionWritingCasePacket;
   };
 }
 
@@ -687,7 +702,7 @@ export interface OetRedlineEmbeddedDefect {
 export interface OetRedlineSurgeryChallenge {
   id: string;
   lessonId: string;
-  profession: OetActiveProfession;
+  profession: 'medicine' | 'nursing';
   title: string;
   flawedDraftText: string;
   baselineFlawedScore: number;
@@ -840,6 +855,9 @@ export interface OetSpeakingRolePlayStudioStage {
   tracks: {
     medicine: OetProfessionRolePlayCard;
     nursing: OetProfessionRolePlayCard;
+    pharmacy?: OetProfessionRolePlayCard;
+    dentistry?: OetProfessionRolePlayCard;
+    physiotherapy?: OetProfessionRolePlayCard;
   };
 }
 
@@ -1073,10 +1091,16 @@ export interface OetArenaSimulationPaperSet {
   writingCasePacketByProfession?: {
     medicine: OetProfessionWritingCasePacket;
     nursing: OetProfessionWritingCasePacket;
+    pharmacy?: OetProfessionWritingCasePacket;
+    dentistry?: OetProfessionWritingCasePacket;
+    physiotherapy?: OetProfessionWritingCasePacket;
   };
   speakingCardsByProfession?: {
     medicine: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
     nursing: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
+    pharmacy?: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
+    dentistry?: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
+    physiotherapy?: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
   };
 }
 
