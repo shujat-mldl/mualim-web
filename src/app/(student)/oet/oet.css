@@ -995,3 +995,365 @@
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   WAVE OET-2 — RECEPTIVE READING & CONSULTATION LISTENING STUDIOS
+   ========================================================================== */
+
+.oet-reading-cmd-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F0FDF9;
+  border: 1.5px solid #A7F3D0;
+}
+
+.oet-reading-cmd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oet-reading-cmd-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-timer-pill.is-urgent {
+  background: #FEF2F2;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+
+.oet-mobile-jump-row {
+  display: none;
+}
+
+.oet-reading-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.oet-reading-text-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+.oet-reading-questions-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.oet-text-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.oet-text-tab-btn {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #1E293B;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: 1 1 auto;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.oet-text-tab-btn:hover:not(.is-active) {
+  background: #ECFDF5;
+  color: #064E3B;
+}
+
+.oet-text-tab-btn.is-active {
+  background: linear-gradient(135deg, #072E27 0%, #0F766E 100%);
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.oet-clinical-doc-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.oet-doc-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #065F46;
+  line-height: 1.3;
+}
+
+.oet-doc-paragraph {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #0F172A;
+}
+
+.oet-clinical-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.oet-clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.oet-clinical-table th,
+.oet-clinical-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  vertical-align: top;
+}
+
+.oet-clinical-table th {
+  background: #0B4338;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.oet-clinical-table-label {
+  font-weight: 800;
+  color: #0F172A;
+  background: #F8FAFC;
+  width: 36%;
+}
+
+.oet-table-alert-note {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FFFBEB;
+  border-left: 3px solid #F59E0B;
+  color: #78350F;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.oet-proof-highlight {
+  background: #D1FAE5;
+  color: #064E3B;
+  padding: 1px 4px;
+  border-radius: 5px;
+  border-bottom: 2px solid #059669;
+  font-weight: 700;
+}
+
+.oet-proof-highlight.is-focused {
+  background: #FDE68A;
+  color: #78350F;
+  border-bottom-color: #D97706;
+}
+
+.oet-proof-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #065F46;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.oet-gap-sentence-line {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.oet-inline-gap-input {
+  display: inline-block;
+  min-width: 150px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 5px 10px;
+  margin: 2px 4px;
+  border-radius: 8px;
+  border: 1.5px solid #0F766E;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.oet-graded-feedback-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #CBD5E1;
+}
+
+.oet-link-pill-btn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #0F766E;
+  background: #ECFDF5;
+  color: #065F46;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ── Listening Studio Audio Lock, Case-Note Card & Spelling Chips ── */
+.oet-listening-extract-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+}
+
+.oet-audio-lock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F0FDF9 0%, #FFFBEB 100%);
+  border: 1.5px solid #A7F3D0;
+}
+
+.oet-audio-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-gap-note-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-gap-note-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-gap-section-heading {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #065F46;
+  border-bottom: 1.5px solid #A7F3D0;
+  padding-bottom: 4px;
+}
+
+.oet-gap-note-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+
+.oet-spelling-bucket-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.oet-transcript-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.oet-transcript-turn {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 1023px) {
+  .oet-reading-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oet-reading-text-pane {
+    position: static;
+  }
+  .oet-clinical-doc-card {
+    max-height: none;
+  }
+  .oet-mobile-jump-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@media print {
+  .oet-reading-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .oet-clinical-doc-card {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .oet-audio-lock-bar,
+  .oet-reading-cmd-bar {
+    background: #FFFFFF !important;
+    border-color: #0F172A !important;
+  }
+}

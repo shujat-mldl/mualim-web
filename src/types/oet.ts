@@ -288,6 +288,179 @@ export interface OetOrientationScenarioItem {
   explanation: string;
 }
 
+/* ============================================================================
+ * Wave OET-2 — Receptive Sub-Test Contracts
+ * Reading Part A (4-Text Expeditious Lookup), Reading Parts B & C,
+ * and Listening Parts A, B & C (ONCE ONLY Multi-Voice Audio)
+ * ========================================================================== */
+
+export type OetReadingTextId = 'A' | 'B' | 'C' | 'D';
+
+export type OetReadingPartATextFormat =
+  | 'protocol_prose'
+  | 'drug_dosing_table'
+  | 'triage_algorithm'
+  | 'patient_leaflet';
+
+export interface OetReadingPartATextBlock {
+  id: OetReadingTextId;
+  title: string;
+  format: OetReadingPartATextFormat;
+  clinicalSourceLabel: string;
+  paragraphs: string[];
+  structuredRows?: Array<{
+    label: string;
+    value: string;
+    alertNote?: string;
+  }>;
+}
+
+export type OetReadingPartAQuestionKind =
+  | 'text_matching'
+  | 'short_answer'
+  | 'sentence_completion';
+
+export interface OetReadingPartAQuestion {
+  id: string;
+  questionNumber: number;
+  kind: OetReadingPartAQuestionKind;
+  stem: string;
+  gapPrefix?: string;
+  gapSuffix?: string;
+  maxWords?: number;
+  acceptedVerbatimAnswers: string[];
+  forbiddenInflectionOrAbbrevTraps?: string[];
+  sourceTextId: OetReadingTextId;
+  verbatimProofQuote: string;
+  errorGenomeId: OetErrorGenomeId;
+  explanation: string;
+}
+
+export interface OetReadingPartBCExtract {
+  id: string;
+  part: 'B' | 'C';
+  badgeLabel: string;
+  title: string;
+  workplaceGenreLabel: string;
+  paragraphs: string[];
+}
+
+export type OetReadingPartBCFocusTag =
+  | 'directive_gist'
+  | 'distractor_scope'
+  | 'authorial_stance'
+  | 'pronoun_reference'
+  | 'lexical_nuance'
+  | 'evidence_synthesis';
+
+export interface OetReadingPartBCQuestion {
+  id: string;
+  questionNumber: number;
+  part: 'B' | 'C';
+  extractId: string;
+  focusTag: OetReadingPartBCFocusTag;
+  stem: string;
+  /** Part B MUST have exactly 3 options; Part C MUST have exactly 4 options. */
+  options: [string, string, string] | [string, string, string, string];
+  correctAnswer: string;
+  verbatimProofQuote: string;
+  distractorTrapNote: string;
+  errorGenomeId: OetErrorGenomeId;
+  explanation: string;
+}
+
+export type OetClinicalSpellingBucket =
+  | 'ae_oe_diphthong'
+  | 'silent_consonant_cluster'
+  | 'double_consonant'
+  | 'compound_or_hyphen'
+  | 'plural_inflection'
+  | 'pharmacology_suffix';
+
+export interface OetListeningDialogueTurn {
+  speaker: string;
+  roleLabel: string;
+  gender: 'female' | 'male';
+  text: string;
+}
+
+export interface OetListeningExtract {
+  id: string;
+  part: 'A' | 'B' | 'C';
+  title: string;
+  clinicalSettingLabel: string;
+  prepSeconds: number;
+  turns: OetListeningDialogueTurn[];
+}
+
+export type OetListeningQuestion =
+  | {
+      kind: 'part_a_note_gap';
+      id: string;
+      extractId: string;
+      questionNumber: number;
+      sectionHeading: string;
+      notePrefix: string;
+      noteSuffix: string;
+      maxWords: number;
+      acceptedAnswers: string[];
+      distractorPreCorrectionTrap?: string;
+      spellingBucket?: OetClinicalSpellingBucket;
+      errorGenomeId: OetErrorGenomeId;
+      explanation: string;
+    }
+  | {
+      kind: 'part_bc_mcq';
+      id: string;
+      part: 'B' | 'C';
+      extractId: string;
+      questionNumber: number;
+      stem: string;
+      /** Strictly 3 options (A/B/C) for BOTH Listening Part B and Listening Part C. */
+      options: [string, string, string];
+      correctAnswer: string;
+      distractorTrapNote: string;
+      errorGenomeId: OetErrorGenomeId;
+      explanation: string;
+    };
+
+export interface OetReadingPartAStudioStage {
+  kind: 'reading_part_a';
+  title: string;
+  instructions: string;
+  timeLimitSeconds: number;
+  headerMapWarmupSeconds: number;
+  passThresholdPct: number;
+  clinicalTopic: string;
+  texts: [
+    OetReadingPartATextBlock,
+    OetReadingPartATextBlock,
+    OetReadingPartATextBlock,
+    OetReadingPartATextBlock,
+  ];
+  questions: OetReadingPartAQuestion[];
+}
+
+export interface OetReadingPartsBCStudioStage {
+  kind: 'reading_parts_bc';
+  title: string;
+  instructions: string;
+  timeLimitSeconds: number;
+  passThresholdPct: number;
+  extracts: OetReadingPartBCExtract[];
+  questions: OetReadingPartBCQuestion[];
+}
+
+export interface OetListeningStudioStage {
+  kind: 'listening';
+  title: string;
+  instructions: string;
+  passThresholdPct: number;
+  singlePlayEnforced: true;
+  extracts: OetListeningExtract[];
+  questions: OetListeningQuestion[];
+}
+
 export type OetClinicalStudioStage =
   | {
       kind: 'orientation_simulator';
@@ -296,22 +469,9 @@ export type OetClinicalStudioStage =
       passThresholdPct: number;
       scenarios: OetOrientationScenarioItem[];
     }
-  | {
-      kind: 'reading_part_a';
-      title: string;
-      instructions: string;
-      timeLimitMinutes: number;
-    }
-  | {
-      kind: 'reading_parts_bc';
-      title: string;
-      instructions: string;
-    }
-  | {
-      kind: 'listening';
-      title: string;
-      instructions: string;
-    }
+  | OetReadingPartAStudioStage
+  | OetReadingPartsBCStudioStage
+  | OetListeningStudioStage
   | {
       kind: 'writing_case_notes';
       title: string;

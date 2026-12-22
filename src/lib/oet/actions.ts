@@ -4,10 +4,20 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { OET_AUTHORED_LESSONS_BY_ID } from '@/lib/oet/blueprint';
 import {
+  evaluateOetListeningStudio,
+  type OetListeningEvaluationResult,
+} from '@/lib/oet/listening-evaluator';
+import {
   buildEmptyOetLessonProgress,
   getDevPreviewOetStore,
   isMissingOetTableError,
 } from '@/lib/oet/queries';
+import {
+  evaluateOetReadingPartA,
+  evaluateOetReadingPartsBC,
+  type OetReadingPartAEvaluationResult,
+  type OetReadingPartsBCEvaluationResult,
+} from '@/lib/oet/reading-evaluator';
 import {
   mapRawReceptiveToOetScaledScore,
   normalizeOetCompletedStages,
@@ -67,6 +77,26 @@ const submitOetRecallSprintSchema = z.object({
   answers: z.record(z.string().min(1), z.string().min(1).max(400)),
   elapsedSec: z.number().int().min(0).max(900).optional(),
 });
+
+const submitOetReceptiveMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  studioKind: z.enum(['reading_part_a', 'reading_parts_bc', 'listening']),
+  answers: z.record(z.string().min(1), z.string().max(400)),
+  elapsedSec: z.number().int().min(0).max(3600).optional(),
+});
+
+export type OetReceptiveStudioEvaluation =
+  | OetReadingPartAEvaluationResult
+  | OetReadingPartsBCEvaluationResult
+  | OetListeningEvaluationResult;
+
+export interface SubmitOetReceptiveMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: OetReceptiveStudioEvaluation | null;
+  completedStages: number[];
+  queuedRecallTags: string[];
+}
 
 export interface UpdateOetPreferencesResult {
   ok: boolean;
@@ -752,5 +782,207 @@ export async function submitOetRecallSprintAction(
     milestoneAwarded,
     xpAwarded,
     newTotalXp,
+  };
+}
+
+export async function submitOetReceptiveMasteryAction(
+  input: z.input<typeof submitOetReceptiveMasterySchema>
+): Promise<SubmitOetReceptiveMasteryResult> {
+  const parsed = submitOetReceptiveMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Invalid receptive studio submission.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  const { lessonId, studioKind, answers, elapsedSec } = parsed.data;
+  const authored = OET_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (!authored) {
+    return {
+      ok: false,
+      error: 'OET clinical lesson not found.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  const studio = authored.content.clinicalStudio;
+  if (studio.kind !== studioKind) {
+    return {
+      ok: false,
+      error: 'Submitted studio mode does not match this clinical lesson.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  let evaluation: OetReceptiveStudioEvaluation;
+  if (studio.kind === 'reading_part_a') {
+    evaluation = evaluateOetReadingPartA(studio, answers);
+  } else if (studio.kind === 'reading_parts_bc') {
+    evaluation = evaluateOetReadingPartsBC(studio, answers);
+  } else if (studio.kind === 'listening') {
+    evaluation = evaluateOetListeningStudio(studio, answers);
+  } else {
+    return {
+      ok: false,
+      error: 'Unsupported clinical studio kind.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  const queuedRecallTags = [...evaluation.triggeredErrorGenomeIds];
+  const nextDueIso = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const payloadSummary = {
+    studioKind,
+    score: evaluation.score,
+    total: evaluation.total,
+    scorePct: evaluation.scorePct,
+    estimatedScaledScore: evaluation.estimatedScaledScore,
+    elapsedSec: elapsedSec ?? null,
+    answers,
+  };
+
+  const auth = await getAuthenticatedOetClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Stage 4 clinical assessment.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewOetStore();
+    const existing =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyOetLessonProgress(lessonId, authored.slot.moduleId);
+    const nextStages = evaluation.passed
+      ? normalizeOetCompletedStages([...existing.completedStages, 3])
+      : existing.completedStages;
+
+    store.progressByLessonId[lessonId] = {
+      ...existing,
+      completedStages: nextStages,
+      masteryPassed: existing.masteryPassed || evaluation.passed,
+      masteryScorePct: evaluation.scorePct,
+      estimatedScaledScore: evaluation.estimatedScaledScore,
+      masteryPayload: payloadSummary,
+      updatedAt: new Date().toISOString(),
+    };
+
+    for (const tag of queuedRecallTags) {
+      const itemKey = `studio-${tag}`;
+      store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+        lessonId,
+        itemKey,
+        errorGenomeTag: tag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: nextDueIso,
+        lastReviewedAt: new Date().toISOString(),
+        mastered: false,
+      };
+    }
+
+    revalidatePath('/oet');
+    revalidatePath(`/oet/lessons/${lessonId}`);
+    return {
+      ok: true,
+      evaluation,
+      completedStages: nextStages,
+      queuedRecallTags,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const { data: existingRow, error: selectErr } = await supabase
+    .from('oet_lesson_progress')
+    .select('completed_stages, mastery_passed')
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  if (selectErr && isMissingOetTableError(selectErr)) {
+    const store = getDevPreviewOetStore();
+    const existing =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyOetLessonProgress(lessonId, authored.slot.moduleId);
+    const nextStages = evaluation.passed
+      ? normalizeOetCompletedStages([...existing.completedStages, 3])
+      : existing.completedStages;
+    store.progressByLessonId[lessonId] = {
+      ...existing,
+      completedStages: nextStages,
+      masteryPassed: existing.masteryPassed || evaluation.passed,
+      masteryScorePct: evaluation.scorePct,
+      estimatedScaledScore: evaluation.estimatedScaledScore,
+      masteryPayload: payloadSummary,
+      updatedAt: new Date().toISOString(),
+    };
+    return {
+      ok: true,
+      evaluation,
+      completedStages: nextStages,
+      queuedRecallTags,
+    };
+  }
+
+  const nextStages = evaluation.passed
+    ? normalizeOetCompletedStages([...(existingRow?.completed_stages ?? []), 3])
+    : normalizeOetCompletedStages(existingRow?.completed_stages ?? []);
+
+  await supabase.from('oet_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: authored.slot.moduleId,
+      profession_track: 'shared',
+      completed_stages: nextStages,
+      mastery_passed: Boolean(existingRow?.mastery_passed || evaluation.passed),
+      mastery_score_pct: evaluation.scorePct,
+      estimated_scaled_score: evaluation.estimatedScaledScore,
+      mastery_payload: payloadSummary as Json,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  if (queuedRecallTags.length > 0) {
+    const recallRows = queuedRecallTags.map((tag) => ({
+      user_id: user.id,
+      lesson_id: lessonId,
+      item_key: `studio-${tag}`,
+      error_genome_tag: tag,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nextDueIso,
+      last_reviewed_at: new Date().toISOString(),
+      mastered: false,
+    }));
+    await supabase
+      .from('oet_recall_items')
+      .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+  }
+
+  revalidatePath('/oet');
+  revalidatePath(`/oet/lessons/${lessonId}`);
+  return {
+    ok: true,
+    evaluation,
+    completedStages: nextStages,
+    queuedRecallTags,
   };
 }

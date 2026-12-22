@@ -268,7 +268,7 @@ export function OetHubClient({
               {masteredLessonsCount} / {catalog.totalSkillLessons} Lessons
             </span>
             <span className="oet-hero-kpi-sub">
-              {catalog.authoredSkillLessons} interactive O1 lessons live now
+              {catalog.authoredSkillLessons} interactive O1–O4 lessons live now
             </span>
           </div>
 
@@ -543,9 +543,10 @@ export function OetHubClient({
             Lessons · 12 Dossiers · 6 Arena Modes)
           </h2>
           <p className="oet-module-subtitle">
-            O1 Orientation &amp; Diagnostic Triage is live now; O2–O8 show the
-            full upcoming clinical blueprint and interactive O7 lay-register
-            previews.
+            O1 Orientation, O2 Reading Part A, O3 Reading Parts B &amp; C, and
+            O4 Listening Parts A–C ({catalog.authoredSkillLessons} lessons) are
+            live now; O5–O8 preview upcoming Writing, Speaking, O7 Lay-Register
+            Dossiers, and Mock Arena modes.
           </p>
         </div>
         <button
@@ -599,6 +600,12 @@ export function OetHubClient({
                           ? `${mod.specialtyDossiers.length} Specialty Dossiers`
                           : `${mod.mockSlots?.length ?? 0} Arena Modes`}
                     </span>
+                    {mod.lessons &&
+                    mod.lessons.every(
+                      (lesson) => lesson.contentStatus === 'authored'
+                    ) ? (
+                      <span className="oet-cutoff-chip">Live Studio ✓</span>
+                    ) : null}
                   </div>
                   <h2 className="oet-module-title">{mod.title}</h2>
                   <p className="oet-module-subtitle">{mod.subtitle}</p>

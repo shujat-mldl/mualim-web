@@ -8,6 +8,7 @@ import type {
   OetRecallMockSlot,
   OetSpecialtyDossierSlot,
 } from '../../types/oet.ts';
+import { buildReceptiveAuthoredLessons } from './corpus-receptive.ts';
 
 /**
  * Complete Wave OET-1 Healthcare Curriculum Blueprint (O1–O8):
@@ -454,7 +455,7 @@ const O2_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l1', prerequisiteSkillLabel: 'Scanning Headings & Claims' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o2-l2',
@@ -472,7 +473,7 @@ const O2_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l1', prerequisiteSkillLabel: 'Stepwise Technical Verification' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o2-l3',
@@ -490,7 +491,7 @@ const O2_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l2', prerequisiteSkillLabel: 'Matching Paraphrased Stems' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o2-l4',
@@ -508,7 +509,7 @@ const O2_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l2', prerequisiteSkillLabel: 'Cause & Mechanism Connectors' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o2-l5',
@@ -526,7 +527,7 @@ const O2_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u15', coreLessonId: 'u15-l2', prerequisiteSkillLabel: 'Conditional Branch Logic' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o2-l6',
@@ -544,7 +545,7 @@ const O2_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l4', prerequisiteSkillLabel: 'High-Speed Detail Filtering' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -565,7 +566,7 @@ const O3_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l2', prerequisiteSkillLabel: 'Workplace Memo Structure' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o3-l2',
@@ -583,7 +584,7 @@ const O3_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l1', prerequisiteSkillLabel: 'Distinguishing Core Claim vs Detail' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o3-l3',
@@ -601,7 +602,7 @@ const O3_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l2', prerequisiteSkillLabel: 'Paraphrase & Attitude Analysis' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o3-l4',
@@ -619,7 +620,7 @@ const O3_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l2', prerequisiteSkillLabel: 'Clause Linkage & Reference' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o3-l5',
@@ -637,7 +638,7 @@ const O3_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u8', coreLessonId: 'u8-l1', prerequisiteSkillLabel: 'Natural Idiomatic Nuance' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o3-l6',
@@ -655,7 +656,7 @@ const O3_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l4', prerequisiteSkillLabel: 'Sustained Analytical Reading' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -676,7 +677,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l1', prerequisiteSkillLabel: 'Active Detail Capture' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l2',
@@ -694,7 +695,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l2', prerequisiteSkillLabel: 'Contrastive Pivot Markers' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l3',
@@ -712,7 +713,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l1', prerequisiteSkillLabel: 'Phonetic Accuracy & Listening' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l4',
@@ -730,7 +731,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l5', prerequisiteSkillLabel: 'Team Collaboration Nuance' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l5',
@@ -748,7 +749,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l5', prerequisiteSkillLabel: 'Polite Disagreement Signals' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l6',
@@ -766,7 +767,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l1', prerequisiteSkillLabel: 'Signposting in Talks' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l7',
@@ -774,7 +775,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     orderIndex: 7,
     title: 'Listening Part C: Two-Clinician Interview & Nuanced Critique',
     summary:
-      'Track subtle interviewer prompts and expert caveats without falling for word-matching distractors.',
+      'Track subtle interviewer questions and expert caveats without falling for word-matching distractors.',
     paper: 'listening',
     trackScope: 'shared',
     deliveryWave: 2,
@@ -784,7 +785,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l2', prerequisiteSkillLabel: 'Tracking Q&A Pivots' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o4-l8',
@@ -802,7 +803,7 @@ const O4_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l1', prerequisiteSkillLabel: 'Sustained Listening Focus' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -2823,4 +2824,9 @@ export const OET_AUTHORED_LESSONS_BY_ID: Record<string, OetAuthoredLessonEntry> 
       },
     },
   },
+  ...buildReceptiveAuthoredLessons([
+    ...O2_LESSONS,
+    ...O3_LESSONS,
+    ...O4_LESSONS,
+  ]),
 };

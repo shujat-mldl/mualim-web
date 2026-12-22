@@ -12,6 +12,8 @@ import {
   Stethoscope,
   Volume2,
 } from 'lucide-react';
+import { OetConsultationListeningStudio } from '@/components/features/oet/OetConsultationListeningStudio';
+import { OetExpeditiousReadingStudio } from '@/components/features/oet/OetExpeditiousReadingStudio';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
@@ -713,6 +715,24 @@ export function OetLessonWorkspaceClient({
 
       {/* STAGE 4: CLINICAL STUDIO */}
       {activeStage === 3 ? (
+        studio.kind === 'reading_part_a' ||
+        studio.kind === 'reading_parts_bc' ? (
+          <OetExpeditiousReadingStudio
+            lessonId={slot.id}
+            studio={studio}
+            onBackToTriage={() => goToStage(2)}
+            onEvaluationSaved={(nextStages) => setCompletedStages(nextStages)}
+            onProceedToRecall={() => goToStage(4)}
+          />
+        ) : studio.kind === 'listening' ? (
+          <OetConsultationListeningStudio
+            lessonId={slot.id}
+            studio={studio}
+            onBackToTriage={() => goToStage(2)}
+            onEvaluationSaved={(nextStages) => setCompletedStages(nextStages)}
+            onProceedToRecall={() => goToStage(4)}
+          />
+        ) : (
         <section className="oet-stage-panel" data-tour="oet-stage-workspace">
           <h2 className="oet-stage-heading">
             Stage 4 · Clinical Studio — {studio.title}
@@ -834,6 +854,7 @@ export function OetLessonWorkspaceClient({
             </>
           ) : null}
         </section>
+        )
       ) : null}
 
       {/* STAGE 5: GENOME RECALL */}
