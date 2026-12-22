@@ -35,6 +35,9 @@ export interface OetListeningItemEvaluation {
   exceededWordLimit: boolean;
   acceptedCommonwealthVariant: boolean;
   latchedPreCorrectionDistractor: boolean;
+  latchedNegativePolarityTrap: boolean;
+  colloquialCueHeard?: string;
+  negativePolarityTrap?: string;
   spellingSlipBucket: OetClinicalSpellingBucket | null;
   expectedPrimaryAnswer: string;
   distractorTrapNote?: string;
@@ -53,6 +56,7 @@ export interface OetListeningEvaluationResult {
   ahpra360Ready: boolean;
   gmc350Ready: boolean;
   latchedDistractorCount: number;
+  negativePolarityTrapCount: number;
   spellingSlipCount: number;
   wordLimitViolations: number;
   bucketBreakdown: Partial<Record<OetClinicalSpellingBucket, number>>;
@@ -355,6 +359,7 @@ export function evaluateOetListeningStudio(
 
   let score = 0;
   let latchedDistractorCount = 0;
+  let negativePolarityTrapCount = 0;
   let spellingSlipCount = 0;
   let wordLimitViolations = 0;
   const bucketBreakdown: Partial<Record<OetClinicalSpellingBucket, number>> = {};
@@ -386,6 +391,7 @@ export function evaluateOetListeningStudio(
         exceededWordLimit: false,
         acceptedCommonwealthVariant: false,
         latchedPreCorrectionDistractor: false,
+        latchedNegativePolarityTrap: false,
         spellingSlipBucket: null,
         expectedPrimaryAnswer: q.correctAnswer,
         distractorTrapNote: q.distractorTrapNote,
@@ -418,6 +424,7 @@ export function evaluateOetListeningStudio(
     const isCorrect = exactMatch || commonwealthMatch;
 
     let latchedPreCorrectionDistractor = false;
+    let latchedNegativePolarityTrap = false;
     let spellingSlipBucket: OetClinicalSpellingBucket | null = null;
 
     if (isCorrect) {
@@ -438,6 +445,20 @@ export function evaluateOetListeningStudio(
       ) {
         latchedPreCorrectionDistractor = true;
         latchedDistractorCount += 1;
+        genomeSet.add('eg_oet_11_listening_distractor_latch');
+      } else if (
+        isAnswered &&
+        q.negativePolarityTrap &&
+        (areEquivalentMedicalCommonwealthSpellings(
+          submitted,
+          q.negativePolarityTrap
+        ) ||
+          normSubmitted.includes(
+            normalizeOetReadingVerbatim(q.negativePolarityTrap)
+          ))
+      ) {
+        latchedNegativePolarityTrap = true;
+        negativePolarityTrapCount += 1;
         genomeSet.add('eg_oet_11_listening_distractor_latch');
       } else if (isAnswered && !exceededWordLimit) {
         spellingSlipBucket = classifyClinicalSpellingSlip({
@@ -467,11 +488,16 @@ export function evaluateOetListeningStudio(
       exceededWordLimit,
       acceptedCommonwealthVariant: commonwealthMatch,
       latchedPreCorrectionDistractor,
+      latchedNegativePolarityTrap,
+      colloquialCueHeard: q.colloquialCueHeard,
+      negativePolarityTrap: q.negativePolarityTrap,
       spellingSlipBucket,
       expectedPrimaryAnswer,
       distractorTrapNote: q.distractorPreCorrectionTrap
         ? `Watch the pre-correction distractor: "${q.distractorPreCorrectionTrap}".`
-        : undefined,
+        : q.negativePolarityTrap
+          ? `Speaker explicitly ruled out or negated "${q.negativePolarityTrap}".`
+          : undefined,
       errorGenomeId: q.errorGenomeId,
       explanation: q.explanation,
     };
@@ -494,6 +520,7 @@ export function evaluateOetListeningStudio(
     ahpra360Ready: estimatedScaledScore >= 360,
     gmc350Ready: estimatedScaledScore >= 350,
     latchedDistractorCount,
+    negativePolarityTrapCount,
     spellingSlipCount,
     wordLimitViolations,
     bucketBreakdown,

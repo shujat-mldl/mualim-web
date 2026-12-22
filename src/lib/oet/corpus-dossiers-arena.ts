@@ -2633,17 +2633,17 @@ const SHARED_FULL_MOCK_READING_PARTS_BC: OetReadingPartsBCStudioStage = {
 };
 
 /* ============================================================================
- * O8-M4 — Dedicated 18-Question 15-Minute Reading Part A Acute Asthma Blitz
+ * O8-M4 — Official 20-Item (7-6-7) 15-Minute Reading Part A Acute Asthma Blitz
  * ========================================================================== */
 
 const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
   kind: 'reading_part_a',
-  title: 'Reading Part A 15-Minute High-Speed Blitz — Acute Adult Asthma',
+  title: 'Reading Part A 15-Minute High-Speed Blitz — Acute Adult Asthma (20 Items)',
   instructions:
-    '18 rapid-fire questions across 4 clinical texts calibrated to Australia AHPRA 360+ speed (50 seconds/item average). Copy exact verbatim text forms without changing spelling or suffixes.',
+    'Official 20-question (7–6–7) 15-minute clinical lookup sprint calibrated to Australia AHPRA 360+ speed (<= 45 seconds/item average). Copy exact verbatim text forms without changing spelling or suffixes.',
   timeLimitSeconds: 900,
   headerMapWarmupSeconds: 45,
-  passThresholdPct: 78,
+  passThresholdPct: 75,
   clinicalTopic: 'Acute Asthma Exacerbation, Nebuliser Dosing, Peak-Flow Zones & Discharge Plan',
   texts: [
     {
@@ -2789,6 +2789,18 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
     {
       id: 'o8-m4-q7',
       questionNumber: 7,
+      kind: 'text_matching',
+      stem: 'Which text instructs clinicians to drive nebulisers with oxygen rather than room air in severe asthma?',
+      acceptedVerbatimAnswers: ['B'],
+      sourceTextId: 'B',
+      verbatimProofQuote:
+        'In patients with acute severe or life-threatening features, drive nebulisers with oxygen rather than room air.',
+      errorGenomeId: 'eg_oet_10_part_a_overreading_pace',
+      explanation: 'Text B specifies oxygen-driven nebulisers for acute severe or life-threatening asthma.',
+    },
+    {
+      id: 'o8-m4-q8',
+      questionNumber: 8,
       kind: 'short_answer',
       stem: 'What PEF percentage range classifies moderate acute asthma?',
       maxWords: 4,
@@ -2799,8 +2811,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text A defines moderate acute asthma as PEF between 50% and 75%.',
     },
     {
-      id: 'o8-m4-q8',
-      questionNumber: 8,
+      id: 'o8-m4-q9',
+      questionNumber: 9,
       kind: 'short_answer',
       stem: 'What minimum respiratory rate indicates acute severe asthma?',
       maxWords: 4,
@@ -2811,8 +2823,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text A specifies 25 breaths per minute or more.',
     },
     {
-      id: 'o8-m4-q9',
-      questionNumber: 9,
+      id: 'o8-m4-q10',
+      questionNumber: 10,
       kind: 'short_answer',
       stem: 'What electrolyte abnormality should be monitored after repeated salbutamol nebulisers?',
       maxWords: 2,
@@ -2824,8 +2836,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text B warns to monitor for mild hypokalaemia.',
     },
     {
-      id: 'o8-m4-q10',
-      questionNumber: 10,
+      id: 'o8-m4-q11',
+      questionNumber: 11,
       kind: 'short_answer',
       stem: 'What single dose of ipratropium bromide is added to salbutamol in severe asthma?',
       maxWords: 2,
@@ -2837,8 +2849,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text B specifies 500 micrograms verbatim.',
     },
     {
-      id: 'o8-m4-q11',
-      questionNumber: 11,
+      id: 'o8-m4-q12',
+      questionNumber: 12,
       kind: 'short_answer',
       stem: 'Which intravenous corticosteroid is used every 6 hours if a patient cannot swallow oral prednisolone?',
       maxWords: 3,
@@ -2849,8 +2861,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text B specifies IV hydrocortisone 100 mg every 6 hours.',
     },
     {
-      id: 'o8-m4-q12',
-      questionNumber: 12,
+      id: 'o8-m4-q13',
+      questionNumber: 13,
       kind: 'short_answer',
       stem: 'Over how many minutes should intravenous magnesium sulphate be infused?',
       maxWords: 2,
@@ -2861,8 +2873,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text B states IV magnesium sulphate is infused over 20 minutes.',
     },
     {
-      id: 'o8-m4-q13',
-      questionNumber: 13,
+      id: 'o8-m4-q14',
+      questionNumber: 14,
       kind: 'sentence_completion',
       stem: 'Complete the sentence using exact words from Text A.',
       gapPrefix: 'A PEF below 33% or a ',
@@ -2876,8 +2888,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text A lists "silent chest" as a life-threatening asthma feature.',
     },
     {
-      id: 'o8-m4-q14',
-      questionNumber: 14,
+      id: 'o8-m4-q15',
+      questionNumber: 15,
       kind: 'sentence_completion',
       stem: 'Complete the sentence using exact words from Text B.',
       gapPrefix: 'Systemic corticosteroids should be administered within ',
@@ -2890,8 +2902,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text B states "administer within one hour of presentation".',
     },
     {
-      id: 'o8-m4-q15',
-      questionNumber: 15,
+      id: 'o8-m4-q16',
+      questionNumber: 16,
       kind: 'sentence_completion',
       stem: 'Complete the sentence using exact words from Text C.',
       gapPrefix: 'Any patient whose PEF remains below ',
@@ -2905,8 +2917,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text C states PEF below 50% at one hour requires immediate admission.',
     },
     {
-      id: 'o8-m4-q16',
-      questionNumber: 16,
+      id: 'o8-m4-q17',
+      questionNumber: 17,
       kind: 'sentence_completion',
       stem: 'Complete the sentence using exact words from Text D.',
       gapPrefix: 'Instead of a ten-second breath hold, a spacer user may take five normal ',
@@ -2919,8 +2931,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text D explicitly writes "five normal tidal breaths".',
     },
     {
-      id: 'o8-m4-q17',
-      questionNumber: 17,
+      id: 'o8-m4-q18',
+      questionNumber: 18,
       kind: 'sentence_completion',
       stem: 'Complete the sentence using exact words from Text D.',
       gapPrefix: 'Discharged asthma patients should book a GP or asthma nurse review within ',
@@ -2934,8 +2946,8 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
       explanation: 'Text D mandates review within "two working days" of discharge.',
     },
     {
-      id: 'o8-m4-q18',
-      questionNumber: 18,
+      id: 'o8-m4-q19',
+      questionNumber: 19,
       kind: 'sentence_completion',
       stem: 'Complete the sentence using exact words from Text D.',
       gapPrefix: 'Patients should seek emergency help immediately if their blue reliever lasts less than ',
@@ -2947,6 +2959,21 @@ const O8_M4_ASTHMA_PART_A_BLITZ: OetReadingPartAStudioStage = {
         'Seek emergency help immediately if your blue reliever inhaler lasts less than four hours.',
       errorGenomeId: 'eg_oet_10_part_a_overreading_pace',
       explanation: 'Text D specifies "less than four hours".',
+    },
+    {
+      id: 'o8-m4-q20',
+      questionNumber: 20,
+      kind: 'sentence_completion',
+      stem: 'Complete the sentence using exact words from Text D.',
+      gapPrefix: 'Before hospital discharge, every asthma patient must receive a written personalised ',
+      gapSuffix: '.',
+      maxWords: 3,
+      acceptedVerbatimAnswers: ['asthma action plan'],
+      sourceTextId: 'D',
+      verbatimProofQuote:
+        'receive a written personalised asthma action plan.',
+      errorGenomeId: 'eg_oet_10_part_a_overreading_pace',
+      explanation: 'Text D explicitly mandates a written personalised "asthma action plan".',
     },
   ],
 };

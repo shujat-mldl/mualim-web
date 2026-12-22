@@ -14,6 +14,7 @@ import {
 import { useToast } from '@/components/ui/Toast';
 import { submitOetReceptiveMasteryAction } from '@/lib/oet/actions';
 import {
+  computePartAPacingMetrics,
   countOetWords,
   highlightOetProofSpans,
   type OetReadingPartAEvaluationResult,
@@ -232,6 +233,9 @@ export function OetExpeditiousReadingStudio({
       : null;
 
   const evaluationSummary = partAResult ?? partBCResult;
+  const partAPacing = partAResult
+    ? computePartAPacingMetrics(elapsedSeconds, partAResult.total)
+    : null;
 
   return (
     <section className="oet-stage-panel" data-tour="oet-stage-workspace">
@@ -320,6 +324,14 @@ export function OetExpeditiousReadingStudio({
                 ? 'UK GMC 350+ Ready ✓'
                 : 'UK GMC Target: 350 R'}
             </span>
+            {partAPacing ? (
+              <span
+                className={`oet-cutoff-chip mono oet-pace-gauge-chip${partAPacing.meetsAhpra45SecPace ? '' : ' is-gold'}`}
+              >
+                <Clock size={13} aria-hidden="true" />
+                <span>{partAPacing.paceVerdictLabel}</span>
+              </span>
+            ) : null}
             {partAResult && partAResult.inflectionTrapCount > 0 ? (
               <span className="oet-cutoff-chip is-alert">
                 {partAResult.inflectionTrapCount} Inflection/Abbrev Trap
@@ -339,6 +351,15 @@ export function OetExpeditiousReadingStudio({
               <span className="oet-cutoff-chip mono">
                 Part B: {partBCResult.partBCorrect}/{partBCResult.partBTotal} ·
                 Part C: {partBCResult.partCCorrect}/{partBCResult.partCTotal}
+              </span>
+            ) : null}
+            {partBCResult && partBCResult.clinicianKnowledgeOverrideCount > 0 ? (
+              <span className="oet-cutoff-chip is-alert">
+                <AlertTriangle size={13} aria-hidden="true" />
+                <span>
+                  {partBCResult.clinicianKnowledgeOverrideCount} Clinician
+                  Knowledge Override Trap
+                </span>
               </span>
             ) : null}
           </div>
@@ -474,11 +495,25 @@ export function OetExpeditiousReadingStudio({
                   <div className="oet-doc-title">
                     {activePartBCExtract.title}
                   </div>
-                  {activePartBCExtract.paragraphs.map((para, pIdx) => (
-                    <p key={pIdx} className="oet-doc-paragraph">
-                      {renderHighlightedText(para)}
-                    </p>
-                  ))}
+                  {activePartBCExtract.paragraphs.map((para, pIdx) =>
+                    activePartBCExtract.part === 'C' ? (
+                      <div key={pIdx} className="oet-para-gutter-row">
+                        <span
+                          className="oet-para-gutter-badge mono"
+                          aria-label={`Paragraph ${pIdx + 1}`}
+                        >
+                          [¶{pIdx + 1}]
+                        </span>
+                        <p className="oet-doc-paragraph">
+                          {renderHighlightedText(para)}
+                        </p>
+                      </div>
+                    ) : (
+                      <p key={pIdx} className="oet-doc-paragraph">
+                        {renderHighlightedText(para)}
+                      </p>
+                    )
+                  )}
                 </article>
               ) : null}
             </>
@@ -614,6 +649,11 @@ export function OetExpeditiousReadingStudio({
                       <span className="oet-scope-pill">
                         {extractBadge} ({q.options.length} Options)
                       </span>
+                      {typeof q.targetParagraphNumber === 'number' ? (
+                        <span className="oet-scope-pill mono">
+                          ¶{q.targetParagraphNumber}
+                        </span>
+                      ) : null}
                       <button
                         type="button"
                         className="oet-link-pill-btn"
@@ -668,6 +708,12 @@ export function OetExpeditiousReadingStudio({
                           >
                             {graded.isCorrect ? 'Correct ✓' : 'Missed'}
                           </span>
+                          {graded.clinicianKnowledgeOverrideTriggered ? (
+                            <span className="oet-cutoff-chip is-gold">
+                              <AlertTriangle size={13} aria-hidden="true" />
+                              <span>Clinician Knowledge Override Trap</span>
+                            </span>
+                          ) : null}
                           <button
                             type="button"
                             className="btn btn-outline-teal btn-sm"
@@ -682,6 +728,14 @@ export function OetExpeditiousReadingStudio({
                             <span>Locate Proof Span</span>
                           </button>
                         </div>
+                        {graded.clinicianKnowledgeOverrideTriggered ? (
+                          <div className="oet-override-alert-box" role="note">
+                            <strong>Clinician Knowledge Override Trap:</strong>{' '}
+                            Real-world ward knowledge cannot override what the
+                            printed OET extract actually states. Always anchor
+                            your answer strictly to the proof span in the text.
+                          </div>
+                        ) : null}
                         <p className="oet-module-subtitle">
                           <strong>Explanation:</strong> {graded.explanation}
                         </p>

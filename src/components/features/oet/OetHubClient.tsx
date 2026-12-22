@@ -11,6 +11,8 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Headphones,
+  RotateCcw,
   Search,
   ShieldCheck,
   Sparkles,
@@ -21,6 +23,12 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { updateOetPreferencesAction } from '@/lib/oet/actions';
 import {
+  buildColloquialIdiomDrillBatch,
+  OET_COLLOQUIAL_PATIENT_IDIOMS,
+  OET_COMMONWEALTH_REGION_LABELS,
+  OET_IDIOM_SYSTEM_LABELS,
+} from '@/lib/oet/colloquial-idioms';
+import {
   computeOetLessonCompletionPct,
   evaluateOetRegulatorPass,
   mapOetScoreToGrade,
@@ -30,8 +38,10 @@ import {
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type {
   OetActiveProfession,
+  OetCommonwealthRegion,
   OetDeliveryMode,
   OetHubCatalogData,
+  OetIdiomSystemCategory,
   OetLessonProgressRecord,
   OetModuleId,
   OetRegulatorId,
@@ -124,6 +134,79 @@ export function OetHubClient({
   const [dossierPairQuizAnswers, setDossierPairQuizAnswers] = useState<
     Record<string, string>
   >({});
+
+  // 80-Idiom Commonwealth Patient Ear & Lay Decoder Modal state
+  const [idiomGymOpen, setIdiomGymOpen] = useState(false);
+  const [idiomGymTab, setIdiomGymTab] = useState<'browse' | 'quiz'>('browse');
+  const [idiomSystemFilter, setIdiomSystemFilter] = useState<
+    OetIdiomSystemCategory | 'all'
+  >('all');
+  const [idiomRegionFilter, setIdiomRegionFilter] = useState<
+    OetCommonwealthRegion | 'all'
+  >('all');
+  const [idiomSearch, setIdiomSearch] = useState('');
+  const [idiomQuizMode, setIdiomQuizMode] = useState<
+    'ear_to_clinical' | 'clinical_to_lay'
+  >('ear_to_clinical');
+  const [idiomQuizRound, setIdiomQuizRound] = useState(1);
+  const [idiomQuizAnswers, setIdiomQuizAnswers] = useState<
+    Record<string, string>
+  >({});
+
+  function openIdiomGym(initialTab: 'browse' | 'quiz' = 'browse') {
+    setIdiomGymOpen(true);
+    setIdiomGymTab(initialTab);
+  }
+
+  function closeIdiomGym() {
+    stopSpeechPlayback();
+    setIdiomGymOpen(false);
+  }
+
+  const filteredColloquialIdioms = useMemo(() => {
+    const q = idiomSearch.trim().toLowerCase();
+    return OET_COLLOQUIAL_PATIENT_IDIOMS.filter((item) => {
+      if (idiomSystemFilter !== 'all' && item.systemCategory !== idiomSystemFilter) {
+        return false;
+      }
+      if (idiomRegionFilter !== 'all' && item.regionTag !== idiomRegionFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.patientColloquialPhrase.toLowerCase().includes(q) ||
+        item.clinicalDocumentationTerm.toLowerCase().includes(q) ||
+        item.examplePatientSentence.toLowerCase().includes(q) ||
+        item.listeningPartAGapTarget.toLowerCase().includes(q)
+      );
+    });
+  }, [idiomSystemFilter, idiomRegionFilter, idiomSearch]);
+
+  const idiomQuizCards = useMemo(
+    () =>
+      buildColloquialIdiomDrillBatch({
+        mode: idiomQuizMode,
+        category: idiomSystemFilter,
+        seed: `oet-hub-idiom-quiz-${idiomQuizMode}-${idiomSystemFilter}-${idiomQuizRound}`,
+        count: 10,
+      }),
+    [idiomQuizMode, idiomSystemFilter, idiomQuizRound]
+  );
+
+  const idiomQuizAnsweredCount = useMemo(
+    () =>
+      idiomQuizCards.filter((card) => Boolean(idiomQuizAnswers[card.id]))
+        .length,
+    [idiomQuizCards, idiomQuizAnswers]
+  );
+
+  const idiomQuizCorrectCount = useMemo(
+    () =>
+      idiomQuizCards.filter(
+        (card) => idiomQuizAnswers[card.id] === card.correctAnswer
+      ).length,
+    [idiomQuizCards, idiomQuizAnswers]
+  );
 
   function openSpecialtyDossier(dossier: OetSpecialtyDossierSlot) {
     setActiveDossier(dossier);
@@ -704,6 +787,52 @@ export function OetHubClient({
 
               {isOpen ? (
                 <div className="oet-module-body">
+                  {/* 80-Idiom Commonwealth Patient Ear & Lay Decoder Launcher inside O4 & O7 */}
+                  {mod.id === 'o4' || mod.id === 'o7' ? (
+                    <div className="oet-idiom-banner">
+                      <div className="oet-idiom-banner-copy">
+                        <div className="oet-module-eyebrow">
+                          <span className="oet-module-code-pill">
+                            80 COMMONWEALTH PATIENT IDIOMS
+                          </span>
+                          <span className="oet-scope-pill">
+                            UK · Australia/NZ · Ireland · North America
+                          </span>
+                        </div>
+                        <div className="oet-lesson-card-title">
+                          Commonwealth Patient Ear &amp; Lay Decoder Gym
+                        </div>
+                        <p className="oet-module-subtitle">
+                          Train both directions: decode colloquial patient
+                          phrases heard in Listening Part A (“waterworks
+                          stinging”, “funny turn”, “bunged up”) and rehearse
+                          warm empathetic mirror lines for Speaking OSCEs.
+                        </p>
+                      </div>
+                      <div className="oet-idiom-banner-actions">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => openIdiomGym('browse')}
+                        >
+                          <Headphones size={14} aria-hidden="true" />
+                          <span>
+                            Launch 80-Idiom Commonwealth Patient Ear &amp; Lay
+                            Decoder
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={() => openIdiomGym('quiz')}
+                        >
+                          <Sparkles size={14} aria-hidden="true" />
+                          <span>10-Card Ear &amp; Register Quiz</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+
                   {/* Skill Lessons (O1–O6) */}
                   {mod.lessons ? (
                     <>
@@ -1191,6 +1320,333 @@ export function OetHubClient({
             )}
           </div>
         ) : null}
+      </Modal>
+      {/* 80-Idiom Bidirectional Commonwealth Patient Ear & Lay Decoder Modal */}
+      <Modal
+        open={idiomGymOpen}
+        title="80-Idiom Commonwealth Patient Ear & Lay Decoder"
+        onClose={closeIdiomGym}
+        footer={
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={closeIdiomGym}
+          >
+            Close Decoder Gym
+          </button>
+        }
+      >
+        <div className="oet-idiom-modal-body">
+          <div
+            className="oet-dossier-modal-tabs"
+            role="tablist"
+            aria-label="Patient Ear Decoder mode"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idiomGymTab === 'browse'}
+              className={`oet-sim-tab-btn${idiomGymTab === 'browse' ? ' is-active' : ''}`}
+              onClick={() => setIdiomGymTab('browse')}
+            >
+              <Headphones size={14} aria-hidden="true" />
+              <span>Browse &amp; Listen (80 Idioms)</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idiomGymTab === 'quiz'}
+              className={`oet-sim-tab-btn${idiomGymTab === 'quiz' ? ' is-active' : ''}`}
+              onClick={() => setIdiomGymTab('quiz')}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>10-Card Ear &amp; Register Quiz</span>
+            </button>
+          </div>
+
+          {/* 8-Body-System Filter Pills */}
+          <div className="oet-idiom-filters-bar">
+            <button
+              type="button"
+              className={`oet-genome-pill${idiomSystemFilter === 'all' ? ' is-active' : ''}`}
+              onClick={() => {
+                setIdiomSystemFilter('all');
+                setIdiomQuizAnswers({});
+              }}
+            >
+              All 80 Systems
+            </button>
+            {(
+              Object.keys(OET_IDIOM_SYSTEM_LABELS) as OetIdiomSystemCategory[]
+            ).map((sysKey) => (
+              <button
+                key={sysKey}
+                type="button"
+                className={`oet-genome-pill${idiomSystemFilter === sysKey ? ' is-active' : ''}`}
+                onClick={() => {
+                  setIdiomSystemFilter(sysKey);
+                  setIdiomQuizAnswers({});
+                }}
+              >
+                {OET_IDIOM_SYSTEM_LABELS[sysKey]}
+              </button>
+            ))}
+          </div>
+
+          {idiomGymTab === 'browse' ? (
+            <>
+              <div className="oet-idiom-region-search-row">
+                <div
+                  className="oet-idiom-filters-bar"
+                  role="group"
+                  aria-label="Filter idioms by Commonwealth region"
+                >
+                  <button
+                    type="button"
+                    className={`oet-genome-pill${idiomRegionFilter === 'all' ? ' is-active' : ''}`}
+                    onClick={() => setIdiomRegionFilter('all')}
+                  >
+                    All Regions
+                  </button>
+                  {(
+                    Object.keys(
+                      OET_COMMONWEALTH_REGION_LABELS
+                    ) as OetCommonwealthRegion[]
+                  ).map((regKey) => (
+                    <button
+                      key={regKey}
+                      type="button"
+                      className={`oet-genome-pill${idiomRegionFilter === regKey ? ' is-active' : ''}`}
+                      onClick={() => setIdiomRegionFilter(regKey)}
+                    >
+                      {OET_COMMONWEALTH_REGION_LABELS[regKey]}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="oet-dossier-search-wrap">
+                  <Search size={15} aria-hidden="true" />
+                  <input
+                    type="search"
+                    className="oet-dossier-search-input"
+                    aria-label="Search 80 patient idioms or clinical meanings"
+                    placeholder="Search idioms (e.g., waterworks, funny turn, bunged up, vertigo)..."
+                    value={idiomSearch}
+                    onChange={(e) => setIdiomSearch(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="oet-module-eyebrow">
+                <span className="oet-cutoff-chip mono">
+                  Showing {filteredColloquialIdioms.length} of{' '}
+                  {OET_COLLOQUIAL_PATIENT_IDIOMS.length} Idioms
+                </span>
+              </div>
+
+              <div className="oet-idiom-cards-list">
+                {filteredColloquialIdioms.length === 0 ? (
+                  <p className="oet-module-subtitle">
+                    No idioms match this filter combination. Reset filters to
+                    view all 80 Commonwealth patient expressions.
+                  </p>
+                ) : (
+                  filteredColloquialIdioms.map((idiom) => (
+                    <div key={idiom.id} className="oet-idiom-card">
+                      <div className="oet-dossier-term-row">
+                        <div className="oet-module-eyebrow">
+                          <span className="oet-module-code-pill">
+                            “{idiom.patientColloquialPhrase}”
+                          </span>
+                          <span className="oet-scope-pill">
+                            {OET_IDIOM_SYSTEM_LABELS[idiom.systemCategory]}
+                          </span>
+                          <span className="oet-scope-pill">
+                            {OET_COMMONWEALTH_REGION_LABELS[idiom.regionTag]}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={() =>
+                            speakEnglishText(
+                              idiom.examplePatientSentence,
+                              0.95,
+                              idiom.speakerGender === 'female'
+                                ? 'diana'
+                                : 'daniel'
+                            )
+                          }
+                        >
+                          <Volume2 size={14} aria-hidden="true" />
+                          <span>Hear Patient</span>
+                        </button>
+                      </div>
+
+                      <blockquote className="oet-modal-frame-quote">
+                        “{idiom.examplePatientSentence}”
+                      </blockquote>
+
+                      <div className="oet-idiom-meta-grid">
+                        <div className="oet-idiom-meta-cell">
+                          <span className="oet-idiom-meta-label">
+                            Part A Gap Target
+                          </span>
+                          <strong className="mono">
+                            {idiom.listeningPartAGapTarget}
+                          </strong>
+                        </div>
+                        <div className="oet-idiom-meta-cell">
+                          <span className="oet-idiom-meta-label">
+                            Clinical Meaning
+                          </span>
+                          <strong>{idiom.clinicalDocumentationTerm}</strong>
+                        </div>
+                      </div>
+
+                      <div className="oet-lay-translation">
+                        Warm O6 Speaking Mirror:{' '}
+                        <span>“{idiom.clinicianEmpatheticMirrorLine}”</span>
+                      </div>
+
+                      <div className="oet-idiom-trap-note">
+                        <strong>Avoid Misread Trap:</strong>{' '}
+                        {idiom.distractorClinicalMisread}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="oet-dossier-quiz-stack">
+              <div className="oet-idiom-quiz-toolbar">
+                <div
+                  className="oet-dossier-modal-tabs"
+                  role="group"
+                  aria-label="Quiz direction"
+                >
+                  <button
+                    type="button"
+                    className={`oet-genome-pill${idiomQuizMode === 'ear_to_clinical' ? ' is-active' : ''}`}
+                    onClick={() => {
+                      setIdiomQuizMode('ear_to_clinical');
+                      setIdiomQuizAnswers({});
+                    }}
+                  >
+                    Ear → Clinical Meaning (Part A)
+                  </button>
+                  <button
+                    type="button"
+                    className={`oet-genome-pill${idiomQuizMode === 'clinical_to_lay' ? ' is-active' : ''}`}
+                    onClick={() => {
+                      setIdiomQuizMode('clinical_to_lay');
+                      setIdiomQuizAnswers({});
+                    }}
+                  >
+                    Pathology → Natural Patient Lay Line (O6)
+                  </button>
+                </div>
+
+                <div className="oet-cutoff-pills">
+                  <span className="oet-cutoff-chip mono">
+                    Score: {idiomQuizCorrectCount} / {idiomQuizAnsweredCount}{' '}
+                    answered ({idiomQuizCards.length} cards)
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-outline-teal btn-sm"
+                    onClick={() => {
+                      setIdiomQuizRound((r) => r + 1);
+                      setIdiomQuizAnswers({});
+                    }}
+                  >
+                    <RotateCcw size={13} aria-hidden="true" />
+                    <span>Fresh 10-Card Batch</span>
+                  </button>
+                </div>
+              </div>
+
+              {idiomQuizCards.map((card, cIdx) => {
+                const chosen = idiomQuizAnswers[card.id] ?? null;
+                return (
+                  <div key={card.id} className="oet-idiom-card">
+                    <div className="oet-dossier-term-row">
+                      <div className="oet-module-eyebrow">
+                        <span className="oet-scope-pill mono">
+                          CARD {cIdx + 1}/{idiomQuizCards.length}
+                        </span>
+                        <span className="oet-scope-pill">
+                          {OET_IDIOM_SYSTEM_LABELS[card.systemCategory]}
+                        </span>
+                        <span className="oet-scope-pill">
+                          {OET_COMMONWEALTH_REGION_LABELS[card.regionTag]}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-outline-teal btn-sm"
+                        onClick={() =>
+                          speakEnglishText(
+                            card.audioText,
+                            0.95,
+                            card.speakerGender === 'female'
+                              ? 'diana'
+                              : 'daniel'
+                          )
+                        }
+                      >
+                        <Volume2 size={14} aria-hidden="true" />
+                        <span>Play Patient Audio</span>
+                      </button>
+                    </div>
+
+                    <p className="oet-vault-question-text">
+                      {card.questionStem}
+                    </p>
+
+                    <div className="oet-vault-options-grid">
+                      {card.options.map((opt) => {
+                        const picked = chosen === opt;
+                        const isRight =
+                          chosen !== null && opt === card.correctAnswer;
+                        const isWrong = picked && opt !== card.correctAnswer;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            className={`oet-vault-option-btn${picked ? ' is-selected' : ''}${isRight ? ' is-correct' : ''}${isWrong ? ' is-wrong' : ''}`}
+                            onClick={() =>
+                              setIdiomQuizAnswers((prev) => ({
+                                ...prev,
+                                [card.id]: opt,
+                              }))
+                            }
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {chosen ? (
+                      <div
+                        className={`oet-item-review-note${chosen === card.correctAnswer ? ' is-pass' : ' is-miss'}`}
+                      >
+                        <strong>
+                          {chosen === card.correctAnswer
+                            ? 'Accurate Clinical Match ✓'
+                            : 'Review Recommended:'}
+                        </strong>{' '}
+                        {card.explanation}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </Modal>
     </div>
   );

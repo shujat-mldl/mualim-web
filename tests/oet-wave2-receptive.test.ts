@@ -193,7 +193,7 @@ describe('Wave OET-2 — Receptive Evaluators, Studios & 20 Authored O2–O4 Cli
     const evalBC = evaluateOetReadingPartsBC(partBCStudio, bcAnswers);
     assert.equal(evalBC.passed, true);
     assert.equal(evalBC.partBTotal, 2);
-    assert.equal(evalBC.partCTotal, 4);
+    assert.equal(evalBC.partCTotal, 8);
   });
 
   it('Test 3 — OET Listening Commonwealth Medical Equivalence, 6-Bucket Spelling, Pre-Correction Latch & Distinct Voices', () => {

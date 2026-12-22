@@ -351,7 +351,9 @@ export type OetReadingPartBCFocusTag =
   | 'authorial_stance'
   | 'pronoun_reference'
   | 'lexical_nuance'
-  | 'evidence_synthesis';
+  | 'evidence_synthesis'
+  | 'figurative_metaphor'
+  | 'clinician_knowledge_override';
 
 export interface OetReadingPartBCQuestion {
   id: string;
@@ -367,6 +369,10 @@ export interface OetReadingPartBCQuestion {
   distractorTrapNote: string;
   errorGenomeId: OetErrorGenomeId;
   explanation: string;
+  /** 1-indexed paragraph anchor ([¶1]..[¶7]) for Part C reference/metaphor items. */
+  targetParagraphNumber?: number;
+  /** Option representing a real-world medical truth NOT supported by the printed extract. */
+  clinicianKnowledgeOverrideOption?: string;
 }
 
 export type OetClinicalSpellingBucket =
@@ -405,6 +411,10 @@ export type OetListeningQuestion =
       maxWords: number;
       acceptedAnswers: string[];
       distractorPreCorrectionTrap?: string;
+      /** Colloquial everyday patient wording heard aloud in the recording. */
+      colloquialCueHeard?: string;
+      /** Ruled-out or negated condition/trigger mentioned only to be dismissed by the speaker. */
+      negativePolarityTrap?: string;
       spellingBucket?: OetClinicalSpellingBucket;
       errorGenomeId: OetErrorGenomeId;
       explanation: string;
@@ -921,6 +931,58 @@ export interface OetSimulationBundle {
   paperSet?: OetArenaSimulationPaperSet;
   recentAttempts: OetMockAttemptSummary[];
   spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
+}
+
+/* ============================================================================
+ * Wave OET-D1 — 80-Idiom Bidirectional Commonwealth Patient Ear & Lay Decoder
+ * ========================================================================== */
+
+export type OetCommonwealthRegion =
+  | 'uk_british'
+  | 'australian_nz'
+  | 'irish'
+  | 'north_american_intl';
+
+export type OetIdiomSystemCategory =
+  | 'cardiorespiratory'
+  | 'gastrointestinal'
+  | 'neurological_sensory'
+  | 'urogenital_renal'
+  | 'musculoskeletal_pain'
+  | 'dermatological_allergy'
+  | 'endocrine_systemic'
+  | 'mental_sleep_fatigue';
+
+export interface OetColloquialPatientIdiom {
+  id: string;
+  patientColloquialPhrase: string;
+  examplePatientSentence: string;
+  regionTag: OetCommonwealthRegion;
+  systemCategory: OetIdiomSystemCategory;
+  /** Clinical concept clinicians recognize and chart in medical notes. */
+  clinicalDocumentationTerm: string;
+  /** Verbatim everyday patient wording expected in OET Listening Part A gaps. */
+  listeningPartAGapTarget: string;
+  /** Natural empathetic lay mirror phrasing for OET Speaking consultations. */
+  clinicianEmpatheticMirrorLine: string;
+  speakerGender: 'female' | 'male';
+  /** Classic misinterpretation trap clinicians must avoid. */
+  distractorClinicalMisread: string;
+}
+
+export interface OetColloquialIdiomDrillCard {
+  id: string;
+  idiomId: string;
+  mode: 'ear_to_clinical' | 'clinical_to_lay';
+  systemCategory: OetIdiomSystemCategory;
+  regionTag: OetCommonwealthRegion;
+  speakerGender: 'female' | 'male';
+  audioText: string;
+  questionStem: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+  distractorWarning: string;
 }
 
 export interface OetModuleCatalog {

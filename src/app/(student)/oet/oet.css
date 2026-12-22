@@ -2826,3 +2826,175 @@
     box-shadow: none !important;
   }
 }
+
+/* ============================================================================
+ * Wave OET-D1 — Receptive Rigor Gutter Badges, Override Callouts & 80-Idiom Gym
+ * Strictly route-scoped to /oet, >= 12px floor, Forest-Emerald & Warm-Gold.
+ * ========================================================================== */
+
+.oet-para-gutter-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.oet-para-gutter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: #ECFDF5;
+  border: 1px solid #6EE7B7;
+  color: #065F46;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 2px;
+  user-select: none;
+}
+
+.oet-override-alert-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1.5px solid #D97706;
+  color: #78350F;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.oet-pace-gauge-chip {
+  font-weight: 800;
+}
+
+.oet-colloquial-cue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F0FDFA;
+  border: 1px solid #5EEAD4;
+  color: #115E59;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.oet-idiom-banner {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFBEB 100%);
+  border: 1.5px solid #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.oet-idiom-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 320px;
+}
+
+.oet-idiom-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oet-idiom-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-idiom-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.oet-idiom-region-search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-idiom-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.oet-idiom-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-idiom-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oet-idiom-meta-cell {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: #0F172A;
+}
+
+.oet-idiom-meta-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.oet-idiom-trap-note {
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #78350F;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.oet-idiom-quiz-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .oet-para-gutter-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .oet-idiom-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

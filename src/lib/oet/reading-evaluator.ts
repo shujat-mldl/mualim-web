@@ -63,6 +63,12 @@ export interface OetReadingPartAEvaluationResult {
   triggeredErrorGenomeIds: OetErrorGenomeId[];
 }
 
+export interface OetPartAPacingMetrics {
+  secondsPerItem: number;
+  meetsAhpra45SecPace: boolean;
+  paceVerdictLabel: string;
+}
+
 export interface OetReadingPartBCItemEvaluation {
   questionId: string;
   questionNumber: number;
@@ -76,6 +82,8 @@ export interface OetReadingPartBCItemEvaluation {
   distractorTrapNote: string;
   errorGenomeId: OetErrorGenomeId;
   explanation: string;
+  targetParagraphNumber?: number;
+  clinicianKnowledgeOverrideTriggered: boolean;
 }
 
 export interface OetReadingPartsBCEvaluationResult {
@@ -88,6 +96,7 @@ export interface OetReadingPartsBCEvaluationResult {
   partBTotal: number;
   partCCorrect: number;
   partCTotal: number;
+  clinicianKnowledgeOverrideCount: number;
   estimatedScaledScore: number;
   estimatedGrade: OetGradeLetter;
   ahpra360Ready: boolean;
@@ -446,6 +455,41 @@ export function evaluateOetReadingPartA(
   };
 }
 
+/**
+ * Computes Reading Part A seconds-per-item pacing against the official
+ * 15-minute / 20-question (45 seconds/item) AHPRA 360+ benchmark.
+ */
+export function computePartAPacingMetrics(
+  elapsedSeconds: number,
+  totalQuestions: number
+): OetPartAPacingMetrics {
+  const safeTotal =
+    Number.isFinite(totalQuestions) && totalQuestions > 0 ? totalQuestions : 20;
+  const safeElapsed =
+    Number.isFinite(elapsedSeconds) && elapsedSeconds >= 0 ? elapsedSeconds : 0;
+  const secondsPerItem = Math.round((safeElapsed / safeTotal) * 10) / 10;
+  const meetsAhpra45SecPace = secondsPerItem <= 45;
+
+  let paceVerdictLabel: string;
+  if (secondsPerItem <= 38) {
+    paceVerdictLabel = 'Fast AHPRA 360+ Clinical Lookup Pace (<= 45s/item)';
+  } else if (secondsPerItem <= 45) {
+    paceVerdictLabel = 'On-Target AHPRA 360+ Pace (<= 45s/item)';
+  } else if (secondsPerItem <= 55) {
+    paceVerdictLabel =
+      'Slightly Over 45s/item Pace — Enforce 60s Skip-and-Return';
+  } else {
+    paceVerdictLabel =
+      'Over 45s/item Pace — High Risk of Late-Packet Unanswered Blanks';
+  }
+
+  return {
+    secondsPerItem,
+    meetsAhpra45SecPace,
+    paceVerdictLabel,
+  };
+}
+
 export function validateOetReadingPartBCOptionCounts(
   questions: readonly OetReadingPartBCQuestion[]
 ): { valid: boolean; invalidQuestionIds: string[] } {
@@ -480,6 +524,7 @@ export function evaluateOetReadingPartsBC(
   let partBTotal = 0;
   let partCCorrect = 0;
   let partCTotal = 0;
+  let clinicianKnowledgeOverrideCount = 0;
   const itemResults: Record<string, OetReadingPartBCItemEvaluation> = {};
   const genomeSet = new Set<OetErrorGenomeId>();
 
@@ -490,6 +535,11 @@ export function evaluateOetReadingPartsBC(
     const submitted = (answersByQuestionId[q.id] ?? '').trim();
     const isAnswered = submitted.length > 0;
     const isCorrect = isAnswered && submitted === q.correctAnswer;
+    const clinicianKnowledgeOverrideTriggered =
+      isAnswered &&
+      !isCorrect &&
+      Boolean(q.clinicianKnowledgeOverrideOption) &&
+      submitted === q.clinicianKnowledgeOverrideOption;
 
     if (isCorrect) {
       score += 1;
@@ -497,6 +547,10 @@ export function evaluateOetReadingPartsBC(
       else partCCorrect += 1;
     } else {
       genomeSet.add(q.errorGenomeId);
+      if (clinicianKnowledgeOverrideTriggered) {
+        clinicianKnowledgeOverrideCount += 1;
+        genomeSet.add('eg_oet_12_stance_reference_trap');
+      }
     }
 
     itemResults[q.id] = {
@@ -512,6 +566,8 @@ export function evaluateOetReadingPartsBC(
       distractorTrapNote: q.distractorTrapNote,
       errorGenomeId: q.errorGenomeId,
       explanation: q.explanation,
+      targetParagraphNumber: q.targetParagraphNumber,
+      clinicianKnowledgeOverrideTriggered,
     };
   }
 
@@ -531,6 +587,7 @@ export function evaluateOetReadingPartsBC(
     partBTotal,
     partCCorrect,
     partCTotal,
+    clinicianKnowledgeOverrideCount,
     estimatedScaledScore,
     estimatedGrade,
     ahpra360Ready: estimatedScaledScore >= 360,

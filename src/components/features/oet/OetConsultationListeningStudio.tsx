@@ -95,6 +95,24 @@ export function OetConsultationListeningStudio({
     turnIndex: number;
     totalTurns: number;
   } | null>(null);
+  const [endCheckSecondsLeft, setEndCheckSecondsLeft] = useState<number | null>(
+    null
+  );
+
+  const supportsEndCheckPhase =
+    studio.extracts.length >= 2 || studio.questions.length >= 12;
+
+  useEffect(() => {
+    if (endCheckSecondsLeft === null || endCheckSecondsLeft <= 0 || evaluation) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setEndCheckSecondsLeft((prev) =>
+        prev === null ? null : prev > 0 ? prev - 1 : 0
+      );
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [endCheckSecondsLeft, evaluation]);
 
   useEffect(() => {
     return () => {
@@ -235,6 +253,7 @@ export function OetConsultationListeningStudio({
     stopSpeechPlayback();
     setActivePlayingExtractId(null);
     setActiveTurnProgress(null);
+    setEndCheckSecondsLeft(null);
 
     startTransition(async () => {
       const res = await submitOetReceptiveMasteryAction({
@@ -272,6 +291,7 @@ export function OetConsultationListeningStudio({
     setEvaluation(null);
     setActivePlayingExtractId(null);
     setActiveTurnProgress(null);
+    setEndCheckSecondsLeft(null);
     const resetStates: Record<string, ExtractAudioState> = {};
     const resetPrep: Record<string, number> = {};
     for (const ex of studio.extracts) {
@@ -300,6 +320,29 @@ export function OetConsultationListeningStudio({
           <span className="oet-cutoff-chip mono">
             Answered {answeredCount} / {totalQuestions}
           </span>
+          {supportsEndCheckPhase && !evaluation ? (
+            endCheckSecondsLeft === null ? (
+              <button
+                type="button"
+                className="btn btn-outline-teal btn-sm"
+                onClick={() => setEndCheckSecondsLeft(120)}
+              >
+                <Clock size={13} aria-hidden="true" />
+                <span>Start 2:00 End-of-Paper Check</span>
+              </button>
+            ) : (
+              <span
+                className={`oet-timer-pill mono${endCheckSecondsLeft <= 20 ? ' is-urgent' : ''}`}
+              >
+                <Clock size={14} aria-hidden="true" />
+                <span>
+                  {endCheckSecondsLeft === 0
+                    ? '2:00 Check Complete — Submit Now'
+                    : `Answer Check: ${Math.floor(endCheckSecondsLeft / 60)}:${String(endCheckSecondsLeft % 60).padStart(2, '0')}`}
+                </span>
+              </span>
+            )
+          ) : null}
         </div>
       </div>
 
@@ -334,6 +377,12 @@ export function OetConsultationListeningStudio({
               <span className="oet-cutoff-chip is-alert">
                 {evaluation.latchedDistractorCount} Pre-Correction Latch
                 (EG-OET-11)
+              </span>
+            ) : null}
+            {evaluation.negativePolarityTrapCount > 0 ? (
+              <span className="oet-cutoff-chip is-alert">
+                {evaluation.negativePolarityTrapCount} Negative-Polarity
+                Reversal Trap
               </span>
             ) : null}
             {evaluation.spellingSlipCount > 0 ? (
@@ -558,6 +607,17 @@ export function OetConsultationListeningStudio({
                                     Pre-Correction Distractor Latch (EG-OET-11)
                                   </span>
                                 ) : null}
+                                {graded.latchedNegativePolarityTrap ? (
+                                  <span className="oet-cutoff-chip is-alert">
+                                    Negative-Polarity Reversal Trap
+                                  </span>
+                                ) : null}
+                                {graded.colloquialCueHeard ? (
+                                  <span className="oet-colloquial-cue-chip">
+                                    Colloquial Idiom Heard: “
+                                    {graded.colloquialCueHeard}”
+                                  </span>
+                                ) : null}
                                 {graded.spellingSlipBucket ? (
                                   <span className="oet-spelling-bucket-chip">
                                     Spelling Slip:{' '}
@@ -574,6 +634,22 @@ export function OetConsultationListeningStudio({
                                   </span>
                                 ) : null}
                               </div>
+                              {graded.latchedNegativePolarityTrap &&
+                              graded.negativePolarityTrap ? (
+                                <div
+                                  className="oet-override-alert-box"
+                                  role="note"
+                                >
+                                  <strong>
+                                    Negative-Polarity Reversal Trap:
+                                  </strong>{' '}
+                                  The speaker explicitly negated or ruled out “
+                                  {graded.negativePolarityTrap}” during the
+                                  consultation. Always track negation cues
+                                  (“never”, “denies”, “stopped”, “ruled out”)
+                                  before writing a gap answer.
+                                </div>
+                              ) : null}
                               <p className="oet-module-subtitle">
                                 {graded.explanation}
                               </p>
