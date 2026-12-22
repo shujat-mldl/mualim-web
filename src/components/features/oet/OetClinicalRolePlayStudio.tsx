@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import {
+  Activity,
   AlertTriangle,
   ArrowLeftRight,
   Award,
@@ -12,14 +13,17 @@ import {
   EyeOff,
   Keyboard,
   Loader2,
+  Lock,
   Mic,
   Pause,
   Play,
   RotateCcw,
+  Send,
   ShieldCheck,
   Sparkles,
   Square,
   Stethoscope,
+  Unlock,
   Users,
   Volume2,
 } from 'lucide-react';
@@ -34,7 +38,16 @@ import { subscribeLabSignOut } from '@/lib/events/student-events';
 import { submitOetSpeakingMasteryAction } from '@/lib/oet/actions';
 import { OET_REGULATOR_PROFILES } from '@/lib/oet/score-math';
 import { scanOetSpeakingConsultation } from '@/lib/oet/speaking-evaluator';
-import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  advanceVirtualPatientState,
+  buildDeterministicVirtualPatientReply,
+  createInitialVirtualPatientState,
+} from '@/lib/oet/virtual-patient-engine';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+} from '@/lib/speech/tts';
 import {
   resolveApiClientError,
   resolveNetworkCatchError,
@@ -43,6 +56,7 @@ import {
 import type {
   OetActiveProfession,
   OetPatientRelationshipType,
+  OetProfessionRolePlayCard,
   OetRegulatorId,
   OetRolePlayExchangeSlot,
   OetSpeakingClinicalCriterionId,
@@ -50,6 +64,9 @@ import type {
   OetSpeakingLinguisticCriterionId,
   OetSpeakingRolePlayStudioStage,
   OetSpeakingTurnSubmission,
+  OetVirtualPatientEmotionTag,
+  OetVirtualPatientSessionState,
+  OetVirtualPatientTurnDelta,
 } from '@/types/oet';
 
 interface OetClinicalRolePlayStudioProps {
@@ -65,8 +82,47 @@ interface OetClinicalRolePlayStudioProps {
 }
 
 type RolePlayPhase = 'prep_card' | 'active_consultation';
-type ConsultationMode = 'solo' | 'coop';
+type ConsultationMode = 'adaptive_vsp' | 'solo' | 'coop';
 type MobileRolePlayTab = 'card' | 'consultation';
+
+interface AdaptiveVspMessage {
+  id: string;
+  speaker: 'patient' | 'clinician';
+  text: string;
+  nonverbalCue?: string;
+  interrupted?: boolean;
+  delta?: OetVirtualPatientTurnDelta;
+}
+
+const VSP_EMOTION_LABELS: Record<OetVirtualPatientEmotionTag, string> = {
+  guarded: 'Guarded',
+  anxious: 'Anxious',
+  warming_up: 'Warming Up',
+  collaborative_trust: 'Collaborative Trust',
+  frustrated_escalating: 'Frustrated / Escalating',
+  clammed_up: 'Clammed Up',
+};
+
+function countMessageWords(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).filter((t) => /[a-zA-Z0-9]/.test(t)).length;
+}
+
+function buildInitialVspMessages(
+  card: OetProfessionRolePlayCard
+): AdaptiveVspMessage[] {
+  return [
+    {
+      id: `vsp-open-${card.profession}`,
+      speaker: 'patient',
+      nonverbalCue: '[Sits forward cautiously, looking slightly uncertain]',
+      text:
+        card.exchanges[0]?.patientCueText ??
+        'Hello, thank you for seeing me today — I am a little unsure what to expect.',
+    },
+  ];
+}
 
 const EMPTY_MIC_BARS: readonly number[] = Array.from({ length: 16 }, () => 0);
 
@@ -177,11 +233,40 @@ export function OetClinicalRolePlayStudio({
 
   const [activeProfession, setActiveProfession] =
     useState<OetActiveProfession>(initialProfession);
-  const [consultMode, setConsultMode] = useState<ConsultationMode>('solo');
+  const [consultMode, setConsultMode] =
+    useState<ConsultationMode>('adaptive_vsp');
   const [phase, setPhase] = useState<RolePlayPhase>(
     Object.keys(savedTurnsMap).length > 0 ? 'active_consultation' : 'prep_card'
   );
   const [mobileTab, setMobileTab] = useState<MobileRolePlayTab>('card');
+
+  // Adaptive Trust-Gated Virtual Standardized Patient (5-7 unscripted turns) state
+  const [vspStateByTrack, setVspStateByTrack] = useState<
+    Record<OetActiveProfession, OetVirtualPatientSessionState>
+  >({
+    medicine: createInitialVirtualPatientState(studio.tracks.medicine),
+    nursing: createInitialVirtualPatientState(studio.tracks.nursing),
+  });
+  const [vspMessagesByTrack, setVspMessagesByTrack] = useState<
+    Record<OetActiveProfession, AdaptiveVspMessage[]>
+  >({
+    medicine: buildInitialVspMessages(studio.tracks.medicine),
+    nursing: buildInitialVspMessages(studio.tracks.nursing),
+  });
+  const [vspTurnsByTrack, setVspTurnsByTrack] = useState<
+    Record<OetActiveProfession, OetSpeakingTurnSubmission[]>
+  >({
+    medicine: [],
+    nursing: [],
+  });
+  const [vspDraftText, setVspDraftText] = useState('');
+  const [vspSendingTurn, setVspSendingTurn] = useState(false);
+  const [vspRecording, setVspRecording] = useState(false);
+  const [vspTranscribing, setVspTranscribing] = useState(false);
+  const [vspInterruptedFlag, setVspInterruptedFlag] = useState(false);
+  const [vspLastInterruptionNotice, setVspLastInterruptionNotice] = useState<
+    string | null
+  >(null);
 
   // Dual-phase 3m Prep -> 5m Active Consultation clock
   const [clockRunning, setClockRunning] = useState(false);
@@ -250,6 +335,9 @@ export function OetClinicalRolePlayStudio({
   const activeScratchpad = scratchpadByTrack[activeProfession];
   const activePeerChecklist = peerChecklistByTrack[activeProfession];
   const activeEvaluation = evaluationByTrack[activeProfession];
+  const activeVspState = vspStateByTrack[activeProfession];
+  const activeVspMessages = vspMessagesByTrack[activeProfession];
+  const activeVspTurns = vspTurnsByTrack[activeProfession];
   const regulatorProfile = OET_REGULATOR_PROFILES[targetRegulator];
 
   const patientVoice = card.patientGender === 'female' ? 'diana' : 'daniel';
@@ -275,12 +363,12 @@ export function OetClinicalRolePlayStudio({
   }, [clockRunning, phase]);
 
   useEffect(() => {
-    if (!recordingExchangeId) return;
+    if (!recordingExchangeId && !vspRecording) return;
     const id = window.setInterval(() => {
       setRecordingElapsedSec((prev) => prev + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [recordingExchangeId]);
+  }, [recordingExchangeId, vspRecording]);
 
   useEffect(() => {
     return subscribeLabSignOut(() => {
@@ -321,8 +409,339 @@ export function OetClinicalRolePlayStudio({
   }, [card.exchanges, activeTurnsMap]);
 
   const liveTelemetry = useMemo(() => {
+    if (consultMode === 'adaptive_vsp') {
+      const scan = scanOetSpeakingConsultation(card, activeVspTurns);
+      return {
+        ...scan,
+        unlockedIceSecretsCount: activeVspState.unlockedSecretIds.length,
+        totalIceSecretsCount: card.gatedIceSecrets?.length ?? 0,
+      };
+    }
     return scanOetSpeakingConsultation(card, structuredTurns);
-  }, [card, structuredTurns]);
+  }, [consultMode, card, activeVspTurns, activeVspState.unlockedSecretIds.length, structuredTurns]);
+
+  function handleResetAdaptiveVsp() {
+    stopSpeechPlayback();
+    setVspStateByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: createInitialVirtualPatientState(card),
+    }));
+    setVspMessagesByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: buildInitialVspMessages(card),
+    }));
+    setVspTurnsByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: [],
+    }));
+    setEvaluationByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: null,
+    }));
+    setVspDraftText('');
+    setVspInterruptedFlag(false);
+    setVspLastInterruptionNotice(null);
+    showToast('Reset Adaptive Virtual Patient encounter to Turn 1.', 'success');
+  }
+
+  async function dispatchAdaptiveVspTurn(params: {
+    transcript: string;
+    durationSec: number;
+    inputMode: 'voice' | 'typed_quiet_lab';
+    phonationRatio?: number;
+    longPauseCount?: number;
+    interruptedPatientAudio: boolean;
+  }) {
+    const {
+      transcript,
+      durationSec,
+      inputMode,
+      phonationRatio,
+      longPauseCount,
+      interruptedPatientAudio,
+    } = params;
+    const cleanText = transcript.trim();
+    if (!cleanText || vspSendingTurn) return;
+
+    if (phase === 'prep_card') {
+      setPhase('active_consultation');
+    }
+    if (!clockRunning) {
+      setClockRunning(true);
+    }
+
+    const lastPatientMsg = [...activeVspMessages]
+      .reverse()
+      .find((m) => m.speaker === 'patient');
+    const patientWordsInExchange = lastPatientMsg
+      ? countMessageWords(lastPatientMsg.text)
+      : 24;
+
+    const nextTurnNumber = activeVspTurns.length + 1;
+    const exchangeId = `vsp-turn-${nextTurnNumber}`;
+
+    setVspSendingTurn(true);
+    setVspDraftText('');
+    setVspInterruptedFlag(false);
+
+    if (interruptedPatientAudio) {
+      setVspLastInterruptionNotice(
+        'Interrupted patient mid-sentence (-0.22 Trust · +0.24 Frustration): allow patient audio to complete before speaking.'
+      );
+    } else {
+      setVspLastInterruptionNotice(null);
+    }
+
+    const historyPayload = activeVspMessages.map((m) => ({
+      speaker: m.speaker,
+      text: m.text,
+    }));
+
+    let resolvedNextState: OetVirtualPatientSessionState;
+    let resolvedDelta: OetVirtualPatientTurnDelta;
+    let resolvedReply: string;
+    let resolvedNonverbal: string;
+
+    try {
+      const response = await fetch('/api/oet/roleplay-turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lessonOrSlotId: lessonId,
+          professionTrack: activeProfession,
+          currentState: activeVspState,
+          conversationHistory: historyPayload,
+          clinicianTranscript: cleanText,
+          durationSec,
+          interruptedPatientAudio,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = (await response.json()) as {
+        patientReply: string;
+        nonverbalCue: string;
+        nextState: OetVirtualPatientSessionState;
+        delta: OetVirtualPatientTurnDelta;
+      };
+
+      resolvedNextState = data.nextState;
+      resolvedDelta = data.delta;
+      resolvedReply = data.patientReply;
+      resolvedNonverbal = data.nonverbalCue;
+    } catch {
+      const localStep = advanceVirtualPatientState({
+        card,
+        state: activeVspState,
+        clinicianTranscript: cleanText,
+        durationSec,
+        interruptedPatientAudio,
+      });
+      const localReply = buildDeterministicVirtualPatientReply({
+        card,
+        state: localStep.nextState,
+        newlyUnlockedSecrets: localStep.newlyUnlockedSecrets,
+        interceptedLockedSecret: localStep.interceptedLockedSecret,
+      });
+      resolvedNextState = localStep.nextState;
+      resolvedDelta = localStep.delta;
+      resolvedReply = localReply.patientReply;
+      resolvedNonverbal = localReply.nonverbalCue;
+    }
+
+    const newClinicianSub: OetSpeakingTurnSubmission = {
+      exchangeId,
+      transcript: cleanText,
+      durationSec,
+      inputMode,
+      phonationRatio,
+      longPauseCount,
+      interruptedPatientAudio,
+      patientWordsInExchange,
+    };
+
+    setVspStateByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: resolvedNextState,
+    }));
+    setVspTurnsByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: [...prev[activeProfession], newClinicianSub],
+    }));
+    setVspMessagesByTrack((prev) => ({
+      ...prev,
+      [activeProfession]: [
+        ...prev[activeProfession],
+        {
+          id: `clin-${nextTurnNumber}-${Date.now()}`,
+          speaker: 'clinician',
+          text: cleanText,
+          interrupted: interruptedPatientAudio,
+          delta: resolvedDelta,
+        },
+        {
+          id: `pat-${nextTurnNumber}-${Date.now()}`,
+          speaker: 'patient',
+          nonverbalCue: resolvedNonverbal,
+          text: resolvedReply,
+        },
+      ],
+    }));
+
+    setVspSendingTurn(false);
+
+    if (resolvedDelta.newlyUnlockedSecretIds.length > 0) {
+      showToast(
+        `Hidden ICE Cue Unlocked! Rapport climbed to ${Math.round(resolvedNextState.trust * 100)}%.`,
+        'success'
+      );
+    } else if (resolvedNextState.encounterTerminatedEarly) {
+      showToast(
+        'Patient ended the encounter early after repeated rapport breakdowns — review the Causal Debrief below.',
+        'warn'
+      );
+    }
+
+    speakEnglishText(resolvedReply, 1.0, patientVoice);
+  }
+
+  async function handleToggleVspVoiceRecording() {
+    setMicError(null);
+    if (vspRecording) {
+      const recorder = getRecorder();
+      setVspRecording(false);
+      setMicBars(EMPTY_MIC_BARS);
+      try {
+        const recorded = await recorder.stop();
+        if (
+          recorded.vadTelemetry &&
+          recorded.vadTelemetry.sampledFrames >= 12 &&
+          recorded.vadTelemetry.phonationRatio < 0.02
+        ) {
+          showToast(
+            'No speech detected — check your microphone and speak clearly in English.',
+            'warn'
+          );
+          setRecordingElapsedSec(0);
+          return;
+        }
+        setVspTranscribing(true);
+        const extension = recorded.mimeType.includes('mp4')
+          ? 'm4a'
+          : recorded.mimeType.includes('ogg')
+            ? 'ogg'
+            : 'webm';
+        const file = new File(
+          [recorded.blob],
+          `vsp-turn-${activeVspTurns.length + 1}.${extension}`,
+          { type: recorded.mimeType || 'audio/webm' }
+        );
+        const formData = new FormData();
+        formData.append('audio', file);
+        formData.append(
+          'clientDurationSec',
+          String(Math.max(1, recorded.durationSec))
+        );
+        if (recorded.vadTelemetry) {
+          formData.append(
+            'vadPhonationRatio',
+            String(recorded.vadTelemetry.phonationRatio)
+          );
+          formData.append(
+            'vadSampledFrames',
+            String(recorded.vadTelemetry.sampledFrames)
+          );
+        }
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          TRANSCRIBE_UPLOAD_TIMEOUT_MS
+        );
+        try {
+          const response = await fetch('/api/speaking/transcribe', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal,
+          });
+          const payload = (await response.json()) as {
+            error?: string;
+            transcript?: string;
+            verifiedDurationSec?: number;
+          };
+          if (!response.ok || !payload.transcript?.trim()) {
+            showToast(
+              payload.error ??
+                'Could not transcribe clinic audio — try speaking again or use Quiet-Lab typed mode.',
+              'warn'
+            );
+            return;
+          }
+          await dispatchAdaptiveVspTurn({
+            transcript: payload.transcript.trim(),
+            durationSec: payload.verifiedDurationSec ?? recorded.durationSec,
+            inputMode: 'voice',
+            phonationRatio: recorded.vadTelemetry?.phonationRatio,
+            longPauseCount: recorded.vadTelemetry?.longPauseCount,
+            interruptedPatientAudio: vspInterruptedFlag,
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+          setVspTranscribing(false);
+          setRecordingElapsedSec(0);
+        }
+      } catch (error) {
+        const friendly = mapAudioError(error);
+        setMicError(friendly);
+        showToast(friendly, 'warn');
+        setVspTranscribing(false);
+        setRecordingElapsedSec(0);
+      }
+      return;
+    }
+
+    const wasPatientSpeaking = getTtsPlaybackSnapshot().phase === 'playing';
+    setVspInterruptedFlag(wasPatientSpeaking);
+    if (wasPatientSpeaking) {
+      showToast(
+        'Interrupted patient audio (-0.22 Trust) — let the patient finish speaking next turn.',
+        'warn'
+      );
+    }
+    stopSpeechPlayback();
+    setRecordingElapsedSec(0);
+    setMicBars(EMPTY_MIC_BARS);
+    setClockRunning(true);
+
+    try {
+      await getRecorder().start({
+        onLevels: (frame) => setMicBars(frame.bars),
+      });
+      setVspRecording(true);
+    } catch (error) {
+      const friendly = mapAudioError(error);
+      setMicError(friendly);
+      showToast(friendly, 'warn');
+    }
+  }
+
+  function handleSendTypedVspTurn() {
+    const clean = vspDraftText.trim();
+    if (!clean) return;
+    const wasPatientSpeaking = getTtsPlaybackSnapshot().phase === 'playing';
+    if (wasPatientSpeaking) {
+      stopSpeechPlayback();
+    }
+    void dispatchAdaptiveVspTurn({
+      transcript: clean,
+      durationSec: Math.max(8, Math.round(countMessageWords(clean) / 2.2)),
+      inputMode: 'typed_quiet_lab',
+      interruptedPatientAudio: wasPatientSpeaking,
+    });
+  }
 
   function handleSwitchProfession(nextProf: OetActiveProfession) {
     if (nextProf === activeProfession) return;
@@ -573,12 +992,25 @@ export function OetClinicalRolePlayStudio({
   }
 
   function handleEvaluateConsultation() {
-    const answered = structuredTurns.filter(
+    const activeTurnPayload =
+      consultMode === 'adaptive_vsp' ? activeVspTurns : structuredTurns;
+    const answered = activeTurnPayload.filter(
       (t) => t.transcript.trim().length > 0
     );
     if (answered.length === 0) {
       showToast(
         'Record or type at least one clinician consultation response before submitting.',
+        'warn'
+      );
+      return;
+    }
+    if (
+      consultMode === 'adaptive_vsp' &&
+      answered.length < 3 &&
+      !activeVspState.encounterTerminatedEarly
+    ) {
+      showToast(
+        'Complete at least 3 adaptive consultation turns before grading your full 5-minute encounter.',
         'warn'
       );
       return;
@@ -596,12 +1028,17 @@ export function OetClinicalRolePlayStudio({
       .filter(([, checked]) => checked)
       .map(([id]) => id);
 
+    const localBiometrics =
+      consultMode === 'adaptive_vsp'
+        ? scanOetSpeakingConsultation(card, activeVspTurns)
+        : null;
+
     startEvaluating(async () => {
       const res = await submitOetSpeakingMasteryAction({
         lessonId,
         professionTrack: activeProfession,
         prepCheckedIds,
-        turns: structuredTurns,
+        turns: activeTurnPayload.slice(0, 8),
         coopModeUsed: consultMode === 'coop',
         peerChecklistIds,
         elapsedSec,
@@ -615,18 +1052,33 @@ export function OetClinicalRolePlayStudio({
         return;
       }
 
+      const mergedEval: OetSpeakingEvaluationResult = localBiometrics
+        ? {
+            ...res.evaluation,
+            telemetry: {
+              ...res.evaluation.telemetry,
+              interruptedTurnCount: localBiometrics.interruptedTurnCount,
+              overlongUnchunkedTurnCount:
+                localBiometrics.overlongUnchunkedTurnCount,
+              clinicianTalkSharePct: localBiometrics.clinicianTalkSharePct,
+              unlockedIceSecretsCount: activeVspState.unlockedSecretIds.length,
+              totalIceSecretsCount: card.gatedIceSecrets?.length ?? 0,
+            },
+          }
+        : res.evaluation;
+
       setEvaluationByTrack((prev) => ({
         ...prev,
-        [activeProfession]: res.evaluation,
+        [activeProfession]: mergedEval,
       }));
       setClockRunning(false);
-      onEvaluationSaved(res.completedStages, res.evaluation.passed);
+      onEvaluationSaved(res.completedStages, mergedEval.passed);
 
       showToast(
-        res.evaluation.passed
-          ? `OET Speaking Passed! ${res.evaluation.scaledScore} (Grade ${res.evaluation.grade})${res.evaluation.ahpra360Ready ? ' · AHPRA 360+ Ready!' : ''}`
-          : `Evaluated at ${res.evaluation.scaledScore} (Grade ${res.evaluation.grade}) — inspect Calgary-Cambridge A1–E5 feedback below.`,
-        res.evaluation.passed ? 'success' : 'warn'
+        mergedEval.passed
+          ? `OET Speaking Passed! ${mergedEval.scaledScore} (Grade ${mergedEval.grade})${mergedEval.ahpra360Ready ? ' · AHPRA 360+ Ready!' : ''}`
+          : `Evaluated at ${mergedEval.scaledScore} (Grade ${mergedEval.grade}) — inspect Calgary-Cambridge A1–E5 feedback below.`,
+        mergedEval.passed ? 'success' : 'warn'
       );
     });
   }
@@ -673,12 +1125,21 @@ export function OetClinicalRolePlayStudio({
               ))}
             </div>
 
-            {/* Solo AI Patient | 2-Up Colleague OSCE Co-Op Toggle */}
+            {/* 3-Mode Consultation Switcher: Adaptive AI Patient | Guided Script | 2-Up Co-Op */}
             <div
               className="oet-profession-toggle"
               role="group"
-              aria-label="Select Solo AI Patient or 2-Up Colleague OSCE Co-Op mode"
+              aria-label="Select Adaptive AI Patient, Guided 3-Turn Script, or 2-Up Colleague OSCE Co-Op mode"
             >
+              <button
+                type="button"
+                className={`oet-prof-btn${consultMode === 'adaptive_vsp' ? ' is-active' : ''}`}
+                aria-pressed={consultMode === 'adaptive_vsp'}
+                onClick={() => setConsultMode('adaptive_vsp')}
+              >
+                <Activity size={15} aria-hidden="true" />
+                <span>Adaptive AI Patient (Trust-Gated)</span>
+              </button>
               <button
                 type="button"
                 className={`oet-prof-btn${consultMode === 'solo' ? ' is-active' : ''}`}
@@ -686,7 +1147,7 @@ export function OetClinicalRolePlayStudio({
                 onClick={() => setConsultMode('solo')}
               >
                 <Mic size={15} aria-hidden="true" />
-                <span>Solo AI Patient</span>
+                <span>Guided 3-Turn Script</span>
               </button>
               <button
                 type="button"
@@ -695,7 +1156,7 @@ export function OetClinicalRolePlayStudio({
                 onClick={() => setConsultMode('coop')}
               >
                 <Users size={15} aria-hidden="true" />
-                <span>2-Up Colleague OSCE Co-Op</span>
+                <span>2-Up Colleague Co-Op</span>
               </button>
             </div>
           </div>
@@ -984,11 +1445,302 @@ export function OetClinicalRolePlayStudio({
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Multi-Turn Cue-Responsive Consultation */}
+        {/* RIGHT COLUMN: Adaptive Trust-Gated VSP OR Guided/Co-Op Multi-Turn Consultation */}
         <div
           className={`oet-writing-editor-pane${mobileTab !== 'consultation' ? ' is-mobile-hidden' : ''}`}
         >
-          <div className="oet-writing-editor-card">
+          {consultMode === 'adaptive_vsp' ? (
+            <div className="oet-writing-editor-card">
+              <div className="oet-checker-head">
+                <div>
+                  <div className="oet-doc-title">
+                    Adaptive Trust-Gated Virtual Patient (Turn{' '}
+                    {activeVspTurns.length} / 7)
+                  </div>
+                  <p className="oet-module-subtitle">
+                    Build authentic rapport to unlock both hidden ICE cues —
+                    interrupting, lecturing, or unexplained jargon keeps cues
+                    locked.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-outline-teal btn-sm"
+                  onClick={handleResetAdaptiveVsp}
+                >
+                  <RotateCcw size={14} aria-hidden="true" />
+                  <span>Reset Encounter</span>
+                </button>
+              </div>
+
+              {/* Live Patient Rapport (tau) & Tension (phi) + Hidden ICE Cue Shields HUD */}
+              <div className="oet-vsp-hud-card">
+                <div className="oet-vsp-hud-top">
+                  <span className="oet-gold-crest">
+                    <Activity size={13} aria-hidden="true" />
+                    <span>
+                      PATIENT DEMEANOR:{' '}
+                      {VSP_EMOTION_LABELS[activeVspState.emotionTag].toUpperCase()}
+                    </span>
+                  </span>
+                  <span className="oet-scope-pill mono">
+                    Rapport τ {Math.round(activeVspState.trust * 100)}% ·
+                    Tension φ {Math.round(activeVspState.frustration * 100)}%
+                  </span>
+                </div>
+
+                <div className="oet-vsp-gauges-grid">
+                  <div className="oet-vsp-gauge-box">
+                    <div className="oet-criterion-card-head">
+                      <span className="oet-vsp-gauge-label">
+                        Patient Rapport (τ)
+                      </span>
+                      <span className="mono oet-criterion-card-score">
+                        {Math.round(activeVspState.trust * 100)}%
+                      </span>
+                    </div>
+                    <div className="oet-progress-track">
+                      <div
+                        className="oet-progress-fill"
+                        style={{
+                          width: `${Math.round(activeVspState.trust * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="oet-vsp-gauge-box">
+                    <div className="oet-criterion-card-head">
+                      <span className="oet-vsp-gauge-label">
+                        Patient Tension (φ)
+                      </span>
+                      <span
+                        className="mono oet-criterion-card-score"
+                        style={{ color: '#B45309' }}
+                      >
+                        {Math.round(activeVspState.frustration * 100)}%
+                      </span>
+                    </div>
+                    <div className="oet-progress-track">
+                      <div
+                        className="oet-vsp-tension-fill"
+                        style={{
+                          width: `${Math.round(activeVspState.frustration * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Locked / Unlocked ICE Cue Shields (never reveals locked content!) */}
+                <div className="oet-vsp-ice-shields">
+                  {(card.gatedIceSecrets ?? []).map((secret, idx) => {
+                    const isUnlocked = activeVspState.unlockedSecretIds.includes(
+                      secret.id
+                    );
+                    return (
+                      <div
+                        key={secret.id}
+                        className={`oet-vsp-ice-shield${isUnlocked ? ' is-unlocked' : ''}`}
+                      >
+                        {isUnlocked ? (
+                          <Unlock size={14} aria-hidden="true" />
+                        ) : (
+                          <Lock size={14} aria-hidden="true" />
+                        )}
+                        <span>
+                          {isUnlocked
+                            ? `ICE Cue ${idx + 1} Unlocked ✓ — ${secret.cueLabel} (${secret.targetIndicatorCode})`
+                            : `Hidden ICE Cue ${idx + 1}: Locked (Earn Rapport to Unlock)`}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {vspLastInterruptionNotice ? (
+                <div className="oet-nopen-rule-banner" role="status">
+                  <AlertTriangle size={16} aria-hidden="true" />
+                  <span>{vspLastInterruptionNotice}</span>
+                </div>
+              ) : null}
+
+              {micError ? (
+                <div className="oet-preflight-alerts" role="alert">
+                  <div className="oet-box-label" style={{ color: '#991B1B' }}>
+                    Microphone / Upload Notice
+                  </div>
+                  <p className="oet-regulator-rule-text">{micError}</p>
+                </div>
+              ) : null}
+
+              {/* Live Adaptive Conversation Transcript Stream */}
+              <div className="oet-vsp-transcript-stream">
+                {activeVspMessages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className={`oet-vsp-bubble${msg.speaker === 'patient' ? ' is-patient' : ' is-clinician'}`}
+                  >
+                    <div className="oet-dossier-term-row">
+                      <span className="oet-box-label">
+                        {msg.speaker === 'patient'
+                          ? card.patientPersonaName
+                          : activeProfession === 'medicine'
+                            ? 'Doctor (You)'
+                            : 'Nurse (You)'}
+                      </span>
+                      {msg.speaker === 'patient' ? (
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={() =>
+                            speakEnglishText(msg.text, 1.0, patientVoice)
+                          }
+                        >
+                          <Volume2 size={13} aria-hidden="true" />
+                          <span>Replay</span>
+                        </button>
+                      ) : msg.interrupted ? (
+                        <span className="oet-cutoff-chip is-alert">
+                          Interrupted Patient (-0.22 τ)
+                        </span>
+                      ) : null}
+                    </div>
+                    {msg.nonverbalCue ? (
+                      <div className="oet-vsp-nonverbal">{msg.nonverbalCue}</div>
+                    ) : null}
+                    <p className="oet-quote-text">{msg.text}</p>
+                    {msg.delta ? (
+                      <div className="oet-vsp-turn-deltas">
+                        {msg.delta.positiveDrivers.map((drv) => (
+                          <span key={drv} className="oet-cutoff-chip">
+                            {drv}
+                          </span>
+                        ))}
+                        {msg.delta.negativePenalties.map((pen) => (
+                          <span key={pen} className="oet-cutoff-chip is-alert">
+                            {pen}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+
+              {/* Adaptive Voice / Typed Response Composer */}
+              {!activeVspState.encounterTerminatedEarly &&
+              activeVspTurns.length < 7 ? (
+                <div className="oet-vsp-composer">
+                  <div className="oet-turn-recorder-bar">
+                    <button
+                      type="button"
+                      className={`btn ${vspRecording ? 'btn-danger' : 'btn-primary'} btn-sm`}
+                      disabled={vspTranscribing || vspSendingTurn}
+                      onClick={handleToggleVspVoiceRecording}
+                    >
+                      {vspTranscribing ? (
+                        <>
+                          <Loader2
+                            size={14}
+                            className="spin-icon"
+                            aria-hidden="true"
+                          />
+                          <span>Transcribing...</span>
+                        </>
+                      ) : vspRecording ? (
+                        <>
+                          <Square size={14} aria-hidden="true" />
+                          <span>
+                            Stop &amp; Send Voice ({recordingElapsedSec}s)
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <Mic size={14} aria-hidden="true" />
+                          <span>Speak Next Turn (Live Voice)</span>
+                        </>
+                      )}
+                    </button>
+
+                    <span className="oet-scope-pill mono">
+                      Turn {activeVspTurns.length + 1} of 7 · Target 3–6 turns
+                    </span>
+                  </div>
+
+                  {vspRecording ? (
+                    <div
+                      className="oet-mic-meter"
+                      aria-label="Live microphone input level"
+                    >
+                      {micBars.map((level, idx) => (
+                        <span
+                          key={idx}
+                          className="oet-mic-bar"
+                          style={{
+                            height: `${Math.max(16, Math.round(level * 100))}%`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+
+                  <label htmlFor="oet-vsp-typed-input" className="sr-only">
+                    Quiet-Lab typed clinician response
+                  </label>
+                  <div className="oet-vsp-typed-row">
+                    <textarea
+                      id="oet-vsp-typed-input"
+                      className="oet-turn-textarea"
+                      rows={3}
+                      disabled={vspSendingTurn || vspRecording}
+                      placeholder="Or type a Quiet-Lab clinical turn (open question, cue empathy, plain-English chunk-and-check)..."
+                      value={vspDraftText}
+                      onChange={(e) => setVspDraftText(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-outline-teal"
+                      disabled={
+                        vspSendingTurn ||
+                        vspRecording ||
+                        vspDraftText.trim().length < 4
+                      }
+                      onClick={handleSendTypedVspTurn}
+                    >
+                      <Send size={15} aria-hidden="true" />
+                      <span>{vspSendingTurn ? 'Patient Replying...' : 'Send Turn'}</span>
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="oet-writing-submit-row">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={
+                    isEvaluating ||
+                    vspSendingTurn ||
+                    vspRecording ||
+                    vspTranscribing ||
+                    (activeVspTurns.length < 3 &&
+                      !activeVspState.encounterTerminatedEarly)
+                  }
+                  onClick={handleEvaluateConsultation}
+                >
+                  <Sparkles size={16} aria-hidden="true" />
+                  <span>
+                    {isEvaluating
+                      ? 'Grading Full 5-Minute Consultation...'
+                      : 'Finish & Grade Full 5-Minute Consultation (9 OET Criteria)'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="oet-writing-editor-card">
             <div className="oet-checker-head">
               <div>
                 <div className="oet-doc-title">
@@ -1269,6 +2021,7 @@ export function OetClinicalRolePlayStudio({
               </button>
             </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -1324,6 +2077,270 @@ export function OetClinicalRolePlayStudio({
                   <li key={alert}>{alert}</li>
                 ))}
               </ul>
+            </div>
+          ) : null}
+
+          {/* Clinical Prosody & Conversational Biometrics Strip */}
+          <div className="oet-prosody-biometrics-grid">
+            <div className="oet-biometric-tile">
+              <span className="oet-idiom-meta-label">
+                Premature Interruptions
+              </span>
+              <strong className="mono">
+                {activeEvaluation.telemetry.interruptedTurnCount ?? 0}
+              </strong>
+            </div>
+            <div className="oet-biometric-tile">
+              <span className="oet-idiom-meta-label">
+                &gt;25s Unchunked Monologues
+              </span>
+              <strong className="mono">
+                {activeEvaluation.telemetry.overlongUnchunkedTurnCount ?? 0}
+              </strong>
+            </div>
+            <div className="oet-biometric-tile">
+              <span className="oet-idiom-meta-label">
+                Clinician Talk-Time Share
+              </span>
+              <strong className="mono">
+                {activeEvaluation.telemetry.clinicianTalkSharePct !== null &&
+                activeEvaluation.telemetry.clinicianTalkSharePct !== undefined
+                  ? `${activeEvaluation.telemetry.clinicianTalkSharePct}% (Target 45–70%)`
+                  : 'Guided Script'}
+              </strong>
+            </div>
+            <div className="oet-biometric-tile">
+              <span className="oet-idiom-meta-label">
+                Hidden ICE Cues Unlocked
+              </span>
+              <strong className="mono">
+                {activeEvaluation.telemetry.unlockedIceSecretsCount ??
+                  activeVspState.unlockedSecretIds.length}{' '}
+                / {card.gatedIceSecrets?.length ?? 2}
+              </strong>
+            </div>
+          </div>
+
+          {/* Post-Encounter Causal Trust-Trajectory SVG Debrief Chart */}
+          {activeVspState.trajectory.length > 0 ? (
+            <div className="oet-vsp-debrief-card">
+              <div className="oet-checker-head">
+                <div>
+                  <div className="oet-doc-title">
+                    Causal Trust (τ) &amp; Tension (φ) Trajectory Debrief
+                  </div>
+                  <p className="oet-module-subtitle">
+                    Emerald line = Patient Rapport (τ); dashed amber line =
+                    Frustration (φ); horizontal guides show ICE unlock thresholds
+                    θ₁ and θ₂.
+                  </p>
+                </div>
+              </div>
+
+              {(() => {
+                const startTrust = card.initialPatientState?.trust ?? 0.42;
+                const startFrust = card.initialPatientState?.frustration ?? 0.38;
+                const points = [
+                  {
+                    label: 'Start',
+                    trust: startTrust,
+                    frustration: startFrust,
+                    unlocked: false,
+                  },
+                  ...activeVspState.trajectory.map((step) => ({
+                    label: `T${step.turnIndex}`,
+                    trust: step.trustAfter,
+                    frustration: step.frustrationAfter,
+                    unlocked: step.newlyUnlockedSecretIds.length > 0,
+                  })),
+                ];
+                const padLeft = 46;
+                const padRight = 56;
+                const padTop = 18;
+                const padBottom = 34;
+                const plotW = 620 - padLeft - padRight;
+                const plotH = 210 - padTop - padBottom;
+                const xFor = (idx: number) =>
+                  points.length <= 1
+                    ? padLeft
+                    : padLeft + (idx / (points.length - 1)) * plotW;
+                const yFor = (val: number) =>
+                  padTop + (1 - Math.max(0, Math.min(1, val))) * plotH;
+
+                const trustPath = points
+                  .map((p, idx) => `${xFor(idx)},${yFor(p.trust)}`)
+                  .join(' ');
+                const frustPath = points
+                  .map((p, idx) => `${xFor(idx)},${yFor(p.frustration)}`)
+                  .join(' ');
+
+                const theta1 = card.gatedIceSecrets?.[0]?.trustThreshold ?? 0.55;
+                const theta2 = card.gatedIceSecrets?.[1]?.trustThreshold ?? 0.68;
+
+                return (
+                  <div className="oet-vsp-svg-wrap">
+                    <svg
+                      viewBox="0 0 620 210"
+                      className="oet-vsp-trajectory-svg"
+                      role="img"
+                      aria-label="Causal Trust and Frustration Trajectory Chart across consultation turns"
+                    >
+                      {[0, 0.5, 1].map((tick) => (
+                        <g key={tick}>
+                          <line
+                            x1={padLeft}
+                            y1={yFor(tick)}
+                            x2={620 - padRight}
+                            y2={yFor(tick)}
+                            stroke="#E2E8F0"
+                            strokeWidth="1"
+                          />
+                          <text
+                            x={padLeft - 8}
+                            y={yFor(tick) + 4}
+                            textAnchor="end"
+                            fontSize="12"
+                            fill="#475569"
+                          >
+                            {Math.round(tick * 100)}%
+                          </text>
+                        </g>
+                      ))}
+
+                      {/* Threshold Guide Lines theta1 & theta2 */}
+                      <line
+                        x1={padLeft}
+                        y1={yFor(theta1)}
+                        x2={620 - padRight}
+                        y2={yFor(theta1)}
+                        stroke="#0F766E"
+                        strokeDasharray="4 4"
+                        strokeWidth="1.2"
+                      />
+                      <text
+                        x={620 - padRight + 6}
+                        y={yFor(theta1) + 4}
+                        fontSize="12"
+                        fontWeight="700"
+                        fill="#0F766E"
+                      >
+                        θ₁ {Math.round(theta1 * 100)}%
+                      </text>
+
+                      <line
+                        x1={padLeft}
+                        y1={yFor(theta2)}
+                        x2={620 - padRight}
+                        y2={yFor(theta2)}
+                        stroke="#065F46"
+                        strokeDasharray="4 4"
+                        strokeWidth="1.2"
+                      />
+                      <text
+                        x={620 - padRight + 6}
+                        y={yFor(theta2) + 4}
+                        fontSize="12"
+                        fontWeight="700"
+                        fill="#065F46"
+                      >
+                        θ₂ {Math.round(theta2 * 100)}%
+                      </text>
+
+                      {/* Frustration (phi) dashed amber curve */}
+                      <polyline
+                        fill="none"
+                        stroke="#D97706"
+                        strokeWidth="2.5"
+                        strokeDasharray="6 4"
+                        points={frustPath}
+                      />
+
+                      {/* Trust (tau) solid emerald curve */}
+                      <polyline
+                        fill="none"
+                        stroke="#059669"
+                        strokeWidth="3"
+                        points={trustPath}
+                      />
+
+                      {points.map((pt, idx) => (
+                        <g key={`${pt.label}-${idx}`}>
+                          <circle
+                            cx={xFor(idx)}
+                            cy={yFor(pt.frustration)}
+                            r="4"
+                            fill="#D97706"
+                          />
+                          <circle
+                            cx={xFor(idx)}
+                            cy={yFor(pt.trust)}
+                            r={pt.unlocked ? 6.5 : 4.5}
+                            fill={pt.unlocked ? '#F59E0B' : '#059669'}
+                            stroke="#FFFFFF"
+                            strokeWidth="2"
+                          />
+                          <text
+                            x={xFor(idx)}
+                            y={210 - 10}
+                            textAnchor="middle"
+                            fontSize="12"
+                            fontWeight="700"
+                            fill="#334155"
+                          >
+                            {pt.label}
+                          </text>
+                        </g>
+                      ))}
+                    </svg>
+                  </div>
+                );
+              })()}
+
+              {/* Turn-by-Turn Causal Driver & Penalty Log */}
+              <div className="oet-vsp-causal-log">
+                {activeVspState.trajectory.map((step) => (
+                  <div key={step.turnIndex} className="oet-vsp-causal-row">
+                    <div className="oet-module-eyebrow">
+                      <span className="oet-scope-pill mono">
+                        Turn {step.turnIndex}
+                      </span>
+                      <span className="oet-cutoff-chip mono">
+                        τ {Math.round(step.trustBefore * 100)}% →{' '}
+                        {Math.round(step.trustAfter * 100)}%
+                      </span>
+                      <span className="oet-scope-pill mono">
+                        φ {Math.round(step.frustrationBefore * 100)}% →{' '}
+                        {Math.round(step.frustrationAfter * 100)}%
+                      </span>
+                      {step.newlyUnlockedSecretIds.length > 0 ? (
+                        <span className="oet-cutoff-chip">
+                          Unlocked ICE Cue ✓
+                        </span>
+                      ) : null}
+                      {step.interceptedLockedSecretId ? (
+                        <span className="oet-cutoff-chip is-alert">
+                          Locked Cue Guarded 🔒
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="oet-criterion-card-note">
+                      “{step.clinicianExcerpt}”
+                    </p>
+                    <div className="oet-vsp-turn-deltas">
+                      {step.positiveDrivers.map((d) => (
+                        <span key={d} className="oet-cutoff-chip">
+                          {d}
+                        </span>
+                      ))}
+                      {step.negativePenalties.map((p) => (
+                        <span key={p} className="oet-cutoff-chip is-alert">
+                          {p}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : null}
 

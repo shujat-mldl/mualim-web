@@ -176,7 +176,13 @@ export function scanOetSpeakingConsultation(
   card: OetProfessionRolePlayCard,
   turns: readonly OetSpeakingTurnSubmission[]
 ): OetSpeakingTelemetryScan {
-  const totalTurns = card.exchanges.length;
+  const cardExchangeIds = new Set(card.exchanges.map((ex) => ex.id));
+  const hasDynamicVspTurns = turns.some((t) => !cardExchangeIds.has(t.exchangeId));
+
+  const totalTurns = hasDynamicVspTurns
+    ? Math.max(3, turns.filter((t) => t.transcript.trim().length > 0).length)
+    : card.exchanges.length;
+
   const turnByExchangeId = new Map<string, OetSpeakingTurnSubmission>();
   for (const t of turns) {
     turnByExchangeId.set(t.exchangeId, t);
@@ -191,6 +197,10 @@ export function scanOetSpeakingConsultation(
   let phonationSum = 0;
   let phonationSamples = 0;
   let totalLongPauses = 0;
+  let interruptedTurnCount = 0;
+  let overlongUnchunkedTurnCount = 0;
+  let totalPatientWords = 0;
+  let hasPatientWordTelemetry = false;
 
   const compoundOrLeadingQuestions: string[] = [];
   const unexplainedJargonMatches: string[] = [];
@@ -211,9 +221,38 @@ export function scanOetSpeakingConsultation(
   const nonSilentTexts: string[] = [];
   let coveredExchanges = 0;
 
-  for (const exchange of card.exchanges) {
-    const sub = turnByExchangeId.get(exchange.id);
+  const iterableEntries: Array<{
+    id: string;
+    sub: OetSpeakingTurnSubmission | undefined;
+    requiredTaskKeywords: string[];
+  }> = hasDynamicVspTurns
+    ? turns.map((sub, idx) => ({
+        id: sub.exchangeId,
+        sub,
+        requiredTaskKeywords:
+          card.exchanges[idx]?.requiredTaskKeywords ?? [],
+      }))
+    : card.exchanges.map((exchange) => ({
+        id: exchange.id,
+        sub: turnByExchangeId.get(exchange.id),
+        requiredTaskKeywords: exchange.requiredTaskKeywords,
+      }));
+
+  for (const entry of iterableEntries) {
+    const sub = entry.sub;
     if (!sub) continue;
+
+    if (sub.interruptedPatientAudio === true) {
+      interruptedTurnCount += 1;
+    }
+    if (
+      typeof sub.patientWordsInExchange === 'number' &&
+      Number.isFinite(sub.patientWordsInExchange) &&
+      sub.patientWordsInExchange >= 0
+    ) {
+      hasPatientWordTelemetry = true;
+      totalPatientWords += Math.round(sub.patientWordsInExchange);
+    }
 
     const isSilentVoice =
       sub.inputMode === 'voice' &&
@@ -320,18 +359,22 @@ export function scanOetSpeakingConsultation(
       }
     }
 
-    // 3. E2/E3 Info-Dump Without Chunk-and-Check Detector (EG-OET-07)
+    // 3. E2/E3 Info-Dump & >25s Lecturing Chunk Detector (EG-OET-07)
     const turnChecks = transcript.match(CHUNK_AND_CHECK_RE) ?? [];
     chunkAndCheckCount += turnChecks.length;
     const hasCollaborativeQuestion = questionSentences.some((q) =>
       COLLABORATIVE_CHECKIN_QUESTION_RE.test(q)
     );
+    const lackedChunkCheck =
+      turnChecks.length === 0 && !hasCollaborativeQuestion;
+    if (turnValidWords > 65 && lackedChunkCheck) {
+      monologueInfoDumpTurnIds.push(entry.id);
+    }
     if (
-      turnValidWords > 65 &&
-      turnChecks.length === 0 &&
-      !hasCollaborativeQuestion
+      lackedChunkCheck &&
+      ((sub.inputMode === 'voice' && safeDur > 25) || turnValidWords > 65)
     ) {
-      monologueInfoDumpTurnIds.push(exchange.id);
+      overlongUnchunkedTurnCount += 1;
     }
 
     // 4. Authoritarian Imperative vs. Graded Modal Detector (EG-OET-04)
@@ -356,11 +399,11 @@ export function scanOetSpeakingConsultation(
 
     // 6. Exchange task coverage
     const lowerTurn = transcript.toLowerCase();
-    const matchedKeywords = exchange.requiredTaskKeywords.filter((kw) =>
+    const matchedKeywords = entry.requiredTaskKeywords.filter((kw) =>
       matchesKeyword(lowerTurn, kw)
     );
     if (
-      exchange.requiredTaskKeywords.length === 0 ||
+      entry.requiredTaskKeywords.length === 0 ||
       matchedKeywords.length >= 1
     ) {
       coveredExchanges += 1;
@@ -401,8 +444,28 @@ export function scanOetSpeakingConsultation(
       ? Number((phonationSum / phonationSamples).toFixed(3))
       : null;
 
+  const clinicianTalkSharePct =
+    hasPatientWordTelemetry && validWords + totalPatientWords > 0
+      ? Math.round((validWords / (validWords + totalPatientWords)) * 100)
+      : null;
+
   const liveWarnings: string[] = [];
   if (validWords > 0) {
+    if (interruptedTurnCount > 0) {
+      liveWarnings.push(
+        `Premature patient interruption detected (${interruptedTurnCount}x): allow the patient to finish speaking before responding.`
+      );
+    }
+    if (overlongUnchunkedTurnCount > 0) {
+      liveWarnings.push(
+        `${overlongUnchunkedTurnCount} lecturing chunk(s) exceeded 25s or 65 words without a comprehension check ("How does that sound so far?").`
+      );
+    }
+    if (clinicianTalkSharePct !== null && clinicianTalkSharePct > 74) {
+      liveWarnings.push(
+        `Clinician Talk-Time Dominance (${clinicianTalkSharePct}% > 74%): pause after 2–3 plain sentences so the patient can share concerns.`
+      );
+    }
     if (compoundOrLeadingQuestions.length > 0) {
       liveWarnings.push(
         `Compound or leading question detected (D3): ask one open, neutral question at a time ("${compoundOrLeadingQuestions[0]}").`
@@ -441,6 +504,12 @@ export function scanOetSpeakingConsultation(
     estimatedWpm,
     meanPhonationRatio,
     totalLongPauses,
+    interruptedTurnCount,
+    overlongUnchunkedTurnCount,
+    clinicianTalkSharePct,
+    ...(card.gatedIceSecrets
+      ? { totalIceSecretsCount: card.gatedIceSecrets.length }
+      : {}),
     compoundOrLeadingQuestions,
     unexplainedJargonMatches,
     monologueInfoDumpTurnIds,
@@ -650,6 +719,31 @@ export function enforceOetSpeakingCeilings(params: {
     patient_perspective = Math.min(patient_perspective, 1);
     ceilingAlerts.push(
       'Authoritarian commands or dismissive/robotic empathy phrases detected: Relationship Building (A) and Patient Perspective (B) capped at 1/3.'
+    );
+  }
+
+  // Ceiling 7: Clinical Prosody Biometrics — Premature Interruptions & Talk-Time Dominance
+  if (telemetry.interruptedTurnCount >= 2) {
+    relationship_building = Math.min(relationship_building, 1);
+    providing_structure = Math.min(providing_structure, 1);
+    triggered.add('eg_oet_06_robotic_empathy_template');
+    ceilingAlerts.push(
+      `Repeated premature patient interruptions (${telemetry.interruptedTurnCount}x): Relationship Building (A) and Providing Structure (C) capped at 1/3.`
+    );
+  } else if (telemetry.interruptedTurnCount === 1) {
+    relationship_building = Math.min(relationship_building, 2);
+    ceilingAlerts.push(
+      'Premature patient interruption detected (1x): let the patient finish their opening concern before speaking.'
+    );
+  }
+
+  if (
+    telemetry.clinicianTalkSharePct !== null &&
+    telemetry.clinicianTalkSharePct > 75
+  ) {
+    triggered.add('eg_oet_07_info_dump_no_chunk_check');
+    ceilingAlerts.push(
+      `Clinician Talk-Time Dominance (>75%, measured ${telemetry.clinicianTalkSharePct}%): Pause after 2–3 plain sentences so the patient can share concerns.`
     );
   }
 

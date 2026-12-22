@@ -3238,3 +3238,207 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================================
+ * Wave OET-D3 — Trust-Gated Adaptive Virtual Standardized Patient HUD,
+ * Live Interruption & Prosody Biometrics, and Causal Trust-Trajectory SVG
+ * Strictly route-scoped to /oet, >= 12px floor, Forest-Emerald & Warm-Gold.
+ * ========================================================================== */
+
+.oet-vsp-hud-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F0FDF9 0%, #FFFBEB 100%);
+  border: 1.5px solid #0F766E;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-vsp-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oet-vsp-gauges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oet-vsp-gauge-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-vsp-gauge-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.oet-vsp-tension-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F59E0B 0%, #DC2626 100%);
+  transition: width 0.25s ease;
+}
+
+.oet-vsp-ice-shields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.oet-vsp-ice-shield {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px dashed #94A3B8;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.oet-vsp-ice-shield.is-unlocked {
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #065F46;
+}
+
+.oet-vsp-transcript-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.oet-vsp-bubble {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-vsp-bubble.is-patient {
+  background: #FFFFFF;
+  border-left: 4px solid #0F766E;
+}
+
+.oet-vsp-bubble.is-clinician {
+  background: #F0FDF9;
+  border-color: #A7F3D0;
+  border-left: 4px solid #D97706;
+}
+
+.oet-vsp-nonverbal {
+  font-size: 12.5px;
+  font-style: italic;
+  color: #475569;
+}
+
+.oet-vsp-turn-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.oet-vsp-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.oet-vsp-typed-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.oet-prosody-biometrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oet-biometric-tile {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #064E3B;
+}
+
+.oet-vsp-debrief-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #A7F3D0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-vsp-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.oet-vsp-trajectory-svg {
+  width: 100%;
+  min-width: 320px;
+  max-height: 220px;
+  display: block;
+}
+
+.oet-vsp-causal-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-vsp-causal-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-vsp-hub-banner {
+  border-color: #0F766E;
+  background: linear-gradient(135deg, #F0FDF9 0%, #FFFBEB 100%);
+}
+
+@media (max-width: 1079px) {
+  .oet-vsp-gauges-grid,
+  .oet-vsp-ice-shields,
+  .oet-prosody-biometrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

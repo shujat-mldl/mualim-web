@@ -3774,6 +3774,31 @@ const MOCK_MEDICINE_OSCE_CARD_1: OetProfessionRolePlayCard = {
     'proteinuria',
     'analgesia',
   ],
+  initialPatientState: { trust: 0.42, frustration: 0.38 },
+  gatedIceSecrets: [
+    {
+      id: 'o8-sm1-ice-1',
+      cueLabel: 'Adherence Secret: Daily OTC ibuprofen for stiff knee',
+      trustThreshold: 0.55,
+      topicProbeKeywords: ['painkiller', 'ibuprofen', 'over-the-counter', 'knee', 'tablets', 'anti-inflammatory'],
+      guardedHesitationReply:
+        'I just take the usual blood-pressure and sugar tablets you gave me, Doctor... maybe the odd thing from the chemist when my knee aches, nothing major really.',
+      unlockedDisclosureText:
+        'To be completely honest, Doctor, I have been buying ibuprofen from the chemist and taking it almost twice a day for my stiff right knee because I did not realise shop painkillers could affect my kidneys.',
+      targetIndicatorCode: 'B1',
+    },
+    {
+      id: 'o8-sm1-ice-2',
+      cueLabel: 'Hidden Fear: Older brother spent years on dialysis',
+      trustThreshold: 0.68,
+      topicProbeKeywords: ['dialysis', 'brother', 'family', 'kidney failure', 'scared', 'worried'],
+      guardedHesitationReply:
+        'Look, Doctor, hearing the word kidney just makes my stomach drop... I would rather not jump ahead to worst-case scenarios if we do not have to.',
+      unlockedDisclosureText:
+        'My older brother ended up hooked to a dialysis machine three days a week for years, and ever since the receptionist called about my bloods I have been terrified I am heading down the exact same road.',
+      targetIndicatorCode: 'B2',
+    },
+  ],
   exchanges: [
     {
       id: 'o8-sm1-t1',
@@ -3862,6 +3887,31 @@ const MOCK_MEDICINE_OSCE_CARD_2: OetProfessionRolePlayCard = {
     'cerebrovascular',
     'dysarthria',
   ],
+  initialPatientState: { trust: 0.38, frustration: 0.48 },
+  gatedIceSecrets: [
+    {
+      id: 'o8-sm2-ice-1',
+      cueLabel: 'Practical Strain: Took unpaid leave from work all morning',
+      trustThreshold: 0.55,
+      topicProbeKeywords: ['work', 'morning', 'waiting', 'delay', 'time', 'leave'],
+      guardedHesitationReply:
+        'It is not even about my schedule right now, Doctor — I just want to know why nobody came to update us.',
+      unlockedDisclosureText:
+        'I took unpaid leave from work to sit beside Mum since eight this morning, and sitting in total silence for hours made me feel like she had been completely forgotten.',
+      targetIndicatorCode: 'A2',
+    },
+    {
+      id: 'o8-sm2-ice-2',
+      cueLabel: 'Hidden Fear: Terrified Mum is having a major stroke while waiting',
+      trustThreshold: 0.68,
+      topicProbeKeywords: ['stroke', 'worse', 'bleeding', 'brain', 'scared', 'terrified'],
+      guardedHesitationReply:
+        'I just hate seeing her lie there waiting while the clock keeps ticking, Doctor... I do not know what is happening inside her head.',
+      unlockedDisclosureText:
+        'Truthfully, I have been sitting here terrified that Mum is having a massive stroke right in front of me and we are wasting precious hours doing nothing to protect her.',
+      targetIndicatorCode: 'B2',
+    },
+  ],
   exchanges: [
     {
       id: 'o8-sm2-t1',
@@ -3935,6 +3985,31 @@ const MOCK_NURSING_OSCE_CARD_1: OetProfessionRolePlayCard = {
     'dyspnoea',
     'tachycardia',
   ],
+  initialPatientState: { trust: 0.42, frustration: 0.38 },
+  gatedIceSecrets: [
+    {
+      id: 'o8-sn1-ice-1',
+      cueLabel: 'Adherence Secret: Skips brown daily preventer when chest feels clear',
+      trustThreshold: 0.54,
+      topicProbeKeywords: ['brown', 'preventer', 'daily', 'inhaler', 'routine', 'skip'],
+      guardedHesitationReply:
+        'I keep my puffers around, Nurse — when my chest feels fine I just get on with my shift and forget about them.',
+      unlockedDisclosureText:
+        'Honestly, I hardly ever touch the brown preventer when I feel well; I just rely on the blue reliever whenever my chest tightens up on a shift.',
+      targetIndicatorCode: 'B1',
+    },
+    {
+      id: 'o8-sn1-ice-2',
+      cueLabel: 'Stigma Barrier: Embarrassed using large plastic spacer in front of delivery coworkers',
+      trustThreshold: 0.67,
+      topicProbeKeywords: ['spacer', 'plastic', 'work', 'colleagues', 'embarrassed', 'carry'],
+      guardedHesitationReply:
+        'That clear tube is a bit bulky to carry in a delivery van, Nurse, so I mostly leave it at home.',
+      unlockedDisclosureText:
+        'To tell you the truth, I feel really awkward pulling out a giant plastic spacer tube in front of the lads at the delivery depot — I worried they would tease me about it.',
+      targetIndicatorCode: 'A4',
+    },
+  ],
   exchanges: [
     {
       id: 'o8-sn1-t1',
@@ -4007,6 +4082,31 @@ const MOCK_NURSING_OSCE_CARD_2: OetProfessionRolePlayCard = {
     'ambulate',
     'analgesia',
     'anticholinergic',
+  ],
+  initialPatientState: { trust: 0.42, frustration: 0.40 },
+  gatedIceSecrets: [
+    {
+      id: 'o8-sn2-ice-1',
+      cueLabel: 'Home Hazard Worry: Dark hallway at 3 AM and confusing loose tablet bottles',
+      trustThreshold: 0.55,
+      topicProbeKeywords: ['hallway', 'night', 'tablets', 'bathroom', 'home', 'fall'],
+      guardedHesitationReply:
+        'We will figure something out once we get him back, Nurse... I just know evenings get tricky.',
+      unlockedDisclosureText:
+        'What really keeps me awake is his pitch-dark upstairs hallway at three in the morning and all those loose tablet bottles he mixes up when I am not there.',
+      targetIndicatorCode: 'B1',
+    },
+    {
+      id: 'o8-sn2-ice-2',
+      cueLabel: 'Caregiver Guilt: Torn between part-time job, teenagers, and feeling she is failing Dad',
+      trustThreshold: 0.68,
+      topicProbeKeywords: ['guilt', 'alone', 'family', 'work', 'overwhelmed', 'sleep', 'failing'],
+      guardedHesitationReply:
+        'I am fine, Nurse, really — lots of daughters juggle work and parents, I just have to cope.',
+      unlockedDisclosureText:
+        'I work part-time and have two teenagers at home, and honestly I feel like I am failing Dad because I physically cannot be at his house every morning and night.',
+      targetIndicatorCode: 'A2',
+    },
   ],
   exchanges: [
     {

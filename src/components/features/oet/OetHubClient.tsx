@@ -875,6 +875,48 @@ export function OetHubClient({
                     </div>
                   ) : null}
 
+                  {/* Wave OET-D3 Trust-Gated Adaptive Virtual Patients Banner inside O6 */}
+                  {mod.id === 'o6' ? (
+                    <div className="oet-idiom-banner oet-vsp-hub-banner">
+                      <div className="oet-idiom-banner-copy">
+                        <div className="oet-module-eyebrow">
+                          <span className="oet-gold-crest">
+                            TRUST-GATED ADAPTIVE VIRTUAL PATIENTS + 2-UP OSCE
+                            CO-OP
+                          </span>
+                          <span className="oet-scope-pill">
+                            52 Gated ICE Cues · Prosody &amp; Interruption
+                            Biometrics
+                          </span>
+                        </div>
+                        <div className="oet-lesson-card-title">
+                          Closed-Loop Virtual Standardized Patients Inside Every
+                          O6 OSCE
+                        </div>
+                        <p className="oet-module-subtitle">
+                          Practice 5–7 turn unscripted consultations where
+                          hidden patient fears stay physically locked until you
+                          earn real trust (τ ≥ θ), then inspect your Causal
+                          Trust-Trajectory SVG debrief and talk-time share.
+                        </p>
+                      </div>
+                      <div className="oet-idiom-banner-actions">
+                        <Link
+                          href={`/oet/lessons/o6-l1?profession=${encodeURIComponent(activeProfession)}`}
+                          className="btn btn-primary btn-sm"
+                        >
+                          <span>Launch Adaptive Virtual Patient (O6-L1) →</span>
+                        </Link>
+                        <Link
+                          href={`/oet/lessons/o6-l10?profession=${encodeURIComponent(activeProfession)}`}
+                          className="btn btn-outline-teal btn-sm"
+                        >
+                          <span>Full Capstone OSCE (O6-L10)</span>
+                        </Link>
+                      </div>
+                    </div>
+                  ) : null}
+
                   {/* Skill Lessons (O1–O6) */}
                   {mod.lessons ? (
                     <>

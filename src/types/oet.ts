@@ -772,6 +772,48 @@ export interface OetRolePlayExchangeSlot {
   gradeBPlusClinicianModel: string;
 }
 
+export interface OetGatedIceSecret {
+  id: string;
+  cueLabel: string;
+  trustThreshold: number;
+  topicProbeKeywords: string[];
+  guardedHesitationReply: string;
+  unlockedDisclosureText: string;
+  targetIndicatorCode: OetClinicalIndicatorCode;
+}
+
+export type OetVirtualPatientEmotionTag =
+  | 'guarded'
+  | 'anxious'
+  | 'warming_up'
+  | 'collaborative_trust'
+  | 'frustrated_escalating'
+  | 'clammed_up';
+
+export interface OetVirtualPatientTurnDelta {
+  turnIndex: number;
+  clinicianExcerpt: string;
+  trustBefore: number;
+  trustAfter: number;
+  frustrationBefore: number;
+  frustrationAfter: number;
+  emotionTag: OetVirtualPatientEmotionTag;
+  positiveDrivers: string[];
+  negativePenalties: string[];
+  newlyUnlockedSecretIds: string[];
+  interceptedLockedSecretId: string | null;
+}
+
+export interface OetVirtualPatientSessionState {
+  trust: number;
+  frustration: number;
+  emotionTag: OetVirtualPatientEmotionTag;
+  unlockedSecretIds: string[];
+  consecutiveEmpathyFailures: number;
+  encounterTerminatedEarly: boolean;
+  trajectory: OetVirtualPatientTurnDelta[];
+}
+
 export interface OetProfessionRolePlayCard {
   profession: OetActiveProfession;
   cardTitle: string;
@@ -784,6 +826,8 @@ export interface OetProfessionRolePlayCard {
   interlocutorSecretBrief: string;
   forbiddenUnexplainedJargon: string[];
   exchanges: OetRolePlayExchangeSlot[];
+  gatedIceSecrets?: [OetGatedIceSecret, OetGatedIceSecret];
+  initialPatientState?: { trust: number; frustration: number };
 }
 
 export interface OetSpeakingRolePlayStudioStage {
@@ -806,6 +850,9 @@ export interface OetSpeakingTurnSubmission {
   inputMode: 'voice' | 'typed_quiet_lab';
   phonationRatio?: number;
   longPauseCount?: number;
+  interruptedPatientAudio?: boolean;
+  patientWordsInExchange?: number;
+  postWarningShotPauseSec?: number;
 }
 
 export interface OetSpeakingTelemetryScan {
@@ -819,6 +866,11 @@ export interface OetSpeakingTelemetryScan {
   estimatedWpm: number | null;
   meanPhonationRatio: number | null;
   totalLongPauses: number;
+  interruptedTurnCount: number;
+  overlongUnchunkedTurnCount: number;
+  clinicianTalkSharePct: number | null;
+  unlockedIceSecretsCount?: number;
+  totalIceSecretsCount?: number;
   compoundOrLeadingQuestions: string[];
   unexplainedJargonMatches: string[];
   monologueInfoDumpTurnIds: string[];

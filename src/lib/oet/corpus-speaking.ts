@@ -165,6 +165,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'intracranial lesion',
             'triptan vasoconstriction',
           ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l1-m-ice-1',
+              cueLabel: 'Adherence Secret: Taking ibuprofen nearly every morning to survive noisy classes',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['painkiller', 'ibuprofen', 'tablets', 'morning', 'teaching', 'triggers'],
+              guardedHesitationReply:
+                'I take normal shop painkillers when the headache starts up, Doctor — nothing prescription, just enough to get through lessons.',
+              unlockedDisclosureText:
+                'Honestly, Doctor, I have been swallowing ibuprofen almost every single morning before school just to survive teaching noisy classes without cancelling lessons.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l1-m-ice-2',
+              cueLabel: 'Hidden Fear: Aunt died of a brain tumour — secretly wants a brain scan',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['tumour', 'tumor', 'cancer', 'scan', 'aunt', 'scared', 'worried'],
+              guardedHesitationReply:
+                'I feel a bit silly wasting a specialist’s time on headaches, Doctor... it is probably just stress, right?',
+              unlockedDisclosureText:
+                'What I have been too scared to say out loud is that my aunt had a brain tumour years ago, and every time my vision blurs I panic that something sinister is growing inside my head and wonder if I need a scan.',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l1-m-e1',
@@ -236,6 +261,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'laparoscopic cholecystectomy',
             'analgesia',
             'general endotracheal anaesthesia',
+          ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l1-n-ice-1',
+              cueLabel: 'Medication Secret: Skipped morning blood-pressure tablet on neighbour’s advice',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['blood pressure', 'tablet', 'morning', 'fasting', 'water', 'medication'],
+              guardedHesitationReply:
+                'I followed the fasting sheet strictly from midnight, Nurse — nothing to eat or drink at all.',
+              unlockedDisclosureText:
+                'Actually, Nurse, I skipped my morning blood-pressure tablet today because my neighbour warned me not to swallow even a tiny sip of water before an operation.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l1-n-ice-2',
+              cueLabel: 'Hidden Fear: First-ever operation — terrified of not waking up from anaesthesia',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['anaesthesia', 'sleep', 'wake up', 'scared', 'nervous', 'operation'],
+              guardedHesitationReply:
+                'It is my first time on a surgical ward, Nurse, so I am just a little jittery sitting in this gown.',
+              unlockedDisclosureText:
+                'To be completely honest, this is my first-ever operation and I barely slept last night because I am quietly terrified of going under general anaesthesia and not waking up.',
+              targetIndicatorCode: 'A2',
+            },
           ],
           exchanges: [
             {
@@ -489,6 +539,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'deep vein thrombosis',
             'd-dimer assay',
           ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l2-m-ice-1',
+              cueLabel: 'Hidden Risk Cue: 10-hour flight from Singapore 5 days ago',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['flight', 'travel', 'journey', 'luggage', 'muscle', 'started'],
+              guardedHesitationReply:
+                'I reckon I just pulled a rib muscle hauling a heavy suitcase a few days back, Doctor — nothing dramatic.',
+              unlockedDisclosureText:
+                'Now that you ask calmly, it started a couple of days after I got back from a ten-hour flight from Singapore five days ago — I assumed I strained my side lifting luggage.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l2-m-ice-2',
+              cueLabel: 'Critical DVT Cue: Mild right calf tightness since yesterday',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['calf', 'leg', 'swelling', 'clot', 'ache', 'breath'],
+              guardedHesitationReply:
+                'Nothing else really stands out, Doctor, just this sharp catch in my right ribs when I breathe deep.',
+              unlockedDisclosureText:
+                'Actually, since you gave me a moment to think, my right calf did feel oddly tight and slightly tender yesterday afternoon, though I brushed it off as jet lag.',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l2-m-e1',
@@ -560,6 +635,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'capillary refill time',
             'hypovolaemia',
             'oral rehydration therapy',
+          ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l2-n-ice-1',
+              cueLabel: 'Hydration Red Flag: Only 2 damp nappies since morning and unusually sleepy',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['nappy', 'nappies', 'wet', 'sleepy', 'drowsy', 'alert'],
+              guardedHesitationReply:
+                'She is just worn out from being sick all night, Nurse — I have been trying to keep her resting.',
+              unlockedDisclosureText:
+                'Honestly, Nurse, she has only had two barely damp nappies since early morning and she seems much sleepier than her usual self.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l2-n-ice-2',
+              cueLabel: 'Guilt Secret: Gave diluted apple juice because Maya rejected full cup of salts',
+              trustThreshold: 0.67,
+              topicProbeKeywords: ['salts', 'rehydration', 'juice', 'drinking', 'cup', 'guilty'],
+              guardedHesitationReply:
+                'I really tried offering fluids every hour, Nurse, she just kept pushing the cup away.',
+              unlockedDisclosureText:
+                'Please do not be cross with me — Maya spat out the full cup of oral rehydration salts, so out of sheer exhaustion I gave her diluted apple juice instead because I just wanted something in her tummy.',
+              targetIndicatorCode: 'A2',
+            },
           ],
           exchanges: [
             {
@@ -821,6 +921,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'fine-needle aspiration cytology',
             'carcinoma',
           ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l3-m-ice-1',
+              cueLabel: 'Hidden Meaning: Assumes "two-week urgent clinic" guarantees cancer',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['two-week', 'clinic', 'urgent', 'referral', 'scan', 'mean'],
+              guardedHesitationReply:
+                'I heard you say urgent clinic, Doctor... I am just trying to hold it together right now.',
+              unlockedDisclosureText:
+                'As soon as you said two-week specialist clinic, my heart sank — does being sent urgently mean you already know this lump is cancer?',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l3-m-ice-2',
+              cueLabel: 'Deep Emotional Cue: Older sister had breast cancer 5 years ago — wants husband there',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['sister', 'family', 'cancer', 'husband', 'support', 'terrified'],
+              guardedHesitationReply:
+                'I have not even told my family I found the lump yet, Doctor — I just wanted to get it checked quietly first.',
+              unlockedDisclosureText:
+                'My older sister went through breast cancer treatment five years ago and watching her terrified me. Would it be alright if my husband comes with me to the specialist appointment?',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l3-m-e1',
@@ -892,6 +1017,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'peripheral neuropathy',
             'microvascular nephropathy',
             'hba1c',
+          ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l3-n-ice-1',
+              cueLabel: 'Adherence Secret: Stopped finger-prick checks completely for 2 weeks',
+              trustThreshold: 0.54,
+              topicProbeKeywords: ['meter', 'glucometer', 'checking', 'sugar', 'readings', 'diary'],
+              guardedHesitationReply:
+                'I forgot to bring my little booklet today, Nurse — work has been hectic this fortnight.',
+              unlockedDisclosureText:
+                'Truthfully, Nurse, I have not checked my finger-prick blood sugars once in the past two weeks, and I was dreading coming in today because I thought you would scold me.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l3-n-ice-2',
+              cueLabel: 'Stigma Cue: Blamed by family for sweets & embarrassed testing at open-plan office desk',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['work', 'office', 'family', 'embarrassed', 'blamed', 'sweets'],
+              guardedHesitationReply:
+                'It is just awkward trying to fit testing into a busy office day, Nurse.',
+              unlockedDisclosureText:
+                'My relatives keep blaming me for eating too many sweets, and I feel deeply embarrassed pulling out a pricker at my open-plan office desk where everyone stares.',
+              targetIndicatorCode: 'A2',
+            },
           ],
           exchanges: [
             {
@@ -1153,6 +1303,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'melaena',
             'cha2ds2-vasc',
           ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l4-m-ice-1',
+              cueLabel: 'Knowledge Gap: Heard nurse say "AF" last week with no clue what it means',
+              trustThreshold: 0.54,
+              topicProbeKeywords: ['af', 'atrial', 'rhythm', 'heart', 'understand', 'heard'],
+              guardedHesitationReply:
+                'The nurse mentioned a couple of letters after my heart tracing last week, Doctor, though it all went over my head.',
+              unlockedDisclosureText:
+                'To be honest, Doctor, I heard the nurse mention AF last week and I nodded politely, but I have no real idea what it means or whether my heart is about to stop.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l4-m-ice-2',
+              cueLabel: 'Hidden Fear: Neighbour suffered a severe nosebleed on warfarin blood thinners',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['bleed', 'blood thinner', 'warfarin', 'apixaban', 'neighbour', 'bruising'],
+              guardedHesitationReply:
+                'I am a little cautious about adding another strong tablet at my age, Doctor.',
+              unlockedDisclosureText:
+                'What makes me really nervous about starting a blood thinner is that my next-door neighbour ended up in casualty with a terrible nosebleed on warfarin years ago, and I live alone.',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l4-m-e1',
@@ -1224,6 +1399,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'lymphoedema',
             'bacteraemia',
             'q.d.s.',
+          ],
+          initialPatientState: { trust: 0.42, frustration: 0.40 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l4-n-ice-1',
+              cueLabel: 'Discharge Fear: Leg still looks pink — worries ward is rushing her off IV drip too early',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['drip', 'pink', 'redness', 'home', 'tablets', 'ready', 'early'],
+              guardedHesitationReply:
+                'I know the ward is busy for beds, Nurse, I just hope the infection does not flare straight back up.',
+              unlockedDisclosureText:
+                'Because my shin is still slightly pink and tender, I honestly worried the doctors were rushing me out of bed too soon by stopping the vein drip and giving me tablets.',
+              targetIndicatorCode: 'B2',
+            },
+            {
+              id: 'o6-l4-n-ice-2',
+              cueLabel: 'Home Routine Barrier: Stands for long hours cooking for extended family',
+              trustThreshold: 0.67,
+              topicProbeKeywords: ['rest', 'elevate', 'stand', 'cooking', 'home', 'family'],
+              guardedHesitationReply:
+                'I will try to put my feet up when I can at home, Nurse.',
+              unlockedDisclosureText:
+                'The tricky part at home is that I usually stand at the cooker for three hours preparing meals for my whole family — nobody else cooks unless I ask them to step in.',
+              targetIndicatorCode: 'A4',
+            },
           ],
           exchanges: [
             {
@@ -1483,6 +1683,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'dysphonia',
             'saba overuse',
           ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l5-m-ice-1',
+              cueLabel: 'Spacer Myth: Thinks plastic spacers are only for young children',
+              trustThreshold: 0.54,
+              topicProbeKeywords: ['spacer', 'tube', 'puffer', 'technique', 'inhaler'],
+              guardedHesitationReply:
+                'I usually just spray the inhaler straight into my mouth, Doctor — it seems quicker.',
+              unlockedDisclosureText:
+                'Honestly, I always thought those big plastic spacer tubes were just for little kids and felt slightly silly using one as a twenty-seven-year-old.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l5-m-ice-2',
+              cueLabel: 'Steroid Myth: Saw uncle gain weight and swollen cheeks from oral steroid tablets',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['steroid', 'preventer', 'weight', 'side effect', 'swollen', 'brown'],
+              guardedHesitationReply:
+                'I am not super keen on taking a daily medicine if I can manage without it, Doctor.',
+              unlockedDisclosureText:
+                'When I heard the brown inhaler contains a steroid, I panicked — my uncle took steroid tablets and developed swollen cheeks and major weight gain, so I did not want that happening to me.',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l5-m-e1',
@@ -1554,6 +1779,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'subcutaneous depot',
             'neuroglycopenic',
             'titration',
+          ],
+          initialPatientState: { trust: 0.42, frustration: 0.40 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l5-n-ice-1',
+              cueLabel: 'Needle Fear: Expects insulin pen to hurt like a hospital blood draw',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['needle', 'pain', 'hurt', 'inject', 'pen', 'skin'],
+              guardedHesitationReply:
+                'I have never liked needles much, Nurse, so I am just bracing myself for tonight.',
+              unlockedDisclosureText:
+                'Truthfully, I have been picturing a thick hospital blood-draw needle stabbing my stomach every single evening and wondering how I will ever bring myself to press it in.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l5-n-ice-2',
+              cueLabel: 'Night-Time Fear: Dreads passing out from low blood sugar during sleep',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['low sugar', 'hypo', 'sleep', 'night', 'pass out', 'faint'],
+              guardedHesitationReply:
+                'I just want to make sure the dose is safe once I turn the lights off at bedtime, Nurse.',
+              unlockedDisclosureText:
+                'What truly terrifies me is taking insulin before bed and dropping so low in my sleep that I pass out and never wake up in time to fix it.',
+              targetIndicatorCode: 'B2',
+            },
           ],
           exchanges: [
             {
@@ -1815,6 +2065,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'vasoconstriction',
             'antiplatelet prophylaxis',
           ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l6-m-ice-1',
+              cueLabel: 'Past Quit Barrier: Failed cold turkey 10 years ago with awful irritability',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['smoking', 'quit', 'stopped', 'cigarettes', 'stress', 'irritable'],
+              guardedHesitationReply:
+                'Every doctor tells me to quit, Doctor — easier said than done when work is stressful.',
+              unlockedDisclosureText:
+                'I tried quitting cold turkey ten years ago and felt so miserable and snappy after forty-eight hours that I went straight back to smoking — that is why I hate being lectured about it.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l6-m-ice-2',
+              cueLabel: 'Core Motivation: Last week’s numb arm scared him — wants to walk daughter down the aisle',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['daughter', 'wedding', 'stroke', 'numb', 'arm', 'scared', 'important'],
+              guardedHesitationReply:
+                'I know last week’s turn was a warning sign, Doctor, I just need to handle it at my own pace.',
+              unlockedDisclosureText:
+                'If I am being completely honest, having my left arm go numb last week terrified me — my daughter gets married next summer and I desperately want to be healthy enough to walk her down the aisle.',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l6-m-e1',
@@ -1886,6 +2161,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'peripheral pitting oedema',
             'orthopnoea',
             'diuresis',
+          ],
+          initialPatientState: { trust: 0.42, frustration: 0.40 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l6-n-ice-1',
+              cueLabel: 'Food Culture Barrier: Plain unsalted hospital food tasted awful — fears losing flavour',
+              trustThreshold: 0.54,
+              topicProbeKeywords: ['salt', 'food', 'diet', 'curries', 'cooking', 'flavour', 'taste'],
+              guardedHesitationReply:
+                'I know I have to watch what I eat, Nurse, though plain boiled meals are hard to swallow.',
+              unlockedDisclosureText:
+                'Honestly, Nurse, the plain unsalted hospital food tasted like cardboard to me — if living with heart failure means giving up tasty home curries forever, I do not know how I will manage.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l6-n-ice-2',
+              cueLabel: 'Social Joy Cue: Drinking 4 big mugs of spiced tea with visiting family is her daily comfort',
+              trustThreshold: 0.67,
+              topicProbeKeywords: ['tea', 'fluid', 'mugs', 'cups', 'visitors', 'family', 'drink'],
+              guardedHesitationReply:
+                'I will try cutting back on water, Nurse, though a warm cup now and then keeps me going.',
+              unlockedDisclosureText:
+                'Sharing four big mugs of spiced chai whenever my children and grandchildren pop over is the highlight of my whole day — cutting out tea completely would make me feel terribly lonely.',
+              targetIndicatorCode: 'A4',
+            },
           ],
           exchanges: [
             {
@@ -2147,6 +2447,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'marsh grade',
             'malabsorption enteropathy',
           ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l7-m-ice-1',
+              cueLabel: 'Hidden Cancer Fear: Barely slept worrying the camera biopsy found stomach cancer',
+              trustThreshold: 0.54,
+              topicProbeKeywords: ['cancer', 'biopsy', 'camera', 'sleep', 'worried', 'results'],
+              guardedHesitationReply:
+                'I just want to hear what the biopsy showed straight away, Doctor — waiting has been exhausting.',
+              unlockedDisclosureText:
+                'I have barely slept a wink for two weeks because I convinced myself the camera biopsy had found stomach cancer — hearing it is definitely not cancer feels like a boulder lifting off my chest.',
+              targetIndicatorCode: 'B2',
+            },
+            {
+              id: 'o6-l7-m-ice-2',
+              cueLabel: 'Lifestyle Shock: Overwhelmed realising lifelong removal of roti, pasta, and bakery bread',
+              trustThreshold: 0.67,
+              topicProbeKeywords: ['gluten', 'food', 'roti', 'bread', 'pasta', 'diet', 'eat', 'lifelong'],
+              guardedHesitationReply:
+                'Okay... I guess I will have to read food labels more carefully from now on.',
+              unlockedDisclosureText:
+                'Now that the cancer fear has settled, it is suddenly hitting me how huge this is — can I really never share normal roti, pasta, or bakery bread with my family ever again?',
+              targetIndicatorCode: 'A2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l7-m-e1',
@@ -2218,6 +2543,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'arthroscopic meniscectomy',
             'orthopaedic trauma prioritisation',
             'peri-operative pathway',
+          ],
+          initialPatientState: { trust: 0.38, frustration: 0.48 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l7-n-ice-1',
+              cueLabel: 'Physical Discomfort: Starving since midnight after psyching himself up for weeks',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['hungry', 'fasting', 'breakfast', 'eat', 'midnight', 'tea', 'coffee'],
+              guardedHesitationReply:
+                'Never mind a cup of tea right now, Nurse — I just cannot believe I sat here in a gown all morning for nothing.',
+              unlockedDisclosureText:
+                'I have been starving since midnight and spent three weeks psyching myself up just to walk through those ward doors — my stomach is in knots.',
+              targetIndicatorCode: 'A2',
+            },
+            {
+              id: 'o6-l7-n-ice-2',
+              cueLabel: 'Financial Stress: Self-employed plumber who took unpaid leave and cancelled jobs',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['work', 'business', 'plumber', 'money', 'leave', 'rebook', 'slot'],
+              guardedHesitationReply:
+                'It is just a huge mess to rearrange everything on my end, Nurse.',
+              unlockedDisclosureText:
+                'I run my own small plumbing business — I cancelled a full week of paid jobs and arranged unpaid cover for today, so if I get pushed to the back of a six-month waiting list I will lose serious income.',
+              targetIndicatorCode: 'B2',
+            },
           ],
           exchanges: [
             {
@@ -2479,6 +2829,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'electrocardiogram sinus rhythm',
             'syncope',
           ],
+          initialPatientState: { trust: 0.38, frustration: 0.48 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l8-m-ice-1',
+              cueLabel: 'Neglect Worry: Nobody offered elderly mother water or checked on her for 4 hours',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['wait', 'four hours', 'water', 'comfort', 'checked', 'sorry'],
+              guardedHesitationReply:
+                'I can see the department is busy, Doctor, but four hours with zero explanation is just unacceptable.',
+              unlockedDisclosureText:
+                'She is seventy-nine years old, her lips are parched, and nobody even popped behind the curtain for four hours to tell us why her blood test had to be repeated.',
+              targetIndicatorCode: 'A2',
+            },
+            {
+              id: 'o6-l8-m-ice-2',
+              cueLabel: 'Hidden Fear: Terrified his mother suffered a silent heart attack while waiting',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['heart attack', 'heart', 'blood', 'ecg', 'terrified', 'worried', 'results'],
+              guardedHesitationReply:
+                'I just need straight answers right now about whether she is actually safe.',
+              unlockedDisclosureText:
+                'Honestly, Doctor, my anger is pure terror — I kept watching her look pale on that trolley convinced she had a silent heart attack while we were stuck waiting for blood results.',
+              targetIndicatorCode: 'B2',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l8-m-e1',
@@ -2550,6 +2925,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'multimodal pharmacotherapy',
             'breakthrough nociception',
             'q.d.s.',
+          ],
+          initialPatientState: { trust: 0.38, frustration: 0.48 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l8-n-ice-1',
+              cueLabel: 'Emotional Distress: Heartbroken watching husband grimace in pain for 45 minutes',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['pain', 'minutes', 'sorry', 'husband', 'relief', 'waiting'],
+              guardedHesitationReply:
+                'Please just get him his tablets first, Nurse — he hates making a fuss.',
+              unlockedDisclosureText:
+                'He is such a proud man and never complains, so watching him grip the bedrails grimacing for forty-five minutes after pressing the bell completely broke my heart.',
+              targetIndicatorCode: 'A2',
+            },
+            {
+              id: 'o6-l8-n-ice-2',
+              cueLabel: 'Trust Fear: Fears he will be neglected overnight once visiting hours end',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['night', 'overnight', 'neglected', 'bell', 'schedule', 'handover', 'leave'],
+              guardedHesitationReply:
+                'I just hope the next shift keeps a closer eye on his chart, Nurse.',
+              unlockedDisclosureText:
+                'Once visiting hours end at eight tonight I have to go home, and I am terrified he will lie here forgotten in agony overnight unless his pain times are clearly tracked.',
+              targetIndicatorCode: 'B2',
+            },
           ],
           exchanges: [
             {
@@ -2809,6 +3209,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'diplopia',
             'neurological deterioration',
           ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l9-m-ice-1',
+              cueLabel: 'Home Supervision Gap: Flatmate works late shifts — initially planned to drive home alone',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['home', 'drive', 'driving', 'flatmate', 'alone', 'tonight', 'stay'],
+              guardedHesitationReply:
+                'I feel pretty clear-headed now, Doctor — my flat is only ten minutes up the road.',
+              unlockedDisclosureText:
+                'To be honest, my car is parked outside and my flatmate does not get back until nine tonight, so I was just planning to drive myself back and sleep it off.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l9-m-ice-2',
+              cueLabel: 'Hidden Priority: Desperate to play Saturday’s rugby championship final in 6 days',
+              trustThreshold: 0.67,
+              topicProbeKeywords: ['rugby', 'match', 'saturday', 'play', 'sport', 'captain', 'final'],
+              guardedHesitationReply:
+                'I will take it easy for a couple of days, Doctor, then see how my head feels by the weekend.',
+              unlockedDisclosureText:
+                'Look, I am captain and our championship final is this Saturday — I have trained all season for it, so sitting on the sidelines feels awful unless it is genuinely dangerous to take another knock.',
+              targetIndicatorCode: 'A4',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l9-m-e1',
@@ -2880,6 +3305,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'pyrexia',
             'incisional erythema',
             'sepsis criteria',
+          ],
+          initialPatientState: { trust: 0.42, frustration: 0.38 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l9-n-ice-1',
+              cueLabel: 'Wound Risk Plan: Plans a long hot bubble bath tonight once home',
+              trustThreshold: 0.54,
+              topicProbeKeywords: ['bath', 'shower', 'wash', 'wound', 'dressing', 'soak', 'water'],
+              guardedHesitationReply:
+                'I cannot wait to get home and freshen up properly tonight, Nurse.',
+              unlockedDisclosureText:
+                'Honestly, the very first thing I was planning tonight was a long hot bubble bath to wash off the hospital smell — I did not realise soaking the stitches could open the wound.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l9-n-ice-2',
+              cueLabel: 'Work Pressure: Freelance videographer booked to lift heavy camera gear in 3 days',
+              trustThreshold: 0.67,
+              topicProbeKeywords: ['work', 'lifting', 'heavy', 'camera', 'shoot', 'job', 'rest'],
+              guardedHesitationReply:
+                'I will try to take it fairly light for a couple of days, Nurse.',
+              unlockedDisclosureText:
+                'I have a paid wedding shoot booked in three days where I carry heavy camera rigs and tripods — I was worried about letting the client down if I do not show up.',
+              targetIndicatorCode: 'A4',
+            },
           ],
           exchanges: [
             {
@@ -3141,6 +3591,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'glomerular filtration rate',
             'nsaid-induced aki',
           ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l10-m-ice-1',
+              cueLabel: 'Adherence Secret: Took over-the-counter ibuprofen because it worked 5 years ago',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['ibuprofen', 'painkiller', 'tablets', 'anti-inflammatory', 'kidney', 'took'],
+              guardedHesitationReply:
+                'When a toe throbs like this you grab whatever is in the bathroom cabinet, Doctor.',
+              unlockedDisclosureText:
+                'I took ibuprofen three times yesterday because it cleared my last gout attack five years ago — nobody warned me back then that it could hurt my kidneys now.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l10-m-ice-2',
+              cueLabel: 'Livelihood Pressure: Runs family hardware store — terrified of losing a full week of work',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['work', 'store', 'shop', 'stand', 'family', 'fast', 'relief'],
+              guardedHesitationReply:
+                'I just need something strong that gets me back on my feet fast, Doctor.',
+              unlockedDisclosureText:
+                'I run our family hardware shop on my feet all day and cannot afford a week closed — I only pushed back on stopping ibuprofen because I am desperate for fast relief that keeps my kidneys safe.',
+              targetIndicatorCode: 'A4',
+            },
+          ],
           exchanges: [
             {
               id: 'o6-l10-m-e1',
@@ -3227,6 +3702,31 @@ const O6_CONTENT_BY_ID: Record<string, OetAuthoredLessonContent> = {
             'iddsi level 2 viscosity',
             'percutaneous endoscopic gastrostomy',
             'caregiver fatigue syndrome',
+          ],
+          initialPatientState: { trust: 0.40, frustration: 0.42 },
+          gatedIceSecrets: [
+            {
+              id: 'o6-l10-n-ice-1',
+              cueLabel: 'Safety Secret: Gave Sean normal thin tea twice because he cried missing it',
+              trustThreshold: 0.55,
+              topicProbeKeywords: ['tea', 'thickener', 'drinks', 'swallow', 'cough', 'thin', 'fluids'],
+              guardedHesitationReply:
+                'I use the thickener powder almost every single time, Nurse — he just hates the texture sometimes.',
+              unlockedDisclosureText:
+                'Please do not judge me, Nurse — I gave Sean normal thin tea twice this week because he broke down crying saying thickened tea tasted dreadful, and then he coughed badly afterwards.',
+              targetIndicatorCode: 'B1',
+            },
+            {
+              id: 'o6-l10-n-ice-2',
+              cueLabel: 'Carer Burnout & Guilt: Running on 4 hours sleep for 2 months — feels like a "bad wife" accepting respite',
+              trustThreshold: 0.68,
+              topicProbeKeywords: ['sleep', 'tired', 'exhausted', 'respite', 'break', 'guilt', 'wife', 'help'],
+              guardedHesitationReply:
+                'I promised to look after him in sickness and in health, Nurse — I can keep going.',
+              unlockedDisclosureText:
+                'I have been running on four hours of broken sleep for two solid months and I am at breaking point, yet I feel like a terrible, selfish wife if I let a respite carer sit with Sean for even one afternoon.',
+              targetIndicatorCode: 'A2',
+            },
           ],
           exchanges: [
             {
