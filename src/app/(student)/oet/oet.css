@@ -2998,3 +2998,243 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================================
+ * Wave OET-D2 — 3-Mode Clinical Writing Workbench, Serial Vitals Matrix,
+ * Exam-Strict No-Pen Lock, Redline Surgery & Blind OET Assessor Lab
+ * Strictly route-scoped to /oet, >= 12px floor, Forest-Emerald & Warm-Gold.
+ * ========================================================================== */
+
+.oet-workbench-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-nopen-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #D97706;
+  background: #FFFBEB;
+  color: #78350F;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.oet-nopen-toggle-pill.is-active {
+  background: #78350F;
+  border-color: #78350F;
+  color: #FEF3C7;
+}
+
+.oet-nopen-rule-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #D97706;
+  color: #78350F;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.oet-shorthand-drawer {
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  overflow: hidden;
+}
+
+.oet-shorthand-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: #F8FAFC;
+  border: none;
+  color: #064E3B;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.oet-shorthand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.oet-shorthand-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #F0FDF9;
+  border: 1px solid #A7F3D0;
+  font-size: 12.5px;
+  color: #0F172A;
+}
+
+.oet-serial-matrix-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-serial-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.oet-serial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #0F172A;
+}
+
+.oet-serial-table th,
+.oet-serial-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #E2E8F0;
+  vertical-align: top;
+}
+
+.oet-serial-table th {
+  background: #F0FDF9;
+  color: #064E3B;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.oet-serial-sig-pill {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.oet-serial-sig-pill.is-critical_keep {
+  background: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #065F46;
+}
+
+.oet-serial-sig-pill.is-trend_synthesize {
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+}
+
+.oet-serial-sig-pill.is-normal_omit {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+}
+
+.oet-redline-workbench,
+.oet-calibration-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oet-redline-split,
+.oet-calibration-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.oet-redline-checklist-col,
+.oet-redline-items-stack,
+.oet-calibration-sliders-stack,
+.oet-calibration-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-redline-defect-row {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-redline-defect-row.is-remaining {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.oet-redline-defect-row.is-excised {
+  background: #ECFDF5;
+  border-color: #34D399;
+}
+
+.oet-redline-facts-pills,
+.oet-calibration-anchor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oet-calibration-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oet-calibration-slider-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-calibration-range {
+  width: 100%;
+  accent-color: #0F766E;
+  cursor: pointer;
+}
+
+.oet-writing-rigor-banner {
+  border-color: #D97706;
+  background: linear-gradient(135deg, #FFFBEB 0%, #ECFDF5 100%);
+}
+
+@media (max-width: 1079px) {
+  .oet-redline-split,
+  .oet-calibration-split,
+  .oet-calibration-facts-grid,
+  .oet-shorthand-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

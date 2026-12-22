@@ -35,8 +35,12 @@ import {
   roundToOetTenPointStep,
 } from '@/lib/oet/score-math';
 import { gradeOetSpeakingSubmission } from '@/lib/oet/speaking-groq-grader';
-import { evaluateOetCaseNoteTriage } from '@/lib/oet/writing-evaluator';
+import {
+  evaluateOetCaseNoteTriage,
+  evaluateOetRedlineSurgery,
+} from '@/lib/oet/writing-evaluator';
 import { gradeOetWritingSubmission } from '@/lib/oet/writing-groq-grader';
+import { OET_REDLINE_SURGERY_BY_LESSON_ID } from '@/lib/oet/writing-rigor-corpus';
 import { checkRateLimit } from '@/lib/rate-limit';
 import {
   createSupabaseServerClient,
@@ -49,6 +53,8 @@ import type {
   OetErrorGenomeId,
   OetMockAttemptSummary,
   OetRecallIntervalDays,
+  OetRedlineDefectTag,
+  OetRedlineSurgeryEvaluation,
   OetRegulatorId,
   OetRegulatorPaperVerdict,
   OetRegulatorVerdict,
@@ -1280,6 +1286,276 @@ export async function submitOetWritingMasteryAction(
     triage,
     completedStages: nextStages,
     queuedRecallTags,
+  };
+}
+
+const submitOetRedlineSurgerySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  editedDraftText: z.string().min(20).max(8000),
+});
+
+export interface SubmitOetRedlineSurgeryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: OetRedlineSurgeryEvaluation | null;
+  completedStages: number[];
+  queuedRecallTags: OetErrorGenomeId[];
+}
+
+const REDLINE_DEFECT_TO_GENOME_TAG: Record<
+  OetRedlineDefectTag,
+  OetErrorGenomeId
+> = {
+  buried_purpose: 'eg_oet_03_buried_letter_purpose',
+  dumped_distractors: 'eg_oet_02_chronological_case_dump',
+  bureaucratic_calque: 'eg_oet_04_direct_imperative_advice',
+  subjective_or_judgmental: 'eg_oet_04_direct_imperative_advice',
+  unsafe_abbrev_or_timeline: 'eg_oet_09_drug_dosage_si_orthography',
+  bloated_word_count: 'eg_oet_02_chronological_case_dump',
+};
+
+export async function submitOetRedlineSurgeryAction(
+  input: z.input<typeof submitOetRedlineSurgerySchema>
+): Promise<SubmitOetRedlineSurgeryResult> {
+  const parsed = submitOetRedlineSurgerySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Please edit the flawed clinical letter before verifying Redline Surgery.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  const { lessonId, editedDraftText } = parsed.data;
+  const authored = OET_AUTHORED_LESSONS_BY_ID[lessonId];
+  const challenge = OET_REDLINE_SURGERY_BY_LESSON_ID[lessonId];
+
+  if (!authored || !challenge) {
+    return {
+      ok: false,
+      error: 'Redline Surgery challenge not found for this OET lesson.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  const studio = authored.content.clinicalStudio;
+  if (studio.kind !== 'writing_case_notes') {
+    return {
+      ok: false,
+      error: 'This clinical lesson does not host a Writing Redline Surgery studio.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  const auth = await getAuthenticatedOetClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to verify and save your Redline Surgery result.',
+      evaluation: null,
+      completedStages: [],
+      queuedRecallTags: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`oet-redline:${auth.user.id}`, 24, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error:
+          'You have verified several redline edits rapidly — please wait a moment and try again.',
+        evaluation: null,
+        completedStages: [],
+        queuedRecallTags: [],
+      };
+    }
+  }
+
+  const packet = studio.tracks[challenge.profession];
+  const evaluation = evaluateOetRedlineSurgery({
+    packet,
+    challenge,
+    editedDraftText,
+  });
+
+  const tagSet = new Set<OetErrorGenomeId>(
+    evaluation.upgradedWritingEvaluation.triggeredErrorGenomeIds
+  );
+  for (const remaining of evaluation.remainingDefects) {
+    tagSet.add(REDLINE_DEFECT_TO_GENOME_TAG[remaining.tag]);
+  }
+  const queuedRecallTags = Array.from(tagSet);
+  const nextDueIso = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const masteryScorePct = Math.round(
+    (evaluation.upgradedWritingEvaluation.rawTotalOutOf38 / 38) * 100
+  );
+  const payloadSummary = {
+    studioKind: 'writing_redline_surgery',
+    professionTrack: challenge.profession,
+    challengeId: challenge.id,
+    editedDraftText: editedDraftText.slice(0, 8000),
+    passedSurgery: evaluation.passedSurgery,
+    bodyWordCount: evaluation.bodyWordCount,
+    removedDefectTags: evaluation.removedDefectTags,
+    remainingDefectsCount: evaluation.remainingDefects.length,
+    scaledScore: evaluation.upgradedWritingEvaluation.scaledScore,
+  };
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewOetStore();
+    const existing =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyOetLessonProgress(
+        lessonId,
+        authored.slot.moduleId,
+        challenge.profession
+      );
+    const nextStages = evaluation.passedSurgery
+      ? normalizeOetCompletedStages([...existing.completedStages, 3])
+      : existing.completedStages;
+
+    store.progressByLessonId[lessonId] = {
+      ...existing,
+      professionTrack: challenge.profession,
+      completedStages: nextStages,
+      masteryPassed: existing.masteryPassed || evaluation.passedSurgery,
+      masteryScorePct: Math.max(existing.masteryScorePct ?? 0, masteryScorePct),
+      estimatedScaledScore: Math.max(
+        existing.estimatedScaledScore ?? 0,
+        evaluation.upgradedWritingEvaluation.scaledScore
+      ),
+      masteryPayload: payloadSummary,
+      updatedAt: new Date().toISOString(),
+    };
+
+    if (!evaluation.passedSurgery) {
+      for (const tag of queuedRecallTags) {
+        const itemKey = `redline-${tag}`;
+        store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+          lessonId,
+          itemKey,
+          errorGenomeTag: tag,
+          intervalIndex: 0,
+          intervalDays: 1,
+          nextDueAt: nextDueIso,
+          lastReviewedAt: new Date().toISOString(),
+          mastered: false,
+        };
+      }
+    }
+
+    revalidatePath('/oet');
+    revalidatePath(`/oet/lessons/${lessonId}`);
+    return {
+      ok: true,
+      evaluation,
+      completedStages: nextStages,
+      queuedRecallTags: evaluation.passedSurgery ? [] : queuedRecallTags,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const { data: existingRow, error: selectErr } = await supabase
+    .from('oet_lesson_progress')
+    .select('completed_stages, mastery_passed, mastery_score_pct, estimated_scaled_score')
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  if (selectErr && isMissingOetTableError(selectErr)) {
+    const store = getDevPreviewOetStore();
+    const existing =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyOetLessonProgress(
+        lessonId,
+        authored.slot.moduleId,
+        challenge.profession
+      );
+    const nextStages = evaluation.passedSurgery
+      ? normalizeOetCompletedStages([...existing.completedStages, 3])
+      : existing.completedStages;
+    store.progressByLessonId[lessonId] = {
+      ...existing,
+      professionTrack: challenge.profession,
+      completedStages: nextStages,
+      masteryPassed: existing.masteryPassed || evaluation.passedSurgery,
+      masteryScorePct: Math.max(existing.masteryScorePct ?? 0, masteryScorePct),
+      estimatedScaledScore: Math.max(
+        existing.estimatedScaledScore ?? 0,
+        evaluation.upgradedWritingEvaluation.scaledScore
+      ),
+      masteryPayload: payloadSummary,
+      updatedAt: new Date().toISOString(),
+    };
+    return {
+      ok: true,
+      evaluation,
+      completedStages: nextStages,
+      queuedRecallTags: evaluation.passedSurgery ? [] : queuedRecallTags,
+    };
+  }
+
+  const nextStages = evaluation.passedSurgery
+    ? normalizeOetCompletedStages([...(existingRow?.completed_stages ?? []), 3])
+    : normalizeOetCompletedStages(existingRow?.completed_stages ?? []);
+
+  await supabase.from('oet_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: authored.slot.moduleId,
+      profession_track: challenge.profession,
+      completed_stages: nextStages,
+      mastery_passed: Boolean(
+        existingRow?.mastery_passed || evaluation.passedSurgery
+      ),
+      mastery_score_pct: Math.max(
+        existingRow?.mastery_score_pct ?? 0,
+        masteryScorePct
+      ),
+      estimated_scaled_score: Math.max(
+        existingRow?.estimated_scaled_score ?? 0,
+        evaluation.upgradedWritingEvaluation.scaledScore
+      ),
+      mastery_payload: payloadSummary as unknown as Json,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  if (!evaluation.passedSurgery && queuedRecallTags.length > 0) {
+    const recallRows = queuedRecallTags.map((tag) => ({
+      user_id: user.id,
+      lesson_id: lessonId,
+      item_key: `redline-${tag}`,
+      error_genome_tag: tag,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nextDueIso,
+      last_reviewed_at: new Date().toISOString(),
+      mastered: false,
+    }));
+    await supabase
+      .from('oet_recall_items')
+      .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+  }
+
+  revalidatePath('/oet');
+  revalidatePath(`/oet/lessons/${lessonId}`);
+  return {
+    ok: true,
+    evaluation,
+    completedStages: nextStages,
+    queuedRecallTags: evaluation.passedSurgery ? [] : queuedRecallTags,
   };
 }
 

@@ -833,6 +833,48 @@ export function OetHubClient({
                     </div>
                   ) : null}
 
+                  {/* Wave OET-D2 Clinical Writing Rigor Banner inside O5 */}
+                  {mod.id === 'o5' ? (
+                    <div className="oet-idiom-banner oet-writing-rigor-banner">
+                      <div className="oet-idiom-banner-copy">
+                        <div className="oet-module-eyebrow">
+                          <span className="oet-gold-crest">
+                            NEW: 35+ ENTRY HOSPITAL CHARTS · REDLINE SURGERY ·
+                            BLIND ASSESSOR LAB
+                          </span>
+                          <span className="oet-scope-pill">
+                            Exam-Strict 5m No-Pen Lock · CBLA Trap Linters
+                          </span>
+                        </div>
+                        <div className="oet-lesson-card-title">
+                          3-Mode Clinical Writing Workbench Inside Every O5
+                          Studio
+                        </div>
+                        <p className="oet-module-subtitle">
+                          Practice authentic telegraphic ward shorthand &amp;
+                          serial vitals matrices (33 raw entries on O5-L2,
+                          O5-L9, O5-L10), excise 310 C+ defects in Redline
+                          Surgery, and calibrate your grading eye across 6
+                          anonymized OET assessor scripts.
+                        </p>
+                      </div>
+                      <div className="oet-idiom-banner-actions">
+                        <Link
+                          href={`/oet/lessons/o5-l9?profession=${encodeURIComponent(activeProfession)}`}
+                          className="btn btn-primary btn-sm"
+                        >
+                          <span>Launch 33-Entry Capstone Studio (O5-L9) →</span>
+                        </Link>
+                        <Link
+                          href={`/oet/lessons/o5-l1?profession=${encodeURIComponent(activeProfession)}`}
+                          className="btn btn-outline-teal btn-sm"
+                        >
+                          <span>Open Redline &amp; Assessor Lab (O5-L1)</span>
+                        </Link>
+                      </div>
+                    </div>
+                  ) : null}
+
                   {/* Skill Lessons (O1–O6) */}
                   {mod.lessons ? (
                     <>

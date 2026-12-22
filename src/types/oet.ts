@@ -500,6 +500,23 @@ export interface OetCaseNoteBullet {
   triageRationale: string;
 }
 
+export interface OetShorthandGlossaryEntry {
+  shorthand: string;
+  expansion: string;
+}
+
+export type OetSerialRowClinicalSignificance =
+  | 'critical_keep'
+  | 'trend_synthesize'
+  | 'normal_omit';
+
+export interface OetSerialLabOrVitalRow {
+  timestampLabel: string;
+  parameterLabel: string;
+  valueText: string;
+  clinicalSignificance: OetSerialRowClinicalSignificance;
+}
+
 export interface OetProfessionWritingCasePacket {
   profession: OetActiveProfession;
   caseTitle: string;
@@ -511,6 +528,8 @@ export interface OetProfessionWritingCasePacket {
   writingTaskInstruction: string;
   expectedPurposeVerbsAndKeywords: string[];
   caseNotes: OetCaseNoteBullet[];
+  shorthandGlossary?: OetShorthandGlossaryEntry[];
+  serialLabOrVitalRows?: OetSerialLabOrVitalRow[];
   forbiddenJargonForLayLetter?: string[];
   modelGradeALetter: string;
   modelBodyWordCount: number;
@@ -611,6 +630,9 @@ export interface OetWritingDraftScan {
   authoritarianImperativeMatches: string[];
   informalRegisterMatches: string[];
   judgmentalLabelMatches: string[];
+  bureaucraticCalqueMatches: string[];
+  subjectiveAdjectiveMatches: string[];
+  thirdPersonRecipientAwarenessMatches: string[];
   unsafeAbbreviationMatches: OetUnsafeAbbreviationMatch[];
   clinicalGrammarSlips: OetClinicalGrammarSlipMatch[];
   liveWarnings: string[];
@@ -642,6 +664,90 @@ export interface OetWritingEvaluationResult {
   upgradeActions: string[];
   triggeredErrorGenomeIds: OetErrorGenomeId[];
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
+/* ============================================================================
+ * Wave OET-D2 — Redline Surgery (310 C+ -> 450 A) & Blind OET Assessor Lab
+ * ========================================================================== */
+
+export type OetRedlineDefectTag =
+  | 'buried_purpose'
+  | 'dumped_distractors'
+  | 'bureaucratic_calque'
+  | 'subjective_or_judgmental'
+  | 'unsafe_abbrev_or_timeline'
+  | 'bloated_word_count';
+
+export interface OetRedlineEmbeddedDefect {
+  tag: OetRedlineDefectTag;
+  offendingSubstring: string;
+  surgicalFixInstruction: string;
+}
+
+export interface OetRedlineSurgeryChallenge {
+  id: string;
+  lessonId: string;
+  profession: OetActiveProfession;
+  title: string;
+  flawedDraftText: string;
+  baselineFlawedScore: number;
+  embeddedDefects: OetRedlineEmbeddedDefect[];
+  mustPreserveClinicalFacts: string[];
+  targetMinBodyWords: number;
+  targetMaxBodyWords: number;
+}
+
+export interface OetRedlineSurgeryEvaluation {
+  removedDefectTags: OetRedlineDefectTag[];
+  remainingDefects: OetRedlineEmbeddedDefect[];
+  preservedFactsCount: number;
+  totalRequiredFacts: number;
+  missingClinicalFacts: string[];
+  bodyWordCount: number;
+  withinWordBudget: boolean;
+  upgradedWritingEvaluation: OetWritingEvaluationResult;
+  passedSurgery: boolean;
+}
+
+export interface OetBlindCalibrationAnchorScript {
+  id: string;
+  title: string;
+  profession: OetActiveProfession;
+  taskSummary: string;
+  essentialCaseFacts: string[];
+  distractorCaseFacts: string[];
+  candidateLetterText: string;
+  josPredictiveQuestion: string;
+  josPredictiveOptions: [string, string, string];
+  josCorrectOption: string;
+  officialScores: OetWritingCriteriaScores;
+  officialScaledScore: number;
+  officialGrade: OetGradeLetter;
+  assessorCommentaryByCriterion: OetWritingCriteriaNotes;
+}
+
+export interface OetBlindCalibrationCriterionDelta {
+  user: number;
+  official: number;
+  delta: number;
+  note: string;
+}
+
+export interface OetBlindCalibrationEvaluation {
+  anchorId: string;
+  josCueCorrect: boolean;
+  purposeExactMatch: boolean;
+  meanAbsoluteCriterionError: number;
+  calibrationAccuracyPct: number;
+  calibrated: boolean;
+  criterionDeltas: Record<
+    OetWritingCriterionId,
+    OetBlindCalibrationCriterionDelta
+  >;
+  inflationBiasLabel:
+    | 'well_calibrated'
+    | 'over_generous_inflation'
+    | 'over_strict';
 }
 
 /* ============================================================================

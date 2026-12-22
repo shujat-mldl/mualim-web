@@ -4,7 +4,10 @@ import { useEffect, useMemo, useState, useTransition } from 'react';
 import {
   AlertTriangle,
   Award,
+  BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   Eye,
@@ -14,6 +17,9 @@ import {
   Pause,
   PenLine,
   Play,
+  RotateCcw,
+  Scale,
+  Scissors,
   ShieldCheck,
   Sparkles,
   Stethoscope,
@@ -22,12 +28,21 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
-import { submitOetWritingMasteryAction } from '@/lib/oet/actions';
+import {
+  submitOetRedlineSurgeryAction,
+  submitOetWritingMasteryAction,
+} from '@/lib/oet/actions';
 import { OET_REGULATOR_PROFILES } from '@/lib/oet/score-math';
 import {
+  evaluateOetBlindAssessorCalibration,
   evaluateOetCaseNoteTriage,
+  evaluateOetRedlineSurgery,
   scanOetClinicalLetterDraft,
 } from '@/lib/oet/writing-evaluator';
+import {
+  OET_BLIND_CALIBRATION_ANCHORS,
+  OET_REDLINE_SURGERY_BY_LESSON_ID,
+} from '@/lib/oet/writing-rigor-corpus';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -36,13 +51,16 @@ import {
 } from '@/lib/speech/tts';
 import type {
   OetActiveProfession,
+  OetBlindCalibrationEvaluation,
   OetCaseNoteBullet,
   OetCaseNoteTriageDecision,
   OetCaseNoteTriageEvaluation,
   OetLetterGenre,
   OetProfessionWritingCasePacket,
+  OetRedlineSurgeryEvaluation,
   OetRegulatorId,
   OetWritingCaseNotesStudioStage,
+  OetWritingCriteriaScores,
   OetWritingCriterionId,
   OetWritingEvaluationResult,
 } from '@/types/oet';
@@ -61,6 +79,22 @@ interface OetCaseNoteWritingStudioProps {
 
 type StudioPhase = 'reading_triage' | 'writing_draft';
 type MobilePaneTab = 'notes' | 'editor';
+type WorkbenchModeTab = 'letter_studio' | 'redline_surgery' | 'blind_assessor';
+
+const SERIAL_SIGNIFICANCE_LABELS = {
+  critical_keep: 'Critical Keep',
+  trend_synthesize: 'Synthesize Trend',
+  normal_omit: 'Normal / Omit',
+} as const;
+
+const DEFAULT_CALIBRATION_SCORES: OetWritingCriteriaScores = {
+  purpose: 2,
+  content: 5,
+  conciseness_clarity: 5,
+  genre_style: 5,
+  organisation_layout: 5,
+  language: 5,
+};
 
 const GENRE_BADGE_LABELS: Record<OetLetterGenre, string> = {
   new_specialist_referral: 'New Specialist Referral',
@@ -199,10 +233,33 @@ export function OetCaseNoteWritingStudio({
 
   const [activeProfession, setActiveProfession] =
     useState<OetActiveProfession>(initialProfession);
+  const [workbenchTab, setWorkbenchTab] =
+    useState<WorkbenchModeTab>('letter_studio');
   const [phase, setPhase] = useState<StudioPhase>(
     savedDraft.trim().length > 0 ? 'writing_draft' : 'reading_triage'
   );
+  const [examStrictNoPenLock, setExamStrictNoPenLock] = useState(false);
+  const [shorthandKeyOpen, setShorthandKeyOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobilePaneTab>('notes');
+
+  // Mode Tab 2 — Redline Surgery (310 C+ -> 450 A) state
+  const redlineChallenge = OET_REDLINE_SURGERY_BY_LESSON_ID[lessonId] ?? null;
+  const [redlineDraft, setRedlineDraft] = useState<string>(
+    redlineChallenge?.flawedDraftText ?? ''
+  );
+  const [redlineVerifiedEval, setRedlineVerifiedEval] =
+    useState<OetRedlineSurgeryEvaluation | null>(null);
+  const [isVerifyingRedline, startRedlineTransition] = useTransition();
+
+  // Mode Tab 3 — Blind OET Assessor Calibration Lab (JOS-c) state
+  const [selectedAnchorId, setSelectedAnchorId] = useState<string>(
+    OET_BLIND_CALIBRATION_ANCHORS[0]?.id ?? 'oet-cal-01'
+  );
+  const [selectedJosOption, setSelectedJosOption] = useState<string>('');
+  const [assessorScores, setAssessorScores] =
+    useState<OetWritingCriteriaScores>(DEFAULT_CALIBRATION_SCORES);
+  const [calibrationResult, setCalibrationResult] =
+    useState<OetBlindCalibrationEvaluation | null>(null);
 
   // Dual-phase timer state (5m Reading & Triage -> 40m Drafting)
   const [clockRunning, setClockRunning] = useState(false);
@@ -303,6 +360,107 @@ export function OetCaseNoteWritingStudio({
     return scanOetClinicalLetterDraft(packet, activeDraft);
   }, [packet, activeDraft]);
 
+  const totalRawChartEntries =
+    packet.caseNotes.length + (packet.serialLabOrVitalRows?.length ?? 0);
+
+  const isNoPenLocked =
+    examStrictNoPenLock &&
+    phase === 'reading_triage' &&
+    readingSecondsLeft > 0;
+
+  const redlinePacket = redlineChallenge
+    ? studio.tracks[redlineChallenge.profession]
+    : null;
+
+  const liveRedlinePreview = useMemo(() => {
+    if (!redlineChallenge || !redlinePacket) return null;
+    return evaluateOetRedlineSurgery({
+      packet: redlinePacket,
+      challenge: redlineChallenge,
+      editedDraftText: redlineDraft,
+    });
+  }, [redlineChallenge, redlinePacket, redlineDraft]);
+
+  const activeCalibrationAnchor = useMemo(() => {
+    return (
+      OET_BLIND_CALIBRATION_ANCHORS.find((a) => a.id === selectedAnchorId) ??
+      OET_BLIND_CALIBRATION_ANCHORS[0]!
+    );
+  }, [selectedAnchorId]);
+
+  function handleSelectCalibrationAnchor(nextAnchorId: string) {
+    setSelectedAnchorId(nextAnchorId);
+    setSelectedJosOption('');
+    setAssessorScores(DEFAULT_CALIBRATION_SCORES);
+    setCalibrationResult(null);
+  }
+
+  function handleToggleExamStrictLock() {
+    setExamStrictNoPenLock((prev) => {
+      const next = !prev;
+      if (next && phase === 'reading_triage' && readingSecondsLeft > 0) {
+        setClockRunning(true);
+      }
+      return next;
+    });
+  }
+
+  function handleVerifyRedlineSurgery() {
+    if (!redlineChallenge) return;
+    if (redlineDraft.trim().length < 20) {
+      showToast(
+        'Edit the flawed 310 C+ draft before verifying your surgical redline.',
+        'warn'
+      );
+      return;
+    }
+    startRedlineTransition(async () => {
+      const res = await submitOetRedlineSurgeryAction({
+        lessonId,
+        editedDraftText: redlineDraft,
+      });
+      if (!res.ok || !res.evaluation) {
+        showToast(
+          res.error ?? 'Could not verify Redline Surgery right now.',
+          'warn'
+        );
+        return;
+      }
+      setRedlineVerifiedEval(res.evaluation);
+      if (res.evaluation.passedSurgery) {
+        onEvaluationSaved(res.completedStages, true);
+      }
+      showToast(
+        res.evaluation.passedSurgery
+          ? `Surgical Redline Passed! Upgraded to ${res.evaluation.upgradedWritingEvaluation.scaledScore} (Grade ${res.evaluation.upgradedWritingEvaluation.grade}) at ${res.evaluation.bodyWordCount} body words.`
+          : `Surgery incomplete: ${res.evaluation.remainingDefects.length} defect(s) remaining, ${res.evaluation.missingClinicalFacts.length} fact(s) missing, ${res.evaluation.bodyWordCount} body words.`,
+        res.evaluation.passedSurgery ? 'success' : 'warn'
+      );
+    });
+  }
+
+  function handleRunBlindAssessorComparison() {
+    if (!selectedJosOption) {
+      showToast(
+        'Complete the 1-step JOS-c Predictive Cue Check before comparing with the official OET assessor.',
+        'warn'
+      );
+      return;
+    }
+    const result = evaluateOetBlindAssessorCalibration({
+      anchor: activeCalibrationAnchor,
+      selectedJosOption,
+      userScores: assessorScores,
+    });
+    setCalibrationResult(result);
+    showToast(
+      result.calibrated
+        ? `Calibrated Assessor (${result.calibrationAccuracyPct}% accuracy · MAE ${result.meanAbsoluteCriterionError})`
+        : `Calibration Gap Detected (${result.calibrationAccuracyPct}% accuracy · MAE ${result.meanAbsoluteCriterionError}) — inspect official CBLA deltas below.`,
+      result.calibrated ? 'success' : 'warn'
+    );
+  }
+
   function handleSwitchProfession(nextProf: OetActiveProfession) {
     if (nextProf === activeProfession) return;
     stopSpeechPlayback();
@@ -315,6 +473,7 @@ export function OetCaseNoteWritingStudio({
     bulletId: string,
     decision: OetCaseNoteTriageDecision
   ) {
+    if (isNoPenLocked) return;
     if (!clockRunning && phase === 'reading_triage') {
       setClockRunning(true);
     }
@@ -340,6 +499,7 @@ export function OetCaseNoteWritingStudio({
   }
 
   function handleUnlockEditor(checkTriageFirst: boolean) {
+    if (isNoPenLocked) return;
     if (checkTriageFirst && taggedCount > 0) {
       const result = evaluateOetCaseNoteTriage(packet, activeTriage);
       setTriageCheckedByTrack((prev) => ({
@@ -491,88 +651,173 @@ export function OetCaseNoteWritingStudio({
           </div>
         </div>
 
-        {/* Dual-Phase OET Timer & Phase Controls */}
-        <div className="oet-writing-timer-bar">
-          <div className="oet-reading-cmd-pills">
-            <span
-              className={`oet-cutoff-chip${phase === 'reading_triage' ? ' is-gold' : ''}`}
-            >
-              {phase === 'reading_triage' ? (
-                <Lock size={13} aria-hidden="true" />
-              ) : (
-                <Unlock size={13} aria-hidden="true" />
-              )}
-              <span>
-                {phase === 'reading_triage'
-                  ? 'Phase 1: 5m Reading & Triage'
-                  : 'Phase 2: 40m Clinical Letter Drafting'}
-              </span>
+        {/* 3-Mode Clinical Writing Workbench Switcher */}
+        <div
+          className="oet-workbench-tabs"
+          role="tablist"
+          aria-label="Clinical writing workbench modes"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={workbenchTab === 'letter_studio'}
+            className={`oet-sim-tab-btn${workbenchTab === 'letter_studio' ? ' is-active' : ''}`}
+            onClick={() => setWorkbenchTab('letter_studio')}
+          >
+            <PenLine size={14} aria-hidden="true" />
+            <span>1. Full Letter Studio</span>
+            <span className="oet-sim-tab-badge mono">
+              {totalRawChartEntries} entries
             </span>
+          </button>
 
-            <span
-              className={`oet-timer-pill mono${timerUrgent ? ' is-urgent' : ''}`}
-            >
-              <Clock size={14} aria-hidden="true" />
-              <span>{formatClock(currentTimerSeconds)}</span>
-            </span>
-
+          {redlineChallenge ? (
             <button
               type="button"
-              className="btn btn-outline-teal btn-sm"
-              onClick={() => setClockRunning((prev) => !prev)}
+              role="tab"
+              aria-selected={workbenchTab === 'redline_surgery'}
+              className={`oet-sim-tab-btn${workbenchTab === 'redline_surgery' ? ' is-active' : ''}`}
+              onClick={() => setWorkbenchTab('redline_surgery')}
             >
-              {clockRunning ? (
-                <>
-                  <Pause size={14} aria-hidden="true" />
-                  <span>Pause Clock</span>
-                </>
-              ) : (
-                <>
-                  <Play size={14} aria-hidden="true" />
-                  <span>Start Clock</span>
-                </>
-              )}
+              <Scissors size={14} aria-hidden="true" />
+              <span>2. Redline Surgery (310 C+ → 450 A)</span>
+              <span className="oet-sim-tab-badge mono">
+                {redlineChallenge.embeddedDefects.length} defects
+              </span>
             </button>
+          ) : null}
 
-            <span className="oet-scope-pill mono">
-              Target ({regulatorProfile.fullName.split(' ')[0]}): Writing{' '}
-              {regulatorProfile.targetCutoffs.writing}+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={workbenchTab === 'blind_assessor'}
+            className={`oet-sim-tab-btn${workbenchTab === 'blind_assessor' ? ' is-active' : ''}`}
+            onClick={() => setWorkbenchTab('blind_assessor')}
+          >
+            <Scale size={14} aria-hidden="true" />
+            <span>3. Blind OET Assessor Lab (JOS-c)</span>
+            <span className="oet-sim-tab-badge mono">
+              {OET_BLIND_CALIBRATION_ANCHORS.length} scripts
             </span>
-          </div>
+          </button>
+        </div>
 
-          <div className="oet-reading-cmd-pills">
-            {phase === 'reading_triage' ? (
-              <>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  disabled={taggedCount < packet.caseNotes.length}
-                  onClick={() => handleUnlockEditor(true)}
+        {/* Dual-Phase OET Timer & Phase Controls (Mode Tab 1 only) */}
+        {workbenchTab === 'letter_studio' ? (
+          <>
+            <div className="oet-writing-timer-bar">
+              <div className="oet-reading-cmd-pills">
+                <span
+                  className={`oet-cutoff-chip${phase === 'reading_triage' ? ' is-gold' : ''}`}
                 >
-                  <span>Complete Triage &amp; Unlock Editor →</span>
-                </button>
+                  {phase === 'reading_triage' ? (
+                    <Lock size={13} aria-hidden="true" />
+                  ) : (
+                    <Unlock size={13} aria-hidden="true" />
+                  )}
+                  <span>
+                    {phase === 'reading_triage'
+                      ? 'Phase 1: 5m Reading & Triage'
+                      : 'Phase 2: 40m Clinical Letter Drafting'}
+                  </span>
+                </span>
+
+                <span
+                  className={`oet-timer-pill mono${timerUrgent ? ' is-urgent' : ''}`}
+                >
+                  <Clock size={14} aria-hidden="true" />
+                  <span>{formatClock(currentTimerSeconds)}</span>
+                </span>
+
                 <button
                   type="button"
                   className="btn btn-outline-teal btn-sm"
-                  onClick={() => handleUnlockEditor(false)}
+                  onClick={() => setClockRunning((prev) => !prev)}
                 >
-                  <Unlock size={14} aria-hidden="true" />
-                  <span>Unlock Editor Immediately</span>
+                  {clockRunning ? (
+                    <>
+                      <Pause size={14} aria-hidden="true" />
+                      <span>Pause Clock</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play size={14} aria-hidden="true" />
+                      <span>Start Clock</span>
+                    </>
+                  )}
                 </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-outline-teal btn-sm"
-                onClick={() => setPhase('reading_triage')}
-              >
-                <ClipboardCheck size={14} aria-hidden="true" />
-                <span>Return to 5m Triage View</span>
-              </button>
-            )}
-          </div>
-        </div>
+
+                <button
+                  type="button"
+                  aria-pressed={examStrictNoPenLock}
+                  className={`oet-nopen-toggle-pill${examStrictNoPenLock ? ' is-active' : ''}`}
+                  onClick={handleToggleExamStrictLock}
+                >
+                  <Lock size={13} aria-hidden="true" />
+                  <span>
+                    Exam-Strict 5m No-Pen Lock:{' '}
+                    {examStrictNoPenLock ? 'ON' : 'OFF'}
+                  </span>
+                </button>
+
+                <span className="oet-scope-pill mono">
+                  Target ({regulatorProfile.fullName.split(' ')[0]}): Writing{' '}
+                  {regulatorProfile.targetCutoffs.writing}+
+                </span>
+              </div>
+
+              <div className="oet-reading-cmd-pills">
+                {phase === 'reading_triage' ? (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      disabled={
+                        isNoPenLocked || taggedCount < packet.caseNotes.length
+                      }
+                      onClick={() => handleUnlockEditor(true)}
+                    >
+                      <span>Complete Triage &amp; Unlock Editor →</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline-teal btn-sm"
+                      disabled={isNoPenLocked}
+                      onClick={() => handleUnlockEditor(false)}
+                    >
+                      <Unlock size={14} aria-hidden="true" />
+                      <span>Unlock Editor Immediately</span>
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-outline-teal btn-sm"
+                    onClick={() => setPhase('reading_triage')}
+                  >
+                    <ClipboardCheck size={14} aria-hidden="true" />
+                    <span>Return to 5m Triage View</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {isNoPenLocked ? (
+              <div className="oet-nopen-rule-banner" role="status">
+                <Lock size={16} aria-hidden="true" />
+                <span>
+                  <strong>Exam-Strict 5m Reading Window:</strong> Read the
+                  Writing Task box and scan the hospital chart mentally — typing
+                  &amp; marking unlock automatically at 0:00.
+                </span>
+              </div>
+            ) : null}
+          </>
+        ) : null}
       </div>
+
+      {workbenchTab === 'letter_studio' ? (
+        <>
 
       {/* Mobile 360px Pane Switcher Tabs (Hidden on >= 1080px Desktop Split) */}
       <div
@@ -637,6 +882,100 @@ export function OetCaseNoteWritingStudio({
             ) : null}
           </div>
 
+          {/* Expandable Ward Shorthand Key & Serial Vitals/Pathology Trend Matrix */}
+          {packet.shorthandGlossary && packet.shorthandGlossary.length > 0 ? (
+            <div className="oet-shorthand-drawer">
+              <button
+                type="button"
+                className="oet-shorthand-toggle-btn"
+                aria-expanded={shorthandKeyOpen}
+                onClick={() => setShorthandKeyOpen((prev) => !prev)}
+              >
+                <span className="oet-module-eyebrow">
+                  <BookOpen size={14} aria-hidden="true" />
+                  <strong>
+                    Ward Shorthand Key ({packet.shorthandGlossary.length}{' '}
+                    abbreviations)
+                  </strong>
+                </span>
+                {shorthandKeyOpen ? (
+                  <ChevronUp size={16} aria-hidden="true" />
+                ) : (
+                  <ChevronDown size={16} aria-hidden="true" />
+                )}
+              </button>
+              {shorthandKeyOpen ? (
+                <div className="oet-shorthand-grid">
+                  {packet.shorthandGlossary.map((entry) => (
+                    <div key={entry.shorthand} className="oet-shorthand-chip">
+                      <strong className="mono">{entry.shorthand}</strong>
+                      <span>{entry.expansion}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {packet.serialLabOrVitalRows &&
+          packet.serialLabOrVitalRows.length > 0 ? (
+            <div className="oet-serial-matrix-card">
+              <div className="oet-checker-head">
+                <div>
+                  <div className="oet-doc-title">
+                    Serial Vitals &amp; Pathology Trend Chart (
+                    {packet.serialLabOrVitalRows.length} rows ·{' '}
+                    {totalRawChartEntries} total raw entries)
+                  </div>
+                  <p className="oet-module-subtitle">
+                    Synthesize clinical trajectories — omit routine normal rows
+                    that do not change the recipient’s plan.
+                  </p>
+                </div>
+              </div>
+              <div className="oet-serial-table-wrap">
+                <table className="oet-serial-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Time</th>
+                      <th scope="col">Parameter</th>
+                      <th scope="col">Observed Result</th>
+                      {activeTriageResult || activeEvaluation ? (
+                        <th scope="col">Triage Key</th>
+                      ) : null}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {packet.serialLabOrVitalRows.map((row, idx) => (
+                      <tr
+                        key={`${row.timestampLabel}-${row.parameterLabel}-${idx}`}
+                      >
+                        <td className="mono">{row.timestampLabel}</td>
+                        <td>
+                          <strong>{row.parameterLabel}</strong>
+                        </td>
+                        <td>{row.valueText}</td>
+                        {activeTriageResult || activeEvaluation ? (
+                          <td>
+                            <span
+                              className={`oet-serial-sig-pill is-${row.clinicalSignificance}`}
+                            >
+                              {
+                                SERIAL_SIGNIFICANCE_LABELS[
+                                  row.clinicalSignificance
+                                ]
+                              }
+                            </span>
+                          </td>
+                        ) : null}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : null}
+
           {/* Interactive Case-Note Triage Highlighter */}
           <div className="oet-case-notes-card">
             <div className="oet-checker-head">
@@ -645,14 +984,14 @@ export function OetCaseNoteWritingStudio({
                   Official Case Notes · Subtraction-First Triage
                 </div>
                 <p className="oet-module-subtitle">
-                  Tag each clinical bullet Keep, Synthesize, or Omit ({taggedCount}
-                  /{packet.caseNotes.length} tagged).
+                  Tag each clinical bullet Keep, Synthesize, or Omit (
+                  {taggedCount}/{packet.caseNotes.length} tagged).
                 </p>
               </div>
               <button
                 type="button"
                 className="btn btn-outline-teal btn-sm"
-                disabled={taggedCount === 0}
+                disabled={isNoPenLocked || taggedCount === 0}
                 onClick={handleCheckTriage}
               >
                 <ClipboardCheck size={14} aria-hidden="true" />
@@ -731,6 +1070,7 @@ export function OetCaseNoteWritingStudio({
                             <button
                               key={choice.id}
                               type="button"
+                              disabled={isNoPenLocked}
                               aria-pressed={selected === choice.id}
                               className={`oet-triage-pill is-${choice.id}${selected === choice.id ? ' is-selected' : ''}`}
                               onClick={() =>
@@ -786,6 +1126,7 @@ export function OetCaseNoteWritingStudio({
               <button
                 type="button"
                 className="btn btn-outline-teal btn-sm"
+                disabled={isNoPenLocked}
                 onClick={handleInsertHeaderScaffold}
               >
                 <FileText size={14} aria-hidden="true" />
@@ -796,18 +1137,33 @@ export function OetCaseNoteWritingStudio({
             {phase === 'reading_triage' ? (
               <div className="oet-phase-lock-banner">
                 <div>
-                  <strong>Phase 1 (5-Minute Reading &amp; Triage) Active:</strong>{' '}
-                  Tag the case notes first for best exam discipline, or unlock
-                  drafting right away.
+                  {isNoPenLocked ? (
+                    <>
+                      <strong>Exam-Strict 5m Reading Window Active:</strong>{' '}
+                      Scan the Writing Task box and hospital chart mentally —
+                      typing unlocks automatically at 0:00 (or toggle No-Pen
+                      Lock OFF above).
+                    </>
+                  ) : (
+                    <>
+                      <strong>
+                        Phase 1 (5-Minute Reading &amp; Triage) Active:
+                      </strong>{' '}
+                      Tag the case notes first for best exam discipline, or
+                      unlock drafting right away.
+                    </>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => handleUnlockEditor(false)}
-                >
-                  <Unlock size={14} aria-hidden="true" />
-                  <span>Unlock Editor Immediately</span>
-                </button>
+                {!isNoPenLocked ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => handleUnlockEditor(false)}
+                  >
+                    <Unlock size={14} aria-hidden="true" />
+                    <span>Unlock Editor Immediately</span>
+                  </button>
+                ) : null}
               </div>
             ) : null}
 
@@ -831,6 +1187,26 @@ export function OetCaseNoteWritingStudio({
               {bodyWords > 0 ? (
                 <span className="oet-scope-pill mono">
                   Paragraphs: {liveScan.extraction.bodyParagraphs.length}
+                </span>
+              ) : null}
+
+              {liveScan.bureaucraticCalqueMatches.length > 0 ? (
+                <span className="oet-cutoff-chip is-alert">
+                  Calque Trap ({liveScan.bureaucraticCalqueMatches.length})
+                </span>
+              ) : null}
+
+              {liveScan.subjectiveAdjectiveMatches.length > 0 ? (
+                <span className="oet-cutoff-chip is-alert">
+                  Subjective Label ({liveScan.subjectiveAdjectiveMatches.length}
+                  )
+                </span>
+              ) : null}
+
+              {liveScan.thirdPersonRecipientAwarenessMatches.length > 0 ? (
+                <span className="oet-cutoff-chip is-alert">
+                  3rd-Person GP Trap (
+                  {liveScan.thirdPersonRecipientAwarenessMatches.length})
                 </span>
               ) : null}
             </div>
@@ -1084,6 +1460,501 @@ export function OetCaseNoteWritingStudio({
         </div>
       ) : null}
 
+      {/* Close Mode Tab 1: Full Case-Note Letter Studio */}
+      </>
+      ) : workbenchTab === 'redline_surgery' &&
+        redlineChallenge &&
+        liveRedlinePreview ? (
+        /* ====================================================================
+         * MODE TAB 2 — REDLINE SURGERY (310 C+ -> 450 A)
+         * ================================================================== */
+        <div className="oet-redline-workbench">
+          <div className="oet-writing-task-box">
+            <div className="oet-module-eyebrow">
+              <span className="oet-gold-crest">
+                <Scissors size={13} aria-hidden="true" />
+                <span>REDLINE SURGERY · 310 C+ → 450 A</span>
+              </span>
+              <span className="oet-cutoff-chip">
+                Track:{' '}
+                {redlineChallenge.profession === 'medicine'
+                  ? 'Medicine (Doctors)'
+                  : 'Nursing'}
+              </span>
+              <span className="oet-scope-pill mono">
+                Baseline Flawed Score: {redlineChallenge.baselineFlawedScore}{' '}
+                (C+)
+              </span>
+            </div>
+            <div className="oet-doc-title">{redlineChallenge.title}</div>
+            <p className="oet-writing-task-instruction">
+              Excise all {redlineChallenge.embeddedDefects.length} authentic
+              Grade C+ defects, compress the letter cleanly into{' '}
+              <strong>
+                {redlineChallenge.targetMinBodyWords}–
+                {redlineChallenge.targetMaxBodyWords} body words
+              </strong>
+              , and preserve every required clinical fact to reach 380+ (Grade
+              B/A).
+            </p>
+          </div>
+
+          <div className="oet-redline-split">
+            {/* Left Column: Live Defect Checklist & Must-Preserve Clinical Facts */}
+            <div className="oet-redline-checklist-col">
+              <div className="oet-case-notes-card">
+                <div className="oet-checker-head">
+                  <div>
+                    <div className="oet-doc-title">
+                      Defects Excised:{' '}
+                      {redlineChallenge.embeddedDefects.length -
+                        liveRedlinePreview.remainingDefects.length}{' '}
+                      / {redlineChallenge.embeddedDefects.length}
+                    </div>
+                    <p className="oet-module-subtitle">
+                      Each C+ defect turns green automatically as you excise it
+                      from the draft.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="oet-redline-items-stack">
+                  {redlineChallenge.embeddedDefects.map((defect) => {
+                    const stillPresent =
+                      liveRedlinePreview.remainingDefects.some(
+                        (rem) =>
+                          rem.offendingSubstring === defect.offendingSubstring
+                      );
+                    return (
+                      <div
+                        key={`${defect.tag}-${defect.offendingSubstring}`}
+                        className={`oet-redline-defect-row${stillPresent ? ' is-remaining' : ' is-excised'}`}
+                      >
+                        <div className="oet-module-eyebrow">
+                          <span className="oet-scope-pill mono">
+                            {stillPresent ? 'EXCISE' : 'EXCISED ✓'}
+                          </span>
+                          <strong className="mono">
+                            “{defect.offendingSubstring}”
+                          </strong>
+                        </div>
+                        <p className="oet-criterion-card-note">
+                          {defect.surgicalFixInstruction}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="oet-case-notes-card">
+                <div className="oet-doc-title">
+                  Essential Facts Preserved:{' '}
+                  {liveRedlinePreview.preservedFactsCount} /{' '}
+                  {liveRedlinePreview.totalRequiredFacts}
+                </div>
+                <p className="oet-module-subtitle">
+                  Do not accidentally delete critical clinical data while
+                  trimming body length.
+                </p>
+                <div className="oet-redline-facts-pills">
+                  {redlineChallenge.mustPreserveClinicalFacts.map((fact) => {
+                    const isMissing =
+                      liveRedlinePreview.missingClinicalFacts.includes(fact);
+                    const displayLabel = fact.split('|')[0] ?? fact;
+                    return (
+                      <span
+                        key={fact}
+                        className={`oet-cutoff-chip${isMissing ? ' is-alert' : ''}`}
+                      >
+                        {isMissing ? '✕ Missing: ' : '✓ '}
+                        {displayLabel}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Live Surgical Editor & Verification */}
+            <div className="oet-writing-editor-card">
+              <div className="oet-checker-head">
+                <div>
+                  <div className="oet-doc-title">
+                    Surgical Redline Draft Editor
+                  </div>
+                  <p className="oet-module-subtitle">
+                    Edit directly inside the flawed draft to upgrade it from 310
+                    (C+) to Grade B/A.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-outline-teal btn-sm"
+                  onClick={() => {
+                    setRedlineDraft(redlineChallenge.flawedDraftText);
+                    setRedlineVerifiedEval(null);
+                  }}
+                >
+                  <RotateCcw size={14} aria-hidden="true" />
+                  <span>Reset to Flawed 310 C+ Draft</span>
+                </button>
+              </div>
+
+              <div className="oet-writing-telemetry-bar">
+                <span
+                  className={`oet-word-badge mono ${
+                    liveRedlinePreview.withinWordBudget
+                      ? 'is-optimal'
+                      : 'is-alert'
+                  }`}
+                >
+                  Body Words: {liveRedlinePreview.bodyWordCount} (Target:{' '}
+                  {redlineChallenge.targetMinBodyWords}–
+                  {redlineChallenge.targetMaxBodyWords})
+                </span>
+                <span
+                  className={`oet-cutoff-chip${
+                    liveRedlinePreview.upgradedWritingEvaluation.scaledScore >=
+                    380
+                      ? ''
+                      : ' is-alert'
+                  }`}
+                >
+                  Live Estimate:{' '}
+                  {liveRedlinePreview.upgradedWritingEvaluation.scaledScore} (
+                  Grade {liveRedlinePreview.upgradedWritingEvaluation.grade})
+                </span>
+              </div>
+
+              <label htmlFor="oet-redline-textarea" className="sr-only">
+                Redline Surgery draft editor
+              </label>
+              <textarea
+                id="oet-redline-textarea"
+                className="oet-letter-textarea"
+                rows={18}
+                value={redlineDraft}
+                onChange={(e) => setRedlineDraft(e.target.value)}
+              />
+
+              {liveRedlinePreview.upgradedWritingEvaluation.scan.liveWarnings
+                .length > 0 ? (
+                <div className="oet-preflight-alerts" role="status">
+                  <div className="oet-box-label" style={{ color: '#991B1B' }}>
+                    Remaining Clinical Linter Warnings (
+                    {
+                      liveRedlinePreview.upgradedWritingEvaluation.scan
+                        .liveWarnings.length
+                    }
+                    )
+                  </div>
+                  <ul className="oet-verdict-reasons">
+                    {liveRedlinePreview.upgradedWritingEvaluation.scan.liveWarnings
+                      .slice(0, 4)
+                      .map((warn) => (
+                        <li key={warn}>{warn}</li>
+                      ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              <div className="oet-writing-submit-row">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={isVerifyingRedline}
+                  onClick={handleVerifyRedlineSurgery}
+                >
+                  <Scissors size={16} aria-hidden="true" />
+                  <span>
+                    {isVerifyingRedline
+                      ? 'Verifying Surgical Redline...'
+                      : 'Verify Surgical Redline'}
+                  </span>
+                </button>
+              </div>
+
+              {redlineVerifiedEval ? (
+                <div
+                  className={`oet-verdict-banner${redlineVerifiedEval.passedSurgery ? '' : ' is-fail'}`}
+                  role="status"
+                >
+                  <div className="oet-verdict-headline">
+                    {redlineVerifiedEval.passedSurgery ? (
+                      <CheckCircle2 size={18} aria-hidden="true" />
+                    ) : (
+                      <AlertTriangle size={18} aria-hidden="true" />
+                    )}
+                    <span>
+                      {redlineVerifiedEval.passedSurgery
+                        ? `Surgical Redline Passed! ${redlineChallenge.baselineFlawedScore} C+ → ${redlineVerifiedEval.upgradedWritingEvaluation.scaledScore} (Grade ${redlineVerifiedEval.upgradedWritingEvaluation.grade})`
+                        : `Not Yet Clear — ${redlineVerifiedEval.upgradedWritingEvaluation.scaledScore} (Grade ${redlineVerifiedEval.upgradedWritingEvaluation.grade}) · ${redlineVerifiedEval.bodyWordCount} body words`}
+                    </span>
+                  </div>
+                  <p className="oet-regulator-rule-text">
+                    Defects remaining:{' '}
+                    {redlineVerifiedEval.remainingDefects.length} · Required
+                    facts preserved: {redlineVerifiedEval.preservedFactsCount}/
+                    {redlineVerifiedEval.totalRequiredFacts} · Word budget:{' '}
+                    {redlineVerifiedEval.withinWordBudget
+                      ? 'Within 175–205 ✓'
+                      : 'Outside 175–205'}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* ====================================================================
+         * MODE TAB 3 — BLIND OET ASSESSOR RUBRIC CALIBRATION LAB (JOS-c)
+         * ================================================================== */
+        <div className="oet-calibration-lab">
+          <div className="oet-writing-task-box">
+            <div className="oet-module-eyebrow">
+              <span className="oet-gold-crest">
+                <Scale size={13} aria-hidden="true" />
+                <span>BLIND OET ASSESSOR CALIBRATION LAB · JOS-c</span>
+              </span>
+              <span className="oet-cutoff-chip">
+                {activeCalibrationAnchor.profession === 'medicine'
+                  ? 'Medicine Script'
+                  : 'Nursing Script'}
+              </span>
+            </div>
+            <div className="oet-doc-title">
+              Calibrate Your Clinical Eye Against Official OET Anchors
+            </div>
+            <p className="oet-writing-task-instruction">
+              Select an anonymized candidate script, answer the 1-step JOS-c
+              Predictive Cue Check, assign your 6 criterion scores, and uncover
+              whether you suffer from over-generous self-inflation bias.
+            </p>
+            <div
+              className="oet-calibration-anchor-pills"
+              role="group"
+              aria-label="Select anonymized candidate anchor script"
+            >
+              {OET_BLIND_CALIBRATION_ANCHORS.map((anchor, idx) => (
+                <button
+                  key={anchor.id}
+                  type="button"
+                  aria-pressed={anchor.id === activeCalibrationAnchor.id}
+                  className={`oet-genome-pill${anchor.id === activeCalibrationAnchor.id ? ' is-active' : ''}`}
+                  onClick={() => handleSelectCalibrationAnchor(anchor.id)}
+                >
+                  Script {idx + 1} (
+                  {anchor.profession === 'medicine' ? 'Med' : 'Nur'})
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="oet-calibration-split">
+            {/* Left Column: Task Key & Anonymized Candidate Script */}
+            <div className="oet-case-notes-card">
+              <div className="oet-doc-title">
+                {activeCalibrationAnchor.title}
+              </div>
+              <p className="oet-module-subtitle">
+                <strong>Task Summary:</strong>{' '}
+                {activeCalibrationAnchor.taskSummary}
+              </p>
+
+              <div className="oet-calibration-facts-grid">
+                <div className="oet-shift-box">
+                  <span className="oet-box-label">Essential Case Facts</span>
+                  <ul className="oet-verdict-reasons">
+                    {activeCalibrationAnchor.essentialCaseFacts.map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="oet-microcheck-card">
+                  <span
+                    className="oet-box-label"
+                    style={{ color: '#78350F' }}
+                  >
+                    Omit Distractors
+                  </span>
+                  <ul className="oet-verdict-reasons">
+                    {activeCalibrationAnchor.distractorCaseFacts.map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="oet-model-pane">
+                <div className="oet-gap-section-heading">
+                  Anonymized Candidate Script
+                </div>
+                <pre className="oet-letter-pre">
+                  {activeCalibrationAnchor.candidateLetterText}
+                </pre>
+              </div>
+            </div>
+
+            {/* Right Column: Step 1 JOS-c Cue + Step 2 6-Criterion Sliders + Official Comparison */}
+            <div className="oet-writing-editor-card">
+              <div className="oet-doc-title">
+                Step 1 · JOS-c Predictive Cue Check (Required First)
+              </div>
+              <p className="oet-vault-question-text">
+                {activeCalibrationAnchor.josPredictiveQuestion}
+              </p>
+              <div className="oet-vault-options-grid">
+                {activeCalibrationAnchor.josPredictiveOptions.map((opt) => {
+                  const picked = selectedJosOption === opt;
+                  const showReveal = calibrationResult !== null;
+                  const isRight =
+                    showReveal &&
+                    opt === activeCalibrationAnchor.josCorrectOption;
+                  const isWrong =
+                    showReveal &&
+                    picked &&
+                    opt !== activeCalibrationAnchor.josCorrectOption;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      aria-pressed={picked}
+                      className={`oet-vault-option-btn${picked ? ' is-selected' : ''}${isRight ? ' is-correct' : ''}${isWrong ? ' is-wrong' : ''}`}
+                      onClick={() => setSelectedJosOption(opt)}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="oet-doc-title" style={{ marginTop: '8px' }}>
+                Step 2 · Assign Blind OET Assessor Scores
+              </div>
+              <div className="oet-calibration-sliders-stack">
+                {CRITERION_META.map((crit) => {
+                  const val = assessorScores[crit.key];
+                  return (
+                    <div
+                      key={crit.key}
+                      className="oet-calibration-slider-row"
+                    >
+                      <div className="oet-criterion-card-head">
+                        <label
+                          htmlFor={`oet-cal-slider-${crit.key}`}
+                          className="oet-criterion-card-title"
+                        >
+                          {crit.label}
+                        </label>
+                        <span className="oet-criterion-card-score mono">
+                          {val} / {crit.maxScore}
+                        </span>
+                      </div>
+                      <input
+                        id={`oet-cal-slider-${crit.key}`}
+                        type="range"
+                        min={0}
+                        max={crit.maxScore}
+                        step={1}
+                        className="oet-calibration-range"
+                        value={val}
+                        onChange={(e) => {
+                          const nextVal = Number.parseInt(e.target.value, 10);
+                          setAssessorScores((prev) => ({
+                            ...prev,
+                            [crit.key]: Number.isFinite(nextVal) ? nextVal : 0,
+                          }));
+                        }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="oet-writing-submit-row">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!selectedJosOption}
+                  onClick={handleRunBlindAssessorComparison}
+                >
+                  <Scale size={16} aria-hidden="true" />
+                  <span>Compare With Official OET Assessor</span>
+                </button>
+              </div>
+
+              {calibrationResult ? (
+                <div className="oet-calibration-results" role="status">
+                  <div
+                    className={`oet-verdict-banner${calibrationResult.calibrated ? '' : ' is-fail'}`}
+                  >
+                    <div className="oet-verdict-headline">
+                      {calibrationResult.calibrated ? (
+                        <CheckCircle2 size={18} aria-hidden="true" />
+                      ) : (
+                        <AlertTriangle size={18} aria-hidden="true" />
+                      )}
+                      <span>
+                        Official Score: {activeCalibrationAnchor.officialScaledScore}{' '}
+                        (Grade {activeCalibrationAnchor.officialGrade}) ·
+                        Calibration Accuracy:{' '}
+                        {calibrationResult.calibrationAccuracyPct}% (MAE{' '}
+                        {calibrationResult.meanAbsoluteCriterionError})
+                      </span>
+                    </div>
+                    <p className="oet-regulator-rule-text">
+                      <strong>Assessor Bias Diagnosis:</strong>{' '}
+                      {calibrationResult.inflationBiasLabel ===
+                      'over_generous_inflation'
+                        ? 'Over-Generous Self-Inflation Bias — you scored above the official CBLA assessor. Watch Purpose ceilings and distractor bloat more strictly.'
+                        : calibrationResult.inflationBiasLabel === 'over_strict'
+                          ? 'Over-Strict Marking Bias — you penalized more harshly than official OET assessors.'
+                          : 'Well-Calibrated Clinical Assessor — your ratings align closely with official CBLA benchmarks.'}{' '}
+                      (JOS-c Cue:{' '}
+                      {calibrationResult.josCueCorrect
+                        ? 'Correct ✓'
+                        : 'Review Cue'}{' '}
+                      · Purpose Gate:{' '}
+                      {calibrationResult.purposeExactMatch
+                        ? 'Exact Match ✓'
+                        : 'Mismatch'}
+                      )
+                    </p>
+                  </div>
+
+                  <div className="oet-criteria-bars-grid">
+                    {CRITERION_META.map((crit) => {
+                      const d = calibrationResult.criterionDeltas[crit.key];
+                      const deltaLabel =
+                        d.delta > 0 ? `+${d.delta}` : `${d.delta}`;
+                      const offTarget = Math.abs(d.delta) > 1;
+                      return (
+                        <div
+                          key={crit.key}
+                          className={`oet-criterion-card${offTarget ? ' is-weak' : ''}`}
+                        >
+                          <div className="oet-criterion-card-head">
+                            <span className="oet-criterion-card-title">
+                              {crit.label}
+                            </span>
+                            <span className="oet-criterion-card-score mono">
+                              You {d.user} · Official {d.official} (Δ{' '}
+                              {deltaLabel})
+                            </span>
+                          </div>
+                          <p className="oet-criterion-card-note">{d.note}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Stage 4 Footer Navigation */}
       <div className="oet-stage-footer">
         <button
@@ -1094,7 +1965,7 @@ export function OetCaseNoteWritingStudio({
           ← Back to Triage Sprint
         </button>
 
-        {activeEvaluation?.passed ? (
+        {activeEvaluation?.passed || redlineVerifiedEval?.passedSurgery ? (
           <button
             type="button"
             className="btn btn-primary"
@@ -1104,8 +1975,8 @@ export function OetCaseNoteWritingStudio({
           </button>
         ) : (
           <span className="oet-module-subtitle">
-            Score {studio.passScaledScore}+ (Grade B) on either Medicine or
-            Nursing track to mark Stage 4 complete.
+            Score {studio.passScaledScore}+ (Grade B) in Letter Studio or pass
+            Redline Surgery to mark Stage 4 complete.
           </span>
         )}
       </div>

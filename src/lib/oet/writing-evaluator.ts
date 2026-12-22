@@ -3,6 +3,9 @@ import {
   mapWritingCriteriaToOetScaledScore,
 } from './score-math.ts';
 import type {
+  OetBlindCalibrationAnchorScript,
+  OetBlindCalibrationCriterionDelta,
+  OetBlindCalibrationEvaluation,
   OetBodyLengthStatus,
   OetCaseNoteTriageBulletFeedback,
   OetCaseNoteTriageDecision,
@@ -11,9 +14,14 @@ import type {
   OetErrorGenomeId,
   OetLetterBodyExtraction,
   OetProfessionWritingCasePacket,
+  OetRedlineDefectTag,
+  OetRedlineEmbeddedDefect,
+  OetRedlineSurgeryChallenge,
+  OetRedlineSurgeryEvaluation,
   OetUnsafeAbbreviationMatch,
   OetWritingCriteriaNotes,
   OetWritingCriteriaScores,
+  OetWritingCriterionId,
   OetWritingDraftScan,
   OetWritingEvaluationResult,
 } from '../../types/oet.ts';
@@ -69,6 +77,15 @@ const INFORMAL_REGISTER_RE =
 
 const JUDGMENTAL_LABEL_RE =
   /\b(?:non-compliant\s+(?:alcoholic|diabetic|patient)|complains\s+bitterly|difficult\s+patient|refuses\s+to\s+obey|drug\s+seeker|lazy\s+patient|stubborn\s+patient)\b/gi;
+
+const BUREAUCRATIC_CALQUE_RE =
+  /\b(?:kindly\s+do\s+the\s+needful|do\s+the\s+needful|for\s+the\s+same|revert\s+back|humbly\s+request(?:ing)?|respected\s+sir|respected\s+madam)\b/gi;
+
+const SUBJECTIVE_ADJECTIVE_RE =
+  /\b(?:pleasant\s+(?:gentleman|lady|woman|man|patient)|lovely\s+(?:gentleman|lady|woman|man|patient)|charming\s+(?:gentleman|lady|woman|man|patient))\b/gi;
+
+const THIRD_PERSON_RECIPIENT_TRAP_RE =
+  /\b(?:(?:his|her|their)\s+(?:own\s+)?(?:gp|family\s+doctor|general\s+practitioner|own\s+doctor|hospice\s+nurse|community\s+nurse)|started\s+by\s+(?:his|her|their)\s+(?:gp|doctor)|prescribed\s+by\s+(?:his|her|their)\s+(?:gp|doctor))\b/gi;
 
 const SUBORDINATION_RE =
   /\b(?:although|whereas|while|because|unless|despite|however|therefore|consequently|nevertheless|furthermore|additionally|which|whose|who|following|prior to|given that|in view of)\b/gi;
@@ -675,6 +692,49 @@ export function scanOetClinicalLetterDraft(
   const authoritarianImperativeMatches: string[] = [];
   const informalRegisterMatches: string[] = [];
   const judgmentalLabelMatches: string[] = [];
+  const bureaucraticCalqueMatches: string[] = [];
+  const subjectiveAdjectiveMatches: string[] = [];
+  const thirdPersonRecipientAwarenessMatches: string[] = [];
+
+  for (const m of draftText.matchAll(BUREAUCRATIC_CALQUE_RE)) {
+    const clean = m[0].replace(/\s+/g, ' ').trim();
+    if (
+      clean &&
+      !bureaucraticCalqueMatches.some(
+        (existing) => existing.toLowerCase() === clean.toLowerCase()
+      )
+    ) {
+      bureaucraticCalqueMatches.push(clean);
+    }
+  }
+
+  for (const m of extraction.bodyText.matchAll(SUBJECTIVE_ADJECTIVE_RE)) {
+    const clean = m[0].replace(/\s+/g, ' ').trim();
+    if (
+      clean &&
+      !subjectiveAdjectiveMatches.some(
+        (existing) => existing.toLowerCase() === clean.toLowerCase()
+      )
+    ) {
+      subjectiveAdjectiveMatches.push(clean);
+    }
+  }
+
+  if (packet.recipientAudience === 'known_clinician') {
+    for (const m of extraction.bodyText.matchAll(
+      THIRD_PERSON_RECIPIENT_TRAP_RE
+    )) {
+      const clean = m[0].replace(/\s+/g, ' ').trim();
+      if (
+        clean &&
+        !thirdPersonRecipientAwarenessMatches.some(
+          (existing) => existing.toLowerCase() === clean.toLowerCase()
+        )
+      ) {
+        thirdPersonRecipientAwarenessMatches.push(clean);
+      }
+    }
+  }
 
   if (packet.recipientAudience === 'lay_patient_or_carer') {
     const jargonWatchlist = Array.from(
@@ -760,6 +820,21 @@ export function scanOetClinicalLetterDraft(
         `Informal register detected (${informalRegisterMatches.slice(0, 3).join(', ')}): expand contractions and maintain formal clinical tone.`
       );
     }
+    if (bureaucraticCalqueMatches.length > 0) {
+      liveWarnings.push(
+        `Bureaucratic calque detected (${bureaucraticCalqueMatches.slice(0, 3).join(', ')}): replace archaic phrasing with crisp international clinical English (e.g., "Please review..." or "I would appreciate your assessment").`
+      );
+    }
+    if (subjectiveAdjectiveMatches.length > 0) {
+      liveWarnings.push(
+        `Avoid subjective personality labels like 'pleasant' in clinical referrals (${subjectiveAdjectiveMatches.slice(0, 2).join(', ')}): keep patient descriptions strictly objective and clinical.`
+      );
+    }
+    if (thirdPersonRecipientAwarenessMatches.length > 0) {
+      liveWarnings.push(
+        `Recipient Awareness Trap (${thirdPersonRecipientAwarenessMatches.slice(0, 2).join(', ')}): You are writing directly to this clinician — use 'you / your practice' rather than third-person 'his/her GP'.`
+      );
+    }
     if (unsafeAbbreviationMatches.length > 0) {
       liveWarnings.push(
         `Unsafe medication/SI style (${unsafeAbbreviationMatches
@@ -796,6 +871,9 @@ export function scanOetClinicalLetterDraft(
     authoritarianImperativeMatches,
     informalRegisterMatches,
     judgmentalLabelMatches,
+    bureaucraticCalqueMatches,
+    subjectiveAdjectiveMatches,
+    thirdPersonRecipientAwarenessMatches,
     unsafeAbbreviationMatches,
     clinicalGrammarSlips,
     liveWarnings,
@@ -946,6 +1024,31 @@ export function enforceOetWritingCeilings(params: {
     genre_style = Math.min(genre_style, 5);
     ceilingAlerts.push(
       'Clinical register alert: keep clinician-to-clinician letters formal, contraction-free, and strictly non-judgemental.'
+    );
+  }
+
+  // Ceiling 5b: CBLA Graded-Booklet Calques, Subjective Labels & 3rd-Person Recipient Trap
+  if (scan.bureaucraticCalqueMatches.length >= 1) {
+    genre_style = Math.min(genre_style, 4);
+    triggered.add('eg_oet_04_direct_imperative_advice');
+    ceilingAlerts.push(
+      `Bureaucratic calque detected (${scan.bureaucraticCalqueMatches.slice(0, 3).join(', ')}): Genre & Style capped at 4/7. Use modern, polite clinical English instead of archaic administrative phrasing.`
+    );
+  }
+
+  if (scan.subjectiveAdjectiveMatches.length >= 1) {
+    genre_style = Math.min(genre_style, 5);
+    ceilingAlerts.push(
+      `Avoid subjective personality labels like 'pleasant' in clinical referrals (${scan.subjectiveAdjectiveMatches.slice(0, 2).join(', ')}): Genre & Style capped at 5/7.`
+    );
+  }
+
+  if (scan.thirdPersonRecipientAwarenessMatches.length >= 1) {
+    genre_style = Math.min(genre_style, 4);
+    conciseness_clarity = Math.min(conciseness_clarity, 4);
+    triggered.add('eg_oet_02_chronological_case_dump');
+    ceilingAlerts.push(
+      `Recipient Awareness Trap (${scan.thirdPersonRecipientAwarenessMatches.slice(0, 2).join(', ')}): You are writing directly to this clinician — use 'you / your practice' rather than third-person 'his/her GP'. Genre & Style and Conciseness capped at 4/7.`
     );
   }
 
@@ -1149,6 +1252,15 @@ export function buildDeterministicOetWritingEvaluation(params: {
   if (scan.judgmentalLabelMatches.length > 0) {
     rawGenreStyle -= 2;
   }
+  if (scan.bureaucraticCalqueMatches.length > 0) {
+    rawGenreStyle -= Math.min(3, scan.bureaucraticCalqueMatches.length + 1);
+  }
+  if (scan.subjectiveAdjectiveMatches.length > 0) {
+    rawGenreStyle -= 1;
+  }
+  if (scan.thirdPersonRecipientAwarenessMatches.length > 0) {
+    rawGenreStyle -= 2;
+  }
   rawGenreStyle = Math.max(2, rawGenreStyle);
 
   // 5. Organisation & Layout (0..7)
@@ -1233,10 +1345,16 @@ export function buildDeterministicOetWritingEvaluation(params: {
         ? scan.layJargonMatches.length > 0
           ? `Replace biomedical terms (${scan.layJargonMatches.slice(0, 3).join(', ')}) with warm everyday patient phrasing.`
           : 'Warm, accessible lay register tailored appropriately to the patient or carer without clinical jargon.'
-        : scan.informalRegisterMatches.length > 0 ||
-            scan.judgmentalLabelMatches.length > 0
-          ? 'Remove informal contractions or subjective wording to preserve crisp clinician-to-clinician register.'
-          : 'Appropriately formal, objective healthcare correspondence calibrated to the named clinical recipient.',
+        : scan.thirdPersonRecipientAwarenessMatches.length > 0
+          ? `Recipient Awareness Trap (${scan.thirdPersonRecipientAwarenessMatches[0]}): address this known clinician directly with "you / your practice" rather than third-person phrasing.`
+          : scan.bureaucraticCalqueMatches.length > 0
+            ? `Remove bureaucratic calques (${scan.bureaucraticCalqueMatches.slice(0, 2).join(', ')}) to achieve natural international clinical register.`
+            : scan.subjectiveAdjectiveMatches.length > 0
+              ? `Avoid subjective personality labels like 'pleasant' in clinical referrals (${scan.subjectiveAdjectiveMatches[0]}).`
+              : scan.informalRegisterMatches.length > 0 ||
+                  scan.judgmentalLabelMatches.length > 0
+                ? 'Remove informal contractions or subjective wording to preserve crisp clinician-to-clinician register.'
+                : 'Appropriately formal, objective healthcare correspondence calibrated to the named clinical recipient.',
     organisation_layout: scan.hasChronologicalDiaryTrap
       ? 'Avoid chronological date-by-date listing; regroup visits by active clinical problem, relevant background, and requested next steps.'
       : `${paraCount} coherent body paragraphs${scan.extraction.hasSalutation && scan.extraction.hasSignOff ? ' with standard OET letter framing (salutation, reference line, and sign-off).' : ' — include formal salutation, Re: patient line, and sign-off.'}`,
@@ -1302,6 +1420,21 @@ export function buildDeterministicOetWritingEvaluation(params: {
       `Translate biomedical jargon (${scan.layJargonMatches.slice(0, 3).join(', ')}) into plain patient English.`
     );
   }
+  if (scan.bureaucraticCalqueMatches.length > 0) {
+    upgradeActions.push(
+      `Replace bureaucratic phrasing (${scan.bureaucraticCalqueMatches.slice(0, 2).join(', ')}) with concise modern clinical requests.`
+    );
+  }
+  if (scan.subjectiveAdjectiveMatches.length > 0) {
+    upgradeActions.push(
+      `Remove subjective personality descriptors (${scan.subjectiveAdjectiveMatches[0]}) and keep patient summaries clinically objective.`
+    );
+  }
+  if (scan.thirdPersonRecipientAwarenessMatches.length > 0) {
+    upgradeActions.push(
+      `Fix known-recipient awareness (${scan.thirdPersonRecipientAwarenessMatches[0]}): write "you / your clinic" when addressing a clinician already caring for the patient.`
+    );
+  }
   if (scan.unsafeAbbreviationMatches.length > 0) {
     upgradeActions.push(scan.unsafeAbbreviationMatches[0]!.safeReplacementHint);
   }
@@ -1336,5 +1469,165 @@ export function buildDeterministicOetWritingEvaluation(params: {
     upgradeActions: upgradeActions.slice(0, 3),
     triggeredErrorGenomeIds: enforced.triggeredErrorGenomeIds,
     evaluatedBy: 'deterministic_rubric',
+  };
+}
+
+/* ============================================================================
+ * Wave OET-D2 — Redline Surgery (310 C+ -> 450 A) & Blind OET Assessor Engine
+ * ========================================================================== */
+
+function normalizeForClinicalMatch(text: string): string {
+  return text.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Evaluates a candidate's surgical edit of a flawed 310 (C+) draft against
+ * embedded C+ defect substrings, mandatory clinical facts that must survive
+ * compression, strict body-word budget, and full 6-criterion OET grading.
+ */
+export function evaluateOetRedlineSurgery(params: {
+  packet: OetProfessionWritingCasePacket;
+  challenge: OetRedlineSurgeryChallenge;
+  editedDraftText: string;
+}): OetRedlineSurgeryEvaluation {
+  const { packet, challenge, editedDraftText } = params;
+  const normalizedDraft = normalizeForClinicalMatch(editedDraftText);
+
+  const removedDefectTagSet = new Set<OetRedlineDefectTag>();
+  const remainingDefects: OetRedlineEmbeddedDefect[] = [];
+
+  for (const defect of challenge.embeddedDefects) {
+    const needle = normalizeForClinicalMatch(defect.offendingSubstring);
+    const stillPresent = needle.length > 0 && normalizedDraft.includes(needle);
+    if (stillPresent) {
+      remainingDefects.push(defect);
+    } else {
+      removedDefectTagSet.add(defect.tag);
+    }
+  }
+
+  const missingClinicalFacts: string[] = [];
+  for (const requiredFact of challenge.mustPreserveClinicalFacts) {
+    const alternatives = requiredFact
+      .split('|')
+      .map((alt) => alt.trim())
+      .filter(Boolean);
+    const preserved = alternatives.some((alt) =>
+      matchesKeywordInText(normalizedDraft, alt)
+    );
+    if (!preserved) {
+      missingClinicalFacts.push(requiredFact);
+    }
+  }
+
+  const totalRequiredFacts = challenge.mustPreserveClinicalFacts.length;
+  const preservedFactsCount = totalRequiredFacts - missingClinicalFacts.length;
+
+  const upgradedWritingEvaluation = buildDeterministicOetWritingEvaluation({
+    packet,
+    draftText: editedDraftText,
+    passScaledScore: 380,
+  });
+
+  const bodyWordCount = upgradedWritingEvaluation.scan.extraction.bodyWordCount;
+  const withinWordBudget =
+    bodyWordCount >= challenge.targetMinBodyWords &&
+    bodyWordCount <= challenge.targetMaxBodyWords;
+
+  const passedSurgery =
+    remainingDefects.length === 0 &&
+    missingClinicalFacts.length === 0 &&
+    withinWordBudget &&
+    upgradedWritingEvaluation.scaledScore >= 380;
+
+  return {
+    removedDefectTags: Array.from(removedDefectTagSet),
+    remainingDefects,
+    preservedFactsCount,
+    totalRequiredFacts,
+    missingClinicalFacts,
+    bodyWordCount,
+    withinWordBudget,
+    upgradedWritingEvaluation,
+    passedSurgery,
+  };
+}
+
+const CALIBRATION_CRITERION_LIMITS: ReadonlyArray<{
+  key: OetWritingCriterionId;
+  max: number;
+}> = [
+  { key: 'purpose', max: 3 },
+  { key: 'content', max: 7 },
+  { key: 'conciseness_clarity', max: 7 },
+  { key: 'genre_style', max: 7 },
+  { key: 'organisation_layout', max: 7 },
+  { key: 'language', max: 7 },
+];
+
+/**
+ * Evaluates a learner's blind OET Writing assessor ratings against an official
+ * anchor script (JOS-c self-monitoring cue + exact Purpose gate + MAE <= 0.85
+ * + inflation/strictness bias detection).
+ */
+export function evaluateOetBlindAssessorCalibration(params: {
+  anchor: OetBlindCalibrationAnchorScript;
+  selectedJosOption: string;
+  userScores: OetWritingCriteriaScores;
+}): OetBlindCalibrationEvaluation {
+  const { anchor, selectedJosOption, userScores } = params;
+  const josCueCorrect =
+    selectedJosOption.trim() === anchor.josCorrectOption.trim();
+
+  const criterionDeltas = {} as Record<
+    OetWritingCriterionId,
+    OetBlindCalibrationCriterionDelta
+  >;
+
+  let sumAbsError = 0;
+  let sumSignedDelta = 0;
+
+  for (const { key, max } of CALIBRATION_CRITERION_LIMITS) {
+    const userVal = clampCriterionInt(userScores[key], max);
+    const officialVal = clampCriterionInt(anchor.officialScores[key], max);
+    const delta = userVal - officialVal;
+    sumAbsError += Math.abs(delta);
+    sumSignedDelta += delta;
+    criterionDeltas[key] = {
+      user: userVal,
+      official: officialVal,
+      delta,
+      note: anchor.assessorCommentaryByCriterion[key],
+    };
+  }
+
+  const purposeExactMatch = criterionDeltas.purpose.delta === 0;
+  const meanAbsoluteCriterionError = Number((sumAbsError / 6).toFixed(2));
+  const meanSignedDelta = sumSignedDelta / 6;
+
+  const calibrationAccuracyPct = Math.max(
+    0,
+    Math.min(100, Math.round(100 - meanAbsoluteCriterionError * 25))
+  );
+
+  const inflationBiasLabel: OetBlindCalibrationEvaluation['inflationBiasLabel'] =
+    meanSignedDelta > 0.5
+      ? 'over_generous_inflation'
+      : meanSignedDelta < -0.5
+        ? 'over_strict'
+        : 'well_calibrated';
+
+  const calibrated =
+    josCueCorrect && purposeExactMatch && meanAbsoluteCriterionError <= 0.85;
+
+  return {
+    anchorId: anchor.id,
+    josCueCorrect,
+    purposeExactMatch,
+    meanAbsoluteCriterionError,
+    calibrationAccuracyPct,
+    calibrated,
+    criterionDeltas,
+    inflationBiasLabel,
   };
 }
