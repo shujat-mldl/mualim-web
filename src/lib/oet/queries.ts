@@ -1,11 +1,17 @@
 import { cache } from 'react';
 import {
+  OET_ARENA_PAPER_SETS_BY_SLOT_ID,
   OET_AUTHORED_LESSONS_BY_ID,
+  OET_DIAGNOSTIC_BASELINE_DRILLS,
   OET_ERROR_GENOME_FAMILIES,
   OET_MODULE_CATALOG,
   OET_OFFICIAL_PROFESSIONS,
   OET_SPIRAL_BRIDGE_LOOKUP,
 } from './blueprint.ts';
+import {
+  normalizeOetErrorGenomeId,
+  OET_SPACED_INTERVALS_DAYS,
+} from './recall-scheduler.ts';
 import { normalizeOetCompletedStages } from './score-math.ts';
 import type {
   CoreSpiralBridgeTarget,
@@ -14,9 +20,14 @@ import type {
   OetHubCatalogData,
   OetLessonCatalogItem,
   OetLessonProgressRecord,
+  OetMockAttemptSummary,
   OetModuleCatalog,
+  OetRecallIntervalDays,
+  OetRecallQueueItem,
   OetRegulatorId,
   OetSelectableProfession,
+  OetSimulationBundle,
+  OetSittingScores,
   OetSkillModuleId,
   OetStudentPreferences,
 } from '../../types/oet.ts';
@@ -41,6 +52,7 @@ interface DevPreviewOetMemoryStore {
   preferences: OetStudentPreferences;
   progressByLessonId: Record<string, OetLessonProgressRecord>;
   recallItemsByKey: Record<string, DevPreviewOetRecallRecord>;
+  mockAttempts: OetMockAttemptSummary[];
   bonusXpEarned: number;
 }
 
@@ -122,6 +134,9 @@ export function getDevPreviewOetStore(): DevPreviewOetMemoryStore {
     if (!existing.recallItemsByKey) {
       existing.recallItemsByKey = {};
     }
+    if (!existing.mockAttempts) {
+      existing.mockAttempts = [];
+    }
     if (typeof existing.bonusXpEarned !== 'number') {
       existing.bonusXpEarned = 0;
     }
@@ -132,6 +147,7 @@ export function getDevPreviewOetStore(): DevPreviewOetMemoryStore {
     preferences: buildDefaultOetPreferences(),
     progressByLessonId: {},
     recallItemsByKey: {},
+    mockAttempts: [],
     bonusXpEarned: 0,
   };
   g[DEV_PREVIEW_OET_GLOBAL_KEY] = initial;
@@ -370,5 +386,253 @@ export const getStudentOetLessonProgress = cache(
   ): Promise<OetLessonProgressRecord> => {
     const map = await getStudentOetProgressMap();
     return map[lessonId] ?? buildEmptyOetLessonProgress(lessonId, moduleId);
+  }
+);
+
+function parsePaperScoresJson(raw: unknown): Partial<OetSittingScores> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const obj = raw as Record<string, unknown>;
+  const out: Partial<OetSittingScores> = {};
+  for (const key of ['listening', 'reading', 'writing', 'speaking'] as const) {
+    const val = obj[key];
+    if (typeof val === 'number' && Number.isFinite(val)) {
+      out[key] = val;
+    }
+  }
+  return out;
+}
+
+function hydrateOetRecallQueueItem(
+  row: {
+    id: string;
+    lessonId: string;
+    itemKey: string;
+    errorGenomeTag: string;
+    intervalIndex: number;
+    intervalDays: number;
+    nextDueAt: string;
+    lastReviewedAt: string | null;
+    mastered: boolean;
+  },
+  nowMs: number
+): OetRecallQueueItem {
+  const normalizedTag = normalizeOetErrorGenomeId(row.errorGenomeTag);
+  const clampedIdx = Math.min(
+    3,
+    Math.max(0, Math.floor(row.intervalIndex))
+  ) as 0 | 1 | 2 | 3;
+  const intervalDays: OetRecallIntervalDays =
+    OET_SPACED_INTERVALS_DAYS[clampedIdx];
+  const dueMs = Date.parse(row.nextDueAt);
+  const isDueNow = !row.mastered && (!Number.isFinite(dueMs) || dueMs <= nowMs);
+
+  const authored = OET_AUTHORED_LESSONS_BY_ID[row.lessonId];
+  const lessonItem = authored?.content.genomeRecall.items.find(
+    (item) => item.id === row.itemKey
+  );
+
+  if (lessonItem && authored) {
+    return {
+      id: row.id,
+      lessonId: row.lessonId,
+      itemKey: row.itemKey,
+      errorGenomeTag: normalizedTag,
+      intervalIndex: clampedIdx,
+      intervalDays,
+      nextDueAt: row.nextDueAt,
+      lastReviewedAt: row.lastReviewedAt,
+      mastered: row.mastered,
+      isDueNow,
+      question: lessonItem.question,
+      options: lessonItem.options,
+      correctAnswer: lessonItem.correctAnswer,
+      explanation: lessonItem.explanation,
+      sourceLessonTitle: authored.slot.title,
+    };
+  }
+
+  const baseline =
+    OET_DIAGNOSTIC_BASELINE_DRILLS.find(
+      (drill) => drill.itemKey === row.itemKey
+    ) ??
+    OET_DIAGNOSTIC_BASELINE_DRILLS.find(
+      (drill) => drill.errorGenomeTag === normalizedTag
+    ) ??
+    OET_DIAGNOSTIC_BASELINE_DRILLS[0]!;
+
+  return {
+    id: row.id,
+    lessonId: row.lessonId,
+    itemKey: row.itemKey,
+    errorGenomeTag: normalizedTag,
+    intervalIndex: clampedIdx,
+    intervalDays,
+    nextDueAt: row.nextDueAt,
+    lastReviewedAt: row.lastReviewedAt,
+    mastered: row.mastered,
+    isDueNow,
+    question: baseline.question,
+    options: baseline.options,
+    correctAnswer: baseline.correctAnswer,
+    explanation: baseline.explanation,
+    sourceLessonTitle: authored?.slot.title ?? baseline.sourceLessonTitle,
+  };
+}
+
+export const getStudentOetRecallQueue = cache(
+  async (): Promise<OetRecallQueueItem[]> => {
+    const nowMs = Date.now();
+
+    if (!isSupabaseServerConfiguredEnv()) {
+      if (process.env.NODE_ENV !== 'production') {
+        const records = Object.entries(getDevPreviewOetStore().recallItemsByKey);
+        return records
+          .map(([key, rec]) =>
+            hydrateOetRecallQueueItem({ id: key, ...rec }, nowMs)
+          )
+          .sort((a, b) => Date.parse(a.nextDueAt) - Date.parse(b.nextDueAt));
+      }
+      throw new Error('Supabase configuration is required in production.');
+    }
+
+    const { createSupabaseServerClient, getAuthenticatedUser } =
+      await loadSupabaseServerHelpers();
+    const user = await getAuthenticatedUser();
+    if (!user) return [];
+
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from('oet_recall_items')
+      .select(
+        'id, lesson_id, item_key, error_genome_tag, interval_index, interval_days, next_due_at, last_reviewed_at, mastered'
+      )
+      .eq('user_id', user.id)
+      .order('next_due_at', { ascending: true });
+
+    if (error || !data) {
+      if (isMissingOetTableError(error)) {
+        const records = Object.entries(getDevPreviewOetStore().recallItemsByKey);
+        return records
+          .map(([key, rec]) =>
+            hydrateOetRecallQueueItem({ id: key, ...rec }, nowMs)
+          )
+          .sort((a, b) => Date.parse(a.nextDueAt) - Date.parse(b.nextDueAt));
+      }
+      return [];
+    }
+
+    return data.map((row) =>
+      hydrateOetRecallQueueItem(
+        {
+          id: row.id,
+          lessonId: row.lesson_id,
+          itemKey: row.item_key,
+          errorGenomeTag: row.error_genome_tag,
+          intervalIndex: row.interval_index,
+          intervalDays: row.interval_days,
+          nextDueAt: row.next_due_at,
+          lastReviewedAt: row.last_reviewed_at,
+          mastered: row.mastered,
+        },
+        nowMs
+      )
+    );
+  }
+);
+
+export const getStudentOetMockAttempts = cache(
+  async (slotId?: string): Promise<OetMockAttemptSummary[]> => {
+    if (!isSupabaseServerConfiguredEnv()) {
+      if (process.env.NODE_ENV !== 'production') {
+        const all = getDevPreviewOetStore().mockAttempts;
+        return slotId ? all.filter((a) => a.slotId === slotId) : [...all];
+      }
+      throw new Error('Supabase configuration is required in production.');
+    }
+
+    const { createSupabaseServerClient, getAuthenticatedUser } =
+      await loadSupabaseServerHelpers();
+    const user = await getAuthenticatedUser();
+    if (!user) return [];
+
+    const supabase = await createSupabaseServerClient();
+    let query = supabase
+      .from('oet_mock_attempts')
+      .select(
+        'id, slot_id, mode, profession_track, target_regulator, paper_scores_json, regulator_passed, completed_at'
+      )
+      .eq('user_id', user.id)
+      .order('completed_at', { ascending: false })
+      .limit(12);
+
+    if (slotId) {
+      query = query.eq('slot_id', slotId);
+    }
+
+    const { data, error } = await query;
+    if (error || !data) {
+      if (isMissingOetTableError(error)) {
+        const all = getDevPreviewOetStore().mockAttempts;
+        return slotId ? all.filter((a) => a.slotId === slotId) : [...all];
+      }
+      return [];
+    }
+
+    return data.map((row) => ({
+      id: row.id,
+      slotId: row.slot_id,
+      mode: row.mode,
+      professionTrack: row.profession_track,
+      targetRegulator: ALLOWED_REGULATORS.has(
+        row.target_regulator as OetRegulatorId
+      )
+        ? (row.target_regulator as OetRegulatorId)
+        : 'uk_gmc',
+      paperScores: parsePaperScoresJson(row.paper_scores_json),
+      regulatorPassed: row.regulator_passed,
+      completedAt: row.completed_at,
+    }));
+  }
+);
+
+export const getOetSimulationBundleBySlotId = cache(
+  async (
+    slotId: string,
+    professionOverride?: OetActiveProfession
+  ): Promise<OetSimulationBundle | null> => {
+    const o8Module = OET_MODULE_CATALOG.find((mod) => mod.id === 'o8');
+    const slot = o8Module?.mockSlots?.find((item) => item.id === slotId);
+    if (!slot) return null;
+
+    const [prefs, recallQueue, recentAttempts] = await Promise.all([
+      getStudentOetPreferences(),
+      slot.mode === 'spaced_recall_vault'
+        ? getStudentOetRecallQueue()
+        : Promise.resolve([]),
+      getStudentOetMockAttempts(slotId),
+    ]);
+
+    const activeProfession: OetActiveProfession =
+      slot.mode === 'full_mock_medicine'
+        ? 'medicine'
+        : slot.mode === 'full_mock_nursing'
+          ? 'nursing'
+          : professionOverride ??
+            (prefs.selectedProfession === 'nursing' ? 'nursing' : 'medicine');
+
+    return {
+      slot,
+      activeProfession,
+      targetRegulator: prefs.targetRegulator,
+      recallVaultItems:
+        slot.mode === 'spaced_recall_vault' ? recallQueue : undefined,
+      diagnosticBaselineDrills:
+        slot.mode === 'spaced_recall_vault'
+          ? OET_DIAGNOSTIC_BASELINE_DRILLS
+          : undefined,
+      paperSet: OET_ARENA_PAPER_SETS_BY_SLOT_ID[slotId],
+      recentAttempts,
+      spiralBridgeLookup: OET_SPIRAL_BRIDGE_LOOKUP,
+    };
   }
 );

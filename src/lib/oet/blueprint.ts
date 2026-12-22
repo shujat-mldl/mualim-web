@@ -6,11 +6,21 @@ import type {
   OetModuleCatalog,
   OetOfficialProfessionId,
   OetRecallMockSlot,
-  OetSpecialtyDossierSlot,
 } from '../../types/oet.ts';
+import {
+  OET_ARENA_PAPER_SETS_BY_SLOT_ID,
+  OET_AUTHORED_SPECIALTY_DOSSIERS,
+  OET_DIAGNOSTIC_BASELINE_DRILLS,
+} from './corpus-dossiers-arena.ts';
 import { buildReceptiveAuthoredLessons } from './corpus-receptive.ts';
 import { buildSpeakingAuthoredLessons } from './corpus-speaking.ts';
 import { buildWritingAuthoredLessons } from './corpus-writing.ts';
+
+export {
+  OET_ARENA_PAPER_SETS_BY_SLOT_ID,
+  OET_AUTHORED_SPECIALTY_DOSSIERS,
+  OET_DIAGNOSTIC_BASELINE_DRILLS,
+};
 
 /**
  * Complete Wave OET-1 Healthcare Curriculum Blueprint (O1–O8):
@@ -1185,479 +1195,11 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
 ];
 
 /* ============================================================================
- * O7 — 12 Clinical Specialty Lay-Register & Pharmacology Dossiers
+ * O7 — 12 Clinical Specialty Lay-Register & Pharmacology Dossiers (Authored)
+ * Imported from ./corpus-dossiers-arena.ts (12 pairs each = 144 pairs total)
  * ========================================================================== */
 
-const O7_SPECIALTY_DOSSIERS: OetSpecialtyDossierSlot[] = [
-  {
-    id: 'o7-d1',
-    moduleId: 'o7',
-    orderIndex: 1,
-    specialtyTitle: 'Cardiology & Hypertension',
-    clinicalScope: 'Chest pain workup, blood pressure control, anticoagulation & heart failure care.',
-    linkedModules: ['O2', 'O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d1-p1',
-        biomedicalTerm: 'Essential hypertension',
-        patientLayPhrase: 'Consistently high blood pressure with no single outside cause',
-        gradedModalFrame: 'Keeping your blood pressure steady would gently protect your heart and kidneys over time.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d1-p2',
-        biomedicalTerm: 'Exertional dyspnoea',
-        patientLayPhrase: 'Getting short of breath when you climb stairs or walk briskly',
-        gradedModalFrame: 'Could you tell me how far you can walk before your breathing feels tight?',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d1-p3',
-        biomedicalTerm: 'Peripheral pitting oedema',
-        patientLayPhrase: 'Fluid building up and causing swelling around your ankles',
-        gradedModalFrame: 'Checking your ankles each evening can help us notice extra fluid early.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d1-p4',
-        biomedicalTerm: 'Anticoagulant therapy',
-        patientLayPhrase: 'Blood-thinning tablets that stop dangerous clots from forming',
-        gradedModalFrame: 'If you notice unusual bruising or nosebleeds that do not settle, please let us know promptly.',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d2',
-    moduleId: 'o7',
-    orderIndex: 2,
-    specialtyTitle: 'Respiratory & Asthma/COPD',
-    clinicalScope: 'Inhaler technique, exacerbations, spirometry & smoking cessation support.',
-    linkedModules: ['O2', 'O4', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d2-p1',
-        biomedicalTerm: 'Bronchoconstriction',
-        patientLayPhrase: 'Tightening and narrowing of the breathing tubes in your lungs',
-        gradedModalFrame: 'Your reliever inhaler helps relax those tightened airways within a few minutes.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d2-p2',
-        biomedicalTerm: 'Productive cough with purulent sputum',
-        patientLayPhrase: 'A chesty cough bringing up thick yellow or green phlegm',
-        gradedModalFrame: 'Have you noticed any change in the colour or thickness of what you cough up?',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d2-p3',
-        biomedicalTerm: 'Inhaled corticosteroid prophylaxis',
-        patientLayPhrase: 'A daily preventer puffer that calms down swelling inside the airways',
-        gradedModalFrame: 'Rinsing your mouth after using the preventer helps prevent throat irritation.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d2-p4',
-        biomedicalTerm: 'Oxygen saturation drop',
-        patientLayPhrase: 'Lower oxygen levels reaching your bloodstream',
-        gradedModalFrame: 'If your breathing feels harder even at rest, please seek urgent medical care straight away.',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d3',
-    moduleId: 'o7',
-    orderIndex: 3,
-    specialtyTitle: 'Endocrinology & Diabetes Care',
-    clinicalScope: 'Glycaemic control, HbA1c reviews, hypoglycaemia safety & thyroid balance.',
-    linkedModules: ['O4', 'O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d3-p1',
-        biomedicalTerm: 'Elevated HbA1c',
-        patientLayPhrase: 'A three-month average showing higher blood sugar levels than our target',
-        gradedModalFrame: 'Let us look together at one small daily meal or walking tweak that feels realistic for you.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d3-p2',
-        biomedicalTerm: 'Nocturnal hypoglycaemia',
-        patientLayPhrase: 'Blood sugar dipping too low while you are asleep',
-        gradedModalFrame: 'Keeping fast-acting glucose near your bed can give you quick peace of mind.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d3-p3',
-        biomedicalTerm: 'Peripheral neuropathy',
-        patientLayPhrase: 'Reduced feeling or tingling in the nerves of your feet',
-        gradedModalFrame: 'Checking the soles of your feet daily would help catch small blisters before they worsen.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d3-p4',
-        biomedicalTerm: 'Insulin titration',
-        patientLayPhrase: 'Gradually adjusting your insulin dose in small safe steps',
-        gradedModalFrame: 'Would you like to talk me through how you currently measure your evening dose?',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d4',
-    moduleId: 'o7',
-    orderIndex: 4,
-    specialtyTitle: 'Nephrology & Electrolytes',
-    clinicalScope: 'Chronic kidney monitoring, fluid balance, UTIs & nephrotoxic drug safety.',
-    linkedModules: ['O2', 'O5'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d4-p1',
-        biomedicalTerm: 'Declining eGFR',
-        patientLayPhrase: 'Your kidneys filtering waste a little more slowly than before',
-        gradedModalFrame: 'Regular blood checks allow us to protect your remaining kidney function early.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d4-p2',
-        biomedicalTerm: 'Nephrotoxic NSAIDs',
-        patientLayPhrase: 'Over-the-counter anti-inflammatory painkillers that can strain the kidneys',
-        gradedModalFrame: 'It would be safer to avoid ibuprofen and check with your pharmacist before starting painkillers.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d4-p3',
-        biomedicalTerm: 'Hyperkalaemia',
-        patientLayPhrase: 'Too much potassium building up in your blood',
-        gradedModalFrame: 'We may repeat your blood test this week to make sure your potassium returns to a safe range.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d4-p4',
-        biomedicalTerm: 'Dysuria & urinary frequency',
-        patientLayPhrase: 'Stinging when you pass urine and needing the toilet more often',
-        gradedModalFrame: 'If you develop fever or pain in your lower back, please contact the clinic the same day.',
-        speakerGender: 'female',
-      },
-    ],
-  },
-  {
-    id: 'o7-d5',
-    moduleId: 'o7',
-    orderIndex: 5,
-    specialtyTitle: 'Gastroenterology & Hepatology',
-    clinicalScope: 'Reflux, GI bleeding red flags, endoscopy prep & liver wellness.',
-    linkedModules: ['O4', 'O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d5-p1',
-        biomedicalTerm: 'Gastro-oesophageal reflux',
-        patientLayPhrase: 'Stomach acid washing back up into your food pipe and causing heartburn',
-        gradedModalFrame: 'Avoiding heavy meals right before lying down can ease that burning feeling at night.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d5-p2',
-        biomedicalTerm: 'Melaena',
-        patientLayPhrase: 'Very dark, black, tar-like stools that can signal stomach bleeding',
-        gradedModalFrame: 'If you ever see black stools or feel faint, please attend the emergency department straight away.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d5-p3',
-        biomedicalTerm: 'Upper GI endoscopy',
-        patientLayPhrase: 'A brief camera test looking gently down your food pipe and stomach',
-        gradedModalFrame: 'What questions or worries do you have about having the camera test?',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d5-p4',
-        biomedicalTerm: 'Hepatic steatosis',
-        patientLayPhrase: 'Extra fat stored inside the liver cells',
-        gradedModalFrame: 'Steady, gradual weight changes can actually help the liver clear much of that stored fat.',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d6',
-    moduleId: 'o7',
-    orderIndex: 6,
-    specialtyTitle: 'Neurology & Stroke Rehab',
-    clinicalScope: 'Migraine, TIA/stroke safety-netting, seizure plans & dizziness workups.',
-    linkedModules: ['O3', 'O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d6-p1',
-        biomedicalTerm: 'Transient ischaemic attack (TIA)',
-        patientLayPhrase: 'A temporary dip in blood flow to part of the brain — an early warning sign',
-        gradedModalFrame: 'Starting protective tablets promptly lowers the chance of a full stroke significantly.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d6-p2',
-        biomedicalTerm: 'Photophobia & visual aura',
-        patientLayPhrase: 'Bright lights feeling painful with shimmering zig-zag lines before the headache',
-        gradedModalFrame: 'Keeping a simple headache diary could help us spot your earliest triggers together.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d6-p3',
-        biomedicalTerm: 'Post-ictal drowsiness',
-        patientLayPhrase: 'Deep tiredness and brief confusion while the brain recovers after a seizure',
-        gradedModalFrame: 'Because of safety rules, we will also discuss the temporary driving pause and when you can resume.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d6-p4',
-        biomedicalTerm: 'Benign positional vertigo',
-        patientLayPhrase: 'Brief spinning dizziness triggered by head turns from tiny inner-ear crystals',
-        gradedModalFrame: 'Although spinning feels frightening, a simple guided head movement often resolves it quickly.',
-        speakerGender: 'female',
-      },
-    ],
-  },
-  {
-    id: 'o7-d7',
-    moduleId: 'o7',
-    orderIndex: 7,
-    specialtyTitle: 'Pediatrics & Maternal Health',
-    clinicalScope: 'Childhood fever, immunisation reassurance, dehydration & antenatal checks.',
-    linkedModules: ['O4', 'O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d7-p1',
-        biomedicalTerm: 'Febrile convulsion',
-        patientLayPhrase: 'A short fit triggered by a sudden rise in temperature in a young child',
-        gradedModalFrame: 'Seeing your child shake like that is terrifying, yet simple fever fits rarely cause lasting harm.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d7-p2',
-        biomedicalTerm: 'Oral rehydration therapy',
-        patientLayPhrase: 'Small, frequent sips of salt-and-sugar fluid to replace what was lost',
-        gradedModalFrame: 'If she has fewer wet nappies or becomes unusually sleepy, please bring her back urgently.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d7-p3',
-        biomedicalTerm: 'Gestational anaemia',
-        patientLayPhrase: 'Low iron stores during pregnancy causing extra fatigue',
-        gradedModalFrame: 'Taking the iron tablet with a small glass of orange juice can help your body absorb it better.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d7-p4',
-        biomedicalTerm: 'Antipyretic weight-based dosing',
-        patientLayPhrase: 'Fever medicine measured accurately for your child’s current weight',
-        gradedModalFrame: 'Let us write the exact millilitre dose on your home card so it is easy to check at night.',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d8',
-    moduleId: 'o7',
-    orderIndex: 8,
-    specialtyTitle: 'Orthopedics & Musculoskeletal Rehab',
-    clinicalScope: 'Fracture discharge, osteoarthritis pacing, post-op mobility & DVT alerts.',
-    linkedModules: ['O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d8-p1',
-        biomedicalTerm: 'Weight-bearing as tolerated',
-        patientLayPhrase: 'Putting gentle weight on your leg only as far as comfort safely allows',
-        gradedModalFrame: 'Our physiotherapist can practise stair transfers with you before you head home.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d8-p2',
-        biomedicalTerm: 'Deep vein thrombosis prophylaxis',
-        patientLayPhrase: 'Steps like leg exercises and compression stockings to prevent leg clots after surgery',
-        gradedModalFrame: 'Please seek urgent review if one calf becomes hot, swollen, or tender.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d8-p3',
-        biomedicalTerm: 'Degenerative osteoarthritis',
-        patientLayPhrase: 'Gradual wear-and-tear thinning of the smooth cushion inside the joint',
-        gradedModalFrame: 'Gentle strengthening around the knee can take real pressure off the joint surface.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d8-p4',
-        biomedicalTerm: 'Neurovascular cast check',
-        patientLayPhrase: 'Checking that your toes stay warm, pink, and able to wiggle comfortably',
-        gradedModalFrame: 'If the plaster feels tight or your toes tingle, come straight back so we can loosen it.',
-        speakerGender: 'female',
-      },
-    ],
-  },
-  {
-    id: 'o7-d9',
-    moduleId: 'o7',
-    orderIndex: 9,
-    specialtyTitle: 'Oncology & Palliative Communication',
-    clinicalScope: 'Biopsy waiting anxiety, SPIKES breaking news, symptom relief & family support.',
-    linkedModules: ['O3', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d9-p1',
-        biomedicalTerm: 'Histopathology biopsy result',
-        patientLayPhrase: 'Laboratory check of the tiny tissue sample under a microscope',
-        gradedModalFrame: 'Would you like to go through the main findings first, or pause and ask questions as we go?',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d9-p2',
-        biomedicalTerm: 'Palliative symptom management',
-        patientLayPhrase: 'Active care focused on keeping you comfortable, calm, and supported at home',
-        gradedModalFrame: 'Palliative support works alongside your team so pain and nausea never go unmanaged.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d9-p3',
-        biomedicalTerm: 'Febrile neutropenia alert',
-        patientLayPhrase: 'A high temperature when chemotherapy temporarily lowers infection-fighting cells',
-        gradedModalFrame: 'Even a mild fever of 38°C or chills needs immediate hospital assessment the same hour.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d9-p4',
-        biomedicalTerm: 'Multidisciplinary tumour board',
-        patientLayPhrase: 'A team of cancer specialists reviewing your scans together to choose the safest plan',
-        gradedModalFrame: 'Who would you like to have with you at your next clinic review?',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d10',
-    moduleId: 'o7',
-    orderIndex: 10,
-    specialtyTitle: 'Mental Health & Stress Support',
-    clinicalScope: 'Low mood, insomnia, anxiety counselling, antidepressant expectations & safety.',
-    linkedModules: ['O4', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d10-p1',
-        biomedicalTerm: 'Somatic anxiety symptoms',
-        patientLayPhrase: 'Real physical signs of stress such as a racing heart or tight shoulders',
-        gradedModalFrame: 'Thank you for sharing how exhausting these past weeks have felt for you.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d10-p2',
-        biomedicalTerm: 'SSRI therapeutic latency',
-        patientLayPhrase: 'The two to four weeks mood tablets usually need before full benefit appears',
-        gradedModalFrame: 'We will check in after two weeks so you are never left managing side effects alone.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d10-p3',
-        biomedicalTerm: 'Cognitive behavioural therapy',
-        patientLayPhrase: 'Practical talking sessions that help break unhelpful worry and sleep cycles',
-        gradedModalFrame: 'How do you feel about combining talking support with gentle sleep routines?',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d10-p4',
-        biomedicalTerm: 'Crisis safety plan',
-        patientLayPhrase: 'Clear numbers and people you can reach at any hour if thoughts feel overwhelming',
-        gradedModalFrame: 'You do not have to carry this by yourself — let us note your trusted contacts together.',
-        speakerGender: 'male',
-      },
-    ],
-  },
-  {
-    id: 'o7-d11',
-    moduleId: 'o7',
-    orderIndex: 11,
-    specialtyTitle: 'Peri-Operative & Wound Care',
-    clinicalScope: 'Pre-op fasting, consent explanations, surgical site infection checks & dressings.',
-    linkedModules: ['O2', 'O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d11-p1',
-        biomedicalTerm: 'Pre-operative nil by mouth',
-        patientLayPhrase: 'Keeping your stomach empty before anaesthetic so your lungs stay protected',
-        gradedModalFrame: 'You may take small sips of plain water until two hours before arrival unless told otherwise.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d11-p2',
-        biomedicalTerm: 'Surgical site erythema & exudate',
-        patientLayPhrase: 'Spreading redness, warmth, or cloudy fluid leaking from the healing cut',
-        gradedModalFrame: 'Keeping the dressing clean and dry for 48 hours helps the wound seal neatly.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d11-p3',
-        biomedicalTerm: 'Analgesic multimodal plan',
-        patientLayPhrase: 'Layering safe pain relief at regular intervals before discomfort builds up',
-        gradedModalFrame: 'Staying ahead of soreness makes it much easier to breathe deeply and move gently.',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d11-p4',
-        biomedicalTerm: 'Informed procedural consent',
-        patientLayPhrase: 'Talking through benefits, risks, and alternatives so you can decide freely',
-        gradedModalFrame: 'Before you sign anything, what part of the recovery feels least clear right now?',
-        speakerGender: 'female',
-      },
-    ],
-  },
-  {
-    id: 'o7-d12',
-    moduleId: 'o7',
-    orderIndex: 12,
-    specialtyTitle: 'Polypharmacy & Geriatric Continuity',
-    clinicalScope: 'Falls prevention, Webster/blister packs, deprescribing & carer handovers.',
-    linkedModules: ['O5', 'O6'],
-    contentStatus: 'preview_ready',
-    previewPairs: [
-      {
-        id: 'o7-d12-p1',
-        biomedicalTerm: 'Orthostatic hypotension',
-        patientLayPhrase: 'A brief drop in blood pressure causing light-headedness when standing up quickly',
-        gradedModalFrame: 'Sitting on the edge of the bed for thirty seconds before standing can steady your balance.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d12-p2',
-        biomedicalTerm: 'Medication reconciliation',
-        patientLayPhrase: 'Checking every tablet and supplement together so nothing clashes or doubles up',
-        gradedModalFrame: 'Would a weekly pharmacy blister pack make morning and evening tablets simpler to track?',
-        speakerGender: 'male',
-      },
-      {
-        id: 'o7-d12-p3',
-        biomedicalTerm: 'Anticholinergic burden',
-        patientLayPhrase: 'Side effects from certain older tablets that can cause dry mouth or muddled thinking',
-        gradedModalFrame: 'Reviewing one tablet at a time with your GP could keep your mind sharper and steadier.',
-        speakerGender: 'female',
-      },
-      {
-        id: 'o7-d12-p4',
-        biomedicalTerm: 'Home falls-hazard audit',
-        patientLayPhrase: 'Checking loose rugs, dim hallways, and bathroom rails to keep home movement safe',
-        gradedModalFrame: 'With your permission, an occupational therapist can visit and suggest simple adjustments.',
-        speakerGender: 'male',
-      },
-    ],
-  },
-];
+const O7_SPECIALTY_DOSSIERS = OET_AUTHORED_SPECIALTY_DOSSIERS;
 
 /* ============================================================================
  * O8 — 6 Capstone Recall Vault & 185-Minute OET Mock Arena Modes
@@ -1674,7 +1216,7 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     professionScope: 'All 12 Professions',
     summary:
       'Review missed EG-OET-01..12 clinical rules on an expanding spaced schedule until every habit shifts to Grade B+.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o8-m2',
@@ -1686,7 +1228,7 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     professionScope: 'Medicine (Doctors)',
     summary:
       'Complete timed Listening (40m), Reading Part A+B+C (60m), Medicine Case-Note Writing (45m), and Dual OSCE Speaking (20m).',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o8-m3',
@@ -1698,7 +1240,7 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     professionScope: 'Nursing & Midwifery',
     summary:
       'Complete timed Listening, Reading, Nursing Discharge/Community Writing, and Dual Patient-Care Role-Play.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o8-m4',
@@ -1709,8 +1251,8 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     durationMin: 15,
     professionScope: 'All 12 Professions',
     summary:
-      'Back-to-back 20-question 4-text clinical lookup sprint calibrated to AHPRA 360+ pacing.',
-    contentStatus: 'upcoming',
+      'Back-to-back 18-question 4-text clinical lookup sprint calibrated to AHPRA 360+ pacing.',
+    contentStatus: 'authored',
   },
   {
     id: 'o8-m5',
@@ -1722,7 +1264,7 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     professionScope: 'Medicine & Nursing Switched',
     summary:
       'Timed subtraction-first case-note selection and 180–200 word letter drafting evaluated on all 6 Writing criteria.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o8-m6',
@@ -1734,7 +1276,7 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     professionScope: 'Medicine & Nursing Switched',
     summary:
       'Two 3-minute prep + 5-minute consultation role-plays scored on Linguistic (0–6) and Calgary-Cambridge Clinical (A–E) rubrics.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 

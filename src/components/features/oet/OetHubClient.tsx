@@ -11,7 +11,9 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Search,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
   Volume2,
 } from 'lucide-react';
@@ -111,9 +113,80 @@ export function OetHubClient({
     o8: false,
   });
 
-  // O7 Clinical Lay-Register Dossier Modal state
+  // O7 Clinical Lay-Register Dossier Modal state (search filter + interactive self-quiz)
   const [activeDossier, setActiveDossier] =
     useState<OetSpecialtyDossierSlot | null>(null);
+  const [dossierTab, setDossierTab] = useState<'pairs' | 'quiz'>('pairs');
+  const [dossierSearch, setDossierSearch] = useState('');
+  const [dossierQuickAnswer, setDossierQuickAnswer] = useState<string | null>(
+    null
+  );
+  const [dossierPairQuizAnswers, setDossierPairQuizAnswers] = useState<
+    Record<string, string>
+  >({});
+
+  function openSpecialtyDossier(dossier: OetSpecialtyDossierSlot) {
+    setActiveDossier(dossier);
+    setDossierTab('pairs');
+    setDossierSearch('');
+    setDossierQuickAnswer(null);
+    setDossierPairQuizAnswers({});
+  }
+
+  function closeSpecialtyDossier() {
+    stopSpeechPlayback();
+    setActiveDossier(null);
+    setDossierSearch('');
+    setDossierQuickAnswer(null);
+    setDossierPairQuizAnswers({});
+  }
+
+  const filteredDossierPairs = useMemo(() => {
+    if (!activeDossier) return [];
+    const allPairs =
+      activeDossier.pairs && activeDossier.pairs.length > 0
+        ? activeDossier.pairs
+        : activeDossier.previewPairs;
+    const q = dossierSearch.trim().toLowerCase();
+    if (!q) return allPairs;
+    return allPairs.filter(
+      (pair) =>
+        pair.biomedicalTerm.toLowerCase().includes(q) ||
+        pair.patientLayPhrase.toLowerCase().includes(q) ||
+        pair.gradedModalFrame.toLowerCase().includes(q)
+    );
+  }, [activeDossier, dossierSearch]);
+
+  const generatedPairQuizzes = useMemo(() => {
+    if (!activeDossier) return [];
+    const allPairs =
+      activeDossier.pairs && activeDossier.pairs.length >= 4
+        ? activeDossier.pairs
+        : activeDossier.previewPairs;
+    return allPairs.slice(0, 4).map((pair, idx) => {
+      const distractor1 = allPairs[(idx + 3) % allPairs.length]!;
+      const distractor2 = allPairs[(idx + 6) % allPairs.length]!;
+      const rawOpts = [
+        pair.patientLayPhrase,
+        distractor1.patientLayPhrase,
+        distractor2.patientLayPhrase,
+      ];
+      // Deterministic rotation so correct option isn't always first
+      const rot = idx % 3;
+      const options = [
+        rawOpts[rot % 3]!,
+        rawOpts[(rot + 1) % 3]!,
+        rawOpts[(rot + 2) % 3]!,
+      ];
+      return {
+        id: `quiz-${pair.id}`,
+        biomedicalTerm: pair.biomedicalTerm,
+        correctAnswer: pair.patientLayPhrase,
+        options,
+        gradedModalFrame: pair.gradedModalFrame,
+      };
+    });
+  }, [activeDossier]);
 
   // Interactive Quick Score & Clubbing Checker state
   const [checkerOpen, setCheckerOpen] = useState(false);
@@ -543,10 +616,10 @@ export function OetHubClient({
             Lessons · 12 Dossiers · 6 Arena Modes)
           </h2>
           <p className="oet-module-subtitle">
-            All 6 skill modules O1–O6 ({catalog.authoredSkillLessons}/
-            {catalog.totalSkillLessons} interactive lessons) are live now; O7
-            Lay-Register Dossiers are preview-ready and O8 Capstone Mock Arena
-            launches in Wave OET-5.
+            All 8 stages O1–O8 are live now: {catalog.authoredSkillLessons}/
+            {catalog.totalSkillLessons} interactive clinical lessons, 12 O7
+            Lay-Register Dossiers (144 pairs + self-quiz), and all 6 O8 Capstone
+            Vault &amp; Mock Arena simulations.
           </p>
         </div>
         <button
@@ -605,6 +678,18 @@ export function OetHubClient({
                       (lesson) => lesson.contentStatus === 'authored'
                     ) ? (
                       <span className="oet-cutoff-chip">Live Studio ✓</span>
+                    ) : null}
+                    {mod.specialtyDossiers &&
+                    mod.specialtyDossiers.every(
+                      (d) => d.contentStatus === 'authored'
+                    ) ? (
+                      <span className="oet-cutoff-chip">Live Dossier ✓</span>
+                    ) : null}
+                    {mod.mockSlots &&
+                    mod.mockSlots.every(
+                      (slot) => slot.contentStatus === 'authored'
+                    ) ? (
+                      <span className="oet-cutoff-chip">Live Arena ✓</span>
                     ) : null}
                   </div>
                   <h2 className="oet-module-title">{mod.title}</h2>
@@ -752,6 +837,8 @@ export function OetHubClient({
                       <div className="oet-lessons-grid">
                         {mod.specialtyDossiers.map((dossier, idx) => {
                           const collapsedExtra = !isShowingAll && idx >= 2;
+                          const pairCount =
+                            dossier.pairs?.length || dossier.previewPairs.length;
                           return (
                             <div
                               key={dossier.id}
@@ -762,9 +849,11 @@ export function OetHubClient({
                                   <span className="oet-scope-pill mono">
                                     O7-D{dossier.orderIndex}
                                   </span>
+                                  <span className="oet-cutoff-chip">
+                                    Live Dossier ✓
+                                  </span>
                                   <span className="oet-scope-pill">
-                                    {dossier.previewPairs.length} Lay Pairs
-                                    Ready
+                                    {pairCount} Lay Pairs + Quiz Ready
                                   </span>
                                 </div>
                                 <div className="oet-lesson-card-title">
@@ -777,10 +866,10 @@ export function OetHubClient({
                               <button
                                 type="button"
                                 className="btn btn-outline-teal btn-sm"
-                                onClick={() => setActiveDossier(dossier)}
+                                onClick={() => openSpecialtyDossier(dossier)}
                               >
                                 <BookOpen size={14} aria-hidden="true" />
-                                <span>Preview Lay-Register Dossier</span>
+                                <span>Open Lay-Register Dossier &amp; Quiz</span>
                               </button>
                             </div>
                           );
@@ -812,10 +901,16 @@ export function OetHubClient({
                       <div className="oet-lessons-grid">
                         {mod.mockSlots.map((slot, idx) => {
                           const collapsedExtra = !isShowingAll && idx >= 2;
+                          const isSwitchable =
+                            slot.mode === 'case_note_triage_gauntlet' ||
+                            slot.mode === 'dual_card_osce';
+                          const arenaHref = isSwitchable
+                            ? `/oet/simulations/${slot.id}?profession=${encodeURIComponent(activeProfession)}`
+                            : `/oet/simulations/${slot.id}`;
                           return (
                             <div
                               key={slot.id}
-                              className={`oet-lesson-card${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
+                              className={`oet-lesson-card is-authored${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
                             >
                               <div>
                                 <div className="oet-module-eyebrow">
@@ -825,8 +920,8 @@ export function OetHubClient({
                                   <span className="oet-scope-pill">
                                     {slot.professionScope}
                                   </span>
-                                  <span className="oet-scope-pill">
-                                    Wave OET-5 Arena
+                                  <span className="oet-cutoff-chip">
+                                    Live Arena ✓
                                   </span>
                                 </div>
                                 <div className="oet-lesson-card-title">
@@ -836,6 +931,13 @@ export function OetHubClient({
                                   {slot.summary}
                                 </p>
                               </div>
+                              <Link
+                                href={arenaHref}
+                                className="btn btn-primary btn-sm"
+                              >
+                                <span>Launch Arena</span>
+                                <ArrowRight size={14} aria-hidden="true" />
+                              </Link>
                             </div>
                           );
                         })}
@@ -874,18 +976,12 @@ export function OetHubClient({
             ? `${activeDossier.specialtyTitle} — Biomedical-to-Lay Dossier`
             : 'Clinical Lay-Register Dossier'
         }
-        onClose={() => {
-          stopSpeechPlayback();
-          setActiveDossier(null);
-        }}
+        onClose={closeSpecialtyDossier}
         footer={
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => {
-              stopSpeechPlayback();
-              setActiveDossier(null);
-            }}
+            onClick={closeSpecialtyDossier}
           >
             Close Dossier
           </button>
@@ -894,35 +990,205 @@ export function OetHubClient({
         {activeDossier ? (
           <div className="oet-dossier-pair-list">
             <p className="oet-module-subtitle">{activeDossier.clinicalScope}</p>
-            {activeDossier.previewPairs.map((pair) => (
-              <div key={pair.id} className="oet-dossier-pair-card">
-                <div className="oet-dossier-term-row">
-                  <span className="oet-biomed-badge">
-                    Avoid Jargon: {pair.biomedicalTerm}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-outline-teal btn-sm"
-                    onClick={() =>
-                      speakEnglishText(
-                        `${pair.patientLayPhrase}. ${pair.gradedModalFrame}`,
-                        0.95,
-                        pair.speakerGender === 'female' ? 'diana' : 'daniel'
-                      )
-                    }
-                  >
-                    <Volume2 size={14} aria-hidden="true" />
-                    <span>Listen</span>
-                  </button>
-                </div>
-                <div className="oet-lay-translation">
-                  Patient Lay English: {pair.patientLayPhrase}
-                </div>
-                <blockquote className="oet-modal-frame-quote">
-                  {pair.gradedModalFrame}
-                </blockquote>
+
+            {/* Specialty Pharmacology & SI Safety Rule Banner */}
+            <div className="oet-pharma-safety-banner">
+              <div className="oet-module-eyebrow">
+                <ShieldCheck size={15} aria-hidden="true" />
+                <strong>Specialty Pharmacology &amp; SI Safety Rule</strong>
               </div>
-            ))}
+              <p>{activeDossier.pharmacologySafetyRule}</p>
+            </div>
+
+            {/* Modal View Tabs: 12 Pairs vs Practice Quiz */}
+            <div
+              className="oet-dossier-modal-tabs"
+              role="tablist"
+              aria-label="Dossier view mode"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={dossierTab === 'pairs'}
+                className={`oet-sim-tab-btn${dossierTab === 'pairs' ? ' is-active' : ''}`}
+                onClick={() => setDossierTab('pairs')}
+              >
+                <BookOpen size={14} aria-hidden="true" />
+                <span>
+                  All {activeDossier.pairs?.length || activeDossier.previewPairs.length}{' '}
+                  Lay-Register Pairs
+                </span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={dossierTab === 'quiz'}
+                className={`oet-sim-tab-btn${dossierTab === 'quiz' ? ' is-active' : ''}`}
+                onClick={() => setDossierTab('quiz')}
+              >
+                <Sparkles size={14} aria-hidden="true" />
+                <span>Practice Lay-Translation Quiz</span>
+              </button>
+            </div>
+
+            {dossierTab === 'pairs' ? (
+              <>
+                <div className="oet-dossier-search-wrap">
+                  <Search size={15} aria-hidden="true" />
+                  <input
+                    type="search"
+                    className="oet-dossier-search-input"
+                    aria-label="Filter clinical terms in this dossier"
+                    placeholder="Filter terms (e.g., hypertension, spacer, insulin)..."
+                    value={dossierSearch}
+                    onChange={(e) => setDossierSearch(e.target.value)}
+                  />
+                </div>
+
+                {filteredDossierPairs.length === 0 ? (
+                  <p className="oet-module-subtitle">
+                    No matching clinical terms found. Clear the filter to inspect
+                    all 12 pairs.
+                  </p>
+                ) : (
+                  filteredDossierPairs.map((pair) => (
+                    <div key={pair.id} className="oet-dossier-pair-card">
+                      <div className="oet-dossier-term-row">
+                        <span className="oet-biomed-badge">
+                          Avoid Jargon: {pair.biomedicalTerm}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={() =>
+                            speakEnglishText(
+                              `${pair.patientLayPhrase}. ${pair.gradedModalFrame}`,
+                              0.95,
+                              pair.speakerGender === 'female'
+                                ? 'diana'
+                                : 'daniel'
+                            )
+                          }
+                        >
+                          <Volume2 size={14} aria-hidden="true" />
+                          <span>Listen</span>
+                        </button>
+                      </div>
+                      <div className="oet-lay-translation">
+                        Patient Lay English: {pair.patientLayPhrase}
+                      </div>
+                      <blockquote className="oet-modal-frame-quote">
+                        {pair.gradedModalFrame}
+                      </blockquote>
+                    </div>
+                  ))
+                )}
+              </>
+            ) : (
+              <div className="oet-dossier-quiz-stack">
+                {/* Authoritative Specialty Scenario Check */}
+                <div className="oet-dossier-pair-card">
+                  <div className="oet-module-eyebrow">
+                    <span className="oet-module-code-pill">
+                      SCENARIO CHECK
+                    </span>
+                  </div>
+                  <p className="oet-vault-question-text">
+                    {activeDossier.quickQuizCheck.question}
+                  </p>
+                  <div className="oet-vault-options-grid">
+                    {activeDossier.quickQuizCheck.options.map((opt) => {
+                      const picked = dossierQuickAnswer === opt;
+                      const isRight =
+                        dossierQuickAnswer !== null &&
+                        opt === activeDossier.quickQuizCheck.correctAnswer;
+                      const isWrong =
+                        picked &&
+                        opt !== activeDossier.quickQuizCheck.correctAnswer;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          className={`oet-vault-option-btn${picked ? ' is-selected' : ''}${isRight ? ' is-correct' : ''}${isWrong ? ' is-wrong' : ''}`}
+                          onClick={() => setDossierQuickAnswer(opt)}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {dossierQuickAnswer ? (
+                    <div
+                      className={`oet-item-review-note${dossierQuickAnswer === activeDossier.quickQuizCheck.correctAnswer ? ' is-pass' : ' is-miss'}`}
+                    >
+                      <strong>
+                        {dossierQuickAnswer ===
+                        activeDossier.quickQuizCheck.correctAnswer
+                          ? 'Grade B+ Clinical Match ✓'
+                          : 'Review Recommended:'}
+                      </strong>{' '}
+                      {activeDossier.quickQuizCheck.explanation}
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* Dynamic Biomedical-to-Lay Self-Quiz Cards */}
+                {generatedPairQuizzes.map((q, qIdx) => {
+                  const chosen = dossierPairQuizAnswers[q.id] ?? null;
+                  return (
+                    <div key={q.id} className="oet-dossier-pair-card">
+                      <div className="oet-module-eyebrow">
+                        <span className="oet-scope-pill mono">
+                          LAY MATCH {qIdx + 1}/4
+                        </span>
+                        <span className="oet-biomed-badge">
+                          {q.biomedicalTerm}
+                        </span>
+                      </div>
+                      <p className="oet-vault-question-text">
+                        Choose the clearest patient-friendly translation for{' '}
+                        <strong>{q.biomedicalTerm}</strong>:
+                      </p>
+                      <div className="oet-vault-options-grid">
+                        {q.options.map((opt) => {
+                          const picked = chosen === opt;
+                          const isRight =
+                            chosen !== null && opt === q.correctAnswer;
+                          const isWrong = picked && opt !== q.correctAnswer;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              className={`oet-vault-option-btn${picked ? ' is-selected' : ''}${isRight ? ' is-correct' : ''}${isWrong ? ' is-wrong' : ''}`}
+                              onClick={() =>
+                                setDossierPairQuizAnswers((prev) => ({
+                                  ...prev,
+                                  [q.id]: opt,
+                                }))
+                              }
+                            >
+                              {opt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {chosen ? (
+                        <div
+                          className={`oet-item-review-note${chosen === q.correctAnswer ? ' is-pass' : ' is-miss'}`}
+                        >
+                          <strong>
+                            {chosen === q.correctAnswer
+                              ? 'Correct ✓'
+                              : `Model Lay Phrase: ${q.correctAnswer}`}
+                          </strong>{' '}
+                          — Collaborative frame: “{q.gradedModalFrame}”
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         ) : null}
       </Modal>

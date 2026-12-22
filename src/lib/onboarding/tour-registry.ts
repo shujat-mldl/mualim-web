@@ -21,7 +21,8 @@ export type OnboardingRouteKey =
   | 'ielts-lesson'
   | 'ielts-simulation'
   | 'oet-hub'
-  | 'oet-lesson';
+  | 'oet-lesson'
+  | 'oet-simulation';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -47,6 +48,7 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'ielts-simulation',
   'oet-hub',
   'oet-lesson',
+  'oet-simulation',
 ];
 
 export interface OnboardingTourStep {
@@ -453,6 +455,9 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath.startsWith('/oet/lessons/')) {
     return 'oet-lesson';
+  }
+  if (cleanPath.startsWith('/oet/simulations/')) {
+    return 'oet-simulation';
   }
   return null;
 }
@@ -2358,6 +2363,78 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Open Stage 5 when ready and click Start 90-Second Genome Recall Sprint to lock in mastery.',
         targetSelector: '[data-tour="oet-recall-panel"]',
         fallbackSelector: '.oet-stage-panel',
+      },
+    ],
+  },
+
+  'oet-simulation': {
+    routeKey: 'oet-simulation',
+    tourTitle: 'OET Arena & Error-Genome Vault Guide',
+    tourBadge: 'OET Capstone Arena',
+    steps: [
+      {
+        id: 'oet-sim-clock',
+        eyebrow: 'Clinical Exam Command',
+        title: 'Control Exam Clock, 2026 Regulator & Vault Metrics',
+        body: 'Control your clinical simulation clock, 2026 regulator target, profession track, or live Error-Genome Vault KPIs here.',
+        highlights: [
+          'Live Exam Pacing: start or pause the timed exam clock across full 185m mocks, 15m Part A blitzes, and 45m gauntlets',
+          '2026 Regulator Alignment: check live UK GMC, Australia AHPRA 360 R/S, UK NMC, and US ECFMG thresholds at any time',
+        ],
+        urduBody:
+          'اوپر سے کلینیکل ٹائمر، 2026 ہیلتھ کیئر ریگولیٹر کٹ آف، پروفیشن ٹریک یا ایرر جینوم والٹ کے اعداد دیکھیں۔',
+        tryItHint:
+          'Start your timed clock or pick your target 2026 healthcare regulator here before beginning.',
+        targetSelector: '[data-tour="oet-sim-header"]',
+        fallbackSelector: '.oet-hero-banner',
+      },
+      {
+        id: 'oet-sim-navigation',
+        eyebrow: 'Sub-Test & Family Navigation',
+        title: 'Switch Sub-Test Papers or Filter 12 Error-Genome Families',
+        body: 'Switch across Listening, Reading, Writing, and Dual OSCE papers—or filter your spaced recall queue by Error-Genome family.',
+        highlights: [
+          'Instant Paper Switching: inspect answered counts across Listening, Reading Part A/B/C, Writing, and Dual OSCE Speaking',
+          '12-Family Error-Genome Pills: isolate specific EG-OET-01..12 habits inside your 1d -> 3d -> 7d -> 14d spaced vault',
+        ],
+        urduBody:
+          'یہاں سے چاروں او ای ٹی پرچوں یا 12 ایرر جینوم خاندانوں کے درمیان آسانی سے سوئچ کریں۔',
+        tryItHint:
+          'Tap across the sub-test paper tabs or Error-Genome family pills above to navigate this simulation.',
+        targetSelector: '[data-tour="oet-sim-nav"]',
+        fallbackSelector: '.oet-controls-card',
+      },
+      {
+        id: 'oet-sim-engine',
+        eyebrow: 'Official Clinical Assessment Engine',
+        title: 'Train Under ONCE ONLY Audio, 15m Lookup & Dual OSCE Rules',
+        body: 'Complete ONCE ONLY Listening, 15m Reading Part A lookup, 180–200w clinical letters, OSCE role-plays, or spaced recall cards.',
+        highlights: [
+          'Authentic Exam Guardrails: enforces single-play Listening, 15m Part A lock, body-only word counting, and Quiet-Lab fallback',
+          'Dual-Card OSCE & 2-Up Co-Op: record live voice turns or run peer-observed consultations with hidden interlocutor briefs',
+        ],
+        urduBody:
+          'اصل او ای ٹی قواعد کے تحت لسنگ، 15 منٹ ریڈنگ، کلینیکل خط، OSCE رول پلے یا اسپیسڈ ریکال کارڈز مکمل کریں۔',
+        tryItHint:
+          'Work through the active clinical task below and watch live word-count and pragmatic coaching indicators.',
+        targetSelector: '[data-tour="oet-sim-workspace"]',
+        fallbackSelector: '.oet-sim-workspace-card',
+      },
+      {
+        id: 'oet-sim-results',
+        eyebrow: 'Independent 0–500 Statement',
+        title: 'Inspect Your OET Statement of Results & Spaced Repair Links',
+        body: 'Review your independent 0–500 Statement of Results (no overall average), regulator cutoffs, and 1d–14d repair links here.',
+        highlights: [
+          'No Averaged Overall Score: every sub-test is verified independently against your chosen 2026 regulator cutoffs',
+          'Automatic Vault Routing: missed habits queue into O8-M1 and link directly to Core SpeakUp Spiral Bridge lessons',
+        ],
+        urduBody:
+          'جمع کرانے پر ہر پرچے کا الگ 0 تا 500 اسکور، ریگولیٹر نتیجہ اور اسپیسڈ ریکال والٹ کے لنکس یہاں دیکھیں۔',
+        tryItHint:
+          'Submit your simulation to generate a printable Statement of Results and inspect your saved attempt history.',
+        targetSelector: '[data-tour="oet-sim-scorecard"]',
+        fallbackSelector: '.oet-checker-card',
       },
     ],
   },

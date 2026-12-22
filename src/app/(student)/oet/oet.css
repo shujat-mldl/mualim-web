@@ -2040,3 +2040,789 @@
     display: none !important;
   }
 }
+
+/* ============================================================================
+ * Wave OET-5 — O7 Dossier Search & Quiz + O8 Recall Vault & Mock Arena Styles
+ * Strictly route-scoped to /oet, >= 12px floor, Forest-Emerald & Warm-Gold.
+ * ========================================================================== */
+
+.oet-pharma-safety-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #D97706;
+  color: #78350F;
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-dossier-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oet-dossier-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  color: #334155;
+}
+
+.oet-dossier-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #0F172A;
+  font-size: 14px;
+  outline: none;
+}
+
+.oet-dossier-quiz-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-sim-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.oet-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #FDE68A;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.oet-back-link:hover {
+  text-decoration: underline;
+}
+
+.oet-sim-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oet-sim-clock-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(6, 78, 59, 0.55);
+  border: 1px solid rgba(245, 196, 105, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+  flex-shrink: 0;
+}
+
+.oet-sim-clock-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.oet-sim-clock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-controls-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.oet-sim-regulator-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #F5C469;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.oet-sim-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oet-sim-tab-btn.is-active {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.oet-sim-tab-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.14);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.oet-sim-tab-btn.is-active .oet-sim-tab-badge {
+  background: rgba(245, 196, 105, 0.28);
+  color: #FEF3C7;
+}
+
+.oet-genome-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.oet-genome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oet-genome-pill.is-active {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.oet-sim-workspace-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1.5px solid #D1FAE5;
+  box-shadow: 0 8px 24px rgba(6, 78, 59, 0.06);
+}
+
+.oet-genome-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.oet-genome-matrix-card,
+.oet-vault-question-card,
+.oet-sim-extract-card,
+.oet-text-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-vault-cards-stack,
+.oet-sim-paper-stack,
+.oet-sim-questions-list,
+.oet-triage-bullets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-vault-question-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.5;
+}
+
+.oet-vault-options-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.oet-vault-option-btn {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.oet-vault-option-btn.is-selected {
+  border-color: #0F766E;
+  background: #F0FDFA;
+  color: #064E3B;
+}
+
+.oet-vault-option-btn.is-correct {
+  border-color: #059669;
+  background: #ECFDF5;
+  color: #065F46;
+}
+
+.oet-vault-option-btn.is-wrong {
+  border-color: #DC2626;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.oet-vault-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.oet-empty-vault-card {
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.oet-sim-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-spiral-bridges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.oet-spiral-bridge-link {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #0F172A;
+}
+
+.oet-spiral-bridge-link:hover {
+  border-color: #0F766E;
+  background: #F0FDFA;
+}
+
+.oet-spiral-bridge-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #064E3B;
+}
+
+.oet-spiral-bridge-sub {
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.oet-sim-paper-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oet-quiet-transcript-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px dashed #0F766E;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #1E293B;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-sim-question-row {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-parta-gap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-gap-sentence {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  color: #0F172A;
+  line-height: 1.55;
+}
+
+.oet-inline-gap-input {
+  min-width: 170px;
+  max-width: 260px;
+}
+
+.oet-item-review-note {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.oet-item-review-note.is-pass {
+  background: #ECFDF5;
+  border: 1px solid #34D399;
+  color: #065F46;
+}
+
+.oet-item-review-note.is-miss {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.oet-split-reading-grid,
+.oet-split-writing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.oet-parta-texts-col,
+.oet-parta-questions-col,
+.oet-writing-notes-col,
+.oet-writing-editor-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-text-para {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1E293B;
+}
+
+.oet-proof-highlight {
+  background: #FEF3C7;
+  color: #78350F;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.oet-dosing-table-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-dosing-row {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  font-size: 13.5px;
+  color: #0F172A;
+}
+
+.oet-dosing-alert {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #92400E;
+}
+
+.oet-text-match-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-match-pill {
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oet-match-pill.is-active {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.oet-triage-bullet-row {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.oet-triage-bullet-row.is-kept {
+  background: #ECFDF5;
+  border-color: #34D399;
+}
+
+.oet-triage-bullet-row.is-synth {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+}
+
+.oet-triage-bullet-row.is-omitted {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.oet-triage-bullet-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #0F172A;
+}
+
+.oet-triage-bullet-text p {
+  margin: 0;
+}
+
+.oet-triage-pill-group {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.oet-triage-pill {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oet-triage-pill.is-keep.is-active {
+  background: #065F46;
+  border-color: #065F46;
+  color: #FFFFFF;
+}
+
+.oet-triage-pill.is-synthesize.is-active {
+  background: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF;
+}
+
+.oet-triage-pill.is-omit.is-active {
+  background: #475569;
+  border-color: #475569;
+  color: #FFFFFF;
+}
+
+.oet-telemetry-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-letter-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #0F766E;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.62;
+  resize: vertical;
+}
+
+.oet-live-warnings-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-live-warning-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #92400E;
+}
+
+.oet-model-compare-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-model-letter-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #F0FDFA;
+  border: 1.5px solid #0F766E;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-model-letter-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #0F172A;
+}
+
+.oet-statement-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.oet-statement-papers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oet-statement-paper-tile {
+  padding: 14px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-statement-paper-tile.is-pass {
+  background: #ECFDF5;
+  border-color: #10B981;
+}
+
+.oet-statement-paper-tile.is-shortfall {
+  background: #FEF2F2;
+  border-color: #F87171;
+}
+
+.oet-statement-score-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.oet-statement-score {
+  font-size: 28px;
+  font-weight: 800;
+  color: #064E3B;
+}
+
+.oet-grade-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #064E3B;
+  color: #FDE68A;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.oet-statement-cutoff {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.oet-queued-recall-strip {
+  padding: 14px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.oet-statement-preview-strip {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-attempts-history-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-attempts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-attempt-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oet-attempt-scores {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.oet-spin {
+  animation: oetSpinAnim 1s linear infinite;
+}
+
+@keyframes oetSpinAnim {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1079px) {
+  .oet-sim-kpi-grid,
+  .oet-statement-papers-grid,
+  .oet-genome-matrix-grid,
+  .oet-spiral-bridges-grid,
+  .oet-split-reading-grid,
+  .oet-split-writing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oet-triage-bullet-row {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .oet-no-print,
+  .oet-sim-clock-actions,
+  .oet-sim-tab-bar {
+    display: none !important;
+  }
+  .oet-statement-card,
+  .oet-statement-paper-tile {
+    background: #FFFFFF !important;
+    border-color: #0F172A !important;
+    color: #0F172A !important;
+    box-shadow: none !important;
+  }
+}

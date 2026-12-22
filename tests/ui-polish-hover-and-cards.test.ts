@@ -394,9 +394,9 @@ describe('SS1–SS7 UI Polish, Hover Contrast & Layout Perfection Contracts', ()
     );
     const css = readRepoFile('src/app/globals.css');
 
-    // 1. All 23 tours strictly enforce 2-3 line game brevity (40..130 chars)
+    // 1. All 24 tours strictly enforce 2-3 line game brevity (40..130 chars)
     const tourEntries = Object.entries(ONBOARDING_TOUR_REGISTRY);
-    assert.equal(tourEntries.length, 23);
+    assert.equal(tourEntries.length, 24);
     for (const [routeKey, tour] of tourEntries) {
       for (const step of tour.steps) {
         const len = step.body.trim().length;

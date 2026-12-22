@@ -809,6 +809,13 @@ export interface OetLayTranslationPair {
   speakerGender: 'female' | 'male';
 }
 
+export interface OetDossierQuickQuizCheck {
+  question: string;
+  options: [string, string, string];
+  correctAnswer: string;
+  explanation: string;
+}
+
 export interface OetSpecialtyDossierSlot {
   id: string;
   moduleId: 'o7';
@@ -816,8 +823,15 @@ export interface OetSpecialtyDossierSlot {
   specialtyTitle: string;
   clinicalScope: string;
   linkedModules: OetModuleCode[];
+  /** Four concise spotlight preview pairs kept for backwards compatibility. */
   previewPairs: OetLayTranslationPair[];
-  contentStatus: 'preview_ready';
+  /** Full 12-pair authored specialty biomedical-to-lay + graded-modal bank. */
+  pairs: OetLayTranslationPair[];
+  /** Specialty-specific safe SI units, high-alert drug suffixes & patient-safe dosing guidance. */
+  pharmacologySafetyRule: string;
+  /** Quick inline clinical lay-translation verification check. */
+  quickQuizCheck: OetDossierQuickQuizCheck;
+  contentStatus: 'preview_ready' | 'authored';
 }
 
 export type OetMockArenaMode =
@@ -837,7 +851,76 @@ export interface OetRecallMockSlot {
   durationMin: number;
   professionScope: string;
   summary: string;
-  contentStatus: 'upcoming';
+  contentStatus: 'upcoming' | 'authored';
+}
+
+/* ============================================================================
+ * Wave OET-5 — Spaced Clinical Error-Genome Vault & 6-Mode Mock Arena Contracts
+ * ========================================================================== */
+
+export type OetRecallIntervalDays = 1 | 3 | 7 | 14;
+
+export interface OetRecallQueueItem {
+  id: string;
+  lessonId: string;
+  itemKey: string;
+  errorGenomeTag: OetErrorGenomeId;
+  intervalIndex: 0 | 1 | 2 | 3;
+  intervalDays: OetRecallIntervalDays;
+  nextDueAt: string;
+  lastReviewedAt: string | null;
+  mastered: boolean;
+  isDueNow: boolean;
+  question: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+  sourceLessonTitle: string;
+}
+
+export interface OetRecallVaultMetrics {
+  totalQueued: number;
+  dueNowCount: number;
+  activeLearningCount: number;
+  masteredCount: number;
+  byFamilyCount: Record<OetErrorGenomeId, number>;
+  topWeakFamilyId: OetErrorGenomeId | null;
+}
+
+export interface OetMockAttemptSummary {
+  id: string;
+  slotId: string;
+  mode: OetRecallMockSlot['mode'];
+  professionTrack: OetSelectableProfession | 'shared';
+  targetRegulator: OetRegulatorId;
+  paperScores: Partial<OetSittingScores>;
+  regulatorPassed: boolean | null;
+  completedAt: string | null;
+}
+
+export interface OetArenaSimulationPaperSet {
+  listeningPaper?: OetListeningStudioStage;
+  readingPartAPaper?: OetReadingPartAStudioStage;
+  readingPartsBCPaper?: OetReadingPartsBCStudioStage;
+  writingCasePacketByProfession?: {
+    medicine: OetProfessionWritingCasePacket;
+    nursing: OetProfessionWritingCasePacket;
+  };
+  speakingCardsByProfession?: {
+    medicine: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
+    nursing: [OetProfessionRolePlayCard, OetProfessionRolePlayCard];
+  };
+}
+
+export interface OetSimulationBundle {
+  slot: OetRecallMockSlot;
+  activeProfession: OetActiveProfession;
+  targetRegulator: OetRegulatorId;
+  recallVaultItems?: OetRecallQueueItem[];
+  diagnosticBaselineDrills?: OetRecallQueueItem[];
+  paperSet?: OetArenaSimulationPaperSet;
+  recentAttempts: OetMockAttemptSummary[];
+  spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
 }
 
 export interface OetModuleCatalog {

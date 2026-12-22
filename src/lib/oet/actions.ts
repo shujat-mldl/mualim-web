@@ -2,7 +2,11 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { OET_AUTHORED_LESSONS_BY_ID } from '@/lib/oet/blueprint';
+import {
+  OET_ARENA_PAPER_SETS_BY_SLOT_ID,
+  OET_AUTHORED_LESSONS_BY_ID,
+  OET_MODULE_CATALOG,
+} from '@/lib/oet/blueprint';
 import {
   evaluateOetListeningStudio,
   type OetListeningEvaluationResult,
@@ -13,14 +17,21 @@ import {
   isMissingOetTableError,
 } from '@/lib/oet/queries';
 import {
+  computeNextOetRecallState,
+  normalizeOetErrorGenomeId,
+} from '@/lib/oet/recall-scheduler';
+import {
   evaluateOetReadingPartA,
   evaluateOetReadingPartsBC,
   type OetReadingPartAEvaluationResult,
   type OetReadingPartsBCEvaluationResult,
 } from '@/lib/oet/reading-evaluator';
 import {
+  evaluateOetRegulatorPass,
+  mapOetScoreToGrade,
   mapRawReceptiveToOetScaledScore,
   normalizeOetCompletedStages,
+  OET_REGULATOR_PROFILES,
   roundToOetTenPointStep,
 } from '@/lib/oet/score-math';
 import { gradeOetSpeakingSubmission } from '@/lib/oet/speaking-groq-grader';
@@ -33,9 +44,16 @@ import {
 } from '@/lib/supabase/server';
 import type { Json } from '@/types/database';
 import type {
+  OetActiveProfession,
   OetCaseNoteTriageEvaluation,
+  OetErrorGenomeId,
+  OetMockAttemptSummary,
+  OetRecallIntervalDays,
   OetRegulatorId,
+  OetRegulatorPaperVerdict,
+  OetRegulatorVerdict,
   OetSelectableProfession,
+  OetSittingScores,
   OetSkillModuleId,
   OetSpeakingEvaluationResult,
   OetWritingEvaluationResult,
@@ -1489,6 +1507,578 @@ export async function submitOetSpeakingMasteryAction(
     ok: true,
     evaluation,
     completedStages: nextStages,
+    queuedRecallTags,
+  };
+}
+
+/* ============================================================================
+ * Wave OET-5 — O8 Spaced Error-Genome Vault & 6-Mode Mock Arena Actions
+ * ========================================================================== */
+
+const submitOetRecallVaultReviewSchema = z.object({
+  itemId: z.string().trim().min(1).max(120).optional(),
+  lessonId: z.string().trim().min(1).max(40),
+  itemKey: z.string().trim().min(1).max(80),
+  errorGenomeTag: z.string().trim().min(1).max(80),
+  currentIntervalIndex: z.number().int().min(0).max(3),
+  selectedAnswer: z.string().trim().min(1).max(500),
+  expectedAnswer: z.string().trim().min(1).max(500),
+});
+
+export interface SubmitOetRecallVaultReviewResult {
+  ok: boolean;
+  error?: string;
+  wasCorrect: boolean;
+  nextIntervalIndex: 0 | 1 | 2 | 3;
+  nextIntervalDays: OetRecallIntervalDays;
+  nextDueAt: string;
+  mastered: boolean;
+  errorGenomeTag: OetErrorGenomeId;
+}
+
+export async function submitOetRecallVaultReviewAction(
+  input: z.input<typeof submitOetRecallVaultReviewSchema>
+): Promise<SubmitOetRecallVaultReviewResult> {
+  const parsed = submitOetRecallVaultReviewSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ?? 'Invalid recall vault review entry.',
+      wasCorrect: false,
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date(Date.now() + 86_400_000).toISOString(),
+      mastered: false,
+      errorGenomeTag: 'eg_oet_01_jargon_leakage',
+    };
+  }
+
+  const {
+    lessonId,
+    itemKey,
+    errorGenomeTag,
+    currentIntervalIndex,
+    selectedAnswer,
+    expectedAnswer,
+  } = parsed.data;
+
+  const normalizedTag = normalizeOetErrorGenomeId(errorGenomeTag);
+  const wasCorrect = selectedAnswer.trim() === expectedAnswer.trim();
+  const nextState = computeNextOetRecallState({
+    currentIntervalIndex,
+    wasCorrect,
+  });
+  const nowIso = new Date().toISOString();
+
+  const auth = await getAuthenticatedOetClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to save your spaced recall review.',
+      wasCorrect,
+      nextIntervalIndex: nextState.nextIntervalIndex,
+      nextIntervalDays: nextState.nextIntervalDays,
+      nextDueAt: nextState.nextDueAt,
+      mastered: nextState.mastered,
+      errorGenomeTag: normalizedTag,
+    };
+  }
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewOetStore();
+    store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+      lessonId,
+      itemKey,
+      errorGenomeTag: normalizedTag,
+      intervalIndex: nextState.nextIntervalIndex,
+      intervalDays: nextState.nextIntervalDays,
+      nextDueAt: nextState.nextDueAt,
+      lastReviewedAt: nowIso,
+      mastered: nextState.mastered,
+    };
+    revalidatePath('/oet');
+    revalidatePath('/oet/simulations/o8-m1');
+    return {
+      ok: true,
+      wasCorrect,
+      nextIntervalIndex: nextState.nextIntervalIndex,
+      nextIntervalDays: nextState.nextIntervalDays,
+      nextDueAt: nextState.nextDueAt,
+      mastered: nextState.mastered,
+      errorGenomeTag: normalizedTag,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const rate = checkRateLimit(`oet-recall:${user.id}`, 60, 60_000);
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      error: 'Slow down slightly between recall cards and try again.',
+      wasCorrect,
+      nextIntervalIndex: nextState.nextIntervalIndex,
+      nextIntervalDays: nextState.nextIntervalDays,
+      nextDueAt: nextState.nextDueAt,
+      mastered: nextState.mastered,
+      errorGenomeTag: normalizedTag,
+    };
+  }
+
+  const { error } = await supabase.from('oet_recall_items').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      item_key: itemKey,
+      error_genome_tag: normalizedTag,
+      interval_index: nextState.nextIntervalIndex,
+      interval_days: nextState.nextIntervalDays,
+      next_due_at: nextState.nextDueAt,
+      last_reviewed_at: nowIso,
+      mastered: nextState.mastered,
+    },
+    { onConflict: 'user_id,lesson_id,item_key' }
+  );
+
+  if (error && isMissingOetTableError(error)) {
+    const store = getDevPreviewOetStore();
+    store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+      lessonId,
+      itemKey,
+      errorGenomeTag: normalizedTag,
+      intervalIndex: nextState.nextIntervalIndex,
+      intervalDays: nextState.nextIntervalDays,
+      nextDueAt: nextState.nextDueAt,
+      lastReviewedAt: nowIso,
+      mastered: nextState.mastered,
+    };
+  }
+
+  revalidatePath('/oet');
+  revalidatePath('/oet/simulations/o8-m1');
+  return {
+    ok: true,
+    wasCorrect,
+    nextIntervalIndex: nextState.nextIntervalIndex,
+    nextIntervalDays: nextState.nextIntervalDays,
+    nextDueAt: nextState.nextDueAt,
+    mastered: nextState.mastered,
+    errorGenomeTag: normalizedTag,
+  };
+}
+
+const arenaSpeakingTurnSchema = z.object({
+  exchangeId: z.string().trim().min(1).max(60),
+  transcript: z.string().max(4000),
+  durationSec: z.number().min(0).max(600),
+  inputMode: z.enum(['voice', 'typed_quiet_lab']),
+  phonationRatio: z.number().min(0).max(1).optional(),
+  longPauseCount: z.number().int().min(0).max(100).optional(),
+});
+
+const submitOetArenaMockSchema = z.object({
+  slotId: z.string().trim().min(1).max(40),
+  professionTrack: z.enum(['shared', 'medicine', 'nursing']),
+  targetRegulator: z.enum([
+    'uk_gmc',
+    'australia_ahpra',
+    'uk_nmc',
+    'us_ecfmg',
+    'ireland_imc',
+    'ireland_nmbi',
+    'nz_mcnz',
+  ]),
+  listeningAnswers: z
+    .record(z.string().min(1), z.string().max(400))
+    .optional(),
+  readingPartAAnswers: z
+    .record(z.string().min(1), z.string().max(400))
+    .optional(),
+  readingPartsBCAnswers: z
+    .record(z.string().min(1), z.string().max(400))
+    .optional(),
+  writingTriageDecisions: z
+    .record(z.string().min(1).max(60), z.enum(['keep', 'synthesize', 'omit']))
+    .optional(),
+  writingDraftText: z.string().max(8000).optional(),
+  speakingCard1Turns: z.array(arenaSpeakingTurnSchema).max(8).optional(),
+  speakingCard2Turns: z.array(arenaSpeakingTurnSchema).max(8).optional(),
+  elapsedSec: z.number().int().min(0).max(18000).optional(),
+});
+
+export interface SubmitOetArenaMockResult {
+  ok: boolean;
+  error?: string;
+  attempt: OetMockAttemptSummary | null;
+  paperScores: Partial<OetSittingScores>;
+  regulatorVerdict: OetRegulatorVerdict | null;
+  listeningResult: OetListeningEvaluationResult | null;
+  readingPartAResult: OetReadingPartAEvaluationResult | null;
+  readingPartsBCResult: OetReadingPartsBCEvaluationResult | null;
+  writingResult: OetWritingEvaluationResult | null;
+  writingTriage: OetCaseNoteTriageEvaluation | null;
+  speakingCard1Result: OetSpeakingEvaluationResult | null;
+  speakingCard2Result: OetSpeakingEvaluationResult | null;
+  queuedRecallTags: OetErrorGenomeId[];
+}
+
+const ARENA_PAPER_LABELS: Record<keyof OetSittingScores, string> = {
+  listening: 'Listening',
+  reading: 'Reading',
+  writing: 'Writing',
+  speaking: 'Speaking',
+};
+
+function buildSinglePaperRegulatorVerdict(
+  targetRegulator: OetRegulatorId,
+  paperScores: Partial<OetSittingScores>
+): OetRegulatorVerdict {
+  const profile = OET_REGULATOR_PROFILES[targetRegulator];
+  const paperVerdicts: OetRegulatorPaperVerdict[] = [];
+  const reasons: string[] = [];
+
+  for (const paper of ['listening', 'reading', 'writing', 'speaking'] as const) {
+    const score = paperScores[paper];
+    if (typeof score !== 'number') continue;
+    const requiredScore = profile.targetCutoffs[paper];
+    const passed = score >= requiredScore;
+    paperVerdicts.push({
+      paper,
+      label: ARENA_PAPER_LABELS[paper],
+      requiredScore,
+      achievedScore: score,
+      passed,
+      floorBreached: false,
+      minFloor: null,
+    });
+    if (!passed) {
+      reasons.push(
+        `${ARENA_PAPER_LABELS[paper]} scored ${score} (${mapOetScoreToGrade(score)}), below ${profile.fullName}'s ${requiredScore} (${mapOetScoreToGrade(requiredScore)}) requirement.`
+      );
+    }
+  }
+
+  const passed =
+    paperVerdicts.length > 0 && paperVerdicts.every((item) => item.passed);
+  const headline = passed
+    ? `PASS — Assessed Sub-Test Meets ${profile.fullName} Cutoff`
+    : `SHORTFALL — Below ${profile.fullName} Sub-Test Cutoff`;
+
+  return {
+    regulatorId: targetRegulator,
+    regulatorName: profile.fullName,
+    passed,
+    usedTwoSittings: false,
+    deliveryBlocked: false,
+    headline,
+    reasons,
+    paperVerdicts,
+  };
+}
+
+export async function submitOetArenaMockAction(
+  input: z.input<typeof submitOetArenaMockSchema>
+): Promise<SubmitOetArenaMockResult> {
+  const emptyFail = (error: string): SubmitOetArenaMockResult => ({
+    ok: false,
+    error,
+    attempt: null,
+    paperScores: {},
+    regulatorVerdict: null,
+    listeningResult: null,
+    readingPartAResult: null,
+    readingPartsBCResult: null,
+    writingResult: null,
+    writingTriage: null,
+    speakingCard1Result: null,
+    speakingCard2Result: null,
+    queuedRecallTags: [],
+  });
+
+  const parsed = submitOetArenaMockSchema.safeParse(input);
+  if (!parsed.success) {
+    return emptyFail(
+      parsed.error.issues[0]?.message ?? 'Invalid OET Arena submission.'
+    );
+  }
+
+  const {
+    slotId,
+    professionTrack,
+    targetRegulator,
+    listeningAnswers,
+    readingPartAAnswers,
+    readingPartsBCAnswers,
+    writingTriageDecisions,
+    writingDraftText,
+    speakingCard1Turns,
+    speakingCard2Turns,
+  } = parsed.data;
+
+  const o8Module = OET_MODULE_CATALOG.find((mod) => mod.id === 'o8');
+  const slot = o8Module?.mockSlots?.find((item) => item.id === slotId);
+  const paperSet = OET_ARENA_PAPER_SETS_BY_SLOT_ID[slotId];
+
+  if (!slot || !paperSet) {
+    return emptyFail('OET simulation mode not found.');
+  }
+
+  const auth = await getAuthenticatedOetClient();
+  if (auth.mode === 'unauthenticated') {
+    return emptyFail(
+      'Please sign in to score and save your OET Mock Arena Statement of Results.'
+    );
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`oet-mock:${auth.user.id}`, 10, 60_000);
+    if (!rate.allowed) {
+      return emptyFail(
+        'You have submitted several mock evaluations rapidly — please wait a minute before scoring again.'
+      );
+    }
+  }
+
+  const activeProfession: OetActiveProfession =
+    slot.mode === 'full_mock_medicine'
+      ? 'medicine'
+      : slot.mode === 'full_mock_nursing'
+        ? 'nursing'
+        : professionTrack === 'nursing'
+          ? 'nursing'
+          : 'medicine';
+
+  const profile = OET_REGULATOR_PROFILES[targetRegulator];
+  const paperScores: Partial<OetSittingScores> = {};
+  const recallTagSet = new Set<OetErrorGenomeId>();
+
+  let listeningResult: OetListeningEvaluationResult | null = null;
+  let readingPartAResult: OetReadingPartAEvaluationResult | null = null;
+  let readingPartsBCResult: OetReadingPartsBCEvaluationResult | null = null;
+  let writingResult: OetWritingEvaluationResult | null = null;
+  let writingTriage: OetCaseNoteTriageEvaluation | null = null;
+  let speakingCard1Result: OetSpeakingEvaluationResult | null = null;
+  let speakingCard2Result: OetSpeakingEvaluationResult | null = null;
+
+  if (paperSet.listeningPaper) {
+    listeningResult = evaluateOetListeningStudio(
+      paperSet.listeningPaper,
+      listeningAnswers ?? {}
+    );
+    paperScores.listening = listeningResult.estimatedScaledScore;
+    for (const tag of listeningResult.triggeredErrorGenomeIds) {
+      recallTagSet.add(tag);
+    }
+  }
+
+  if (paperSet.readingPartAPaper) {
+    readingPartAResult = evaluateOetReadingPartA(
+      paperSet.readingPartAPaper,
+      readingPartAAnswers ?? {}
+    );
+    for (const tag of readingPartAResult.triggeredErrorGenomeIds) {
+      recallTagSet.add(tag);
+    }
+  }
+
+  if (paperSet.readingPartsBCPaper) {
+    readingPartsBCResult = evaluateOetReadingPartsBC(
+      paperSet.readingPartsBCPaper,
+      readingPartsBCAnswers ?? {}
+    );
+    for (const tag of readingPartsBCResult.triggeredErrorGenomeIds) {
+      recallTagSet.add(tag);
+    }
+  }
+
+  if (readingPartAResult && readingPartsBCResult) {
+    paperScores.reading = mapRawReceptiveToOetScaledScore(
+      readingPartAResult.score + readingPartsBCResult.score,
+      readingPartAResult.total + readingPartsBCResult.total
+    );
+  } else if (readingPartAResult) {
+    paperScores.reading = readingPartAResult.estimatedScaledScore;
+  } else if (readingPartsBCResult) {
+    paperScores.reading = readingPartsBCResult.estimatedScaledScore;
+  }
+
+  if (paperSet.writingCasePacketByProfession) {
+    const packet = paperSet.writingCasePacketByProfession[activeProfession];
+    writingTriage =
+      writingTriageDecisions && Object.keys(writingTriageDecisions).length > 0
+        ? evaluateOetCaseNoteTriage(packet, writingTriageDecisions)
+        : null;
+    writingResult = await gradeOetWritingSubmission({
+      packet,
+      draftText: writingDraftText ?? '',
+      triageDecisions: writingTriageDecisions,
+      passScaledScore: profile.targetCutoffs.writing,
+    });
+    paperScores.writing = writingResult.scaledScore;
+    for (const tag of writingResult.triggeredErrorGenomeIds) {
+      recallTagSet.add(tag);
+    }
+  }
+
+  if (paperSet.speakingCardsByProfession) {
+    const [card1, card2] = paperSet.speakingCardsByProfession[activeProfession];
+    const [eval1, eval2] = await Promise.all([
+      gradeOetSpeakingSubmission({
+        card: card1,
+        turns: speakingCard1Turns ?? [],
+        passScaledScore: profile.targetCutoffs.speaking,
+      }),
+      gradeOetSpeakingSubmission({
+        card: card2,
+        turns: speakingCard2Turns ?? [],
+        passScaledScore: profile.targetCutoffs.speaking,
+      }),
+    ]);
+    speakingCard1Result = eval1;
+    speakingCard2Result = eval2;
+    paperScores.speaking = roundToOetTenPointStep(
+      (eval1.scaledScore + eval2.scaledScore) / 2
+    );
+    for (const tag of [
+      ...eval1.triggeredErrorGenomeIds,
+      ...eval2.triggeredErrorGenomeIds,
+    ]) {
+      recallTagSet.add(tag);
+    }
+  }
+
+  const isFullFourPaperMock =
+    slot.mode === 'full_mock_medicine' || slot.mode === 'full_mock_nursing';
+
+  const regulatorVerdict: OetRegulatorVerdict = isFullFourPaperMock
+    ? evaluateOetRegulatorPass({
+        regulator: targetRegulator,
+        sitting1: {
+          listening: paperScores.listening ?? 0,
+          reading: paperScores.reading ?? 0,
+          writing: paperScores.writing ?? 0,
+          speaking: paperScores.speaking ?? 0,
+        },
+        deliveryMode: 'venue_paper_or_computer',
+      })
+    : buildSinglePaperRegulatorVerdict(targetRegulator, paperScores);
+
+  const completedAt = new Date().toISOString();
+  const nextDueIso = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const queuedRecallTags = Array.from(recallTagSet);
+  const storedProfessionTrack: OetSelectableProfession | 'shared' =
+    slot.mode === 'reading_part_a_blitz' ? 'shared' : activeProfession;
+
+  const fallbackAttempt: OetMockAttemptSummary = {
+    id: `oet-mock-${Date.now()}`,
+    slotId,
+    mode: slot.mode,
+    professionTrack: storedProfessionTrack,
+    targetRegulator,
+    paperScores,
+    regulatorPassed: regulatorVerdict.passed,
+    completedAt,
+  };
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewOetStore();
+    store.mockAttempts = [fallbackAttempt, ...store.mockAttempts].slice(0, 20);
+    for (const tag of queuedRecallTags) {
+      const itemKey = `mock-${tag}`;
+      store.recallItemsByKey[`${slotId}::${itemKey}`] = {
+        lessonId: slotId,
+        itemKey,
+        errorGenomeTag: tag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: nextDueIso,
+        lastReviewedAt: completedAt,
+        mastered: false,
+      };
+    }
+    revalidatePath('/oet');
+    revalidatePath(`/oet/simulations/${slotId}`);
+    return {
+      ok: true,
+      attempt: fallbackAttempt,
+      paperScores,
+      regulatorVerdict,
+      listeningResult,
+      readingPartAResult,
+      readingPartsBCResult,
+      writingResult,
+      writingTriage,
+      speakingCard1Result,
+      speakingCard2Result,
+      queuedRecallTags,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const { data: insertedRow, error: insertErr } = await supabase
+    .from('oet_mock_attempts')
+    .insert({
+      user_id: user.id,
+      slot_id: slotId,
+      mode: slot.mode,
+      profession_track: storedProfessionTrack,
+      target_regulator: targetRegulator,
+      paper_scores_json: paperScores as unknown as Json,
+      regulator_passed: regulatorVerdict.passed,
+      status: 'completed',
+      completed_at: completedAt,
+    })
+    .select('id, completed_at')
+    .maybeSingle();
+
+  let savedAttempt = fallbackAttempt;
+  if (insertErr) {
+    if (isMissingOetTableError(insertErr)) {
+      const store = getDevPreviewOetStore();
+      store.mockAttempts = [fallbackAttempt, ...store.mockAttempts].slice(
+        0,
+        20
+      );
+    }
+  } else if (insertedRow) {
+    savedAttempt = {
+      ...fallbackAttempt,
+      id: insertedRow.id,
+      completedAt: insertedRow.completed_at ?? completedAt,
+    };
+  }
+
+  if (queuedRecallTags.length > 0) {
+    const recallRows = queuedRecallTags.map((tag) => ({
+      user_id: user.id,
+      lesson_id: slotId,
+      item_key: `mock-${tag}`,
+      error_genome_tag: tag,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nextDueIso,
+      last_reviewed_at: completedAt,
+      mastered: false,
+    }));
+    await supabase
+      .from('oet_recall_items')
+      .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+  }
+
+  revalidatePath('/oet');
+  revalidatePath(`/oet/simulations/${slotId}`);
+  return {
+    ok: true,
+    attempt: savedAttempt,
+    paperScores,
+    regulatorVerdict,
+    listeningResult,
+    readingPartAResult,
+    readingPartsBCResult,
+    writingResult,
+    writingTriage,
+    speakingCard1Result,
+    speakingCard2Result,
     queuedRecallTags,
   };
 }
