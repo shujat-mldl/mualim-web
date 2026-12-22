@@ -327,11 +327,10 @@ Dr. Bilal Qureshi`;
     );
   });
 
-  it('Test 4 — All 10 Authored O5 Lessons x 2 Professions = 20 Model Letters Pass Grade B/A Benchmark (34/44 Total Authored Lessons)', () => {
-    assert.equal(
-      Object.keys(OET_AUTHORED_LESSONS_BY_ID).length,
-      34,
-      'Expected 34 authored lessons total (O1: 4 + O2: 6 + O3: 6 + O4: 8 + O5: 10)'
+  it('Test 4 — All 10 Authored O5 Lessons x 2 Professions = 20 Model Letters Pass Grade B/A Benchmark (34/44+ Authored Lessons)', () => {
+    assert.ok(
+      Object.keys(OET_AUTHORED_LESSONS_BY_ID).length >= 34,
+      'Expected at least 34 authored lessons total (O1: 4 + O2: 6 + O3: 6 + O4: 8 + O5: 10)'
     );
 
     const o5Mod = OET_MODULE_CATALOG.find((m) => m.id === 'o5');
@@ -342,9 +341,10 @@ Dr. Bilal Qureshi`;
       o5Mod.lessons.every((lesson) => lesson.contentStatus === 'authored'),
       'All 10 O5 lessons must have contentStatus === authored'
     );
-    assert.ok(
-      o6Mod?.lessons?.every((lesson) => lesson.contentStatus === 'upcoming'),
-      'All 10 O6 lessons must stay upcoming for Wave OET-4'
+    assert.equal(
+      o6Mod?.lessons?.length,
+      10,
+      'O6 Speaking module must define all 10 lesson slots'
     );
 
     let verifiedPacketCount = 0;

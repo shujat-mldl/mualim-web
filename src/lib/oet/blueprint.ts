@@ -9,6 +9,7 @@ import type {
   OetSpecialtyDossierSlot,
 } from '../../types/oet.ts';
 import { buildReceptiveAuthoredLessons } from './corpus-receptive.ts';
+import { buildSpeakingAuthoredLessons } from './corpus-speaking.ts';
 import { buildWritingAuthoredLessons } from './corpus-writing.ts';
 
 /**
@@ -1012,7 +1013,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l1', prerequisiteSkillLabel: 'Confident Opening & Signposting' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l2',
@@ -1030,7 +1031,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u11', coreLessonId: 'u11-l5', prerequisiteSkillLabel: 'Single-Focus Polite Questioning' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l3',
@@ -1048,7 +1049,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l5', prerequisiteSkillLabel: 'Empathetic Reflective Listening' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l4',
@@ -1066,7 +1067,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l1', prerequisiteSkillLabel: 'Clear Step-by-Step Explanations' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l5',
@@ -1084,7 +1085,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l1', prerequisiteSkillLabel: 'Sequenced Process Coaching' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l6',
@@ -1102,7 +1103,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u13', coreLessonId: 'u13-l2', prerequisiteSkillLabel: 'Collaborative Option Weighing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l7',
@@ -1120,7 +1121,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l2', prerequisiteSkillLabel: 'Calm High-Stakes Responses' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l8',
@@ -1138,7 +1139,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l5', prerequisiteSkillLabel: 'Diplomatic De-Escalation' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l9',
@@ -1156,7 +1157,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u15', coreLessonId: 'u15-l2', prerequisiteSkillLabel: 'Clear "If..." Safety-Net Triggers' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o6-l10',
@@ -1179,7 +1180,7 @@ const O6_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u8', coreLessonId: 'u8-l1', prerequisiteSkillLabel: 'Natural Spoken Fluency' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -2831,4 +2832,5 @@ export const OET_AUTHORED_LESSONS_BY_ID: Record<string, OetAuthoredLessonEntry> 
     ...O4_LESSONS,
   ]),
   ...buildWritingAuthoredLessons(O5_LESSONS),
+  ...buildSpeakingAuthoredLessons(O6_LESSONS),
 };

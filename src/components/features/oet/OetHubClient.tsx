@@ -268,7 +268,7 @@ export function OetHubClient({
               {masteredLessonsCount} / {catalog.totalSkillLessons} Lessons
             </span>
             <span className="oet-hero-kpi-sub">
-              {catalog.authoredSkillLessons} interactive O1–O5 lessons live now
+              {catalog.authoredSkillLessons} interactive O1–O6 lessons live now
             </span>
           </div>
 
@@ -543,10 +543,10 @@ export function OetHubClient({
             Lessons · 12 Dossiers · 6 Arena Modes)
           </h2>
           <p className="oet-module-subtitle">
-            O1 Orientation, O2 Reading Part A, O3 Reading Parts B &amp; C, O4
-            Listening Parts A–C, and O5 Case-Note Writing Studio (
-            {catalog.authoredSkillLessons} lessons) are live now; O6–O8 preview
-            upcoming Speaking, O7 Lay-Register Dossiers, and Mock Arena modes.
+            All 6 skill modules O1–O6 ({catalog.authoredSkillLessons}/
+            {catalog.totalSkillLessons} interactive lessons) are live now; O7
+            Lay-Register Dossiers are preview-ready and O8 Capstone Mock Arena
+            launches in Wave OET-5.
           </p>
         </div>
         <button

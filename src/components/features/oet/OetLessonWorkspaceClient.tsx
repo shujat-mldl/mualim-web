@@ -13,6 +13,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { OetCaseNoteWritingStudio } from '@/components/features/oet/OetCaseNoteWritingStudio';
+import { OetClinicalRolePlayStudio } from '@/components/features/oet/OetClinicalRolePlayStudio';
 import { OetConsultationListeningStudio } from '@/components/features/oet/OetConsultationListeningStudio';
 import { OetExpeditiousReadingStudio } from '@/components/features/oet/OetExpeditiousReadingStudio';
 import { useToast } from '@/components/ui/Toast';
@@ -747,6 +748,18 @@ export function OetLessonWorkspaceClient({
           />
         ) : studio.kind === 'writing_case_notes' ? (
           <OetCaseNoteWritingStudio
+            lessonId={slot.id}
+            studio={studio}
+            initialProfession={activeProfession}
+            targetRegulator={targetRegulator}
+            initialPayload={initialProgress.masteryPayload}
+            onProfessionChange={(nextProf) => setActiveProfession(nextProf)}
+            onBackToTriage={() => goToStage(2)}
+            onEvaluationSaved={(nextStages) => setCompletedStages(nextStages)}
+            onProceedToRecall={() => goToStage(4)}
+          />
+        ) : studio.kind === 'speaking_roleplay' ? (
+          <OetClinicalRolePlayStudio
             lessonId={slot.id}
             studio={studio}
             initialProfession={activeProfession}

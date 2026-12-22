@@ -634,6 +634,114 @@ export interface OetWritingEvaluationResult {
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
 }
 
+/* ============================================================================
+ * Wave OET-4 — Speaking OSCE Role-Play & Calgary-Cambridge (A1–E5) Contracts
+ * 3m Role-Play Card Prep + 5m Multi-Turn Consultation & 2-Up Colleague Co-Op
+ * ========================================================================== */
+
+export type OetPatientRelationshipType =
+  | 'new_patient'
+  | 'known_follow_up'
+  | 'anxious_carer_or_relative';
+
+export interface OetRolePlayExchangeSlot {
+  id: string;
+  turnNumber: number;
+  stageFocusLabel: string;
+  targetIndicatorCodes: OetClinicalIndicatorCode[];
+  patientCueText: string;
+  patientHiddenContextForCoop: string;
+  expectedTaskGoal: string;
+  requiredTaskKeywords: string[];
+  gradeBPlusClinicianModel: string;
+}
+
+export interface OetProfessionRolePlayCard {
+  profession: OetActiveProfession;
+  cardTitle: string;
+  clinicalSetting: string;
+  patientPersonaName: string;
+  patientGender: 'female' | 'male';
+  relationshipType: OetPatientRelationshipType;
+  candidateBackgroundText: string;
+  candidateTaskBullets: string[];
+  interlocutorSecretBrief: string;
+  forbiddenUnexplainedJargon: string[];
+  exchanges: OetRolePlayExchangeSlot[];
+}
+
+export interface OetSpeakingRolePlayStudioStage {
+  kind: 'speaking_roleplay';
+  title: string;
+  instructions: string;
+  prepTimeSeconds: number;
+  rolePlayTimeSeconds: number;
+  passScaledScore: number;
+  tracks: {
+    medicine: OetProfessionRolePlayCard;
+    nursing: OetProfessionRolePlayCard;
+  };
+}
+
+export interface OetSpeakingTurnSubmission {
+  exchangeId: string;
+  transcript: string;
+  durationSec: number;
+  inputMode: 'voice' | 'typed_quiet_lab';
+  phonationRatio?: number;
+  longPauseCount?: number;
+}
+
+export interface OetSpeakingTelemetryScan {
+  validWords: number;
+  gibberishWords: number;
+  isNonAttemptOrSilence: boolean;
+  answeredTurns: number;
+  totalTurns: number;
+  voiceRecordedCount: number;
+  totalDurationSec: number;
+  estimatedWpm: number | null;
+  meanPhonationRatio: number | null;
+  totalLongPauses: number;
+  compoundOrLeadingQuestions: string[];
+  unexplainedJargonMatches: string[];
+  monologueInfoDumpTurnIds: string[];
+  authoritarianImperativeMatches: string[];
+  roboticEmpathyMatches: string[];
+  chunkAndCheckCount: number;
+  empathyValidationCount: number;
+  gradedModalCount: number;
+  taskBulletCoverageRatio: number;
+  liveWarnings: string[];
+}
+
+export interface OetSpeakingCriteriaNotes {
+  linguistic: Record<OetSpeakingLinguisticCriterionId, string>;
+  clinical: Record<OetSpeakingClinicalCriterionId, string>;
+}
+
+export interface OetSpeakingEvaluationResult {
+  profession: OetActiveProfession;
+  criteriaScores: OetSpeakingCriteriaScores;
+  criteriaNotes: OetSpeakingCriteriaNotes;
+  rawTotalOutOf39: number;
+  linguisticTotalOutOf24: number;
+  clinicalTotalOutOf15: number;
+  scaledScore: number;
+  grade: OetGradeLetter;
+  passed: boolean;
+  gmc350Ready: boolean;
+  ahpra360Ready: boolean;
+  telemetry: OetSpeakingTelemetryScan;
+  demonstratedIndicators: OetClinicalIndicatorCode[];
+  missedIndicators: OetClinicalIndicatorCode[];
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  triggeredErrorGenomeIds: OetErrorGenomeId[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
 export type OetClinicalStudioStage =
   | {
       kind: 'orientation_simulator';
@@ -646,11 +754,7 @@ export type OetClinicalStudioStage =
   | OetReadingPartsBCStudioStage
   | OetListeningStudioStage
   | OetWritingCaseNotesStudioStage
-  | {
-      kind: 'speaking_roleplay';
-      title: string;
-      instructions: string;
-    };
+  | OetSpeakingRolePlayStudioStage;
 
 export interface OetGenomeRecallItem {
   id: string;
