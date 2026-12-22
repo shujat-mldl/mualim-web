@@ -24,6 +24,7 @@ import {
   Mic,
   PenLine,
   Sparkles,
+  Stethoscope,
   Trophy,
   Users,
   Volume2,
@@ -60,7 +61,7 @@ interface DomainDropdownItem {
   icon: LucideIcon;
 }
 
-type DomainDropdownKey = 'speaking' | 'practice';
+type DomainDropdownKey = 'speaking' | 'practice' | 'exams';
 
 const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   {
@@ -173,7 +174,22 @@ export const PRACTICE_DROPDOWN_ITEMS: DomainDropdownItem[] = [
   },
 ];
 
-const IELTS_NAV_ITEM = PRIMARY_NAV_ITEMS.find((item) => item.href === '/ielts');
+export const EXAMS_DROPDOWN_ITEMS: DomainDropdownItem[] = [
+  {
+    label: 'IELTS',
+    href: '/ielts',
+    isActive: (pathname) => pathname.startsWith('/ielts'),
+    description: 'Academic & GT · Band 7.5+ Studio',
+    icon: GraduationCap,
+  },
+  {
+    label: 'OET Healthcare',
+    href: '/oet',
+    isActive: (pathname) => pathname.startsWith('/oet'),
+    description: 'Medicine & Nursing · Grade B / 360+ Studio',
+    icon: Stethoscope,
+  },
+];
 
 interface TopbarProps {
   pathname: string;
@@ -208,6 +224,10 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/ielts/simulations/'))
     return 'IELTS Mock & Recall Lab';
   if (pathname.startsWith('/ielts/')) return 'IELTS 5-Stage Lesson';
+  if (pathname === '/oet') return 'OET 2.0 Clinical Mastery Studio';
+  if (pathname.startsWith('/oet/simulations/'))
+    return 'OET Mock & Error-Genome Arena';
+  if (pathname.startsWith('/oet/')) return 'OET 5-Stage Clinical Lesson';
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
   return 'SpeakUp by Mualim';
@@ -251,6 +271,7 @@ export function Topbar({
     {
       speaking: null,
       practice: null,
+      exams: null,
     }
   );
   const triggerButtonRefs = useRef<
@@ -258,18 +279,21 @@ export function Topbar({
   >({
     speaking: null,
     practice: null,
+    exams: null,
   });
   const menuContainerRefs = useRef<
     Record<DomainDropdownKey, HTMLDivElement | null>
   >({
     speaking: null,
     practice: null,
+    exams: null,
   });
 
   const activeOpenKey: DomainDropdownKey | null =
     openMenu && openMenu.pathname === pathname ? openMenu.key : null;
   const speakingOpen = activeOpenKey === 'speaking';
   const practiceOpen = activeOpenKey === 'practice';
+  const examsOpen = activeOpenKey === 'exams';
 
   useEffect(() => {
     const syncSearch = () => {
@@ -299,6 +323,8 @@ export function Topbar({
     item.isActive(pathname, routeFlags)
   );
   const practiceActive = pathname.startsWith('/practice/');
+  const examsActive =
+    pathname.startsWith('/ielts') || pathname.startsWith('/oet');
 
   useEffect(() => {
     if (!activeOpenKey) return;
@@ -598,19 +624,79 @@ export function Topbar({
                 ) : null}
               </div>
 
-              {IELTS_NAV_ITEM ? (
-                <Link
-                  key={IELTS_NAV_ITEM.href}
-                  href={IELTS_NAV_ITEM.href}
-                  className={`topbar-nav-pill topbar-nav-pill-ielts ${IELTS_NAV_ITEM.isActive(pathname) ? 'active' : ''}`}
-                  aria-current={
-                    IELTS_NAV_ITEM.isActive(pathname) ? 'page' : undefined
-                  }
+              <div
+                className="topbar-dropdown-wrap"
+                ref={(node) => {
+                  dropdownRefs.current.exams = node;
+                }}
+              >
+                <button
+                  ref={(node) => {
+                    triggerButtonRefs.current.exams = node;
+                  }}
+                  type="button"
+                  className={`topbar-nav-pill topbar-nav-pill-ielts topbar-dropdown-trigger ${examsActive ? 'active' : ''} ${examsOpen ? 'is-open' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded={examsOpen}
+                  onClick={() => handleToggleMenu('exams')}
+                  onKeyDown={(event) => handleTriggerKeyDown('exams', event)}
                 >
                   <GraduationCap size={14} aria-hidden="true" />
-                  <span>{IELTS_NAV_ITEM.label}</span>
-                </Link>
-              ) : null}
+                  <span>{pathname.startsWith('/oet') ? 'OET' : 'IELTS'}</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`topbar-dropdown-chevron ${examsOpen ? 'is-rotated' : ''}`}
+                  />
+                </button>
+
+                {examsOpen ? (
+                  <div
+                    ref={(node) => {
+                      menuContainerRefs.current.exams = node;
+                    }}
+                    className="topbar-dropdown-menu topbar-dropdown-menu-right"
+                    role="menu"
+                    aria-label="IELTS"
+                    onKeyDown={(event) => handleMenuKeyDown('exams', event)}
+                  >
+                    {EXAMS_DROPDOWN_ITEMS.map((item) => {
+                      const itemActive = item.isActive(pathname, routeFlags);
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          className={`topbar-dropdown-item ${itemActive ? 'active' : ''}`}
+                          aria-current={itemActive ? 'page' : undefined}
+                          onClick={() => {
+                            setSearchQuery(
+                              resolveSearchQueryFromHref(item.href)
+                            );
+                            setOpenMenu(null);
+                          }}
+                        >
+                          <span
+                            className="topbar-dropdown-item-icon"
+                            aria-hidden="true"
+                          >
+                            <Icon size={16} />
+                          </span>
+                          <span className="topbar-dropdown-item-copy">
+                            <span className="topbar-dropdown-item-label">
+                              {item.label}
+                            </span>
+                            <span className="topbar-dropdown-item-desc">
+                              {item.description}
+                            </span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
             </nav>
 
             {!isDashboard ? (

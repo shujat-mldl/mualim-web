@@ -9717,13 +9717,15 @@ select.form-select:not(.game-unit-select) {
   box-shadow: 0 2px 0 rgba(180, 83, 9, 0.16);
 }
 
-.topbar-nav-pill-ielts:hover {
+.topbar-nav-pill-ielts:hover,
+.topbar-nav-pill-ielts.is-open {
   background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
   color: #78350F;
   border-color: #D97706;
 }
 
-.topbar-nav-pill-ielts.active {
+.topbar-nav-pill-ielts.active,
+.topbar-nav-pill-ielts.active.is-open {
   background: linear-gradient(180deg, #0D6930 0%, #043927 100%);
   color: #FFFFFF;
   border-color: #F59E0B;
@@ -10491,6 +10493,11 @@ select.form-select:not(.game-unit-select) {
   flex-direction: column;
   gap: 4px;
   z-index: 1040;
+}
+
+.topbar-dropdown-menu-right {
+  left: auto;
+  right: 0;
 }
 
 .topbar-dropdown-item {

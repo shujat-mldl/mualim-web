@@ -41,7 +41,8 @@ const MOBILE_BOTTOM_TABS = [
     label: 'IELTS',
     href: '/ielts',
     icon: GraduationCap,
-    isActive: (pathname: string) => pathname.startsWith('/ielts'),
+    isActive: (pathname: string) =>
+      pathname.startsWith('/ielts') || pathname.startsWith('/oet'),
   },
 ] as const;
 
@@ -66,7 +67,11 @@ export function MobileBottomNav({ pathname }: MobileBottomNavProps) {
             aria-current={active ? 'page' : undefined}
           >
             <Icon size={18} strokeWidth={2.3} aria-hidden="true" />
-            <span>{tab.label}</span>
+            <span>
+              {tab.href === '/ielts' && pathname.startsWith('/oet')
+                ? 'OET'
+                : tab.label}
+            </span>
           </Link>
         );
       })}

@@ -31,24 +31,37 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('Wave OET-2 — Receptive Evaluators, Studios & 20 Authored O2–O4 Clinical Lessons', () => {
-  it('Test 1 — Unbroken Stealth Isolation & Route-Scoped CSS Invariants', () => {
-    const navAndEntryFiles = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 1 — Post-Wave-OET-6 Graduation Contract & Route-Scoped CSS Invariants', () => {
+    const clutterFreeEntryFiles = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
 
-    for (const file of navAndEntryFiles) {
+    for (const file of clutterFreeEntryFiles) {
       const src = readRepoFile(file);
       assert.doesNotMatch(
         src,
         /\/oet\b|\bOET\b/,
-        `Stealth isolation violated: ${file} must contain zero /oet or OET navigation leaks`
+        `Entry clutter contract violated: ${file} must contain zero unrequested /oet banners`
       );
     }
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const examsBlock = topbar.match(
+      /export const EXAMS_DROPDOWN_ITEMS:[\s\S]*?\];/
+    );
+    assert.ok(examsBlock, 'Topbar.tsx must export EXAMS_DROPDOWN_ITEMS');
+    assert.ok(
+      examsBlock[0].indexOf("href: '/ielts'") > 0 &&
+        examsBlock[0].indexOf("href: '/oet'") >
+          examsBlock[0].indexOf("href: '/ielts'"),
+      'Topbar EXAMS_DROPDOWN_ITEMS must keep /ielts strictly before /oet'
+    );
+    assert.doesNotMatch(
+      topbar,
+      /\/career|\/interviews|\/pte\b|\/duolingo|\/olevel|\/board-prep/i
+    );
 
     const globalsCss = readRepoFile('src/app/globals.css');
     assert.doesNotMatch(

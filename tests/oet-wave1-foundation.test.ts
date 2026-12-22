@@ -25,25 +25,38 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('Wave OET-1 — Stealth Healthcare Foundation, 2026 Regulatory Math & O1–O8 Catalog', () => {
-  it('Test 1 — Strict Stealth-Route Rollout Law (Zero Navigation Buttons or /oet Links on Student Nav & Login)', () => {
-    const navAndEntryFiles = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 1 — Post-Wave-OET-6 Graduation & Clutter-Free Entry Contract (IELTS-First Dropdown + Zero Unbuilt Verticals)', () => {
+    const clutterFreeEntryFiles = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
 
-    const forbiddenStealthLeak = /\/oet\b|\bOET\b/;
-    for (const file of navAndEntryFiles) {
+    for (const file of clutterFreeEntryFiles) {
       const src = readRepoFile(file);
       assert.doesNotMatch(
         src,
-        forbiddenStealthLeak,
-        `Stealth isolation violated: ${file} must contain ZERO /oet links or OET navigation labels`
+        /\/oet\b|\bOET\b/,
+        `Entry clutter contract violated: ${file} must stay free of unrequested /oet banners`
       );
     }
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const examsBlock = topbar.match(
+      /export const EXAMS_DROPDOWN_ITEMS:[\s\S]*?\];/
+    );
+    assert.ok(examsBlock, 'Topbar.tsx must export EXAMS_DROPDOWN_ITEMS');
+    const ieltsIdx = examsBlock[0].indexOf("href: '/ielts'");
+    const oetIdx = examsBlock[0].indexOf("href: '/oet'");
+    assert.ok(
+      ieltsIdx > 0 && oetIdx > ieltsIdx,
+      'Topbar EXAMS_DROPDOWN_ITEMS must place /ielts strictly before /oet'
+    );
+    assert.doesNotMatch(
+      topbar,
+      /\/career|\/interviews|\/pte\b|\/duolingo|\/olevel|\/board-prep/i,
+      'Topbar.tsx must contain ZERO premature links for unbuilt roadmap verticals'
+    );
   });
 
   it('Test 2 — SQL Migration 0011, Database Types Parity, Service-Role-Free Actions & Middleware Auth Protection', () => {

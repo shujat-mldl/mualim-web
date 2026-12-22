@@ -215,6 +215,23 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.keyboard.press('Escape');
     await expect(practiceDropdownMenu).toBeHidden();
 
+    // Verify warm-gold "IELTS" Exam Mastery dropdown opens with IELTS strictly first at the top and OET Healthcare second below, then closes on Escape
+    const examsDropdownTrigger = page.getByRole('button', {
+      name: /^IELTS$/i,
+    });
+    await expect(examsDropdownTrigger).toBeVisible();
+    await examsDropdownTrigger.click();
+    const examsDropdownMenu = page.getByRole('menu', { name: 'IELTS' });
+    await expect(examsDropdownMenu).toBeVisible();
+    const examMenuItems = examsDropdownMenu.getByRole('menuitem');
+    await expect(examMenuItems).toHaveCount(2);
+    await expect(examMenuItems.nth(0)).toContainText(/IELTS/i);
+    await expect(examMenuItems.nth(0)).toHaveAttribute('href', '/ielts');
+    await expect(examMenuItems.nth(1)).toContainText(/OET Healthcare/i);
+    await expect(examMenuItems.nth(1)).toHaveAttribute('href', '/oet');
+    await page.keyboard.press('Escape');
+    await expect(examsDropdownMenu).toBeHidden();
+
     // Verify Topbar Fluency XP pill is a 1-tap clickable link to /progress
     const xpProgressLink = page.locator('a.xp-pill-top');
     await expect(xpProgressLink).toBeVisible();

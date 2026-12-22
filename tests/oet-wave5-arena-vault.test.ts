@@ -33,24 +33,37 @@ function readRepoFile(relPath: string): string {
 }
 
 describe('Wave OET-5 — O7 12-Specialty Dossiers, O8 Spaced Error-Genome Vault & 6-Mode Mock Arena', () => {
-  it('Test 1 — Unbroken Stealth Isolation, Route-Scoped CSS, Heading Hygiene & Server-Only Groq Boundary', () => {
-    // Zero /oet or OET leaks across all 6 navigation & entry surfaces (still stealth before Wave OET-6!)
-    const navSurfaces = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 1 — Post-Wave-OET-6 Graduation Contract, Route-Scoped CSS, Heading Hygiene & Server-Only Groq Boundary', () => {
+    // Clutter-free entry surfaces stay free of unrequested /oet banners
+    const clutterFreeEntryFiles = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
-    for (const file of navSurfaces) {
+    for (const file of clutterFreeEntryFiles) {
       const src = readRepoFile(file);
       assert.doesNotMatch(
         src,
         /\/oet\b|\bOET\b/,
-        `Stealth isolation breached in ${file}`
+        `Entry clutter contract breached in ${file}`
       );
     }
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const examsBlock = topbar.match(
+      /export const EXAMS_DROPDOWN_ITEMS:[\s\S]*?\];/
+    );
+    assert.ok(examsBlock, 'Topbar.tsx must export EXAMS_DROPDOWN_ITEMS');
+    assert.ok(
+      examsBlock[0].indexOf("href: '/ielts'") > 0 &&
+        examsBlock[0].indexOf("href: '/oet'") >
+          examsBlock[0].indexOf("href: '/ielts'"),
+      'Topbar EXAMS_DROPDOWN_ITEMS must keep /ielts strictly before /oet'
+    );
+    assert.doesNotMatch(
+      topbar,
+      /\/career|\/interviews|\/pte\b|\/duolingo|\/olevel|\/board-prep/i
+    );
 
     // oet.css balanced braces, >= 12px floor, zero Cobalt/purple
     const oetCss = readRepoFile('src/app/(student)/oet/oet.css');
