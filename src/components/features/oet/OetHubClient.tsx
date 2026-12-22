@@ -268,7 +268,7 @@ export function OetHubClient({
               {masteredLessonsCount} / {catalog.totalSkillLessons} Lessons
             </span>
             <span className="oet-hero-kpi-sub">
-              {catalog.authoredSkillLessons} interactive O1–O4 lessons live now
+              {catalog.authoredSkillLessons} interactive O1–O5 lessons live now
             </span>
           </div>
 
@@ -543,10 +543,10 @@ export function OetHubClient({
             Lessons · 12 Dossiers · 6 Arena Modes)
           </h2>
           <p className="oet-module-subtitle">
-            O1 Orientation, O2 Reading Part A, O3 Reading Parts B &amp; C, and
-            O4 Listening Parts A–C ({catalog.authoredSkillLessons} lessons) are
-            live now; O5–O8 preview upcoming Writing, Speaking, O7 Lay-Register
-            Dossiers, and Mock Arena modes.
+            O1 Orientation, O2 Reading Part A, O3 Reading Parts B &amp; C, O4
+            Listening Parts A–C, and O5 Case-Note Writing Studio (
+            {catalog.authoredSkillLessons} lessons) are live now; O6–O8 preview
+            upcoming Speaking, O7 Lay-Register Dossiers, and Mock Arena modes.
           </p>
         </div>
         <button
@@ -706,7 +706,12 @@ export function OetHubClient({
                                       stages ({pct}%)
                                     </span>
                                     <Link
-                                      href={`/oet/lessons/${lesson.id}`}
+                                      href={
+                                        lesson.trackScope ===
+                                        'profession_switched'
+                                          ? `/oet/lessons/${lesson.id}?profession=${encodeURIComponent(activeProfession)}`
+                                          : `/oet/lessons/${lesson.id}`
+                                      }
                                       className="btn btn-primary btn-sm"
                                     >
                                       <span>

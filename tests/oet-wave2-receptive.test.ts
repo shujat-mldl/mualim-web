@@ -305,7 +305,10 @@ describe('Wave OET-2 — Receptive Evaluators, Studios & 20 Authored O2–O4 Cli
       'o4-l1', 'o4-l2', 'o4-l3', 'o4-l4', 'o4-l5', 'o4-l6', 'o4-l7', 'o4-l8',
     ];
 
-    assert.equal(Object.keys(OET_AUTHORED_LESSONS_BY_ID).length, 24);
+    assert.ok(
+      Object.keys(OET_AUTHORED_LESSONS_BY_ID).length >= 24,
+      'Expected at least 24 authored O1–O4 lessons in OET_AUTHORED_LESSONS_BY_ID'
+    );
     for (const id of expectedIds) {
       const entry = OET_AUTHORED_LESSONS_BY_ID[id];
       assert.ok(entry, `Missing authored OET lesson: ${id}`);

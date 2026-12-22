@@ -12,6 +12,7 @@ import {
   Stethoscope,
   Volume2,
 } from 'lucide-react';
+import { OetCaseNoteWritingStudio } from '@/components/features/oet/OetCaseNoteWritingStudio';
 import { OetConsultationListeningStudio } from '@/components/features/oet/OetConsultationListeningStudio';
 import { OetExpeditiousReadingStudio } from '@/components/features/oet/OetExpeditiousReadingStudio';
 import { useToast } from '@/components/ui/Toast';
@@ -35,15 +36,19 @@ import {
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type {
   CoreSpiralBridgeTarget,
+  OetActiveProfession,
   OetAuthoredLessonEntry,
   OetLessonCatalogItem,
   OetLessonProgressRecord,
   OetModuleCode,
+  OetRegulatorId,
 } from '@/types/oet';
 
 interface OetLessonWorkspaceClientProps {
   studentFirstName: string;
   initialUrduSupport: boolean;
+  initialProfession: OetActiveProfession;
+  targetRegulator: OetRegulatorId;
   moduleCode: OetModuleCode;
   moduleTitle: string;
   slot: OetLessonCatalogItem;
@@ -57,6 +62,8 @@ interface OetLessonWorkspaceClientProps {
 export function OetLessonWorkspaceClient({
   studentFirstName,
   initialUrduSupport,
+  initialProfession,
+  targetRegulator,
   moduleCode,
   moduleTitle,
   slot,
@@ -72,6 +79,8 @@ export function OetLessonWorkspaceClient({
   const [isPending, startTransition] = useTransition();
 
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
+  const [activeProfession, setActiveProfession] =
+    useState<OetActiveProfession>(initialProfession);
   const [activeStage, setActiveStage] = useState<number>(initialStageIndex);
   const [completedStages, setCompletedStages] = useState<number[]>(
     normalizeOetCompletedStages(initialProgress.completedStages)
@@ -154,7 +163,11 @@ export function OetLessonWorkspaceClient({
     stopSpeechPlayback();
     const clamped = Math.min(4, Math.max(0, nextIdx));
     setActiveStage(clamped);
-    router.replace(`/oet/lessons/${slot.id}?stage=${clamped + 1}`, {
+    const profParam =
+      slot.trackScope === 'profession_switched'
+        ? `&profession=${encodeURIComponent(activeProfession)}`
+        : '';
+    router.replace(`/oet/lessons/${slot.id}?stage=${clamped + 1}${profParam}`, {
       scroll: false,
     });
   }
@@ -732,6 +745,18 @@ export function OetLessonWorkspaceClient({
             onEvaluationSaved={(nextStages) => setCompletedStages(nextStages)}
             onProceedToRecall={() => goToStage(4)}
           />
+        ) : studio.kind === 'writing_case_notes' ? (
+          <OetCaseNoteWritingStudio
+            lessonId={slot.id}
+            studio={studio}
+            initialProfession={activeProfession}
+            targetRegulator={targetRegulator}
+            initialPayload={initialProgress.masteryPayload}
+            onProfessionChange={(nextProf) => setActiveProfession(nextProf)}
+            onBackToTriage={() => goToStage(2)}
+            onEvaluationSaved={(nextStages) => setCompletedStages(nextStages)}
+            onProceedToRecall={() => goToStage(4)}
+          />
         ) : (
         <section className="oet-stage-panel" data-tour="oet-stage-workspace">
           <h2 className="oet-stage-heading">
@@ -1007,7 +1032,11 @@ export function OetLessonWorkspaceClient({
                       </Link>
                       {nextLessonId ? (
                         <Link
-                          href={`/oet/lessons/${nextLessonId}`}
+                          href={
+                            slot.trackScope === 'profession_switched'
+                              ? `/oet/lessons/${nextLessonId}?profession=${encodeURIComponent(activeProfession)}`
+                              : `/oet/lessons/${nextLessonId}`
+                          }
                           className="btn btn-primary"
                         >
                           <span>Next Lesson</span>

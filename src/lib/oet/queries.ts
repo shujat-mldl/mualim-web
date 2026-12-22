@@ -9,6 +9,7 @@ import {
 import { normalizeOetCompletedStages } from './score-math.ts';
 import type {
   CoreSpiralBridgeTarget,
+  OetActiveProfession,
   OetAuthoredLessonEntry,
   OetHubCatalogData,
   OetLessonCatalogItem,
@@ -349,6 +350,18 @@ export const getStudentOetProgressMap = cache(
     return map;
   }
 );
+
+export function resolveActiveOetProfession(
+  rawSearchProfession?: string | string[],
+  savedProfession?: OetSelectableProfession
+): OetActiveProfession {
+  const paramVal = Array.isArray(rawSearchProfession)
+    ? rawSearchProfession[0]
+    : rawSearchProfession;
+  if (paramVal === 'nursing') return 'nursing';
+  if (paramVal === 'medicine') return 'medicine';
+  return savedProfession === 'nursing' ? 'nursing' : 'medicine';
+}
 
 export const getStudentOetLessonProgress = cache(
   async (

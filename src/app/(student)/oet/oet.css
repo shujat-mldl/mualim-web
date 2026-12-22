@@ -1357,3 +1357,473 @@
     border-color: #0F172A !important;
   }
 }
+
+/* ==========================================================================
+   WAVE OET-3 — CASE-NOTE TRIAGE & 6-CRITERION CLINICAL WRITING STUDIO
+   ========================================================================== */
+
+.oet-writing-cmd-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #F0FDF9;
+  border: 1.5px solid #A7F3D0;
+}
+
+.oet-writing-cmd-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.oet-writing-timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid #A7F3D0;
+}
+
+.oet-writing-mobile-tabs {
+  display: none;
+}
+
+.oet-writing-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.oet-writing-notes-pane,
+.oet-writing-editor-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.oet-writing-editor-pane {
+  position: sticky;
+  top: 84px;
+}
+
+.oet-writing-task-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+  border: 1.5px solid #F59E0B;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-writing-recipient-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #1E293B;
+}
+
+.oet-writing-task-instruction {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.oet-case-notes-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-case-note-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-case-note-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-case-bullet-row {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.oet-case-bullet-row.is-tag-keep {
+  background: #ECFDF5;
+  border-color: #34D399;
+}
+
+.oet-case-bullet-row.is-tag-synthesize {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+}
+
+.oet-case-bullet-row.is-tag-omit {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+.oet-case-bullet-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.oet-case-bullet-text.is-omitted {
+  text-decoration: line-through;
+  color: #64748B;
+}
+
+.oet-triage-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oet-triage-pill {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.oet-triage-pill.is-keep.is-selected {
+  background: #065F46;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.oet-triage-pill.is-synthesize.is-selected {
+  background: #B45309;
+  border-color: #92400E;
+  color: #FFFFFF;
+}
+
+.oet-triage-pill.is-omit.is-selected {
+  background: #475569;
+  border-color: #334155;
+  color: #FFFFFF;
+}
+
+.oet-triage-rationale {
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.oet-triage-rationale.is-correct {
+  background: #D1FAE5;
+  color: #064E3B;
+}
+
+.oet-triage-rationale.is-wrong {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.oet-writing-editor-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-phase-lock-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oet-writing-telemetry-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-word-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.oet-word-badge.is-optimal {
+  background: #ECFDF5;
+  border-color: #059669;
+  color: #065F46;
+}
+
+.oet-word-badge.is-acceptable {
+  background: #F0FDF9;
+  border-color: #0F766E;
+  color: #115E59;
+}
+
+.oet-word-badge.is-alert {
+  background: #FEF2F2;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+
+.oet-letter-textarea {
+  width: 100%;
+  min-height: 360px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #0F766E;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.oet-letter-textarea:disabled {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+  color: #64748B;
+  cursor: not-allowed;
+}
+
+.oet-preflight-alerts {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-writing-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Post-Submit 6-Criterion Diagnostic Scorecard ── */
+.oet-writing-scorecard {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #F8FAFC;
+  border: 1.5px solid #A7F3D0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oet-scorecard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #CBD5E1;
+}
+
+.oet-scorecard-headline {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #065F46;
+  line-height: 1.25;
+}
+
+.oet-scorecard-raw {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.oet-criteria-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oet-criterion-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oet-criterion-card.is-weak {
+  border-color: #FCA5A5;
+  background: #FEF2F2;
+}
+
+.oet-criterion-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.oet-criterion-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.oet-criterion-card-score {
+  font-size: 14px;
+  font-weight: 800;
+  color: #065F46;
+}
+
+.oet-criterion-card.is-weak .oet-criterion-card-score {
+  color: #991B1B;
+}
+
+.oet-progress-fill.is-weak {
+  background: linear-gradient(90deg, #DC2626 0%, #EA580C 100%);
+}
+
+.oet-criterion-card-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.oet-model-drawer {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-model-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.oet-model-pane {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oet-model-pane.is-grade-a {
+  background: #F0FDF9;
+  border-color: #6EE7B7;
+}
+
+.oet-letter-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #0F172A;
+}
+
+@media (max-width: 1079px) {
+  .oet-writing-mobile-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 14px;
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+  }
+  .oet-writing-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oet-writing-editor-pane {
+    position: static;
+  }
+  .oet-writing-notes-pane.is-mobile-hidden,
+  .oet-writing-editor-pane.is-mobile-hidden {
+    display: none;
+  }
+  .oet-criteria-bars-grid,
+  .oet-model-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .oet-writing-cmd-bar,
+  .oet-writing-task-box,
+  .oet-writing-scorecard,
+  .oet-model-pane.is-grade-a {
+    background: #FFFFFF !important;
+    border-color: #0F172A !important;
+  }
+  .oet-writing-split,
+  .oet-model-compare-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .oet-writing-notes-pane.is-mobile-hidden,
+  .oet-writing-editor-pane.is-mobile-hidden {
+    display: flex !important;
+  }
+}

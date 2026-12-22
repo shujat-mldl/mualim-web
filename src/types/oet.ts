@@ -461,6 +461,179 @@ export interface OetListeningStudioStage {
   questions: OetListeningQuestion[];
 }
 
+/* ============================================================================
+ * Wave OET-3 — Case-Note Triage & Clinical Letter Writing Contracts
+ * 5m Reading & Triage + 40m Drafting (180–200 Body Words) across Medicine & Nursing
+ * ========================================================================== */
+
+export type OetCaseNoteTriageDecision = 'keep' | 'synthesize' | 'omit';
+
+export type OetLetterGenre =
+  | 'new_specialist_referral'
+  | 'urgent_acute_transfer'
+  | 'discharge_continuity_handover'
+  | 'known_recipient_update'
+  | 'lay_patient_carer_advice';
+
+export type OetRecipientAudience =
+  | 'peer_clinician'
+  | 'known_clinician'
+  | 'lay_patient_or_carer';
+
+export interface OetCaseNoteBullet {
+  id: string;
+  sectionHeading: string;
+  rawNoteText: string;
+  expectedDecision: OetCaseNoteTriageDecision;
+  /** Key tokens/phrases verifying whether kept or improperly dumped */
+  clinicalKeywords: string[];
+  triageRationale: string;
+}
+
+export interface OetProfessionWritingCasePacket {
+  profession: OetActiveProfession;
+  caseTitle: string;
+  patientHeaderLine: string;
+  recipientNameAndTitle: string;
+  recipientAddressLines: string[];
+  recipientAudience: OetRecipientAudience;
+  letterGenre: OetLetterGenre;
+  writingTaskInstruction: string;
+  expectedPurposeVerbsAndKeywords: string[];
+  caseNotes: OetCaseNoteBullet[];
+  forbiddenJargonForLayLetter?: string[];
+  modelGradeALetter: string;
+  modelBodyWordCount: number;
+}
+
+export interface OetWritingCaseNotesStudioStage {
+  kind: 'writing_case_notes';
+  title: string;
+  instructions: string;
+  readingTimeSeconds: number;
+  writingTimeSeconds: number;
+  recommendedMinBodyWords: number;
+  recommendedMaxBodyWords: number;
+  passScaledScore: number;
+  tracks: {
+    medicine: OetProfessionWritingCasePacket;
+    nursing: OetProfessionWritingCasePacket;
+  };
+}
+
+export type OetBodyLengthStatus =
+  | 'empty'
+  | 'severely_under'
+  | 'under_target'
+  | 'optimal'
+  | 'acceptable'
+  | 'over_target'
+  | 'severely_over';
+
+export interface OetLetterBodyExtraction {
+  bodyText: string;
+  bodyParagraphs: string[];
+  bodyWordCount: number;
+  totalRawWordCount: number;
+  hasSalutation: boolean;
+  hasReferenceLine: boolean;
+  hasSignOff: boolean;
+  lengthStatus: OetBodyLengthStatus;
+}
+
+export interface OetCaseNoteTriageBulletFeedback {
+  bulletId: string;
+  sectionHeading: string;
+  rawNoteText: string;
+  expectedDecision: OetCaseNoteTriageDecision;
+  selectedDecision: OetCaseNoteTriageDecision | null;
+  isCorrect: boolean;
+  triageRationale: string;
+}
+
+export interface OetCaseNoteTriageEvaluation {
+  correctCount: number;
+  totalBullets: number;
+  accuracyPct: number;
+  missedEssentialIds: string[];
+  dumpedDistractorIds: string[];
+  bulletFeedback: OetCaseNoteTriageBulletFeedback[];
+}
+
+export interface OetUnsafeAbbreviationMatch {
+  matchedText: string;
+  category:
+    | 'trailing_zero_dose'
+    | 'naked_leading_decimal'
+    | 'unsafe_latin_frequency'
+    | 'unsafe_unit_abbrev'
+    | 'cramped_si_unit';
+  safeReplacementHint: string;
+}
+
+export interface OetClinicalGrammarSlipMatch {
+  matchedText: string;
+  category:
+    | 'clinical_timeline_tense'
+    | 'double_conjunction'
+    | 'verb_preposition_valency';
+  fixHint: string;
+}
+
+export interface OetWritingDraftScan {
+  extraction: OetLetterBodyExtraction;
+  validBodyWordCount: number;
+  gibberishWordCount: number;
+  isNonAttemptOrGibberish: boolean;
+  buriedOrMissingPurpose: boolean;
+  matchedPurposeKeywords: string[];
+  hasPurposeOpeningCue: boolean;
+  essentialTotalCount: number;
+  essentialCoveredCount: number;
+  essentialCoverageRatio: number;
+  missingEssentialBulletIds: string[];
+  dumpedDistractorBulletIds: string[];
+  dumpedDistractorLabels: string[];
+  chronologicalDiarySentenceCount: number;
+  hasChronologicalDiaryTrap: boolean;
+  hasRawBulletCopying: boolean;
+  layJargonMatches: string[];
+  authoritarianImperativeMatches: string[];
+  informalRegisterMatches: string[];
+  judgmentalLabelMatches: string[];
+  unsafeAbbreviationMatches: OetUnsafeAbbreviationMatch[];
+  clinicalGrammarSlips: OetClinicalGrammarSlipMatch[];
+  liveWarnings: string[];
+}
+
+export interface OetWritingCriteriaNotes {
+  purpose: string;
+  content: string;
+  conciseness_clarity: string;
+  genre_style: string;
+  organisation_layout: string;
+  language: string;
+}
+
+export interface OetWritingEvaluationResult {
+  profession: OetActiveProfession;
+  criteriaScores: OetWritingCriteriaScores;
+  criteriaNotes: OetWritingCriteriaNotes;
+  rawTotalOutOf38: number;
+  scaledScore: number;
+  grade: OetGradeLetter;
+  passed: boolean;
+  nmc300Ready: boolean;
+  gmcAhpra350Ready: boolean;
+  scan: OetWritingDraftScan;
+  triage: OetCaseNoteTriageEvaluation | null;
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  triggeredErrorGenomeIds: OetErrorGenomeId[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
 export type OetClinicalStudioStage =
   | {
       kind: 'orientation_simulator';
@@ -472,11 +645,7 @@ export type OetClinicalStudioStage =
   | OetReadingPartAStudioStage
   | OetReadingPartsBCStudioStage
   | OetListeningStudioStage
-  | {
-      kind: 'writing_case_notes';
-      title: string;
-      instructions: string;
-    }
+  | OetWritingCaseNotesStudioStage
   | {
       kind: 'speaking_roleplay';
       title: string;

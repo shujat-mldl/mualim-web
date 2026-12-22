@@ -9,6 +9,7 @@ import type {
   OetSpecialtyDossierSlot,
 } from '../../types/oet.ts';
 import { buildReceptiveAuthoredLessons } from './corpus-receptive.ts';
+import { buildWritingAuthoredLessons } from './corpus-writing.ts';
 
 /**
  * Complete Wave OET-1 Healthcare Curriculum Blueprint (O1–O8):
@@ -824,7 +825,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l2', prerequisiteSkillLabel: 'Front-Loaded Formal Purpose' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l2',
@@ -842,7 +843,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l4', prerequisiteSkillLabel: 'Objective Summarizing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l3',
@@ -860,7 +861,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l4', prerequisiteSkillLabel: 'Action-First Written Plans' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l4',
@@ -878,7 +879,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l4', prerequisiteSkillLabel: 'Structured Continuity Plans' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l5',
@@ -896,7 +897,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l5', prerequisiteSkillLabel: 'Audience-Calibrated Formal Register' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l6',
@@ -914,7 +915,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u9', coreLessonId: 'u9-l5', prerequisiteSkillLabel: 'Warm Supportive Written Tone' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l7',
@@ -932,7 +933,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l2', prerequisiteSkillLabel: 'Complex Clinical Clause Linkage' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l8',
@@ -950,7 +951,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l2', prerequisiteSkillLabel: 'Clean Formal Mechanics' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l9',
@@ -968,7 +969,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l4', prerequisiteSkillLabel: 'Thematic Synthesis' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'o5-l10',
@@ -990,7 +991,7 @@ const O5_LESSONS: OetLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l5', prerequisiteSkillLabel: 'Polished Formal Final Drafting' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -2829,4 +2830,5 @@ export const OET_AUTHORED_LESSONS_BY_ID: Record<string, OetAuthoredLessonEntry> 
     ...O3_LESSONS,
     ...O4_LESSONS,
   ]),
+  ...buildWritingAuthoredLessons(O5_LESSONS),
 };

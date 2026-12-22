@@ -4,13 +4,20 @@ import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getOetLessonById,
   getStudentOetLessonProgress,
+  getStudentOetPreferences,
+  resolveActiveOetProfession,
 } from '@/lib/oet/queries';
 
 export const dynamic = 'force-dynamic';
 
+interface OetLessonSearchParams {
+  stage?: string | string[];
+  profession?: string | string[];
+}
+
 interface OetLessonPageProps {
   params: Promise<{ lessonId: string }>;
-  searchParams?: Promise<{ stage?: string | string[] }>;
+  searchParams?: Promise<OetLessonSearchParams>;
 }
 
 function parseInitialStageIndex(rawStage?: string | string[]): number {
@@ -29,12 +36,13 @@ export default async function OetLessonPage({
 }: OetLessonPageProps) {
   const [{ lessonId }, resolvedSearchParams] = await Promise.all([
     params,
-    searchParams ?? Promise.resolve<{ stage?: string | string[] }>({}),
+    searchParams ?? Promise.resolve<OetLessonSearchParams>({}),
   ]);
 
-  const [lookup, student] = await Promise.all([
+  const [lookup, student, preferences] = await Promise.all([
     getOetLessonById(lessonId),
     loadStudentShellProfile(),
+    getStudentOetPreferences(),
   ]);
 
   if (!lookup) {
@@ -46,10 +54,17 @@ export default async function OetLessonPage({
     lookup.slot.moduleId
   );
 
+  const initialProfession = resolveActiveOetProfession(
+    resolvedSearchParams.profession,
+    preferences.selectedProfession
+  );
+
   return (
     <OetLessonWorkspaceClient
       studentFirstName={student.firstName}
       initialUrduSupport={student.urduSupport}
+      initialProfession={initialProfession}
+      targetRegulator={preferences.targetRegulator}
       moduleCode={lookup.module.code}
       moduleTitle={lookup.module.title}
       slot={lookup.slot}
