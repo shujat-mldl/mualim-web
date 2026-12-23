@@ -2231,64 +2231,64 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'oet-hub-hero',
         eyebrow: 'Clinical Command Banner',
-        title: 'Track Clinical Lessons, Regulator Cutoffs & Profession Track',
-        body: 'Track mastered clinical lessons, target 2026 regulator cutoffs, and your active profession track at a glance.',
+        title: 'Track 44 Clinical Lessons, 10 Regulators & 5 Active Professions',
+        body: 'Track 44 lessons, 10 verified 2026 regulators, 5 active professions, and your 12-Minute Diagnostic Triage.',
         highlights: [
           'Four Independent Sub-Test Cutoffs: OET never averages across Listening, Reading, Writing, and Speaking',
-          'Live Progress KPIs: see authored O1 lessons completed and launch Stage 1 Briefing in one click',
+          '12-Minute 4-Skill Clinical Diagnostic Triage: launch the timed baseline card below to build your personalized O1–O8 High-ROI Study Prescription',
         ],
         urduBody:
-          'اوپر موجود بینر میں مکمل شدہ کلینیکل اسباق، ہدف ریگولیٹر کٹ آف اور منتخب پروفیشن ٹریک ایک نظر میں دیکھیں۔',
+          'اوپر موجود بینر میں مکمل شدہ 44 کلینیکل اسباق، 10 ہیلتھ کیئر ریگولیٹر کٹ آف اور 5 فعال پروفیشن ٹریکس ایک نظر میں دیکھیں۔',
         tryItHint:
-          'Review your active regulator cutoffs above or click Start Stage 1 Briefing to enter O1-L1.',
+          'Review your active regulator cutoffs above or scroll down to start the 12-Minute Clinical Diagnostic Triage.',
         targetSelector: '[data-tour="oet-hub-hero"]',
         fallbackSelector: '.oet-hero-banner',
       },
       {
         id: 'oet-hub-controls',
-        eyebrow: 'Profession & 2026 Regulator',
-        title: 'Choose Your Profession Track & 2026 Healthcare Regulator',
-        body: 'Switch Medicine or Nursing cases and select your 2026 regulator to see live cutoffs and venue policies.',
+        eyebrow: '5 Active Professions & 10 Regulators',
+        title: 'Switch 5 Clinical Professions & 10 Verified 2026 Regulators',
+        body: 'Switch across 5 active professions and 10 verified 2026 regulators to view live cutoffs and venue rules.',
         highlights: [
-          'Medicine & Nursing Switching: switches Writing (O5) and Speaking (O6) cases while Listening and Reading remain shared',
-          'Verified 2026 Policies: displays AHPRA 360 R/S thresholds, clubbing floors, and OET@Home venue warnings live',
+          '5-Profession Parity: switches Writing (O5), Speaking (O6), and Full 185m Mock Arena (O8) cases while Listening and Reading remain shared across all 12 OET professions',
+          '10 Verified 2026 Policies: enforces UK HCPC 1,400 aggregate, AHPRA 360 R/S venue-only rules, UK GPhC, UK GDC, UK NMC, and GMC cutoffs live',
         ],
         urduBody:
-          'میڈیسن یا نرسنگ ٹریک منتخب کریں اور اپنے 2026 ہیلتھ کیئر ریگولیٹر کے عین مطابق اسکور اور سینٹر قوانین دیکھیں۔',
+          'میڈیسن، نرسنگ، فارمیسی، ڈینٹسٹری یا فزیوتھراپی ٹریک منتخب کریں اور 10 تصدیق شدہ 2026 ریگولیٹرز کے عین مطابق قوانین دیکھیں۔',
         tryItHint:
-          'Switch between Medicine and Nursing or pick your target regulator from the dropdown above.',
+          'Switch across all 5 active profession buttons or select your 2026 regulator from the dropdown above.',
         targetSelector: '[data-tour="oet-track-controls"]',
         fallbackSelector: '.oet-controls-card',
       },
       {
         id: 'oet-hub-checker',
-        eyebrow: 'Live Clubbing & Venue Verdict',
-        title: 'Verify Your Sitting 1 & Sitting 2 Regulatory Eligibility',
-        body: 'Test Sitting 1 and optional Sitting 2 scores live against single-sitting, clubbing floor, and venue rules.',
+        eyebrow: 'Live Clubbing, Aggregate & Venue Verdict',
+        title: 'Verify Single-Sitting, Two-Sitting Floors & UK HCPC 1,400 Totals',
+        body: 'Test Sitting 1 and optional Sitting 2 live against clubbing floors, UK HCPC 1,400 totals, and venue rules.',
         highlights: [
-          'Instant Floor Validation: detects UK NMC and AHPRA minimum floor breaches across two sittings immediately',
-          'OET@Home Guardrail: warns whenever a selected regulator requires an official paper or computer test venue',
+          'Instant Floor & Aggregate Validation: checks UK HCPC 1,400 single-sitting totals plus UK NMC, UK GPhC, and AHPRA two-sitting floor rules immediately',
+          'OET@Home Guardrail: flags whenever a chosen regulator (AHPRA, IMC, NMBI, or UK GDC) requires an official test venue',
         ],
         urduBody:
-          'اپنی پہلی اور دوسری سٹنگ کے اسکور درج کر کے فوری جانیں کہ ریگولیٹر کی شرائط اور کم از کم فلور پورے ہوتے ہیں یا نہیں۔',
+          'اپنی پہلی اور دوسری سٹنگ کے اسکور درج کر کے فوری جانیں کہ ریگولیٹر کے کٹ آف، HCPC مجموعہ اور کم از کم فلور پورے ہوتے ہیں یا نہیں۔',
         tryItHint:
-          'Click Test My OET Scores here to simulate single-sitting or 12-month two-sitting outcomes.',
+          'Click Test My OET Scores here to verify single-sitting, UK HCPC 1,400, or 12-month clubbing outcomes.',
         targetSelector: '[data-tour="oet-regulator-checker"]',
         fallbackSelector: '.oet-checker-card',
       },
       {
         id: 'oet-hub-modules',
-        eyebrow: 'O1–O8 Clinical Curriculum',
-        title: 'Explore 44 Clinical Lessons, 12 Specialty Dossiers & 6 Arena Modes',
-        body: 'Launch interactive O1 clinical lessons now, preview O7 biomedical-to-lay dossiers, and inspect O2–O8 stages.',
+        eyebrow: 'O1–O8 Full Clinical Curriculum',
+        title: 'Master 44 Lessons, 80-Idiom Ear Decoder, VSP & Form A/B Mocks',
+        body: 'Open 44 O1–O6 lessons, 12 O7 Dossiers, the 80-Idiom Ear Decoder, and Form A/B 84-item endurance mocks.',
         highlights: [
-          'Focused 2-Lesson Stage Previews: expand any O1–O8 stage or click Expand All Stages for the complete 44-lesson roadmap',
-          'O7 Lay-Register Dossiers: open any specialty modal to hear patient-friendly translations and collaborative modal frames',
+          'Complete Depth Architecture: Redline Surgery & Blind Assessor Calibration (O5), Trust-Gated Virtual Patient OSCEs (O6), and 144 O7 Lay-Register pairs',
+          'Zero-Overlap Form A & Form B 185m Endurance Mocks: launch O8-M2 or O8-M3 for 42 Listening + 42 Reading items with Cognitive Fatigue Telemetry',
         ],
         urduBody:
-          'مرحلہ 1 کے فعال کلینیکل اسباق شروع کریں، O7 ڈوزیئرز میں آسان مریض زبان سنیں، اور O2 تا O8 کا مکمل خاکہ دیکھیں۔',
+          'تمام 44 فعال کلینیکل اسباق، 80 محاوراتی مریض جملے، O7 ڈوزیئرز اور O8 میں فارم A اور فارم B کے مکمل 185 منٹ ماک امتحانات شروع کریں۔',
         tryItHint:
-          'Click Open Lesson on O1-L1 or expand Stage 7 to preview any specialty lay-register dossier.',
+          'Click Open Lesson on a prescribed module or expand Stage 8 to launch Form A or Form B endurance mocks.',
         targetSelector: '[data-tour="oet-modules-list"]',
         fallbackSelector: '.oet-modules-stack',
       },
@@ -2374,17 +2374,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
     steps: [
       {
         id: 'oet-sim-clock',
-        eyebrow: 'Clinical Exam Command',
-        title: 'Control Exam Clock, 2026 Regulator & Vault Metrics',
-        body: 'Control your clinical simulation clock, 2026 regulator target, profession track, or live Error-Genome Vault KPIs here.',
+        eyebrow: '185-Minute Endurance Command',
+        title: 'Switch Form A / Form B Banks, 5 Professions & 10 Regulators',
+        body: 'Control your clock, switch Form A/Form B 84-item banks, and select from 5 professions or 10 regulators.',
         highlights: [
-          'Live Exam Pacing: start or pause the timed exam clock across full 185m mocks, 15m Part A blitzes, and 45m gauntlets',
-          '2026 Regulator Alignment: check live UK GMC, Australia AHPRA 360 R/S, UK NMC, and US ECFMG thresholds at any time',
+          'Zero-Overlap Form A & Form B Banks: sit two distinct 42-Listening + 42-Reading (84-item) full mocks without paper memorization',
+          '5-Profession Full-Mock Parity: Medicine, Nursing, Pharmacy, Dentistry, and Physiotherapy all run complete 4-sub-test mocks against 10 verified 2026 regulators',
         ],
         urduBody:
-          'اوپر سے کلینیکل ٹائمر، 2026 ہیلتھ کیئر ریگولیٹر کٹ آف، پروفیشن ٹریک یا ایرر جینوم والٹ کے اعداد دیکھیں۔',
+          'اوپر سے ٹائمر، فارم A یا فارم B کا 84 سوالوں پر مشتمل الگ پرچہ، پانچوں فعال پروفیشنز یا 10 ریگولیٹرز منتخب کریں۔',
         tryItHint:
-          'Start your timed clock or pick your target 2026 healthcare regulator here before beginning.',
+          'Choose Form A or Form B, pick your clinical profession and 2026 regulator, and start the clock here.',
         targetSelector: '[data-tour="oet-sim-header"]',
         fallbackSelector: '.oet-hero-banner',
       },
@@ -2392,9 +2392,9 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'oet-sim-navigation',
         eyebrow: 'Sub-Test & Family Navigation',
         title: 'Switch Sub-Test Papers or Filter 12 Error-Genome Families',
-        body: 'Switch across Listening, Reading, Writing, and Dual OSCE papers—or filter your spaced recall queue by Error-Genome family.',
+        body: 'Switch across 42-item Listening, 42-item Reading, Writing, and Dual OSCE—or filter your recall vault.',
         highlights: [
-          'Instant Paper Switching: inspect answered counts across Listening, Reading Part A/B/C, Writing, and Dual OSCE Speaking',
+          'Instant Paper Switching: inspect live answered counts across all 84 receptive items, 180–200w clinical letters, and Dual OSCE role-plays',
           '12-Family Error-Genome Pills: isolate specific EG-OET-01..12 habits inside your 1d -> 3d -> 7d -> 14d spaced vault',
         ],
         urduBody:
@@ -2406,15 +2406,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'oet-sim-engine',
-        eyebrow: 'Official Clinical Assessment Engine',
-        title: 'Train Under ONCE ONLY Audio, 15m Lookup & Dual OSCE Rules',
-        body: 'Complete ONCE ONLY Listening, 15m Reading Part A lookup, 180–200w clinical letters, OSCE role-plays, or spaced recall cards.',
+        eyebrow: 'Official 84-Item Clinical Assessment Engine',
+        title: 'Train Under ONCE ONLY Audio, 15m Part A Lock & Dual OSCE Rules',
+        body: 'Complete 42-item Listening, 20-item 15m Part A, 780–840w Part C, 180–200w letters, and Dual OSCEs.',
         highlights: [
-          'Authentic Exam Guardrails: enforces single-play Listening, 15m Part A lock, body-only word counting, and Quiet-Lab fallback',
-          'Dual-Card OSCE & 2-Up Co-Op: record live voice turns or run peer-observed consultations with hidden interlocutor briefs',
+          'Authentic Exam Guardrails: enforces single-play Listening, 15m Part A lock (<= 45s/item benchmark), [¶1]–[¶7] Part C anchors, and Quiet-Lab fallback',
+          'Dual-Card OSCE & 2-Up Co-Op: record live voice turns or run peer-observed consultations across all 5 active healthcare tracks',
         ],
         urduBody:
-          'اصل او ای ٹی قواعد کے تحت لسنگ، 15 منٹ ریڈنگ، کلینیکل خط، OSCE رول پلے یا اسپیسڈ ریکال کارڈز مکمل کریں۔',
+          'اصل او ای ٹی قواعد کے تحت 42 سوالوں کی لسنگ، 42 سوالوں کی ریڈنگ، کلینیکل خط اور OSCE رول پلے مکمل کریں۔',
         tryItHint:
           'Work through the active clinical task below and watch live word-count and pragmatic coaching indicators.',
         targetSelector: '[data-tour="oet-sim-workspace"]',
@@ -2422,17 +2422,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'oet-sim-results',
-        eyebrow: 'Independent 0–500 Statement',
-        title: 'Inspect Your OET Statement of Results & Spaced Repair Links',
-        body: 'Review your independent 0–500 Statement of Results (no overall average), regulator cutoffs, and 1d–14d repair links here.',
+        eyebrow: 'Independent 0–500 Statement & Fatigue Telemetry',
+        title: 'Inspect Statement of Results & Q1–Q21 vs. Q22–Q42 Stamina Telemetry',
+        body: 'Inspect 0–500 paper verdicts, Early-vs-Late Cognitive Fatigue Telemetry, and 1d–14d repair links here.',
         highlights: [
-          'No Averaged Overall Score: every sub-test is verified independently against your chosen 2026 regulator cutoffs',
-          'Automatic Vault Routing: missed habits queue into O8-M1 and link directly to Core SpeakUp Spiral Bridge lessons',
+          'Cognitive Fatigue & Pace Telemetry: compares Early Half (Q1–Q21) vs. Late Half (Q22–Q42) accuracy to flag >= 15pp drop-off plus Part A seconds/item pace',
+          'No Averaged Overall Score: every sub-test is verified independently and missed habits route automatically into O8-M1 Spaced Recall',
         ],
         urduBody:
-          'جمع کرانے پر ہر پرچے کا الگ 0 تا 500 اسکور، ریگولیٹر نتیجہ اور اسپیسڈ ریکال والٹ کے لنکس یہاں دیکھیں۔',
+          'جمع کرانے پر ہر پرچے کا الگ 0 تا 500 اسکور، پہلے اور آخری نصف کی تھکاوٹ کی تشخیص اور اسپیسڈ ریکال والٹ لنکس یہاں دیکھیں۔',
         tryItHint:
-          'Submit your simulation to generate a printable Statement of Results and inspect your saved attempt history.',
+          'Submit your simulation to generate a printable Statement of Results and inspect your Cognitive Fatigue Telemetry.',
         targetSelector: '[data-tour="oet-sim-scorecard"]',
         fallbackSelector: '.oet-checker-card',
       },

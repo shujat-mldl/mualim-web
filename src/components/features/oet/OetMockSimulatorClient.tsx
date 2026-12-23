@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import {
+  Activity,
   AlertTriangle,
   ArrowLeft,
   ArrowLeftRight,
@@ -70,6 +71,7 @@ import type {
   OetActiveProfession,
   OetCaseNoteTriageDecision,
   OetMockAttemptSummary,
+  OetMockExamFormId,
   OetProfessionRolePlayCard,
   OetProfessionWritingCasePacket,
   OetRegulatorId,
@@ -173,18 +175,39 @@ export function OetMockSimulatorClient({
 
   const paperSet = useMemo(() => bundle.paperSet ?? {}, [bundle.paperSet]);
   const canSwitchProfession =
+    bundle.slot.mode === 'full_mock_medicine' ||
+    bundle.slot.mode === 'full_mock_nursing' ||
     bundle.slot.mode === 'case_note_triage_gauntlet' ||
     bundle.slot.mode === 'dual_card_osce';
 
+  const hasExamForms = Boolean(paperSet.examForms);
+  const [selectedExamForm, setSelectedExamForm] = useState<OetMockExamFormId>(
+    paperSet.defaultExamForm ?? 'form_a'
+  );
+
+  const activeFormBank = paperSet.examForms?.[selectedExamForm] ?? null;
+  const activeListeningPaper =
+    activeFormBank?.listeningPaper ?? paperSet.listeningPaper;
+  const activeReadingPartAPaper =
+    activeFormBank?.readingPartAPaper ?? paperSet.readingPartAPaper;
+  const activeReadingPartsBCPaper =
+    activeFormBank?.readingPartsBCPaper ?? paperSet.readingPartsBCPaper;
+
   const availableTabs = useMemo<ArenaPaperTab[]>(() => {
     const tabs: ArenaPaperTab[] = [];
-    if (paperSet.listeningPaper) tabs.push('listening');
-    if (paperSet.readingPartAPaper) tabs.push('reading_part_a');
-    if (paperSet.readingPartsBCPaper) tabs.push('reading_parts_bc');
+    if (activeListeningPaper) tabs.push('listening');
+    if (activeReadingPartAPaper) tabs.push('reading_part_a');
+    if (activeReadingPartsBCPaper) tabs.push('reading_parts_bc');
     if (paperSet.writingCasePacketByProfession) tabs.push('writing');
     if (paperSet.speakingCardsByProfession) tabs.push('speaking');
     return tabs;
-  }, [paperSet]);
+  }, [
+    activeListeningPaper,
+    activeReadingPartAPaper,
+    activeReadingPartsBCPaper,
+    paperSet.writingCasePacketByProfession,
+    paperSet.speakingCardsByProfession,
+  ]);
 
   const [activeTab, setActiveTab] = useState<ArenaPaperTab>(
     availableTabs[0] ?? 'reading_part_a'
@@ -201,7 +224,7 @@ export function OetMockSimulatorClient({
   const [remainingSec, setRemainingSec] = useState(totalExamSeconds);
   const [timerRunning, setTimerRunning] = useState(false);
 
-  const partATimeLimit = paperSet.readingPartAPaper?.timeLimitSeconds ?? 900;
+  const partATimeLimit = activeReadingPartAPaper?.timeLimitSeconds ?? 900;
   const [partARemainingSec, setPartARemainingSec] = useState(partATimeLimit);
   const [partATimerRunning, setPartATimerRunning] = useState(false);
   const [partALocked, setPartALocked] = useState(false);
@@ -374,8 +397,30 @@ export function OetMockSimulatorClient({
 
   const regulatorProfile = OET_REGULATOR_PROFILES[targetRegulator];
 
+  function handleSwitchExamForm(nextForm: OetMockExamFormId) {
+    if (nextForm === selectedExamForm) return;
+    stopSpeechPlayback();
+    setSelectedExamForm(nextForm);
+    setListeningAnswers({});
+    setPlayedExtractIds({});
+    setPlayingExtractId(null);
+    setQuietTranscriptOpen({});
+    setReadingPartAAnswers({});
+    setReadingPartsBCAnswers({});
+    const nextLimit =
+      paperSet.examForms?.[nextForm]?.readingPartAPaper.timeLimitSeconds ?? 900;
+    setPartARemainingSec(nextLimit);
+    setPartATimerRunning(false);
+    setPartALocked(false);
+    setResult(null);
+    showToast(
+      `Switched to ${nextForm === 'form_a' ? 'Form A' : 'Form B'} — fresh 84-item receptive bank loaded.`,
+      'success'
+    );
+  }
+
   function handlePlayListeningExtract(extractId: string) {
-    const extract = paperSet.listeningPaper?.extracts.find(
+    const extract = activeListeningPaper?.extracts.find(
       (e) => e.id === extractId
     );
     if (!extract) return;
@@ -584,13 +629,15 @@ export function OetMockSimulatorClient({
             ? 'shared'
             : activeProfession,
         targetRegulator,
-        listeningAnswers: paperSet.listeningPaper
-          ? listeningAnswers
+        examForm: hasExamForms ? selectedExamForm : undefined,
+        partAElapsedSec: activeReadingPartAPaper
+          ? Math.max(0, partATimeLimit - partARemainingSec)
           : undefined,
-        readingPartAAnswers: paperSet.readingPartAPaper
+        listeningAnswers: activeListeningPaper ? listeningAnswers : undefined,
+        readingPartAAnswers: activeReadingPartAPaper
           ? readingPartAAnswers
           : undefined,
-        readingPartsBCAnswers: paperSet.readingPartsBCPaper
+        readingPartsBCAnswers: activeReadingPartsBCPaper
           ? readingPartsBCAnswers
           : undefined,
         writingTriageDecisions: activeWritingPacket
@@ -623,15 +670,15 @@ export function OetMockSimulatorClient({
   const tabLabels: Record<ArenaPaperTab, { label: string; badge: string }> = {
     listening: {
       label: 'Listening (ONCE ONLY)',
-      badge: `${Object.values(listeningAnswers).filter((v) => v.trim()).length}/${paperSet.listeningPaper?.questions.length ?? 0}`,
+      badge: `${Object.values(listeningAnswers).filter((v) => v.trim()).length}/${activeListeningPaper?.questions.length ?? 0}`,
     },
     reading_part_a: {
       label: 'Reading Part A (15m Lock)',
-      badge: `${Object.values(readingPartAAnswers).filter((v) => v.trim()).length}/${paperSet.readingPartAPaper?.questions.length ?? 0}`,
+      badge: `${Object.values(readingPartAAnswers).filter((v) => v.trim()).length}/${activeReadingPartAPaper?.questions.length ?? 0}`,
     },
     reading_parts_bc: {
       label: 'Reading Parts B & C',
-      badge: `${Object.values(readingPartsBCAnswers).filter((v) => v.trim()).length}/${paperSet.readingPartsBCPaper?.questions.length ?? 0}`,
+      badge: `${Object.values(readingPartsBCAnswers).filter((v) => v.trim()).length}/${activeReadingPartsBCPaper?.questions.length ?? 0}`,
     },
     writing: {
       label: 'Writing Case Notes',
@@ -733,6 +780,40 @@ export function OetMockSimulatorClient({
             </select>
           </div>
 
+          {hasExamForms && paperSet.examForms ? (
+            <div
+              className="oet-exam-form-switcher"
+              role="group"
+              aria-label="Select Full Mock Exam Form"
+            >
+              <span className="oet-hero-kpi-label">
+                Endurance Paper Bank (Zero-Overlap Retakes)
+              </span>
+              <div className="oet-exam-form-pills">
+                {(['form_a', 'form_b'] as const).map((formId) => (
+                  <button
+                    key={formId}
+                    type="button"
+                    className={`oet-exam-form-btn${selectedExamForm === formId ? ' is-active' : ''}`}
+                    aria-pressed={selectedExamForm === formId}
+                    onClick={() => handleSwitchExamForm(formId)}
+                  >
+                    <span>
+                      {formId === 'form_a'
+                        ? 'Form A (84 Receptive Items)'
+                        : 'Form B (84 Receptive Items)'}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              {activeFormBank ? (
+                <span className="oet-exam-form-caption">
+                  {activeFormBank.formLabel}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+
           {canSwitchProfession ? (
             <div
               className="oet-profession-toggle oet-profession-toggle-five"
@@ -809,15 +890,15 @@ export function OetMockSimulatorClient({
       {/* Active Paper Engine Workspace */}
       <section className="oet-sim-workspace-card" data-tour="oet-sim-workspace">
         {/* 1. LISTENING PAPER (ONCE ONLY AUDIO) */}
-        {activeTab === 'listening' && paperSet.listeningPaper ? (
+        {activeTab === 'listening' && activeListeningPaper ? (
           <div className="oet-sim-paper-stack">
             <div className="oet-sim-paper-head">
               <div>
                 <h2 className="oet-checker-title">
-                  {paperSet.listeningPaper.title}
+                  {activeListeningPaper.title}
                 </h2>
                 <p className="oet-module-subtitle">
-                  {paperSet.listeningPaper.instructions}
+                  {activeListeningPaper.instructions}
                 </p>
               </div>
               <span className="oet-cutoff-chip is-alert">
@@ -826,10 +907,10 @@ export function OetMockSimulatorClient({
               </span>
             </div>
 
-            {paperSet.listeningPaper.extracts.map((extract) => {
+            {activeListeningPaper.extracts.map((extract) => {
               const hasPlayed = Boolean(playedExtractIds[extract.id]);
               const isPlaying = playingExtractId === extract.id;
-              const extractQuestions = paperSet.listeningPaper!.questions.filter(
+              const extractQuestions = activeListeningPaper.questions.filter(
                 (q) => q.extractId === extract.id
               );
 
@@ -994,15 +1075,15 @@ export function OetMockSimulatorClient({
         ) : null}
 
         {/* 2. READING PART A (4-TEXT SPLIT LOOKUP + 15M LOCK) */}
-        {activeTab === 'reading_part_a' && paperSet.readingPartAPaper ? (
+        {activeTab === 'reading_part_a' && activeReadingPartAPaper ? (
           <div className="oet-sim-paper-stack">
             <div className="oet-sim-paper-head">
               <div>
                 <h2 className="oet-checker-title">
-                  {paperSet.readingPartAPaper.title}
+                  {activeReadingPartAPaper.title}
                 </h2>
                 <p className="oet-module-subtitle">
-                  {paperSet.readingPartAPaper.instructions}
+                  {activeReadingPartAPaper.instructions}
                 </p>
               </div>
               <div className="oet-sim-clock-actions">
@@ -1041,9 +1122,9 @@ export function OetMockSimulatorClient({
             <div className="oet-split-reading-grid">
               {/* Left: 4 Clinical Texts A–D */}
               <div className="oet-parta-texts-col">
-                {paperSet.readingPartAPaper.texts.map((textBlock) => {
+                {activeReadingPartAPaper.texts.map((textBlock) => {
                   const proofsForText = result?.readingPartAResult
-                    ? paperSet.readingPartAPaper!.questions
+                    ? activeReadingPartAPaper.questions
                         .filter((q) => q.sourceTextId === textBlock.id)
                         .map((q) => ({
                           questionNumber: q.questionNumber,
@@ -1117,7 +1198,7 @@ export function OetMockSimulatorClient({
 
               {/* Right: Part A Rapid Questions */}
               <div className="oet-parta-questions-col">
-                {paperSet.readingPartAPaper.questions.map((q) => {
+                {activeReadingPartAPaper.questions.map((q) => {
                   const ans = readingPartAAnswers[q.id] ?? '';
                   const wc = countOetWords(ans);
                   const overLimit =
@@ -1210,24 +1291,23 @@ export function OetMockSimulatorClient({
         ) : null}
 
         {/* 3. READING PARTS B & C */}
-        {activeTab === 'reading_parts_bc' && paperSet.readingPartsBCPaper ? (
+        {activeTab === 'reading_parts_bc' && activeReadingPartsBCPaper ? (
           <div className="oet-sim-paper-stack">
             <div className="oet-sim-paper-head">
               <div>
                 <h2 className="oet-checker-title">
-                  {paperSet.readingPartsBCPaper.title}
+                  {activeReadingPartsBCPaper.title}
                 </h2>
                 <p className="oet-module-subtitle">
-                  {paperSet.readingPartsBCPaper.instructions}
+                  {activeReadingPartsBCPaper.instructions}
                 </p>
               </div>
             </div>
 
-            {paperSet.readingPartsBCPaper.extracts.map((ext) => {
-              const extQuestions =
-                paperSet.readingPartsBCPaper!.questions.filter(
-                  (q) => q.extractId === ext.id
-                );
+            {activeReadingPartsBCPaper.extracts.map((ext) => {
+              const extQuestions = activeReadingPartsBCPaper.questions.filter(
+                (q) => q.extractId === ext.id
+              );
 
               return (
                 <article key={ext.id} className="oet-sim-extract-card">
@@ -1241,11 +1321,26 @@ export function OetMockSimulatorClient({
                   </div>
                   <div className="oet-lesson-card-title">{ext.title}</div>
 
-                  {ext.paragraphs.map((para, pIdx) => (
-                    <p key={`${ext.id}-p-${pIdx}`} className="oet-text-para">
-                      {para}
-                    </p>
-                  ))}
+                  {ext.paragraphs.map((para, pIdx) =>
+                    ext.part === 'C' ? (
+                      <div
+                        key={`${ext.id}-p-${pIdx}`}
+                        className="oet-para-gutter-row"
+                      >
+                        <span
+                          className="oet-para-gutter-badge mono"
+                          aria-label={`Paragraph ${pIdx + 1}`}
+                        >
+                          [¶{pIdx + 1}]
+                        </span>
+                        <p className="oet-text-para">{para}</p>
+                      </div>
+                    ) : (
+                      <p key={`${ext.id}-p-${pIdx}`} className="oet-text-para">
+                        {para}
+                      </p>
+                    )
+                  )}
 
                   <div className="oet-sim-questions-list">
                     {extQuestions.map((q) => {
@@ -1559,10 +1654,8 @@ export function OetMockSimulatorClient({
                       {coopSwapped ? 'SEAT B · CLINICIAN' : 'SEAT A · CLINICIAN'}
                     </span>
                     <p>
-                      {activeProfession === 'nursing'
-                        ? 'Registered Nurse'
-                        : 'Attending Doctor'}{' '}
-                      — follows the Clinician Card below and responds live.
+                      {PROFESSION_SIGNOFF_ROLES[activeProfession]} — follows the
+                      Clinician Card below and responds live.
                     </p>
                   </div>
                   <div className="oet-coop-seat-card">
@@ -1911,6 +2004,235 @@ export function OetMockSimulatorClient({
                 </div>
               ))}
             </div>
+
+            {result.staminaTelemetry ? (
+              <div className="oet-stamina-telemetry-card">
+                <div className="oet-checker-head">
+                  <div className="oet-module-eyebrow">
+                    <span className="oet-module-code-pill">
+                      <Activity size={13} aria-hidden="true" />{' '}
+                      <span>COGNITIVE FATIGUE &amp; ENDURANCE TELEMETRY</span>
+                    </span>
+                    <span className="oet-scope-pill mono">
+                      {result.staminaTelemetry.examForm === 'form_b'
+                        ? 'FORM B'
+                        : 'FORM A'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="oet-lesson-card-title">
+                  {result.staminaTelemetry.staminaVerdictHeadline}
+                </div>
+
+                <div className="oet-stamina-metrics-grid">
+                  {result.staminaTelemetry.listeningHalfSplit ? (
+                    <div className="oet-stamina-metric-box">
+                      <div className="oet-checker-head">
+                        <span className="oet-control-label">
+                          Listening Half-Split (Q1–Q21 vs Q22–Q42)
+                        </span>
+                        <span
+                          className={`oet-cutoff-chip mono${
+                            result.staminaTelemetry.listeningHalfSplit
+                              .fatigueDetected
+                              ? ' is-alert'
+                              : ''
+                          }`}
+                        >
+                          {result.staminaTelemetry.listeningHalfSplit
+                            .dropOffPctPoints > 0
+                            ? `-${result.staminaTelemetry.listeningHalfSplit.dropOffPctPoints}pp`
+                            : `+${Math.abs(result.staminaTelemetry.listeningHalfSplit.dropOffPctPoints)}pp`}
+                        </span>
+                      </div>
+                      <div className="oet-stamina-split-row">
+                        <span className="mono">
+                          Early (Q1–Q
+                          {
+                            result.staminaTelemetry.listeningHalfSplit
+                              .earlyTotal
+                          }
+                          ):{' '}
+                          {
+                            result.staminaTelemetry.listeningHalfSplit
+                              .earlyCorrect
+                          }
+                          /
+                          {
+                            result.staminaTelemetry.listeningHalfSplit
+                              .earlyTotal
+                          }{' '}
+                          (
+                          {
+                            result.staminaTelemetry.listeningHalfSplit
+                              .earlyAccuracyPct
+                          }
+                          %)
+                        </span>
+                        <div className="oet-stamina-bar-track">
+                          <div
+                            className="oet-stamina-bar-fill"
+                            style={{
+                              width: `${result.staminaTelemetry.listeningHalfSplit.earlyAccuracyPct}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="oet-stamina-split-row">
+                        <span className="mono">
+                          Late (Q
+                          {result.staminaTelemetry.listeningHalfSplit
+                            .earlyTotal + 1}
+                          –Q
+                          {result.staminaTelemetry.listeningHalfSplit
+                            .earlyTotal +
+                            result.staminaTelemetry.listeningHalfSplit
+                              .lateTotal}
+                          ):{' '}
+                          {
+                            result.staminaTelemetry.listeningHalfSplit
+                              .lateCorrect
+                          }
+                          /
+                          {result.staminaTelemetry.listeningHalfSplit.lateTotal}{' '}
+                          (
+                          {
+                            result.staminaTelemetry.listeningHalfSplit
+                              .lateAccuracyPct
+                          }
+                          %)
+                        </span>
+                        <div className="oet-stamina-bar-track">
+                          <div
+                            className={`oet-stamina-bar-fill${
+                              result.staminaTelemetry.listeningHalfSplit
+                                .fatigueDetected
+                                ? ' is-fatigue'
+                                : ''
+                            }`}
+                            style={{
+                              width: `${result.staminaTelemetry.listeningHalfSplit.lateAccuracyPct}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {result.staminaTelemetry.readingHalfSplit ? (
+                    <div className="oet-stamina-metric-box">
+                      <div className="oet-checker-head">
+                        <span className="oet-control-label">
+                          Reading Half-Split (Items 1–21 vs 22–42)
+                        </span>
+                        <span
+                          className={`oet-cutoff-chip mono${
+                            result.staminaTelemetry.readingHalfSplit
+                              .fatigueDetected
+                              ? ' is-alert'
+                              : ''
+                          }`}
+                        >
+                          {result.staminaTelemetry.readingHalfSplit
+                            .dropOffPctPoints > 0
+                            ? `-${result.staminaTelemetry.readingHalfSplit.dropOffPctPoints}pp`
+                            : `+${Math.abs(result.staminaTelemetry.readingHalfSplit.dropOffPctPoints)}pp`}
+                        </span>
+                      </div>
+                      <div className="oet-stamina-split-row">
+                        <span className="mono">
+                          Early (1–
+                          {result.staminaTelemetry.readingHalfSplit.earlyTotal}
+                          ):{' '}
+                          {
+                            result.staminaTelemetry.readingHalfSplit
+                              .earlyCorrect
+                          }
+                          /{result.staminaTelemetry.readingHalfSplit.earlyTotal}{' '}
+                          (
+                          {
+                            result.staminaTelemetry.readingHalfSplit
+                              .earlyAccuracyPct
+                          }
+                          %)
+                        </span>
+                        <div className="oet-stamina-bar-track">
+                          <div
+                            className="oet-stamina-bar-fill"
+                            style={{
+                              width: `${result.staminaTelemetry.readingHalfSplit.earlyAccuracyPct}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="oet-stamina-split-row">
+                        <span className="mono">
+                          Late (
+                          {result.staminaTelemetry.readingHalfSplit.earlyTotal +
+                            1}
+                          –
+                          {result.staminaTelemetry.readingHalfSplit.earlyTotal +
+                            result.staminaTelemetry.readingHalfSplit.lateTotal}
+                          ):{' '}
+                          {result.staminaTelemetry.readingHalfSplit.lateCorrect}
+                          /{result.staminaTelemetry.readingHalfSplit.lateTotal}{' '}
+                          (
+                          {
+                            result.staminaTelemetry.readingHalfSplit
+                              .lateAccuracyPct
+                          }
+                          %)
+                        </span>
+                        <div className="oet-stamina-bar-track">
+                          <div
+                            className={`oet-stamina-bar-fill${
+                              result.staminaTelemetry.readingHalfSplit
+                                .fatigueDetected
+                                ? ' is-fatigue'
+                                : ''
+                            }`}
+                            style={{
+                              width: `${result.staminaTelemetry.readingHalfSplit.lateAccuracyPct}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {typeof result.staminaTelemetry.partASecondsPerItem ===
+                  'number' ? (
+                    <div className="oet-stamina-metric-box">
+                      <span className="oet-control-label">
+                        Part A Endurance Lookup Pace
+                      </span>
+                      <div className="oet-statement-score-row mono">
+                        <span className="oet-statement-score">
+                          {result.staminaTelemetry.partASecondsPerItem}s
+                        </span>
+                        <span className="oet-scope-pill">/ item</span>
+                      </div>
+                      <span
+                        className={`oet-cutoff-chip${
+                          result.staminaTelemetry.partAMeets45SecPace
+                            ? ''
+                            : ' is-alert'
+                        }`}
+                      >
+                        {result.staminaTelemetry.partAMeets45SecPace
+                          ? 'Meets <= 45s/item AHPRA Pace ✓'
+                          : 'Above 45s/item AHPRA Target'}
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+
+                <p className="oet-regulator-rule-text">
+                  {result.staminaTelemetry.coachingRecommendation}
+                </p>
+              </div>
+            ) : null}
 
             {result.queuedRecallTags.length > 0 ? (
               <div className="oet-queued-recall-strip">

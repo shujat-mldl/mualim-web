@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -10,24 +10,35 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ClipboardCheck,
   Clock,
   Headphones,
+  Loader2,
   RotateCcw,
   Search,
   ShieldCheck,
   Sparkles,
   Stethoscope,
+  Target,
   Volume2,
 } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
-import { updateOetPreferencesAction } from '@/lib/oet/actions';
+import {
+  submitOetDiagnosticTriageAction,
+  updateOetPreferencesAction,
+} from '@/lib/oet/actions';
 import {
   buildColloquialIdiomDrillBatch,
   OET_COLLOQUIAL_PATIENT_IDIOMS,
   OET_COMMONWEALTH_REGION_LABELS,
   OET_IDIOM_SYSTEM_LABELS,
 } from '@/lib/oet/colloquial-idioms';
+import {
+  buildPrescriptionFromSavedCriteria,
+  OET_DIAGNOSTIC_TRIAGE_QUESTIONS,
+  OET_DIAGNOSTIC_TRIAGE_TIME_LIMIT_SEC,
+} from '@/lib/oet/diagnostic-triage';
 import {
   computeOetLessonCompletionPct,
   evaluateOetRegulatorPass,
@@ -40,6 +51,7 @@ import type {
   OetActiveProfession,
   OetCommonwealthRegion,
   OetDeliveryMode,
+  OetDiagnosticTriageEvaluation,
   OetHubCatalogData,
   OetIdiomSystemCategory,
   OetLessonProgressRecord,
@@ -126,6 +138,116 @@ export function OetHubClient({
   const [targetRegulator, setTargetRegulator] = useState<OetRegulatorId>(
     initialPreferences.targetRegulator
   );
+
+  // 12-Minute 4-Skill Clinical Diagnostic Triage Intake state
+  const [triageCompletedAt, setTriageCompletedAt] = useState<string | null>(
+    initialPreferences.triageCompletedAt
+  );
+  const [savedWeakestCriteria, setSavedWeakestCriteria] = useState<string[]>(
+    initialPreferences.weakestCriteria
+  );
+  const [liveTriageEval, setLiveTriageEval] =
+    useState<OetDiagnosticTriageEvaluation | null>(null);
+  const [triageModalOpen, setTriageModalOpen] = useState(false);
+  const [triageStepIndex, setTriageStepIndex] = useState(0);
+  const [triageAnswers, setTriageAnswers] = useState<Record<string, string>>(
+    {}
+  );
+  const [triageSecondsLeft, setTriageSecondsLeft] = useState(
+    OET_DIAGNOSTIC_TRIAGE_TIME_LIMIT_SEC
+  );
+  const [triageTimerRunning, setTriageTimerRunning] = useState(false);
+  const [isSubmittingTriage, startTriageTransition] = useTransition();
+
+  useEffect(() => {
+    if (
+      !triageModalOpen ||
+      !triageTimerRunning ||
+      liveTriageEval !== null ||
+      triageSecondsLeft <= 0
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setTriageSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [triageModalOpen, triageTimerRunning, liveTriageEval, triageSecondsLeft]);
+
+  const prescribedRoadmap = useMemo(() => {
+    if (liveTriageEval) return liveTriageEval.prescribedLessons;
+    if (triageCompletedAt || savedWeakestCriteria.length > 0) {
+      return buildPrescriptionFromSavedCriteria(savedWeakestCriteria);
+    }
+    return [];
+  }, [liveTriageEval, triageCompletedAt, savedWeakestCriteria]);
+
+  const activeTriageQuestion =
+    OET_DIAGNOSTIC_TRIAGE_QUESTIONS[triageStepIndex] ??
+    OET_DIAGNOSTIC_TRIAGE_QUESTIONS[0]!;
+
+  const triageAnsweredCount = useMemo(
+    () =>
+      OET_DIAGNOSTIC_TRIAGE_QUESTIONS.filter((q) =>
+        Boolean((triageAnswers[q.id] ?? '').trim())
+      ).length,
+    [triageAnswers]
+  );
+
+  function formatTriageClock(sec: number): string {
+    const safe = Math.max(0, Math.floor(sec));
+    const mins = Math.floor(safe / 60);
+    const rem = safe % 60;
+    return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function openDiagnosticTriageModal(resetForRetake = false) {
+    stopSpeechPlayback();
+    if (resetForRetake || liveTriageEval !== null) {
+      setLiveTriageEval(null);
+      setTriageAnswers({});
+      setTriageStepIndex(0);
+      setTriageSecondsLeft(OET_DIAGNOSTIC_TRIAGE_TIME_LIMIT_SEC);
+    }
+    setTriageModalOpen(true);
+    setTriageTimerRunning(true);
+  }
+
+  function closeDiagnosticTriageModal() {
+    stopSpeechPlayback();
+    setTriageTimerRunning(false);
+    setTriageModalOpen(false);
+  }
+
+  function handleSubmitDiagnosticTriage() {
+    stopSpeechPlayback();
+    setTriageTimerRunning(false);
+    const elapsedSec = Math.max(
+      1,
+      OET_DIAGNOSTIC_TRIAGE_TIME_LIMIT_SEC - triageSecondsLeft
+    );
+
+    startTriageTransition(async () => {
+      const res = await submitOetDiagnosticTriageAction({
+        answers: triageAnswers,
+        elapsedSec,
+      });
+      if (!res.ok || !res.evaluation) {
+        showToast(
+          res.error ?? 'Could not save diagnostic triage results.',
+          'warn'
+        );
+        return;
+      }
+      setLiveTriageEval(res.evaluation);
+      setTriageCompletedAt(res.triageCompletedAt);
+      setSavedWeakestCriteria(res.evaluation.weakestCriteria);
+      showToast(
+        `Diagnostic Triage saved (${res.evaluation.correctCount}/${res.evaluation.totalCount}) — Personalized O1–O8 Study Plan ready!`,
+        'success'
+      );
+    });
+  }
 
   // Module accordion state: O1 open by default, others collapsed for focused scanning
   const [openModules, setOpenModules] = useState<Record<OetModuleId, boolean>>({
@@ -616,6 +738,120 @@ export function OetHubClient({
             {regulatorProfile.summaryRule}
           </p>
         </div>
+      </section>
+
+      {/* 12-Minute 4-Skill Clinical Diagnostic Triage & Personalized O1–O8 Study Prescription */}
+      <section
+        className="oet-diagnostic-triage-card"
+        data-tour="oet-diagnostic-triage"
+      >
+        {!triageCompletedAt && !liveTriageEval ? (
+          <div className="oet-checker-head">
+            <div className="oet-triage-intro-copy">
+              <div className="oet-module-eyebrow">
+                <span className="oet-gold-crest">
+                  <Target size={13} aria-hidden="true" />
+                  <span>12-MINUTE 4-SKILL CLINICAL DIAGNOSTIC TRIAGE</span>
+                </span>
+                <span className="oet-scope-pill mono">
+                  12 Cases · All 12 Error-Genome Families
+                </span>
+              </div>
+              <h2 className="oet-checker-title">
+                Pinpoint Your Fastest Path to Grade B+ Before Day 1 of Prep
+              </h2>
+              <p className="oet-module-subtitle">
+                Complete 12 high-discrimination clinical cases across Reading
+                Part A (45s/item + verbatim), Part C Stance, Listening Pivots
+                &amp; Commonwealth Idioms, Case-Note Triage, Calgary-Cambridge
+                Speaking, and 2026 Regulator Cutoffs to generate your
+                personalized O1–O8 High-ROI Study Prescription.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => openDiagnosticTriageModal(true)}
+            >
+              <ClipboardCheck size={16} aria-hidden="true" />
+              <span>Start 12-Min Clinical Diagnostic Triage</span>
+            </button>
+          </div>
+        ) : (
+          <div className="oet-triage-prescription-wrap">
+            <div className="oet-checker-head">
+              <div>
+                <div className="oet-module-eyebrow">
+                  <span className="oet-cutoff-chip">
+                    <CheckCircle2 size={13} aria-hidden="true" />
+                    <span>Diagnostic Baseline Complete ✓</span>
+                  </span>
+                  {liveTriageEval ? (
+                    <span className="oet-cutoff-chip is-gold mono">
+                      {liveTriageEval.correctCount}/{liveTriageEval.totalCount}{' '}
+                      ({liveTriageEval.accuracyPct}%) ·{' '}
+                      {liveTriageEval.estimatedBaselineBandLabel}
+                    </span>
+                  ) : null}
+                </div>
+                <h2 className="oet-checker-title">
+                  Your Personalized O1–O8 High-ROI Study Prescription
+                </h2>
+                <p className="oet-module-subtitle">
+                  Prioritized directly from your clinical triage gaps and
+                  aligned to {PROFESSION_LABELS[activeProfession]} ·{' '}
+                  {regulatorProfile.fullName}.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline-teal btn-sm"
+                onClick={() => openDiagnosticTriageModal(true)}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Retake 12-Min Triage</span>
+              </button>
+            </div>
+
+            {savedWeakestCriteria.length > 0 ? (
+              <div className="oet-cutoff-pills">
+                <span className="oet-reg-suggest-label">
+                  Priority Focus Criteria:
+                </span>
+                {savedWeakestCriteria.map((criterion) => (
+                  <span key={criterion} className="oet-criterion-chip">
+                    {criterion}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="oet-triage-prescription-grid">
+              {prescribedRoadmap.map((item) => (
+                <Link
+                  key={item.lessonId}
+                  href={`/oet/lessons/${item.lessonId}?profession=${encodeURIComponent(activeProfession)}`}
+                  className="oet-prescription-card"
+                >
+                  <div className="oet-module-eyebrow">
+                    <span className="oet-module-code-pill mono">
+                      #{item.priorityRank} · {item.moduleCode}
+                    </span>
+                    <span className="oet-scope-pill">{item.criterionCode}</span>
+                  </div>
+                  <div className="oet-lesson-card-title">
+                    {item.lessonTitle}
+                  </div>
+                  <p className="oet-lesson-card-summary">{item.reason}</p>
+                  <span className="oet-prescription-cta">
+                    <span>Open Prescribed Lesson</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Interactive Quick Score & Clubbing Checker */}
@@ -1803,6 +2039,279 @@ export function OetHubClient({
                         {card.explanation}
                       </div>
                     ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </Modal>
+
+      {/* 12-Minute 4-Skill Clinical Diagnostic Triage Modal */}
+      <Modal
+        open={triageModalOpen}
+        title="12-Minute 4-Skill Clinical Diagnostic Triage Intake"
+        onClose={closeDiagnosticTriageModal}
+        footer={
+          liveTriageEval ? (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={closeDiagnosticTriageModal}
+            >
+              View Personalized Study Plan on Hub
+            </button>
+          ) : (
+            <div className="oet-sim-clock-actions">
+              <button
+                type="button"
+                className="btn btn-outline-teal"
+                onClick={closeDiagnosticTriageModal}
+              >
+                Save &amp; Close
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={isSubmittingTriage || triageAnsweredCount === 0}
+                onClick={handleSubmitDiagnosticTriage}
+              >
+                {isSubmittingTriage ? (
+                  <Loader2 size={15} className="oet-spin" aria-hidden="true" />
+                ) : (
+                  <ClipboardCheck size={15} aria-hidden="true" />
+                )}
+                <span>
+                  {isSubmittingTriage
+                    ? 'Scoring Triage...'
+                    : `Submit Diagnostic (${triageAnsweredCount}/12)`}
+                </span>
+              </button>
+            </div>
+          )
+        }
+      >
+        <div className="oet-triage-modal-body">
+          {!liveTriageEval ? (
+            <>
+              <div className="oet-checker-head">
+                <div className="oet-module-eyebrow">
+                  <span className="oet-module-code-pill mono">
+                    CASE {triageStepIndex + 1} OF{' '}
+                    {OET_DIAGNOSTIC_TRIAGE_QUESTIONS.length}
+                  </span>
+                  <span className="oet-scope-pill">
+                    {activeTriageQuestion.domainLabel}
+                  </span>
+                  <span className="oet-criterion-chip">
+                    {activeTriageQuestion.criterionCode}
+                  </span>
+                </div>
+                <span
+                  className={`oet-cutoff-chip mono${triageSecondsLeft <= 90 ? ' is-alert' : ' is-gold'}`}
+                >
+                  <Clock size={14} aria-hidden="true" />
+                  <span>{formatTriageClock(triageSecondsLeft)}</span>
+                </span>
+              </div>
+
+              <div className="oet-progress-track" aria-hidden="true">
+                <div
+                  className="oet-progress-fill"
+                  style={{
+                    width: `${Math.round(((triageStepIndex + 1) / OET_DIAGNOSTIC_TRIAGE_QUESTIONS.length) * 100)}%`,
+                  }}
+                />
+              </div>
+
+              <div className="oet-triage-nav-dots" role="group" aria-label="Jump to diagnostic case">
+                {OET_DIAGNOSTIC_TRIAGE_QUESTIONS.map((q, idx) => {
+                  const answered = Boolean((triageAnswers[q.id] ?? '').trim());
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      className={`oet-triage-dot mono${idx === triageStepIndex ? ' is-current' : ''}${answered ? ' is-answered' : ''}`}
+                      onClick={() => {
+                        stopSpeechPlayback();
+                        setTriageStepIndex(idx);
+                      }}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="oet-dossier-pair-card">
+                <p className="oet-text-para">
+                  {activeTriageQuestion.clinicalVignette}
+                </p>
+
+                {activeTriageQuestion.audioCueText ? (
+                  <div className="oet-triage-audio-bar">
+                    <button
+                      type="button"
+                      className="btn btn-outline-teal btn-sm"
+                      onClick={() =>
+                        speakEnglishText(
+                          activeTriageQuestion.audioCueText!,
+                          0.95,
+                          activeTriageQuestion.speakerGender === 'female'
+                            ? 'diana'
+                            : 'daniel'
+                        )
+                      }
+                    >
+                      <Volume2 size={14} aria-hidden="true" />
+                      <span>Listen Clinical Audio Cue</span>
+                    </button>
+                    <span className="oet-scope-pill">
+                      Quiet-Lab Script: “{activeTriageQuestion.audioCueText}”
+                    </span>
+                  </div>
+                ) : null}
+
+                <p className="oet-vault-question-text">
+                  {activeTriageQuestion.questionStem}
+                </p>
+
+                <div className="oet-vault-options-grid">
+                  {activeTriageQuestion.options.map((opt) => {
+                    const selected =
+                      triageAnswers[activeTriageQuestion.id] === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        className={`oet-vault-option-btn${selected ? ' is-selected' : ''}`}
+                        onClick={() =>
+                          setTriageAnswers((prev) => ({
+                            ...prev,
+                            [activeTriageQuestion.id]: opt,
+                          }))
+                        }
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="oet-checker-head">
+                <button
+                  type="button"
+                  className="btn btn-outline-teal btn-sm"
+                  disabled={triageStepIndex === 0}
+                  onClick={() => {
+                    stopSpeechPlayback();
+                    setTriageStepIndex((i) => Math.max(0, i - 1));
+                  }}
+                >
+                  ← Previous Case
+                </button>
+                <span className="oet-scope-pill mono">
+                  {triageAnsweredCount} /{' '}
+                  {OET_DIAGNOSTIC_TRIAGE_QUESTIONS.length} Answered
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-outline-teal btn-sm"
+                  disabled={
+                    triageStepIndex >=
+                    OET_DIAGNOSTIC_TRIAGE_QUESTIONS.length - 1
+                  }
+                  onClick={() => {
+                    stopSpeechPlayback();
+                    setTriageStepIndex((i) =>
+                      Math.min(
+                        OET_DIAGNOSTIC_TRIAGE_QUESTIONS.length - 1,
+                        i + 1
+                      )
+                    );
+                  }}
+                >
+                  Next Case →
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="oet-dossier-quiz-stack">
+              <div className="oet-verdict-banner" role="status">
+                <div className="oet-verdict-headline">
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                  <span>
+                    Baseline Score: {liveTriageEval.correctCount}/
+                    {liveTriageEval.totalCount} ({liveTriageEval.accuracyPct}%)
+                    — {liveTriageEval.estimatedBaselineBandLabel}
+                  </span>
+                </div>
+                <p className="oet-regulator-rule-text">
+                  {liveTriageEval.triggeredErrorGenomeIds.length > 0
+                    ? `${liveTriageEval.triggeredErrorGenomeIds.length} missed clinical habit(s) queued automatically into your 1d → 14d Spaced Error-Genome Vault.`
+                    : 'Zero missed triage items — top stretch capstones prescribed below for AHPRA 360+ and Grade A polishing.'}
+                </p>
+              </div>
+
+              <div className="oet-triage-domain-grid">
+                {(
+                  Object.entries(liveTriageEval.domainScores) as Array<
+                    [
+                      keyof typeof liveTriageEval.domainScores,
+                      { correct: number; total: number; accuracyPct: number },
+                    ]
+                  >
+                ).map(([domainKey, score]) => (
+                  <div key={domainKey} className="oet-triage-domain-chip">
+                    <span className="oet-control-label">
+                      {domainKey.replace(/_/g, ' ')}
+                    </span>
+                    <strong className="mono">
+                      {score.correct}/{score.total} ({score.accuracyPct}%)
+                    </strong>
+                  </div>
+                ))}
+              </div>
+
+              <div className="oet-triage-prescription-grid">
+                {liveTriageEval.prescribedLessons.map((item) => (
+                  <Link
+                    key={item.lessonId}
+                    href={`/oet/lessons/${item.lessonId}?profession=${encodeURIComponent(activeProfession)}`}
+                    className="oet-prescription-card"
+                    onClick={closeDiagnosticTriageModal}
+                  >
+                    <div className="oet-module-eyebrow">
+                      <span className="oet-module-code-pill mono">
+                        #{item.priorityRank} · {item.moduleCode}
+                      </span>
+                      <span className="oet-scope-pill">
+                        {item.criterionCode}
+                      </span>
+                    </div>
+                    <div className="oet-lesson-card-title">
+                      {item.lessonTitle}
+                    </div>
+                    <p className="oet-lesson-card-summary">{item.reason}</p>
+                  </Link>
+                ))}
+              </div>
+
+              {OET_DIAGNOSTIC_TRIAGE_QUESTIONS.map((q) => {
+                const chosen = (triageAnswers[q.id] ?? '').trim();
+                const isCorrect = chosen === q.correctAnswer;
+                return (
+                  <div
+                    key={q.id}
+                    className={`oet-item-review-note${isCorrect ? ' is-pass' : ' is-miss'}`}
+                  >
+                    <strong>
+                      Case {q.orderIndex} ({q.criterionCode}):{' '}
+                      {isCorrect ? 'Correct ✓' : 'Missed — Repair Queued'}
+                    </strong>{' '}
+                    — {q.explanation}
+                    {!isCorrect ? ` (Trap: ${q.cPlusTrapNote})` : ''}
                   </div>
                 );
               })}

@@ -3534,3 +3534,267 @@
     margin-left: 0;
   }
 }
+
+/* ============================================================================
+ * Wave OET-D5 — 12-Minute 4-Skill Clinical Diagnostic Triage Intake,
+ * Personalized O1–O8 Study Prescription Strip, Form A/B Endurance Bank Switcher
+ * & Early-vs-Late Cognitive Fatigue Telemetry (Q1–Q21 vs Q22–Q42)
+ * Strictly route-scoped to /oet, >= 12px floor, Forest-Emerald & Warm-Gold.
+ * ========================================================================== */
+
+.oet-diagnostic-triage-card {
+  background: linear-gradient(135deg, #F0FDF9 0%, #FFFFFF 55%, #FFFBEB 100%);
+  border: 1.5px solid #0F766E;
+  border-left: 6px solid #F59E0B;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(7, 46, 39, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-triage-intro-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oet-triage-prescription-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-triage-prescription-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oet-prescription-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #A7F3D0;
+  color: #0F172A;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(7, 46, 39, 0.05);
+  transition: border-color 140ms ease, transform 140ms ease, background-color 140ms ease;
+}
+
+.oet-prescription-card:hover {
+  border-color: #065F46;
+  background: #F0FDF9;
+  transform: translateY(-1px);
+}
+
+.oet-prescription-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #065F46;
+  margin-top: 2px;
+}
+
+.oet-triage-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oet-triage-nav-dots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oet-triage-dot {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.oet-triage-dot.is-answered {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+}
+
+.oet-triage-dot.is-current {
+  background: #072E27;
+  border-color: #F5C469;
+  color: #FFFFFF;
+}
+
+.oet-triage-audio-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F0FDF9;
+  border: 1px solid #A7F3D0;
+}
+
+.oet-triage-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.oet-triage-domain-chip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #0F172A;
+}
+
+/* ── Form A / Form B Full-Stamina Endurance Paper Bank Switcher ── */
+.oet-exam-form-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(245, 196, 105, 0.45);
+}
+
+.oet-exam-form-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oet-exam-form-btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(245, 196, 105, 0.55);
+  background: rgba(7, 46, 39, 0.65);
+  color: #ECFDF5;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.oet-exam-form-btn:hover {
+  background: rgba(17, 94, 79, 0.90);
+  border-color: #F5C469;
+}
+
+.oet-exam-form-btn.is-active {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-color: #F59E0B;
+  color: #78350F;
+}
+
+.oet-exam-form-caption {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(236, 253, 245, 0.90);
+}
+
+/* ── Cognitive Fatigue & 185-Minute Receptive Stamina Telemetry Card ── */
+.oet-stamina-telemetry-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #F0FDF9 0%, #FFFFFF 60%, #FFFBEB 100%);
+  border: 1.5px solid #0F766E;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oet-stamina-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oet-stamina-metric-box {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.oet-stamina-split-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.oet-stamina-bar-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.oet-stamina-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0F766E 0%, #059669 100%);
+}
+
+.oet-stamina-bar-fill.is-fatigue {
+  background: linear-gradient(90deg, #D97706 0%, #DC2626 100%);
+}
+
+@media (max-width: 1079px) {
+  .oet-triage-prescription-grid,
+  .oet-stamina-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .oet-triage-prescription-grid,
+  .oet-stamina-metrics-grid,
+  .oet-triage-domain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oet-diagnostic-triage-card,
+  .oet-stamina-telemetry-card {
+    padding: 14px 14px;
+  }
+
+  .oet-exam-form-btn {
+    width: 100%;
+    text-align: left;
+  }
+}

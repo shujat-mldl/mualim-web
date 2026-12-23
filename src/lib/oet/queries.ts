@@ -626,12 +626,18 @@ export const getOetSimulationBundleBySlotId = cache(
     ]);
 
     const activeProfession: OetActiveProfession =
-      slot.mode === 'full_mock_medicine'
-        ? 'medicine'
-        : slot.mode === 'full_mock_nursing'
-          ? 'nursing'
-          : professionOverride ??
-            resolveActiveOetProfession(undefined, prefs.selectedProfession);
+      professionOverride !== undefined
+        ? professionOverride
+        : slot.mode === 'full_mock_medicine'
+          ? 'medicine'
+          : slot.mode === 'full_mock_nursing'
+            ? prefs.selectedProfession === 'nursing' ||
+              prefs.selectedProfession === 'pharmacy' ||
+              prefs.selectedProfession === 'dentistry' ||
+              prefs.selectedProfession === 'physiotherapy'
+              ? prefs.selectedProfession
+              : 'nursing'
+            : resolveActiveOetProfession(undefined, prefs.selectedProfession);
 
     return {
       slot,

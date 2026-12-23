@@ -1084,7 +1084,91 @@ export interface OetMockAttemptSummary {
   completedAt: string | null;
 }
 
+export type OetMockExamFormId = 'form_a' | 'form_b';
+
+export interface OetArenaReceptiveFormBank {
+  formId: OetMockExamFormId;
+  formLabel: string;
+  listeningPaper: OetListeningStudioStage;
+  readingPartAPaper: OetReadingPartAStudioStage;
+  readingPartsBCPaper: OetReadingPartsBCStudioStage;
+}
+
+export interface OetPaperHalfStaminaMetrics {
+  earlyCorrect: number;
+  earlyTotal: number;
+  earlyAccuracyPct: number;
+  lateCorrect: number;
+  lateTotal: number;
+  lateAccuracyPct: number;
+  dropOffPctPoints: number;
+  fatigueDetected: boolean;
+}
+
+export interface OetReceptiveStaminaTelemetry {
+  examForm: OetMockExamFormId;
+  listeningHalfSplit: OetPaperHalfStaminaMetrics | null;
+  readingHalfSplit: OetPaperHalfStaminaMetrics | null;
+  partASecondsPerItem: number | null;
+  partAMeets45SecPace: boolean | null;
+  staminaVerdictHeadline: string;
+  coachingRecommendation: string;
+}
+
+export type OetDiagnosticSkillDomain =
+  | 'reading_part_a'
+  | 'reading_parts_bc'
+  | 'listening'
+  | 'writing'
+  | 'speaking'
+  | 'regulator_strategy';
+
+export interface OetDiagnosticTriageQuestion {
+  id: string;
+  orderIndex: number;
+  domain: OetDiagnosticSkillDomain;
+  domainLabel: string;
+  criterionCode: string;
+  errorGenomeId: OetErrorGenomeId;
+  clinicalVignette: string;
+  audioCueText?: string;
+  speakerGender?: 'female' | 'male';
+  questionStem: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  cPlusTrapNote: string;
+  explanation: string;
+  recommendedLessonId: string;
+  recommendedModuleCode: OetModuleCode;
+}
+
+export interface OetDiagnosticPrescriptionItem {
+  lessonId: string;
+  lessonTitle: string;
+  moduleCode: OetModuleCode;
+  reason: string;
+  criterionCode: string;
+  errorGenomeId: OetErrorGenomeId;
+  priorityRank: number;
+}
+
+export interface OetDiagnosticTriageEvaluation {
+  correctCount: number;
+  totalCount: number;
+  accuracyPct: number;
+  estimatedBaselineBandLabel: string;
+  domainScores: Record<
+    OetDiagnosticSkillDomain,
+    { correct: number; total: number; accuracyPct: number }
+  >;
+  weakestCriteria: string[];
+  triggeredErrorGenomeIds: OetErrorGenomeId[];
+  prescribedLessons: OetDiagnosticPrescriptionItem[];
+}
+
 export interface OetArenaSimulationPaperSet {
+  defaultExamForm?: OetMockExamFormId;
+  examForms?: Record<OetMockExamFormId, OetArenaReceptiveFormBank>;
   listeningPaper?: OetListeningStudioStage;
   readingPartAPaper?: OetReadingPartAStudioStage;
   readingPartsBCPaper?: OetReadingPartsBCStudioStage;

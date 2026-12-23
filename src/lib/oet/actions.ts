@@ -8,6 +8,10 @@ import {
   OET_MODULE_CATALOG,
 } from '@/lib/oet/blueprint';
 import {
+  computeOetReceptiveStaminaTelemetry,
+  evaluateOetDiagnosticTriage,
+} from '@/lib/oet/diagnostic-triage';
+import {
   evaluateOetListeningStudio,
   type OetListeningEvaluationResult,
 } from '@/lib/oet/listening-evaluator';
@@ -50,9 +54,12 @@ import type { Json } from '@/types/database';
 import type {
   OetActiveProfession,
   OetCaseNoteTriageEvaluation,
+  OetDiagnosticTriageEvaluation,
   OetErrorGenomeId,
   OetMockAttemptSummary,
+  OetMockExamFormId,
   OetRecallIntervalDays,
+  OetReceptiveStaminaTelemetry,
   OetRedlineDefectTag,
   OetRedlineSurgeryEvaluation,
   OetRegulatorId,
@@ -1971,6 +1978,8 @@ const submitOetArenaMockSchema = z.object({
     'physiotherapy',
   ]),
   targetRegulator: OET_REGULATOR_ENUM,
+  examForm: z.enum(['form_a', 'form_b']).optional(),
+  partAElapsedSec: z.number().int().min(0).max(3600).optional(),
   listeningAnswers: z
     .record(z.string().min(1), z.string().max(400))
     .optional(),
@@ -1993,6 +2002,8 @@ export interface SubmitOetArenaMockResult {
   ok: boolean;
   error?: string;
   attempt: OetMockAttemptSummary | null;
+  examForm?: OetMockExamFormId;
+  staminaTelemetry?: OetReceptiveStaminaTelemetry | null;
   paperScores: Partial<OetSittingScores>;
   regulatorVerdict: OetRegulatorVerdict | null;
   listeningResult: OetListeningEvaluationResult | null;
@@ -2066,6 +2077,7 @@ export async function submitOetArenaMockAction(
     ok: false,
     error,
     attempt: null,
+    staminaTelemetry: null,
     paperScores: {},
     regulatorVerdict: null,
     listeningResult: null,
@@ -2089,6 +2101,8 @@ export async function submitOetArenaMockAction(
     slotId,
     professionTrack,
     targetRegulator,
+    examForm,
+    partAElapsedSec,
     listeningAnswers,
     readingPartAAnswers,
     readingPartsBCAnswers,
@@ -2122,14 +2136,22 @@ export async function submitOetArenaMockAction(
     }
   }
 
+  const resolvedFormId: OetMockExamFormId =
+    examForm ?? paperSet.defaultExamForm ?? 'form_a';
+  const activeFormBank = paperSet.examForms?.[resolvedFormId];
+  const activeListeningPaper =
+    activeFormBank?.listeningPaper ?? paperSet.listeningPaper;
+  const activeReadingPartAPaper =
+    activeFormBank?.readingPartAPaper ?? paperSet.readingPartAPaper;
+  const activeReadingPartsBCPaper =
+    activeFormBank?.readingPartsBCPaper ?? paperSet.readingPartsBCPaper;
+
   const activeProfession: OetActiveProfession =
-    slot.mode === 'full_mock_medicine'
-      ? 'medicine'
+    professionTrack !== 'shared'
+      ? professionTrack
       : slot.mode === 'full_mock_nursing'
         ? 'nursing'
-        : professionTrack === 'shared'
-          ? 'medicine'
-          : professionTrack;
+        : 'medicine';
 
   const profile = OET_REGULATOR_PROFILES[targetRegulator];
   const paperScores: Partial<OetSittingScores> = {};
@@ -2143,9 +2165,9 @@ export async function submitOetArenaMockAction(
   let speakingCard1Result: OetSpeakingEvaluationResult | null = null;
   let speakingCard2Result: OetSpeakingEvaluationResult | null = null;
 
-  if (paperSet.listeningPaper) {
+  if (activeListeningPaper) {
     listeningResult = evaluateOetListeningStudio(
-      paperSet.listeningPaper,
+      activeListeningPaper,
       listeningAnswers ?? {}
     );
     paperScores.listening = listeningResult.estimatedScaledScore;
@@ -2154,9 +2176,9 @@ export async function submitOetArenaMockAction(
     }
   }
 
-  if (paperSet.readingPartAPaper) {
+  if (activeReadingPartAPaper) {
     readingPartAResult = evaluateOetReadingPartA(
-      paperSet.readingPartAPaper,
+      activeReadingPartAPaper,
       readingPartAAnswers ?? {}
     );
     for (const tag of readingPartAResult.triggeredErrorGenomeIds) {
@@ -2164,9 +2186,9 @@ export async function submitOetArenaMockAction(
     }
   }
 
-  if (paperSet.readingPartsBCPaper) {
+  if (activeReadingPartsBCPaper) {
     readingPartsBCResult = evaluateOetReadingPartsBC(
-      paperSet.readingPartsBCPaper,
+      activeReadingPartsBCPaper,
       readingPartsBCAnswers ?? {}
     );
     for (const tag of readingPartsBCResult.triggeredErrorGenomeIds) {
@@ -2184,6 +2206,20 @@ export async function submitOetArenaMockAction(
   } else if (readingPartsBCResult) {
     paperScores.reading = readingPartsBCResult.estimatedScaledScore;
   }
+
+  const staminaTelemetry: OetReceptiveStaminaTelemetry | null =
+    listeningResult || readingPartAResult || readingPartsBCResult
+      ? computeOetReceptiveStaminaTelemetry({
+          examForm: resolvedFormId,
+          listeningPaper: activeListeningPaper,
+          listeningResult,
+          readingPartAPaper: activeReadingPartAPaper,
+          readingPartAResult,
+          readingPartsBCPaper: activeReadingPartsBCPaper,
+          readingPartsBCResult,
+          partAElapsedSec,
+        })
+      : null;
 
   if (paperSet.writingCasePacketByProfession) {
     const packet =
@@ -2288,6 +2324,8 @@ export async function submitOetArenaMockAction(
     return {
       ok: true,
       attempt: fallbackAttempt,
+      examForm: resolvedFormId,
+      staminaTelemetry,
       paperScores,
       regulatorVerdict,
       listeningResult,
@@ -2357,6 +2395,8 @@ export async function submitOetArenaMockAction(
   return {
     ok: true,
     attempt: savedAttempt,
+    examForm: resolvedFormId,
+    staminaTelemetry,
     paperScores,
     regulatorVerdict,
     listeningResult,
@@ -2367,5 +2407,179 @@ export async function submitOetArenaMockAction(
     speakingCard1Result,
     speakingCard2Result,
     queuedRecallTags,
+  };
+}
+
+/* ============================================================================
+ * Wave OET-D5 — 12-Minute 4-Skill Clinical Diagnostic Triage Intake Action
+ * ========================================================================== */
+
+const submitOetDiagnosticTriageSchema = z.object({
+  answers: z.record(z.string().min(1).max(60), z.string().max(400)),
+  elapsedSec: z.number().int().min(0).max(3600).optional(),
+});
+
+export interface SubmitOetDiagnosticTriageResult {
+  ok: boolean;
+  error?: string;
+  triageCompletedAt: string | null;
+  evaluation: OetDiagnosticTriageEvaluation | null;
+  queuedRecallTags: OetErrorGenomeId[];
+}
+
+export async function submitOetDiagnosticTriageAction(
+  input: z.input<typeof submitOetDiagnosticTriageSchema>
+): Promise<SubmitOetDiagnosticTriageResult> {
+  const parsed = submitOetDiagnosticTriageSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Invalid clinical diagnostic triage submission.',
+      triageCompletedAt: null,
+      evaluation: null,
+      queuedRecallTags: [],
+    };
+  }
+
+  const { answers } = parsed.data;
+  const auth = await getAuthenticatedOetClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error:
+        'Please sign in to save your 12-Minute Clinical Diagnostic Triage results.',
+      triageCompletedAt: null,
+      evaluation: null,
+      queuedRecallTags: [],
+    };
+  }
+
+  const nowIso = new Date().toISOString();
+  const nextDueIso = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewOetStore();
+    const evaluation = evaluateOetDiagnosticTriage(
+      answers,
+      store.preferences.targetRegulator
+    );
+    store.preferences = {
+      ...store.preferences,
+      triageCompletedAt: nowIso,
+      weakestCriteria: evaluation.weakestCriteria,
+    };
+
+    for (const tag of evaluation.triggeredErrorGenomeIds) {
+      const itemKey = `triage-${tag}`;
+      store.recallItemsByKey[`o1-triage::${itemKey}`] = {
+        lessonId: 'o1-triage',
+        itemKey,
+        errorGenomeTag: tag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: nextDueIso,
+        lastReviewedAt: nowIso,
+        mastered: false,
+      };
+    }
+
+    revalidatePath('/oet');
+    return {
+      ok: true,
+      triageCompletedAt: nowIso,
+      evaluation,
+      queuedRecallTags: evaluation.triggeredErrorGenomeIds,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const rate = checkRateLimit(`oet-triage:${user.id}`, 15, 60_000);
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      error:
+        'Please wait a moment before submitting the Clinical Diagnostic Triage again.',
+      triageCompletedAt: null,
+      evaluation: null,
+      queuedRecallTags: [],
+    };
+  }
+
+  const { data: prefRow } = await supabase
+    .from('oet_preferences')
+    .select('target_regulator')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  const currentRegulator: OetRegulatorId =
+    prefRow?.target_regulator &&
+    prefRow.target_regulator in OET_REGULATOR_PROFILES
+      ? (prefRow.target_regulator as OetRegulatorId)
+      : 'uk_gmc';
+
+  const evaluation = evaluateOetDiagnosticTriage(answers, currentRegulator);
+
+  const { error: upsertErr } = await supabase.from('oet_preferences').upsert(
+    {
+      user_id: user.id,
+      triage_completed_at: nowIso,
+      weakest_criteria: evaluation.weakestCriteria as Json,
+      updated_at: nowIso,
+    },
+    { onConflict: 'user_id' }
+  );
+
+  if (upsertErr) {
+    if (isMissingOetTableError(upsertErr) || upsertErr.code === '23514') {
+      const store = getDevPreviewOetStore();
+      store.preferences = {
+        ...store.preferences,
+        triageCompletedAt: nowIso,
+        weakestCriteria: evaluation.weakestCriteria,
+      };
+    }
+  }
+
+  if (evaluation.triggeredErrorGenomeIds.length > 0) {
+    const recallRows = evaluation.triggeredErrorGenomeIds.map((tag) => ({
+      user_id: user.id,
+      lesson_id: 'o1-triage',
+      item_key: `triage-${tag}`,
+      error_genome_tag: tag,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nextDueIso,
+      last_reviewed_at: nowIso,
+      mastered: false,
+    }));
+    const { error: recallErr } = await supabase
+      .from('oet_recall_items')
+      .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+    if (recallErr && isMissingOetTableError(recallErr)) {
+      const store = getDevPreviewOetStore();
+      for (const tag of evaluation.triggeredErrorGenomeIds) {
+        const itemKey = `triage-${tag}`;
+        store.recallItemsByKey[`o1-triage::${itemKey}`] = {
+          lessonId: 'o1-triage',
+          itemKey,
+          errorGenomeTag: tag,
+          intervalIndex: 0,
+          intervalDays: 1,
+          nextDueAt: nextDueIso,
+          lastReviewedAt: nowIso,
+          mastered: false,
+        };
+      }
+    }
+  }
+
+  revalidatePath('/oet');
+  return {
+    ok: true,
+    triageCompletedAt: nowIso,
+    evaluation,
+    queuedRecallTags: evaluation.triggeredErrorGenomeIds,
   };
 }

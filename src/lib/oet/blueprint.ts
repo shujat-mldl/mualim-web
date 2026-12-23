@@ -19,15 +19,90 @@ import {
   OET_AUTHORED_SPECIALTY_DOSSIERS,
   OET_DIAGNOSTIC_BASELINE_DRILLS,
 } from './corpus-dossiers-arena.ts';
+import {
+  OET_FULL_MOCK_FORM_A,
+  OET_FULL_MOCK_FORM_B,
+} from './corpus-mock-endurance.ts';
 import { buildReceptiveAuthoredLessons } from './corpus-receptive.ts';
 import { buildSpeakingAuthoredLessons } from './corpus-speaking.ts';
 import { buildWritingAuthoredLessons } from './corpus-writing.ts';
+
+const SHARED_ENDURANCE_EXAM_FORMS = {
+  form_a: OET_FULL_MOCK_FORM_A,
+  form_b: OET_FULL_MOCK_FORM_B,
+} as const;
 
 export const OET_ARENA_PAPER_SETS_BY_SLOT_ID: Record<
   string,
   OetArenaSimulationPaperSet
 > = {
   ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID,
+  ...(BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m2']
+    ? {
+        'o8-m2': {
+          ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m2'],
+          defaultExamForm: 'form_a',
+          examForms: {
+            form_a: SHARED_ENDURANCE_EXAM_FORMS.form_a,
+            form_b: SHARED_ENDURANCE_EXAM_FORMS.form_b,
+          },
+          listeningPaper: OET_FULL_MOCK_FORM_A.listeningPaper,
+          readingPartAPaper: OET_FULL_MOCK_FORM_A.readingPartAPaper,
+          readingPartsBCPaper: OET_FULL_MOCK_FORM_A.readingPartsBCPaper,
+          writingCasePacketByProfession: BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID[
+            'o8-m2'
+          ].writingCasePacketByProfession
+            ? {
+                ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m2']
+                  .writingCasePacketByProfession,
+                ...OET_ALLIED_O8_M5_WRITING,
+              }
+            : undefined,
+          speakingCardsByProfession: BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID[
+            'o8-m2'
+          ].speakingCardsByProfession
+            ? {
+                ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m2']
+                  .speakingCardsByProfession,
+                ...OET_ALLIED_O8_M6_SPEAKING,
+              }
+            : undefined,
+        },
+      }
+    : {}),
+  ...(BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m3']
+    ? {
+        'o8-m3': {
+          ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m3'],
+          defaultExamForm: 'form_b',
+          examForms: {
+            form_a: SHARED_ENDURANCE_EXAM_FORMS.form_a,
+            form_b: SHARED_ENDURANCE_EXAM_FORMS.form_b,
+          },
+          listeningPaper: OET_FULL_MOCK_FORM_B.listeningPaper,
+          readingPartAPaper: OET_FULL_MOCK_FORM_B.readingPartAPaper,
+          readingPartsBCPaper: OET_FULL_MOCK_FORM_B.readingPartsBCPaper,
+          writingCasePacketByProfession: BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID[
+            'o8-m3'
+          ].writingCasePacketByProfession
+            ? {
+                ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m3']
+                  .writingCasePacketByProfession,
+                ...OET_ALLIED_O8_M5_WRITING,
+              }
+            : undefined,
+          speakingCardsByProfession: BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID[
+            'o8-m3'
+          ].speakingCardsByProfession
+            ? {
+                ...BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m3']
+                  .speakingCardsByProfession,
+                ...OET_ALLIED_O8_M6_SPEAKING,
+              }
+            : undefined,
+        },
+      }
+    : {}),
   ...(BASE_OET_ARENA_PAPER_SETS_BY_SLOT_ID['o8-m5']
     ? {
         'o8-m5': {
@@ -1330,9 +1405,10 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     title: 'Full 185-Minute OET Medicine Simulation (All 4 Sub-Tests)',
     mode: 'full_mock_medicine',
     durationMin: 185,
-    professionScope: 'Medicine (Doctors)',
+    professionScope:
+      'Medicine & All 5 Active Tracks · Form A Default (84 Receptive Items)',
     summary:
-      'Complete timed Listening (40m), Reading Part A+B+C (60m), Medicine Case-Note Writing (45m), and Dual OSCE Speaking (20m).',
+      'Full exam-length 42-item Listening + 42-item Reading (Form A default, Form B retake switchable), 5-profession Case-Note Writing, Dual OSCE Speaking & Cognitive Fatigue Telemetry.',
     contentStatus: 'authored',
   },
   {
@@ -1342,9 +1418,10 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     title: 'Full 185-Minute OET Nursing Simulation (All 4 Sub-Tests)',
     mode: 'full_mock_nursing',
     durationMin: 185,
-    professionScope: 'Nursing & Midwifery',
+    professionScope:
+      'Nursing & Allied Health (All 5 Tracks) · Form B Default (84 Receptive Items)',
     summary:
-      'Complete timed Listening, Reading, Nursing Discharge/Community Writing, and Dual Patient-Care Role-Play.',
+      'Full exam-length 42-item Listening + 42-item Reading (Form B default, Form A switchable), Nursing & Allied 5-profession Writing, Dual OSCE Speaking & Stamina Drop-Off Telemetry.',
     contentStatus: 'authored',
   },
   {
@@ -1356,7 +1433,7 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     durationMin: 15,
     professionScope: 'All 12 Professions',
     summary:
-      'Back-to-back 18-question 4-text clinical lookup sprint calibrated to AHPRA 360+ pacing.',
+      '20-question 4-text clinical lookup sprint calibrated to official 15-minute AHPRA 360+ pacing (<= 45s/item).',
     contentStatus: 'authored',
   },
   {
@@ -1366,9 +1443,9 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     title: 'Case-Note Triage Gauntlet (5m Read + 40m Letter)',
     mode: 'case_note_triage_gauntlet',
     durationMin: 45,
-    professionScope: 'Medicine & Nursing Switched',
+    professionScope: 'All 5 Active Professions Switched',
     summary:
-      'Timed subtraction-first case-note selection and 180–200 word letter drafting evaluated on all 6 Writing criteria.',
+      'Timed subtraction-first case-note selection and 180–200 word letter drafting evaluated on all 6 Writing criteria across Medicine, Nursing, Pharmacy, Dentistry & Physiotherapy.',
     contentStatus: 'authored',
   },
   {
@@ -1378,9 +1455,9 @@ const O8_MOCK_SLOTS: OetRecallMockSlot[] = [
     title: 'Dual-Card OSCE Speaking Arena (1-on-1 AI & 2-Up Co-Op)',
     mode: 'dual_card_osce',
     durationMin: 20,
-    professionScope: 'Medicine & Nursing Switched',
+    professionScope: 'All 5 Active Professions Switched',
     summary:
-      'Two 3-minute prep + 5-minute consultation role-plays scored on Linguistic (0–6) and Calgary-Cambridge Clinical (A–E) rubrics.',
+      'Two 3-minute prep + 5-minute consultation role-plays scored on Linguistic (0–6) and Calgary-Cambridge Clinical (A–E) rubrics across all 5 active healthcare tracks.',
     contentStatus: 'authored',
   },
 ];
