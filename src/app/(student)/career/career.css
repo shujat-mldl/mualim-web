@@ -1142,6 +1142,161 @@
   gap: 12px;
 }
 
+/* ── Wave CAR-3 Live 3-Layer Panel Probing, 2-Up Co-Op & SVG Trajectory ── */
+.career-coop-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #082922 0%, #0F4F41 100%);
+  border: 1.5px solid rgba(245, 196, 105, 0.50);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.career-secret-brief-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 196, 105, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.career-peer-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.career-peer-checks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.career-peer-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #ECFDF5;
+  cursor: pointer;
+}
+
+.career-slot-hud {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F4F7F6;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.career-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.career-slot-pill-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.career-slot-pill-card.is-satisfied {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #064E3B;
+}
+
+.career-slot-pill-card.is-probing {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #78350F;
+}
+
+.career-slot-pill-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.career-slot-status-text {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.career-dialogue-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.career-chat-bubble {
+  padding: 13px 15px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.career-chat-bubble.is-interviewer {
+  background: #FFFFFF;
+  border: 1.5px solid #0F766E;
+  border-left: 5px solid #082922;
+}
+
+.career-chat-bubble.is-candidate {
+  background: #F0FDF9;
+  border: 1.5px solid #6EE7B7;
+  margin-left: 24px;
+}
+
+.career-chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #065F46;
+}
+
+.career-chat-cue {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #92400E;
+}
+
+.career-svg-chart-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+}
+
+.career-trajectory-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .career-spin {
   animation: career-spin-kf 1s linear infinite;
 }
@@ -1165,7 +1320,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .career-sliders-grid {
+  .career-sliders-grid,
+  .career-slots-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1181,8 +1337,14 @@
   .career-story-form-grid,
   .career-domain-grid,
   .career-bars-grid,
+  .career-slots-grid,
+  .career-peer-checks-grid,
   .career-stepper {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-chat-bubble.is-candidate {
+    margin-left: 0;
   }
 
   .career-stage-panel,

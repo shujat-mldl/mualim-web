@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { CareerAsyncColdCameraStudio } from '@/components/features/career/CareerAsyncColdCameraStudio';
 import { CareerBehavioralRedlineStudio } from '@/components/features/career/CareerBehavioralRedlineStudio';
+import { CareerLivePanelProbingStudio } from '@/components/features/career/CareerLivePanelProbingStudio';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
@@ -824,6 +825,19 @@ export function CareerLessonWorkspaceClient({
       {activeStage === 3 &&
         committeeStudio.kind === 'async_cold_camera_studio' && (
           <CareerAsyncColdCameraStudio
+            lessonId={slot.id}
+            studio={committeeStudio}
+            initialTrack={initialTrack}
+            targetEmployerBar={targetEmployerBar}
+            onBackToTriage={() => setActiveStage(2)}
+            onEvaluationSaved={(stages) => setCompletedStages(stages)}
+            onProceedToRecall={() => setActiveStage(4)}
+          />
+        )}
+
+      {activeStage === 3 &&
+        committeeStudio.kind === 'live_panel_probing_studio' && (
+          <CareerLivePanelProbingStudio
             lessonId={slot.id}
             studio={committeeStudio}
             initialTrack={initialTrack}

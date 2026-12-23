@@ -404,10 +404,136 @@ export interface CareerAsyncColdCameraStudioStage {
   blindCalibrationAnchors?: CareerBlindCommitteeAnchorScript[];
 }
 
+/* ============================================================================
+ * Wave CAR-3 Stage 4 Studio: 3-Layer Slot-Gated Skeptical Panel Probing,
+ * NHS STARR / ABCDE+SBAR Dual-Branch Router & 2-Up Peer Panel Co-Op
+ * ========================================================================== */
+
+export type CareerPanelProbingArchetype =
+  | 'amazon_bar_raiser'
+  | 'mckinsey_pei_single_story'
+  | 'google_hypothetical_alignment'
+  | 'nhs_starr_competency'
+  | 'nhs_acute_abcde_sbar'
+  | 'socratic_fellowship_steelman';
+
+export type CareerEvidenceSlotId =
+  | 'personal_i_ownership'
+  | 'rejected_alternative_tradeoff'
+  | 'quantified_baseline_delta'
+  | 'stakeholder_friction_or_reflection';
+
+export interface CareerEvidenceSlotSpec {
+  slotId: CareerEvidenceSlotId;
+  slotLabel: string;
+  triggerKeywords: string[];
+  skepticalProbeQuestion: string;
+  deeperFollowUpProbe: string;
+}
+
+export interface CareerPanelExchangeBenchmark {
+  turnNumber: number;
+  probeFocusLabel: string;
+  interviewerLine: string;
+  targetSlotId: CareerEvidenceSlotId;
+  modelStrongHireReply: string;
+}
+
+export interface CareerPanelTrackCard {
+  track: CareerTrackId;
+  panelArchetype: CareerPanelProbingArchetype;
+  interviewerName: string;
+  interviewerRoleTitle: string;
+  interviewerGender: 'female' | 'male';
+  openingQuestion: string;
+  candidateContextHint: string;
+  peerCoopInterviewerSecretBrief: string;
+  evidenceSlots: [
+    CareerEvidenceSlotSpec,
+    CareerEvidenceSlotSpec,
+    CareerEvidenceSlotSpec,
+    CareerEvidenceSlotSpec,
+  ];
+  nhsExpectedBranch?: 'starr_past_competency' | 'abcde_sbar_acute_escalation';
+  exchanges: [
+    CareerPanelExchangeBenchmark,
+    CareerPanelExchangeBenchmark,
+    CareerPanelExchangeBenchmark,
+  ];
+}
+
+export interface CareerProbingTurnDelta {
+  turnIndex: number;
+  candidateExcerpt: string;
+  credibilityBefore: number;
+  credibilityAfter: number;
+  skepticismBefore: number;
+  skepticismAfter: number;
+  newlySatisfiedSlotIds: CareerEvidenceSlotId[];
+  probedSlotId: CareerEvidenceSlotId | null;
+  positiveSignals: string[];
+  skepticismTriggers: string[];
+}
+
+export interface CareerProbingSessionState {
+  credibility: number;
+  skepticism: number;
+  satisfiedSlotIds: CareerEvidenceSlotId[];
+  activeTargetSlotId: CareerEvidenceSlotId | null;
+  consecutiveEvasiveTurns: number;
+  earlySaturated: boolean;
+  terminatedBySkepticism: boolean;
+  nhsBranchViolationDetected: boolean;
+  trajectory: CareerProbingTurnDelta[];
+}
+
+export interface CareerLivePanelProbingStudioStage {
+  kind: 'live_panel_probing_studio';
+  title: string;
+  instructions: string;
+  prepTimeSeconds: number;
+  loopTimeSeconds: number;
+  passBarsScore: number;
+  tracks: Record<CareerTrackId, CareerPanelTrackCard>;
+}
+
 export type CareerStudioStage =
   | CareerCommitteeStudioStage
   | CareerBehavioralStarStudioStage
-  | CareerAsyncColdCameraStudioStage;
+  | CareerAsyncColdCameraStudioStage
+  | CareerLivePanelProbingStudioStage;
+
+export interface CareerPanelTurnSubmission {
+  turnIndex: number;
+  transcript: string;
+  durationSec: number;
+  inputMode?: 'voice' | 'typed';
+}
+
+export interface CareerPanelEvaluationResult {
+  track: CareerTrackId;
+  employerBar: CareerEmployerBarId;
+  panelArchetype: CareerPanelProbingArchetype;
+  dimensionScores: CareerBarsDimensionScores;
+  dimensionNotes: Record<CareerBarsDimensionId, string>;
+  overallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  hireVerdict: CareerHireVerdict;
+  passed: boolean;
+  satisfiedSlotIds: CareerEvidenceSlotId[];
+  missedSlotIds: CareerEvidenceSlotId[];
+  earlySaturated: boolean;
+  terminatedBySkepticism: boolean;
+  nhsBranchViolationDetected: boolean;
+  finalCredibility: number;
+  replayedState: CareerProbingSessionState;
+  aggregateSignals: CareerTranscriptSignalAnalysis;
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
 
 export interface CareerColdCameraTelemetry {
   answeredLeadWithin15Sec: boolean;

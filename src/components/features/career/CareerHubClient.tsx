@@ -454,7 +454,7 @@ export function CareerHubClient({
             </span>
             <span className="career-hero-kpi-sub">
               {catalog.authoredSkillLessons} / {catalog.totalSkillLessons} live
-              lessons across C1–C3
+              lessons across C1–C4
             </span>
           </div>
           <div className="career-hero-kpi-tile">

@@ -10,6 +10,7 @@ import { CAREER_AUTHORED_LESSONS_BY_ID } from '@/lib/career/blueprint';
 import { gradeCareerBehavioralSubmission } from '@/lib/career/career-groq-grader';
 import { CAREER_BLIND_CALIBRATION_ANCHORS } from '@/lib/career/corpus-behavioral-async';
 import { evaluateCareerDiagnosticIntake } from '@/lib/career/diagnostic-intake';
+import { gradeCareerPanelProbingSubmission } from '@/lib/career/panel-groq-grader';
 import {
   buildEmptyCareerLessonProgress,
   getDevPreviewCareerStore,
@@ -33,6 +34,7 @@ import type {
   CareerEmployerBarId,
   CareerErrorGenomeId,
   CareerExperienceTier,
+  CareerPanelEvaluationResult,
   CareerRedlineSurgeryEvaluation,
   CareerSkillModuleId,
   CareerStoryVaultCard,
@@ -1551,6 +1553,128 @@ export async function submitCareerColdCameraMasteryAction(
       answeredLeadWithin15Sec:
         evaluation.coldCameraTelemetry?.answeredLeadWithin15Sec ?? false,
       fillersPerMin: evaluation.coldCameraTelemetry?.fillersPerMin ?? 0,
+      evaluatedBy: evaluation.evaluatedBy,
+    },
+    triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,
+  });
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages,
+  };
+}
+
+/* ============================================================================
+ * 11. Submit C4 Live 3-Layer Panel Probing Loop Mastery
+ * ========================================================================== */
+
+const submitCareerPanelProbingMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  track: CAREER_TRACK_ENUM,
+  employerBar: CAREER_EMPLOYER_BAR_ENUM,
+  turns: z
+    .array(
+      z.object({
+        turnIndex: z.number().int().min(1).max(10),
+        transcript: z.string().trim().min(1).max(2500),
+        durationSec: z.number().min(0).max(300),
+        inputMode: z.enum(['voice', 'typed']).optional(),
+      })
+    )
+    .min(1)
+    .max(6),
+  coopModeUsed: z.boolean().optional(),
+  peerChecklistIds: z.array(z.string().max(60)).max(8).optional(),
+});
+
+export interface SubmitCareerPanelProbingMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerPanelEvaluationResult | null;
+  completedStages: number[];
+}
+
+export async function submitCareerPanelProbingMasteryAction(
+  input: z.input<typeof submitCareerPanelProbingMasterySchema>
+): Promise<SubmitCareerPanelProbingMasteryResult> {
+  const parsed = submitCareerPanelProbingMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Invalid live panel probing submission.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const { lessonId, track, employerBar, turns, coopModeUsed, peerChecklistIds } =
+    parsed.data;
+
+  const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    authored.content.committeeStudio.kind !== 'live_panel_probing_studio'
+  ) {
+    return {
+      ok: false,
+      error: 'Live Panel Probing Studio lesson not found.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Live Panel Probing session.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-panel-grade:${auth.user.id}`, 24, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before grading another panel loop.',
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const studio = authored.content.committeeStudio;
+  const card = studio.tracks[track];
+  const evaluation = await gradeCareerPanelProbingSubmission({
+    card,
+    employerBar,
+    turns,
+    passBarsScore: studio.passBarsScore,
+  });
+
+  const completedStages = await persistCareerStage4Evaluation({
+    auth,
+    lessonId,
+    moduleId: authored.slot.moduleId,
+    track,
+    passed: evaluation.passed,
+    estimatedBarsScore: evaluation.overallBars,
+    masteryPayload: {
+      mode: 'live_panel_probing_studio',
+      track,
+      employerBar,
+      panelArchetype: card.panelArchetype,
+      overallBars: evaluation.overallBars,
+      satisfiedSlotIds: evaluation.satisfiedSlotIds,
+      earlySaturated: evaluation.earlySaturated,
+      terminatedBySkepticism: evaluation.terminatedBySkepticism,
+      coopModeUsed: Boolean(coopModeUsed),
+      peerChecklistCount: peerChecklistIds?.length ?? 0,
       evaluatedBy: evaluation.evaluatedBy,
     },
     triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,

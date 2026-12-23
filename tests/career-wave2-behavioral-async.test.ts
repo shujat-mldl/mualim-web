@@ -117,8 +117,8 @@ describe('Wave CAR-2 — Behavioral STAR/SCORE Studio, Zero-Fabrication Redline 
     }
   });
 
-  it('Test 2 — All 18 Authored C1–C3 Lessons, 40 C2 5-Track Behavioral Packets & 30 C3 Cold-Camera Packets Clear Strong-Hire Bar (>= 4.10 BARS)', () => {
-    assert.equal(Object.keys(CAREER_AUTHORED_LESSONS_BY_ID).length, 18);
+  it('Test 2 — All 18+ Authored C1–C3 Lessons, 40 C2 5-Track Behavioral Packets & 30 C3 Cold-Camera Packets Clear Strong-Hire Bar (>= 4.10 BARS)', () => {
+    assert.ok(Object.keys(CAREER_AUTHORED_LESSONS_BY_ID).length >= 18);
 
     const c2Ids = [
       'c2-l1',
