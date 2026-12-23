@@ -344,15 +344,10 @@ describe('Wave CAR-1 — Career & Interviews (/career) Stealth Foundation, Psych
       ['c8-m1', 'c8-m2', 'c8-m3', 'c8-m4', 'c8-m5', 'c8-m6']
     );
 
-    // 3. All 4 C1 lessons fully authored with 5 stages, valid Spiral Bridges & Urdu script
-    assert.deepEqual(Object.keys(CAREER_AUTHORED_LESSONS_BY_ID), [
-      'c1-l1',
-      'c1-l2',
-      'c1-l3',
-      'c1-l4',
-    ]);
-
-    for (const entry of Object.values(CAREER_AUTHORED_LESSONS_BY_ID)) {
+    // 3. All 4 C1 foundation lessons fully authored with 5 stages, valid Spiral Bridges & Urdu script
+    for (const c1Id of ['c1-l1', 'c1-l2', 'c1-l3', 'c1-l4']) {
+      const entry = CAREER_AUTHORED_LESSONS_BY_ID[c1Id];
+      assert.ok(entry, `${c1Id} must be authored`);
       assert.equal(entry.slot.contentStatus, 'authored');
       const { content } = entry;
       assert.match(content.hiringBriefing.urduBriefingGloss, /[\u0600-\u06FF]/);
@@ -362,7 +357,10 @@ describe('Wave CAR-1 — Career & Interviews (/career) Stealth Foundation, Psych
       );
       assert.equal(content.pragmaticContrast.verificationCheck.options.length, 3);
       assert.equal(content.signalTriage.items.length, 4);
-      assert.equal(content.committeeStudio.scenarios.length, 4);
+      assert.equal(content.committeeStudio.kind, 'committee_simulator');
+      if (content.committeeStudio.kind === 'committee_simulator') {
+        assert.equal(content.committeeStudio.scenarios.length, 4);
+      }
       assert.equal(content.genomeRecall.items.length, 3);
       assert.equal(content.genomeRecall.targetSeconds, 90);
 

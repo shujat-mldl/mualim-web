@@ -2,7 +2,13 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import {
+  evaluateCareerBlindCalibration,
+  evaluateCareerRedlineSurgery,
+} from '@/lib/career/behavioral-evaluator';
 import { CAREER_AUTHORED_LESSONS_BY_ID } from '@/lib/career/blueprint';
+import { gradeCareerBehavioralSubmission } from '@/lib/career/career-groq-grader';
+import { CAREER_BLIND_CALIBRATION_ANCHORS } from '@/lib/career/corpus-behavioral-async';
 import { evaluateCareerDiagnosticIntake } from '@/lib/career/diagnostic-intake';
 import {
   buildEmptyCareerLessonProgress,
@@ -21,10 +27,13 @@ import {
 } from '@/lib/supabase/server';
 import type { Json } from '@/types/database';
 import type {
+  CareerBehavioralEvaluationResult,
+  CareerBlindCommitteeEvaluation,
   CareerDiagnosticEvaluation,
   CareerEmployerBarId,
   CareerErrorGenomeId,
   CareerExperienceTier,
+  CareerRedlineSurgeryEvaluation,
   CareerSkillModuleId,
   CareerStoryVaultCard,
   CareerTrackId,
@@ -351,7 +360,10 @@ export async function submitCareerFoundationMasteryAction(
   const moduleId: CareerSkillModuleId = authored?.slot.moduleId ?? 'c1';
   const safeCorrect = Math.min(correctCount, totalCount);
   const scorePct = Math.round((safeCorrect / totalCount) * 100);
-  const passThreshold = authored?.content.committeeStudio.passThresholdPct ?? 75;
+  const passThreshold =
+    authored?.content.committeeStudio.kind === 'committee_simulator'
+      ? authored.content.committeeStudio.passThresholdPct
+      : 75;
   const passed = scorePct >= passThreshold;
   const estimatedBarsScore = mapAccuracyPctToBars(scorePct);
 
@@ -996,5 +1008,557 @@ export async function submitCareerDiagnosticIntakeAction(
     diagnosticCompletedAt: nowIso,
     evaluation,
     queuedRecallTags: evaluation.triggeredErrorGenomeIds,
+  };
+}
+
+/* ============================================================================
+ * Shared RLS Helper for Stage 4 Behavioral / Redline / Cold-Camera Persistence
+ * ========================================================================== */
+
+async function persistCareerStage4Evaluation(params: {
+  auth:
+    | { mode: 'dev_preview' }
+    | {
+        mode: 'supabase';
+        supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
+        user: { id: string };
+      };
+  lessonId: string;
+  moduleId: CareerSkillModuleId;
+  track: CareerTrackId;
+  passed: boolean;
+  estimatedBarsScore: number;
+  masteryPayload: Record<string, unknown>;
+  triggeredErrorGenomeIds: readonly CareerErrorGenomeId[];
+}): Promise<number[]> {
+  const {
+    auth,
+    lessonId,
+    moduleId,
+    track,
+    passed,
+    estimatedBarsScore,
+    masteryPayload,
+    triggeredErrorGenomeIds,
+  } = params;
+  const nowIso = new Date().toISOString();
+  const nextDueIso = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const scorePct = Math.round(((estimatedBarsScore - 1) / 4) * 100);
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewCareerStore();
+    const existing =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyCareerLessonProgress(lessonId, moduleId);
+    const nextStages = passed
+      ? normalizeCareerCompletedStages([...existing.completedStages, 3])
+      : existing.completedStages;
+    store.progressByLessonId[lessonId] = {
+      ...existing,
+      careerTrack: track,
+      completedStages: nextStages,
+      masteryPassed: existing.masteryPassed || passed,
+      masteryScorePct: Math.max(0, Math.min(100, scorePct)),
+      estimatedBarsScore,
+      masteryPayload,
+      updatedAt: nowIso,
+    };
+    for (const tag of triggeredErrorGenomeIds) {
+      const itemKey = `studio-${tag}`;
+      store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+        lessonId,
+        itemKey,
+        errorGenomeTag: tag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: nextDueIso,
+        lastReviewedAt: nowIso,
+        mastered: false,
+      };
+    }
+    revalidatePath('/career');
+    revalidatePath(`/career/lessons/${lessonId}`);
+    return nextStages;
+  }
+
+  const { supabase, user } = auth;
+  const { data: existingRow, error: selectErr } = await supabase
+    .from('career_lesson_progress')
+    .select('completed_stages, mastery_passed')
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  if (selectErr && isMissingCareerTableError(selectErr)) {
+    const store = getDevPreviewCareerStore();
+    const existing =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyCareerLessonProgress(lessonId, moduleId);
+    const nextStages = passed
+      ? normalizeCareerCompletedStages([...existing.completedStages, 3])
+      : existing.completedStages;
+    store.progressByLessonId[lessonId] = {
+      ...existing,
+      careerTrack: track,
+      completedStages: nextStages,
+      masteryPassed: existing.masteryPassed || passed,
+      masteryScorePct: Math.max(0, Math.min(100, scorePct)),
+      estimatedBarsScore,
+      masteryPayload,
+      updatedAt: nowIso,
+    };
+    return nextStages;
+  }
+
+  const nextStages = passed
+    ? normalizeCareerCompletedStages([...(existingRow?.completed_stages ?? []), 3])
+    : normalizeCareerCompletedStages(existingRow?.completed_stages ?? []);
+
+  await supabase.from('career_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: moduleId,
+      career_track: track,
+      completed_stages: nextStages,
+      mastery_passed: Boolean(existingRow?.mastery_passed || passed),
+      mastery_score_pct: Math.max(0, Math.min(100, scorePct)),
+      estimated_bars_score: estimatedBarsScore,
+      mastery_payload: masteryPayload as Json,
+      updated_at: nowIso,
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  if (triggeredErrorGenomeIds.length > 0) {
+    const recallRows = triggeredErrorGenomeIds.map((tag) => ({
+      user_id: user.id,
+      lesson_id: lessonId,
+      item_key: `studio-${tag}`,
+      error_genome_tag: tag,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nextDueIso,
+      last_reviewed_at: nowIso,
+      mastered: false,
+    }));
+    await supabase
+      .from('career_recall_items')
+      .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+  }
+
+  revalidatePath('/career');
+  revalidatePath(`/career/lessons/${lessonId}`);
+  return nextStages;
+}
+
+/* ============================================================================
+ * 7. Submit C2 Behavioral STAR / SCORE / STARR Spoken or Typed Mastery
+ * ========================================================================== */
+
+const submitCareerBehavioralMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  track: CAREER_TRACK_ENUM,
+  employerBar: CAREER_EMPLOYER_BAR_ENUM,
+  transcript: z.string().trim().min(5).max(8000),
+  durationSec: z.number().int().min(1).max(600).optional(),
+  inputMode: z.enum(['voice', 'typed']).optional(),
+});
+
+export interface SubmitCareerBehavioralMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerBehavioralEvaluationResult | null;
+  completedStages: number[];
+}
+
+export async function submitCareerBehavioralMasteryAction(
+  input: z.input<typeof submitCareerBehavioralMasterySchema>
+): Promise<SubmitCareerBehavioralMasteryResult> {
+  const parsed = submitCareerBehavioralMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid behavioral response.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const { lessonId, track, employerBar, transcript, durationSec, inputMode } =
+    parsed.data;
+  const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    authored.content.committeeStudio.kind !== 'behavioral_star_studio'
+  ) {
+    return {
+      ok: false,
+      error: 'Behavioral STAR/SCORE studio lesson not found.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Behavioral Studio response.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-beh:${auth.user.id}`, 24, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before submitting another grading request.',
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const studio = authored.content.committeeStudio;
+  const packet = studio.tracks[track];
+  const evaluation = await gradeCareerBehavioralSubmission({
+    track,
+    employerBar,
+    roleContextLabel: packet.roleContextLabel,
+    interviewQuestion: packet.interviewQuestion,
+    frameworkTag: packet.frameworkTag,
+    transcript,
+    durationSec,
+    requiredSignals: packet.requiredActionVerbsOrSignals,
+    mustAvoidTraps: packet.mustAvoidTraps,
+    recommendedMinWords: packet.recommendedMinWords,
+    recommendedMaxWords: packet.recommendedMaxWords,
+    passBarsScore: studio.passBarsScore,
+  });
+
+  const completedStages = await persistCareerStage4Evaluation({
+    auth,
+    lessonId,
+    moduleId: authored.slot.moduleId,
+    track,
+    passed: evaluation.passed,
+    estimatedBarsScore: evaluation.overallBars,
+    masteryPayload: {
+      mode: 'behavioral_star_studio',
+      inputMode: inputMode ?? 'typed',
+      track,
+      employerBar,
+      overallBars: evaluation.overallBars,
+      hireVerdict: evaluation.hireVerdict,
+      evaluatedBy: evaluation.evaluatedBy,
+    },
+    triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,
+  });
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages,
+  };
+}
+
+/* ============================================================================
+ * 8. Submit Zero-Fabrication Redline Surgery (C2)
+ * ========================================================================== */
+
+const submitCareerRedlineSurgerySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  editedText: z.string().trim().min(15).max(6000),
+});
+
+export interface SubmitCareerRedlineSurgeryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerRedlineSurgeryEvaluation | null;
+  completedStages: number[];
+}
+
+export async function submitCareerRedlineSurgeryAction(
+  input: z.input<typeof submitCareerRedlineSurgerySchema>
+): Promise<SubmitCareerRedlineSurgeryResult> {
+  const parsed = submitCareerRedlineSurgerySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid redline draft.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const { lessonId, editedText } = parsed.data;
+  const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    authored.content.committeeStudio.kind !== 'behavioral_star_studio'
+  ) {
+    return {
+      ok: false,
+      error: 'Redline surgery challenge not found for this lesson.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Redline Surgery.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-redline:${auth.user.id}`, 30, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before re-checking your redline draft.',
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const challenge = authored.content.committeeStudio.redlineChallenge;
+  const evaluation = evaluateCareerRedlineSurgery(challenge, editedText);
+
+  const triggeredTags: CareerErrorGenomeId[] = [];
+  if (evaluation.fabricatedNumbersDetected.length > 0) {
+    triggeredTags.push('eg_car_02_result_metric_amputation');
+  }
+  for (const rem of evaluation.remainingDefects) {
+    if (rem.tag === 'collective_we_shielding') {
+      triggeredTags.push('eg_car_01_collective_we_masking');
+    } else if (rem.tag === 'backstory_bloat') {
+      triggeredTags.push('eg_car_03_chronological_backstory_bloat');
+    } else if (rem.tag === 'honorific_or_apology') {
+      triggeredTags.push('eg_car_06_honorific_apology_overdeference');
+    } else if (rem.tag === 'passive_evasion') {
+      triggeredTags.push('eg_car_08_passive_accountability_evasion');
+    }
+  }
+
+  const completedStages = await persistCareerStage4Evaluation({
+    auth,
+    lessonId,
+    moduleId: authored.slot.moduleId,
+    track: 'software_engineering',
+    passed: evaluation.passedSurgery,
+    estimatedBarsScore: evaluation.upgradedBarsScore,
+    masteryPayload: {
+      mode: 'redline_surgery',
+      challengeId: challenge.id,
+      passedSurgery: evaluation.passedSurgery,
+      upgradedBarsScore: evaluation.upgradedBarsScore,
+      fabricatedCount: evaluation.fabricatedNumbersDetected.length,
+    },
+    triggeredErrorGenomeIds: Array.from(new Set(triggeredTags)),
+  });
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages,
+  };
+}
+
+/* ============================================================================
+ * 9. Submit Blind Hiring-Committee & NHS 0–3 Rubric Calibration (C2 & C3-L6)
+ * ========================================================================== */
+
+const submitCareerBlindCalibrationSchema = z.object({
+  anchorId: z.string().trim().min(1).max(60),
+  userScores: z.object({
+    ownership_agency: z.number().min(1).max(5),
+    structure_concision: z.number().min(1).max(5),
+    tradeoff_rigor: z.number().min(1).max(5),
+    impact_quantification: z.number().min(1).max(5),
+    executive_pragmatics: z.number().min(1).max(5),
+  }),
+  selectedDiagnosticCue: z.string().trim().min(1).max(400),
+});
+
+export interface SubmitCareerBlindCalibrationResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerBlindCommitteeEvaluation | null;
+}
+
+export async function submitCareerBlindCalibrationAction(
+  input: z.input<typeof submitCareerBlindCalibrationSchema>
+): Promise<SubmitCareerBlindCalibrationResult> {
+  const parsed = submitCareerBlindCalibrationSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid calibration input.',
+      evaluation: null,
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to score Blind Hiring-Committee anchors.',
+      evaluation: null,
+    };
+  }
+
+  const anchor = CAREER_BLIND_CALIBRATION_ANCHORS.find(
+    (a) => a.id === parsed.data.anchorId
+  );
+  if (!anchor) {
+    return {
+      ok: false,
+      error: 'Blind calibration anchor script not found.',
+      evaluation: null,
+    };
+  }
+
+  const evaluation = evaluateCareerBlindCalibration(anchor, {
+    userScores: parsed.data.userScores,
+    selectedDiagnosticCue: parsed.data.selectedDiagnosticCue,
+  });
+
+  return { ok: true, evaluation };
+}
+
+/* ============================================================================
+ * 10. Submit C3 HireVue / Spark Hire 30s -> 90s Cold-Camera Async Mastery
+ * ========================================================================== */
+
+const submitCareerColdCameraMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  track: CAREER_TRACK_ENUM,
+  employerBar: CAREER_EMPLOYER_BAR_ENUM,
+  transcript: z.string().trim().min(5).max(8000),
+  durationSec: z.number().int().min(1).max(240),
+  scratchpadBullets: z.array(z.string().max(180)).max(5),
+  inputMode: z.enum(['voice', 'typed']).optional(),
+});
+
+export interface SubmitCareerColdCameraMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerBehavioralEvaluationResult | null;
+  completedStages: number[];
+}
+
+export async function submitCareerColdCameraMasteryAction(
+  input: z.input<typeof submitCareerColdCameraMasterySchema>
+): Promise<SubmitCareerColdCameraMasteryResult> {
+  const parsed = submitCareerColdCameraMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid Cold-Camera submission.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const {
+    lessonId,
+    track,
+    employerBar,
+    transcript,
+    durationSec,
+    scratchpadBullets,
+    inputMode,
+  } = parsed.data;
+
+  const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    authored.content.committeeStudio.kind !== 'async_cold_camera_studio'
+  ) {
+    return {
+      ok: false,
+      error: 'Cold-Camera Async Studio lesson not found.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Cold-Camera recording.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-avi:${auth.user.id}`, 24, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before submitting another recording.',
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const studio = authored.content.committeeStudio;
+  const packet = studio.tracks[track];
+  const evaluation = await gradeCareerBehavioralSubmission({
+    track,
+    employerBar,
+    roleContextLabel: packet.companyContextLabel,
+    interviewQuestion: packet.screenQuestion,
+    frameworkTag: 'ASYNC_AVI',
+    transcript,
+    durationSec,
+    requiredSignals: packet.requiredSignals,
+    mustAvoidTraps: packet.mustAvoidTraps,
+    recommendedMinWords: 95,
+    recommendedMaxWords: 205,
+    passBarsScore: studio.passBarsScore,
+    coldCameraContext: {
+      hardCutoffSec: studio.recordingHardCutoffSeconds,
+      scratchpadBullets,
+    },
+  });
+
+  const completedStages = await persistCareerStage4Evaluation({
+    auth,
+    lessonId,
+    moduleId: authored.slot.moduleId,
+    track,
+    passed: evaluation.passed,
+    estimatedBarsScore: evaluation.overallBars,
+    masteryPayload: {
+      mode: 'async_cold_camera_studio',
+      inputMode: inputMode ?? 'voice',
+      track,
+      employerBar,
+      overallBars: evaluation.overallBars,
+      answeredLeadWithin15Sec:
+        evaluation.coldCameraTelemetry?.answeredLeadWithin15Sec ?? false,
+      fillersPerMin: evaluation.coldCameraTelemetry?.fillersPerMin ?? 0,
+      evaluatedBy: evaluation.evaluatedBy,
+    },
+    triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,
+  });
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages,
   };
 }

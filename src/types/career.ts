@@ -274,6 +274,167 @@ export interface CareerCommitteeStudioStage {
   scenarios: CareerCommitteeScenarioItem[];
 }
 
+/* ============================================================================
+ * Wave CAR-2 Stage 4 Studios: Behavioral STAR/SCORE/STARR, Zero-Fabrication
+ * Redline Surgery, Blind Hiring-Committee Calibration & Cold-Camera Async AVI
+ * ========================================================================== */
+
+export interface CareerBehavioralTrackPacket {
+  track: CareerTrackId;
+  roleContextLabel: string;
+  interviewQuestion: string;
+  frameworkTag: 'STAR' | 'SCORE' | 'STARR';
+  recommendedMinWords: number;
+  recommendedMaxWords: number;
+  recommendedTargetSec: number;
+  requiredActionVerbsOrSignals: string[];
+  mustAvoidTraps: string[];
+  modelStrongHireTranscript: string;
+  speakerGender: 'female' | 'male';
+}
+
+export type CareerRedlineDefectTag =
+  | 'collective_we_shielding'
+  | 'backstory_bloat'
+  | 'honorific_or_apology'
+  | 'passive_evasion'
+  | 'vague_unquantified_claim'
+  | 'fabricated_ungrounded_metric';
+
+export interface CareerRedlineDefectItem {
+  tag: Exclude<CareerRedlineDefectTag, 'fabricated_ungrounded_metric'>;
+  offendingSubstring: string;
+  fixHint: string;
+}
+
+export interface CareerRedlineSurgeryChallenge {
+  id: string;
+  lessonId: string;
+  title: string;
+  sourceResumeFacts: string[];
+  requiresVerifyMetricPlaceholder: boolean;
+  allowedVerifiedNumbers: string[];
+  flawedRambleText: string;
+  embeddedDefects: CareerRedlineDefectItem[];
+  mustPreserveFacts: string[];
+  targetMinWords: number;
+  targetMaxWords: number;
+  modelRedlinedText: string;
+}
+
+export interface CareerRedlineSurgeryEvaluation {
+  removedDefectTags: string[];
+  remainingDefects: CareerRedlineDefectItem[];
+  preservedFactsCount: number;
+  totalRequiredFacts: number;
+  missingFacts: string[];
+  fabricatedNumbersDetected: string[];
+  hasRequiredVerifyPlaceholder: boolean;
+  wordCount: number;
+  withinWordBudget: boolean;
+  upgradedBarsScore: number;
+  passedSurgery: boolean;
+}
+
+export interface CareerBlindCommitteeAnchorScript {
+  id: string;
+  employerBar: CareerEmployerBarId;
+  roleLabel: string;
+  candidateQuestion: string;
+  anonymizedTranscript: string;
+  officialDimensionScores: CareerBarsDimensionScores;
+  officialOverallBars: number;
+  officialNhsOutOf3: number | null;
+  officialHireVerdict: CareerHireVerdict;
+  diagnosticCueQuestion: string;
+  diagnosticCueOptions: [string, string, string];
+  diagnosticCueCorrectOption: string;
+  assessorRationale: string;
+}
+
+export type CareerBlindCalibrationBias =
+  | 'well_calibrated'
+  | 'over_generous_grade_inflation'
+  | 'over_strict';
+
+export interface CareerBlindCommitteeEvaluation {
+  anchorId: string;
+  dimensionDeltas: Record<CareerBarsDimensionId, number>;
+  meanAbsoluteBarsError: number;
+  signedBias: number;
+  calibrationBias: CareerBlindCalibrationBias;
+  predictiveCueMatched: boolean;
+  calibrated: boolean;
+  coachingFeedback: string;
+}
+
+export interface CareerBehavioralStarStudioStage {
+  kind: 'behavioral_star_studio';
+  title: string;
+  instructions: string;
+  prepSeconds: number;
+  responseTargetSeconds: number;
+  passBarsScore: number;
+  tracks: Record<CareerTrackId, CareerBehavioralTrackPacket>;
+  redlineChallenge: CareerRedlineSurgeryChallenge;
+}
+
+export interface CareerColdCameraQuestionPacket {
+  track: CareerTrackId;
+  companyContextLabel: string;
+  screenQuestion: string;
+  answerFirstTargetCue: string;
+  scratchpadStarterHints: [string, string, string];
+  requiredSignals: string[];
+  mustAvoidTraps: string[];
+  modelAnswerFirstTranscript: string;
+  speakerGender: 'female' | 'male';
+}
+
+export interface CareerAsyncColdCameraStudioStage {
+  kind: 'async_cold_camera_studio';
+  title: string;
+  instructions: string;
+  prepLimitSeconds: number;
+  recordingHardCutoffSeconds: number;
+  optimalMinSeconds: number;
+  optimalMaxSeconds: number;
+  passBarsScore: number;
+  tracks: Record<CareerTrackId, CareerColdCameraQuestionPacket>;
+  blindCalibrationAnchors?: CareerBlindCommitteeAnchorScript[];
+}
+
+export type CareerStudioStage =
+  | CareerCommitteeStudioStage
+  | CareerBehavioralStarStudioStage
+  | CareerAsyncColdCameraStudioStage;
+
+export interface CareerColdCameraTelemetry {
+  answeredLeadWithin15Sec: boolean;
+  fillerCount: number;
+  fillersPerMin: number;
+  hitHardCutoff: boolean;
+  scratchpadBulletsCount: number;
+}
+
+export interface CareerBehavioralEvaluationResult {
+  track: CareerTrackId;
+  employerBar: CareerEmployerBarId;
+  dimensionScores: CareerBarsDimensionScores;
+  dimensionNotes: Record<CareerBarsDimensionId, string>;
+  overallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  hireVerdict: CareerHireVerdict;
+  passed: boolean;
+  signals: CareerTranscriptSignalAnalysis;
+  coldCameraTelemetry?: CareerColdCameraTelemetry;
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
 export interface CareerGenomeRecallItem {
   id: string;
   question: string;
@@ -294,7 +455,7 @@ export interface CareerAuthoredLessonContent {
   hiringBriefing: CareerHiringBriefingStage;
   pragmaticContrast: CareerPragmaticContrastStage;
   signalTriage: CareerSignalTriageStage;
-  committeeStudio: CareerCommitteeStudioStage;
+  committeeStudio: CareerStudioStage;
   genomeRecall: CareerGenomeRecallStage;
 }
 

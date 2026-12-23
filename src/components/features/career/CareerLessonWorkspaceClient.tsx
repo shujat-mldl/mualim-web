@@ -14,6 +14,8 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { CareerAsyncColdCameraStudio } from '@/components/features/career/CareerAsyncColdCameraStudio';
+import { CareerBehavioralRedlineStudio } from '@/components/features/career/CareerBehavioralRedlineStudio';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
@@ -213,9 +215,10 @@ export function CareerLessonWorkspaceClient({
     (item) => triageSelections[item.id] === item.correctCategory
   ).length;
 
-  const studioAllAnswered = committeeStudio.scenarios.every((sc) =>
-    Boolean(studioAnswers[sc.id])
-  );
+  const studioAllAnswered =
+    committeeStudio.kind === 'committee_simulator'
+      ? committeeStudio.scenarios.every((sc) => Boolean(studioAnswers[sc.id]))
+      : false;
   const recallAllAnswered = genomeRecall.items.every((item) =>
     Boolean(recallAnswers[item.id])
   );
@@ -248,6 +251,7 @@ export function CareerLessonWorkspaceClient({
   };
 
   const handleSubmitStudio = async () => {
+    if (committeeStudio.kind !== 'committee_simulator') return;
     stopSpeechPlayback();
     setIsSavingStage(true);
     try {
@@ -803,8 +807,35 @@ export function CareerLessonWorkspaceClient({
         </section>
       )}
 
-      {/* ── Stage 4: Hiring Committee Studio ── */}
-      {activeStage === 3 && (
+      {/* ── Stage 4: Dynamic Studio (Committee Simulator, Behavioral/Redline, or Cold-Camera Async) ── */}
+      {activeStage === 3 &&
+        committeeStudio.kind === 'behavioral_star_studio' && (
+          <CareerBehavioralRedlineStudio
+            lessonId={slot.id}
+            studio={committeeStudio}
+            initialTrack={initialTrack}
+            targetEmployerBar={targetEmployerBar}
+            onBackToTriage={() => setActiveStage(2)}
+            onEvaluationSaved={(stages) => setCompletedStages(stages)}
+            onProceedToRecall={() => setActiveStage(4)}
+          />
+        )}
+
+      {activeStage === 3 &&
+        committeeStudio.kind === 'async_cold_camera_studio' && (
+          <CareerAsyncColdCameraStudio
+            lessonId={slot.id}
+            studio={committeeStudio}
+            initialTrack={initialTrack}
+            targetEmployerBar={targetEmployerBar}
+            onBackToTriage={() => setActiveStage(2)}
+            onEvaluationSaved={(stages) => setCompletedStages(stages)}
+            onProceedToRecall={() => setActiveStage(4)}
+          />
+        )}
+
+      {activeStage === 3 &&
+        committeeStudio.kind === 'committee_simulator' && (
         <section
           className="career-stage-panel"
           data-tour="career-stage-workspace"

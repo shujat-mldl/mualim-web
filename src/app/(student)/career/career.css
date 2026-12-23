@@ -1008,6 +1008,140 @@
   border-top: 1px solid #E2E8F0;
 }
 
+/* ── Wave CAR-2 Behavioral/Redline Workbench & Cold-Camera Async Studio ── */
+.career-workbench-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #F4F7F6;
+  border: 1px solid #CBD5E1;
+}
+
+.career-recorder-bar {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F4F7F6;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-mic-meter {
+  flex: 1 1 180px;
+  max-width: 280px;
+  height: 12px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  border: 1px solid #CBD5E1;
+}
+
+.career-mic-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0F766E 0%, #F59E0B 100%);
+  transition: width 80ms linear;
+}
+
+.career-hud-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #F0FDF9;
+  border: 1px solid #A7F3D0;
+}
+
+.career-scorecard-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.career-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.career-bar-metric-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.career-bar-metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #064E3B;
+}
+
+.career-redline-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.career-cold-camera-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #082922 0%, #0F4F41 100%);
+  border: 1.5px solid rgba(245, 196, 105, 0.50);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-cold-question {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.42;
+  color: #FFFFFF;
+}
+
+.career-cold-hint {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #FEF3C7;
+}
+
+.career-scratchpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.career-recording-lock-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FFFBEB;
+  border: 2px solid #F59E0B;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .career-spin {
   animation: career-spin-kf 1s linear infinite;
 }
@@ -1025,7 +1159,9 @@
 @media (max-width: 1079px) {
   .career-controls-grid,
   .career-contrast-grid,
-  .career-prescription-grid {
+  .career-prescription-grid,
+  .career-redline-grid,
+  .career-scratchpad-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1044,6 +1180,7 @@
   .career-sliders-grid,
   .career-story-form-grid,
   .career-domain-grid,
+  .career-bars-grid,
   .career-stepper {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -453,7 +453,8 @@ export function CareerHubClient({
               {masteredLessonCount} / {catalog.totalSkillLessons}
             </span>
             <span className="career-hero-kpi-sub">
-              {catalog.authoredSkillLessons} C1 Foundation lessons live now
+              {catalog.authoredSkillLessons} / {catalog.totalSkillLessons} live
+              lessons across C1–C3
             </span>
           </div>
           <div className="career-hero-kpi-tile">
@@ -1152,7 +1153,7 @@ export function CareerHubClient({
                           ? 'Dossiers'
                           : 'Arena Modes'}
                     </span>
-                    {mod.id === 'c1' && (
+                    {mod.lessons && authoredCount > 0 && (
                       <span className="career-chip">
                         {authoredCount}/{itemCount} Live Now
                       </span>
@@ -1162,7 +1163,7 @@ export function CareerHubClient({
                         48 Audio Preview Pairs Ready
                       </span>
                     )}
-                    {mod.deliveryWave > 1 && mod.id !== 'c7' && (
+                    {authoredCount === 0 && mod.id !== 'c7' && (
                       <span className="career-scope-pill">
                         Planned Wave CAR-{mod.deliveryWave}
                       </span>

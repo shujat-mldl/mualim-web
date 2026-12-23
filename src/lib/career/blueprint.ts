@@ -1,3 +1,4 @@
+import { buildBehavioralAndAsyncAuthoredLessons } from './corpus-behavioral-async.ts';
 import type {
   CareerArenaLoopSlot,
   CareerAuthoredLessonEntry,
@@ -511,7 +512,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l1', prerequisiteSkillLabel: 'Structured 3-Part Delivery' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l2',
@@ -528,7 +529,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l2', prerequisiteSkillLabel: 'Active Precision Paraphrasing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l3',
@@ -545,7 +546,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l2', prerequisiteSkillLabel: 'Linking Action to Measurable Result' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l4',
@@ -562,7 +563,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u15', coreLessonId: 'u15-l2', prerequisiteSkillLabel: 'Preventive Planning & Reflection' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l5',
@@ -579,7 +580,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l5', prerequisiteSkillLabel: 'Constructive Disagreement' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l6',
@@ -596,7 +597,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u13', coreLessonId: 'u13-l2', prerequisiteSkillLabel: 'Comparing Competing Options' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l7',
@@ -613,7 +614,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l4', prerequisiteSkillLabel: 'High-Signal Summarizing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c2-l8',
@@ -630,7 +631,7 @@ const C2_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l2', prerequisiteSkillLabel: 'Sustained Calm Delivery' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -650,7 +651,7 @@ const C3_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l1', prerequisiteSkillLabel: 'Rapid Spoken Outlining' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c3-l2',
@@ -667,7 +668,7 @@ const C3_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l1', prerequisiteSkillLabel: 'Headline Claim Positioning' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c3-l3',
@@ -684,7 +685,7 @@ const C3_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u8', coreLessonId: 'u8-l1', prerequisiteSkillLabel: 'Natural Spoken Rhythm' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c3-l4',
@@ -701,7 +702,7 @@ const C3_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l2', prerequisiteSkillLabel: 'Targeted Professional Pitching' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c3-l5',
@@ -718,7 +719,7 @@ const C3_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u11', coreLessonId: 'u11-l5', prerequisiteSkillLabel: 'Polite Clarifying Questions' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c3-l6',
@@ -735,7 +736,7 @@ const C3_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l1', prerequisiteSkillLabel: 'Objective Evidence Evaluation' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -2802,4 +2803,5 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
       },
     },
   },
+  ...buildBehavioralAndAsyncAuthoredLessons(C2_LESSONS, C3_LESSONS),
 };
