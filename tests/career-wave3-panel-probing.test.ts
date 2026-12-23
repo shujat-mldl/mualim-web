@@ -110,8 +110,8 @@ describe('Wave CAR-3 — 3-Layer Slot-Gated Skeptical Probing, NHS Dual-Branch R
     }
   });
 
-  it('Test 2 — All 26 Authored C1–C4 Lessons & All 40 C4 5-Track Panel Loops Clear Strong-Hire Bar (>= 4.10 BARS, >= 3 Slots)', () => {
-    assert.equal(Object.keys(CAREER_AUTHORED_LESSONS_BY_ID).length, 26);
+  it('Test 2 — All 26+ Authored C1–C4 Lessons & All 40 C4 5-Track Panel Loops Clear Strong-Hire Bar (>= 4.10 BARS, >= 3 Slots)', () => {
+    assert.ok(Object.keys(CAREER_AUTHORED_LESSONS_BY_ID).length >= 26);
 
     const c4Ids = [
       'c4-l1',

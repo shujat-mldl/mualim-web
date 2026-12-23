@@ -497,11 +497,140 @@ export interface CareerLivePanelProbingStudioStage {
   tracks: Record<CareerTrackId, CareerPanelTrackCard>;
 }
 
+/* ============================================================================
+ * Module C5 — Technical / Case Scope-Clarifier & Trade-Off Verbalizer Contracts
+ * ========================================================================== */
+
+export interface CareerScopeClarifierOption {
+  id: string;
+  questionText: string;
+  isHighLeverage: boolean;
+  unlockedConstraintReveal: string;
+  rationale: string;
+}
+
+export interface CareerTechnicalTradeoffTrackPacket {
+  track: CareerTrackId;
+  roleScenarioTitle: string;
+  ambiguousProblemBrief: string;
+  clarifyingOptions: [
+    CareerScopeClarifierOption,
+    CareerScopeClarifierOption,
+    CareerScopeClarifierOption,
+    CareerScopeClarifierOption,
+  ];
+  candidateOptionLabels: [string, string];
+  scaleOrFailureChallenge: string;
+  requiredTradeoffKeywords: string[];
+  buzzwordTrapTokens: string[];
+  modelThinkingAloudTranscript: string;
+  speakerGender: 'female' | 'male';
+}
+
+export interface CareerTechnicalTradeoffStudioStage {
+  kind: 'technical_tradeoff_studio';
+  title: string;
+  instructions: string;
+  targetSeconds: number;
+  passBarsScore: number;
+  tracks: Record<CareerTrackId, CareerTechnicalTradeoffTrackPacket>;
+}
+
+export interface CareerTechnicalTradeoffEvaluationResult {
+  track: CareerTrackId;
+  employerBar: CareerEmployerBarId;
+  dimensionScores: CareerBarsDimensionScores;
+  dimensionNotes: Record<CareerBarsDimensionId, string>;
+  overallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  hireVerdict: CareerHireVerdict;
+  passed: boolean;
+  scopeClarifierScore: {
+    highLeverageSelected: number;
+    highLeverageTotal: number;
+    lowSignalTrapsSelected: number;
+    jumpedWithoutClarifying: boolean;
+  };
+  namedExplicitTradeoff: boolean;
+  addressedFailureOrFlipTrigger: boolean;
+  ungroundedBuzzwords: string[];
+  signals: CareerTranscriptSignalAnalysis;
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
+/* ============================================================================
+ * Module C6 — First-90-Days Workplace Authority & Offer Negotiation Contracts
+ * ========================================================================== */
+
+export type CareerWorkplaceGenre =
+  | 'bluf_daily_standup_75s'
+  | 'minto_executive_update'
+  | 'early_blocker_escalation'
+  | 'scope_pushback_tradeoff'
+  | 'critical_feedback_response'
+  | 'cross_functional_disagreement'
+  | 'salary_offer_negotiation';
+
+export interface CareerWorkplaceTrackPacket {
+  track: CareerTrackId;
+  genre: CareerWorkplaceGenre;
+  workplaceContextTitle: string;
+  stakeholderPersonaName: string;
+  stakeholderRoleLabel: string;
+  stakeholderGender: 'female' | 'male';
+  incomingStakeholderTrigger: string;
+  stakeholderPushbackFollowUp: string;
+  targetMaxSeconds: number;
+  requiredAnchorOrBlufSignals: string[];
+  foldingOrDiaryTrapPhrases: string[];
+  modelExecutiveResponseTurn1: string;
+  modelExecutiveResponseTurn2: string;
+}
+
+export interface CareerWorkplaceAuthorityStudioStage {
+  kind: 'workplace_authority_studio';
+  title: string;
+  instructions: string;
+  genre: CareerWorkplaceGenre;
+  targetMaxSeconds: number;
+  passBarsScore: number;
+  tracks: Record<CareerTrackId, CareerWorkplaceTrackPacket>;
+}
+
+export interface CareerWorkplaceAuthorityEvaluationResult {
+  track: CareerTrackId;
+  employerBar: CareerEmployerBarId;
+  genre: CareerWorkplaceGenre;
+  dimensionScores: CareerBarsDimensionScores;
+  dimensionNotes: Record<CareerBarsDimensionId, string>;
+  overallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  hireVerdict: CareerHireVerdict;
+  passed: boolean;
+  landedBlufOrAnchorOpening: boolean;
+  statedOptionsOrCounterProposal: boolean;
+  heldBoundaryUnderPushback: boolean;
+  overranStandupTimebox: boolean;
+  foldingOrApologyMatches: string[];
+  signals: CareerTranscriptSignalAnalysis;
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
 export type CareerStudioStage =
   | CareerCommitteeStudioStage
   | CareerBehavioralStarStudioStage
   | CareerAsyncColdCameraStudioStage
-  | CareerLivePanelProbingStudioStage;
+  | CareerLivePanelProbingStudioStage
+  | CareerTechnicalTradeoffStudioStage
+  | CareerWorkplaceAuthorityStudioStage;
 
 export interface CareerPanelTurnSubmission {
   turnIndex: number;

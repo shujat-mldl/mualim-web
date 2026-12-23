@@ -17,6 +17,8 @@ import {
 import { CareerAsyncColdCameraStudio } from '@/components/features/career/CareerAsyncColdCameraStudio';
 import { CareerBehavioralRedlineStudio } from '@/components/features/career/CareerBehavioralRedlineStudio';
 import { CareerLivePanelProbingStudio } from '@/components/features/career/CareerLivePanelProbingStudio';
+import { CareerTechnicalTradeoffStudio } from '@/components/features/career/CareerTechnicalTradeoffStudio';
+import { CareerWorkplaceAuthorityStudio } from '@/components/features/career/CareerWorkplaceAuthorityStudio';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
@@ -838,6 +840,32 @@ export function CareerLessonWorkspaceClient({
       {activeStage === 3 &&
         committeeStudio.kind === 'live_panel_probing_studio' && (
           <CareerLivePanelProbingStudio
+            lessonId={slot.id}
+            studio={committeeStudio}
+            initialTrack={initialTrack}
+            targetEmployerBar={targetEmployerBar}
+            onBackToTriage={() => setActiveStage(2)}
+            onEvaluationSaved={(stages) => setCompletedStages(stages)}
+            onProceedToRecall={() => setActiveStage(4)}
+          />
+        )}
+
+      {activeStage === 3 &&
+        committeeStudio.kind === 'technical_tradeoff_studio' && (
+          <CareerTechnicalTradeoffStudio
+            lessonId={slot.id}
+            studio={committeeStudio}
+            initialTrack={initialTrack}
+            targetEmployerBar={targetEmployerBar}
+            onBackToTriage={() => setActiveStage(2)}
+            onEvaluationSaved={(stages) => setCompletedStages(stages)}
+            onProceedToRecall={() => setActiveStage(4)}
+          />
+        )}
+
+      {activeStage === 3 &&
+        committeeStudio.kind === 'workplace_authority_studio' && (
+          <CareerWorkplaceAuthorityStudio
             lessonId={slot.id}
             studio={committeeStudio}
             initialTrack={initialTrack}

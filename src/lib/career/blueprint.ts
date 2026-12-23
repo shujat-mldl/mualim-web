@@ -1,5 +1,6 @@
 import { buildBehavioralAndAsyncAuthoredLessons } from './corpus-behavioral-async.ts';
 import { buildPanelProbingAuthoredLessons } from './corpus-panel-probing.ts';
+import { buildTradeoffAndWorkplaceAuthoredLessons } from './corpus-tradeoff-workplace.ts';
 import type {
   CareerArenaLoopSlot,
   CareerAuthoredLessonEntry,
@@ -896,7 +897,7 @@ const C5_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u11', coreLessonId: 'u11-l5', prerequisiteSkillLabel: 'Precise Clarifying Questions' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c5-l2',
@@ -913,7 +914,7 @@ const C5_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u13', coreLessonId: 'u13-l2', prerequisiteSkillLabel: 'Comparing Option Trade-Offs' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c5-l3',
@@ -930,7 +931,7 @@ const C5_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u14', coreLessonId: 'u14-l1', prerequisiteSkillLabel: 'Plain-English Process Explanation' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c5-l4',
@@ -947,7 +948,7 @@ const C5_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u15', coreLessonId: 'u15-l2', prerequisiteSkillLabel: 'Risk Contingency Framing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c5-l5',
@@ -964,7 +965,7 @@ const C5_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u7', coreLessonId: 'u7-l4', prerequisiteSkillLabel: 'Executive Objective Synthesis' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c5-l6',
@@ -981,7 +982,7 @@ const C5_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l2', prerequisiteSkillLabel: 'Calm Q&A Poise' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -1001,7 +1002,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l1', prerequisiteSkillLabel: 'Crisp Status Updates' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l2',
@@ -1018,7 +1019,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l2', prerequisiteSkillLabel: 'Clear Formal Business Writing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l3',
@@ -1035,7 +1036,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l4', prerequisiteSkillLabel: 'Actionable Problem Summaries' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l4',
@@ -1052,7 +1053,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u13', coreLessonId: 'u13-l2', prerequisiteSkillLabel: 'Transparent Priority Trade-Offs' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l5',
@@ -1069,7 +1070,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u1', coreLessonId: 'u1-l5', prerequisiteSkillLabel: 'Constructive Peer Dialogue' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l6',
@@ -1086,7 +1087,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u5', coreLessonId: 'u5-l5', prerequisiteSkillLabel: 'Diplomatic Counter-Proposals' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l7',
@@ -1103,7 +1104,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u9', coreLessonId: 'u9-l5', prerequisiteSkillLabel: 'Confident Professional Tone' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c6-l8',
@@ -1120,7 +1121,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
     coreSpiralBridges: [
       { coreUnitId: 'u6', coreLessonId: 'u6-l1', prerequisiteSkillLabel: 'Structured Agenda Framing' },
     ],
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -2806,4 +2807,5 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
   },
   ...buildBehavioralAndAsyncAuthoredLessons(C2_LESSONS, C3_LESSONS),
   ...buildPanelProbingAuthoredLessons(C4_LESSONS),
+  ...buildTradeoffAndWorkplaceAuthoredLessons(C5_LESSONS, C6_LESSONS),
 };

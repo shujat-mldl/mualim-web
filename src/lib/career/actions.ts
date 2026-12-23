@@ -12,6 +12,10 @@ import { CAREER_BLIND_CALIBRATION_ANCHORS } from '@/lib/career/corpus-behavioral
 import { evaluateCareerDiagnosticIntake } from '@/lib/career/diagnostic-intake';
 import { gradeCareerPanelProbingSubmission } from '@/lib/career/panel-groq-grader';
 import {
+  gradeCareerTechnicalTradeoffSubmission,
+  gradeCareerWorkplaceAuthoritySubmission,
+} from '@/lib/career/workplace-groq-grader';
+import {
   buildEmptyCareerLessonProgress,
   getDevPreviewCareerStore,
   isMissingCareerTableError,
@@ -38,7 +42,9 @@ import type {
   CareerRedlineSurgeryEvaluation,
   CareerSkillModuleId,
   CareerStoryVaultCard,
+  CareerTechnicalTradeoffEvaluationResult,
   CareerTrackId,
+  CareerWorkplaceAuthorityEvaluationResult,
 } from '@/types/career';
 
 const CAREER_LESSON_XP_BONUS = 45;
@@ -1675,6 +1681,252 @@ export async function submitCareerPanelProbingMasteryAction(
       terminatedBySkepticism: evaluation.terminatedBySkepticism,
       coopModeUsed: Boolean(coopModeUsed),
       peerChecklistCount: peerChecklistIds?.length ?? 0,
+      evaluatedBy: evaluation.evaluatedBy,
+    },
+    triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,
+  });
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages,
+  };
+}
+
+/* ============================================================================
+ * 12. Submit C5 Technical / Case Scope-Clarifier & Trade-Off Mastery
+ * ========================================================================== */
+
+const submitCareerTechnicalTradeoffSchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  track: CAREER_TRACK_ENUM,
+  employerBar: CAREER_EMPLOYER_BAR_ENUM,
+  selectedClarifierIds: z.array(z.string().trim().min(1).max(60)).max(4),
+  transcript: z.string().trim().min(1).max(4500),
+  durationSec: z.number().min(0).max(400).optional(),
+  inputMode: z.enum(['voice', 'typed']).optional(),
+});
+
+export interface SubmitCareerTechnicalTradeoffMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerTechnicalTradeoffEvaluationResult | null;
+  completedStages: number[];
+}
+
+export async function submitCareerTechnicalTradeoffMasteryAction(
+  input: z.input<typeof submitCareerTechnicalTradeoffSchema>
+): Promise<SubmitCareerTechnicalTradeoffMasteryResult> {
+  const parsed = submitCareerTechnicalTradeoffSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Invalid technical trade-off submission.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const {
+    lessonId,
+    track,
+    employerBar,
+    selectedClarifierIds,
+    transcript,
+    durationSec,
+    inputMode,
+  } = parsed.data;
+
+  const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    authored.content.committeeStudio.kind !== 'technical_tradeoff_studio'
+  ) {
+    return {
+      ok: false,
+      error: 'Technical Trade-Off Studio lesson not found.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Trade-Off Verbalization session.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-tradeoff:${auth.user.id}`, 24, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before grading another trade-off defense.',
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const studio = authored.content.committeeStudio;
+  const packet = studio.tracks[track];
+  const evaluation = await gradeCareerTechnicalTradeoffSubmission({
+    packet,
+    employerBar,
+    selectedClarifierIds,
+    transcript,
+    durationSec,
+    passBarsScore: studio.passBarsScore,
+  });
+
+  const completedStages = await persistCareerStage4Evaluation({
+    auth,
+    lessonId,
+    moduleId: authored.slot.moduleId,
+    track,
+    passed: evaluation.passed,
+    estimatedBarsScore: evaluation.overallBars,
+    masteryPayload: {
+      mode: 'technical_tradeoff_studio',
+      track,
+      employerBar,
+      inputMode: inputMode ?? 'typed',
+      overallBars: evaluation.overallBars,
+      highLeverageSelected: evaluation.scopeClarifierScore.highLeverageSelected,
+      jumpedWithoutClarifying:
+        evaluation.scopeClarifierScore.jumpedWithoutClarifying,
+      namedExplicitTradeoff: evaluation.namedExplicitTradeoff,
+      addressedFailureOrFlipTrigger: evaluation.addressedFailureOrFlipTrigger,
+      evaluatedBy: evaluation.evaluatedBy,
+    },
+    triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,
+  });
+
+  return {
+    ok: true,
+    evaluation,
+    completedStages,
+  };
+}
+
+/* ============================================================================
+ * 13. Submit C6 Workplace Authority, BLUF Standup & Offer Negotiation Mastery
+ * ========================================================================== */
+
+const submitCareerWorkplaceAuthoritySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  track: CAREER_TRACK_ENUM,
+  employerBar: CAREER_EMPLOYER_BAR_ENUM,
+  turn1Transcript: z.string().trim().min(1).max(3000),
+  turn2Transcript: z.string().trim().max(3000).optional(),
+  turn1DurationSec: z.number().min(0).max(300).optional(),
+  turn2DurationSec: z.number().min(0).max(300).optional(),
+  inputMode: z.enum(['voice', 'typed']).optional(),
+});
+
+export interface SubmitCareerWorkplaceAuthorityMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerWorkplaceAuthorityEvaluationResult | null;
+  completedStages: number[];
+}
+
+export async function submitCareerWorkplaceAuthorityMasteryAction(
+  input: z.input<typeof submitCareerWorkplaceAuthoritySchema>
+): Promise<SubmitCareerWorkplaceAuthorityMasteryResult> {
+  const parsed = submitCareerWorkplaceAuthoritySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Invalid workplace authority submission.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const {
+    lessonId,
+    track,
+    employerBar,
+    turn1Transcript,
+    turn2Transcript,
+    turn1DurationSec,
+    turn2DurationSec,
+    inputMode,
+  } = parsed.data;
+
+  const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    authored.content.committeeStudio.kind !== 'workplace_authority_studio'
+  ) {
+    return {
+      ok: false,
+      error: 'Workplace Authority Studio lesson not found.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to submit your Workplace Authority session.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-workplace:${auth.user.id}`, 24, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before grading another workplace session.',
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const studio = authored.content.committeeStudio;
+  const packet = studio.tracks[track];
+  const evaluation = await gradeCareerWorkplaceAuthoritySubmission({
+    packet,
+    employerBar,
+    turn1Transcript,
+    turn2Transcript,
+    turn1DurationSec,
+    turn2DurationSec,
+    passBarsScore: studio.passBarsScore,
+  });
+
+  const completedStages = await persistCareerStage4Evaluation({
+    auth,
+    lessonId,
+    moduleId: authored.slot.moduleId,
+    track,
+    passed: evaluation.passed,
+    estimatedBarsScore: evaluation.overallBars,
+    masteryPayload: {
+      mode: 'workplace_authority_studio',
+      genre: packet.genre,
+      track,
+      employerBar,
+      inputMode: inputMode ?? 'typed',
+      overallBars: evaluation.overallBars,
+      landedBlufOrAnchorOpening: evaluation.landedBlufOrAnchorOpening,
+      heldBoundaryUnderPushback: evaluation.heldBoundaryUnderPushback,
+      overranStandupTimebox: evaluation.overranStandupTimebox,
       evaluatedBy: evaluation.evaluatedBy,
     },
     triggeredErrorGenomeIds: evaluation.triggeredErrorGenomeIds,
