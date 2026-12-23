@@ -23,6 +23,196 @@ export interface WhisperSegment {
   no_speech_prob?: number;
 }
 
+export interface WhisperAcousticTelemetry {
+  phonationTimeRatio: number;
+  maxMidClausePauseSec: number;
+  maxInterSegmentPauseSec: number;
+  hesitationFreezeCount: number;
+  segmentWpmStdDev: number;
+  burstFreezeDetected: boolean;
+  teleprompterScriptRisk: boolean;
+}
+
+const CONVERSATIONAL_FILLER_OR_REPAIR_RE =
+  /\b(?:um+|uh+|erm+|er|hmm+|you\s+know|i\s+mean|actually|basically|sorry,?\s+i\s+meant|wait,?\s+let\s+me|let\s+me\s+rephrase)\b|--/i;
+
+function round2Decimals(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/**
+ * Gap L1 — Pure deterministic Whisper segment acoustic prosody & teleprompter
+ * telemetry kernel.
+ * Detects anxious L2 burst-and-freeze delivery (rapid speaking bursts followed
+ * by >= 2.0s mid-clause hesitation freezes that average out to a misleading
+ * overall WPM) and acoustically flags flat, unpaused verbatim script reading.
+ */
+export function computeWhisperAcousticTelemetry(params: {
+  segments?: readonly WhisperSegment[];
+  transcript: string;
+  verifiedDurationSec: number;
+  clientDurationSec?: number;
+  vadPhonationRatio?: number;
+}): WhisperAcousticTelemetry {
+  const cleanTranscript = params.transcript.trim();
+  const totalWords = cleanTranscript
+    ? cleanTranscript.split(/\s+/).filter(Boolean).length
+    : 0;
+
+  if (totalWords === 0) {
+    return {
+      phonationTimeRatio: 0,
+      maxMidClausePauseSec: 0,
+      maxInterSegmentPauseSec: 0,
+      hesitationFreezeCount: 0,
+      segmentWpmStdDev: 0,
+      burstFreezeDetected: false,
+      teleprompterScriptRisk: false,
+    };
+  }
+
+  const validSegments = (params.segments ?? [])
+    .filter((seg) => {
+      const hasWords = seg.text.trim().length > 0;
+      const validSpan =
+        Number.isFinite(seg.start) &&
+        Number.isFinite(seg.end) &&
+        seg.end > seg.start;
+      const isLikelyNoise =
+        typeof seg.no_speech_prob === 'number' &&
+        seg.no_speech_prob >= NOISE_PROBABILITY_THRESHOLD;
+      return hasWords && validSpan && !isLikelyNoise;
+    })
+    .sort((a, b) => a.start - b.start);
+
+  let segmentActiveSec = 0;
+  let maxMidClausePauseSec = 0;
+  let maxInterSegmentPauseSec = 0;
+  let hesitationFreezeCount = 0;
+  const qualifyingWpms: number[] = [];
+
+  for (let i = 0; i < validSegments.length; i += 1) {
+    const seg = validSegments[i]!;
+    const segDur = seg.end - seg.start;
+    segmentActiveSec += segDur;
+
+    const segWords = seg.text.trim().split(/\s+/).filter(Boolean).length;
+    if (segWords >= 4 && segDur >= 1.2) {
+      qualifyingWpms.push((segWords / segDur) * 60);
+    }
+
+    if (i > 0) {
+      const prev = validSegments[i - 1]!;
+      const gap = Math.max(0, seg.start - prev.end);
+      if (gap > maxInterSegmentPauseSec) {
+        maxInterSegmentPauseSec = gap;
+      }
+      if (gap >= 2.0) {
+        hesitationFreezeCount += 1;
+      }
+      const prevEndsTerminal = /[.?!]["'”’)\]]*$/.test(prev.text.trim());
+      if (!prevEndsTerminal && gap > maxMidClausePauseSec) {
+        maxMidClausePauseSec = gap;
+      }
+    }
+  }
+
+  const totalSegmentSpan =
+    validSegments.length > 0
+      ? Math.max(
+          validSegments[validSegments.length - 1]!.end,
+          validSegments[validSegments.length - 1]!.end - validSegments[0]!.start
+        )
+      : 0;
+
+  const clientDur =
+    typeof params.clientDurationSec === 'number' &&
+    Number.isFinite(params.clientDurationSec) &&
+    params.clientDurationSec > 0
+      ? params.clientDurationSec
+      : params.verifiedDurationSec;
+
+  const totalSpanSec = Math.max(
+    0.1,
+    params.verifiedDurationSec,
+    clientDur,
+    totalSegmentSpan
+  );
+
+  const hasValidVad =
+    typeof params.vadPhonationRatio === 'number' &&
+    Number.isFinite(params.vadPhonationRatio);
+  const boundedVad = hasValidVad
+    ? Math.min(1, Math.max(0, params.vadPhonationRatio!))
+    : null;
+
+  let rawPhonationRatio: number;
+  if (validSegments.length > 0) {
+    const segRatio = Math.min(1, Math.max(0, segmentActiveSec / totalSpanSec));
+    rawPhonationRatio =
+      boundedVad !== null ? 0.6 * boundedVad + 0.4 * segRatio : segRatio;
+  } else if (boundedVad !== null) {
+    rawPhonationRatio = boundedVad;
+  } else {
+    rawPhonationRatio = Math.min(
+      1,
+      Math.max(0, params.verifiedDurationSec / totalSpanSec)
+    );
+  }
+
+  const phonationTimeRatio = round2Decimals(
+    Math.min(1, Math.max(0, rawPhonationRatio))
+  );
+  const roundedMidClausePause = round2Decimals(maxMidClausePauseSec);
+  const roundedInterSegPause = round2Decimals(maxInterSegmentPauseSec);
+
+  let segmentWpmStdDev = 0;
+  let maxSegmentWpm = 0;
+  if (qualifyingWpms.length > 0) {
+    maxSegmentWpm = Math.max(...qualifyingWpms);
+  }
+  if (qualifyingWpms.length >= 2) {
+    const mean =
+      qualifyingWpms.reduce((acc, w) => acc + w, 0) / qualifyingWpms.length;
+    const variance =
+      qualifyingWpms.reduce((acc, w) => acc + (w - mean) ** 2, 0) /
+      qualifyingWpms.length;
+    segmentWpmStdDev = round2Decimals(Math.sqrt(variance));
+  }
+
+  const effectiveActiveSec = Math.max(
+    1,
+    params.verifiedDurationSec > 0 ? params.verifiedDurationSec : totalSpanSec
+  );
+  const overallWpm = (totalWords / effectiveActiveSec) * 60;
+
+  const burstFreezeDetected =
+    (hesitationFreezeCount >= 1 && maxSegmentWpm >= 185) ||
+    (roundedMidClausePause >= 2.2 && overallWpm >= 155);
+
+  const hasConversationalMarkers =
+    CONVERSATIONAL_FILLER_OR_REPAIR_RE.test(cleanTranscript);
+
+  const teleprompterScriptRisk =
+    totalWords >= 65 &&
+    qualifyingWpms.length >= 3 &&
+    hesitationFreezeCount === 0 &&
+    roundedInterSegPause < 0.28 &&
+    phonationTimeRatio >= 0.89 &&
+    segmentWpmStdDev <= 14 &&
+    !hasConversationalMarkers;
+
+  return {
+    phonationTimeRatio,
+    maxMidClausePauseSec: roundedMidClausePause,
+    maxInterSegmentPauseSec: roundedInterSegPause,
+    hesitationFreezeCount,
+    segmentWpmStdDev,
+    burstFreezeDetected,
+    teleprompterScriptRisk,
+  };
+}
+
 export type AudioUploadValidationResult =
   | { ok: true }
   | { ok: false; status: 400 | 413 | 415; error: string };

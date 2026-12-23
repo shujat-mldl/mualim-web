@@ -1,10 +1,12 @@
 import type {
+  CareerAcousticProsodyInput,
   CareerBarsDimensionId,
   CareerBarsDimensionScores,
   CareerEmployerBarId,
   CareerErrorGenomeId,
   CareerEvidenceSlotId,
   CareerEvidenceSlotSpec,
+  CareerExperienceTier,
   CareerHireVerdict,
   CareerPanelEvaluationResult,
   CareerPanelTrackCard,
@@ -14,8 +16,10 @@ import type {
 } from '../../types/career.ts';
 import {
   analyzeCareerTranscriptSignals,
+  applyCareerDepthPolicyCeilings,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_EMPLOYER_BAR_PROFILES,
+  computeSignalConceptCoverage,
   mapBarsToNhsZeroToThree,
 } from './rubric-math.ts';
 
@@ -57,14 +61,10 @@ const DATED_EPISODE_ANCHOR_RE =
   /\b(?:last\s+(?:week|month|year|quarter|winter|spring|summer|autumn|january|february|march|april|may|june|july|august|september|october|november|december)|in\s+20\d\d|\d+\s+(?:months?|weeks?|years?)\s+ago|during\s+(?:my|a\s+busy|a\s+winter|a\s+friday|a\s+sunday|an\s+afternoon|a\s+saturday)|on\s+ward\s+\d+|one\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|evening|morning|shift))\b/i;
 
 function matchesSlotKeywords(lower: string, slot: CareerEvidenceSlotSpec): boolean {
-  let hits = 0;
-  for (const kw of slot.triggerKeywords) {
+  return slot.triggerKeywords.some((kw) => {
     const clean = kw.trim().toLowerCase();
-    if (clean.length >= 3 && lower.includes(clean)) {
-      hits += 1;
-    }
-  }
-  return hits >= 1;
+    return clean.length >= 3 && computeSignalConceptCoverage(lower, [clean]) >= 1.0;
+  });
 }
 
 export function createInitialCareerProbingState(
@@ -153,6 +153,14 @@ export function advanceCareerInterviewerState(
     prevState.satisfiedSlotIds
   );
   const newlySatisfiedSlotIds: CareerEvidenceSlotId[] = [];
+  let unlockedUnanchoredMetricOnly = false;
+  const isUnanchoredMetricOnly =
+    signals.unanchoredRelativeMetricOnly &&
+    !hasVerifyMetricTag &&
+    !(
+      card.nhsExpectedBranch === 'abcde_sbar_acute_escalation' &&
+      ACUTE_CLINICAL_METRIC_RE.test(trimmed)
+    );
 
   for (const slot of card.evidenceSlots) {
     if (alreadySatisfied.has(slot.slotId)) continue;
@@ -201,7 +209,14 @@ export function advanceCareerInterviewerState(
       if (hasMetric && (signals.wordCount >= 16 || kwHit)) {
         newlySatisfiedSlotIds.push(slot.slotId);
         alreadySatisfied.add(slot.slotId);
-        positiveSignals.push('Slot Unlocked: Quantified Impact / Metric');
+        if (isUnanchoredMetricOnly) {
+          unlockedUnanchoredMetricOnly = true;
+          positiveSignals.push(
+            'Slot Unlocked (Partial Credibility): Relative percentage noted — anchor the exact starting baseline or denominator'
+          );
+        } else {
+          positiveSignals.push('Slot Unlocked: Quantified Impact / Metric');
+        }
       }
     } else if (slot.slotId === 'stakeholder_friction_or_reflection') {
       const hasReflection = FRICTION_REFLECTION_RE.test(trimmed);
@@ -244,7 +259,8 @@ export function advanceCareerInterviewerState(
   const goodDepthBonus = signals.wordCount >= 32;
 
   const positiveDelta =
-    newlySatisfiedSlotIds.length * 0.16 +
+    newlySatisfiedSlotIds.length * 0.16 -
+    (unlockedUnanchoredMetricOnly ? 0.08 : 0) +
     (strongAgencyBonus ? 0.08 : 0) +
     (goodDepthBonus ? 0.04 : 0);
 
@@ -419,10 +435,18 @@ export function buildDeterministicInterviewerFollowUp(params: {
     const previouslyProbed = nextState.trajectory
       .slice(0, -1)
       .some((t) => t.probedSlotId === targetSlot.slotId);
+    const hasVerifyTag = /\[VERIFY(?:\s+METRIC)?[^\]]*\]/i.test(
+      lastCandidateTranscript
+    );
+    const baseProbe = previouslyProbed
+      ? targetSlot.deeperFollowUpProbe
+      : targetSlot.skepticalProbeQuestion;
+    const baselineProbeSuffix =
+      signals.unanchoredRelativeMetricOnly && !hasVerifyTag
+        ? ' Also, what was the exact starting baseline or sample volume behind that percentage?'
+        : '';
     return {
-      interviewerReply: previouslyProbed
-        ? targetSlot.deeperFollowUpProbe
-        : targetSlot.skepticalProbeQuestion,
+      interviewerReply: `${baseProbe}${baselineProbeSuffix}`,
       panelCue: `[Probing missing slot: ${targetSlot.slotLabel}]`,
       shouldWrapUp: nextState.trajectory.length >= 5,
     };
@@ -468,6 +492,8 @@ export interface EvaluateCareerPanelLoopInput {
   employerBar: CareerEmployerBarId;
   turns: readonly CareerPanelTurnSubmission[];
   passBarsScore?: number;
+  experienceTier?: CareerExperienceTier;
+  acousticTelemetry?: CareerAcousticProsodyInput;
 }
 
 /**
@@ -503,7 +529,8 @@ export function evaluateCareerPanelProbingLoop(
   const combinedTranscript = combinedParts.join(' ');
   const aggregateSignals = analyzeCareerTranscriptSignals(
     combinedTranscript,
-    totalDurationSec > 0 ? totalDurationSec : undefined
+    totalDurationSec > 0 ? totalDurationSec : undefined,
+    input.acousticTelemetry
   );
 
   const satisfiedSlotIds = state.satisfiedSlotIds;
@@ -620,13 +647,25 @@ export function evaluateCareerPanelProbingLoop(
     }
   }
 
-  const dimensionScores: CareerBarsDimensionScores = {
+  const rawDimensionScores: CareerBarsDimensionScores = {
     ownership_agency: round2(clamp(ownership, 1, 5)),
     structure_concision: round2(clamp(structure, 1, 5)),
     tradeoff_rigor: round2(clamp(tradeoff, 1, 5)),
     impact_quantification: round2(clamp(impact, 1, 5)),
     executive_pragmatics: round2(clamp(pragmatics, 1, 5)),
   };
+
+  const depthPolicy = applyCareerDepthPolicyCeilings({
+    scores: rawDimensionScores,
+    signals: aggregateSignals,
+    experienceTier: input.experienceTier,
+    basePassBars: passBarsScore,
+    overallCeiling,
+    ceilingAlerts,
+    genomeSet,
+  });
+
+  const dimensionScores = depthPolicy.scores;
 
   let weightedSum = 0;
   let weightTotal = 0;
@@ -635,12 +674,11 @@ export function evaluateCareerPanelProbingLoop(
     weightTotal += profile.dimensionWeights[dim];
   }
 
+  const rawWeighted =
+    (weightTotal > 0 ? weightedSum / weightTotal : 1) -
+    depthPolicy.overallPenalty;
   const overallBars = round2(
-    clamp(
-      Math.min(weightTotal > 0 ? weightedSum / weightTotal : 1, overallCeiling),
-      1,
-      5
-    )
+    clamp(Math.min(rawWeighted, depthPolicy.overallCeiling), 1, 5)
   );
   const nhsEquivalentOutOf3 = profile.usesNhsZeroToThreeScale
     ? mapBarsToNhsZeroToThree(overallBars)
@@ -656,13 +694,14 @@ export function evaluateCareerPanelProbingLoop(
     nhsEquivalentOutOf3 !== null &&
     typeof profile.nhsMinPassScore === 'number'
       ? nhsEquivalentOutOf3 >= profile.nhsMinPassScore
-      : overallBars >= passBarsScore;
+      : overallBars >= depthPolicy.effectivePassBars;
 
   const passed =
     meetsTarget &&
     !mandatoryFloorBreached &&
     !state.terminatedBySkepticism &&
     !state.nhsBranchViolationDetected &&
+    !depthPolicy.downLevelScopeAlert &&
     slotCount >= 3;
 
   let hireVerdict: CareerHireVerdict;
@@ -726,6 +765,11 @@ export function evaluateCareerPanelProbingLoop(
       );
     }
   }
+  if (aggregateSignals.unanchoredRelativeMetricOnly && !hasVerifyMetricTag) {
+    upgradeActions.push(
+      'Anchor your relative percentage in a concrete starting baseline or sample volume (e.g., "from 500ms to 300ms across 1.2M daily requests") so skeptical panels trust the scale.'
+    );
+  }
   if (upgradeActions.length === 0) {
     upgradeActions.push(
       'All 4 committee evidence slots cleared — drill 2-Up Peer Co-Op to hold this precision with a live classmate.'
@@ -755,5 +799,9 @@ export function evaluateCareerPanelProbingLoop(
     upgradeActions: upgradeActions.slice(0, 3),
     triggeredErrorGenomeIds: Array.from(genomeSet),
     evaluatedBy: 'deterministic_rubric',
+    downLevelScopeAlert: depthPolicy.downLevelScopeAlert,
+    ...(depthPolicy.seniorityCalibrationNote
+      ? { seniorityCalibrationNote: depthPolicy.seniorityCalibrationNote }
+      : {}),
   };
 }

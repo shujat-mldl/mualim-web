@@ -14,6 +14,7 @@ import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import { authenticateSpeakingApi } from '@/lib/speaking/api-auth';
 import {
   computeVerifiedSpeechSec,
+  computeWhisperAcousticTelemetry,
   isWhisperSilenceHallucination,
   validateAudioUpload,
 } from '@/lib/speaking/helpers';
@@ -140,10 +141,20 @@ export async function POST(request: Request) {
       previewTranscript,
       clientDurationSec ?? 7
     );
+    const acousticTelemetry =
+      verifiedDurationSec > 0
+        ? computeWhisperAcousticTelemetry({
+            transcript: previewTranscript,
+            verifiedDurationSec,
+            clientDurationSec: clientDurationSec ?? 7,
+            vadPhonationRatio,
+          })
+        : undefined;
 
     const payload = transcribeResponseSchema.parse({
       transcript: previewTranscript,
       verifiedDurationSec,
+      ...(acousticTelemetry ? { acousticTelemetry } : {}),
     });
     return NextResponse.json(payload, { status: 200 });
   }
@@ -206,10 +217,21 @@ export async function POST(request: Request) {
       transcript,
       clientDurationSec
     );
+    const acousticTelemetry =
+      verifiedDurationSec > 0
+        ? computeWhisperAcousticTelemetry({
+            segments: parsedWhisper.data.segments,
+            transcript,
+            verifiedDurationSec,
+            clientDurationSec,
+            vadPhonationRatio,
+          })
+        : undefined;
 
     const payload = transcribeResponseSchema.parse({
       transcript: verifiedDurationSec > 0 ? transcript : '',
       verifiedDurationSec,
+      ...(acousticTelemetry ? { acousticTelemetry } : {}),
     });
 
     return NextResponse.json(payload, { status: 200 });

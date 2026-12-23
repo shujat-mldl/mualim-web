@@ -62,9 +62,20 @@ export const whisperVerboseResponseSchema = z.object({
   segments: z.array(whisperSegmentSchema).optional(),
 });
 
+export const acousticTelemetrySchema = z.object({
+  phonationTimeRatio: z.number().min(0).max(1),
+  maxMidClausePauseSec: z.number().min(0),
+  maxInterSegmentPauseSec: z.number().min(0),
+  hesitationFreezeCount: z.number().int().min(0),
+  segmentWpmStdDev: z.number().min(0),
+  burstFreezeDetected: z.boolean(),
+  teleprompterScriptRisk: z.boolean(),
+});
+
 export const transcribeResponseSchema = z.object({
   transcript: z.string(),
   verifiedDurationSec: z.number().int().min(0),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export const speakingTurnHistoryItemSchema = z.object({
@@ -302,6 +313,7 @@ export type SpeakingSessionCreateRequest = z.infer<
 export type SpeakingSessionCreateResponse = z.infer<
   typeof speakingSessionCreateResponseSchema
 >;
+export type AcousticTelemetry = z.infer<typeof acousticTelemetrySchema>;
 export type TranscribeResponse = z.infer<typeof transcribeResponseSchema>;
 export type SpeakingTurnRequest = z.infer<typeof speakingTurnRequestSchema>;
 export type SpeakingTurnResponse = z.infer<typeof speakingTurnResponseSchema>;

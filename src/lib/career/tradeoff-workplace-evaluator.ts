@@ -1,8 +1,10 @@
 import type {
+  CareerAcousticProsodyInput,
   CareerBarsDimensionId,
   CareerBarsDimensionScores,
   CareerEmployerBarId,
   CareerErrorGenomeId,
+  CareerExperienceTier,
   CareerHireVerdict,
   CareerTechnicalTradeoffEvaluationResult,
   CareerTechnicalTradeoffTrackPacket,
@@ -12,8 +14,10 @@ import type {
 } from '../../types/career.ts';
 import {
   analyzeCareerTranscriptSignals,
+  applyCareerDepthPolicyCeilings,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_EMPLOYER_BAR_PROFILES,
+  computeSignalConceptCoverage,
   mapBarsToNhsZeroToThree,
 } from './rubric-math.ts';
 
@@ -91,7 +95,8 @@ function firstNWords(text: string, n: number): string {
 function computeWeightedBars(
   dimensionScores: CareerBarsDimensionScores,
   employerBar: CareerEmployerBarId,
-  overallCeiling: number
+  overallCeiling: number,
+  overallPenalty = 0
 ): {
   overallBars: number;
   nhsEquivalentOutOf3: number | null;
@@ -105,12 +110,10 @@ function computeWeightedBars(
     weightedSum += dimensionScores[dim] * profile.dimensionWeights[dim];
     weightTotal += profile.dimensionWeights[dim];
   }
+  const rawWeighted =
+    (weightTotal > 0 ? weightedSum / weightTotal : 1) - overallPenalty;
   const overallBars = round2(
-    clamp(
-      Math.min(weightTotal > 0 ? weightedSum / weightTotal : 1, overallCeiling),
-      1,
-      5
-    )
+    clamp(Math.min(rawWeighted, overallCeiling), 1, 5)
   );
   const nhsEquivalentOutOf3 = profile.usesNhsZeroToThreeScale
     ? mapBarsToNhsZeroToThree(overallBars)
@@ -157,6 +160,8 @@ export interface EvaluateCareerTechnicalTradeoffInput {
   transcript: string;
   durationSec?: number;
   passBarsScore?: number;
+  experienceTier?: CareerExperienceTier;
+  acousticTelemetry?: CareerAcousticProsodyInput;
 }
 
 export function evaluateCareerTechnicalTradeoff(
@@ -169,7 +174,11 @@ export function evaluateCareerTechnicalTradeoff(
   const clean = transcript.trim();
   const lower = clean.toLowerCase();
 
-  const signals = analyzeCareerTranscriptSignals(clean, durationSec);
+  const signals = analyzeCareerTranscriptSignals(
+    clean,
+    durationSec,
+    input.acousticTelemetry
+  );
 
   // 1. Scope-Clarifier Gate scoring
   const selectedSet = new Set(selectedClarifierIds);
@@ -189,8 +198,8 @@ export function evaluateCareerTechnicalTradeoff(
   // 2. Trade-off comparison, 10x failure/flip trigger & ungrounded buzzwords
   EXPLICIT_TRADEOFF_RE.lastIndex = 0;
   const tradeoffMatches = clean.match(EXPLICIT_TRADEOFF_RE) ?? [];
-  const keywordHits = packet.requiredTradeoffKeywords.filter((kw) =>
-    lower.includes(kw.toLowerCase())
+  const keywordHits = packet.requiredTradeoffKeywords.filter(
+    (kw) => computeSignalConceptCoverage(lower, [kw]) >= 1.0
   );
   const namedExplicitTradeoff =
     tradeoffMatches.length >= 2 ||
@@ -328,7 +337,7 @@ export function evaluateCareerTechnicalTradeoff(
     );
   }
 
-  const dimensionScores: CareerBarsDimensionScores = {
+  const rawDimensionScores: CareerBarsDimensionScores = {
     ownership_agency: round2(clamp(ownership, 1, 5)),
     structure_concision: round2(clamp(structure, 1, 5)),
     tradeoff_rigor: round2(clamp(tradeoff, 1, 5)),
@@ -336,21 +345,39 @@ export function evaluateCareerTechnicalTradeoff(
     executive_pragmatics: round2(clamp(pragmatics, 1, 5)),
   };
 
+  const depthPolicy = applyCareerDepthPolicyCeilings({
+    scores: rawDimensionScores,
+    signals,
+    experienceTier: input.experienceTier,
+    basePassBars: passBarsScore,
+    overallCeiling,
+    ceilingAlerts,
+    genomeSet,
+  });
+
+  const dimensionScores = depthPolicy.scores;
+
   const { overallBars, nhsEquivalentOutOf3, mandatoryFloorBreached } =
-    computeWeightedBars(dimensionScores, employerBar, overallCeiling);
+    computeWeightedBars(
+      dimensionScores,
+      employerBar,
+      depthPolicy.overallCeiling,
+      depthPolicy.overallPenalty
+    );
 
   const meetsTarget =
     profile.usesNhsZeroToThreeScale &&
     nhsEquivalentOutOf3 !== null &&
     typeof profile.nhsMinPassScore === 'number'
       ? nhsEquivalentOutOf3 >= profile.nhsMinPassScore
-      : overallBars >= passBarsScore;
+      : overallBars >= depthPolicy.effectivePassBars;
 
   const passed =
     meetsTarget &&
     !mandatoryFloorBreached &&
     !jumpedWithoutClarifying &&
     namedExplicitTradeoff &&
+    !depthPolicy.downLevelScopeAlert &&
     signals.wordCount >= 25;
 
   const hireVerdict = resolveVerdict(passed, overallBars);
@@ -444,6 +471,10 @@ export function evaluateCareerTechnicalTradeoff(
     upgradeActions: upgradeActions.slice(0, 3),
     triggeredErrorGenomeIds: Array.from(genomeSet),
     evaluatedBy: 'deterministic_rubric',
+    downLevelScopeAlert: depthPolicy.downLevelScopeAlert,
+    ...(depthPolicy.seniorityCalibrationNote
+      ? { seniorityCalibrationNote: depthPolicy.seniorityCalibrationNote }
+      : {}),
   };
 }
 
@@ -459,6 +490,8 @@ export interface EvaluateCareerWorkplaceAuthorityInput {
   turn1DurationSec?: number;
   turn2DurationSec?: number;
   passBarsScore?: number;
+  experienceTier?: CareerExperienceTier;
+  acousticTelemetry?: CareerAcousticProsodyInput;
 }
 
 function genreRequiresBlufOpening(genre: CareerWorkplaceGenre): boolean {
@@ -498,7 +531,11 @@ export function evaluateCareerWorkplaceAuthority(
       ? (turn1DurationSec ?? 0) + (turn2DurationSec ?? 0)
       : undefined;
 
-  const signals = analyzeCareerTranscriptSignals(combined, totalDurationSec);
+  const signals = analyzeCareerTranscriptSignals(
+    combined,
+    totalDurationSec,
+    input.acousticTelemetry
+  );
   const opening30 = firstNWords(clean1, 30);
 
   // 1. Folding / Apology / Diary Trap detection
@@ -535,8 +572,8 @@ export function evaluateCareerWorkplaceAuthority(
   }
 
   // 3. Explicit Options / Counter-Proposal & Boundary Hold
-  const anchorSignalHits = packet.requiredAnchorOrBlufSignals.filter((sig) =>
-    combinedLower.includes(sig.toLowerCase())
+  const anchorSignalHits = packet.requiredAnchorOrBlufSignals.filter(
+    (sig) => computeSignalConceptCoverage(combinedLower, [sig]) >= 1.0
   );
   const statedOptionsOrCounterProposal =
     OPTIONS_OR_COUNTER_RE.test(combined) || anchorSignalHits.length >= 2;
@@ -679,7 +716,7 @@ export function evaluateCareerWorkplaceAuthority(
     );
   }
 
-  const dimensionScores: CareerBarsDimensionScores = {
+  const rawDimensionScores: CareerBarsDimensionScores = {
     ownership_agency: round2(clamp(ownership, 1, 5)),
     structure_concision: round2(clamp(structure, 1, 5)),
     tradeoff_rigor: round2(clamp(tradeoff, 1, 5)),
@@ -687,15 +724,32 @@ export function evaluateCareerWorkplaceAuthority(
     executive_pragmatics: round2(clamp(pragmatics, 1, 5)),
   };
 
+  const depthPolicy = applyCareerDepthPolicyCeilings({
+    scores: rawDimensionScores,
+    signals,
+    experienceTier: input.experienceTier,
+    basePassBars: passBarsScore,
+    overallCeiling,
+    ceilingAlerts,
+    genomeSet,
+  });
+
+  const dimensionScores = depthPolicy.scores;
+
   const { overallBars, nhsEquivalentOutOf3, mandatoryFloorBreached } =
-    computeWeightedBars(dimensionScores, employerBar, overallCeiling);
+    computeWeightedBars(
+      dimensionScores,
+      employerBar,
+      depthPolicy.overallCeiling,
+      depthPolicy.overallPenalty
+    );
 
   const meetsTarget =
     profile.usesNhsZeroToThreeScale &&
     nhsEquivalentOutOf3 !== null &&
     typeof profile.nhsMinPassScore === 'number'
       ? nhsEquivalentOutOf3 >= profile.nhsMinPassScore
-      : overallBars >= passBarsScore;
+      : overallBars >= depthPolicy.effectivePassBars;
 
   const passed =
     meetsTarget &&
@@ -703,6 +757,7 @@ export function evaluateCareerWorkplaceAuthority(
     landedBlufOrAnchorOpening &&
     heldBoundaryUnderPushback &&
     !overranStandupTimebox &&
+    !depthPolicy.downLevelScopeAlert &&
     signals.wordCount >= 22;
 
   const hireVerdict = resolveVerdict(passed, overallBars);
@@ -792,5 +847,9 @@ export function evaluateCareerWorkplaceAuthority(
     upgradeActions: upgradeActions.slice(0, 3),
     triggeredErrorGenomeIds: Array.from(genomeSet),
     evaluatedBy: 'deterministic_rubric',
+    downLevelScopeAlert: depthPolicy.downLevelScopeAlert,
+    ...(depthPolicy.seniorityCalibrationNote
+      ? { seniorityCalibrationNote: depthPolicy.seniorityCalibrationNote }
+      : {}),
   };
 }

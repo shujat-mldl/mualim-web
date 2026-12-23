@@ -142,6 +142,21 @@ export interface CareerDimensionVerdict {
   floorBreached: boolean;
 }
 
+export interface CareerAcousticProsodyInput {
+  phonationTimeRatio?: number;
+  maxMidClausePauseSec?: number;
+  maxInterSegmentPauseSec?: number;
+  hesitationFreezeCount?: number;
+  segmentWpmStdDev?: number;
+  burstFreezeDetected?: boolean;
+  teleprompterScriptRisk?: boolean;
+}
+
+export type CareerPolitenessRegisterStatus =
+  | 'balanced_executive_parity'
+  | 'over_deferential_servile'
+  | 'unmitigated_blunt_imperative';
+
 export interface CareerHireReadinessVerdict {
   employerBarId: CareerEmployerBarId;
   employerBarName: string;
@@ -156,6 +171,8 @@ export interface CareerHireReadinessVerdict {
   reasons: string[];
   upgradeActions: string[];
   dimensionVerdicts: CareerDimensionVerdict[];
+  seniorityCalibrationNote?: string;
+  downLevelScopeAlert?: boolean;
 }
 
 export interface CareerTranscriptSignalAnalysis {
@@ -164,15 +181,26 @@ export interface CareerTranscriptSignalAnalysis {
   collectiveWeCount: number;
   agencyRatio: number;
   hasCollectiveWeMasking: boolean;
+  actionClauseWeCount: number;
+  outcomeClauseWeCount: number;
+  inclusiveOutcomeWeShared: boolean;
   quantifiedMetricMatches: string[];
   missingQuantifiedResult: boolean;
+  metricHasBaselineOrDenominator: boolean;
+  unanchoredRelativeMetricOnly: boolean;
   honorificOrApologyMatches: string[];
+  pakistaniCorporateCalqueMatches: string[];
+  bluntImperativeMatches: string[];
+  politenessRegisterStatus: CareerPolitenessRegisterStatus;
   passiveEvasionMatches: string[];
   hypotheticalDriftMatches: string[];
   structureSignpostMatches: string[];
+  systemicOrgLeverageSignals: string[];
   estimatedWpm: number | null;
   wpmStatus: 'unknown' | 'too_slow' | 'optimal_125_155' | 'too_fast';
   setupShareEstimatePct: number | null;
+  acousticBurstFreezeDetected: boolean;
+  acousticTeleprompterRisk: boolean;
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
   coachingFlags: string[];
 }
@@ -560,6 +588,8 @@ export interface CareerTechnicalTradeoffEvaluationResult {
   upgradeActions: string[];
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+  seniorityCalibrationNote?: string;
+  downLevelScopeAlert?: boolean;
 }
 
 /* ============================================================================
@@ -622,6 +652,8 @@ export interface CareerWorkplaceAuthorityEvaluationResult {
   upgradeActions: string[];
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+  seniorityCalibrationNote?: string;
+  downLevelScopeAlert?: boolean;
 }
 
 export type CareerStudioStage =
@@ -662,6 +694,8 @@ export interface CareerPanelEvaluationResult {
   upgradeActions: string[];
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+  seniorityCalibrationNote?: string;
+  downLevelScopeAlert?: boolean;
 }
 
 export interface CareerColdCameraTelemetry {
@@ -688,6 +722,8 @@ export interface CareerBehavioralEvaluationResult {
   upgradeActions: string[];
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+  seniorityCalibrationNote?: string;
+  downLevelScopeAlert?: boolean;
 }
 
 export interface CareerGenomeRecallItem {

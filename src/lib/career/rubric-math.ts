@@ -1,12 +1,15 @@
 import type {
+  CareerAcousticProsodyInput,
   CareerBarsDimensionId,
   CareerBarsDimensionScores,
   CareerDimensionVerdict,
   CareerEmployerBarId,
   CareerEmployerBarProfile,
   CareerErrorGenomeId,
+  CareerExperienceTier,
   CareerHireReadinessVerdict,
   CareerHireVerdict,
+  CareerPolitenessRegisterStatus,
   CareerStoryArchetypeSlot,
   CareerTranscriptSignalAnalysis,
 } from '../../types/career.ts';
@@ -322,6 +325,31 @@ const HONORIFIC_APOLOGY_PATTERNS: readonly RegExp[] = [
   /\bwith\s+due\s+respect,?\s+sir\b/gi,
 ];
 
+const PAKISTANI_CORPORATE_CALQUE_PATTERNS: readonly RegExp[] = [
+  /\bas\s+per\s+my\s+(?:humble|small|limited)\s+(?:understanding|opinion|knowledge)\b/gi,
+  /\bactually\s+i\s+am\s+just\s+trying\s+to\s+say\b/gi,
+  /\bto\s+be\s+very\s+honest\s+with\s+you,?\s+sir\b/gi,
+  /\bi\s+myself\s+personally\s+am\s+thinking\b/gi,
+  /\b(?:we|i)\s+(?:are|am)\s+having\s+(?:three|two|four|some|many)\s+(?:issues|doubts|bottlenecks|problems)\b/gi,
+  /\bkindly\s+revert\s+back\b/gi,
+  /\bdo\s+one\s+thing\b/gi,
+  /\bsame\s+to\s+same\b/gi,
+];
+
+const UNMITIGATED_BLUNT_IMPERATIVE_PATTERNS: readonly RegExp[] = [
+  /\byou\s+(?:must|have\s+to|need\s+to)\s+(?:drop|cancel|stop|fix|accept)\b/gi,
+  /\bthat\s+(?:idea|plan|estimate|design)\s+makes\s+no\s+sense\b/gi,
+  /\bi\s+refuse\s+to\s+(?:do|work|accept)\b/gi,
+  /\byou\s+are\s+wrong\s+about\b/gi,
+  /\bnot\s+my\s+(?:job|problem|fault)\b/gi,
+];
+
+const HARD_FACE_THREAT_RE =
+  /\b(?:that\s+(?:idea|plan|estimate|design)\s+makes\s+no\s+sense|i\s+refuse\s+to\s+(?:do|work|accept)|you\s+are\s+wrong\s+about|not\s+my\s+(?:job|problem|fault))\b/i;
+
+const COLLABORATIVE_MITIGATOR_RE =
+  /\b(?:to\s+protect|let'?s\s+(?:trade\s+off|align|review|weigh|evaluate|prioriti[sz]e)|could\s+we|would\s+you\s+be\s+open\s+to|option\s+[ab12]|given\s+(?:the\s+)?(?:sla|deadline|scope|constraint|data|risk)|from\s+a\s+(?:reliability|patient-?safety|customer|delivery)\s+standpoint)\b/i;
+
 const PASSIVE_EVASION_PATTERNS: readonly RegExp[] = [
   /\bmistakes?\s+were\s+made\b/gi,
   /\b(?:the\s+)?deadline\s+was\s+missed\b/gi,
@@ -345,11 +373,341 @@ const QUANTIFIED_METRIC_PATTERNS: readonly RegExp[] = [
   /\b(?:reduced|cut|saved|increased|boosted|improved|grew|accelerated|eliminated)\b[^.?!]{0,40}\b\d+/gi,
 ];
 
+const ANCHORED_BASELINE_OR_DENOMINATOR_PATTERNS: readonly RegExp[] = [
+  /\bfrom\s+(?:~|about\s+|roughly\s+)?(?:[$£€]|PKR\s*|USD\s*|GBP\s*)?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:%|percent|ms|s\b|sec(?:ond)?s?|mins?|minutes?|hours?|hrs?|days?|weeks?|months?|x|k|m|million|thousand|beds?|patients?|users?|tickets?|orders?|errors?|incidents?|mg|mmhg))?\s+(?:down\s+|up\s+)?to\s+(?:~|about\s+|roughly\s+)?(?:[$£€]|PKR\s*|USD\s*|GBP\s*)?\d+(?:,\d{3})*(?:\.\d+)?/gi,
+  /\bby\s+\d+(?:\.\d+)?\s*(?:%|percent)\s*\(?\s*(?:from|down\s+from|up\s+from)\b/gi,
+  /\b(?:across|out\s+of|over|among|spanning|serving|handling)\s+(?:~|about\s+|over\s+|nearly\s+)?\d+(?:,\d{3})*(?:\.\d+)?\s*(?:k\b|m\b|million|thousand)?\s*(?:daily\s+|monthly\s+|weekly\s+|annual\s+|active\s+|concurrent\s+|total\s+|launch-?week\s+)?(?:services?|patients?|users?|customers?|requests?|orders?|tickets?|clinics?|wards?|beds?|schools?|students?|engineers?|teams?|queries|transactions|endpoints|records|cases|deployments|releases|servers?|nodes?|accounts?|shifts?|calls?|invoices?|skus?)\b/gi,
+  /\b(?:p50|p90|p95|p99)\b[^.?!]{0,35}\d+/gi,
+  /\d+[^.?!]{0,35}\b(?:p50|p90|p95|p99)\b/gi,
+  /\bwithin\s+\d+(?:\.\d+)?\s*(?:ms|seconds?|secs?|mins?|minutes?|hours?|hrs?|days?|weeks?|months?|sprints?|quarters?)\b/gi,
+  /\bn\s*=\s*\d+/gi,
+  /\b(?:compared\s+(?:against|to|with)\s+(?:a\s+|our\s+|the\s+)?baseline|vs\.?\s+(?:a\s+|our\s+|the\s+)?baseline|baseline\s+of\s+\d+|down\s+from\s+\d+|up\s+from\s+\d+)\b/gi,
+  /(?:\$|£|€|PKR|USD|GBP)\s*\d+(?:,\d{3})*(?:\.\d+)?/gi,
+  /\b(?:saved|cut|reduced|recovered|freed)\s+(?:~|about\s+|over\s+)?\d+(?:,\d{3})*(?:\.\d+)?\s*(?:ms|seconds?|secs?|mins?|minutes?|hours?|hrs?|days?|weeks?|months?|beds?|tickets?|orders?|patients?|users?|errors?)\b/gi,
+  /\bzero\s+(?:rollbacks?|incidents?|errors?|downtime|regressions?|adverse|missed|defects?)\b/gi,
+  /\[VERIFY(?:\s+METRIC)?[^\]]*\]/gi,
+];
+
+const SYSTEMIC_ORG_LEVERAGE_PATTERNS: readonly RegExp[] = [
+  /\bcross-?(?:team|functional|squad|department|org|ward|discipline)\b/gi,
+  /\borg-?wide\b|\bcompany-?wide\b|\btrust-?wide\b|\bplatform-?wide\b/gi,
+  /\brunbooks?\b/gi,
+  /\bguardrails?\b/gi,
+  /\bRFCs?\b|\bADR\b|\bdesign\s+doc(?:ument)?s?\b/gi,
+  /\barchitecture\b|\barchitect(?:ed|ing)\b/gi,
+  /\bmentor(?:ed|ing|ship)?\b|\bcoach(?:ed|ing)\b/gi,
+  /\bstandardi[sz](?:ed|ing|ation)\b/gi,
+  /\bgovernance\b/gi,
+  /\bpolic(?:y|ies)\b/gi,
+  /\bpost-?mortems?\b/gi,
+  /\bSLAs?\b|\bSLOs?\b/gi,
+  /\bmulti-?(?:region|tenant|squad|team|site|clinic|ward)\b/gi,
+  /\bstakeholders?\b/gi,
+  /\bdirectors?\b|\bVPs?\b|\bvice\s+president\b|\bprincipal\b|\bstaff\s+engineer\b|\bclinical\s+lead\b|\bexecutive\s+sponsor\b/gi,
+  /\bclinical\s+audits?\b/gi,
+  /\bprotocols?\b/gi,
+  /\bpathways?\b/gi,
+  /\bpartner\s+squads?\b|\b(?:two|three|four|multiple)\s+(?:partner\s+)?(?:teams?|squads?|departments?|wards?|clinics?)\b/gi,
+];
+
+const CLAUSE_PERSONAL_ACTION_RE =
+  /\bI\s+(?:personally\s+)?(?:architected|led|built|designed|redesigned|isolated|audited|proposed|decided|negotiated|escalated|refactored|shipped|resolved|authored|aligned|coordinated|challenged|analyzed|analysed|prioriti[sz]ed|implemented|created|rebuilt|launched|migrated|standardized|standardised|prototyped|validated|reviewed|documented|flagged|scheduled|structured|restructured|cut|reduced|saved|drove|owned|paused|listened|debriefed|checked|benchmarked|countered|anchored|mapped|took|stepped|weighed|ruled|traced|profiled|segmented|reconciled|triaged|partnered|interviewed|mobilized|surveyed|trained|recorded|wrote|tracked|met|piloted|modeled|phoned|sent|categorized|merged|co-designed|lifted|persuaded|helped|raised|accelerated|preserved|secured|eliminated|prevented|rescued|volunteered|initiated|tested|monitored|updated|confirmed|apologized|refused|pivoted|deleted|replaced|adjusted|chose|rejected|ran|executed|delivered|managed|spearheaded|orchestrated|established|introduced|defined|configured|deployed|streamlined|automated|debugged|diagnosed|investigated|presented|facilitated|mentored|fixed|patched)\b/gi;
+
+const OUTCOME_CLAUSE_MARKER_RE =
+  /\b(?:as\s+a\s+result|together\s+we|in\s+the\s+end|ultimately|which\s+meant\s+(?:our|we)|across\s+the\s+(?:org|organization|company|trust|ward|department)\s+we\s+(?:achieved|cut|reduced|delivered|shipped|saved|improved|eliminated|hit|met)|our\s+(?:team|squad|group|unit|ward|org)\s+(?:shipped|delivered|achieved|cut|reduced|saved|hit|met|closed|launched|passed|avoided|maintained|retained)|(?:we|our\s+team)\s+(?:cut|reduced|saved|achieved|shipped|delivered|eliminated|improved|grew|lifted|boosted|lowered|avoided)\b[^.?!]{0,60}(?:\d+|zero\s+(?:rollbacks?|incidents?|errors?|downtime|regressions?)))/i;
+
 const STRUCTURE_SIGNPOST_PATTERNS: readonly RegExp[] = [
   /\b(?:first|firstly|second|secondly|third|finally)\b/gi,
   /\b(?:specifically|the\s+trade-?off|as\s+a\s+result|the\s+bottom\s+line|bottom\s+line)\b/gi,
   /\b(?:my\s+specific\s+role|what\s+i\s+decided|looking\s+back|going\s+forward)\b/gi,
 ];
+
+const SIGNAL_STOP_WORDS = new Set([
+  'with',
+  'that',
+  'from',
+  'this',
+  'into',
+  'your',
+  'their',
+  'were',
+  'have',
+  'what',
+  'when',
+  'over',
+  'under',
+  'about',
+  'then',
+  'than',
+  'been',
+  'will',
+  'would',
+  'could',
+  'should',
+  'they',
+  'them',
+  'some',
+  'more',
+  'only',
+  'also',
+  'very',
+  'just',
+  'each',
+  'both',
+  'must',
+  'does',
+  'done',
+  'onto',
+  'after',
+  'before',
+  'through',
+  'without',
+  'between',
+  'using',
+]);
+
+/**
+ * Gap I2 — Shared anti-gaming multi-concept signal matching helper.
+ * Filters stop/filler words, uses 5-char root prefix stemming (e.g. "escalated"
+ * <-> "escalation", "prioritized" <-> "prioritize"), and requires >= 50% of
+ * substantive tokens in a 2+ token phrase (or exact token for 1-token signals)
+ * for full 1.0 credit (0.4 partial credit for 1 hit on a 3+ token phrase).
+ */
+export function computeSignalConceptCoverage(
+  lowerTranscript: string,
+  requiredSignals: readonly string[]
+): number {
+  if (requiredSignals.length === 0) return 0.7;
+  const transcriptWords = lowerTranscript
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+  const matchesSubstantiveToken = (tok: string): boolean => {
+    if (tok.length >= 5) {
+      const root = tok.slice(0, 5);
+      return (
+        transcriptWords.some((w) => w.startsWith(root)) ||
+        lowerTranscript.includes(tok)
+      );
+    }
+    if (tok.length === 4) {
+      return transcriptWords.some((w) => w === tok || w.startsWith(tok));
+    }
+    return transcriptWords.some((w) => w === tok || w === `${tok}s`);
+  };
+
+  let totalCredit = 0;
+  let countedSignals = 0;
+
+  for (const sig of requiredSignals) {
+    const rawTokens = sig
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean);
+    let substantiveTokens = rawTokens.filter(
+      (t) => t.length >= 4 && !SIGNAL_STOP_WORDS.has(t)
+    );
+    if (substantiveTokens.length === 0) {
+      substantiveTokens = rawTokens.filter(
+        (t) => t.length >= 3 && !SIGNAL_STOP_WORDS.has(t)
+      );
+    }
+    if (substantiveTokens.length === 0) continue;
+
+    countedSignals += 1;
+    let hits = 0;
+    for (const tok of substantiveTokens) {
+      if (matchesSubstantiveToken(tok)) {
+        hits += 1;
+      }
+    }
+
+    if (substantiveTokens.length === 1) {
+      totalCredit += hits >= 1 ? 1.0 : 0;
+    } else if (hits / substantiveTokens.length >= 0.5) {
+      totalCredit += 1.0;
+    } else if (hits >= 1) {
+      totalCredit += 0.4;
+    }
+  }
+
+  if (countedSignals === 0) return 0.7;
+  return round2(totalCredit / countedSignals);
+}
+
+export interface CareerExperienceTierCalibration {
+  tier: CareerExperienceTier;
+  label: string;
+  targetBarsOffset: number;
+  targetBarsFloor: number;
+  impactGraceBonus: number;
+  requiresSystemicLeverageForSeniorBar: boolean;
+  seniorScopeTradeoffCap: number;
+  seniorScopeOverallCap: number;
+  bluntImperativePragmaticsCap: number;
+}
+
+/**
+ * Gap H1 — Live experience_tier seniority scope calibration profile.
+ * - fresh_grad: forgiving on org-wide scope (+0.15 impact grace when clean
+ *   execution/reflection present; target offset -0.10 floored >= 3.45)
+ * - early_career (default): baseline 1.0x employer hiring bar floors
+ * - senior_lead: enforces cross-team/systemic leverage check (down-level alert
+ *   capping tradeoff_rigor <= 3.55 & overallBars <= 3.70 when 0 systemic signals)
+ */
+export function resolveExperienceTierCalibration(
+  tier: CareerExperienceTier = 'early_career'
+): CareerExperienceTierCalibration {
+  if (tier === 'fresh_grad') {
+    return {
+      tier: 'fresh_grad',
+      label: 'Fresh Grad / Early Intern',
+      targetBarsOffset: -0.1,
+      targetBarsFloor: 3.45,
+      impactGraceBonus: 0.15,
+      requiresSystemicLeverageForSeniorBar: false,
+      seniorScopeTradeoffCap: 5.0,
+      seniorScopeOverallCap: 5.0,
+      bluntImperativePragmaticsCap: 3.1,
+    };
+  }
+  if (tier === 'senior_lead') {
+    return {
+      tier: 'senior_lead',
+      label: 'Senior / Staff / Lead',
+      targetBarsOffset: 0,
+      targetBarsFloor: 3.8,
+      impactGraceBonus: 0,
+      requiresSystemicLeverageForSeniorBar: true,
+      seniorScopeTradeoffCap: 3.55,
+      seniorScopeOverallCap: 3.7,
+      bluntImperativePragmaticsCap: 3.0,
+    };
+  }
+  return {
+    tier: 'early_career',
+    label: 'Early-Career IC (1–4 yrs)',
+    targetBarsOffset: 0,
+    targetBarsFloor: 3.6,
+    impactGraceBonus: 0,
+    requiresSystemicLeverageForSeniorBar: false,
+    seniorScopeTradeoffCap: 5.0,
+    seniorScopeOverallCap: 5.0,
+    bluntImperativePragmaticsCap: 3.1,
+  };
+}
+
+export interface CareerDepthPolicyCeilingsInput {
+  scores: CareerBarsDimensionScores;
+  signals: CareerTranscriptSignalAnalysis;
+  experienceTier?: CareerExperienceTier;
+  basePassBars: number;
+  overallCeiling: number;
+  ceilingAlerts: string[];
+  genomeSet: Set<CareerErrorGenomeId>;
+}
+
+export interface CareerDepthPolicyCeilingsOutput {
+  scores: CareerBarsDimensionScores;
+  overallCeiling: number;
+  overallPenalty: number;
+  effectivePassBars: number;
+  downLevelScopeAlert: boolean;
+  seniorityCalibrationNote?: string;
+}
+
+/**
+ * Shared Wave DEPTH-1 policy enforcement helper invoked by all Career
+ * evaluators and post-Groq calibration passes in actions.ts.
+ */
+export function applyCareerDepthPolicyCeilings(
+  input: CareerDepthPolicyCeilingsInput
+): CareerDepthPolicyCeilingsOutput {
+  const tier = input.experienceTier ?? 'early_career';
+  const tierCal = resolveExperienceTierCalibration(tier);
+  const scores: CareerBarsDimensionScores = { ...input.scores };
+  let overallCeiling = input.overallCeiling;
+  let overallPenalty = 0;
+  let downLevelScopeAlert = false;
+  let seniorityCalibrationNote: string | undefined;
+
+  // 1. Two-sided Brown & Levinson politeness calibration (Gap L3)
+  if (input.signals.politenessRegisterStatus === 'unmitigated_blunt_imperative') {
+    scores.executive_pragmatics = Math.min(
+      scores.executive_pragmatics,
+      tierCal.bluntImperativePragmaticsCap
+    );
+    input.genomeSet.add('eg_car_07_indirect_pushback_offer_folding');
+    input.ceilingAlerts.push(
+      `Blunt Imperative Politeness Ceiling: Unmitigated face-threatening directive ("${input.signals.bluntImperativeMatches[0] ?? 'blunt imperative'}") caps Executive Pragmatics <= ${tierCal.bluntImperativePragmaticsCap.toFixed(1)} — pair firm boundaries with collaborative trade-off framing.`
+    );
+  }
+
+  // 2. Acoustic prosody burst-freeze & teleprompter script risk (Gap L1)
+  if (input.signals.acousticBurstFreezeDetected) {
+    scores.executive_pragmatics = Math.min(scores.executive_pragmatics, 3.3);
+    input.genomeSet.add('eg_car_10_burst_freeze_rate_dysfluency');
+    input.ceilingAlerts.push(
+      'Acoustic Burst-and-Freeze Ceiling: Rapid speaking bursts interrupted by >= 2.0s mid-clause hesitation freezes cap Executive Pragmatics <= 3.3.'
+    );
+  }
+  if (input.signals.acousticTeleprompterRisk) {
+    scores.executive_pragmatics = Math.min(scores.executive_pragmatics, 3.2);
+    overallPenalty += 0.35;
+    input.genomeSet.add('eg_car_05_rehearsed_script_probe_collapse');
+    input.ceilingAlerts.push(
+      'Acoustic Teleprompter Risk (-0.35 BARS): Flat unpaused speaking variance signals verbatim script reading — switch to a 3-bullet scratchpad.'
+    );
+  }
+
+  // 3. Experience-tier seniority scope calibration (Gap H1)
+  const effectivePassBars =
+    tier === 'fresh_grad'
+      ? round2(Math.max(tierCal.targetBarsFloor, input.basePassBars + tierCal.targetBarsOffset))
+      : input.basePassBars;
+
+  if (tier === 'fresh_grad') {
+    if (
+      tierCal.impactGraceBonus > 0 &&
+      input.signals.wordCount >= 25 &&
+      !input.signals.hasCollectiveWeMasking
+    ) {
+      scores.impact_quantification = round2(
+        clamp(scores.impact_quantification + tierCal.impactGraceBonus, 1, 5)
+      );
+    }
+    seniorityCalibrationNote =
+      'Fresh Grad / Early Intern calibration applied: credits clear personal contribution and execution rigor on scoped tasks without requiring org-wide authority.';
+  } else if (tier === 'senior_lead') {
+    if (
+      tierCal.requiresSystemicLeverageForSeniorBar &&
+      input.signals.systemicOrgLeverageSignals.length === 0
+    ) {
+      downLevelScopeAlert = true;
+      scores.tradeoff_rigor = Math.min(
+        scores.tradeoff_rigor,
+        tierCal.seniorScopeTradeoffCap
+      );
+      overallCeiling = Math.min(overallCeiling, tierCal.seniorScopeOverallCap);
+      const alertMsg =
+        'Senior/Staff Scope Alert (Down-Level Risk): Story stayed within single-contributor task execution without cross-team alignment, systemic prevention, or org-level leverage.';
+      input.ceilingAlerts.push(alertMsg);
+      seniorityCalibrationNote = alertMsg;
+    } else {
+      seniorityCalibrationNote = `Senior / Staff / Lead scope cleared (${input.signals.systemicOrgLeverageSignals.slice(0, 3).join(', ')}).`;
+    }
+  }
+
+  return {
+    scores,
+    overallCeiling,
+    overallPenalty,
+    effectivePassBars,
+    downLevelScopeAlert,
+    ...(seniorityCalibrationNote ? { seniorityCalibrationNote } : {}),
+  };
+}
 
 function collectRegexMatches(
   text: string,
@@ -371,13 +729,15 @@ function collectRegexMatches(
 
 /**
  * Pure deterministic transcript signal analyzer auditing I-O hiring-committee
- * markers: First-Person "I"-to-"We" Agency Ratio, quantified metrics,
- * honorific/apology over-deference, passive evasion, hypothetical drift,
- * structural signposts, and accent-neutral 125–155 WPM comprehensibility pace.
+ * markers: Clause-aware "I"-vs-Outcome-"We" agency, quantified baseline-to-delta
+ * denominator forensics, Pakistani corporate L1-Urdu calques, two-sided Brown &
+ * Levinson politeness calibration, systemic org-leverage signals, passive evasion,
+ * hypothetical drift, structural signposts, and Whisper acoustic prosody.
  */
 export function analyzeCareerTranscriptSignals(
   transcript: string,
-  durationSec?: number
+  durationSec?: number,
+  acoustic?: CareerAcousticProsodyInput
 ): CareerTranscriptSignalAnalysis {
   const trimmed = transcript.trim();
   const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
@@ -390,11 +750,69 @@ export function analyzeCareerTranscriptSignals(
 
   const firstPersonSingularCount = firstPersonMatches.length;
   const collectiveWeCount = collectiveWeMatches.length;
+
+  // Clause-aware Setup/Action vs. Result/Outcome segmentation (Gap L2)
+  const rawClauses = trimmed
+    ? trimmed
+        .split(/(?:[.?!\n]+|;\s*|,\s+(?=(?:and\s+)?(?:as\s+a\s+result|together\s+we|in\s+the\s+end|ultimately|which\s+meant|across\s+the\s+(?:org|organization|company|trust|ward|department))))/i)
+        .map((c) => c.trim())
+        .filter(Boolean)
+    : [];
+
+  let actionClauseWeCount = 0;
+  let outcomeClauseWeCount = 0;
+  let priorPersonalActionCount = 0;
+  let totalPersonalActionCount = 0;
+
+  for (let i = 0; i < rawClauses.length; i += 1) {
+    const clause = rawClauses[i]!;
+    const clauseWeCount = (
+      clause.match(/\b(?:we|we're|we've|we'd|we'll|our|ours|us)\b/gi) ?? []
+    ).length;
+    const clausePersonalActions = (
+      clause.match(CLAUSE_PERSONAL_ACTION_RE) ?? []
+    ).length;
+    const isFinalClause = i === rawClauses.length - 1;
+    const hasQuantifiedInClause =
+      collectRegexMatches(clause, QUANTIFIED_METRIC_PATTERNS).length > 0 ||
+      /\bzero\s+(?:rollbacks?|incidents?|errors?|downtime|regressions?)\b/i.test(
+        clause
+      );
+    const hasExplicitOutcomeMarker = OUTCOME_CLAUSE_MARKER_RE.test(clause);
+
+    const isOutcomeClause =
+      (hasExplicitOutcomeMarker && priorPersonalActionCount >= 1) ||
+      (isFinalClause &&
+        priorPersonalActionCount >= 2 &&
+        hasQuantifiedInClause &&
+        clauseWeCount > 0);
+
+    if (isOutcomeClause) {
+      outcomeClauseWeCount += clauseWeCount;
+    } else {
+      actionClauseWeCount += clauseWeCount;
+    }
+
+    priorPersonalActionCount += clausePersonalActions;
+    totalPersonalActionCount += clausePersonalActions;
+  }
+
+  const actionClauseAgencyRatio = round2(
+    firstPersonSingularCount / Math.max(1, actionClauseWeCount)
+  );
+  const inclusiveOutcomeWeShared =
+    outcomeClauseWeCount > 0 &&
+    totalPersonalActionCount >= 2 &&
+    actionClauseAgencyRatio >= 1.25;
+
   const agencyRatio = round2(
-    firstPersonSingularCount / Math.max(1, collectiveWeCount)
+    firstPersonSingularCount /
+      Math.max(1, inclusiveOutcomeWeShared ? actionClauseWeCount : collectiveWeCount)
   );
   const hasCollectiveWeMasking =
-    collectiveWeCount >= 3 && agencyRatio < 1.2;
+    !inclusiveOutcomeWeShared &&
+    actionClauseWeCount >= 3 &&
+    firstPersonSingularCount / Math.max(1, actionClauseWeCount) < 1.2;
 
   const quantifiedMetricMatches = collectRegexMatches(
     trimmed,
@@ -403,10 +821,40 @@ export function analyzeCareerTranscriptSignals(
   const missingQuantifiedResult =
     wordCount >= 35 && quantifiedMetricMatches.length === 0;
 
+  const anchoredBaselineMatches = collectRegexMatches(
+    trimmed,
+    ANCHORED_BASELINE_OR_DENOMINATOR_PATTERNS
+  );
+  const metricHasBaselineOrDenominator = anchoredBaselineMatches.length > 0;
+  const unanchoredRelativeMetricOnly =
+    quantifiedMetricMatches.length > 0 && !metricHasBaselineOrDenominator;
+
   const honorificOrApologyMatches = collectRegexMatches(
     trimmed,
     HONORIFIC_APOLOGY_PATTERNS
   );
+  const pakistaniCorporateCalqueMatches = collectRegexMatches(
+    trimmed,
+    PAKISTANI_CORPORATE_CALQUE_PATTERNS
+  );
+  const bluntImperativeMatches = collectRegexMatches(
+    trimmed,
+    UNMITIGATED_BLUNT_IMPERATIVE_PATTERNS
+  );
+  const hasCollaborativeMitigator = COLLABORATIVE_MITIGATOR_RE.test(trimmed);
+  const hasHardFaceThreat = HARD_FACE_THREAT_RE.test(trimmed);
+
+  let politenessRegisterStatus: CareerPolitenessRegisterStatus =
+    'balanced_executive_parity';
+  if (honorificOrApologyMatches.length > 0) {
+    politenessRegisterStatus = 'over_deferential_servile';
+  } else if (
+    bluntImperativeMatches.length > 0 &&
+    (hasHardFaceThreat || !hasCollaborativeMitigator)
+  ) {
+    politenessRegisterStatus = 'unmitigated_blunt_imperative';
+  }
+
   const passiveEvasionMatches = collectRegexMatches(
     trimmed,
     PASSIVE_EVASION_PATTERNS
@@ -418,6 +866,10 @@ export function analyzeCareerTranscriptSignals(
   const structureSignpostMatches = collectRegexMatches(
     trimmed,
     STRUCTURE_SIGNPOST_PATTERNS
+  );
+  const systemicOrgLeverageSignals = collectRegexMatches(
+    trimmed,
+    SYSTEMIC_ORG_LEVERAGE_PATTERNS
   );
 
   let estimatedWpm: number | null = null;
@@ -442,7 +894,7 @@ export function analyzeCareerTranscriptSignals(
   let setupShareEstimatePct: number | null = null;
   if (wordCount >= 30) {
     const actionAnchor = trimmed.search(
-      /\bI\s+(?:decided|built|led|redesigned|proposed|escalated|audited|negotiated|refactored|created|implemented|drove|changed|resolved)\b/i
+      /\bI\s+(?:decided|built|led|redesigned|proposed|escalated|audited|negotiated|refactored|created|implemented|drove|changed|resolved|architected)\b/i
     );
     if (actionAnchor >= 0) {
       const prefixWords = trimmed
@@ -454,19 +906,26 @@ export function analyzeCareerTranscriptSignals(
     }
   }
 
+  const acousticBurstFreezeDetected = Boolean(acoustic?.burstFreezeDetected);
+  const acousticTeleprompterRisk = Boolean(acoustic?.teleprompterScriptRisk);
+
   const genomeSet = new Set<CareerErrorGenomeId>();
   const coachingFlags: string[] = [];
 
   if (hasCollectiveWeMasking) {
     genomeSet.add('eg_car_01_collective_we_masking');
     coachingFlags.push(
-      `Collective "We"-Masking detected ("I": ${firstPersonSingularCount} vs "We": ${collectiveWeCount}, ratio ${agencyRatio}). Isolate your individual decisions using "I".`
+      `Collective "We"-Masking detected in action clauses ("I": ${firstPersonSingularCount} vs action-clause "We": ${actionClauseWeCount}, ratio ${agencyRatio}). Isolate your individual decisions using "I", then share credit in the closing outcome.`
     );
   }
   if (missingQuantifiedResult) {
     genomeSet.add('eg_car_02_result_metric_amputation');
     coachingFlags.push(
       'Missing quantified outcome delta — state a before/after number, time saved, volume, or measurable stakeholder result.'
+    );
+  } else if (unanchoredRelativeMetricOnly) {
+    coachingFlags.push(
+      'Relative percentage without a starting baseline or denominator detected — anchor the before/after value or sample volume (e.g., "from 500ms to 300ms across 1.2M daily requests") so Bar-Raisers trust the scale.'
     );
   }
   if (setupShareEstimatePct !== null && setupShareEstimatePct > 35) {
@@ -487,6 +946,17 @@ export function analyzeCareerTranscriptSignals(
       `Deferential honorific/apology marker ("${honorificOrApologyMatches[0]}") — global hiring panels reward calm peer-level executive parity.`
     );
   }
+  if (pakistaniCorporateCalqueMatches.length > 0) {
+    coachingFlags.push(
+      `Executive phrasing polish ("${pakistaniCorporateCalqueMatches[0]}") — swap for crisp global-workplace equivalents (e.g., "Based on my analysis...", "I have three specific questions...", or "Please reply by Friday").`
+    );
+  }
+  if (politenessRegisterStatus === 'unmitigated_blunt_imperative') {
+    genomeSet.add('eg_car_07_indirect_pushback_offer_folding');
+    coachingFlags.push(
+      `Unmitigated blunt imperative ("${bluntImperativeMatches[0]}") — keep your boundary firm while pairing it with collaborative trade-off framing ("To protect the SLA, let's...").`
+    );
+  }
   if (passiveEvasionMatches.length > 0) {
     genomeSet.add('eg_car_08_passive_accountability_evasion');
     coachingFlags.push(
@@ -499,6 +969,18 @@ export function analyzeCareerTranscriptSignals(
       wpmStatus === 'too_fast'
         ? `Speaking pace (${estimatedWpm} WPM) exceeds the 125–155 WPM intelligibility sweet spot — add 0.5s deliberate pauses after key metrics.`
         : `Speaking pace (${estimatedWpm} WPM) drags below 125 WPM — keep core transitions brisk and rehearsed via 3-bullet mental anchors.`
+    );
+  }
+  if (acousticBurstFreezeDetected) {
+    genomeSet.add('eg_car_10_burst_freeze_rate_dysfluency');
+    coachingFlags.push(
+      'Acoustic burst-and-freeze delivery detected (rapid bursts followed by >= 2.0s mid-clause hesitation freezes) — pace opening clauses steadily and pause cleanly at sentence ends.'
+    );
+  }
+  if (acousticTeleprompterRisk) {
+    genomeSet.add('eg_car_05_rehearsed_script_probe_collapse');
+    coachingFlags.push(
+      'Acoustic teleprompter/script-reading cadence detected (flat WPM variance with near-zero natural pauses) — speak from a 3-bullet scratchpad instead of verbatim notes (-0.35 BARS advisory).'
     );
   }
   if (wordCount >= 70 && structureSignpostMatches.length === 0) {
@@ -514,15 +996,26 @@ export function analyzeCareerTranscriptSignals(
     collectiveWeCount,
     agencyRatio,
     hasCollectiveWeMasking,
+    actionClauseWeCount,
+    outcomeClauseWeCount,
+    inclusiveOutcomeWeShared,
     quantifiedMetricMatches,
     missingQuantifiedResult,
+    metricHasBaselineOrDenominator,
+    unanchoredRelativeMetricOnly,
     honorificOrApologyMatches,
+    pakistaniCorporateCalqueMatches,
+    bluntImperativeMatches,
+    politenessRegisterStatus,
     passiveEvasionMatches,
     hypotheticalDriftMatches,
     structureSignpostMatches,
+    systemicOrgLeverageSignals,
     estimatedWpm,
     wpmStatus,
     setupShareEstimatePct,
+    acousticBurstFreezeDetected,
+    acousticTeleprompterRisk,
     triggeredErrorGenomeIds: Array.from(genomeSet),
     coachingFlags,
   };
@@ -531,17 +1024,34 @@ export function analyzeCareerTranscriptSignals(
 /**
  * Evaluates BARS (1.0–5.0) dimension ratings against a target 2026 employer
  * hiring bar, enforcing non-compensatory Bar-Raiser floors, NHS 0–3 conversion,
- * and teleprompter conversational-fracture advisories.
+ * experience_tier calibration, and teleprompter conversational-fracture advisories.
  */
 export function evaluateCareerHireReadiness(params: {
   employerBar: CareerEmployerBarId;
   dimensions: CareerBarsDimensionScores;
   prepMode?: 'standard' | 'cold_camera_30s';
   usedTeleprompterNotes?: boolean;
+  acousticTelemetry?: CareerAcousticProsodyInput;
+  experienceTier?: CareerExperienceTier;
 }): CareerHireReadinessVerdict {
   const profile = CAREER_EMPLOYER_BAR_PROFILES[params.employerBar];
+  const tierCal = resolveExperienceTierCalibration(
+    params.experienceTier ?? 'early_career'
+  );
   const prepMode = params.prepMode ?? 'standard';
-  const usedTeleprompter = Boolean(params.usedTeleprompterNotes);
+  const usedTeleprompter = Boolean(
+    params.usedTeleprompterNotes ||
+      params.acousticTelemetry?.teleprompterScriptRisk
+  );
+  const effectiveTargetOverallBars =
+    tierCal.tier === 'fresh_grad'
+      ? round2(
+          Math.max(
+            tierCal.targetBarsFloor,
+            profile.targetOverallBars + tierCal.targetBarsOffset
+          )
+        )
+      : profile.targetOverallBars;
 
   let weightedSum = 0;
   let weightTotal = 0;
@@ -610,13 +1120,13 @@ export function evaluateCareerHireReadiness(params: {
     nhsEquivalentOutOf3 !== null &&
     typeof profile.nhsMinPassScore === 'number'
       ? nhsEquivalentOutOf3 >= profile.nhsMinPassScore
-      : adjustedOverall >= profile.targetOverallBars;
+      : adjustedOverall >= effectiveTargetOverallBars;
 
   if (!meetsBarTarget) {
     reasons.push(
       profile.usesNhsZeroToThreeScale && nhsEquivalentOutOf3 !== null
         ? `Estimated NHS Person-Spec score (${nhsEquivalentOutOf3.toFixed(2)}/3.00) is below the ${profile.nhsMinPassScore?.toFixed(1)}/3.0 pass threshold.`
-        : `Weighted BARS (${adjustedOverall.toFixed(2)}/5.00) is below ${profile.fullName}'s ${profile.targetOverallBars.toFixed(2)} hiring cutoff.`
+        : `Weighted BARS (${adjustedOverall.toFixed(2)}/5.00) is below ${profile.fullName}'s ${effectiveTargetOverallBars.toFixed(2)} hiring cutoff.`
     );
   }
 
@@ -657,7 +1167,7 @@ export function evaluateCareerHireReadiness(params: {
     employerBarId: profile.id,
     employerBarName: profile.fullName,
     overallBars: adjustedOverall,
-    targetOverallBars: profile.targetOverallBars,
+    targetOverallBars: effectiveTargetOverallBars,
     nhsEquivalentOutOf3,
     passed,
     verdict,

@@ -1,4 +1,5 @@
 import type {
+  CareerAcousticProsodyInput,
   CareerBarsDimensionId,
   CareerBarsDimensionScores,
   CareerBehavioralEvaluationResult,
@@ -8,6 +9,7 @@ import type {
   CareerColdCameraTelemetry,
   CareerEmployerBarId,
   CareerErrorGenomeId,
+  CareerExperienceTier,
   CareerHireVerdict,
   CareerRedlineDefectItem,
   CareerRedlineSurgeryChallenge,
@@ -16,8 +18,10 @@ import type {
 } from '../../types/career.ts';
 import {
   analyzeCareerTranscriptSignals,
+  applyCareerDepthPolicyCeilings,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_EMPLOYER_BAR_PROFILES,
+  computeSignalConceptCoverage,
   mapBarsToNhsZeroToThree,
 } from './rubric-math.ts';
 
@@ -113,6 +117,8 @@ export interface CareerBehavioralCeilingInput {
   durationSec?: number;
   passBarsScore?: number;
   coldCameraTelemetry?: CareerColdCameraTelemetry;
+  experienceTier?: CareerExperienceTier;
+  acousticTelemetry?: CareerAcousticProsodyInput;
 }
 
 export interface CareerBehavioralCeilingOutput {
@@ -123,11 +129,14 @@ export interface CareerBehavioralCeilingOutput {
   passed: boolean;
   ceilingAlerts: string[];
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  seniorityCalibrationNote?: string;
+  downLevelScopeAlert?: boolean;
 }
 
 /**
  * Enforces deterministic non-compensatory Bar-Raiser, McKinsey PEI, NHS 0–3,
- * and Cold-Camera ceilings across both deterministic and server-only Groq graders.
+ * Cold-Camera, acoustic prosody, politeness, and experience_tier ceilings across
+ * both deterministic and server-only Groq graders.
  */
 export function enforceCareerBehavioralCeilings(
   input: CareerBehavioralCeilingInput
@@ -136,7 +145,8 @@ export function enforceCareerBehavioralCeilings(
   const passBarsScore = input.passBarsScore ?? profile.targetOverallBars;
   const signals = analyzeCareerTranscriptSignals(
     input.transcript,
-    input.durationSec
+    input.durationSec,
+    input.acousticTelemetry
   );
   const hasVerifyMetricTag = /\[VERIFY(?:\s+METRIC)?[^\]]*\]/i.test(
     input.transcript
@@ -254,20 +264,31 @@ export function enforceCareerBehavioralCeilings(
     }
   }
 
+  const depthPolicy = applyCareerDepthPolicyCeilings({
+    scores,
+    signals,
+    experienceTier: input.experienceTier,
+    basePassBars: passBarsScore,
+    overallCeiling,
+    ceilingAlerts,
+    genomeSet,
+  });
+
+  const calibratedScores = depthPolicy.scores;
+
   let weightedSum = 0;
   let weightTotal = 0;
   for (const dim of CAREER_BARS_DIMENSION_KEYS) {
     const w = profile.dimensionWeights[dim];
-    weightedSum += scores[dim] * w;
+    weightedSum += calibratedScores[dim] * w;
     weightTotal += w;
   }
 
+  const rawWeighted =
+    (weightTotal > 0 ? weightedSum / weightTotal : 1) -
+    depthPolicy.overallPenalty;
   const weightedBars = round2(
-    clamp(
-      Math.min(weightTotal > 0 ? weightedSum / weightTotal : 1, overallCeiling),
-      1,
-      5
-    )
+    clamp(Math.min(rawWeighted, depthPolicy.overallCeiling), 1, 5)
   );
   const nhsEquivalentOutOf3 = profile.usesNhsZeroToThreeScale
     ? mapBarsToNhsZeroToThree(weightedBars)
@@ -275,7 +296,7 @@ export function enforceCareerBehavioralCeilings(
 
   const mandatoryFloorBreached = CAREER_BARS_DIMENSION_KEYS.some((dim) => {
     const floor = profile.mandatoryFloors[dim];
-    return typeof floor === 'number' && scores[dim] < floor;
+    return typeof floor === 'number' && calibratedScores[dim] < floor;
   });
 
   const meetsTarget =
@@ -283,9 +304,10 @@ export function enforceCareerBehavioralCeilings(
     nhsEquivalentOutOf3 !== null &&
     typeof profile.nhsMinPassScore === 'number'
       ? nhsEquivalentOutOf3 >= profile.nhsMinPassScore
-      : weightedBars >= passBarsScore;
+      : weightedBars >= depthPolicy.effectivePassBars;
 
-  const passed = meetsTarget && !mandatoryFloorBreached;
+  const passed =
+    meetsTarget && !mandatoryFloorBreached && !depthPolicy.downLevelScopeAlert;
 
   let hireVerdict: CareerHireVerdict;
   if (passed && weightedBars >= 4.4) {
@@ -299,13 +321,17 @@ export function enforceCareerBehavioralCeilings(
   }
 
   return {
-    dimensionScores: scores,
+    dimensionScores: calibratedScores,
     overallBars: weightedBars,
     nhsEquivalentOutOf3,
     hireVerdict,
     passed,
     ceilingAlerts,
     triggeredErrorGenomeIds: Array.from(genomeSet),
+    downLevelScopeAlert: depthPolicy.downLevelScopeAlert,
+    ...(depthPolicy.seniorityCalibrationNote
+      ? { seniorityCalibrationNote: depthPolicy.seniorityCalibrationNote }
+      : {}),
   };
 }
 
@@ -320,6 +346,8 @@ export interface EvaluateCareerBehavioralInput {
   recommendedMinWords?: number;
   recommendedMaxWords?: number;
   passBarsScore?: number;
+  experienceTier?: CareerExperienceTier;
+  acousticTelemetry?: CareerAcousticProsodyInput;
   coldCameraContext?: {
     hardCutoffSec: number;
     scratchpadBullets: readonly string[];
@@ -342,7 +370,11 @@ export function evaluateCareerBehavioralSubmission(
   input: EvaluateCareerBehavioralInput
 ): CareerBehavioralEvaluationResult {
   const trimmed = input.transcript.trim();
-  const signals = analyzeCareerTranscriptSignals(trimmed, input.durationSec);
+  const signals = analyzeCareerTranscriptSignals(
+    trimmed,
+    input.durationSec,
+    input.acousticTelemetry
+  );
   const coldCameraTelemetry = input.coldCameraContext
     ? analyzeColdCameraTelemetry({
         transcript: trimmed,
@@ -396,18 +428,7 @@ export function evaluateCareerBehavioralSubmission(
   // 3. Trade-Off & Probe Depth
   const tradeoffMatches = trimmed.match(TRADEOFF_DEPTH_RE) ?? [];
   const reqSignals = input.requiredSignals ?? [];
-  let matchedSignalCount = 0;
-  for (const sig of reqSignals) {
-    const tokens = sig
-      .toLowerCase()
-      .split(/\s+/)
-      .filter((t) => t.length >= 4);
-    if (tokens.length === 0) continue;
-    const hit = tokens.some((tok) => lower.includes(tok));
-    if (hit) matchedSignalCount += 1;
-  }
-  const signalCoverageRatio =
-    reqSignals.length > 0 ? matchedSignalCount / reqSignals.length : 0.7;
+  const signalCoverageRatio = computeSignalConceptCoverage(lower, reqSignals);
 
   let tradeoff = 2.8;
   if (tradeoffMatches.length >= 2) tradeoff += 0.55;
@@ -468,6 +489,8 @@ export function evaluateCareerBehavioralSubmission(
     durationSec: input.durationSec,
     passBarsScore: input.passBarsScore,
     coldCameraTelemetry,
+    experienceTier: input.experienceTier,
+    acousticTelemetry: input.acousticTelemetry,
   });
 
   const dimensionNotes: Record<CareerBarsDimensionId, string> = {
@@ -550,6 +573,10 @@ export function evaluateCareerBehavioralSubmission(
     upgradeActions: upgradeActions.slice(0, 3),
     triggeredErrorGenomeIds: enforced.triggeredErrorGenomeIds,
     evaluatedBy: 'deterministic_rubric',
+    downLevelScopeAlert: enforced.downLevelScopeAlert,
+    ...(enforced.seniorityCalibrationNote
+      ? { seniorityCalibrationNote: enforced.seniorityCalibrationNote }
+      : {}),
   };
 }
 

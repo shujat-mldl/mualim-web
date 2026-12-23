@@ -30,12 +30,16 @@ import {
   normalizeCareerErrorGenomeId,
 } from '@/lib/career/recall-scheduler';
 import {
+  analyzeCareerTranscriptSignals,
+  applyCareerDepthPolicyCeilings,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_EMPLOYER_BAR_PROFILES,
   evaluateCareerHireReadiness,
   mapAccuracyPctToBars,
+  mapBarsToNhsZeroToThree,
   normalizeCareerCompletedStages,
 } from '@/lib/career/rubric-math';
+import { acousticTelemetrySchema } from '@/lib/groq/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
 import {
   createSupabaseServerClient,
@@ -43,6 +47,7 @@ import {
 } from '@/lib/supabase/server';
 import type { Json } from '@/types/database';
 import type {
+  CareerAcousticProsodyInput,
   CareerArenaLoopMode,
   CareerBarsDimensionScores,
   CareerBehavioralEvaluationResult,
@@ -115,6 +120,157 @@ async function getAuthenticatedCareerClient() {
   }
 
   return { mode: 'supabase' as const, supabase, user };
+}
+
+async function resolveCareerExperienceTier(
+  auth:
+    | { mode: 'dev_preview' }
+    | {
+        mode: 'supabase';
+        supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
+        user: { id: string };
+      },
+  explicitTier?: CareerExperienceTier
+): Promise<CareerExperienceTier> {
+  if (explicitTier) return explicitTier;
+
+  if (auth.mode === 'dev_preview') {
+    return getDevPreviewCareerStore().preferences.experienceTier;
+  }
+
+  const { data: prefRow } = await auth.supabase
+    .from('career_preferences')
+    .select('experience_tier')
+    .eq('user_id', auth.user.id)
+    .maybeSingle();
+
+  const raw = prefRow?.experience_tier;
+  if (raw === 'fresh_grad' || raw === 'early_career' || raw === 'senior_lead') {
+    return raw;
+  }
+  return 'early_career';
+}
+
+function recalibrateEvaluationForDepthPolicy<
+  T extends {
+    employerBar: CareerEmployerBarId;
+    dimensionScores: CareerBarsDimensionScores;
+    overallBars: number;
+    nhsEquivalentOutOf3: number | null;
+    hireVerdict: CareerHireVerdict;
+    passed: boolean;
+    ceilingAlerts: string[];
+    triggeredErrorGenomeIds: CareerErrorGenomeId[];
+    seniorityCalibrationNote?: string;
+    downLevelScopeAlert?: boolean;
+  },
+>(params: {
+  evaluation: T;
+  transcript: string;
+  durationSec?: number;
+  passBarsScore: number;
+  experienceTier: CareerExperienceTier;
+  acousticTelemetry?: CareerAcousticProsodyInput;
+}): T {
+  const {
+    evaluation,
+    transcript,
+    durationSec,
+    passBarsScore,
+    experienceTier,
+    acousticTelemetry,
+  } = params;
+
+  if (experienceTier === 'early_career' && !acousticTelemetry) {
+    return evaluation;
+  }
+
+  const signals = analyzeCareerTranscriptSignals(
+    transcript,
+    durationSec,
+    acousticTelemetry
+  );
+  const ceilingAlerts = [...evaluation.ceilingAlerts];
+  const genomeSet = new Set<CareerErrorGenomeId>(
+    evaluation.triggeredErrorGenomeIds
+  );
+
+  const depthPolicy = applyCareerDepthPolicyCeilings({
+    scores: evaluation.dimensionScores,
+    signals,
+    experienceTier,
+    basePassBars: passBarsScore,
+    overallCeiling: 5.0,
+    ceilingAlerts,
+    genomeSet,
+  });
+
+  const profile = CAREER_EMPLOYER_BAR_PROFILES[evaluation.employerBar];
+  let weightedSum = 0;
+  let weightTotal = 0;
+  for (const dim of CAREER_BARS_DIMENSION_KEYS) {
+    weightedSum += depthPolicy.scores[dim] * profile.dimensionWeights[dim];
+    weightTotal += profile.dimensionWeights[dim];
+  }
+
+  const rawWeighted =
+    (weightTotal > 0 ? weightedSum / weightTotal : 1) -
+    depthPolicy.overallPenalty;
+  const clampedBars = Math.min(
+    5,
+    Math.max(1, Math.min(rawWeighted, depthPolicy.overallCeiling))
+  );
+  const overallBars = Math.round(clampedBars * 100) / 100;
+  const nhsEquivalentOutOf3 = profile.usesNhsZeroToThreeScale
+    ? mapBarsToNhsZeroToThree(overallBars)
+    : null;
+
+  const floorBreached = CAREER_BARS_DIMENSION_KEYS.some((dim) => {
+    const floor = profile.mandatoryFloors[dim];
+    return typeof floor === 'number' && depthPolicy.scores[dim] < floor;
+  });
+
+  const meetsTarget =
+    profile.usesNhsZeroToThreeScale &&
+    nhsEquivalentOutOf3 !== null &&
+    typeof profile.nhsMinPassScore === 'number'
+      ? nhsEquivalentOutOf3 >= profile.nhsMinPassScore
+      : overallBars >= depthPolicy.effectivePassBars;
+
+  const passed =
+    evaluation.passed &&
+    meetsTarget &&
+    !floorBreached &&
+    !depthPolicy.downLevelScopeAlert
+      ? true
+      : experienceTier === 'fresh_grad' &&
+          !floorBreached &&
+          !depthPolicy.downLevelScopeAlert &&
+          meetsTarget &&
+          ceilingAlerts.length === 0
+        ? true
+        : false;
+
+  let hireVerdict: CareerHireVerdict;
+  if (passed && overallBars >= 4.4) hireVerdict = 'strong_hire_bar_raiser';
+  else if (passed) hireVerdict = 'hire';
+  else if (overallBars >= 3.1) hireVerdict = 'borderline_lean_no';
+  else hireVerdict = 'no_hire';
+
+  return {
+    ...evaluation,
+    dimensionScores: depthPolicy.scores,
+    overallBars,
+    nhsEquivalentOutOf3,
+    hireVerdict,
+    passed,
+    ceilingAlerts: Array.from(new Set(ceilingAlerts)),
+    triggeredErrorGenomeIds: Array.from(genomeSet),
+    downLevelScopeAlert: depthPolicy.downLevelScopeAlert,
+    ...(depthPolicy.seniorityCalibrationNote
+      ? { seniorityCalibrationNote: depthPolicy.seniorityCalibrationNote }
+      : {}),
+  };
 }
 
 /* ============================================================================
@@ -1188,6 +1344,8 @@ const submitCareerBehavioralMasterySchema = z.object({
   transcript: z.string().trim().min(5).max(8000),
   durationSec: z.number().int().min(1).max(600).optional(),
   inputMode: z.enum(['voice', 'typed']).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export interface SubmitCareerBehavioralMasteryResult {
@@ -1210,8 +1368,16 @@ export async function submitCareerBehavioralMasteryAction(
     };
   }
 
-  const { lessonId, track, employerBar, transcript, durationSec, inputMode } =
-    parsed.data;
+  const {
+    lessonId,
+    track,
+    employerBar,
+    transcript,
+    durationSec,
+    inputMode,
+    experienceTier: explicitTier,
+    acousticTelemetry,
+  } = parsed.data;
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
   if (
     !authored ||
@@ -1249,7 +1415,8 @@ export async function submitCareerBehavioralMasteryAction(
 
   const studio = authored.content.committeeStudio;
   const packet = studio.tracks[track];
-  const evaluation = await gradeCareerBehavioralSubmission({
+  const experienceTier = await resolveCareerExperienceTier(auth, explicitTier);
+  const rawEvaluation = await gradeCareerBehavioralSubmission({
     track,
     employerBar,
     roleContextLabel: packet.roleContextLabel,
@@ -1262,6 +1429,14 @@ export async function submitCareerBehavioralMasteryAction(
     recommendedMinWords: packet.recommendedMinWords,
     recommendedMaxWords: packet.recommendedMaxWords,
     passBarsScore: studio.passBarsScore,
+  });
+  const evaluation = recalibrateEvaluationForDepthPolicy({
+    evaluation: rawEvaluation,
+    transcript,
+    durationSec,
+    passBarsScore: studio.passBarsScore,
+    experienceTier,
+    acousticTelemetry,
   });
 
   const completedStages = await persistCareerStage4Evaluation({
@@ -1472,6 +1647,8 @@ const submitCareerColdCameraMasterySchema = z.object({
   durationSec: z.number().int().min(1).max(240),
   scratchpadBullets: z.array(z.string().max(180)).max(5),
   inputMode: z.enum(['voice', 'typed']).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export interface SubmitCareerColdCameraMasteryResult {
@@ -1502,6 +1679,8 @@ export async function submitCareerColdCameraMasteryAction(
     durationSec,
     scratchpadBullets,
     inputMode,
+    experienceTier: explicitTier,
+    acousticTelemetry,
   } = parsed.data;
 
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
@@ -1541,7 +1720,8 @@ export async function submitCareerColdCameraMasteryAction(
 
   const studio = authored.content.committeeStudio;
   const packet = studio.tracks[track];
-  const evaluation = await gradeCareerBehavioralSubmission({
+  const experienceTier = await resolveCareerExperienceTier(auth, explicitTier);
+  const rawEvaluation = await gradeCareerBehavioralSubmission({
     track,
     employerBar,
     roleContextLabel: packet.companyContextLabel,
@@ -1558,6 +1738,14 @@ export async function submitCareerColdCameraMasteryAction(
       hardCutoffSec: studio.recordingHardCutoffSeconds,
       scratchpadBullets,
     },
+  });
+  const evaluation = recalibrateEvaluationForDepthPolicy({
+    evaluation: rawEvaluation,
+    transcript,
+    durationSec,
+    passBarsScore: studio.passBarsScore,
+    experienceTier,
+    acousticTelemetry,
   });
 
   const completedStages = await persistCareerStage4Evaluation({
@@ -1609,6 +1797,8 @@ const submitCareerPanelProbingMasterySchema = z.object({
     .max(6),
   coopModeUsed: z.boolean().optional(),
   peerChecklistIds: z.array(z.string().max(60)).max(8).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export interface SubmitCareerPanelProbingMasteryResult {
@@ -1633,8 +1823,16 @@ export async function submitCareerPanelProbingMasteryAction(
     };
   }
 
-  const { lessonId, track, employerBar, turns, coopModeUsed, peerChecklistIds } =
-    parsed.data;
+  const {
+    lessonId,
+    track,
+    employerBar,
+    turns,
+    coopModeUsed,
+    peerChecklistIds,
+    experienceTier: explicitTier,
+    acousticTelemetry,
+  } = parsed.data;
 
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
   if (
@@ -1673,11 +1871,25 @@ export async function submitCareerPanelProbingMasteryAction(
 
   const studio = authored.content.committeeStudio;
   const card = studio.tracks[track];
-  const evaluation = await gradeCareerPanelProbingSubmission({
+  const experienceTier = await resolveCareerExperienceTier(auth, explicitTier);
+  const rawEvaluation = await gradeCareerPanelProbingSubmission({
     card,
     employerBar,
     turns,
     passBarsScore: studio.passBarsScore,
+  });
+  const combinedPanelTranscript = turns.map((t) => t.transcript.trim()).join(' ');
+  const combinedPanelDuration = turns.reduce(
+    (sum, t) => sum + Math.max(1, t.durationSec || 25),
+    0
+  );
+  const evaluation = recalibrateEvaluationForDepthPolicy({
+    evaluation: rawEvaluation,
+    transcript: combinedPanelTranscript,
+    durationSec: combinedPanelDuration,
+    passBarsScore: studio.passBarsScore,
+    experienceTier,
+    acousticTelemetry,
   });
 
   const completedStages = await persistCareerStage4Evaluation({
@@ -1722,6 +1934,8 @@ const submitCareerTechnicalTradeoffSchema = z.object({
   transcript: z.string().trim().min(1).max(4500),
   durationSec: z.number().min(0).max(400).optional(),
   inputMode: z.enum(['voice', 'typed']).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export interface SubmitCareerTechnicalTradeoffMasteryResult {
@@ -1754,6 +1968,8 @@ export async function submitCareerTechnicalTradeoffMasteryAction(
     transcript,
     durationSec,
     inputMode,
+    experienceTier: explicitTier,
+    acousticTelemetry,
   } = parsed.data;
 
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
@@ -1793,14 +2009,28 @@ export async function submitCareerTechnicalTradeoffMasteryAction(
 
   const studio = authored.content.committeeStudio;
   const packet = studio.tracks[track];
-  const evaluation = await gradeCareerTechnicalTradeoffSubmission({
+  const experienceTier = await resolveCareerExperienceTier(auth, explicitTier);
+  const rawEvaluation = await gradeCareerTechnicalTradeoffSubmission({
     packet,
     employerBar,
     selectedClarifierIds,
     transcript,
     durationSec,
     passBarsScore: studio.passBarsScore,
+    experienceTier,
+    acousticTelemetry,
   });
+  const evaluation =
+    rawEvaluation.evaluatedBy === 'groq_llm'
+      ? recalibrateEvaluationForDepthPolicy({
+          evaluation: rawEvaluation,
+          transcript,
+          durationSec,
+          passBarsScore: studio.passBarsScore,
+          experienceTier,
+          acousticTelemetry,
+        })
+      : rawEvaluation;
 
   const completedStages = await persistCareerStage4Evaluation({
     auth,
@@ -1845,6 +2075,8 @@ const submitCareerWorkplaceAuthoritySchema = z.object({
   turn1DurationSec: z.number().min(0).max(300).optional(),
   turn2DurationSec: z.number().min(0).max(300).optional(),
   inputMode: z.enum(['voice', 'typed']).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export interface SubmitCareerWorkplaceAuthorityMasteryResult {
@@ -1878,6 +2110,8 @@ export async function submitCareerWorkplaceAuthorityMasteryAction(
     turn1DurationSec,
     turn2DurationSec,
     inputMode,
+    experienceTier: explicitTier,
+    acousticTelemetry,
   } = parsed.data;
 
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
@@ -1917,7 +2151,8 @@ export async function submitCareerWorkplaceAuthorityMasteryAction(
 
   const studio = authored.content.committeeStudio;
   const packet = studio.tracks[track];
-  const evaluation = await gradeCareerWorkplaceAuthoritySubmission({
+  const experienceTier = await resolveCareerExperienceTier(auth, explicitTier);
+  const rawEvaluation = await gradeCareerWorkplaceAuthoritySubmission({
     packet,
     employerBar,
     turn1Transcript,
@@ -1925,7 +2160,27 @@ export async function submitCareerWorkplaceAuthorityMasteryAction(
     turn1DurationSec,
     turn2DurationSec,
     passBarsScore: studio.passBarsScore,
+    experienceTier,
+    acousticTelemetry,
   });
+  const combinedWorkplaceTranscript = turn2Transcript?.trim()
+    ? `${turn1Transcript.trim()} ${turn2Transcript.trim()}`
+    : turn1Transcript.trim();
+  const combinedWorkplaceDur =
+    (turn1DurationSec ?? 0) + (turn2DurationSec ?? 0) > 0
+      ? (turn1DurationSec ?? 0) + (turn2DurationSec ?? 0)
+      : undefined;
+  const evaluation =
+    rawEvaluation.evaluatedBy === 'groq_llm'
+      ? recalibrateEvaluationForDepthPolicy({
+          evaluation: rawEvaluation,
+          transcript: combinedWorkplaceTranscript,
+          durationSec: combinedWorkplaceDur,
+          passBarsScore: studio.passBarsScore,
+          experienceTier,
+          acousticTelemetry,
+        })
+      : rawEvaluation;
 
   const completedStages = await persistCareerStage4Evaluation({
     auth,
@@ -2163,6 +2418,8 @@ const submitCareerArenaLoopSchema = z.object({
   track: CAREER_TRACK_ENUM,
   employerBar: CAREER_EMPLOYER_BAR_ENUM,
   loopForm: z.enum(['form_a', 'form_b']).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
   round1ColdCamera: z
     .object({
       transcript: z.string().trim().min(1).max(3000),
@@ -2315,6 +2572,10 @@ export async function submitCareerArenaLoopAction(
 
   const activeForm: CareerLoopFormId =
     data.loopForm ?? loopSet.defaultLoopForm ?? 'form_a';
+  const experienceTier = await resolveCareerExperienceTier(
+    auth,
+    data.experienceTier
+  );
 
   const roundDimList: CareerBarsDimensionScores[] = [];
   const roundSummaries: CareerArenaRoundScoreSummary[] = [];
@@ -2325,7 +2586,7 @@ export async function submitCareerArenaLoopAction(
   if (loopSet.loopForms) {
     const pack = loopSet.loopForms[activeForm].tracks[data.track];
 
-    const [r1, r2, r3, r4] = await Promise.all([
+    const [rawR1, rawR2, rawR3, rawR4] = await Promise.all([
       data.round1ColdCamera
         ? gradeCareerBehavioralSubmission({
             track: data.track,
@@ -2360,6 +2621,8 @@ export async function submitCareerArenaLoopAction(
             transcript: data.round3Tradeoff.transcript,
             durationSec: data.round3Tradeoff.durationSec,
             passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
           })
         : Promise.resolve(null),
       data.round4Workplace
@@ -2371,9 +2634,68 @@ export async function submitCareerArenaLoopAction(
             turn1DurationSec: data.round4Workplace.turn1DurationSec,
             turn2DurationSec: data.round4Workplace.turn2DurationSec,
             passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
           })
         : Promise.resolve(null),
     ]);
+
+    const r1 =
+      rawR1 && data.round1ColdCamera
+        ? recalibrateEvaluationForDepthPolicy({
+            evaluation: rawR1,
+            transcript: data.round1ColdCamera.transcript,
+            durationSec: data.round1ColdCamera.durationSec,
+            passBarsScore: 3.7,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
+          })
+        : rawR1;
+
+    const r2 =
+      rawR2 && data.round2PanelTurns
+        ? recalibrateEvaluationForDepthPolicy({
+            evaluation: rawR2,
+            transcript: data.round2PanelTurns
+              .map((t) => t.transcript.trim())
+              .join(' '),
+            durationSec: data.round2PanelTurns.reduce(
+              (sum, t) => sum + Math.max(1, t.durationSec || 25),
+              0
+            ),
+            passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
+          })
+        : rawR2;
+
+    const r3 =
+      rawR3 && data.round3Tradeoff && rawR3.evaluatedBy === 'groq_llm'
+        ? recalibrateEvaluationForDepthPolicy({
+            evaluation: rawR3,
+            transcript: data.round3Tradeoff.transcript,
+            durationSec: data.round3Tradeoff.durationSec,
+            passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
+          })
+        : rawR3;
+
+    const r4 =
+      rawR4 && data.round4Workplace && rawR4.evaluatedBy === 'groq_llm'
+        ? recalibrateEvaluationForDepthPolicy({
+            evaluation: rawR4,
+            transcript: data.round4Workplace.turn2Transcript?.trim()
+              ? `${data.round4Workplace.turn1Transcript.trim()} ${data.round4Workplace.turn2Transcript.trim()}`
+              : data.round4Workplace.turn1Transcript.trim(),
+            durationSec:
+              data.round4Workplace.turn1DurationSec +
+              (data.round4Workplace.turn2DurationSec ?? 0),
+            passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
+          })
+        : rawR4;
 
     if (r1) {
       roundDimList.push(r1.dimensionScores);
@@ -2431,7 +2753,7 @@ export async function submitCareerArenaLoopAction(
     }
   } else if (loopSet.coldCameraBlitzByTrack && data.blitzResponses) {
     const packets = loopSet.coldCameraBlitzByTrack[data.track];
-    const graded = await Promise.all(
+    const rawGraded = await Promise.all(
       data.blitzResponses.map((resp) => {
         const pkt = packets[resp.questionIndex] ?? packets[0];
         return gradeCareerBehavioralSubmission({
@@ -2452,6 +2774,17 @@ export async function submitCareerArenaLoopAction(
         });
       })
     );
+    const graded = rawGraded.map((res, idx) => {
+      const resp = data.blitzResponses![idx]!;
+      return recalibrateEvaluationForDepthPolicy({
+        evaluation: res,
+        transcript: resp.transcript,
+        durationSec: resp.durationSec,
+        passBarsScore: 3.7,
+        experienceTier,
+        acousticTelemetry: data.acousticTelemetry,
+      });
+    });
     graded.forEach((res, idx) => {
       roundDimList.push(res.dimensionScores);
       res.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
@@ -2468,11 +2801,24 @@ export async function submitCareerArenaLoopAction(
     });
   } else if (loopSet.peiGrillByTrack && data.round2PanelTurns?.length) {
     const card = loopSet.peiGrillByTrack[data.track];
-    const r2 = await gradeCareerPanelProbingSubmission({
+    const rawR2 = await gradeCareerPanelProbingSubmission({
       card,
       employerBar: data.employerBar,
       turns: data.round2PanelTurns,
       passBarsScore: 3.8,
+    });
+    const r2 = recalibrateEvaluationForDepthPolicy({
+      evaluation: rawR2,
+      transcript: data.round2PanelTurns
+        .map((t) => t.transcript.trim())
+        .join(' '),
+      durationSec: data.round2PanelTurns.reduce(
+        (sum, t) => sum + Math.max(1, t.durationSec || 25),
+        0
+      ),
+      passBarsScore: 3.8,
+      experienceTier,
+      acousticTelemetry: data.acousticTelemetry,
     });
     roundDimList.push(r2.dimensionScores);
     r2.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
@@ -2486,7 +2832,7 @@ export async function submitCareerArenaLoopAction(
     });
   } else if (loopSet.workplaceGauntletByTrack) {
     const gPack = loopSet.workplaceGauntletByTrack[data.track];
-    const [ra, rb] = await Promise.all([
+    const [rawRa, rawRb] = await Promise.all([
       data.gauntletRoundA
         ? gradeCareerWorkplaceAuthoritySubmission({
             packet: gPack.roundAStandupOrEscalation,
@@ -2496,6 +2842,8 @@ export async function submitCareerArenaLoopAction(
             turn1DurationSec: data.gauntletRoundA.turn1DurationSec,
             turn2DurationSec: data.gauntletRoundA.turn2DurationSec,
             passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
           })
         : Promise.resolve(null),
       data.gauntletRoundB
@@ -2507,9 +2855,41 @@ export async function submitCareerArenaLoopAction(
             turn1DurationSec: data.gauntletRoundB.turn1DurationSec,
             turn2DurationSec: data.gauntletRoundB.turn2DurationSec,
             passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
           })
         : Promise.resolve(null),
     ]);
+    const ra =
+      rawRa && data.gauntletRoundA && rawRa.evaluatedBy === 'groq_llm'
+        ? recalibrateEvaluationForDepthPolicy({
+            evaluation: rawRa,
+            transcript: data.gauntletRoundA.turn2Transcript?.trim()
+              ? `${data.gauntletRoundA.turn1Transcript.trim()} ${data.gauntletRoundA.turn2Transcript.trim()}`
+              : data.gauntletRoundA.turn1Transcript.trim(),
+            durationSec:
+              data.gauntletRoundA.turn1DurationSec +
+              (data.gauntletRoundA.turn2DurationSec ?? 0),
+            passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
+          })
+        : rawRa;
+    const rb =
+      rawRb && data.gauntletRoundB && rawRb.evaluatedBy === 'groq_llm'
+        ? recalibrateEvaluationForDepthPolicy({
+            evaluation: rawRb,
+            transcript: data.gauntletRoundB.turn2Transcript?.trim()
+              ? `${data.gauntletRoundB.turn1Transcript.trim()} ${data.gauntletRoundB.turn2Transcript.trim()}`
+              : data.gauntletRoundB.turn1Transcript.trim(),
+            durationSec:
+              data.gauntletRoundB.turn1DurationSec +
+              (data.gauntletRoundB.turn2DurationSec ?? 0),
+            passBarsScore: 3.8,
+            experienceTier,
+            acousticTelemetry: data.acousticTelemetry,
+          })
+        : rawRb;
     if (ra) {
       roundDimList.push(ra.dimensionScores);
       ra.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
@@ -2558,6 +2938,8 @@ export async function submitCareerArenaLoopAction(
     employerBar: data.employerBar,
     dimensions: aggregateDims,
     prepMode: data.slotId === 'c8-m4' ? 'cold_camera_30s' : 'standard',
+    experienceTier,
+    acousticTelemetry: data.acousticTelemetry,
   });
 
   const staminaTelemetry =
