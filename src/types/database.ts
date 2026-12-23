@@ -71,6 +71,47 @@ export type OetMockModeDb =
 
 export type OetMockStatusDb = 'in_progress' | 'completed';
 
+export type CareerTrackDb =
+  | 'software_engineering'
+  | 'business_consulting'
+  | 'healthcare_nhs'
+  | 'global_remote_ops'
+  | 'grad_fellowships';
+
+export type CareerTrackOrSharedDb = 'shared' | CareerTrackDb;
+
+export type CareerEmployerBarDb =
+  | 'big_tech_bar_raiser'
+  | 'mckinsey_pei_consulting'
+  | 'uk_nhs_values_panel'
+  | 'global_remote_async_avi'
+  | 'scholarship_fellowship_panel';
+
+export type CareerExperienceTierDb =
+  | 'fresh_grad'
+  | 'early_career'
+  | 'senior_lead';
+
+export type CareerSkillModuleDb = 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6';
+
+export type CareerStoryArchetypeDb =
+  | 'ownership_delivery'
+  | 'hard_tradeoff'
+  | 'stakeholder_conflict'
+  | 'honest_failure'
+  | 'ambiguity_pivot'
+  | 'leadership_without_authority';
+
+export type CareerMockModeDb =
+  | 'spaced_recall_vault'
+  | 'full_loop_form_a'
+  | 'full_loop_form_b'
+  | 'async_cold_camera_blitz'
+  | 'pei_single_story_grill'
+  | 'workplace_offer_gauntlet';
+
+export type CareerMockStatusDb = 'in_progress' | 'completed';
+
 export type PartnerRoomStatusDb = 'waiting' | 'active' | 'completed' | 'closed';
 
 export interface Database {
@@ -872,6 +913,242 @@ export interface Database {
           },
         ];
       };
+      career_preferences: {
+        Row: {
+          user_id: string;
+          selected_track: CareerTrackDb;
+          target_employer_bar: CareerEmployerBarDb;
+          experience_tier: CareerExperienceTierDb;
+          diagnostic_completed_at: string | null;
+          weakest_dimensions: Json;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          selected_track?: CareerTrackDb;
+          target_employer_bar?: CareerEmployerBarDb;
+          experience_tier?: CareerExperienceTierDb;
+          diagnostic_completed_at?: string | null;
+          weakest_dimensions?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          selected_track?: CareerTrackDb;
+          target_employer_bar?: CareerEmployerBarDb;
+          experience_tier?: CareerExperienceTierDb;
+          diagnostic_completed_at?: string | null;
+          weakest_dimensions?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'career_preferences_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      career_lesson_progress: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: CareerSkillModuleDb;
+          career_track: CareerTrackOrSharedDb;
+          completed_stages: number[];
+          core_micro_check_passed: boolean;
+          mastery_passed: boolean;
+          mastery_score_pct: number | null;
+          estimated_bars_score: number | null;
+          mastery_payload: Json;
+          recall_passed: boolean;
+          recall_score_pct: number | null;
+          milestone_awarded: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: CareerSkillModuleDb;
+          career_track?: CareerTrackOrSharedDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_bars_score?: number | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          module_id?: CareerSkillModuleDb;
+          career_track?: CareerTrackOrSharedDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_bars_score?: number | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'career_lesson_progress_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      career_story_vault: {
+        Row: {
+          id: string;
+          user_id: string;
+          archetype_slot: CareerStoryArchetypeDb;
+          story_title: string;
+          situation_stakes: string;
+          personal_i_actions: string;
+          quantified_metric_result: string;
+          transferable_reflection: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          archetype_slot: CareerStoryArchetypeDb;
+          story_title?: string;
+          situation_stakes?: string;
+          personal_i_actions?: string;
+          quantified_metric_result?: string;
+          transferable_reflection?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          archetype_slot?: CareerStoryArchetypeDb;
+          story_title?: string;
+          situation_stakes?: string;
+          personal_i_actions?: string;
+          quantified_metric_result?: string;
+          transferable_reflection?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'career_story_vault_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      career_recall_items: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index: number;
+          interval_days: number;
+          next_due_at: string;
+          last_reviewed_at: string | null;
+          mastered: boolean;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          item_key?: string;
+          error_genome_tag?: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'career_recall_items_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      career_mock_attempts: {
+        Row: {
+          id: string;
+          user_id: string;
+          slot_id: string;
+          mode: CareerMockModeDb;
+          career_track: CareerTrackOrSharedDb;
+          target_employer_bar: string;
+          dimension_scores_json: Json;
+          hire_verdict: string;
+          hire_passed: boolean | null;
+          status: CareerMockStatusDb;
+          completed_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          slot_id: string;
+          mode: CareerMockModeDb;
+          career_track: CareerTrackOrSharedDb;
+          target_employer_bar?: string;
+          dimension_scores_json?: Json;
+          hire_verdict?: string;
+          hire_passed?: boolean | null;
+          status?: CareerMockStatusDb;
+          completed_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          slot_id?: string;
+          mode?: CareerMockModeDb;
+          career_track?: CareerTrackOrSharedDb;
+          target_employer_bar?: string;
+          dimension_scores_json?: Json;
+          hire_verdict?: string;
+          hire_passed?: boolean | null;
+          status?: CareerMockStatusDb;
+          completed_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'career_mock_attempts_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       partner_speaking_rooms: {
         Row: {
           id: string;
@@ -978,6 +1255,13 @@ export interface Database {
         Returns: Json;
       };
       award_oet_lesson_xp: {
+        Args: {
+          p_lesson_id: string;
+          p_amount?: number;
+        };
+        Returns: number;
+      };
+      award_career_lesson_xp: {
         Args: {
           p_lesson_id: string;
           p_amount?: number;

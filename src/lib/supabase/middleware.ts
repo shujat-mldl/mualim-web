@@ -14,6 +14,7 @@ const PROTECTED_ROUTE_PREFIXES = [
   '/placement',
   '/ielts',
   '/oet',
+  '/career',
   '/teacher',
 ];
 

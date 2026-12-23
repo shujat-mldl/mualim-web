@@ -1,0 +1,477 @@
+/**
+ * Pure domain types for the SpeakUp by Mualim Career & Interviews Module (C1–C8).
+ * Zero runtime corpus imports so client bundles never pull in server blueprints.
+ */
+
+export type CareerTrackId =
+  | 'software_engineering'
+  | 'business_consulting'
+  | 'healthcare_nhs'
+  | 'global_remote_ops'
+  | 'grad_fellowships';
+
+export type CareerTrackScope = 'shared' | 'track_switched';
+
+export type CareerEmployerBarId =
+  | 'big_tech_bar_raiser'
+  | 'mckinsey_pei_consulting'
+  | 'uk_nhs_values_panel'
+  | 'global_remote_async_avi'
+  | 'scholarship_fellowship_panel';
+
+export type CareerExperienceTier =
+  | 'fresh_grad'
+  | 'early_career'
+  | 'senior_lead';
+
+export type CareerModuleId =
+  | 'c1'
+  | 'c2'
+  | 'c3'
+  | 'c4'
+  | 'c5'
+  | 'c6'
+  | 'c7'
+  | 'c8';
+
+export type CareerSkillModuleId = 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6';
+
+export type CareerModuleCode =
+  | 'C1'
+  | 'C2'
+  | 'C3'
+  | 'C4'
+  | 'C5'
+  | 'C6'
+  | 'C7'
+  | 'C8';
+
+export type CareerStageFocus =
+  | 'hiring_bar_foundation'
+  | 'behavioral_star_score'
+  | 'async_cold_camera'
+  | 'live_panel_probing'
+  | 'technical_case_verbalization'
+  | 'workplace_bluf_negotiation'
+  | 'executive_phrasebook'
+  | 'hiring_loop_arena';
+
+export type CareerDeliveryWave = 1 | 2 | 3 | 4 | 5;
+
+export type CareerStoryArchetypeSlot =
+  | 'ownership_delivery'
+  | 'hard_tradeoff'
+  | 'stakeholder_conflict'
+  | 'honest_failure'
+  | 'ambiguity_pivot'
+  | 'leadership_without_authority';
+
+export type CareerHireVerdict =
+  | 'strong_hire_bar_raiser'
+  | 'hire'
+  | 'borderline_lean_no'
+  | 'no_hire';
+
+export type CareerErrorGenomeId =
+  | 'eg_car_01_collective_we_masking'
+  | 'eg_car_02_result_metric_amputation'
+  | 'eg_car_03_chronological_backstory_bloat'
+  | 'eg_car_04_hypothetical_generalization_drift'
+  | 'eg_car_05_rehearsed_script_probe_collapse'
+  | 'eg_car_06_honorific_apology_overdeference'
+  | 'eg_car_07_indirect_pushback_offer_folding'
+  | 'eg_car_08_passive_accountability_evasion'
+  | 'eg_car_09_unchunked_monotone_monologue'
+  | 'eg_car_10_burst_freeze_rate_dysfluency'
+  | 'eg_car_11_cold_camera_lead_burying'
+  | 'eg_car_12_non_bluf_standup_escalation';
+
+export interface CareerErrorGenomeFamily {
+  id: CareerErrorGenomeId;
+  code: string;
+  title: string;
+  domainTag: string;
+  rubricDimensions: readonly string[];
+  diagnosticPattern: string;
+  microDrillRemedy: string;
+}
+
+export interface CareerTrackProfile {
+  id: CareerTrackId;
+  shortLabel: string;
+  fullLabel: string;
+  targetRolesSummary: string;
+  recommendedEmployerBars: readonly CareerEmployerBarId[];
+}
+
+export interface CareerBarsDimensionScores {
+  /** Individual "I" ownership & personal decision clarity (1.0..5.0) */
+  ownership_agency: number;
+  /** Answer-first / STAR-SCORE 20-60-20 concision (1.0..5.0) */
+  structure_concision: number;
+  /** Depth under 2nd/3rd-order trade-off probing (1.0..5.0) */
+  tradeoff_rigor: number;
+  /** Quantified baseline-to-outcome metric evidence (1.0..5.0) */
+  impact_quantification: number;
+  /** Flat-hierarchy executive tone & 125–155 WPM prosody (1.0..5.0) */
+  executive_pragmatics: number;
+}
+
+export type CareerBarsDimensionId = keyof CareerBarsDimensionScores;
+
+export interface CareerEmployerBarProfile {
+  id: CareerEmployerBarId;
+  shortLabel: string;
+  fullName: string;
+  organizationFocus: string;
+  targetOverallBars: number;
+  dimensionWeights: Record<CareerBarsDimensionId, number>;
+  mandatoryFloors: Partial<Record<CareerBarsDimensionId, number>>;
+  usesNhsZeroToThreeScale: boolean;
+  nhsMinPassScore?: number;
+  idealTimeWindowLabel: string;
+  prepFormatRule: string;
+  summaryRule: string;
+}
+
+export interface CareerDimensionVerdict {
+  dimension: CareerBarsDimensionId;
+  label: string;
+  achievedBars: number;
+  floorRequired: number | null;
+  floorBreached: boolean;
+}
+
+export interface CareerHireReadinessVerdict {
+  employerBarId: CareerEmployerBarId;
+  employerBarName: string;
+  overallBars: number;
+  targetOverallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  passed: boolean;
+  verdict: CareerHireVerdict;
+  verdictLabel: string;
+  vetoTriggered: boolean;
+  headline: string;
+  reasons: string[];
+  upgradeActions: string[];
+  dimensionVerdicts: CareerDimensionVerdict[];
+}
+
+export interface CareerTranscriptSignalAnalysis {
+  wordCount: number;
+  firstPersonSingularCount: number;
+  collectiveWeCount: number;
+  agencyRatio: number;
+  hasCollectiveWeMasking: boolean;
+  quantifiedMetricMatches: string[];
+  missingQuantifiedResult: boolean;
+  honorificOrApologyMatches: string[];
+  passiveEvasionMatches: string[];
+  hypotheticalDriftMatches: string[];
+  structureSignpostMatches: string[];
+  estimatedWpm: number | null;
+  wpmStatus: 'unknown' | 'too_slow' | 'optimal_125_155' | 'too_fast';
+  setupShareEstimatePct: number | null;
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  coachingFlags: string[];
+}
+
+export interface CareerSpiralBridgeRef {
+  coreUnitId: string;
+  coreLessonId: string;
+  prerequisiteSkillLabel: string;
+}
+
+export interface CareerCoreSpiralBridgeTarget {
+  coreUnitId: string;
+  coreUnitNumber: number;
+  coreUnitOrderIndex: number;
+  coreUnitTitle: string;
+  coreLessonId: string;
+  coreLessonTitle: string;
+}
+
+/* ============================================================================
+ * 5-Stage Career Mastery Lesson Contracts
+ * 1. Hiring Bar Briefing -> 2. Pragmatic Contrast -> 3. Signal Triage Sprint ->
+ * 4. Hiring Committee Studio -> 5. 90s Genome Recall
+ * ========================================================================== */
+
+export interface CareerHiringBriefingStage {
+  hiringContextLabel: string;
+  frameworkLabel: string;
+  timeBudgetLabel: string;
+  targetDimensions: string[];
+  leanNoTrap: string;
+  barRaiserShift: string;
+  briefingAudioScript: string;
+  strategyMicroCheck: {
+    question: string;
+    trapOption: string;
+    shiftOption: string;
+    explanation: string;
+  };
+  coreSpiralBridges: CareerSpiralBridgeRef[];
+  urduBriefingGloss: string;
+}
+
+export interface CareerPragmaticContrastStage {
+  title: string;
+  ioPsychologyRationale: string;
+  deferentialTrapSpecimen: {
+    label: string;
+    quote: string;
+    whyItLosesHiringSignal: string;
+  };
+  executiveHireModel: {
+    label: string;
+    quote: string;
+    speakerGender: 'female' | 'male';
+    whyItScoresStrongHire: string;
+  };
+  urduContrastiveNote: string;
+  keyTakeawayRule: string;
+  verificationCheck: {
+    question: string;
+    options: [string, string, string];
+    correctAnswer: string;
+    explanation: string;
+  };
+}
+
+export interface CareerSignalTriageItem {
+  id: string;
+  candidateSnippet: string;
+  contextTag: string;
+  correctCategory: string;
+  dimensionCode: string;
+  explanation: string;
+}
+
+export interface CareerSignalTriageStage {
+  title: string;
+  instruction: string;
+  categories: [string, string] | [string, string, string];
+  items: CareerSignalTriageItem[];
+}
+
+export interface CareerCommitteeScenarioItem {
+  id: string;
+  scenarioTitle: string;
+  hiringCase: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  dimensionTag: string;
+  explanation: string;
+}
+
+export interface CareerCommitteeStudioStage {
+  kind: 'committee_simulator';
+  title: string;
+  instructions: string;
+  passThresholdPct: number;
+  scenarios: CareerCommitteeScenarioItem[];
+}
+
+export interface CareerGenomeRecallItem {
+  id: string;
+  question: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  errorGenomeId: CareerErrorGenomeId;
+  explanation: string;
+}
+
+export interface CareerGenomeRecallStage {
+  title: string;
+  targetSeconds: number;
+  passThresholdPct: number;
+  items: CareerGenomeRecallItem[];
+}
+
+export interface CareerAuthoredLessonContent {
+  hiringBriefing: CareerHiringBriefingStage;
+  pragmaticContrast: CareerPragmaticContrastStage;
+  signalTriage: CareerSignalTriageStage;
+  committeeStudio: CareerCommitteeStudioStage;
+  genomeRecall: CareerGenomeRecallStage;
+}
+
+export interface CareerLessonCatalogItem {
+  id: string;
+  moduleId: CareerSkillModuleId;
+  orderIndex: number;
+  title: string;
+  summary: string;
+  stageFocus: Exclude<
+    CareerStageFocus,
+    'executive_phrasebook' | 'hiring_loop_arena'
+  >;
+  trackScope: CareerTrackScope;
+  deliveryWave: CareerDeliveryWave;
+  estimatedTotalMin: number;
+  targetDimensions: string[];
+  errorGenomeFocus: CareerErrorGenomeId[];
+  coreSpiralBridges: CareerSpiralBridgeRef[];
+  contentStatus: 'authored' | 'upcoming';
+}
+
+export interface CareerAuthoredLessonEntry {
+  slot: CareerLessonCatalogItem;
+  content: CareerAuthoredLessonContent;
+}
+
+export interface CareerExecutivePhrasePair {
+  id: string;
+  deferentialOrVagueHabit: string;
+  executiveReframe: string;
+  followUpAnchorLine: string;
+  speakerGender: 'female' | 'male';
+}
+
+export interface CareerPhrasebookDossierSlot {
+  id: string;
+  moduleId: 'c7';
+  orderIndex: number;
+  dossierTitle: string;
+  workplaceScope: string;
+  linkedModules: CareerModuleCode[];
+  previewPairs: CareerExecutivePhrasePair[];
+  contentStatus: 'preview_ready' | 'authored';
+}
+
+export type CareerArenaLoopMode =
+  | 'spaced_recall_vault'
+  | 'full_loop_form_a'
+  | 'full_loop_form_b'
+  | 'async_cold_camera_blitz'
+  | 'pei_single_story_grill'
+  | 'workplace_offer_gauntlet';
+
+export interface CareerArenaLoopSlot {
+  id: string;
+  moduleId: 'c8';
+  orderIndex: number;
+  title: string;
+  mode: CareerArenaLoopMode;
+  durationMin: number;
+  trackScopeLabel: string;
+  summary: string;
+  contentStatus: 'upcoming' | 'authored';
+}
+
+export interface CareerModuleCatalog {
+  id: CareerModuleId;
+  orderIndex: number;
+  code: CareerModuleCode;
+  stageNumber: number;
+  title: string;
+  subtitle: string;
+  stageFocus: CareerStageFocus;
+  trackScope: CareerTrackScope;
+  deliveryWave: CareerDeliveryWave;
+  lessons?: CareerLessonCatalogItem[];
+  phrasebookDossiers?: CareerPhrasebookDossierSlot[];
+  arenaSlots?: CareerArenaLoopSlot[];
+}
+
+export interface CareerStoryVaultCard {
+  archetypeSlot: CareerStoryArchetypeSlot;
+  storyTitle: string;
+  situationStakes: string;
+  personalIActions: string;
+  quantifiedMetricResult: string;
+  transferableReflection: string;
+  updatedAt: string | null;
+}
+
+export interface CareerStudentPreferences {
+  selectedTrack: CareerTrackId;
+  targetEmployerBar: CareerEmployerBarId;
+  experienceTier: CareerExperienceTier;
+  diagnosticCompletedAt: string | null;
+  weakestDimensions: string[];
+}
+
+export interface CareerLessonProgressRecord {
+  lessonId: string;
+  moduleId: CareerSkillModuleId;
+  careerTrack: CareerTrackId | 'shared';
+  completedStages: number[];
+  coreMicroCheckPassed: boolean;
+  masteryPassed: boolean;
+  masteryScorePct: number | null;
+  estimatedBarsScore: number | null;
+  masteryPayload: Record<string, unknown>;
+  recallPassed: boolean;
+  recallScorePct: number | null;
+  milestoneAwarded: boolean;
+  updatedAt: string | null;
+}
+
+export interface CareerHubCatalogData {
+  tracks: readonly CareerTrackProfile[];
+  errorGenomeFamilies: readonly CareerErrorGenomeFamily[];
+  modules: readonly CareerModuleCatalog[];
+  totalSkillLessons: number;
+  authoredSkillLessons: number;
+  spiralBridgeLookup: Record<string, CareerCoreSpiralBridgeTarget>;
+}
+
+/* ============================================================================
+ * 10-Minute Cross-Skill Career & Workplace Diagnostic Intake Contracts
+ * ========================================================================== */
+
+export type CareerDiagnosticDomain =
+  | 'hiring_bars_pitch'
+  | 'behavioral_ownership'
+  | 'async_cold_camera'
+  | 'panel_probing'
+  | 'technical_tradeoffs'
+  | 'workplace_negotiation';
+
+export interface CareerDiagnosticQuestion {
+  id: string;
+  orderIndex: number;
+  domain: CareerDiagnosticDomain;
+  domainLabel: string;
+  dimensionCode: string;
+  errorGenomeId: CareerErrorGenomeId;
+  workplaceVignette: string;
+  audioCueText?: string;
+  speakerGender?: 'female' | 'male';
+  questionStem: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  leanNoTrapNote: string;
+  explanation: string;
+  recommendedLessonId: string;
+  recommendedModuleCode: CareerModuleCode;
+}
+
+export interface CareerDiagnosticPrescriptionItem {
+  lessonId: string;
+  lessonTitle: string;
+  moduleCode: CareerModuleCode;
+  reason: string;
+  dimensionCode: string;
+  errorGenomeId: CareerErrorGenomeId;
+  priorityRank: number;
+  contentStatus: 'authored' | 'upcoming';
+}
+
+export interface CareerDiagnosticEvaluation {
+  correctCount: number;
+  totalCount: number;
+  accuracyPct: number;
+  estimatedBaselineBars: number;
+  estimatedReadinessLabel: string;
+  domainScores: Record<
+    CareerDiagnosticDomain,
+    { correct: number; total: number; accuracyPct: number }
+  >;
+  weakestDimensions: string[];
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  prescribedLessons: CareerDiagnosticPrescriptionItem[];
+}

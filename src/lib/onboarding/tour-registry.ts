@@ -22,7 +22,9 @@ export type OnboardingRouteKey =
   | 'ielts-simulation'
   | 'oet-hub'
   | 'oet-lesson'
-  | 'oet-simulation';
+  | 'oet-simulation'
+  | 'career-hub'
+  | 'career-lesson';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -49,6 +51,8 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'oet-hub',
   'oet-lesson',
   'oet-simulation',
+  'career-hub',
+  'career-lesson',
 ];
 
 export interface OnboardingTourStep {
@@ -458,6 +462,12 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath.startsWith('/oet/simulations/')) {
     return 'oet-simulation';
+  }
+  if (cleanPath === '/career' || cleanPath === '/career/') {
+    return 'career-hub';
+  }
+  if (cleanPath.startsWith('/career/lessons/')) {
+    return 'career-lesson';
   }
   return null;
 }
@@ -2435,6 +2445,150 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Submit your simulation to generate a printable Statement of Results and inspect your Cognitive Fatigue Telemetry.',
         targetSelector: '[data-tour="oet-sim-scorecard"]',
         fallbackSelector: '.oet-checker-card',
+      },
+    ],
+  },
+
+  'career-hub': {
+    routeKey: 'career-hub',
+    tourTitle: 'Career & Interviews Studio Guide',
+    tourBadge: 'Career Studio',
+    steps: [
+      {
+        id: 'career-hub-hero',
+        eyebrow: 'Global Hiring Readiness Command',
+        title: 'Monitor C1–C8 Mastery, Hiring Bar & Story Vault Progress',
+        body: 'Track C1–C8 lessons mastered, your target 2026 employer bar, and your 6-Story Evidence Vault in one command banner.',
+        highlights: [
+          'Live Readiness KPIs: see completed lessons, your active BARS or NHS 0–3 cutoff, and how many of your 6 reusable stories are drafted',
+          'Direct Stage 1 Launch: tap Start Stage 1 Briefing anytime to jump into structured hiring-bar training',
+        ],
+        urduBody:
+          'اوپر موجود بینر میں مکمل شدہ اسباق، ہدف ایمپلائر بار اور 6 ذاتی اسٹوریز کی پیشرفت ایک نظر میں دیکھیں۔',
+        tryItHint:
+          'Review your target employer bar above or click Start Stage 1 Briefing to open C1-L1.',
+        targetSelector: '[data-tour="career-hub-hero"]',
+        fallbackSelector: '.career-hero-banner',
+      },
+      {
+        id: 'career-hub-controls',
+        eyebrow: '5 Career Tracks & 5 Hiring Frameworks',
+        title: 'Switch Career Tracks & Verified 2026 Employer Hiring Bars',
+        body: 'Switch across 5 active career tracks and 5 global hiring bars to view exact BARS and NHS cutoffs live.',
+        highlights: [
+          '5 Active Tracks: Software & AI, Product & Consulting, Healthcare & NHS, Global Remote & Ops, and Grad Fellowships',
+          '5 Employer Hiring Bars: Big Tech Bar-Raiser, McKinsey 4-Pillar PEI, UK NHS 0–3 Values Panel, HireVue Cold-Camera AVI, and Chevening/Fulbright',
+        ],
+        urduBody:
+          'اپنا کیریئر ٹریک اور 2026 ایمپلائر ہائرنگ فریم ورک منتخب کر کے عین مطابق اسکورنگ قوانین اور وقت کے اصول دیکھیں۔',
+        tryItHint:
+          'Switch across the 5 track buttons or choose your target employer framework from the menu above.',
+        targetSelector: '[data-tour="career-track-controls"]',
+        fallbackSelector: '.career-controls-card',
+      },
+      {
+        id: 'career-hub-diagnostic',
+        eyebrow: '10-Min Diagnostic & High-ROI Study Plan',
+        title: 'Diagnose All 12 Career Error-Genome Habits in 10 Minutes',
+        body: 'Run the 10-minute 12-case diagnostic to uncover Error-Genome gaps and unlock a personalized C1–C8 study plan.',
+        highlights: [
+          '12-Case Rapid Intake: audits collective "we" masking, missing metrics, honorific over-deference, cold-camera pacing, and BLUF standups',
+          'Persistent Study Prescription: saves your priority lessons and queues missed Error-Genome tags for 1d–14d spaced recall',
+        ],
+        urduBody:
+          '10 منٹ کا 12 سوالات پر مشتمل تشخیصی ٹیسٹ مکمل کر کے اپنی کمزوریاں جانیں اور ذاتی اسٹڈی پلان حاصل کریں۔',
+        tryItHint:
+          'Click Start 10-Min Career Diagnostic here to benchmark your baseline BARS readiness.',
+        targetSelector: '[data-tour="career-diagnostic-intake"]',
+        fallbackSelector: '.career-diagnostic-card',
+      },
+      {
+        id: 'career-hub-modules',
+        eyebrow: 'C1–C8 Structured Career Curriculum',
+        title: 'Master 40 Skill Lessons, 12 Executive Dossiers & C8 Arena',
+        body: 'Open C1 foundation lessons, preview C7 executive audio dossiers, and explore C2–C8 hiring-loop modules below.',
+        highlights: [
+          'Focused 2-Item Previews: expand any C1–C8 stage cleanly to open live C1 lessons or inspect upcoming wave modules',
+          'C7 Executive Audio Dossiers: tap Preview Dossier to hear deferential-to-executive reframes across 12 workplace roles',
+        ],
+        urduBody:
+          'ذیل میں C1 کے فعال اسباق کھولیں، C7 ایگزیکٹو آڈیو ڈوزیئرز سنیں اور C2 سے C8 تک مکمل کیریئر روڈ میپ دیکھیں۔',
+        tryItHint:
+          'Open any live C1 lesson card or expand Stage 7 to listen to C7 Executive Phrasebook audio pairs.',
+        targetSelector: '[data-tour="career-modules-list"]',
+        fallbackSelector: '.career-modules-stack',
+      },
+    ],
+  },
+
+  'career-lesson': {
+    routeKey: 'career-lesson',
+    tourTitle: 'Career 5-Stage Mastery Workspace Guide',
+    tourBadge: '5-Stage Career Loop',
+    steps: [
+      {
+        id: 'career-lesson-stepper',
+        eyebrow: '5-Stage Mastery Loop',
+        title: 'Progress Through Briefing, Contrast, Triage, Studio & Recall',
+        body: 'Move across five mastery beats from Hiring Bar Briefing and Pragmatic Contrast to 90-second Genome Recall.',
+        highlights: [
+          'Structured I-O Flow: Hiring Bar Briefing -> Pragmatic Contrast -> Signal Triage -> Committee Studio -> Genome Recall',
+          'Open Stage Navigation: jump freely across stages while completed beats glow emerald green',
+        ],
+        urduBody:
+          'ہر کیریئر سبق پانچ مربوط مراحل پر مشتمل ہے — کسی بھی مرحلے پر کلک کر کے آگے پیچھے جا سکتے ہیں۔',
+        tryItHint:
+          'Tap any stage tab above to inspect how all five career mastery steps build toward interview fluency.',
+        targetSelector: '[data-tour="career-lesson-stepper"]',
+        fallbackSelector: '.career-stepper',
+      },
+      {
+        id: 'career-lesson-workspace',
+        eyebrow: 'Contrastive Executive Practice',
+        title: 'Unlearn Lean-No Habits & Lock In Bar-Raiser Executive Moves',
+        body: 'Compare deferential habits against Strong-Hire audio models, triage hiring signals, and pass committee cases.',
+        highlights: [
+          '1.0x & 0.85x Executive Audio: hear natural flat-hierarchy phrasing delivered with clear comprehensibility pacing',
+          'Committee Rationale Feedback: every triage snippet and hiring case explains the exact BARS or NHS scoring rule',
+        ],
+        urduBody:
+          'کمزور انٹرویو عادات اور مضبوط ایگزیکٹو انداز کا موازنہ کریں، آڈیو سنیں اور فوری کمیٹی چیک پاس کریں۔',
+        tryItHint:
+          'Play the model audio and complete the interactive hiring check inside this workspace panel.',
+        targetSelector: '[data-tour="career-stage-workspace"]',
+        fallbackSelector: '.career-stage-panel',
+      },
+      {
+        id: 'career-lesson-bridges',
+        eyebrow: 'Optional Core Refreshers',
+        title: 'Link Back to Core SpeakUp Units 1–24 Whenever Needed',
+        body: 'Open optional Core SpeakUp Foundation Bridges anytime to refresh underlying speaking or grammar patterns.',
+        highlights: [
+          'Zero Re-Teaching Clutter: keeps Career Mastery focused on hiring bars while offering 1-click refreshers to Units 1–24',
+          'Targeted Skill Links: jump straight to matched formal communication, persuasion, or concise reporting lessons',
+        ],
+        urduBody:
+          'بنیادی گرامر یا گفتگو کی دہرائی کے لیے نیچے Core SpeakUp Foundation Bridges کھول کر فوراً مشق کریں۔',
+        tryItHint:
+          'Expand the Core SpeakUp Foundation Bridges drawer whenever you want a quick foundation refresher.',
+        targetSelector: '[data-tour="career-lesson-bridges"]',
+        fallbackSelector: '.career-bridges-drawer',
+      },
+      {
+        id: 'career-lesson-recall',
+        eyebrow: 'Stage 5 · 90s Genome Recall',
+        title: 'Lock In Hiring Signals Under the Clock & Earn +45 Fluency XP',
+        body: 'Pass the 90-second closed-book recall sprint to queue missed habits for spaced review and earn +45 Fluency XP.',
+        highlights: [
+          '12-Family Career Error Genome: missed recall items queue automatically into your 1d -> 3d -> 7d -> 14d spaced vault',
+          'One-Time +45 Fluency XP Milestone: credited automatically once all five stages of the career lesson pass',
+        ],
+        urduBody:
+          'اسٹیج 5 میں 90 سیکنڈ کا ریکال چیک مکمل کر کے اپنی کمزوریاں محفوظ کریں اور +45 Fluency XP حاصل کریں۔',
+        tryItHint:
+          'Open Stage 5 when ready and click Start 90-Second Genome Recall Sprint to lock in mastery.',
+        targetSelector: '[data-tour="career-recall-panel"]',
+        fallbackSelector: '.career-stage-panel',
       },
     ],
   },

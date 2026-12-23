@@ -168,9 +168,12 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     const middleware = readRepoFile('src/lib/supabase/middleware.ts');
     assert.match(middleware, /['"]\/oet['"]/);
 
-    // 3. All 3 OET contextual tours registered in the 24-tour registry
-    assert.equal(ONBOARDING_ROUTE_KEYS.length, 24);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 24);
+    // 3. All 3 OET contextual tours registered in the tour registry (>= 24 total)
+    assert.ok(ONBOARDING_ROUTE_KEYS.length >= 24);
+    assert.equal(
+      Object.keys(ONBOARDING_TOUR_REGISTRY).length,
+      ONBOARDING_ROUTE_KEYS.length
+    );
     assert.equal(resolveOnboardingRouteKey('/oet'), 'oet-hub');
     assert.equal(resolveOnboardingRouteKey('/oet/lessons/o1-l1'), 'oet-lesson');
     assert.equal(
