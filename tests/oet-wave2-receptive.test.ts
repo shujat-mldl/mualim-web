@@ -60,7 +60,7 @@ describe('Wave OET-2 — Receptive Evaluators, Studios & 20 Authored O2–O4 Cli
     );
     assert.doesNotMatch(
       topbar,
-      /\/career|\/interviews|\/pte\b|\/duolingo|\/olevel|\/board-prep/i
+      /\/pte\b|\/duolingo|\/olevel|\/board-prep/i
     );
 
     const globalsCss = readRepoFile('src/app/globals.css');

@@ -47,24 +47,46 @@ const TRACK_DEFAULT_BAR: Record<CareerTrackId, CareerEmployerBarId> = {
 };
 
 describe('Wave CAR-4 — C5 Technical/Case Trade-Off Verbalizer, C6 Workplace Authority & 40/40 Complete C1–C6 Skill Lessons', () => {
-  it('Test 1 — 100% Stealth Guardrails, Balanced CSS Braces, >=12px Floor, Hygiene & Server-Only Groq Boundary', () => {
-    // 100% Stealth across all 6 global nav/entry surfaces
+  it('Test 1 — Post-Wave-CAR-6 Graduation Guardrails, Balanced CSS Braces, >=12px Floor, Hygiene & Server-Only Groq Boundary', () => {
+    // Clutter-free entry surfaces stay free of /career banners
+    const clutterFreeEntrySurfaces = [
+      'src/components/features/today/TodayStudioClient.tsx',
+      'src/components/features/learning-path/LearningPathClient.tsx',
+      'src/app/(auth)/login/page.tsx',
+    ];
+    for (const rel of clutterFreeEntrySurfaces) {
+      assert.doesNotMatch(
+        readRepoFile(rel),
+        /\/career\b|Career\s*&\s*Interviews/i,
+        `Entry clutter violation: ${rel} must not expose /career banners`
+      );
+    }
+
+    // Unbuilt Verticals #3 & #4 stay 100% stealth across all 6 global nav/entry surfaces
     const stealthSurfaces = [
       'src/components/layout/Topbar.tsx',
       'src/components/layout/Sidebar.tsx',
       'src/components/layout/MobileBottomNav.tsx',
-      'src/components/features/today/TodayStudioClient.tsx',
-      'src/components/features/learning-path/LearningPathClient.tsx',
-      'src/app/(auth)/login/page.tsx',
+      ...clutterFreeEntrySurfaces,
     ];
     for (const rel of stealthSurfaces) {
       const content = readRepoFile(rel);
       assert.doesNotMatch(
         content,
-        /\/career|Career\s*&\s*Interviews/i,
-        `Stealth violation: ${rel} must not expose /career before Wave CAR-6`
+        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        `Stealth violation: ${rel} must not expose unbuilt verticals`
       );
     }
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const examsMatch = topbar.match(
+      /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
+    );
+    assert.ok(examsMatch, 'Topbar.tsx must export EXAMS_DROPDOWN_ITEMS');
+    const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
+      (m) => m[1]
+    );
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
 
     assert.doesNotMatch(
       readRepoFile('src/app/globals.css'),

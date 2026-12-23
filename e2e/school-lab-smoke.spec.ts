@@ -215,7 +215,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.keyboard.press('Escape');
     await expect(practiceDropdownMenu).toBeHidden();
 
-    // Verify warm-gold "IELTS" Exam Mastery dropdown opens with IELTS strictly first at the top and OET Healthcare second below, then closes on Escape
+    // Verify warm-gold "IELTS" Exam Mastery dropdown opens with IELTS (#1), OET Healthcare (#2), and Career & Interviews (#3), then closes on Escape
     const examsDropdownTrigger = page.getByRole('button', {
       name: /^IELTS$/i,
     });
@@ -224,11 +224,13 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     const examsDropdownMenu = page.getByRole('menu', { name: 'IELTS' });
     await expect(examsDropdownMenu).toBeVisible();
     const examMenuItems = examsDropdownMenu.getByRole('menuitem');
-    await expect(examMenuItems).toHaveCount(2);
+    await expect(examMenuItems).toHaveCount(3);
     await expect(examMenuItems.nth(0)).toContainText(/IELTS/i);
     await expect(examMenuItems.nth(0)).toHaveAttribute('href', '/ielts');
     await expect(examMenuItems.nth(1)).toContainText(/OET Healthcare/i);
     await expect(examMenuItems.nth(1)).toHaveAttribute('href', '/oet');
+    await expect(examMenuItems.nth(2)).toContainText(/Career & Interviews/i);
+    await expect(examMenuItems.nth(2)).toHaveAttribute('href', '/career');
     await page.keyboard.press('Escape');
     await expect(examsDropdownMenu).toBeHidden();
 

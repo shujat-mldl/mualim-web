@@ -42,7 +42,9 @@ const MOBILE_BOTTOM_TABS = [
     href: '/ielts',
     icon: GraduationCap,
     isActive: (pathname: string) =>
-      pathname.startsWith('/ielts') || pathname.startsWith('/oet'),
+      pathname.startsWith('/ielts') ||
+      pathname.startsWith('/oet') ||
+      pathname.startsWith('/career'),
   },
 ] as const;
 
@@ -70,7 +72,9 @@ export function MobileBottomNav({ pathname }: MobileBottomNavProps) {
             <span>
               {tab.href === '/ielts' && pathname.startsWith('/oet')
                 ? 'OET'
-                : tab.label}
+                : tab.href === '/ielts' && pathname.startsWith('/career')
+                  ? 'Career'
+                  : tab.label}
             </span>
           </Link>
         );

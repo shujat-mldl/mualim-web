@@ -462,7 +462,7 @@ describe('Wave OET-D1 — Receptive Exam-Length Parity & 80-Idiom Commonwealth E
     );
 
     // Ensure zero premature unbuilt-vertical leaks in Topbar / Sidebar
-    const unbuiltRe = /\/(career|interview|pte|duolingo|olevel|board-prep)\b/i;
+    const unbuiltRe = /\/(pte|duolingo|olevel|board-prep)\b/i;
     for (const navFile of [
       'src/components/layout/Topbar.tsx',
       'src/components/layout/Sidebar.tsx',

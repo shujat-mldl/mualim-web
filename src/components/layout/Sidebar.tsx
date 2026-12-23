@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   BarChart3,
   BookOpen,
+  Briefcase,
   ChevronRight,
   GraduationCap,
   Headphones,
@@ -233,6 +234,15 @@ export function Sidebar({
           icon: Stethoscope,
           tone: 'emerald',
           badge: 'Grade B+',
+        },
+        {
+          label: 'Career & Interviews',
+          tooltip: 'Career & Interviews Studio (5-Track Hiring Bar)',
+          href: '/career',
+          isActive: (path) => path.startsWith('/career'),
+          icon: Briefcase,
+          tone: 'teal',
+          badge: '5 Tracks',
         },
       ],
     },

@@ -36,22 +36,43 @@ const TRACK_DEFAULT_BAR: Record<CareerTrackId, CareerEmployerBarId> = {
 };
 
 describe('Wave CAR-2 — Behavioral STAR/SCORE Studio, Zero-Fabrication Redline Surgery, Blind Committee Calibration & HireVue Cold-Camera Async', () => {
-  it('Test 1 — 100% Stealth Guardrails, Balanced CSS Braces, >=12px Floor, Hygiene & Server-Only Groq Boundary', () => {
-    const publicNavFiles = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 1 — Post-Wave-CAR-6 Graduation Guardrails, Balanced CSS Braces, >=12px Floor, Hygiene & Server-Only Groq Boundary', () => {
+    const clutterFreeEntryFiles = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
-    for (const relPath of publicNavFiles) {
+    for (const relPath of clutterFreeEntryFiles) {
       assert.doesNotMatch(
         readRepoFile(relPath),
         /\/career\b|Career\s*&\s*Interviews/i,
-        `Stealth leak found in ${relPath}`
+        `Entry clutter leak found in ${relPath}`
       );
     }
+
+    const publicNavFiles = [
+      'src/components/layout/Topbar.tsx',
+      'src/components/layout/Sidebar.tsx',
+      'src/components/layout/MobileBottomNav.tsx',
+      ...clutterFreeEntryFiles,
+    ];
+    for (const relPath of publicNavFiles) {
+      assert.doesNotMatch(
+        readRepoFile(relPath),
+        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        `Unbuilt vertical leak found in ${relPath}`
+      );
+    }
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const examsMatch = topbar.match(
+      /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
+    );
+    assert.ok(examsMatch, 'Topbar.tsx must export EXAMS_DROPDOWN_ITEMS');
+    const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
+      (m) => m[1]
+    );
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
 
     // Balanced braces across all 4 stylesheets & zero .career- in globals.css
     for (const cssPath of [

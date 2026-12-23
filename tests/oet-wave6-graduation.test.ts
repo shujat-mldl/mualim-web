@@ -29,7 +29,7 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     const primaryLabels = primaryNavMatch[1]!.match(/label:\s*'[^']+'/g) ?? [];
     assert.equal(primaryLabels.length, 6);
 
-    // Exported EXAMS_DROPDOWN_ITEMS has exact 2 entries: IELTS first, OET Healthcare second
+    // Exported EXAMS_DROPDOWN_ITEMS has exact 3 entries: IELTS first, OET Healthcare second, Career & Interviews third
     const examsMatch = topbar.match(
       /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
     );
@@ -43,8 +43,12 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
       ...examsBlock.matchAll(/href:\s*'([^']+)'/g),
     ].map((m) => m[1]);
 
-    assert.deepEqual(itemLabels, ['IELTS', 'OET Healthcare']);
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet']);
+    assert.deepEqual(itemLabels, [
+      'IELTS',
+      'OET Healthcare',
+      'Career & Interviews',
+    ]);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
 
     // DomainDropdownKey includes 'exams' with full WAI-ARIA keyboard navigation & right-aligned menu CSS
     assert.match(
@@ -68,7 +72,7 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     const sidebar = readRepoFile('src/components/layout/Sidebar.tsx');
     const mobileNav = readRepoFile('src/components/layout/MobileBottomNav.tsx');
 
-    // Sidebar Exam Mastery places IELTS Prep first and OET Healthcare directly below it
+    // Sidebar Exam Mastery places IELTS Prep first, OET Healthcare second, and Career & Interviews third
     const examGroupMatch = sidebar.match(
       /title:\s*'Exam Mastery',\s*items:\s*\[([\s\S]*?)\],\s*\},/
     );
@@ -81,21 +85,25 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     const hrefs = [...examGroup.matchAll(/href:\s*'([^']+)'/g)].map(
       (m) => m[1]
     );
-    assert.deepEqual(labels, ['IELTS Prep', 'OET Healthcare']);
-    assert.deepEqual(hrefs, ['/ielts', '/oet']);
+    assert.deepEqual(labels, [
+      'IELTS Prep',
+      'OET Healthcare',
+      'Career & Interviews',
+    ]);
+    assert.deepEqual(hrefs, ['/ielts', '/oet', '/career']);
 
-    // MobileBottomNav preserves exact 5 tabs and highlights active state on both /ielts and /oet
+    // MobileBottomNav preserves exact 5 tabs and highlights active state across /ielts, /oet, and /career
     const tabLabels = [
       ...mobileNav.matchAll(/label:\s*'([^']+)'/g),
     ].map((m) => m[1]);
     assert.deepEqual(tabLabels, ['Today', 'Units', 'Speak', 'Practice', 'IELTS']);
     assert.match(
       mobileNav,
-      /pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)/
+      /pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\)/
     );
   });
 
-  it('Test 3 — Stealth-Route Rollout Law Enforcement for Upcoming Unbuilt Verticals (#2 Career & Interviews, #3 PTE & Duolingo, #4 O-Level / Board Prep)', () => {
+  it('Test 3 — Stealth-Route Rollout Law Enforcement for Upcoming Unbuilt Verticals (#3 PTE & Duolingo, #4 O-Level / Board Prep) & Clutter-Free Entry Surfaces', () => {
     const surfaces = [
       'src/components/layout/Topbar.tsx',
       'src/components/layout/Sidebar.tsx',
@@ -106,7 +114,7 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     ];
 
     const forbiddenUnbuiltVerticalRe =
-      /\/career\b|\/interview|\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Career\s*&\s*Interviews|O-Level|Duolingo\s+English|PTE\s+Academic|Coming\s+Soon/i;
+      /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|O-Level|Duolingo\s+English|PTE\s+Academic|Coming\s+Soon/i;
 
     for (const relPath of surfaces) {
       const src = readRepoFile(relPath);
@@ -114,6 +122,18 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
         src,
         forbiddenUnbuiltVerticalRe,
         `Unbuilt roadmap vertical leaked prematurely in ${relPath}`
+      );
+    }
+
+    for (const entryPath of [
+      'src/components/features/today/TodayStudioClient.tsx',
+      'src/components/features/learning-path/LearningPathClient.tsx',
+      'src/app/(auth)/login/page.tsx',
+    ]) {
+      assert.doesNotMatch(
+        readRepoFile(entryPath),
+        /\/career\b|Career\s*&\s*Interviews/i,
+        `Entry clutter contract breached: ${entryPath} must remain free of /career banners`
       );
     }
 

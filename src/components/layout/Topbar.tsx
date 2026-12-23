@@ -11,6 +11,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   BarChart3,
+  Briefcase,
   ChevronDown,
   Dumbbell,
   GraduationCap,
@@ -189,6 +190,13 @@ export const EXAMS_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     description: 'Medicine & Nursing · Grade B / 360+ Studio',
     icon: Stethoscope,
   },
+  {
+    label: 'Career & Interviews',
+    href: '/career',
+    isActive: (pathname) => pathname.startsWith('/career'),
+    description: '5-Track Hiring Panels · Executive English',
+    icon: Briefcase,
+  },
 ];
 
 interface TopbarProps {
@@ -228,6 +236,11 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/oet/simulations/'))
     return 'OET Mock & Error-Genome Arena';
   if (pathname.startsWith('/oet/')) return 'OET 5-Stage Clinical Lesson';
+  if (pathname === '/career') return 'Career & Interviews Mastery Studio';
+  if (pathname.startsWith('/career/simulations/'))
+    return 'Career Hiring Loop & Recall Arena';
+  if (pathname.startsWith('/career/'))
+    return 'Career 5-Stage Executive Lesson';
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
   return 'SpeakUp by Mualim';
@@ -324,7 +337,9 @@ export function Topbar({
   );
   const practiceActive = pathname.startsWith('/practice/');
   const examsActive =
-    pathname.startsWith('/ielts') || pathname.startsWith('/oet');
+    pathname.startsWith('/ielts') ||
+    pathname.startsWith('/oet') ||
+    pathname.startsWith('/career');
 
   useEffect(() => {
     if (!activeOpenKey) return;
@@ -642,7 +657,13 @@ export function Topbar({
                   onKeyDown={(event) => handleTriggerKeyDown('exams', event)}
                 >
                   <GraduationCap size={14} aria-hidden="true" />
-                  <span>{pathname.startsWith('/oet') ? 'OET' : 'IELTS'}</span>
+                  <span>
+                    {pathname.startsWith('/oet')
+                      ? 'OET'
+                      : pathname.startsWith('/career')
+                        ? 'Career'
+                        : 'IELTS'}
+                  </span>
                   <ChevronDown
                     size={14}
                     aria-hidden="true"

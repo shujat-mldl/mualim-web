@@ -62,7 +62,7 @@ describe('Wave OET-5 — O7 12-Specialty Dossiers, O8 Spaced Error-Genome Vault 
     );
     assert.doesNotMatch(
       topbar,
-      /\/career|\/interviews|\/pte\b|\/duolingo|\/olevel|\/board-prep/i
+      /\/pte\b|\/duolingo|\/olevel|\/board-prep/i
     );
 
     // oet.css balanced braces, >= 12px floor, zero Cobalt/purple

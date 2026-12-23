@@ -39,22 +39,43 @@ const TRACK_DEFAULT_BAR: Record<CareerTrackId, CareerEmployerBarId> = {
 };
 
 describe('Wave CAR-3 — 3-Layer Slot-Gated Skeptical Probing, NHS Dual-Branch Router, API Route & 40 Authored C4 Panel Loops', () => {
-  it('Test 1 — 100% Stealth Guardrails, CSS Braces, >=12px Floor, API Auth/Rate-Limit & Server-Only Groq Boundary', () => {
-    const publicSurfaces = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 1 — Post-Wave-CAR-6 Graduation Guardrails, CSS Braces, >=12px Floor, API Auth/Rate-Limit & Server-Only Groq Boundary', () => {
+    const clutterFreeEntrySurfaces = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
-    for (const relPath of publicSurfaces) {
+    for (const relPath of clutterFreeEntrySurfaces) {
       assert.doesNotMatch(
         readRepoFile(relPath),
         /\/career\b|Career\s*&\s*Interviews/i,
-        `Stealth vertical leaked into ${relPath}`
+        `Entry clutter leak found in ${relPath}`
       );
     }
+
+    const publicSurfaces = [
+      'src/components/layout/Topbar.tsx',
+      'src/components/layout/Sidebar.tsx',
+      'src/components/layout/MobileBottomNav.tsx',
+      ...clutterFreeEntrySurfaces,
+    ];
+    for (const relPath of publicSurfaces) {
+      assert.doesNotMatch(
+        readRepoFile(relPath),
+        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        `Unbuilt vertical leaked into ${relPath}`
+      );
+    }
+
+    const topbar = readRepoFile('src/components/layout/Topbar.tsx');
+    const examsMatch = topbar.match(
+      /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
+    );
+    assert.ok(examsMatch, 'Topbar.tsx must export EXAMS_DROPDOWN_ITEMS');
+    const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
+      (m) => m[1]
+    );
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
 
     for (const cssPath of [
       'src/app/globals.css',
