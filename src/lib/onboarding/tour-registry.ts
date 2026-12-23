@@ -24,7 +24,8 @@ export type OnboardingRouteKey =
   | 'oet-lesson'
   | 'oet-simulation'
   | 'career-hub'
-  | 'career-lesson';
+  | 'career-lesson'
+  | 'career-simulation';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -53,6 +54,7 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'oet-simulation',
   'career-hub',
   'career-lesson',
+  'career-simulation',
 ];
 
 export interface OnboardingTourStep {
@@ -468,6 +470,9 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath.startsWith('/career/lessons/')) {
     return 'career-lesson';
+  }
+  if (cleanPath.startsWith('/career/simulations/')) {
+    return 'career-simulation';
   }
   return null;
 }
@@ -2589,6 +2594,78 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Open Stage 5 when ready and click Start 90-Second Genome Recall Sprint to lock in mastery.',
         targetSelector: '[data-tour="career-recall-panel"]',
         fallbackSelector: '.career-stage-panel',
+      },
+    ],
+  },
+
+  'career-simulation': {
+    routeKey: 'career-simulation',
+    tourTitle: 'Career Arena & Spaced Vault Guide',
+    tourBadge: 'C8 Hiring Arena',
+    steps: [
+      {
+        id: 'career-sim-clock',
+        eyebrow: '45-Minute Loop Command',
+        title: 'Control Your Loop Clock, Form A/B Banks & 5 Career Tracks',
+        body: 'Control your 45-minute loop clock, switch Form A/B banks, and set your 5-track hiring bar here.',
+        highlights: [
+          'Zero-Overlap Form A & Form B: sit two completely separate 4-round hiring loops across all 5 active career tracks',
+          'Live Employer Cutoffs: switch between Big Tech Bar-Raiser, McKinsey PEI, UK NHS 0–3, HireVue AVI, and Fellowships',
+        ],
+        urduBody:
+          'اوپر سے 45 منٹ کا کلاک، فارم A یا فارم B کا الگ پرچہ اور پانچوں کیریئر ٹریکس میں سے اپنا ہدف منتخب کریں۔',
+        tryItHint:
+          'Pick Form A or Form B, choose your target track and employer bar, and start your loop clock here.',
+        targetSelector: '[data-tour="career-sim-header"]',
+        fallbackSelector: '.career-hero-banner',
+      },
+      {
+        id: 'career-sim-nav',
+        eyebrow: 'Round & Error-Genome Switcher',
+        title: 'Switch Hiring Rounds or Filter 12 Career Error-Genome Families',
+        body: 'Jump across all four hiring rounds or filter all 12 Career Error-Genome families inside C8-M1.',
+        highlights: [
+          '4 Hiring Rounds: Cold-Camera Screen, 3-Layer Skeptical Panel, Scope Trade-Offs, and Workplace Pushback/Negotiation',
+          '1d -> 14d Spaced Vault: filter EG-CAR-01..12 habits inside C8-M1 and jump to matched Core SpeakUp bridges',
+        ],
+        urduBody:
+          'یہاں سے چاروں انٹرویو راؤنڈز یا 12 کیریئر ایرر جینوم خاندانوں کے درمیان فوراً سوئچ کریں۔',
+        tryItHint:
+          'Tap the round tabs or EG-CAR family filter pills above to navigate this capstone simulation.',
+        targetSelector: '[data-tour="career-sim-nav"]',
+        fallbackSelector: '.career-controls-card',
+      },
+      {
+        id: 'career-sim-workspace',
+        eyebrow: 'Voice Mic, Quiet Lab & 2-Up Co-Op',
+        title: 'Practice Under Real Cold-Camera, Probing & Pushback Rules',
+        body: 'Record voice turns or type under real 30s cold-camera prep, live probes, and scope pushback.',
+        highlights: [
+          'Live Adaptive Skeptical Prober: defends your story against /api/career/interviewer-turn or 2-Up Peer Panel Co-Op',
+          'Quiet-Lab Parity: switch cleanly between live microphone transcription and typed responses anytime',
+        ],
+        urduBody:
+          'مائیکروفون یا کوائٹ لیب ٹائپنگ کے ذریعے اصل 30 سیکنڈ تیاری، لائیو پروبنگ اور سیلری نیگوشی ایشن کی مشق کریں۔',
+        tryItHint:
+          'Complete the active hiring round below and switch Voice or Quiet-Lab mode whenever needed.',
+        targetSelector: '[data-tour="career-sim-workspace"]',
+        fallbackSelector: '.career-stage-panel',
+      },
+      {
+        id: 'career-sim-scorecard',
+        eyebrow: 'Printable Hiring-Committee Debrief',
+        title: 'Review BARS / NHS Scores, Stamina Drop-Off & Spaced Vault Queue',
+        body: 'Inspect your printable BARS or NHS debrief, stamina drop-off telemetry, and spaced vault links.',
+        highlights: [
+          'Early-vs-Late Stamina Telemetry: compares Rounds 1–2 vs. Rounds 3–4 BARS to flag late-loop cognitive fatigue',
+          'Auto-Queued Retention: missed EG-CAR habits route automatically into C8-M1 for 1d -> 14d reinforcement',
+        ],
+        urduBody:
+          'جمع کرانے کے بعد پرنٹ ایبل BARS یا NHS کمیٹی رپورٹ، اسٹیمینا گراف اور اسپیسڈ ریکال والٹ لنکس یہاں دیکھیں۔',
+        tryItHint:
+          'Click Score Simulation above to generate your printable Hiring-Committee Debrief Packet.',
+        targetSelector: '[data-tour="career-sim-scorecard"]',
+        fallbackSelector: '.career-checker-card',
       },
     ],
   },

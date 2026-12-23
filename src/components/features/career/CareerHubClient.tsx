@@ -187,6 +187,9 @@ export function CareerHubClient({
   // C7 Phrasebook Dossier Spotlight modal
   const [activeDossier, setActiveDossier] =
     useState<CareerPhrasebookDossierSlot | null>(null);
+  const [dossierTab, setDossierTab] = useState<'pairs' | 'quiz'>('pairs');
+  const [dossierSearch, setDossierSearch] = useState('');
+  const [dossierQuizPick, setDossierQuizPick] = useState<string>('');
 
   useEffect(() => {
     const unsubscribe = subscribeUrduSupportUpdate((enabled) => {
@@ -454,7 +457,7 @@ export function CareerHubClient({
             </span>
             <span className="career-hero-kpi-sub">
               {catalog.authoredSkillLessons} / {catalog.totalSkillLessons} live
-              lessons across C1–C4
+              lessons across C1–C6 · C7 &amp; C8 100% live
             </span>
           </div>
           <div className="career-hero-kpi-tile">
@@ -1160,10 +1163,15 @@ export function CareerHubClient({
                     )}
                     {mod.id === 'c7' && (
                       <span className="career-chip is-gold">
-                        48 Audio Preview Pairs Ready
+                        144 Executive Audio Pairs Live
                       </span>
                     )}
-                    {authoredCount === 0 && mod.id !== 'c7' && (
+                    {mod.id === 'c8' && (
+                      <span className="career-chip is-gold">
+                        6/6 Arena Modes Live
+                      </span>
+                    )}
+                    {authoredCount === 0 && mod.id !== 'c7' && mod.id !== 'c8' && (
                       <span className="career-scope-pill">
                         Planned Wave CAR-{mod.deliveryWave}
                       </span>
@@ -1293,6 +1301,8 @@ export function CareerHubClient({
                       <div className="career-lessons-grid">
                         {mod.phrasebookDossiers.map((dossier, idx) => {
                           const hidden = !showAllItems && idx >= 2;
+                          const pairTotal =
+                            dossier.pairs?.length ?? dossier.previewPairs.length;
                           return (
                             <div
                               key={dossier.id}
@@ -1301,11 +1311,11 @@ export function CareerHubClient({
                               <div>
                                 <div className="career-eyebrow">
                                   <span className="career-scope-pill">
-                                    C7-D{dossier.orderIndex} ·{' '}
-                                    {dossier.previewPairs.length} Audio Pairs
+                                    C7-D{dossier.orderIndex} · {pairTotal} Audio
+                                    Pairs
                                   </span>
                                   <span className="career-chip is-gold">
-                                    Preview Ready
+                                    Full Dossier Live
                                   </span>
                                 </div>
                                 <div className="career-card-title">
@@ -1322,10 +1332,15 @@ export function CareerHubClient({
                                 <button
                                   type="button"
                                   className="btn btn-secondary btn-sm"
-                                  onClick={() => setActiveDossier(dossier)}
+                                  onClick={() => {
+                                    setActiveDossier(dossier);
+                                    setDossierTab('pairs');
+                                    setDossierSearch('');
+                                    setDossierQuizPick('');
+                                  }}
                                 >
                                   <Volume2 size={14} aria-hidden="true" />
-                                  Preview Dossier
+                                  Open Dossier ({pairTotal})
                                 </button>
                               </div>
                             </div>
@@ -1360,7 +1375,7 @@ export function CareerHubClient({
                           return (
                             <div
                               key={slot.id}
-                              className={`career-lesson-card${hidden ? ' career-stage-collapsed-extra' : ''}`}
+                              className={`career-lesson-card is-authored${hidden ? ' career-stage-collapsed-extra' : ''}`}
                             >
                               <div>
                                 <div className="career-eyebrow">
@@ -1368,8 +1383,8 @@ export function CareerHubClient({
                                     {slot.id.toUpperCase()} · {slot.durationMin}
                                     m
                                   </span>
-                                  <span className="career-scope-pill">
-                                    Wave CAR-5 Arena
+                                  <span className="career-chip is-gold">
+                                    Live Arena
                                   </span>
                                 </div>
                                 <div className="career-card-title">
@@ -1383,6 +1398,13 @@ export function CareerHubClient({
                                 <span className="career-scope-pill">
                                   {slot.trackScopeLabel}
                                 </span>
+                                <Link
+                                  href={`/career/simulations/${slot.id}?track=${selectedTrack}`}
+                                  className="btn btn-primary btn-sm"
+                                >
+                                  Launch Simulation
+                                  <ArrowRight size={14} aria-hidden="true" />
+                                </Link>
                               </div>
                             </div>
                           );
@@ -1622,7 +1644,7 @@ export function CareerHubClient({
         )}
       </Modal>
 
-      {/* ── C7 Executive Role Phrasebook Spotlight Modal ── */}
+      {/* ── C7 Executive Role Phrasebook Full Dossier Modal (12 Pairs + Rule + Quiz) ── */}
       <Modal
         open={Boolean(activeDossier)}
         title={
@@ -1635,38 +1657,135 @@ export function CareerHubClient({
           setActiveDossier(null);
         }}
       >
-        {activeDossier && (
-          <div className="career-modal-body">
-            <p className="career-subtitle">{activeDossier.workplaceScope}</p>
-            {activeDossier.previewPairs.map((pair) => (
-              <div key={pair.id} className="career-pair-card">
-                <span className="career-habit-badge">
-                  Avoid: {pair.deferentialOrVagueHabit}
-                </span>
-                <p className="career-reframe-quote">{pair.executiveReframe}</p>
-                <p className="career-card-summary">
-                  <strong>Follow-Up Anchor:</strong> {pair.followUpAnchorLine}
-                </p>
-                <div>
+        {activeDossier && (() => {
+          const allPairs = activeDossier.pairs ?? activeDossier.previewPairs;
+          const needle = dossierSearch.trim().toLowerCase();
+          const filteredPairs = needle
+            ? allPairs.filter(
+                (p) =>
+                  p.deferentialOrVagueHabit.toLowerCase().includes(needle) ||
+                  p.executiveReframe.toLowerCase().includes(needle) ||
+                  p.followUpAnchorLine.toLowerCase().includes(needle)
+              )
+            : allPairs;
+
+          return (
+            <div className="career-modal-body">
+              <p className="career-subtitle">{activeDossier.workplaceScope}</p>
+
+              {activeDossier.executiveTacticalRule && (
+                <div className="career-shift-box">
+                  <span className="career-box-label">
+                    Executive Tactical Rule
+                  </span>
+                  <p className="career-rule-text">
+                    {activeDossier.executiveTacticalRule}
+                  </p>
+                </div>
+              )}
+
+              <div className="career-pills-row">
+                <button
+                  type="button"
+                  className={`career-pill-btn${dossierTab === 'pairs' ? ' is-active' : ''}`}
+                  onClick={() => setDossierTab('pairs')}
+                >
+                  All {allPairs.length} Audio Pairs
+                </button>
+                {activeDossier.quickQuizCheck && (
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() =>
-                      speakEnglishText(
-                        `${pair.executiveReframe} ${pair.followUpAnchorLine}`,
-                        0.95,
-                        pair.speakerGender === 'male' ? 'daniel' : 'diana'
-                      )
-                    }
+                    className={`career-pill-btn${dossierTab === 'quiz' ? ' is-active' : ''}`}
+                    onClick={() => setDossierTab('quiz')}
                   >
-                    <Volume2 size={14} aria-hidden="true" />
-                    Hear Executive Delivery (1.0x)
+                    Quick Self-Quiz
                   </button>
-                </div>
+                )}
               </div>
-            ))}
-          </div>
-        )}
+
+              {dossierTab === 'pairs' ? (
+                <>
+                  <input
+                    type="search"
+                    className="career-input"
+                    aria-label="Filter dossier audio pairs"
+                    placeholder="Search habits, metrics, or reframes..."
+                    value={dossierSearch}
+                    onChange={(e) => setDossierSearch(e.target.value)}
+                  />
+                  {filteredPairs.map((pair) => (
+                    <div key={pair.id} className="career-pair-card">
+                      <span className="career-habit-badge">
+                        Avoid: {pair.deferentialOrVagueHabit}
+                      </span>
+                      <p className="career-reframe-quote">
+                        {pair.executiveReframe}
+                      </p>
+                      <p className="career-card-summary">
+                        <strong>Follow-Up Anchor:</strong>{' '}
+                        {pair.followUpAnchorLine}
+                      </p>
+                      <div>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() =>
+                            speakEnglishText(
+                              `${pair.executiveReframe} ${pair.followUpAnchorLine}`,
+                              0.95,
+                              pair.speakerGender === 'male' ? 'daniel' : 'diana'
+                            )
+                          }
+                        >
+                          <Volume2 size={14} aria-hidden="true" />
+                          Hear Executive Delivery (1.0x)
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : activeDossier.quickQuizCheck ? (
+                <div className="career-check-card">
+                  <span className="career-box-label" style={{ color: '#065F46' }}>
+                    Dossier Application Self-Check
+                  </span>
+                  <p className="career-quote-text">
+                    {activeDossier.quickQuizCheck.question}
+                  </p>
+                  <div className="career-options-stack">
+                    {activeDossier.quickQuizCheck.options.map((opt) => {
+                      const picked = dossierQuizPick === opt;
+                      const isRight =
+                        opt === activeDossier.quickQuizCheck!.correctAnswer;
+                      let cls = 'career-option-btn';
+                      if (dossierQuizPick) {
+                        if (isRight) cls += ' is-correct';
+                        else if (picked) cls += ' is-wrong';
+                      }
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          className={cls}
+                          onClick={() => setDossierQuizPick(opt)}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {dossierQuizPick && (
+                    <div
+                      className={`career-review-note ${dossierQuizPick === activeDossier.quickQuizCheck.correctAnswer ? 'is-pass' : 'is-miss'}`}
+                    >
+                      {activeDossier.quickQuizCheck.explanation}
+                    </div>
+                  )}
+                </div>
+              ) : null}
+            </div>
+          );
+        })()}
       </Modal>
     </div>
   );

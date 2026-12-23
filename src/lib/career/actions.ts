@@ -6,7 +6,11 @@ import {
   evaluateCareerBlindCalibration,
   evaluateCareerRedlineSurgery,
 } from '@/lib/career/behavioral-evaluator';
-import { CAREER_AUTHORED_LESSONS_BY_ID } from '@/lib/career/blueprint';
+import {
+  CAREER_ARENA_LOOP_SETS_BY_SLOT_ID,
+  CAREER_AUTHORED_LESSONS_BY_ID,
+  CAREER_DIAGNOSTIC_BASELINE_DRILLS,
+} from '@/lib/career/blueprint';
 import { gradeCareerBehavioralSubmission } from '@/lib/career/career-groq-grader';
 import { CAREER_BLIND_CALIBRATION_ANCHORS } from '@/lib/career/corpus-behavioral-async';
 import { evaluateCareerDiagnosticIntake } from '@/lib/career/diagnostic-intake';
@@ -21,7 +25,14 @@ import {
   isMissingCareerTableError,
 } from '@/lib/career/queries';
 import {
+  computeCareerLoopStaminaTelemetry,
+  computeNextCareerRecallState,
+  normalizeCareerErrorGenomeId,
+} from '@/lib/career/recall-scheduler';
+import {
+  CAREER_BARS_DIMENSION_KEYS,
   CAREER_EMPLOYER_BAR_PROFILES,
+  evaluateCareerHireReadiness,
   mapAccuracyPctToBars,
   normalizeCareerCompletedStages,
 } from '@/lib/career/rubric-math';
@@ -32,13 +43,19 @@ import {
 } from '@/lib/supabase/server';
 import type { Json } from '@/types/database';
 import type {
+  CareerArenaLoopMode,
+  CareerBarsDimensionScores,
   CareerBehavioralEvaluationResult,
   CareerBlindCommitteeEvaluation,
   CareerDiagnosticEvaluation,
   CareerEmployerBarId,
   CareerErrorGenomeId,
   CareerExperienceTier,
+  CareerHireVerdict,
+  CareerLoopFormId,
+  CareerLoopStaminaTelemetry,
   CareerPanelEvaluationResult,
+  CareerRecallIntervalDays,
   CareerRedlineSurgeryEvaluation,
   CareerSkillModuleId,
   CareerStoryVaultCard,
@@ -1936,5 +1953,745 @@ export async function submitCareerWorkplaceAuthorityMasteryAction(
     ok: true,
     evaluation,
     completedStages,
+  };
+}
+
+/* ============================================================================
+ * 14. Review Spaced Career Error-Genome Vault Item (C8-M1: 1d -> 3d -> 7d -> 14d)
+ * ========================================================================== */
+
+const reviewCareerRecallItemSchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  itemKey: z.string().trim().min(1).max(80),
+  selectedAnswer: z.string().trim().min(1).max(600),
+  errorGenomeTag: z.string().trim().min(1).max(80).optional(),
+  currentIntervalIndex: z.number().int().min(0).max(3).optional(),
+});
+
+export interface ReviewCareerRecallItemResult {
+  ok: boolean;
+  error?: string;
+  wasCorrect: boolean;
+  correctAnswer: string;
+  explanation: string;
+  nextIntervalIndex: 0 | 1 | 2 | 3;
+  nextIntervalDays: CareerRecallIntervalDays;
+  nextDueAt: string;
+  mastered: boolean;
+}
+
+export async function reviewCareerRecallItemAction(
+  input: z.input<typeof reviewCareerRecallItemSchema>
+): Promise<ReviewCareerRecallItemResult> {
+  const parsed = reviewCareerRecallItemSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid recall review payload.',
+      wasCorrect: false,
+      correctAnswer: '',
+      explanation: '',
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date(Date.now() + 86_400_000).toISOString(),
+      mastered: false,
+    };
+  }
+
+  const { lessonId, itemKey, selectedAnswer, errorGenomeTag, currentIntervalIndex } =
+    parsed.data;
+
+  const authoredEntry = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
+  const matchedRecall = authoredEntry?.content.genomeRecall.items.find(
+    (it) => it.id === itemKey
+  );
+  const baselineMatch = CAREER_DIAGNOSTIC_BASELINE_DRILLS.find(
+    (d) =>
+      d.itemKey === itemKey ||
+      (errorGenomeTag &&
+        d.errorGenomeId === normalizeCareerErrorGenomeId(errorGenomeTag))
+  );
+
+  const correctAnswer =
+    matchedRecall?.correctAnswer ?? baselineMatch?.correctAnswer ?? '';
+  const explanation =
+    matchedRecall?.explanation ?? baselineMatch?.explanation ?? '';
+  if (!correctAnswer) {
+    return {
+      ok: false,
+      error: 'Recall drill item not found.',
+      wasCorrect: false,
+      correctAnswer: '',
+      explanation: '',
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date(Date.now() + 86_400_000).toISOString(),
+      mastered: false,
+    };
+  }
+
+  const resolvedTag = normalizeCareerErrorGenomeId(
+    errorGenomeTag ??
+      matchedRecall?.errorGenomeId ??
+      baselineMatch?.errorGenomeId ??
+      'eg_car_01_collective_we_masking'
+  );
+  const wasCorrect = selectedAnswer.trim() === correctAnswer.trim();
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to save spaced recall progress.',
+      wasCorrect: false,
+      correctAnswer,
+      explanation,
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date(Date.now() + 86_400_000).toISOString(),
+      mastered: false,
+    };
+  }
+
+  const nowIso = new Date().toISOString();
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewCareerStore();
+    const compositeKey = `${lessonId}::${itemKey}`;
+    const existing = store.recallItemsByKey[compositeKey];
+    const next = computeNextCareerRecallState({
+      currentIntervalIndex: existing?.intervalIndex ?? currentIntervalIndex ?? 0,
+      wasCorrect,
+    });
+    store.recallItemsByKey[compositeKey] = {
+      lessonId,
+      itemKey,
+      errorGenomeTag: resolvedTag,
+      intervalIndex: next.nextIntervalIndex,
+      intervalDays: next.nextIntervalDays,
+      nextDueAt: next.nextDueAt,
+      lastReviewedAt: nowIso,
+      mastered: next.mastered,
+    };
+    revalidatePath('/career');
+    revalidatePath('/career/simulations/c8-m1');
+    return {
+      ok: true,
+      wasCorrect,
+      correctAnswer,
+      explanation,
+      ...next,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const rate = checkRateLimit(`career-recall-review:${user.id}`, 60, 60_000);
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      error: 'Please wait a moment before submitting another recall review.',
+      wasCorrect: false,
+      correctAnswer,
+      explanation,
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date(Date.now() + 86_400_000).toISOString(),
+      mastered: false,
+    };
+  }
+
+  const { data: existingRow } = await supabase
+    .from('career_recall_items')
+    .select('interval_index')
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .eq('item_key', itemKey)
+    .maybeSingle();
+
+  const next = computeNextCareerRecallState({
+    currentIntervalIndex:
+      existingRow?.interval_index ?? currentIntervalIndex ?? 0,
+    wasCorrect,
+  });
+
+  const { error } = await supabase.from('career_recall_items').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      item_key: itemKey,
+      error_genome_tag: resolvedTag,
+      interval_index: next.nextIntervalIndex,
+      interval_days: next.nextIntervalDays,
+      next_due_at: next.nextDueAt,
+      last_reviewed_at: nowIso,
+      mastered: next.mastered,
+    },
+    { onConflict: 'user_id,lesson_id,item_key' }
+  );
+
+  if (error && isMissingCareerTableError(error)) {
+    const store = getDevPreviewCareerStore();
+    store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+      lessonId,
+      itemKey,
+      errorGenomeTag: resolvedTag,
+      intervalIndex: next.nextIntervalIndex,
+      intervalDays: next.nextIntervalDays,
+      nextDueAt: next.nextDueAt,
+      lastReviewedAt: nowIso,
+      mastered: next.mastered,
+    };
+  }
+
+  revalidatePath('/career');
+  revalidatePath('/career/simulations/c8-m1');
+  return {
+    ok: true,
+    wasCorrect,
+    correctAnswer,
+    explanation,
+    ...next,
+  };
+}
+
+/* ============================================================================
+ * 15. Submit C8 Multi-Round Hiring Loop / Blitz / PEI / Gauntlet Simulation
+ * ========================================================================== */
+
+const submitCareerArenaLoopSchema = z.object({
+  slotId: z.enum(['c8-m2', 'c8-m3', 'c8-m4', 'c8-m5', 'c8-m6']),
+  track: CAREER_TRACK_ENUM,
+  employerBar: CAREER_EMPLOYER_BAR_ENUM,
+  loopForm: z.enum(['form_a', 'form_b']).optional(),
+  round1ColdCamera: z
+    .object({
+      transcript: z.string().trim().min(1).max(3000),
+      durationSec: z.number().min(0).max(240),
+      scratchpadBullets: z.array(z.string().max(160)).max(3).default([]),
+    })
+    .optional(),
+  round2PanelTurns: z
+    .array(
+      z.object({
+        turnIndex: z.number().int().min(1).max(10),
+        transcript: z.string().trim().min(1).max(2500),
+        durationSec: z.number().min(0).max(300),
+        inputMode: z.enum(['voice', 'typed']).optional(),
+      })
+    )
+    .max(6)
+    .optional(),
+  round3Tradeoff: z
+    .object({
+      selectedClarifierIds: z.array(z.string().max(60)).max(4),
+      transcript: z.string().trim().min(1).max(4000),
+      durationSec: z.number().min(0).max(300),
+    })
+    .optional(),
+  round4Workplace: z
+    .object({
+      turn1Transcript: z.string().trim().min(1).max(3000),
+      turn2Transcript: z.string().trim().max(3000).optional(),
+      turn1DurationSec: z.number().min(0).max(300),
+      turn2DurationSec: z.number().min(0).max(300).optional(),
+    })
+    .optional(),
+  blitzResponses: z
+    .array(
+      z.object({
+        questionIndex: z.number().int().min(0).max(2),
+        transcript: z.string().trim().min(1).max(3000),
+        durationSec: z.number().min(0).max(240),
+        scratchpadBullets: z.array(z.string().max(160)).max(3).default([]),
+      })
+    )
+    .max(3)
+    .optional(),
+  gauntletRoundA: z
+    .object({
+      turn1Transcript: z.string().trim().min(1).max(3000),
+      turn2Transcript: z.string().trim().max(3000).optional(),
+      turn1DurationSec: z.number().min(0).max(300),
+      turn2DurationSec: z.number().min(0).max(300).optional(),
+    })
+    .optional(),
+  gauntletRoundB: z
+    .object({
+      turn1Transcript: z.string().trim().min(1).max(3000),
+      turn2Transcript: z.string().trim().max(3000).optional(),
+      turn1DurationSec: z.number().min(0).max(300),
+      turn2DurationSec: z.number().min(0).max(300).optional(),
+    })
+    .optional(),
+});
+
+export interface CareerArenaRoundScoreSummary {
+  roundKey: string;
+  roundLabel: string;
+  overallBars: number;
+  passed: boolean;
+  headlineNote: string;
+  ceilingAlerts: string[];
+}
+
+export interface SubmitCareerArenaLoopResult {
+  ok: boolean;
+  error?: string;
+  attemptId: string | null;
+  slotId: string;
+  loopForm: CareerLoopFormId;
+  dimensionScores: CareerBarsDimensionScores;
+  overallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  hireVerdict: CareerHireVerdict;
+  hirePassed: boolean;
+  vetoTriggered: boolean;
+  committeeHeadline: string;
+  roundSummaries: CareerArenaRoundScoreSummary[];
+  staminaTelemetry: CareerLoopStaminaTelemetry | null;
+  queuedErrorGenomeIds: CareerErrorGenomeId[];
+  upgradeActions: string[];
+}
+
+function round2(v: number): number {
+  return Math.round(v * 100) / 100;
+}
+
+export async function submitCareerArenaLoopAction(
+  input: z.input<typeof submitCareerArenaLoopSchema>
+): Promise<SubmitCareerArenaLoopResult> {
+  const emptyDims: CareerBarsDimensionScores = {
+    ownership_agency: 1,
+    structure_concision: 1,
+    tradeoff_rigor: 1,
+    impact_quantification: 1,
+    executive_pragmatics: 1,
+  };
+  const failResult = (error: string): SubmitCareerArenaLoopResult => ({
+    ok: false,
+    error,
+    attemptId: null,
+    slotId: input.slotId,
+    loopForm: input.loopForm ?? 'form_a',
+    dimensionScores: emptyDims,
+    overallBars: 1,
+    nhsEquivalentOutOf3: null,
+    hireVerdict: 'no_hire',
+    hirePassed: false,
+    vetoTriggered: false,
+    committeeHeadline: error,
+    roundSummaries: [],
+    staminaTelemetry: null,
+    queuedErrorGenomeIds: [],
+    upgradeActions: [],
+  });
+
+  const parsed = submitCareerArenaLoopSchema.safeParse(input);
+  if (!parsed.success) {
+    return failResult(
+      parsed.error.issues[0]?.message ?? 'Invalid arena simulation submission.'
+    );
+  }
+
+  const data = parsed.data;
+  const loopSet = CAREER_ARENA_LOOP_SETS_BY_SLOT_ID[data.slotId];
+  if (!loopSet) {
+    return failResult('Arena simulation configuration not found.');
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return failResult('Please sign in to submit and score your hiring simulation.');
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-arena:${auth.user.id}`, 20, 60_000);
+    if (!rate.allowed) {
+      return failResult(
+        'Please wait a moment before grading another arena simulation.'
+      );
+    }
+  }
+
+  const activeForm: CareerLoopFormId =
+    data.loopForm ?? loopSet.defaultLoopForm ?? 'form_a';
+
+  const roundDimList: CareerBarsDimensionScores[] = [];
+  const roundSummaries: CareerArenaRoundScoreSummary[] = [];
+  const genomeSet = new Set<CareerErrorGenomeId>();
+  const earlyRoundBars: number[] = [];
+  const lateRoundBars: number[] = [];
+
+  if (loopSet.loopForms) {
+    const pack = loopSet.loopForms[activeForm].tracks[data.track];
+
+    const [r1, r2, r3, r4] = await Promise.all([
+      data.round1ColdCamera
+        ? gradeCareerBehavioralSubmission({
+            track: data.track,
+            employerBar: data.employerBar,
+            roleContextLabel: pack.round1ColdCamera.companyContextLabel,
+            interviewQuestion: pack.round1ColdCamera.screenQuestion,
+            frameworkTag: 'ASYNC_AVI',
+            transcript: data.round1ColdCamera.transcript,
+            durationSec: data.round1ColdCamera.durationSec,
+            requiredSignals: pack.round1ColdCamera.requiredSignals,
+            mustAvoidTraps: pack.round1ColdCamera.mustAvoidTraps,
+            coldCameraContext: {
+              hardCutoffSec: 110,
+              scratchpadBullets: data.round1ColdCamera.scratchpadBullets,
+            },
+            passBarsScore: 3.7,
+          })
+        : Promise.resolve(null),
+      data.round2PanelTurns && data.round2PanelTurns.length > 0
+        ? gradeCareerPanelProbingSubmission({
+            card: pack.round2PanelProbing,
+            employerBar: data.employerBar,
+            turns: data.round2PanelTurns,
+            passBarsScore: 3.8,
+          })
+        : Promise.resolve(null),
+      data.round3Tradeoff
+        ? gradeCareerTechnicalTradeoffSubmission({
+            packet: pack.round3TechnicalTradeoff,
+            employerBar: data.employerBar,
+            selectedClarifierIds: data.round3Tradeoff.selectedClarifierIds,
+            transcript: data.round3Tradeoff.transcript,
+            durationSec: data.round3Tradeoff.durationSec,
+            passBarsScore: 3.8,
+          })
+        : Promise.resolve(null),
+      data.round4Workplace
+        ? gradeCareerWorkplaceAuthoritySubmission({
+            packet: pack.round4WorkplaceAuthority,
+            employerBar: data.employerBar,
+            turn1Transcript: data.round4Workplace.turn1Transcript,
+            turn2Transcript: data.round4Workplace.turn2Transcript,
+            turn1DurationSec: data.round4Workplace.turn1DurationSec,
+            turn2DurationSec: data.round4Workplace.turn2DurationSec,
+            passBarsScore: 3.8,
+          })
+        : Promise.resolve(null),
+    ]);
+
+    if (r1) {
+      roundDimList.push(r1.dimensionScores);
+      earlyRoundBars.push(r1.overallBars);
+      r1.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: 'round1',
+        roundLabel: 'Round 1 · Cold-Camera Screen (30s -> 90s)',
+        overallBars: r1.overallBars,
+        passed: r1.passed,
+        headlineNote: r1.strengths[0] ?? 'Cold-camera screen evaluated.',
+        ceilingAlerts: r1.ceilingAlerts,
+      });
+    }
+    if (r2) {
+      roundDimList.push(r2.dimensionScores);
+      earlyRoundBars.push(r2.overallBars);
+      r2.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: 'round2',
+        roundLabel: 'Round 2 · Live 3-Layer Skeptical Panel Probing',
+        overallBars: r2.overallBars,
+        passed: r2.passed,
+        headlineNote: `Verified ${r2.satisfiedSlotIds.length}/4 committee evidence slots.`,
+        ceilingAlerts: r2.ceilingAlerts,
+      });
+    }
+    if (r3) {
+      roundDimList.push(r3.dimensionScores);
+      lateRoundBars.push(r3.overallBars);
+      r3.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: 'round3',
+        roundLabel: 'Round 3 · Scope-Clarifier & Trade-Off Defense',
+        overallBars: r3.overallBars,
+        passed: r3.passed,
+        headlineNote: `Unlocked ${r3.scopeClarifierScore.highLeverageSelected}/${r3.scopeClarifierScore.highLeverageTotal} high-leverage constraints.`,
+        ceilingAlerts: r3.ceilingAlerts,
+      });
+    }
+    if (r4) {
+      roundDimList.push(r4.dimensionScores);
+      lateRoundBars.push(r4.overallBars);
+      r4.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: 'round4',
+        roundLabel: 'Round 4 · Workplace Authority & Boundary Hold',
+        overallBars: r4.overallBars,
+        passed: r4.passed,
+        headlineNote: r4.heldBoundaryUnderPushback
+          ? 'Held peer-level boundary cleanly under pushback.'
+          : 'Strengthen opening BLUF / anti-folding anchor.',
+        ceilingAlerts: r4.ceilingAlerts,
+      });
+    }
+  } else if (loopSet.coldCameraBlitzByTrack && data.blitzResponses) {
+    const packets = loopSet.coldCameraBlitzByTrack[data.track];
+    const graded = await Promise.all(
+      data.blitzResponses.map((resp) => {
+        const pkt = packets[resp.questionIndex] ?? packets[0];
+        return gradeCareerBehavioralSubmission({
+          track: data.track,
+          employerBar: data.employerBar,
+          roleContextLabel: pkt.companyContextLabel,
+          interviewQuestion: pkt.screenQuestion,
+          frameworkTag: 'ASYNC_AVI',
+          transcript: resp.transcript,
+          durationSec: resp.durationSec,
+          requiredSignals: pkt.requiredSignals,
+          mustAvoidTraps: pkt.mustAvoidTraps,
+          coldCameraContext: {
+            hardCutoffSec: 110,
+            scratchpadBullets: resp.scratchpadBullets,
+          },
+          passBarsScore: 3.7,
+        });
+      })
+    );
+    graded.forEach((res, idx) => {
+      roundDimList.push(res.dimensionScores);
+      res.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: `blitz-${idx + 1}`,
+        roundLabel: `Cold-Camera Question ${idx + 1}`,
+        overallBars: res.overallBars,
+        passed: res.passed,
+        headlineNote: res.coldCameraTelemetry?.answeredLeadWithin15Sec
+          ? 'Answer-First lead landed inside 15s.'
+          : 'Move thesis into opening 15s.',
+        ceilingAlerts: res.ceilingAlerts,
+      });
+    });
+  } else if (loopSet.peiGrillByTrack && data.round2PanelTurns?.length) {
+    const card = loopSet.peiGrillByTrack[data.track];
+    const r2 = await gradeCareerPanelProbingSubmission({
+      card,
+      employerBar: data.employerBar,
+      turns: data.round2PanelTurns,
+      passBarsScore: 3.8,
+    });
+    roundDimList.push(r2.dimensionScores);
+    r2.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+    roundSummaries.push({
+      roundKey: 'pei-grill',
+      roundLabel: 'Single-Story PEI / Bar-Raiser Deep Grill',
+      overallBars: r2.overallBars,
+      passed: r2.passed,
+      headlineNote: `${r2.satisfiedSlotIds.length}/4 committee evidence slots verified.`,
+      ceilingAlerts: r2.ceilingAlerts,
+    });
+  } else if (loopSet.workplaceGauntletByTrack) {
+    const gPack = loopSet.workplaceGauntletByTrack[data.track];
+    const [ra, rb] = await Promise.all([
+      data.gauntletRoundA
+        ? gradeCareerWorkplaceAuthoritySubmission({
+            packet: gPack.roundAStandupOrEscalation,
+            employerBar: data.employerBar,
+            turn1Transcript: data.gauntletRoundA.turn1Transcript,
+            turn2Transcript: data.gauntletRoundA.turn2Transcript,
+            turn1DurationSec: data.gauntletRoundA.turn1DurationSec,
+            turn2DurationSec: data.gauntletRoundA.turn2DurationSec,
+            passBarsScore: 3.8,
+          })
+        : Promise.resolve(null),
+      data.gauntletRoundB
+        ? gradeCareerWorkplaceAuthoritySubmission({
+            packet: gPack.roundBPushbackOrOffer,
+            employerBar: data.employerBar,
+            turn1Transcript: data.gauntletRoundB.turn1Transcript,
+            turn2Transcript: data.gauntletRoundB.turn2Transcript,
+            turn1DurationSec: data.gauntletRoundB.turn1DurationSec,
+            turn2DurationSec: data.gauntletRoundB.turn2DurationSec,
+            passBarsScore: 3.8,
+          })
+        : Promise.resolve(null),
+    ]);
+    if (ra) {
+      roundDimList.push(ra.dimensionScores);
+      ra.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: 'gauntlet-a',
+        roundLabel: 'Round A · Early Risk & Blocker Escalation',
+        overallBars: ra.overallBars,
+        passed: ra.passed,
+        headlineNote: ra.strengths[0] ?? 'Escalation scored.',
+        ceilingAlerts: ra.ceilingAlerts,
+      });
+    }
+    if (rb) {
+      roundDimList.push(rb.dimensionScores);
+      rb.triggeredErrorGenomeIds.forEach((g) => genomeSet.add(g));
+      roundSummaries.push({
+        roundKey: 'gauntlet-b',
+        roundLabel: 'Round B · Scope Pushback & Boundary Hold',
+        overallBars: rb.overallBars,
+        passed: rb.passed,
+        headlineNote: rb.strengths[0] ?? 'Pushback boundary scored.',
+        ceilingAlerts: rb.ceilingAlerts,
+      });
+    }
+  }
+
+  if (roundDimList.length === 0) {
+    return failResult(
+      'Complete at least one round before scoring your hiring simulation.'
+    );
+  }
+
+  const aggregateDims: CareerBarsDimensionScores = {
+    ownership_agency: 1,
+    structure_concision: 1,
+    tradeoff_rigor: 1,
+    impact_quantification: 1,
+    executive_pragmatics: 1,
+  };
+  for (const dim of CAREER_BARS_DIMENSION_KEYS) {
+    const sum = roundDimList.reduce((acc, d) => acc + d[dim], 0);
+    aggregateDims[dim] = round2(sum / roundDimList.length);
+  }
+
+  const readiness = evaluateCareerHireReadiness({
+    employerBar: data.employerBar,
+    dimensions: aggregateDims,
+    prepMode: data.slotId === 'c8-m4' ? 'cold_camera_30s' : 'standard',
+  });
+
+  const staminaTelemetry =
+    loopSet.loopForms && earlyRoundBars.length > 0 && lateRoundBars.length > 0
+      ? computeCareerLoopStaminaTelemetry({
+          loopForm: activeForm,
+          earlyRoundBars,
+          lateRoundBars,
+        })
+      : null;
+
+  const queuedErrorGenomeIds = Array.from(genomeSet);
+  const nowIso = new Date().toISOString();
+  const nextDueIso = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const modeForDb: CareerArenaLoopMode = loopSet.mode;
+
+  let attemptId: string | null = `dev-${data.slotId}-${Date.now()}`;
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewCareerStore();
+    store.mockAttempts = [
+      {
+        id: attemptId,
+        slotId: data.slotId,
+        mode: modeForDb,
+        careerTrack: data.track,
+        targetEmployerBar: data.employerBar,
+        overallBars: readiness.overallBars,
+        nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+        hireVerdict: readiness.verdict,
+        hirePassed: readiness.passed,
+        loopForm: activeForm,
+        completedAt: nowIso,
+      },
+      ...store.mockAttempts.slice(0, 14),
+    ];
+
+    for (const tag of queuedErrorGenomeIds) {
+      const itemKey = `arena-${data.slotId}-${tag}`;
+      store.recallItemsByKey[`${data.slotId}::${itemKey}`] = {
+        lessonId: data.slotId,
+        itemKey,
+        errorGenomeTag: tag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: nextDueIso,
+        lastReviewedAt: nowIso,
+        mastered: false,
+      };
+    }
+  } else {
+    const { supabase, user } = auth;
+    const { data: inserted, error: mockErr } = await supabase
+      .from('career_mock_attempts')
+      .insert({
+        user_id: user.id,
+        slot_id: data.slotId,
+        mode: modeForDb,
+        career_track: data.track,
+        target_employer_bar: data.employerBar,
+        dimension_scores_json: {
+          ...aggregateDims,
+          overallBars: readiness.overallBars,
+          nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+          loopForm: activeForm,
+          staminaDropOffBars: staminaTelemetry?.dropOffBars ?? null,
+        } as unknown as Json,
+        hire_verdict: readiness.verdict,
+        hire_passed: readiness.passed,
+        status: 'completed',
+        completed_at: nowIso,
+      })
+      .select('id')
+      .maybeSingle();
+
+    if (inserted?.id) {
+      attemptId = inserted.id;
+    } else if (mockErr && isMissingCareerTableError(mockErr)) {
+      const store = getDevPreviewCareerStore();
+      store.mockAttempts = [
+        {
+          id: attemptId,
+          slotId: data.slotId,
+          mode: modeForDb,
+          careerTrack: data.track,
+          targetEmployerBar: data.employerBar,
+          overallBars: readiness.overallBars,
+          nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+          hireVerdict: readiness.verdict,
+          hirePassed: readiness.passed,
+          loopForm: activeForm,
+          completedAt: nowIso,
+        },
+        ...store.mockAttempts.slice(0, 14),
+      ];
+    }
+
+    if (queuedErrorGenomeIds.length > 0) {
+      const recallRows = queuedErrorGenomeIds.map((tag) => ({
+        user_id: user.id,
+        lesson_id: data.slotId,
+        item_key: `arena-${data.slotId}-${tag}`,
+        error_genome_tag: tag,
+        interval_index: 0,
+        interval_days: 1,
+        next_due_at: nextDueIso,
+        last_reviewed_at: nowIso,
+        mastered: false,
+      }));
+      await supabase
+        .from('career_recall_items')
+        .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+    }
+  }
+
+  revalidatePath('/career');
+  revalidatePath(`/career/simulations/${data.slotId}`);
+  revalidatePath('/career/simulations/c8-m1');
+
+  return {
+    ok: true,
+    attemptId,
+    slotId: data.slotId,
+    loopForm: activeForm,
+    dimensionScores: aggregateDims,
+    overallBars: readiness.overallBars,
+    nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+    hireVerdict: readiness.verdict,
+    hirePassed: readiness.passed,
+    vetoTriggered: readiness.vetoTriggered,
+    committeeHeadline: readiness.headline,
+    roundSummaries,
+    staminaTelemetry,
+    queuedErrorGenomeIds,
+    upgradeActions: readiness.upgradeActions,
   };
 }

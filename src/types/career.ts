@@ -754,7 +754,139 @@ export interface CareerPhrasebookDossierSlot {
   workplaceScope: string;
   linkedModules: CareerModuleCode[];
   previewPairs: CareerExecutivePhrasePair[];
+  pairs?: CareerExecutivePhrasePair[];
+  executiveTacticalRule?: string;
+  quickQuizCheck?: {
+    question: string;
+    options: [string, string, string];
+    correctAnswer: string;
+    explanation: string;
+  };
   contentStatus: 'preview_ready' | 'authored';
+}
+
+export type CareerRecallIntervalDays = 1 | 3 | 7 | 14;
+
+export interface CareerRecallQueueItem {
+  id: string;
+  lessonId: string;
+  lessonTitle: string;
+  moduleCode: CareerModuleCode;
+  itemKey: string;
+  errorGenomeTag: CareerErrorGenomeId;
+  intervalIndex: 0 | 1 | 2 | 3;
+  intervalDays: CareerRecallIntervalDays;
+  nextDueAt: string;
+  lastReviewedAt: string | null;
+  mastered: boolean;
+  isDueNow: boolean;
+  question: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+  coreBridgeLessonId: string | null;
+  coreBridgeLabel: string | null;
+}
+
+export interface CareerRecallVaultMetrics {
+  totalQueued: number;
+  dueNowCount: number;
+  activeLearningCount: number;
+  masteredCount: number;
+  byFamilyCount: Record<CareerErrorGenomeId, number>;
+  topWeakFamilyId: CareerErrorGenomeId | null;
+}
+
+export interface CareerDiagnosticBaselineDrill {
+  itemKey: string;
+  lessonId: string;
+  moduleCode: CareerModuleCode;
+  errorGenomeId: CareerErrorGenomeId;
+  question: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+  coreBridgeLessonId: string;
+  coreBridgeLabel: string;
+}
+
+export type CareerLoopFormId = 'form_a' | 'form_b';
+
+export interface CareerLoopStaminaTelemetry {
+  loopForm: CareerLoopFormId;
+  earlyRoundsMeanBars: number;
+  lateRoundsMeanBars: number;
+  dropOffBars: number;
+  fatigueDropDetected: boolean;
+  staminaVerdictHeadline: string;
+  coachingRecommendation: string;
+}
+
+export interface CareerMockAttemptSummary {
+  id: string;
+  slotId: string;
+  mode: CareerArenaLoopMode;
+  careerTrack: CareerTrackId | 'shared';
+  targetEmployerBar: CareerEmployerBarId;
+  overallBars: number;
+  nhsEquivalentOutOf3: number | null;
+  hireVerdict: CareerHireVerdict;
+  hirePassed: boolean;
+  loopForm?: CareerLoopFormId;
+  completedAt: string;
+}
+
+export interface CareerFullHiringLoopTrackPack {
+  track: CareerTrackId;
+  loopTitle: string;
+  round1ColdCamera: CareerColdCameraQuestionPacket;
+  round2PanelProbing: CareerPanelTrackCard;
+  round3TechnicalTradeoff: CareerTechnicalTradeoffTrackPacket;
+  round4WorkplaceAuthority: CareerWorkplaceTrackPacket;
+}
+
+export interface CareerFullHiringLoopFormBank {
+  formId: CareerLoopFormId;
+  formLabel: string;
+  tracks: Record<CareerTrackId, CareerFullHiringLoopTrackPack>;
+}
+
+export interface CareerArenaSimulationLoopSet {
+  slotId: string;
+  mode: Exclude<CareerArenaLoopMode, 'spaced_recall_vault'>;
+  headline: string;
+  instructions: string;
+  totalMinutes: number;
+  defaultLoopForm?: CareerLoopFormId;
+  loopForms?: Record<CareerLoopFormId, CareerFullHiringLoopFormBank>;
+  coldCameraBlitzByTrack?: Record<
+    CareerTrackId,
+    [
+      CareerColdCameraQuestionPacket,
+      CareerColdCameraQuestionPacket,
+      CareerColdCameraQuestionPacket,
+    ]
+  >;
+  peiGrillByTrack?: Record<CareerTrackId, CareerPanelTrackCard>;
+  workplaceGauntletByTrack?: Record<
+    CareerTrackId,
+    {
+      roundAStandupOrEscalation: CareerWorkplaceTrackPacket;
+      roundBPushbackOrOffer: CareerWorkplaceTrackPacket;
+    }
+  >;
+}
+
+export interface CareerSimulationBundle {
+  slot: CareerArenaLoopSlot;
+  activeTrack: CareerTrackId;
+  targetEmployerBar: CareerEmployerBarId;
+  preferences: CareerStudentPreferences;
+  loopSet: CareerArenaSimulationLoopSet | null;
+  recallQueue: CareerRecallQueueItem[];
+  recallMetrics: CareerRecallVaultMetrics;
+  diagnosticBaselineDrills: readonly CareerDiagnosticBaselineDrill[];
+  recentAttempts: CareerMockAttemptSummary[];
 }
 
 export type CareerArenaLoopMode =

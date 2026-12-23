@@ -288,7 +288,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 26 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, M8 Simulations, OET Healthcare Hub/Lesson/Simulation, Career Hub/Lesson, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
+  it('tour-registry.ts defines all 27 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, M8 Simulations, OET Healthcare Hub/Lesson/Simulation, Career Hub/Lesson/Simulation, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
@@ -316,10 +316,11 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'oet-simulation',
       'career-hub',
       'career-lesson',
+      'career-simulation',
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 26);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 27);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -448,6 +449,14 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(
       resolveOnboardingRouteKey('/career/lessons/c1-l1'),
       'career-lesson'
+    );
+    assert.equal(
+      resolveOnboardingRouteKey('/career/simulations/c8-m1'),
+      'career-simulation'
+    );
+    assert.equal(
+      resolveOnboardingRouteKey('/career/simulations/c8-m2'),
+      'career-simulation'
     );
 
     // Non-student / teacher routes map to null

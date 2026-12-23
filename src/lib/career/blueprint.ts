@@ -1,8 +1,14 @@
 import { buildBehavioralAndAsyncAuthoredLessons } from './corpus-behavioral-async.ts';
 import { buildPanelProbingAuthoredLessons } from './corpus-panel-probing.ts';
+import {
+  buildAuthoredCareerPhrasebookDossiers,
+  buildCareerArenaLoopSets,
+  CAREER_DIAGNOSTIC_BASELINE_DRILLS,
+} from './corpus-phrasebooks-arena.ts';
 import { buildTradeoffAndWorkplaceAuthoredLessons } from './corpus-tradeoff-workplace.ts';
 import type {
   CareerArenaLoopSlot,
+  CareerArenaSimulationLoopSet,
   CareerAuthoredLessonEntry,
   CareerCoreSpiralBridgeTarget,
   CareerErrorGenomeFamily,
@@ -1129,7 +1135,7 @@ const C6_LESSONS: CareerLessonCatalogItem[] = [
  * C7 — 12 Executive Role Phrasebook Dossiers (4 Preview Audio Pairs Each)
  * ========================================================================== */
 
-const C7_PHRASEBOOK_DOSSIERS: CareerPhrasebookDossierSlot[] = [
+const C7_BASE_PHRASEBOOK_DOSSIERS: CareerPhrasebookDossierSlot[] = [
   {
     id: 'c7-d1',
     moduleId: 'c7',
@@ -1600,8 +1606,14 @@ const C7_PHRASEBOOK_DOSSIERS: CareerPhrasebookDossierSlot[] = [
   },
 ];
 
+const C7_PHRASEBOOK_DOSSIERS: CareerPhrasebookDossierSlot[] =
+  buildAuthoredCareerPhrasebookDossiers(C7_BASE_PHRASEBOOK_DOSSIERS);
+
+export const CAREER_AUTHORED_PHRASEBOOK_DOSSIERS: readonly CareerPhrasebookDossierSlot[] =
+  C7_PHRASEBOOK_DOSSIERS;
+
 /* ============================================================================
- * C8 — 6 Capstone Spaced Recall & Hiring Loop Arena Modes (Wave CAR-5)
+ * C8 — 6 Capstone Spaced Recall & Hiring Loop Arena Modes (Wave CAR-5 Live)
  * ========================================================================== */
 
 const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
@@ -1615,7 +1627,7 @@ const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
     trackScopeLabel: 'All 5 Career Tracks',
     summary:
       'Drill missed EG-CAR-01..12 habits on an expanding 1d -> 3d -> 7d -> 14d spaced schedule until Strong-Hire instincts lock in.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c8-m2',
@@ -1627,7 +1639,7 @@ const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
     trackScopeLabel: 'All 5 Career Tracks Switched',
     summary:
       'Complete 4-round hiring loop: 75s Pitch, Behavioral STAR + 3-Layer Probes, Technical/Case Trade-Offs, and Workplace BLUF/Offer scored on BARS 1–5.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c8-m3',
@@ -1639,7 +1651,7 @@ const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
     trackScopeLabel: 'All 5 Career Tracks Switched',
     summary:
       'Completely distinct second 45-minute hiring loop bank with fresh probing scenarios and Early-vs-Late Cognitive Stamina telemetry.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c8-m4',
@@ -1651,7 +1663,7 @@ const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
     trackScopeLabel: 'All 5 Career Tracks',
     summary:
       'Strict 30-second scratchpad prep into 90-second camera recording with 15s Answer-First lead checks and 125–155 WPM pacing telemetry.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c8-m5',
@@ -1663,7 +1675,7 @@ const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
     trackScopeLabel: 'All 5 Career Tracks Switched',
     summary:
       'Defend ONE story from your 6-Story Matrix across 4 escalating skeptical interviewer probes testing ownership, alternatives, and honest reflection.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
   {
     id: 'c8-m6',
@@ -1675,7 +1687,7 @@ const C8_ARENA_SLOTS: CareerArenaLoopSlot[] = [
     trackScopeLabel: 'All 5 Career Tracks Switched',
     summary:
       'Execute a 75s BLUF standup, push back on mid-sprint scope creep, and counter-anchor a lowball job offer without apologizing or folding.',
-    contentStatus: 'upcoming',
+    contentStatus: 'authored',
   },
 ];
 
@@ -2809,3 +2821,9 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
   ...buildPanelProbingAuthoredLessons(C4_LESSONS),
   ...buildTradeoffAndWorkplaceAuthoredLessons(C5_LESSONS, C6_LESSONS),
 };
+
+export const CAREER_ARENA_LOOP_SETS_BY_SLOT_ID: Readonly<
+  Record<string, CareerArenaSimulationLoopSet>
+> = buildCareerArenaLoopSets(CAREER_AUTHORED_LESSONS_BY_ID);
+
+export { CAREER_DIAGNOSTIC_BASELINE_DRILLS };

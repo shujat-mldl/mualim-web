@@ -1437,6 +1437,118 @@
   flex-wrap: wrap;
 }
 
+/* ── Wave CAR-5: C8 Spaced Recall Vault & Multi-Round Hiring Loop Arena ── */
+.career-vault-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.career-vault-mode-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.career-vault-mode-btn.is-active {
+  background: #082922;
+  border-color: #082922;
+  color: #FFFFFF;
+}
+
+.career-family-filter-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.career-family-pill {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.career-family-pill.is-active {
+  background: #065F46;
+  border-color: #065F46;
+  color: #FFFFFF;
+}
+
+.career-vault-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.career-sim-clock-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(245, 196, 105, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.career-sim-clock-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #F5C469;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-stamina-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #064E3B;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.career-stamina-card.is-fatigue {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #78350F;
+}
+
+.career-rounds-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.career-attempts-strip {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .career-spin {
   animation: career-spin-kf 1s linear infinite;
 }
@@ -1457,7 +1569,8 @@
   .career-prescription-grid,
   .career-redline-grid,
   .career-scratchpad-grid,
-  .career-constraint-reveals {
+  .career-constraint-reveals,
+  .career-rounds-summary-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

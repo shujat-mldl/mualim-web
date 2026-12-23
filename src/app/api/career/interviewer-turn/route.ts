@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { CAREER_AUTHORED_LESSONS_BY_ID } from '@/lib/career/blueprint';
+import {
+  CAREER_ARENA_LOOP_SETS_BY_SLOT_ID,
+  CAREER_AUTHORED_LESSONS_BY_ID,
+} from '@/lib/career/blueprint';
 import {
   advanceCareerInterviewerState,
   buildCareerInterviewerActorSpec,
@@ -16,6 +19,7 @@ import {
 import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import { authenticateSpeakingApi } from '@/lib/speaking/api-auth';
 import type {
+  CareerLoopFormId,
   CareerPanelTrackCard,
   CareerProbingSessionState,
   CareerTrackId,
@@ -65,6 +69,7 @@ const interviewerTurnRequestSchema = z.object({
     'global_remote_ops',
     'grad_fellowships',
   ]),
+  loopForm: z.enum(['form_a', 'form_b']).optional(),
   currentState: probingStateSchema.optional(),
   conversationHistory: z
     .array(
@@ -87,7 +92,8 @@ const groqInterviewerResponseSchema = z.object({
 
 function resolveAuthoritativePanelCard(
   lessonOrSlotId: string,
-  track: CareerTrackId
+  track: CareerTrackId,
+  loopForm?: CareerLoopFormId
 ): CareerPanelTrackCard | null {
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonOrSlotId];
   if (
@@ -99,6 +105,26 @@ function resolveAuthoritativePanelCard(
       authored.content.committeeStudio.tracks.software_engineering
     );
   }
+
+  const arenaSet = CAREER_ARENA_LOOP_SETS_BY_SLOT_ID[lessonOrSlotId];
+  if (arenaSet) {
+    if (arenaSet.loopForms) {
+      const activeForm: CareerLoopFormId =
+        loopForm ?? arenaSet.defaultLoopForm ?? 'form_a';
+      const bank = arenaSet.loopForms[activeForm];
+      return (
+        bank.tracks[track]?.round2PanelProbing ??
+        bank.tracks.software_engineering.round2PanelProbing
+      );
+    }
+    if (arenaSet.peiGrillByTrack) {
+      return (
+        arenaSet.peiGrillByTrack[track] ??
+        arenaSet.peiGrillByTrack.software_engineering
+      );
+    }
+  }
+
   return null;
 }
 
@@ -166,13 +192,14 @@ export async function POST(request: Request) {
   const {
     lessonOrSlotId,
     track,
+    loopForm,
     currentState,
     conversationHistory,
     candidateTranscript,
     durationSec,
   } = parsed.data;
 
-  const card = resolveAuthoritativePanelCard(lessonOrSlotId, track);
+  const card = resolveAuthoritativePanelCard(lessonOrSlotId, track, loopForm);
   if (!card) {
     return NextResponse.json(
       { error: 'Career live panel probing card not found.' },
