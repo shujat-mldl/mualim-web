@@ -752,11 +752,23 @@ export interface IeltsAssembledSpeakingSection {
   spiralBridges: IeltsSpiralBridgeRef[];
 }
 
+export type IeltsMockFormId = 'form_a' | 'form_b';
+
+export interface IeltsMockFormVariantPack {
+  listeningSections?: IeltsAssembledListeningSection[];
+  readingPassages?: IeltsAssembledReadingPassage[];
+  gtReadingPassages?: IeltsAssembledReadingPassage[];
+  writingTask1?: IeltsAssembledWritingTask1;
+  writingTask2?: IeltsAssembledWritingTask2;
+  speakingSection?: IeltsAssembledSpeakingSection;
+}
+
 export interface IeltsAssembledMockSimulationBundle {
   slot: IeltsRecallMockBlueprintSlot;
   effectiveTrack: IeltsActiveTrack;
   spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
   latestAttempt: IeltsMockAttemptSummary | null;
+  defaultFormId?: IeltsMockFormId;
   queuedVaultItems?: IeltsRecallVaultCardItem[];
   diagnosticSeedItems?: IeltsRecallVaultCardItem[];
   listeningSections?: IeltsAssembledListeningSection[];
@@ -765,4 +777,163 @@ export interface IeltsAssembledMockSimulationBundle {
   writingTask1?: IeltsAssembledWritingTask1;
   writingTask2?: IeltsAssembledWritingTask2;
   speakingSection?: IeltsAssembledSpeakingSection;
+  formB?: IeltsMockFormVariantPack;
+}
+
+/* ============================================================================
+ * Wave DEPTH-5 — IELTS v2.0 Depth Parity Contracts
+ * (10m Diagnostic Triage, Band 6->8 Redline Surgery, Blind Examiner Calibration,
+ *  Live Socratic Part-3 Examiner & Form A/B Cognitive Fatigue Telemetry)
+ * ========================================================================== */
+
+export type IeltsDiagnosticPaper =
+  | 'reading'
+  | 'writing'
+  | 'listening'
+  | 'speaking';
+
+export interface IeltsDiagnosticTriageItem {
+  id: string;
+  orderIndex: number;
+  paper: IeltsDiagnosticPaper;
+  paperLabel: string;
+  errorGenomeTag: string;
+  criterionCode: IeltsBandCriterion;
+  vignette: string;
+  questionStem: string;
+  options: [string, string, string, string];
+  correctAnswer: string;
+  band6TrapNote: string;
+  explanation: string;
+  recommendedLessonId: string;
+  recommendedModuleCode: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6';
+  coreBridgeLessonId: string;
+}
+
+export interface IeltsDiagnosticPrescriptionItem {
+  lessonId: string;
+  moduleCode: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M8';
+  title: string;
+  reason: string;
+  errorGenomeTag: string;
+  href: string;
+  priorityRank: number;
+}
+
+export interface IeltsDiagnosticTriageEvaluation {
+  correctCount: number;
+  totalCount: number;
+  accuracyPct: number;
+  estimatedBaselineBand: number;
+  targetBandGap: number;
+  readinessHeadline: string;
+  paperBreakdown: Record<
+    IeltsDiagnosticPaper,
+    { correct: number; total: number; accuracyPct: number }
+  >;
+  weakestCriteria: IeltsBandCriterion[];
+  weakestErrorGenomes: string[];
+  studyPrescription: IeltsDiagnosticPrescriptionItem[];
+}
+
+export interface IeltsWritingRedlineChallenge {
+  id: string;
+  taskKind: 'academic_task1' | 'gt_task1' | 'task2_essay';
+  badgeLabel: string;
+  title: string;
+  taskQuestion: string;
+  flawedBand6Text: string;
+  embeddedDefectPatterns: {
+    id: string;
+    label: string;
+    snippet: string;
+  }[];
+  requiredCoreConcepts: string[];
+  minTargetWords: number;
+  modelBand8Text: string;
+}
+
+export interface IeltsWritingRedlineEvaluation {
+  challengeId: string;
+  estimatedBand: number;
+  passed: boolean;
+  wordCount: number;
+  remainingFatalDefects: string[];
+  excisedDefectCount: number;
+  totalDefectCount: number;
+  preservedCoreConceptRatio: number;
+  hedgingDetected: boolean;
+  overviewOrPositionDetected: boolean;
+  upgradeTips: string[];
+}
+
+export interface IeltsBlindExaminerAnchor {
+  id: string;
+  paperKind: 'writing_task2' | 'speaking_part3';
+  title: string;
+  taskQuestion: string;
+  specimenText: string;
+  officialBand: number;
+  criterionBands: Record<string, number>;
+  examinerRationale: string;
+}
+
+export type IeltsBlindCalibrationVerdict =
+  | 'exact_match'
+  | 'calibrated_within_half_band'
+  | 'over_lenient'
+  | 'over_strict';
+
+export interface IeltsBlindCalibrationEvaluation {
+  anchorId: string;
+  studentEstimatedBand: number;
+  officialBand: number;
+  bandDelta: number;
+  verdict: IeltsBlindCalibrationVerdict;
+  calibrated: boolean;
+  criterionBands: Record<string, number>;
+  examinerRationale: string;
+  coachingNote: string;
+}
+
+export type IeltsPart3DiscourseMoveId =
+  | 'SOCIETAL_GENERALIZATION'
+  | 'CAUSAL_MECHANISM_OR_COMPARISON'
+  | 'CONCESSION_OR_FUTURE_IMPLICATION';
+
+export interface IeltsPart3ExaminerTurnDelta {
+  turnIndex: number;
+  candidateExcerpt: string;
+  newlyUnlockedMoves: IeltsPart3DiscourseMoveId[];
+  personalAnecdoteDrift: boolean;
+  cannedIdiomsFlagged: string[];
+  oneSidedAbsoluteFlagged: boolean;
+}
+
+export interface IeltsPart3ExaminerState {
+  unlockedMoves: IeltsPart3DiscourseMoveId[];
+  turnCount: number;
+  personalDriftCount: number;
+  cannedIdiomCount: number;
+  saturatedBand8Ready: boolean;
+  trajectory: IeltsPart3ExaminerTurnDelta[];
+}
+
+export interface IeltsPart3ExaminerFollowUp {
+  examinerCue: string;
+  examinerReply: string;
+  shouldWrapUp: boolean;
+  targetMove: IeltsPart3DiscourseMoveId | null;
+}
+
+export interface IeltsEnduranceFatigueTelemetry {
+  formId: IeltsMockFormId;
+  totalItemsEvaluated: number;
+  earlyHalfCount: number;
+  lateHalfCount: number;
+  earlyAccuracyPct: number;
+  lateAccuracyPct: number;
+  dropOffPctPoints: number;
+  cognitiveFatigueDetected: boolean;
+  pacingPrescription: string;
 }

@@ -25,6 +25,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { NetworkedCoopRoomBar } from '@/components/features/speaking/NetworkedCoopRoomBar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
@@ -49,18 +50,44 @@ import {
   type IeltsSpeakingEvaluationResult,
   type IeltsSpeakingPromptResponseInput,
 } from '@/lib/ielts/speaking-evaluator';
+import { createInitialPart3ExaminerState } from '@/lib/ielts/v2-rigor-engine';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CoreSpiralBridgeTarget,
   IeltsMasteryStage,
+  IeltsPart3DiscourseMoveId,
+  IeltsPart3ExaminerFollowUp,
+  IeltsPart3ExaminerState,
+  IeltsPart3ExaminerTurnDelta,
   IeltsSpiralBridgeRef,
   IeltsSpokenBand8Model,
 } from '@/types/ielts';
 
 type SpeakingMasteryPayload = Extract<IeltsMasteryStage, { kind: 'speaking' }>;
 type SimulationPartFilter = 'all' | 'part1' | 'part2' | 'part3';
-type VivaLabMode = 'solo' | 'coop';
+type VivaLabMode = 'solo' | 'socratic_part3' | 'coop';
+
+interface SocraticChatMessage {
+  id: string;
+  role: 'examiner' | 'candidate';
+  text: string;
+  cue?: string;
+  alerts?: string[];
+  unlockedMoves?: IeltsPart3DiscourseMoveId[];
+}
+
+const PART3_DISCOURSE_MOVE_META: ReadonlyArray<{
+  id: IeltsPart3DiscourseMoveId;
+  label: string;
+}> = [
+  { id: 'SOCIETAL_GENERALIZATION', label: 'Societal Zoom-Out' },
+  { id: 'CAUSAL_MECHANISM_OR_COMPARISON', label: 'Causal Comparison' },
+  {
+    id: 'CONCESSION_OR_FUTURE_IMPLICATION',
+    label: 'Concession & Future Trade-Off',
+  },
+];
 
 const COOP_PEER_CHECKLIST_ITEMS = [
   { id: 'expansion', label: '3-Sentence Expansion' },
@@ -277,14 +304,44 @@ export function IeltsSpeakingMasteryStudio({
     Record<string, boolean>
   >({});
 
-  // 2-Up School-Lab Live IELTS Viva Co-Op state
+  // 2-Up School-Lab Live IELTS Viva Co-Op & Live Socratic Part-3 Examiner state
   const [vivaMode, setVivaMode] = useState<VivaLabMode>('solo');
+  const [coopRoomMode, setCoopRoomMode] = useState<'same_pc' | 'two_laptop'>(
+    'same_pc'
+  );
   const [showUrduStrategy, setShowUrduStrategy] = useState<boolean>(false);
   const [seatAExaminer, setSeatAExaminer] = useState<string>('Examiner A');
   const [seatBCandidate, setSeatBCandidate] = useState<string>('Candidate B');
   const [peerChecklistByPrompt, setPeerChecklistByPrompt] = useState<
     Record<string, Record<string, boolean>>
   >({});
+
+  const socraticOpeningQuestion = useMemo(() => {
+    const p3 = mastery.part3FollowUps?.[0]?.question;
+    if (p3) return p3;
+    return 'How do you think urban work patterns and public transport will change for younger generations over the next twenty years?';
+  }, [mastery.part3FollowUps]);
+
+  const [socraticState, setSocraticState] = useState<IeltsPart3ExaminerState>(
+    () => createInitialPart3ExaminerState()
+  );
+  const [socraticMessages, setSocraticMessages] = useState<
+    SocraticChatMessage[]
+  >(() => [
+    {
+      id: 'examiner-open',
+      role: 'examiner',
+      cue: '[Part 3 British Council Analytical Examiner]',
+      text: socraticOpeningQuestion,
+    },
+  ]);
+  const [socraticDraft, setSocraticDraft] = useState<string>('');
+  const [isSocraticBusy, setIsSocraticBusy] = useState<boolean>(false);
+  const [isSocraticRecording, setIsSocraticRecording] =
+    useState<boolean>(false);
+  const [isSocraticTranscribing, setIsSocraticTranscribing] =
+    useState<boolean>(false);
+  const [socraticWrappedUp, setSocraticWrappedUp] = useState<boolean>(false);
 
   // Part 2 official 60s Prep & 120s Speaking timers
   const [prepSecondsLeft, setPrepSecondsLeft] = useState<number>(
@@ -399,16 +456,35 @@ export function IeltsSpeakingMasteryStudio({
       setSpeakSecondsLeft(mastery.cueCard?.speakSeconds ?? 120);
       setShowSpokenModelIds({});
       setVivaMode('solo');
+      setCoopRoomMode('same_pc');
       setSeatAExaminer('Examiner A');
       setSeatBCandidate('Candidate B');
       setPeerChecklistByPrompt({});
+      setSocraticState(createInitialPart3ExaminerState());
+      setSocraticMessages([
+        {
+          id: 'examiner-open',
+          role: 'examiner',
+          cue: '[Part 3 British Council Analytical Examiner]',
+          text: socraticOpeningQuestion,
+        },
+      ]);
+      setSocraticDraft('');
+      setIsSocraticRecording(false);
+      setIsSocraticTranscribing(false);
+      setSocraticWrappedUp(false);
       try {
         window.localStorage.removeItem(storageKey);
       } catch {
         // Ignore storage errors
       }
     });
-  }, [mastery.cueCard?.prepSeconds, mastery.cueCard?.speakSeconds, storageKey]);
+  }, [
+    mastery.cueCard?.prepSeconds,
+    mastery.cueCard?.speakSeconds,
+    socraticOpeningQuestion,
+    storageKey,
+  ]);
 
   // Cleanup active recorder & TTS on unmount
   useEffect(() => {
@@ -753,6 +829,184 @@ export function IeltsSpeakingMasteryStudio({
     });
   };
 
+  const handleResetSocraticSession = () => {
+    stopSpeechPlayback();
+    setSocraticState(createInitialPart3ExaminerState());
+    setSocraticMessages([
+      {
+        id: 'examiner-open',
+        role: 'examiner',
+        cue: '[Part 3 British Council Analytical Examiner]',
+        text: socraticOpeningQuestion,
+      },
+    ]);
+    setSocraticDraft('');
+    setSocraticWrappedUp(false);
+  };
+
+  const handleToggleSocraticVoice = async () => {
+    if (isSocraticTranscribing || isSocraticBusy) return;
+    if (isSocraticRecording) {
+      setIsSocraticRecording(false);
+      setIsSocraticTranscribing(true);
+      try {
+        const recorded = await getRecorder().stop();
+        const formData = new FormData();
+        formData.append('audio', recorded.blob, 'part3-turn.webm');
+        formData.append('durationSec', String(recorded.durationSec));
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          TRANSCRIBE_UPLOAD_TIMEOUT_MS
+        );
+        const res = await fetch('/api/speaking/transcribe', {
+          method: 'POST',
+          body: formData,
+          signal: controller.signal,
+        }).finally(() => window.clearTimeout(timeoutId));
+        let payload: { transcript?: string; error?: string } | undefined;
+        try {
+          payload = (await res.json()) as { transcript?: string; error?: string };
+        } catch {
+          payload = undefined;
+        }
+        if (!res.ok) {
+          const resolved = resolveApiClientError({
+            status: res.status,
+            retryAfterHeader: res.headers.get('Retry-After'),
+            payloadError: payload?.error,
+            fallbackMessage: 'Could not transcribe your Part 3 response.',
+          });
+          showToast(resolved.message, 'warn');
+          return;
+        }
+        if (payload?.transcript?.trim()) {
+          setSocraticDraft((prev) =>
+            prev.trim()
+              ? `${prev.trim()} ${payload.transcript!.trim()}`
+              : payload.transcript!.trim()
+          );
+        }
+      } catch (err) {
+        showToast(
+          isAbortTimeoutError(err)
+            ? 'Transcription timed out — please retry or type in Quiet-Lab mode.'
+            : resolveNetworkCatchError(err, 'Microphone transcription failed.'),
+          'warn'
+        );
+      } finally {
+        setIsSocraticTranscribing(false);
+      }
+      return;
+    }
+
+    stopSpeechPlayback();
+    try {
+      await getRecorder().start();
+      setIsSocraticRecording(true);
+    } catch (err) {
+      showToast(mapAudioError(err), 'warn');
+    }
+  };
+
+  const handleSendSocraticTurn = async () => {
+    const clean = socraticDraft.trim();
+    if (!clean || isSocraticBusy || socraticWrappedUp) return;
+
+    setIsSocraticBusy(true);
+    try {
+      const historyPayload = socraticMessages.slice(-8).map((m) => ({
+        role: m.role,
+        text: m.text,
+      }));
+      const res = await fetch('/api/ielts/examiner-turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lessonId,
+          topicLabel: socraticOpeningQuestion.slice(0, 180),
+          candidateTranscript: clean,
+          currentState: socraticState,
+          conversationHistory: historyPayload,
+        }),
+      });
+      let rawPayload:
+        | {
+            error?: string;
+            state?: IeltsPart3ExaminerState;
+            delta?: IeltsPart3ExaminerTurnDelta;
+            followUp?: IeltsPart3ExaminerFollowUp;
+          }
+        | undefined;
+      try {
+        rawPayload = (await res.json()) as typeof rawPayload;
+      } catch {
+        rawPayload = undefined;
+      }
+      if (!res.ok || !rawPayload?.state || !rawPayload?.delta || !rawPayload?.followUp) {
+        const resolved = resolveApiClientError({
+          status: res.status,
+          retryAfterHeader: res.headers.get('Retry-After'),
+          payloadError: rawPayload?.error,
+          fallbackMessage: 'Could not reach the Part 3 Socratic Examiner.',
+        });
+        showToast(resolved.message, 'warn');
+        return;
+      }
+      const data = {
+        state: rawPayload.state,
+        delta: rawPayload.delta,
+        followUp: rawPayload.followUp,
+      };
+
+      const alerts: string[] = [];
+      if (data.delta.personalAnecdoteDrift) {
+        alerts.push(
+          'Personal anecdote drift detected — lift to societal/policy level'
+        );
+      }
+      if (data.delta.cannedIdiomsFlagged.length > 0) {
+        alerts.push(
+          `Memorized phrase flagged: ${data.delta.cannedIdiomsFlagged.join(', ')}`
+        );
+      }
+      if (data.delta.oneSidedAbsoluteFlagged) {
+        alerts.push('Unhedged absolute flagged — weigh a trade-off or counter-view');
+      }
+
+      setSocraticState(data.state);
+      setSocraticMessages((prev) => [
+        ...prev,
+        {
+          id: `cand-${Date.now()}`,
+          role: 'candidate',
+          text: clean,
+          alerts,
+          unlockedMoves: data.delta.newlyUnlockedMoves,
+        },
+        {
+          id: `exam-${Date.now() + 1}`,
+          role: 'examiner',
+          cue: data.followUp.examinerCue,
+          text: data.followUp.examinerReply,
+        },
+      ]);
+      setSocraticDraft('');
+      setSocraticWrappedUp(data.followUp.shouldWrapUp);
+      speakEnglishText(data.followUp.examinerReply, 0.95, 'diana');
+    } catch (err) {
+      showToast(
+        resolveNetworkCatchError(
+          err,
+          'Could not reach the Part 3 Socratic Examiner.'
+        ),
+        'warn'
+      );
+    } finally {
+      setIsSocraticBusy(false);
+    }
+  };
+
   const handleSubmitForExaminer = () => {
     if (recordingPromptId !== null) {
       showToast(
@@ -928,6 +1182,15 @@ export function IeltsSpeakingMasteryStudio({
               </button>
               <button
                 type="button"
+                className={`segmented-btn ${vivaMode === 'socratic_part3' ? 'active' : ''}`}
+                aria-pressed={vivaMode === 'socratic_part3'}
+                onClick={() => setVivaMode('socratic_part3')}
+              >
+                <MessageSquare size={13} aria-hidden="true" />
+                <span>Live Part-3 Socratic Examiner</span>
+              </button>
+              <button
+                type="button"
                 className={`segmented-btn ${vivaMode === 'coop' ? 'active' : ''}`}
                 aria-pressed={vivaMode === 'coop'}
                 onClick={() => setVivaMode('coop')}
@@ -966,106 +1229,314 @@ export function IeltsSpeakingMasteryStudio({
           </div>
         </div>
 
-        {/* 2-Up School-Lab Live IELTS Viva Co-Op Desk Bar */}
+        {/* 2-Up School-Lab Live IELTS Viva Co-Op Desk Bar (Same-PC + 2-Laptop Networked) */}
         {vivaMode === 'coop' ? (
-          <div
-            style={{
-              marginTop: '10px',
-              padding: '10px 12px',
-              borderRadius: '12px',
-              border: '1px solid rgba(13, 105, 48, 0.25)',
-              background: 'rgba(13, 105, 48, 0.06)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '10px',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: '10px',
-              }}
-            >
-              <span className="badge badge-emerald">
-                <Users size={13} aria-hidden="true" />
-                <span>Shared-PC Viva Desk</span>
-              </span>
-              <label
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                }}
+          <div className="ielts-coop-desk-wrap">
+            <div className="ielts-coop-mode-row">
+              <div
+                className="segmented"
+                role="group"
+                aria-label="Choose Classmate Co-Op Setup"
               >
-                <span>Examiner (Seat A):</span>
-                <input
-                  type="text"
-                  value={seatAExaminer}
-                  onChange={(e) => setSeatAExaminer(e.target.value)}
-                  aria-label="Examiner Seat A name"
-                  maxLength={24}
-                  style={{
-                    width: '120px',
-                    padding: '4px 8px',
-                    borderRadius: '8px',
-                    border: '1px solid rgba(15, 36, 25, 0.2)',
-                    background: '#FFFFFF',
-                    fontSize: '0.82rem',
-                  }}
-                />
-              </label>
-              <label
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                }}
-              >
-                <span>Candidate (Seat B):</span>
-                <input
-                  type="text"
-                  value={seatBCandidate}
-                  onChange={(e) => setSeatBCandidate(e.target.value)}
-                  aria-label="Candidate Seat B name"
-                  maxLength={24}
-                  style={{
-                    width: '120px',
-                    padding: '4px 8px',
-                    borderRadius: '8px',
-                    border: '1px solid rgba(15, 36, 25, 0.2)',
-                    background: '#FFFFFF',
-                    fontSize: '0.82rem',
-                  }}
-                />
-              </label>
+                <button
+                  type="button"
+                  className={`segmented-btn ${coopRoomMode === 'same_pc' ? 'active' : ''}`}
+                  aria-pressed={coopRoomMode === 'same_pc'}
+                  onClick={() => setCoopRoomMode('same_pc')}
+                >
+                  Same-PC Pass Headset
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${coopRoomMode === 'two_laptop' ? 'active' : ''}`}
+                  aria-pressed={coopRoomMode === 'two_laptop'}
+                  onClick={() => setCoopRoomMode('two_laptop')}
+                >
+                  2-Laptop Live Pair Code
+                </button>
+              </div>
             </div>
 
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => {
-                const nextExaminer = seatBCandidate.trim() || 'Examiner A';
-                const nextCandidate = seatAExaminer.trim() || 'Candidate B';
-                setSeatAExaminer(nextExaminer);
-                setSeatBCandidate(nextCandidate);
-                showToast(
-                  `Roles swapped: ${nextExaminer} is now Examiner (Seat A) and ${nextCandidate} is Candidate (Seat B).`,
-                  'success'
-                );
-              }}
-            >
-              <ArrowLeftRight size={13} aria-hidden="true" />
-              <span>Swap Examiner &amp; Candidate Roles</span>
-            </button>
+            {coopRoomMode === 'two_laptop' ? (
+              <NetworkedCoopRoomBar
+                topicId={`ielts-${lessonId}`}
+                topicTitle={formatPartFocusTitle(mastery.partFocus)}
+                taskCue={
+                  promptSlots[0]?.promptText ??
+                  'Conduct a timed IELTS Speaking interview and exchange live examiner follow-up probes.'
+                }
+                hostRoleLabel="Examiner (Seat A)"
+                partnerRoleLabel="Candidate (Seat B)"
+                draftTurnTranscript={
+                  draftsByPromptId[promptSlots[0]?.promptId ?? '']?.transcript
+                }
+              />
+            ) : (
+              <div
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(13, 105, 48, 0.25)',
+                  background: 'rgba(13, 105, 48, 0.06)',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: '10px',
+                  }}
+                >
+                  <span className="badge badge-emerald">
+                    <Users size={13} aria-hidden="true" />
+                    <span>Shared-PC Viva Desk</span>
+                  </span>
+                  <label
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span>Examiner (Seat A):</span>
+                    <input
+                      type="text"
+                      value={seatAExaminer}
+                      onChange={(e) => setSeatAExaminer(e.target.value)}
+                      aria-label="Examiner Seat A name"
+                      maxLength={24}
+                      style={{
+                        width: '120px',
+                        padding: '4px 8px',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(15, 36, 25, 0.2)',
+                        background: '#FFFFFF',
+                        fontSize: '0.82rem',
+                      }}
+                    />
+                  </label>
+                  <label
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span>Candidate (Seat B):</span>
+                    <input
+                      type="text"
+                      value={seatBCandidate}
+                      onChange={(e) => setSeatBCandidate(e.target.value)}
+                      aria-label="Candidate Seat B name"
+                      maxLength={24}
+                      style={{
+                        width: '120px',
+                        padding: '4px 8px',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(15, 36, 25, 0.2)',
+                        background: '#FFFFFF',
+                        fontSize: '0.82rem',
+                      }}
+                    />
+                  </label>
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    const nextExaminer = seatBCandidate.trim() || 'Examiner A';
+                    const nextCandidate = seatAExaminer.trim() || 'Candidate B';
+                    setSeatAExaminer(nextExaminer);
+                    setSeatBCandidate(nextCandidate);
+                    showToast(
+                      `Roles swapped: ${nextExaminer} is now Examiner (Seat A) and ${nextCandidate} is Candidate (Seat B).`,
+                      'success'
+                    );
+                  }}
+                >
+                  <ArrowLeftRight size={13} aria-hidden="true" />
+                  <span>Swap Examiner &amp; Candidate Roles</span>
+                </button>
+              </div>
+            )}
           </div>
+        ) : null}
+
+        {/* Wave DEPTH-5: Live Adaptive Part-3 Socratic Examiner Mode */}
+        {vivaMode === 'socratic_part3' ? (
+          <section
+            className="ielts-socratic-panel"
+            aria-label="Live Adaptive Speaking Part-3 Socratic Examiner"
+          >
+            <div className="ielts-socratic-head">
+              <div>
+                <span className="badge badge-gold">
+                  Live Adaptive British Council Part-3 Prober
+                </span>
+                <h2 className="ielts-v2-lab-title">
+                  Part-3 Socratic Analytical Examiner
+                </h2>
+                <p className="ielts-v2-lab-subtitle">
+                  Deliver 3–4 analytical turns to unlock all 3 Band 8.0
+                  discourse moves while avoiding personal-anecdote drift and
+                  memorized idioms.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleResetSocraticSession}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Restart Discussion</span>
+              </button>
+            </div>
+
+            <div
+              className="ielts-socratic-moves-strip"
+              role="status"
+              aria-label="Band 8.0 Part 3 discourse moves tracker"
+            >
+              {PART3_DISCOURSE_MOVE_META.map((move) => {
+                const unlocked = socraticState.unlockedMoves.includes(move.id);
+                return (
+                  <span
+                    key={move.id}
+                    className={`badge ${unlocked ? 'badge-emerald' : 'badge-neutral'}`}
+                  >
+                    {unlocked ? '✓ ' : '○ '}
+                    {move.label}
+                  </span>
+                );
+              })}
+              <span className="badge badge-teal mono">
+                Turns: {socraticState.turnCount}/4
+              </span>
+            </div>
+
+            <div className="ielts-socratic-stream">
+              {socraticMessages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`ielts-socratic-bubble ${msg.role === 'examiner' ? 'is-examiner' : 'is-candidate'}`}
+                >
+                  <div className="ielts-socratic-bubble-head">
+                    <strong>
+                      {msg.role === 'examiner' ? 'Examiner' : 'Your Turn'}
+                    </strong>
+                    {msg.cue ? (
+                      <span className="ielts-socratic-cue">{msg.cue}</span>
+                    ) : null}
+                    {msg.role === 'examiner' ? (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => speakEnglishText(msg.text, 0.95, 'diana')}
+                      >
+                        <Volume2 size={13} aria-hidden="true" />
+                        <span>Hear</span>
+                      </button>
+                    ) : null}
+                  </div>
+                  <p className="ielts-socratic-bubble-text">{msg.text}</p>
+                  {msg.unlockedMoves && msg.unlockedMoves.length > 0 ? (
+                    <div className="ielts-criteria-row">
+                      {msg.unlockedMoves.map((m) => (
+                        <span key={m} className="badge badge-emerald">
+                          Unlocked: {m.replace(/_/g, ' ')}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                  {msg.alerts && msg.alerts.length > 0 ? (
+                    <div className="ielts-socratic-alerts">
+                      {msg.alerts.map((alert, aIdx) => (
+                        <span key={aIdx} className="badge badge-amber">
+                          {alert}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+
+            {!socraticWrappedUp ? (
+              <div className="ielts-socratic-composer">
+                <textarea
+                  rows={3}
+                  className="ielts-speaking-textarea"
+                  aria-label="Your Part 3 Socratic discussion response"
+                  placeholder="Speak or type an analytical societal response — compare groups, explain causal mechanisms, and concede counter-arguments…"
+                  value={socraticDraft}
+                  onChange={(e) => setSocraticDraft(e.target.value)}
+                />
+                <div className="ielts-socratic-composer-actions">
+                  <button
+                    type="button"
+                    className={`ielts-speaking-mic-btn ${isSocraticRecording ? 'is-recording' : ''}`}
+                    disabled={isSocraticTranscribing || isSocraticBusy}
+                    onClick={() => void handleToggleSocraticVoice()}
+                  >
+                    {isSocraticTranscribing ? (
+                      <>
+                        <Loader2
+                          size={15}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Transcribing…</span>
+                      </>
+                    ) : isSocraticRecording ? (
+                      <>
+                        <Square size={14} aria-hidden="true" />
+                        <span>Stop &amp; Transcribe Turn</span>
+                      </>
+                    ) : (
+                      <>
+                        <Mic size={15} aria-hidden="true" />
+                        <span>Speak Turn</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={isSocraticBusy || socraticDraft.trim().length < 8}
+                    onClick={() => void handleSendSocraticTurn()}
+                  >
+                    <MessageSquare size={15} aria-hidden="true" />
+                    <span>
+                      {isSocraticBusy
+                        ? 'Examiner Responding…'
+                        : 'Send Turn to Examiner'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="ielts-feedback-banner is-success" role="status">
+                <CheckCircle2 size={18} aria-hidden="true" />
+                <span>
+                  Part-3 Socratic Discussion Complete —{' '}
+                  {socraticState.unlockedMoves.length}/3 Band 8.0 discourse
+                  moves demonstrated.
+                </span>
+              </div>
+            )}
+          </section>
         ) : null}
 
         {/* Live Telemetry Bar */}

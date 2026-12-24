@@ -7,6 +7,10 @@ import {
   normalizeIeltsCompletedStages,
   roundIeltsOverallBand,
 } from '@/lib/ielts/band-math';
+import {
+  evaluateIeltsDiagnosticTriage,
+  IELTS_DIAGNOSTIC_TRIAGE_ITEMS,
+} from '@/lib/ielts/diagnostic-triage';
 import { GENERATED_IELTS_LESSONS_BY_ID } from '@/lib/ielts/generated-ielts';
 import {
   buildEmptyIeltsLessonProgress,
@@ -34,6 +38,7 @@ import {
   type IeltsSpeakingPromptResponseInput,
 } from '@/lib/ielts/speaking-evaluator';
 import { gradeIeltsSpeakingSubmission } from '@/lib/ielts/speaking-groq-grader';
+import { computeIeltsEnduranceFatigueTelemetry } from '@/lib/ielts/v2-rigor-engine';
 import {
   buildDeterministicIeltsWritingEvaluation,
   scanIeltsWritingDraft,
@@ -50,8 +55,11 @@ import {
 import type { Json } from '@/types/database';
 import type {
   IeltsActiveTrack,
+  IeltsDiagnosticTriageEvaluation,
+  IeltsEnduranceFatigueTelemetry,
   IeltsLessonProgressRecord,
   IeltsMockAttemptSummary,
+  IeltsMockFormId,
   IeltsMockPaperBandKey,
   IeltsSpiralBridgeRef,
 } from '@/types/ielts';
@@ -127,6 +135,12 @@ const reviewSpacedRecallBatchSchema = z.object({
     .max(20),
 });
 
+const submitDiagnosticTriageSchema = z.object({
+  answers: z.record(z.string().min(1), z.string().min(1)),
+  track: z.enum(['academic', 'general_training']).optional(),
+  targetBand: z.number().min(5.0).max(9.0).optional(),
+});
+
 const submitMockSimulationSchema = z.object({
   slotId: z.enum([
     'ielts-m8-s2',
@@ -137,6 +151,7 @@ const submitMockSimulationSchema = z.object({
     'ielts-m8-s7',
   ]),
   track: z.enum(['academic', 'general_training']),
+  examForm: z.enum(['form_a', 'form_b']).optional(),
   elapsedSec: z.number().int().min(0).max(14_400).optional(),
   listeningAnswers: z.record(z.string().min(1), z.string().max(120)).optional(),
   readingAnswers: z.record(z.string().min(1), z.string().max(120)).optional(),
@@ -147,6 +162,14 @@ const submitMockSimulationSchema = z.object({
   writingTask2Draft: z.string().max(12_000).optional(),
   speakingResponses: z.array(speakingPromptResponseSchema).max(12).optional(),
 });
+
+export interface SubmitIeltsDiagnosticTriageResult {
+  ok: boolean;
+  error?: string;
+  evaluation: IeltsDiagnosticTriageEvaluation | null;
+  seededRecallCount: number;
+  completedAt: string | null;
+}
 
 export interface UpdateIeltsTrackPreferenceResult {
   ok: boolean;
@@ -2056,9 +2079,173 @@ export async function reviewIeltsSpacedRecallBatchAction(
   };
 }
 
+export async function submitIeltsDiagnosticTriageAction(
+  input: z.input<typeof submitDiagnosticTriageSchema>
+): Promise<SubmitIeltsDiagnosticTriageResult> {
+  const parsed = submitDiagnosticTriageSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Invalid IELTS diagnostic triage submission.',
+      evaluation: null,
+      seededRecallCount: 0,
+      completedAt: null,
+    };
+  }
+
+  const answeredCount = IELTS_DIAGNOSTIC_TRIAGE_ITEMS.filter((item) =>
+    Boolean(parsed.data.answers[item.id])
+  ).length;
+  if (answeredCount < IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length) {
+    return {
+      ok: false,
+      error: `Please answer all ${IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length} diagnostic questions (${answeredCount}/${IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length} completed).`,
+      evaluation: null,
+      seededRecallCount: 0,
+      completedAt: null,
+    };
+  }
+
+  const track: IeltsActiveTrack = parsed.data.track ?? 'academic';
+  const targetBand = normalizeTargetBand(parsed.data.targetBand);
+  const evaluation = evaluateIeltsDiagnosticTriage(
+    parsed.data.answers,
+    targetBand,
+    track
+  );
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to save your IELTS Diagnostic Triage results.',
+      evaluation: null,
+      seededRecallCount: 0,
+      completedAt: null,
+    };
+  }
+
+  const completedAt = new Date().toISOString();
+  const nextDueAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+
+  // Map missed diagnostic Error-Genomes to real authored retrieval item keys
+  const missedSeeds: Array<{
+    lessonId: string;
+    itemKey: string;
+    errorGenomeTag: string;
+  }> = [];
+  const seenKeys = new Set<string>();
+  for (const item of IELTS_DIAGNOSTIC_TRIAGE_ITEMS) {
+    const picked = (parsed.data.answers[item.id] ?? '').trim().toLowerCase();
+    const expected = item.correctAnswer.trim().toLowerCase();
+    if (picked === expected) continue;
+
+    const lesson = GENERATED_IELTS_LESSONS_BY_ID[item.recommendedLessonId];
+    const firstRecallItem = lesson?.content.recall.retrievalItems[0];
+    if (!lesson || !firstRecallItem) continue;
+
+    const composite = `${lesson.id}::${firstRecallItem.id}`;
+    if (seenKeys.has(composite)) continue;
+    seenKeys.add(composite);
+    missedSeeds.push({
+      lessonId: lesson.id,
+      itemKey: firstRecallItem.id,
+      errorGenomeTag: normalizeIeltsErrorGenomeFamily(item.errorGenomeTag),
+    });
+  }
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    store.preferences = {
+      ...store.preferences,
+      selectedTrack: track,
+      targetBand,
+      triageCompletedAt: completedAt,
+      weakestCriteria: evaluation.weakestCriteria,
+    };
+    const immediateDueAt = new Date(Date.now() - 1000).toISOString();
+    for (const seed of missedSeeds) {
+      store.recallItemsByKey[`${seed.lessonId}::${seed.itemKey}`] = {
+        lessonId: seed.lessonId,
+        itemKey: seed.itemKey,
+        errorGenomeTag: seed.errorGenomeTag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: immediateDueAt,
+        lastReviewedAt: null,
+        mastered: false,
+      };
+    }
+    revalidatePath('/ielts');
+    revalidatePath('/ielts/simulations/ielts-m8-s1');
+    return {
+      ok: true,
+      evaluation,
+      seededRecallCount: missedSeeds.length,
+      completedAt,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const rate = checkRateLimit(`ielts-triage:${user.id}`, 15, 60_000);
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      error: 'Please wait a moment before re-submitting your IELTS diagnostic.',
+      evaluation: null,
+      seededRecallCount: 0,
+      completedAt: null,
+    };
+  }
+
+  // Strictly RLS-backed writes via createSupabaseServerClient()
+  await supabase.from('ielts_preferences').upsert(
+    {
+      user_id: user.id,
+      selected_track: track,
+      target_band: targetBand,
+      triage_completed_at: completedAt,
+      weakest_criteria: evaluation.weakestCriteria,
+      updated_at: completedAt,
+    },
+    { onConflict: 'user_id' }
+  );
+
+  if (missedSeeds.length > 0) {
+    const recallRows = missedSeeds.map((seed) => ({
+      user_id: user.id,
+      lesson_id: seed.lessonId,
+      item_key: seed.itemKey,
+      error_genome_tag: seed.errorGenomeTag,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nextDueAt,
+      last_reviewed_at: null,
+      mastered: false,
+    }));
+    await supabase
+      .from('ielts_recall_items')
+      .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
+  }
+
+  revalidatePath('/ielts');
+  revalidatePath('/ielts/simulations/ielts-m8-s1');
+
+  return {
+    ok: true,
+    evaluation,
+    seededRecallCount: missedSeeds.length,
+    completedAt,
+  };
+}
+
 export interface SubmitIeltsMockSimulationResult {
   ok: boolean;
   error?: string;
+  examForm?: IeltsMockFormId;
+  fatigueTelemetry?: IeltsEnduranceFatigueTelemetry | null;
   attempt: IeltsMockAttemptSummary | null;
   overallBand: number;
   overallMath: {
@@ -2116,6 +2303,7 @@ export async function submitIeltsMockSimulationAction(
   const {
     slotId,
     track,
+    examForm,
     listeningAnswers,
     readingAnswers,
     readingProofPicks,
@@ -2128,6 +2316,33 @@ export async function submitIeltsMockSimulationAction(
   if (!bundle) {
     return emptyError('IELTS simulation slot not found.');
   }
+
+  const selectedForm: IeltsMockFormId =
+    examForm === 'form_b' && bundle.formB ? 'form_b' : 'form_a';
+  const activeListeningSections =
+    selectedForm === 'form_b' && bundle.formB?.listeningSections
+      ? bundle.formB.listeningSections
+      : bundle.listeningSections;
+  const activeReadingPassagesPack =
+    selectedForm === 'form_b' && bundle.formB?.readingPassages
+      ? bundle.formB.readingPassages
+      : bundle.readingPassages;
+  const activeGtReadingPassagesPack =
+    selectedForm === 'form_b' && bundle.formB?.gtReadingPassages
+      ? bundle.formB.gtReadingPassages
+      : bundle.gtReadingPassages;
+  const activeWritingTask1Pack =
+    selectedForm === 'form_b' && bundle.formB?.writingTask1
+      ? bundle.formB.writingTask1
+      : bundle.writingTask1;
+  const activeWritingTask2Pack =
+    selectedForm === 'form_b' && bundle.formB?.writingTask2
+      ? bundle.formB.writingTask2
+      : bundle.writingTask2;
+  const activeSpeakingSectionPack =
+    selectedForm === 'form_b' && bundle.formB?.speakingSection
+      ? bundle.formB.speakingSection
+      : bundle.speakingSection;
 
   const effectiveTrack: IeltsActiveTrack =
     bundle.slot.track === 'academic'
@@ -2161,24 +2376,27 @@ export async function submitIeltsMockSimulationAction(
 
   // 1. Listening Paper Evaluation
   let listeningEvaluation: IeltsListeningEvaluationResult | null = null;
-  if (covered.has('listening') && bundle.listeningSections) {
-    const allListeningQuestions = bundle.listeningSections.flatMap(
+  let listeningOutcomes: boolean[] = [];
+  if (covered.has('listening') && activeListeningSections) {
+    const allListeningQuestions = activeListeningSections.flatMap(
       (sec) => sec.mastery.questions
     );
     listeningEvaluation = evaluateIeltsListeningAttempt(
       allListeningQuestions,
       listeningAnswers ?? {}
     );
+    listeningOutcomes = listeningEvaluation.items.map((item) => item.isCorrect);
     paperBands.listening = listeningEvaluation.estimatedBand;
   }
 
   // 2. Reading Paper Evaluation
   let readingEvaluation: IeltsReadingSetEvaluation | null = null;
+  let readingOutcomes: boolean[] = [];
   if (covered.has('reading')) {
     const activePassages =
       slotId === 'ielts-m8-s5' && effectiveTrack === 'general_training'
-        ? (bundle.gtReadingPassages ?? bundle.readingPassages ?? [])
-        : (bundle.readingPassages ?? []);
+        ? (activeGtReadingPassagesPack ?? activeReadingPassagesPack ?? [])
+        : (activeReadingPassagesPack ?? []);
     const allReadingQuestions = activePassages.flatMap(
       (p) => p.mastery.questions
     );
@@ -2194,8 +2412,25 @@ export async function submitIeltsMockSimulationAction(
       readingProofPicks ?? {},
       readingCurveTrack
     );
+    readingOutcomes = allReadingQuestions.map((q) =>
+      Boolean(readingEvaluation?.itemResults[q.id]?.isCorrect)
+    );
     paperBands.reading = readingEvaluation.estimatedBand;
   }
+
+  const fatigueSourceOutcomes =
+    readingOutcomes.length >= 2
+      ? readingOutcomes
+      : listeningOutcomes.length >= 2
+        ? listeningOutcomes
+        : [];
+  const fatigueTelemetry: IeltsEnduranceFatigueTelemetry | null =
+    fatigueSourceOutcomes.length >= 2
+      ? computeIeltsEnduranceFatigueTelemetry({
+          formId: selectedForm,
+          itemOutcomes: fatigueSourceOutcomes,
+        })
+      : null;
 
   // 3. Writing Task 1 + Task 2 Evaluation (1:2 Official Double Weighting)
   let writingTask1Evaluation: IeltsWritingEvaluationResult | null = null;
@@ -2209,16 +2444,16 @@ export async function submitIeltsMockSimulationAction(
 
   if (
     (covered.has('writing_task1') || covered.has('writing_task2')) &&
-    bundle.writingTask1 &&
-    bundle.writingTask2
+    activeWritingTask1Pack &&
+    activeWritingTask2Pack
   ) {
     const t1Draft = (writingTask1Draft ?? '').trim();
     const t2Draft = (writingTask2Draft ?? '').trim();
 
     const activeTask1 =
       effectiveTrack === 'general_training'
-        ? bundle.writingTask1.gtMastery
-        : bundle.writingTask1.academicMastery;
+        ? activeWritingTask1Pack.gtMastery
+        : activeWritingTask1Pack.academicMastery;
 
     const t1Input = {
       kind: 'writing_task1' as const,
@@ -2231,7 +2466,7 @@ export async function submitIeltsMockSimulationAction(
       rubricFocusNotes: activeTask1.rubricFocusNotes,
     };
 
-    const activeTask2 = bundle.writingTask2.mastery;
+    const activeTask2 = activeWritingTask2Pack.mastery;
     const t2Input = {
       kind: 'writing_task2' as const,
       genre: activeTask2.genre,
@@ -2283,8 +2518,8 @@ export async function submitIeltsMockSimulationAction(
 
   // 4. Speaking Paper Evaluation (FC · LR · GRA · P)
   let speakingEvaluation: IeltsSpeakingEvaluationResult | null = null;
-  if (covered.has('speaking') && bundle.speakingSection) {
-    const mastery = bundle.speakingSection.mastery;
+  if (covered.has('speaking') && activeSpeakingSectionPack) {
+    const mastery = activeSpeakingSectionPack.mastery;
     const submittedResponses: IeltsSpeakingPromptResponseInput[] =
       speakingResponses ?? [];
     const nonEmptyCount = submittedResponses.filter(
@@ -2417,6 +2652,8 @@ export async function submitIeltsMockSimulationAction(
     revalidatePath(`/ielts/simulations/${slotId}`);
     return {
       ok: true,
+      examForm: selectedForm,
+      fatigueTelemetry,
       attempt: attemptSummary,
       overallBand,
       overallMath,
@@ -2484,6 +2721,8 @@ export async function submitIeltsMockSimulationAction(
 
   return {
     ok: true,
+    examForm: selectedForm,
+    fatigueTelemetry,
     attempt: attemptSummary,
     overallBand,
     overallMath,

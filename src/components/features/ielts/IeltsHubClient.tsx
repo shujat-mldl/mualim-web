@@ -34,7 +34,10 @@ import {
   subscribeLabSignOut,
   subscribeOpenContextualGuide,
 } from '@/lib/events/student-events';
-import { updateIeltsTrackPreferenceAction } from '@/lib/ielts/actions';
+import {
+  submitIeltsDiagnosticTriageAction,
+  updateIeltsTrackPreferenceAction,
+} from '@/lib/ielts/actions';
 import {
   computeIeltsLessonCompletionPct,
   filterIeltsLessonForTrack,
@@ -42,6 +45,10 @@ import {
   IELTS_TARGET_BAND_OPTIONS,
   normalizeIeltsCompletedStages,
 } from '@/lib/ielts/band-math';
+import {
+  IELTS_DIAGNOSTIC_TIME_LIMIT_SEC,
+  IELTS_DIAGNOSTIC_TRIAGE_ITEMS,
+} from '@/lib/ielts/diagnostic-triage';
 import { scanIeltsWritingDraft } from '@/lib/ielts/writing-evaluator';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
@@ -54,6 +61,8 @@ import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   IeltsActiveTrack,
   IeltsAuthoredThemeDossierEntry,
+  IeltsBandCriterion,
+  IeltsDiagnosticTriageEvaluation,
   IeltsHubCatalogData,
   IeltsLessonProgressRecord,
   IeltsM8HubSummary,
@@ -253,6 +262,120 @@ export function IeltsHubClient({
   const [forgeDebateIndex, setForgeDebateIndex] = useState<number>(0);
   const [forgeDraft, setForgeDraft] = useState<string>('');
   const [forgeVerified, setForgeVerified] = useState<boolean>(false);
+
+  // Wave DEPTH-5: 10-Minute 12-Item IELTS Diagnostic Triage & Study Prescription
+  const [isTriageOpen, setIsTriageOpen] = useState<boolean>(false);
+  const [triageAnswers, setTriageAnswers] = useState<Record<string, string>>(
+    {}
+  );
+  const [triageSecondsLeft, setTriageSecondsLeft] = useState<number>(
+    IELTS_DIAGNOSTIC_TIME_LIMIT_SEC
+  );
+  const [triageEvaluation, setTriageEvaluation] =
+    useState<IeltsDiagnosticTriageEvaluation | null>(null);
+  const [triageCompletedAt, setTriageCompletedAt] = useState<string | null>(
+    initialPreferences.triageCompletedAt
+  );
+  const [triageWeakestCriteria, setTriageWeakestCriteria] = useState<
+    IeltsBandCriterion[]
+  >(initialPreferences.weakestCriteria);
+  const [triageSeededCount, setTriageSeededCount] = useState<number>(0);
+  const [isSubmittingTriage, startSubmittingTriage] = useTransition();
+
+  useEffect(() => {
+    if (!isTriageOpen) return;
+    const timerId = window.setInterval(() => {
+      setTriageSecondsLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(timerId);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timerId);
+  }, [isTriageOpen]);
+
+  useEffect(() => {
+    if (!isTriageOpen) return;
+    const overlayId = 'ielts-diagnostic-triage-modal';
+    pushOverlay(overlayId);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isTopmostOverlay(overlayId)) {
+        event.preventDefault();
+        setIsTriageOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      removeOverlay(overlayId);
+    };
+  }, [isTriageOpen]);
+
+  useEffect(() => {
+    return subscribeLabSignOut(() => {
+      setIsTriageOpen(false);
+      setTriageAnswers({});
+      setTriageEvaluation(null);
+      setTriageSecondsLeft(IELTS_DIAGNOSTIC_TIME_LIMIT_SEC);
+      setTriageSeededCount(0);
+    });
+  }, []);
+
+  const triageAnsweredCount = useMemo(
+    () =>
+      IELTS_DIAGNOSTIC_TRIAGE_ITEMS.filter((item) =>
+        Boolean(triageAnswers[item.id])
+      ).length,
+    [triageAnswers]
+  );
+
+  const handleOpenTriageModal = () => {
+    setTriageSecondsLeft(IELTS_DIAGNOSTIC_TIME_LIMIT_SEC);
+    setIsTriageOpen(true);
+  };
+
+  const handleSubmitTriage = () => {
+    if (triageAnsweredCount < IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length) {
+      showToast(
+        `Please answer all ${IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length} diagnostic items (${triageAnsweredCount}/${IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length} done).`,
+        'warn'
+      );
+      return;
+    }
+
+    startSubmittingTriage(async () => {
+      const res = await submitIeltsDiagnosticTriageAction({
+        answers: triageAnswers,
+        track: selectedTrack,
+        targetBand,
+      });
+      if (!res.ok || !res.evaluation) {
+        showToast(
+          res.error ?? 'Could not save your IELTS Diagnostic Triage.',
+          'warn'
+        );
+        return;
+      }
+      setTriageEvaluation(res.evaluation);
+      setTriageCompletedAt(res.completedAt);
+      setTriageWeakestCriteria(res.evaluation.weakestCriteria);
+      setTriageSeededCount(res.seededRecallCount);
+      setIsTriageOpen(false);
+      showToast(
+        `Diagnostic Complete — Estimated Baseline Band ${res.evaluation.estimatedBaselineBand.toFixed(1)} (${res.evaluation.correctCount}/${res.evaluation.totalCount})${res.seededRecallCount > 0 ? ` · ${res.seededRecallCount} error drills queued` : ''}.`,
+        'success'
+      );
+    });
+  };
+
+  const formatTriageClock = (sec: number): string => {
+    const safe = Math.max(0, Math.floor(sec));
+    const mins = Math.floor(safe / 60);
+    const rem = safe % 60;
+    return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  };
   const [isSavingPref, startSavingPref] = useTransition();
   const [filterDiff, setFilterDiff] = useState<{
     addedIds: string[];
@@ -971,6 +1094,169 @@ export function IeltsHubClient({
             />
           </button>
         </div>
+      </section>
+
+      {/* Wave DEPTH-5: 10-Minute 12-Item IELTS Diagnostic Triage & Study Prescription */}
+      <section
+        className="mualim-card ielts-triage-card"
+        aria-label="10-Minute IELTS Diagnostic Triage and Study Prescription"
+      >
+        <div className="ielts-triage-header">
+          <div className="ielts-triage-header-copy">
+            <div className="ielts-triage-badges">
+              <span className="badge badge-gold">
+                <Target size={13} aria-hidden="true" />
+                <span>10-Minute Diagnostic Intake · 12 Items</span>
+              </span>
+              <span className="badge badge-teal">
+                Reading · Writing · Listening · Speaking
+              </span>
+              {triageCompletedAt ? (
+                <span className="badge badge-emerald">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  <span>Baseline Calibrated</span>
+                </span>
+              ) : null}
+            </div>
+            <h2 className="ielts-triage-title">
+              10-Minute 4-Skill IELTS Diagnostic Triage &amp; Study Prescription
+            </h2>
+            <p className="ielts-triage-subtitle">
+              Pinpoint your Band 6.0 ceiling traps across all 4 papers in 10
+              minutes, seed missed Error-Genomes straight into your M8 Spaced
+              Recall Vault, and unlock a prioritized M1–M8 lesson plan.
+            </p>
+          </div>
+
+          <div className="ielts-triage-actions">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleOpenTriageModal}
+            >
+              <Clock size={16} aria-hidden="true" />
+              <span>
+                {triageEvaluation || triageCompletedAt
+                  ? 'Retake 10-Min Diagnostic'
+                  : 'Start 10-Min Diagnostic Triage'}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {triageEvaluation ? (
+          <div className="ielts-triage-results" role="status">
+            <div className="ielts-triage-summary-strip">
+              <div className="ielts-triage-band-box">
+                <span className="ielts-triage-band-label">
+                  Estimated Baseline
+                </span>
+                <strong className="mono ielts-triage-band-val">
+                  Band {triageEvaluation.estimatedBaselineBand.toFixed(1)}
+                </strong>
+                <span className="ielts-triage-band-sub">
+                  {triageEvaluation.correctCount}/{triageEvaluation.totalCount}{' '}
+                  exact ({triageEvaluation.accuracyPct}%) · Target{' '}
+                  {targetBand.toFixed(1)}
+                </span>
+              </div>
+
+              <div className="ielts-triage-papers-grid">
+                {(
+                  [
+                    ['reading', 'Reading'],
+                    ['writing', 'Writing'],
+                    ['listening', 'Listening'],
+                    ['speaking', 'Speaking'],
+                  ] as const
+                ).map(([paperKey, label]) => {
+                  const stat = triageEvaluation.paperBreakdown[paperKey];
+                  return (
+                    <div key={paperKey} className="ielts-triage-paper-pill">
+                      <span className="ielts-triage-paper-name">{label}</span>
+                      <strong className="mono">
+                        {stat.correct}/{stat.total} ({stat.accuracyPct}%)
+                      </strong>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="ielts-triage-headline">
+              {triageEvaluation.readinessHeadline}
+              {triageSeededCount > 0
+                ? ` ${triageSeededCount} targeted drill${triageSeededCount === 1 ? '' : 's'} queued in your M8 Spaced Recall Vault.`
+                : ''}
+            </p>
+
+            {triageEvaluation.weakestErrorGenomes.length > 0 ? (
+              <div className="ielts-triage-genomes-row">
+                <span className="ielts-kpi-label">
+                  Priority Error-Genomes Flagged:
+                </span>
+                <div className="ielts-criteria-row">
+                  {triageEvaluation.weakestErrorGenomes.map((tag) => (
+                    <span key={tag} className="badge badge-amber mono">
+                      {tag.replace(/^eg_/, '').replace(/_/g, ' ')}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="ielts-triage-prescription-grid">
+              {triageEvaluation.studyPrescription.map((item) => (
+                <Link
+                  key={item.lessonId}
+                  href={item.href}
+                  className="ielts-triage-rx-card"
+                >
+                  <div className="ielts-triage-rx-top">
+                    <span className="badge badge-teal mono">
+                      #{item.priorityRank} · {item.moduleCode}
+                    </span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </div>
+                  <div className="ielts-triage-rx-title">{item.title}</div>
+                  <p className="ielts-triage-rx-reason">{item.reason}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : triageCompletedAt ? (
+          <div className="ielts-triage-persisted-strip" role="status">
+            <div className="ielts-triage-persisted-copy">
+              <strong>Saved Diagnostic Profile Active</strong>
+              <span>
+                Priority focus criteria:{' '}
+                {triageWeakestCriteria.length > 0
+                  ? triageWeakestCriteria.join(' · ')
+                  : 'All 4 papers balanced — ready for M8 full mocks'}
+              </span>
+            </div>
+            <div className="ielts-triage-persisted-links">
+              <Link
+                href="/ielts/simulations/ielts-m8-s1"
+                className="btn btn-secondary btn-sm"
+              >
+                <span>Open M8 Recall Vault</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link
+                href={
+                  selectedTrack === 'general_training'
+                    ? '/ielts/simulations/ielts-m8-s3'
+                    : '/ielts/simulations/ielts-m8-s2'
+                }
+                className="btn btn-secondary btn-sm"
+              >
+                <span>Launch Full Mock</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {/* M1–M8 Module & Lesson Explorer */}
@@ -2400,6 +2686,127 @@ export function IeltsHubClient({
                   ) : null}
                 </div>
               ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Wave DEPTH-5: 10-Minute 12-Item IELTS Diagnostic Triage Modal */}
+      {isTriageOpen ? (
+        <div
+          className="ielts-triage-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ielts-triage-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsTriageOpen(false);
+            }
+          }}
+        >
+          <div className="ielts-triage-modal">
+            <div className="ielts-triage-modal-head">
+              <div>
+                <div className="ielts-triage-badges">
+                  <span className="badge badge-gold mono">
+                    <Clock size={13} aria-hidden="true" />
+                    <span>{formatTriageClock(triageSecondsLeft)}</span>
+                  </span>
+                  <span className="badge badge-teal mono">
+                    {triageAnsweredCount} / {IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length}{' '}
+                    Answered
+                  </span>
+                </div>
+                <h2
+                  id="ielts-triage-modal-title"
+                  className="ielts-triage-modal-title"
+                >
+                  10-Minute 4-Skill IELTS Diagnostic Triage
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                aria-label="Close IELTS diagnostic triage"
+                onClick={() => setIsTriageOpen(false)}
+              >
+                <X size={16} aria-hidden="true" />
+                <span>Close</span>
+              </button>
+            </div>
+
+            <div className="ielts-triage-modal-body">
+              {IELTS_DIAGNOSTIC_TRIAGE_ITEMS.map((item) => {
+                const picked = triageAnswers[item.id] ?? '';
+                return (
+                  <div key={item.id} className="ielts-triage-item-card">
+                    <div className="ielts-triage-item-head">
+                      <span className="badge badge-emerald mono">
+                        Q{item.orderIndex} · {item.paperLabel}
+                      </span>
+                      <span className="badge badge-neutral mono">
+                        {item.criterionCode}
+                      </span>
+                    </div>
+                    <p className="ielts-triage-item-vignette">{item.vignette}</p>
+                    <p className="ielts-triage-item-stem">{item.questionStem}</p>
+                    <div className="ielts-triage-options-list">
+                      {item.options.map((opt) => {
+                        const selected = picked === opt;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            aria-pressed={selected}
+                            className={`ielts-triage-option-btn ${selected ? 'is-selected' : ''}`}
+                            onClick={() =>
+                              setTriageAnswers((prev) => ({
+                                ...prev,
+                                [item.id]: opt,
+                              }))
+                            }
+                          >
+                            <span
+                              className="ielts-triage-option-dot"
+                              aria-hidden="true"
+                            />
+                            <span>{opt}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="ielts-triage-modal-foot">
+              <span className="ielts-triage-modal-foot-note">
+                Track:{' '}
+                <strong>
+                  {selectedTrack === 'academic'
+                    ? 'Academic'
+                    : 'General Training'}
+                </strong>{' '}
+                · Goal: <strong>Band {targetBand.toFixed(1)}+</strong>
+              </span>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={
+                  isSubmittingTriage ||
+                  triageAnsweredCount < IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length
+                }
+                onClick={handleSubmitTriage}
+              >
+                <Award size={16} aria-hidden="true" />
+                <span>
+                  {isSubmittingTriage
+                    ? 'Generating Study Prescription…'
+                    : `Score Diagnostic (${triageAnsweredCount}/${IELTS_DIAGNOSTIC_TRIAGE_ITEMS.length})`}
+                </span>
+              </button>
             </div>
           </div>
         </div>

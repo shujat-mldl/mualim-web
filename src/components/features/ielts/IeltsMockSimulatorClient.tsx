@@ -67,6 +67,7 @@ import type {
   IeltsActiveTrack,
   IeltsAssembledMockSimulationBundle,
   IeltsListeningMapPlanSpec,
+  IeltsMockFormId,
   IeltsMockPaperBandKey,
   IeltsSkillPaper,
   IeltsSpiralBridgeRef,
@@ -323,6 +324,10 @@ export function IeltsMockSimulatorClient({
   const [selectedTrack, setSelectedTrack] = useState<IeltsActiveTrack>(
     bundle.effectiveTrack
   );
+  const [activeForm, setActiveForm] = useState<IeltsMockFormId>(
+    bundle.defaultFormId ?? 'form_a'
+  );
+  const canSwitchForm = Boolean(bundle.formB);
   const canSwitchTrack =
     bundle.slot.track === 'both' &&
     (bundle.slot.id === 'ielts-m8-s5' || bundle.slot.id === 'ielts-m8-s6');
@@ -575,36 +580,54 @@ export function IeltsMockSimulatorClient({
     return () => window.clearInterval(id);
   }, [isPrepRunning]);
 
+  const activeFormPack =
+    activeForm === 'form_b' && bundle.formB ? bundle.formB : null;
+
   const activeListeningSections = useMemo(
-    () => bundle.listeningSections ?? [],
-    [bundle.listeningSections]
+    () =>
+      activeFormPack?.listeningSections ?? bundle.listeningSections ?? [],
+    [activeFormPack?.listeningSections, bundle.listeningSections]
   );
 
   const activeReadingPassages = useMemo(() => {
     if (
       bundle.slot.id === 'ielts-m8-s5' &&
-      selectedTrack === 'general_training' &&
-      bundle.gtReadingPassages
+      selectedTrack === 'general_training'
     ) {
-      return bundle.gtReadingPassages;
+      return (
+        activeFormPack?.gtReadingPassages ??
+        bundle.gtReadingPassages ??
+        activeFormPack?.readingPassages ??
+        bundle.readingPassages ??
+        []
+      );
     }
-    return bundle.readingPassages ?? [];
+    return activeFormPack?.readingPassages ?? bundle.readingPassages ?? [];
   }, [
+    activeFormPack?.gtReadingPassages,
+    activeFormPack?.readingPassages,
     bundle.gtReadingPassages,
     bundle.readingPassages,
     bundle.slot.id,
     selectedTrack,
   ]);
 
+  const activeWritingTask1Pack =
+    activeFormPack?.writingTask1 ?? bundle.writingTask1;
+  const activeWritingTask2Pack =
+    activeFormPack?.writingTask2 ?? bundle.writingTask2;
+  const activeSpeakingSectionPack =
+    activeFormPack?.speakingSection ?? bundle.speakingSection;
+
   const activeWritingTask1 = useMemo(() => {
-    if (!bundle.writingTask1) return null;
+    if (!activeWritingTask1Pack) return null;
     return selectedTrack === 'general_training'
-      ? bundle.writingTask1.gtMastery
-      : bundle.writingTask1.academicMastery;
-  }, [bundle.writingTask1, selectedTrack]);
+      ? activeWritingTask1Pack.gtMastery
+      : activeWritingTask1Pack.academicMastery;
+  }, [activeWritingTask1Pack, selectedTrack]);
 
   const speakingPromptSlots = useMemo<SimSpeakingPromptSlot[]>(() => {
-    const mastery = bundle.speakingSection?.mastery;
+    const mastery = activeSpeakingSectionPack?.mastery;
     if (!mastery) return [];
     const slots: SimSpeakingPromptSlot[] = [];
     (mastery.part1Questions ?? []).forEach((q, idx) => {
@@ -634,7 +657,7 @@ export function IeltsMockSimulatorClient({
       });
     });
     return slots;
-  }, [bundle.speakingSection]);
+  }, [activeSpeakingSectionPack]);
 
   // Counts for readiness badges
   const listeningTotals = useMemo(() => {
@@ -659,8 +682,8 @@ export function IeltsMockSimulatorClient({
   );
 
   const t2NetWordScan = useMemo(() => {
-    if (!bundle.writingTask2) return null;
-    const mastery = bundle.writingTask2.mastery;
+    if (!activeWritingTask2Pack) return null;
+    const mastery = activeWritingTask2Pack.mastery;
     return scanIeltsWritingDraft({
       kind: 'writing_task2',
       genre: mastery.genre,
@@ -670,7 +693,7 @@ export function IeltsMockSimulatorClient({
       copiedPromptPhrases: mastery.copiedPromptPhrasesToDiscount,
       mechanicalLinkerWatchlist: mastery.mechanicalLinkerWatchlist,
     });
-  }, [bundle.writingTask2, writingTask2Draft]);
+  }, [activeWritingTask2Pack, writingTask2Draft]);
 
   const speakingAnsweredCount = useMemo(
     () =>
@@ -1080,6 +1103,7 @@ export function IeltsMockSimulatorClient({
           | 'ielts-m8-s6'
           | 'ielts-m8-s7',
         track: selectedTrack,
+        examForm: activeForm,
         elapsedSec,
         listeningAnswers,
         readingAnswers,
@@ -1221,6 +1245,46 @@ export function IeltsMockSimulatorClient({
           </div>
 
           <div className="ielts-mock-header-controls">
+            {canSwitchForm && !result ? (
+              <div
+                className="segmented ielts-mock-form-switcher"
+                role="group"
+                aria-label="Select IELTS Mock Exam Form Bank"
+              >
+                <button
+                  type="button"
+                  className={`segmented-btn ${activeForm === 'form_a' ? 'active' : ''}`}
+                  aria-pressed={activeForm === 'form_a'}
+                  onClick={() => {
+                    if (activeForm === 'form_a') return;
+                    setActiveForm('form_a');
+                    setActiveListeningSectionIdx(0);
+                    setActiveReadingPassageIdx(0);
+                    showToast('Switched to Official Mock Form A Bank.', 'success');
+                  }}
+                >
+                  Form A
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${activeForm === 'form_b' ? 'active' : ''}`}
+                  aria-pressed={activeForm === 'form_b'}
+                  onClick={() => {
+                    if (activeForm === 'form_b') return;
+                    setActiveForm('form_b');
+                    setActiveListeningSectionIdx(0);
+                    setActiveReadingPassageIdx(0);
+                    showToast(
+                      'Switched to Zero-Overlap Form B Alternate Bank.',
+                      'success'
+                    );
+                  }}
+                >
+                  Form B
+                </button>
+              </div>
+            ) : null}
+
             {canSwitchTrack && !result ? (
               <div
                 className="segmented"
@@ -1942,7 +2006,7 @@ export function IeltsMockSimulatorClient({
         ) : null}
 
         {/* ======================== WRITING TASK 2 ======================== */}
-        {activeTab === 'writing_task2' && bundle.writingTask2 ? (
+        {activeTab === 'writing_task2' && activeWritingTask2Pack ? (
           <div className="ielts-mock-section-stack">
             <div className="ielts-mock-writing-head">
               <div>
@@ -1951,7 +2015,7 @@ export function IeltsMockSimulatorClient({
                   Net Words
                 </span>
                 <h2 className="ielts-stage-title">
-                  {bundle.writingTask2.mastery.prompt}
+                  {activeWritingTask2Pack.mastery.prompt}
                 </h2>
               </div>
               <span
@@ -1966,7 +2030,7 @@ export function IeltsMockSimulatorClient({
             </div>
 
             <div className="ielts-mock-hint-pills">
-              {bundle.writingTask2.mastery.ideaSupportHints.map((hint, idx) => (
+              {activeWritingTask2Pack.mastery.ideaSupportHints.map((hint, idx) => (
                 <span key={idx} className="ielts-criterion-chip">
                   Angle {idx + 1}: {hint}
                 </span>
@@ -2332,6 +2396,64 @@ export function IeltsMockSimulatorClient({
                 </div>
               ))}
             </div>
+
+            {result.fatigueTelemetry &&
+            result.fatigueTelemetry.totalItemsEvaluated >= 2 ? (
+              <div
+                className={`ielts-mock-fatigue-card ${
+                  result.fatigueTelemetry.cognitiveFatigueDetected
+                    ? 'is-fatigued'
+                    : 'is-steady'
+                }`}
+                role="status"
+              >
+                <div className="ielts-mock-fatigue-head">
+                  <div className="ielts-mock-fatigue-title-row">
+                    <strong>
+                      Endurance &amp; Cognitive Fatigue Telemetry (
+                      {result.fatigueTelemetry.formId === 'form_b'
+                        ? 'Form B'
+                        : 'Form A'}
+                      )
+                    </strong>
+                    <span
+                      className={`badge ${
+                        result.fatigueTelemetry.cognitiveFatigueDetected
+                          ? 'badge-amber'
+                          : 'badge-emerald'
+                      }`}
+                    >
+                      {result.fatigueTelemetry.cognitiveFatigueDetected
+                        ? `Late-Paper Drop: −${result.fatigueTelemetry.dropOffPctPoints} pts`
+                        : 'Steady Exam Stamina ✓'}
+                    </span>
+                  </div>
+                </div>
+                <div className="ielts-mock-fatigue-metrics mono">
+                  <span>
+                    Early Half (Q1–Q{result.fatigueTelemetry.earlyHalfCount}):{' '}
+                    <strong>{result.fatigueTelemetry.earlyAccuracyPct}%</strong>
+                  </span>
+                  <span>
+                    Late Half (Q{result.fatigueTelemetry.earlyHalfCount + 1}–Q
+                    {result.fatigueTelemetry.totalItemsEvaluated}):{' '}
+                    <strong>{result.fatigueTelemetry.lateAccuracyPct}%</strong>
+                  </span>
+                  <span>
+                    Drop-Off:{' '}
+                    <strong>
+                      {result.fatigueTelemetry.dropOffPctPoints >= 0
+                        ? `-${result.fatigueTelemetry.dropOffPctPoints}`
+                        : `+${Math.abs(result.fatigueTelemetry.dropOffPctPoints)}`}{' '}
+                      pts
+                    </strong>
+                  </span>
+                </div>
+                <p className="ielts-mock-fatigue-note">
+                  {result.fatigueTelemetry.pacingPrescription}
+                </p>
+              </div>
+            ) : null}
 
             {result.weakestPaperAdvice ? (
               <div className="ielts-mock-trf-advice">

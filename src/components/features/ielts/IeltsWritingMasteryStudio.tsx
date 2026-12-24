@@ -28,14 +28,22 @@ import { UrduGloss } from '@/components/ui/UrduGloss';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import { submitIeltsWritingMasteryAction } from '@/lib/ielts/actions';
 import {
+  evaluateIeltsBlindCalibration,
+  evaluateIeltsWritingRedlineSurgery,
+  IELTS_BLIND_EXAMINER_ANCHORS,
+  IELTS_WRITING_REDLINE_CHALLENGES,
+} from '@/lib/ielts/v2-rigor-engine';
+import {
   scanIeltsWritingDraft,
   type IeltsWritingEvaluationResult,
 } from '@/lib/ielts/writing-evaluator';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CoreSpiralBridgeTarget,
+  IeltsBlindCalibrationEvaluation,
   IeltsMasteryStage,
   IeltsSpiralBridgeRef,
+  IeltsWritingRedlineEvaluation,
 } from '@/types/ielts';
 
 type WritingMasteryPayload = Extract<
@@ -43,6 +51,11 @@ type WritingMasteryPayload = Extract<
   { kind: 'writing_task1' | 'writing_task2' }
 >;
 type WritingPaneLayout = 'split' | 'prompt' | 'editor';
+type WritingStudioMode = 'full_studio' | 'redline_surgery' | 'blind_calibration';
+
+const BLIND_CALIBRATION_BAND_OPTIONS: readonly number[] = [
+  4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0,
+];
 
 interface IeltsWritingMasteryStudioProps {
   lessonId: string;
@@ -114,6 +127,99 @@ export function IeltsWritingMasteryStudio({
   const [showUrduRubricTips, setShowUrduRubricTips] = useState<boolean>(false);
   const [showBand8Model, setShowBand8Model] = useState<boolean>(false);
 
+  // Wave DEPTH-5: 3-Mode Writing Mastery Lab (Full Studio + Redline Surgery + Blind Calibration)
+  const [studioMode, setStudioMode] = useState<WritingStudioMode>('full_studio');
+
+  const defaultRedlineChallenge = useMemo(() => {
+    if (mastery.kind === 'writing_task1') {
+      return mastery.track === 'general_training'
+        ? (IELTS_WRITING_REDLINE_CHALLENGES.find(
+            (c) => c.taskKind === 'gt_task1'
+          ) ?? IELTS_WRITING_REDLINE_CHALLENGES[0])
+        : (IELTS_WRITING_REDLINE_CHALLENGES.find(
+            (c) => c.taskKind === 'academic_task1'
+          ) ?? IELTS_WRITING_REDLINE_CHALLENGES[0]);
+    }
+    return (
+      IELTS_WRITING_REDLINE_CHALLENGES.find(
+        (c) => c.taskKind === 'task2_essay'
+      ) ?? IELTS_WRITING_REDLINE_CHALLENGES[0]
+    );
+  }, [mastery]);
+
+  const [activeRedlineId, setActiveRedlineId] = useState<string>(
+    defaultRedlineChallenge.id
+  );
+  const activeRedlineChallenge = useMemo(
+    () =>
+      IELTS_WRITING_REDLINE_CHALLENGES.find((c) => c.id === activeRedlineId) ??
+      IELTS_WRITING_REDLINE_CHALLENGES[0],
+    [activeRedlineId]
+  );
+  const [redlineDraft, setRedlineDraft] = useState<string>(
+    defaultRedlineChallenge.flawedBand6Text
+  );
+  const [redlineEvaluation, setRedlineEvaluation] =
+    useState<IeltsWritingRedlineEvaluation | null>(null);
+  const [showRedlineModel, setShowRedlineModel] = useState<boolean>(false);
+
+  const [activeAnchorId, setActiveAnchorId] = useState<string>(
+    IELTS_BLIND_EXAMINER_ANCHORS[0].id
+  );
+  const activeAnchor = useMemo(
+    () =>
+      IELTS_BLIND_EXAMINER_ANCHORS.find((a) => a.id === activeAnchorId) ??
+      IELTS_BLIND_EXAMINER_ANCHORS[0],
+    [activeAnchorId]
+  );
+  const [blindGuessBand, setBlindGuessBand] = useState<number>(6.5);
+  const [blindEvaluation, setBlindEvaluation] =
+    useState<IeltsBlindCalibrationEvaluation | null>(null);
+
+  const handleSelectRedlineChallenge = (challengeId: string) => {
+    const picked =
+      IELTS_WRITING_REDLINE_CHALLENGES.find((c) => c.id === challengeId) ??
+      IELTS_WRITING_REDLINE_CHALLENGES[0];
+    setActiveRedlineId(picked.id);
+    setRedlineDraft(picked.flawedBand6Text);
+    setRedlineEvaluation(null);
+    setShowRedlineModel(false);
+  };
+
+  const handleEvaluateRedlineSurgery = () => {
+    const res = evaluateIeltsWritingRedlineSurgery({
+      challengeId: activeRedlineChallenge.id,
+      editedText: redlineDraft,
+    });
+    setRedlineEvaluation(res);
+    showToast(
+      res.passed
+        ? `Redline Surgery Passed — Upgraded to Band ${res.estimatedBand.toFixed(1)}!`
+        : `Estimated Band ${res.estimatedBand.toFixed(1)} — Clear remaining Band 6.0 clichés and mechanical linkers to reach Band 7.5+.`,
+      res.passed ? 'success' : 'warn'
+    );
+  };
+
+  const handleSelectAnchor = (anchorId: string) => {
+    setActiveAnchorId(anchorId);
+    setBlindEvaluation(null);
+    setBlindGuessBand(6.5);
+  };
+
+  const handleRevealBlindCalibration = () => {
+    const res = evaluateIeltsBlindCalibration({
+      anchorId: activeAnchor.id,
+      studentEstimatedBand: blindGuessBand,
+    });
+    setBlindEvaluation(res);
+    showToast(
+      res.calibrated
+        ? `Calibrated! Official Band ${res.officialBand.toFixed(1)} (Your Estimate: ${res.studentEstimatedBand.toFixed(1)}).`
+        : `Official Band ${res.officialBand.toFixed(1)} vs. your ${res.studentEstimatedBand.toFixed(1)} — review the criterion breakdown below.`,
+      res.calibrated ? 'success' : 'warn'
+    );
+  };
+
   const [draftText, setDraftText] = useState<string>(() => {
     const savedServerDraft = initialPayload.draftText;
     return typeof savedServerDraft === 'string' ? savedServerDraft : '';
@@ -164,13 +270,18 @@ export function IeltsWritingMasteryStudio({
       setDraftText('');
       setEvaluation(null);
       setShowBand8Model(false);
+      setRedlineDraft(defaultRedlineChallenge.flawedBand6Text);
+      setRedlineEvaluation(null);
+      setShowRedlineModel(false);
+      setBlindEvaluation(null);
+      setStudioMode('full_studio');
       try {
         window.localStorage.removeItem(storageKey);
       } catch {
         // Ignore storage errors
       }
     });
-  }, [storageKey]);
+  }, [defaultRedlineChallenge.flawedBand6Text, storageKey]);
 
   // Exam countdown timer
   useEffect(() => {
@@ -309,7 +420,355 @@ export function IeltsWritingMasteryStudio({
 
   return (
     <div className="ielts-writing-studio">
-      {/* Top Exam HUD */}
+      {/* Wave DEPTH-5: 3-Tab Writing Lab Mode Switcher */}
+      <div
+        className="ielts-writing-v2-tabs"
+        role="tablist"
+        aria-label="IELTS Writing Lab Modes"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioMode === 'full_studio'}
+          className={`ielts-writing-v2-tab ${studioMode === 'full_studio' ? 'is-active' : ''}`}
+          onClick={() => setStudioMode('full_studio')}
+        >
+          <PenLine size={15} aria-hidden="true" />
+          <span>Full Timed Essay / Report Studio</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioMode === 'redline_surgery'}
+          className={`ielts-writing-v2-tab ${studioMode === 'redline_surgery' ? 'is-active' : ''}`}
+          onClick={() => setStudioMode('redline_surgery')}
+        >
+          <Sparkles size={15} aria-hidden="true" />
+          <span>Band 6.0 → 8.0 Redline Surgery</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioMode === 'blind_calibration'}
+          className={`ielts-writing-v2-tab ${studioMode === 'blind_calibration' ? 'is-active' : ''}`}
+          onClick={() => setStudioMode('blind_calibration')}
+        >
+          <Award size={15} aria-hidden="true" />
+          <span>Blind Examiner Calibration Lab</span>
+        </button>
+      </div>
+
+      {studioMode === 'redline_surgery' ? (
+        <section
+          className="ielts-v2-lab-panel"
+          aria-label="IELTS Writing Band 6.0 to 8.0 Redline Surgery"
+        >
+          <div className="ielts-v2-lab-head">
+            <div>
+              <span className="badge badge-gold">
+                Active Defect Excision · 6 Authentic Drills
+              </span>
+              <h2 className="ielts-v2-lab-title">
+                Band 6.0 → 8.0 Redline Surgery
+              </h2>
+              <p className="ielts-v2-lab-subtitle">
+                Strip out memorized coaching clichés, sentence-initial
+                mechanical linkers, and unhedged absolutes while preserving the
+                core task argument.
+              </p>
+            </div>
+          </div>
+
+          <div
+            className="ielts-v2-challenge-pills"
+            role="group"
+            aria-label="Select Writing Redline Surgery Challenge"
+          >
+            {IELTS_WRITING_REDLINE_CHALLENGES.map((challenge) => (
+              <button
+                key={challenge.id}
+                type="button"
+                aria-pressed={challenge.id === activeRedlineChallenge.id}
+                className={`ielts-v2-pill-btn ${challenge.id === activeRedlineChallenge.id ? 'is-active' : ''}`}
+                onClick={() => handleSelectRedlineChallenge(challenge.id)}
+              >
+                <span className="mono">{challenge.badgeLabel}</span>
+                <span>{challenge.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="ielts-v2-task-box">
+            <span className="badge badge-teal">
+              {activeRedlineChallenge.badgeLabel}
+            </span>
+            <p className="ielts-v2-task-text">
+              {activeRedlineChallenge.taskQuestion}
+            </p>
+          </div>
+
+          <div className="ielts-v2-defects-strip">
+            <span className="ielts-kpi-label">
+              Embedded Band 6.0 Defects To Excise:
+            </span>
+            <div className="ielts-criteria-row">
+              {activeRedlineChallenge.embeddedDefectPatterns.map((d) => {
+                const stillPresent =
+                  redlineEvaluation?.remainingFatalDefects.includes(d.label) ??
+                  false;
+                const cleared = redlineEvaluation !== null && !stillPresent;
+                return (
+                  <span
+                    key={d.id}
+                    className={`badge ${cleared ? 'badge-emerald' : stillPresent ? 'badge-crimson' : 'badge-amber'}`}
+                  >
+                    {cleared ? '✓ Cleared: ' : ''}
+                    {d.label} (&ldquo;{d.snippet}&rdquo;)
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="ielts-v2-editor-block">
+            <div className="ielts-v2-editor-top">
+              <label
+                htmlFor="ielts-redline-editor"
+                className="ielts-kpi-label"
+              >
+                Edit The Flawed Band 6.0 Draft Into Band 8.0 Academic Prose
+              </label>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setRedlineDraft(activeRedlineChallenge.flawedBand6Text);
+                  setRedlineEvaluation(null);
+                }}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Reload Flawed Band 6.0 Draft</span>
+              </button>
+            </div>
+            <textarea
+              id="ielts-redline-editor"
+              className="ielts-writing-textarea"
+              rows={9}
+              value={redlineDraft}
+              onChange={(e) => setRedlineDraft(e.target.value)}
+            />
+            <div className="ielts-v2-action-row">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleEvaluateRedlineSurgery}
+              >
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>Score Band 8.0 Redline Surgery</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setShowRedlineModel((prev) => !prev)}
+              >
+                {showRedlineModel ? (
+                  <EyeOff size={14} aria-hidden="true" />
+                ) : (
+                  <Eye size={14} aria-hidden="true" />
+                )}
+                <span>
+                  {showRedlineModel
+                    ? 'Hide Band 8.0 Benchmark Rewrite'
+                    : 'Compare Band 8.0 Benchmark Rewrite'}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {redlineEvaluation ? (
+            <div
+              className={`ielts-v2-eval-card ${redlineEvaluation.passed ? 'is-pass' : 'is-warn'}`}
+              role="status"
+            >
+              <div className="ielts-v2-eval-head">
+                <strong>
+                  Upgraded Band Estimate: Band{' '}
+                  {redlineEvaluation.estimatedBand.toFixed(1)} ·{' '}
+                  {redlineEvaluation.passed
+                    ? 'Band 7.5+ Surgery Passed'
+                    : 'Needs Further Excision'}
+                </strong>
+                <span className="badge badge-teal mono">
+                  Defects Cleared: {redlineEvaluation.excisedDefectCount}/
+                  {redlineEvaluation.totalDefectCount} ·{' '}
+                  {redlineEvaluation.wordCount} words
+                </span>
+              </div>
+              <div className="ielts-criteria-row">
+                <span
+                  className={`badge ${redlineEvaluation.hedgingDetected ? 'badge-emerald' : 'badge-amber'}`}
+                >
+                  Academic Hedging:{' '}
+                  {redlineEvaluation.hedgingDetected ? 'Verified ✓' : 'Missing'}
+                </span>
+                <span
+                  className={`badge ${redlineEvaluation.overviewOrPositionDetected ? 'badge-emerald' : 'badge-amber'}`}
+                >
+                  Overview / Position:{' '}
+                  {redlineEvaluation.overviewOrPositionDetected
+                    ? 'Verified ✓'
+                    : 'Unclear'}
+                </span>
+                <span className="badge badge-neutral mono">
+                  Core Concept Fidelity:{' '}
+                  {Math.round(redlineEvaluation.preservedCoreConceptRatio * 100)}
+                  %
+                </span>
+              </div>
+              <ul className="ielts-writing-feedback-list">
+                {redlineEvaluation.upgradeTips.map((tip, idx) => (
+                  <li key={idx}>{tip}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {showRedlineModel ? (
+            <div className="ielts-writing-model-content">
+              <div className="ielts-contrast-head">
+                <Sparkles size={16} aria-hidden="true" />
+                <strong>Band 8.0 Examiner Benchmark Rewrite</strong>
+              </div>
+              <p>{activeRedlineChallenge.modelBand8Text}</p>
+            </div>
+          ) : null}
+        </section>
+      ) : studioMode === 'blind_calibration' ? (
+        <section
+          className="ielts-v2-lab-panel"
+          aria-label="Blind IELTS Examiner Calibration Lab"
+        >
+          <div className="ielts-v2-lab-head">
+            <div>
+              <span className="badge badge-gold">
+                Examiner Eye Training · 4 Calibrated Specimens
+              </span>
+              <h2 className="ielts-v2-lab-title">
+                Blind IELTS Examiner Calibration Lab
+              </h2>
+              <p className="ielts-v2-lab-subtitle">
+                Grade an authentic specimen response blind before revealing the
+                official Band score and 4-criterion breakdown. Calibrating your
+                eye within ±0.5 bands eliminates blind self-grading.
+              </p>
+            </div>
+          </div>
+
+          <div
+            className="ielts-v2-challenge-pills"
+            role="group"
+            aria-label="Select Examiner Calibration Specimen"
+          >
+            {IELTS_BLIND_EXAMINER_ANCHORS.map((anchor, idx) => (
+              <button
+                key={anchor.id}
+                type="button"
+                aria-pressed={anchor.id === activeAnchor.id}
+                className={`ielts-v2-pill-btn ${anchor.id === activeAnchor.id ? 'is-active' : ''}`}
+                onClick={() => handleSelectAnchor(anchor.id)}
+              >
+                <span className="mono">Specimen #{idx + 1}</span>
+                <span>{anchor.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="ielts-v2-task-box">
+            <span className="badge badge-teal">
+              {activeAnchor.paperKind === 'writing_task2'
+                ? 'Writing Task 2 Specimen'
+                : 'Speaking Part 3 Specimen'}
+            </span>
+            <p className="ielts-v2-task-text">{activeAnchor.taskQuestion}</p>
+            <div className="ielts-v2-specimen-quote">
+              {activeAnchor.specimenText}
+            </div>
+          </div>
+
+          <div className="ielts-v2-calibration-picker">
+            <span className="ielts-kpi-label">
+              Your Blind Band Estimate (Select 4.5–9.0):
+            </span>
+            <div
+              className="ielts-v2-band-scale"
+              role="group"
+              aria-label="Choose your blind IELTS band estimate"
+            >
+              {BLIND_CALIBRATION_BAND_OPTIONS.map((band) => (
+                <button
+                  key={band}
+                  type="button"
+                  aria-pressed={blindGuessBand === band}
+                  className={`ielts-v2-band-btn mono ${blindGuessBand === band ? 'is-selected' : ''}`}
+                  onClick={() => setBlindGuessBand(band)}
+                >
+                  {band.toFixed(1)}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleRevealBlindCalibration}
+            >
+              <Award size={16} aria-hidden="true" />
+              <span>
+                Reveal Official Examiner Band (My Estimate:{' '}
+                {blindGuessBand.toFixed(1)})
+              </span>
+            </button>
+          </div>
+
+          {blindEvaluation ? (
+            <div
+              className={`ielts-v2-eval-card ${blindEvaluation.calibrated ? 'is-pass' : 'is-warn'}`}
+              role="status"
+            >
+              <div className="ielts-v2-eval-head">
+                <strong>
+                  Official Band {blindEvaluation.officialBand.toFixed(1)} · Your
+                  Estimate: {blindEvaluation.studentEstimatedBand.toFixed(1)} (
+                  {blindEvaluation.verdict.replace(/_/g, ' ')})
+                </strong>
+                <span
+                  className={`badge mono ${blindEvaluation.calibrated ? 'badge-emerald' : 'badge-amber'}`}
+                >
+                  Delta:{' '}
+                  {blindEvaluation.bandDelta > 0
+                    ? `+${blindEvaluation.bandDelta.toFixed(1)}`
+                    : blindEvaluation.bandDelta.toFixed(1)}
+                </span>
+              </div>
+              <div className="ielts-criteria-row">
+                {Object.entries(blindEvaluation.criterionBands).map(
+                  ([code, band]) => (
+                    <span key={code} className="badge badge-teal mono">
+                      {code}: {band.toFixed(1)}
+                    </span>
+                  )
+                )}
+              </div>
+              <p className="ielts-v2-rationale">
+                <strong>Examiner Rationale:</strong>{' '}
+                {blindEvaluation.examinerRationale}
+              </p>
+              <p className="ielts-v2-coaching">{blindEvaluation.coachingNote}</p>
+            </div>
+          ) : null}
+        </section>
+      ) : (
+        <>
+          {/* Top Exam HUD */}
       <div className="ielts-writing-hud">
         <div className="ielts-reading-hud-row">
           <div className="ielts-reading-clock-group">
@@ -798,6 +1257,8 @@ export function IeltsWritingMasteryStudio({
           ) : null}
         </section>
       </div>
+        </>
+      )}
 
       {/* Footer Actions */}
       <div className="ielts-stage-footer">

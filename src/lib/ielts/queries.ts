@@ -14,6 +14,7 @@ import {
   partitionIeltsRecallQueue,
   SPACED_RECALL_INTERVALS_DAYS,
 } from './recall-scheduler.ts';
+import { IELTS_MOCK_FORM_B_OVERRIDES } from './v2-rigor-engine.ts';
 import type {
   CoreSpiralBridgeTarget,
   IeltsActiveTrack,
@@ -31,6 +32,8 @@ import type {
   IeltsLessonProgressRecord,
   IeltsM8HubSummary,
   IeltsMockAttemptSummary,
+  IeltsMockFormId,
+  IeltsMockFormVariantPack,
   IeltsMockPaperBandKey,
   IeltsRecallMockMode,
   IeltsRecallVaultCardItem,
@@ -735,6 +738,150 @@ function assembleSpeakingSection(
   };
 }
 
+function buildFormBListeningSections(
+  lessonIds: readonly string[]
+): IeltsAssembledListeningSection[] {
+  return assembleListeningSections(lessonIds).map((sec, idx) => ({
+    ...sec,
+    lessonId: `formb-${sec.lessonId}`,
+    title: `Form B · Section ${idx + 1}: ${sec.title}`,
+    mastery: {
+      ...sec.mastery,
+      questions: sec.mastery.questions.map((q) => ({
+        ...q,
+        id: `formb-${q.id}`,
+      })),
+    },
+  }));
+}
+
+function buildFormBReadingPassages(
+  lessonIds: readonly string[]
+): IeltsAssembledReadingPassage[] {
+  return assembleReadingPassages(lessonIds).map((passage, idx) => ({
+    ...passage,
+    lessonId: `formb-${passage.lessonId}`,
+    title: `Form B · Passage ${idx + 1}: ${passage.title}`,
+    mastery: {
+      ...passage.mastery,
+      passageTitle: `Form B · ${passage.mastery.passageTitle}`,
+      questions: passage.mastery.questions.map((q) => ({
+        ...q,
+        id: `formb-${q.id}`,
+      })),
+    },
+  }));
+}
+
+function buildFormBMockVariant(params: {
+  slotId: string;
+  writingTask1?: IeltsAssembledWritingTask1;
+  writingTask2?: IeltsAssembledWritingTask2;
+  speakingSection?: IeltsAssembledSpeakingSection;
+}): IeltsMockFormVariantPack {
+  const { slotId, writingTask1, writingTask2, speakingSection } = params;
+  const ov = IELTS_MOCK_FORM_B_OVERRIDES;
+
+  const formB: IeltsMockFormVariantPack = {};
+
+  if (
+    slotId === 'ielts-m8-s2' ||
+    slotId === 'ielts-m8-s3' ||
+    slotId === 'ielts-m8-s4'
+  ) {
+    formB.listeningSections = buildFormBListeningSections([
+      'ielts-m5-l6',
+      'ielts-m5-l4',
+      'ielts-m5-l2',
+      'ielts-m5-l3',
+    ]);
+  }
+
+  if (slotId === 'ielts-m8-s2' || slotId === 'ielts-m8-s5') {
+    formB.readingPassages = buildFormBReadingPassages([
+      'ielts-m2-l2',
+      'ielts-m2-l4',
+      'ielts-m2-l6',
+    ]);
+  }
+
+  if (slotId === 'ielts-m8-s3') {
+    formB.readingPassages = buildFormBReadingPassages([
+      'ielts-m2-l9',
+      'ielts-m2-l8',
+      'ielts-m2-l7',
+    ]);
+  }
+
+  if (slotId === 'ielts-m8-s5') {
+    formB.gtReadingPassages = buildFormBReadingPassages([
+      'ielts-m2-l9',
+      'ielts-m2-l8',
+      'ielts-m2-l7',
+    ]);
+  }
+
+  if (writingTask1) {
+    formB.writingTask1 = {
+      ...writingTask1,
+      academicMastery: {
+        ...writingTask1.academicMastery,
+        prompt: ov.academicTask1Prompt,
+        requiredOverviewTrends: ov.academicTask1RequiredOverviewTrends,
+        band8ModelResponse: ov.academicTask1ModelResponse,
+      },
+      gtMastery: {
+        ...writingTask1.gtMastery,
+        prompt: ov.gtTask1Prompt,
+        letterBullets: ov.gtTask1Bullets,
+        band8ModelResponse: ov.gtTask1ModelResponse,
+      },
+    };
+  }
+
+  if (writingTask2) {
+    formB.writingTask2 = {
+      ...writingTask2,
+      mastery: {
+        ...writingTask2.mastery,
+        prompt: ov.task2Prompt,
+        copiedPromptPhrasesToDiscount: ov.task2CopiedPhrases,
+        band8ModelEssay: ov.task2ModelEssay,
+      },
+    };
+  }
+
+  if (speakingSection) {
+    formB.speakingSection = {
+      ...speakingSection,
+      mastery: {
+        ...speakingSection.mastery,
+        part1Questions: ov.speakingPart1Questions,
+        cueCard: speakingSection.mastery.cueCard
+          ? {
+              ...speakingSection.mastery.cueCard,
+              topicPrompt: ov.speakingPart2Topic,
+              bulletPrompts: ov.speakingPart2Bullets,
+            }
+          : {
+              topicPrompt: ov.speakingPart2Topic,
+              bulletPrompts: ov.speakingPart2Bullets,
+              prepSeconds: 60,
+              speakSeconds: 120,
+              modelTemporalSpineNotes: [
+                'Setting: Introduce the mentor and why the skill became essential.',
+                'Practice: Explain the initial mistake and deliberate routine.',
+                'Application: Show how that skill creates measurable results today.',
+              ],
+            },
+        part3FollowUps: ov.speakingPart3Questions,
+      },
+    };
+  }
+
+  return formB;
+}
+
 function collectSpiralBridgesForBundle(
   bundleParts: {
     queuedVaultItems?: IeltsRecallVaultCardItem[];
@@ -943,6 +1090,15 @@ export async function getIeltsSimulationBundleBySlotId(
       return null;
   }
 
+  const formB = buildFormBMockVariant({
+    slotId,
+    writingTask1,
+    writingTask2,
+    speakingSection,
+  });
+
+  const defaultFormId: IeltsMockFormId = 'form_a';
+
   const spiralBridgeLookup = collectSpiralBridgesForBundle({
     listeningSections,
     readingPassages,
@@ -957,11 +1113,13 @@ export async function getIeltsSimulationBundleBySlotId(
     effectiveTrack,
     spiralBridgeLookup,
     latestAttempt,
+    defaultFormId,
     listeningSections,
     readingPassages,
     gtReadingPassages,
     writingTask1,
     writingTask2,
     speakingSection,
+    formB,
   };
 }
