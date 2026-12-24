@@ -971,7 +971,7 @@ export function CareerBehavioralRedlineStudio({
               </div>
             </div>
 
-            <div className="career-field-stack">
+            <div className="career-field-stack career-redline-editor-card">
               <div className="career-pills-row">
                 <label htmlFor="career-redline-editor">
                   Surgical Editor ({redlineWordCount} words · Target{' '}
@@ -1003,8 +1003,7 @@ export function CareerBehavioralRedlineStudio({
               </div>
               <textarea
                 id="career-redline-editor"
-                className="career-textarea"
-                style={{ minHeight: '220px' }}
+                className="career-textarea career-redline-textarea"
                 value={redlineDraft}
                 onChange={(event) => {
                   setRedlineDraft(event.target.value);

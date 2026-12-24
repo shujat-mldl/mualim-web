@@ -1543,8 +1543,10 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-height: 74vh;
+  max-height: clamp(380px, calc(100vh - 190px), 760px);
+  max-height: clamp(380px, calc(100dvh - 190px), 760px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .ielts-reading-split.layout-passage .ielts-reading-passage-pane,
@@ -3414,7 +3416,7 @@
 
 .ielts-dossier-modal-header {
   flex-shrink: 0;
-  max-height: 38vh;
+  max-height: min(32dvh, 250px);
   overflow-y: auto;
   background: linear-gradient(180deg, #F2FAF5 0%, #FBFDFC 100%);
   border-bottom: 1.5px solid rgba(15, 41, 30, 0.1);
@@ -3422,6 +3424,14 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+@media screen and (max-height: 760px) {
+  .ielts-dossier-modal-header {
+    max-height: min(26dvh, 190px);
+    padding: 12px 18px 10px;
+    gap: 6px;
+  }
 }
 
 .ielts-dossier-modal-topbar {
@@ -4248,8 +4258,10 @@
   border: 1.5px solid rgba(15, 41, 30, 0.12);
   border-radius: 14px;
   padding: 16px 18px;
-  max-height: 620px;
+  max-height: clamp(380px, calc(100vh - 210px), 680px);
+  max-height: clamp(380px, calc(100dvh - 210px), 680px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -4259,8 +4271,10 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: 620px;
+  max-height: clamp(380px, calc(100vh - 210px), 680px);
+  max-height: clamp(380px, calc(100dvh - 210px), 680px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .ielts-mock-textarea {

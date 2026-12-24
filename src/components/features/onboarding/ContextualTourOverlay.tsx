@@ -252,6 +252,10 @@ function pickUppermostVisibleTourStepIndex(
   return bestIndex >= 0 ? bestIndex : 0;
 }
 
+export function resolveDefaultDockWidth(vw: number, vh: number): number {
+  return vw <= 1360 || vh <= 760 ? 392 : 464;
+}
+
 function clampDockPosition(
   left: number,
   top: number,
@@ -262,7 +266,7 @@ function clampDockPosition(
   const w =
     dockEl && dockEl.offsetWidth > 0
       ? dockEl.offsetWidth
-      : Math.min(464, Math.max(260, vw - 24));
+      : Math.min(resolveDefaultDockWidth(vw, vh), Math.max(260, vw - 24));
   const h =
     dockEl && dockEl.offsetHeight > 0
       ? dockEl.offsetHeight
@@ -282,7 +286,7 @@ function buildCandidateDockBoxes(
   const width =
     dockEl && dockEl.offsetWidth > 0
       ? dockEl.offsetWidth
-      : Math.min(464, Math.max(260, vw - 24));
+      : Math.min(resolveDefaultDockWidth(vw, vh), Math.max(260, vw - 24));
   const height =
     dockEl && dockEl.offsetHeight > 0
       ? dockEl.offsetHeight
@@ -644,7 +648,7 @@ export function ContextualTourOverlay({
                 width:
                   currentDockEl && currentDockEl.offsetWidth > 0
                     ? currentDockEl.offsetWidth
-                    : prev.dockRect?.width ?? 464,
+                    : prev.dockRect?.width ?? resolveDefaultDockWidth(vw, vh),
                 height:
                   currentDockEl && currentDockEl.offsetHeight > 0
                     ? currentDockEl.offsetHeight
@@ -827,7 +831,10 @@ export function ContextualTourOverlay({
             width:
               dockEl && dockEl.offsetWidth > 0
                 ? dockEl.offsetWidth
-                : Math.min(464, Math.max(260, vw - 24)),
+                : Math.min(
+                    resolveDefaultDockWidth(vw, vh),
+                    Math.max(260, vw - 24)
+                  ),
             height:
               dockEl && dockEl.offsetHeight > 0
                 ? dockEl.offsetHeight

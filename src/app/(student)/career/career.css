@@ -1100,6 +1100,19 @@
   align-items: start;
 }
 
+.career-redline-editor-card {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.career-redline-textarea {
+  min-height: clamp(180px, 32dvh, 260px);
+}
+
 .career-cold-camera-card {
   padding: 18px 20px;
   border-radius: 16px;
@@ -1869,6 +1882,12 @@
 }
 
 /* ── Responsive Breakpoints (1024px–1440px, 640px–1023px, 360px–639px) ── */
+@media (min-width: 1080px) and (max-width: 1320px) {
+  .career-sliders-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1079px) {
   .career-controls-grid,
   .career-contrast-grid,
@@ -1878,6 +1897,12 @@
   .career-constraint-reveals,
   .career-rounds-summary-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-redline-editor-card {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .career-sliders-grid,
@@ -1930,6 +1955,12 @@
   .career-hero-kpi-sub,
   .career-hero-kpi-label {
     color: #0F172A !important;
+  }
+
+  .career-redline-editor-card {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
   }
 
   .career-no-print {

@@ -1045,7 +1045,7 @@
   flex-direction: column;
   gap: 12px;
   position: sticky;
-  top: 84px;
+  top: 76px;
   min-width: 0;
 }
 
@@ -1100,8 +1100,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: 68vh;
+  max-height: calc(100vh - 204px);
+  max-height: calc(100dvh - 204px);
+  min-height: 300px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .oet-doc-title {
@@ -1411,7 +1414,12 @@
 
 .oet-writing-editor-pane {
   position: sticky;
-  top: 84px;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
 }
 
 .oet-writing-task-box {
@@ -1620,7 +1628,7 @@
 
 .oet-letter-textarea {
   width: 100%;
-  min-height: 360px;
+  min-height: clamp(220px, 36dvh, 360px);
   padding: 14px 16px;
   border-radius: 12px;
   border: 1.5px solid #0F766E;
@@ -1799,6 +1807,9 @@
   }
   .oet-writing-editor-pane {
     position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
   }
   .oet-writing-notes-pane.is-mobile-hidden,
   .oet-writing-editor-pane.is-mobile-hidden {
@@ -1821,6 +1832,12 @@
   .oet-writing-split,
   .oet-model-compare-grid {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .oet-writing-editor-pane {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-right: 0 !important;
   }
   .oet-writing-notes-pane.is-mobile-hidden,
   .oet-writing-editor-pane.is-mobile-hidden {
