@@ -7093,3 +7093,87 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================================
+ * Wave UI-UNITS-A — "All Units" Hub Unification Polish (/ielts)
+ * Compact 2-Col Command Hero, 52x52 Stage Rings, 2-Col Tactile Quest Cards
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.ielts-hero {
+  padding: 14px 18px;
+  gap: 10px;
+}
+
+.ielts-hero-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ielts-hero-overall-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ielts-triage-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ielts-triage-drawer {
+  padding-top: 10px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.ielts-module-card.mualim-card {
+  border-radius: 20px;
+  border-top: 5px solid var(--ielts-stage-accent, #0F766E);
+  background: linear-gradient(
+    180deg,
+    var(--ielts-stage-tint, #F0FDF9) 0%,
+    #FFFFFF 120px
+  );
+}
+
+.ielts-module-card.ielts-module-theme-m8-capstone.mualim-card {
+  border-top: 5px solid #F5C469;
+  background: #FFFFFF;
+}
+
+.ielts-quest-card.ielts-lesson-card,
+.ielts-quest-card.ielts-dossier-card {
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.ielts-quest-card.ielts-lesson-card:hover,
+.ielts-quest-card.ielts-dossier-card:hover {
+  transform: translateY(-2px);
+  border-color: #0F766E;
+  box-shadow: 0 6px 0 rgba(15, 118, 110, 0.16);
+}
+
+.ielts-quest-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ielts-stage-collapsed-extra {
+  display: none !important;
+}
+
+@media print {
+  .ielts-stage-collapsed-extra {
+    display: flex !important;
+  }
+}

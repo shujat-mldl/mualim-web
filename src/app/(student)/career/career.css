@@ -1936,3 +1936,228 @@
     display: none !important;
   }
 }
+
+/* ============================================================================
+ * Wave UI-UNITS-A — "All Units" Hub Unification Polish (/career)
+ * Compact 2-Col Command Hero, 5px Top-Border Stage Accordions, Dual Map/Syllabus
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.career-hero-banner {
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-hero-command-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.career-hero-banner .career-hero-title {
+  margin: 6px 0 4px;
+  font-size: clamp(20px, 2vw, 24px);
+}
+
+.career-controls-card.is-compact {
+  padding: 12px 16px;
+  gap: 10px;
+}
+
+.career-compact-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.career-track-btn.is-compact {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.career-compact-bar-select {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.career-select.is-compact {
+  min-height: 38px;
+  padding: 6px 36px 6px 12px;
+  font-size: 13.5px;
+}
+
+.career-compact-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.career-compact-tool-toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.career-inline-drawer-panel {
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Signature 5px Top-Border Stage Command Accordions (C1–C8) */
+.career-module-card {
+  border-radius: 20px;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid var(--career-stage-accent, #065F46);
+  background: linear-gradient(
+    180deg,
+    var(--career-stage-tint, #F0FDF9) 0%,
+    #FFFFFF 120px
+  );
+}
+
+.career-theme-c1 { --career-stage-accent: #065F46; --career-stage-tint: #ECFDF5; --career-stage-ink: #065F46; }
+.career-theme-c2 { --career-stage-accent: #0F766E; --career-stage-tint: #F0FDFA; --career-stage-ink: #0F766E; }
+.career-theme-c3 { --career-stage-accent: #9A3412; --career-stage-tint: #FFF7ED; --career-stage-ink: #9A3412; }
+.career-theme-c4 { --career-stage-accent: #115E59; --career-stage-tint: #F0FDFA; --career-stage-ink: #115E59; }
+.career-theme-c5 { --career-stage-accent: #881337; --career-stage-tint: #FFF1F2; --career-stage-ink: #881337; }
+.career-theme-c6 { --career-stage-accent: #92400E; --career-stage-tint: #FFFBEB; --career-stage-ink: #92400E; }
+.career-theme-c7 { --career-stage-accent: #78350F; --career-stage-tint: #FFFBEB; --career-stage-ink: #78350F; }
+.career-theme-c8 {
+  --career-stage-accent: #F5C469;
+  --career-stage-ink: #FFFFFF;
+  border-top: 5px solid #F5C469;
+  background: linear-gradient(135deg, #082922 0%, #0C3B31 55%, #0F4F41 100%);
+}
+
+.career-stage-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.career-module-header-left-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.career-module-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.career-chevron-medallion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--career-stage-ink, #065F46);
+  font-size: 13px;
+  font-weight: 800;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.career-module-header-btn:hover .career-chevron-medallion {
+  background: var(--career-stage-ink, #065F46);
+  border-color: var(--career-stage-ink, #065F46);
+  color: #FFFFFF;
+}
+
+.career-chevron-medallion.is-capstone {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(245, 196, 105, 0.55);
+  color: #FDE68A;
+}
+
+.career-module-header-btn:hover .career-chevron-medallion.is-capstone {
+  background: #F5C469;
+  border-color: #F5C469;
+  color: #082922;
+}
+
+/* Tactile 2-Column Quest Cards + 5-Segment Bar */
+.career-quest-card.career-lesson-card {
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.career-quest-card.career-lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: #0F766E;
+  box-shadow: 0 6px 0 rgba(15, 118, 110, 0.16);
+}
+
+.career-quest-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.career-stage-segments-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.career-stage-segments-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.career-stage-segments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.career-stage-segment {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+}
+
+.career-stage-segment.is-done {
+  background: #0F766E;
+}
+
+.career-theme-c8 .structured-lesson-row {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0F172A;
+}
+
+@media (max-width: 640px) {
+  .career-stage-banner-row,
+  .career-module-header-right {
+    flex-wrap: wrap;
+  }
+}

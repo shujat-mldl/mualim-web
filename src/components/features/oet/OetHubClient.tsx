@@ -7,12 +7,14 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   ClipboardCheck,
   Clock,
   Headphones,
+  ListTree,
   Loader2,
   RotateCcw,
   Search,
@@ -23,7 +25,9 @@ import {
   Volume2,
 } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import {
   submitOetDiagnosticTriageAction,
   updateOetPreferencesAction,
@@ -69,6 +73,44 @@ interface OetHubClientProps {
   initialPreferences: OetStudentPreferences;
   progressByLessonId: Record<string, OetLessonProgressRecord>;
 }
+
+type OetHubViewMode = 'roadmap' | 'structured';
+type OetStageGroupFilter = 'all' | 'receptive' | 'productive' | 'capstone';
+
+const OET_STAGE_GROUP_FILTERS: ReadonlyArray<{
+  id: OetStageGroupFilter;
+  label: string;
+  moduleIds: readonly OetModuleId[];
+}> = [
+  {
+    id: 'all',
+    label: 'All Stages (O1–O8)',
+    moduleIds: ['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8'],
+  },
+  {
+    id: 'receptive',
+    label: 'Orientation & Reading (O1–O3)',
+    moduleIds: ['o1', 'o2', 'o3'],
+  },
+  {
+    id: 'productive',
+    label: 'Listening, Writing & OSCE (O4–O6)',
+    moduleIds: ['o4', 'o5', 'o6'],
+  },
+  {
+    id: 'capstone',
+    label: 'Lay Dossiers & Arena (O7–O8)',
+    moduleIds: ['o7', 'o8'],
+  },
+];
+
+const OET_FIVE_STAGE_LABELS = [
+  'Ward Briefing',
+  'Pragmatic Shift',
+  'Triage Sprint',
+  'Clinical Studio',
+  'Genome Recall',
+] as const;
 
 const MODULE_THEME_CLASS: Record<OetModuleId, string> = {
   o1: 'oet-module-theme-o1',
@@ -157,7 +199,28 @@ export function OetHubClient({
     OET_DIAGNOSTIC_TRIAGE_TIME_LIMIT_SEC
   );
   const [triageTimerRunning, setTriageTimerRunning] = useState(false);
+  const [triageDrawerOpen, setTriageDrawerOpen] = useState(false);
   const [isSubmittingTriage, startTriageTransition] = useTransition();
+
+  // Wave UI-UNITS-A: Dual Map | Syllabus view & stage-group filters
+  const [viewMode, setViewMode] = useState<OetHubViewMode>('roadmap');
+  const [stageGroupFilter, setStageGroupFilter] =
+    useState<OetStageGroupFilter>('all');
+
+  useEffect(() => {
+    const syncView = () => {
+      const params = new URLSearchParams(window.location.search);
+      setViewMode(
+        params.get('view') === 'structured' ? 'structured' : 'roadmap'
+      );
+    };
+    const rafId = window.requestAnimationFrame(syncView);
+    window.addEventListener('popstate', syncView);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('popstate', syncView);
+    };
+  }, []);
 
   useEffect(() => {
     if (
@@ -242,6 +305,7 @@ export function OetHubClient({
       setLiveTriageEval(res.evaluation);
       setTriageCompletedAt(res.triageCompletedAt);
       setSavedWeakestCriteria(res.evaluation.weakestCriteria);
+      setTriageDrawerOpen(true);
       showToast(
         `Diagnostic Triage saved (${res.evaluation.correctCount}/${res.evaluation.totalCount}) — Personalized O1–O8 Study Plan ready!`,
         'success'
@@ -249,17 +313,30 @@ export function OetHubClient({
     });
   }
 
-  // Module accordion state: O1 open by default, others collapsed for focused scanning
-  const [openModules, setOpenModules] = useState<Record<OetModuleId, boolean>>({
-    o1: true,
-    o2: false,
-    o3: false,
-    o4: false,
-    o5: false,
-    o6: false,
-    o7: false,
-    o8: false,
-  });
+  // Smart single-stage default expansion matching All Units: expand first incomplete O1–O6 module
+  const firstIncompleteOetModuleId = useMemo<OetModuleId>(() => {
+    for (const mod of catalog.modules) {
+      if (!mod.lessons || mod.lessons.length === 0) continue;
+      const hasIncomplete = mod.lessons.some(
+        (l) => (progressByLessonId[l.id]?.completedStages.length ?? 0) < 5
+      );
+      if (hasIncomplete) return mod.id;
+    }
+    return 'o1';
+  }, [catalog.modules, progressByLessonId]);
+
+  const [openModules, setOpenModules] = useState<Record<OetModuleId, boolean>>(
+    () => ({
+      o1: firstIncompleteOetModuleId === 'o1',
+      o2: firstIncompleteOetModuleId === 'o2',
+      o3: firstIncompleteOetModuleId === 'o3',
+      o4: firstIncompleteOetModuleId === 'o4',
+      o5: firstIncompleteOetModuleId === 'o5',
+      o6: firstIncompleteOetModuleId === 'o6',
+      o7: false,
+      o8: false,
+    })
+  );
 
   // Wave-8-style focused 2-item stage preview toggle per module
   const [expandedAllItems, setExpandedAllItems] = useState<
@@ -459,14 +536,46 @@ export function OetHubClient({
     ).length;
   }, [progressByLessonId]);
 
+  const overallOetPct = useMemo(() => {
+    const allSkillLessons = catalog.modules.flatMap((m) => m.lessons ?? []);
+    if (allSkillLessons.length === 0) return 0;
+    const totalStages = allSkillLessons.length * 5;
+    const doneStages = allSkillLessons.reduce(
+      (sum, l) => sum + (progressByLessonId[l.id]?.completedStages.length ?? 0),
+      0
+    );
+    return Math.round((doneStages / totalStages) * 100);
+  }, [catalog.modules, progressByLessonId]);
+
+  const nextOetLesson = useMemo(() => {
+    const allSkillLessons = catalog.modules.flatMap((m) => m.lessons ?? []);
+    return (
+      allSkillLessons.find(
+        (l) => (progressByLessonId[l.id]?.completedStages.length ?? 0) < 5
+      ) ?? allSkillLessons[0]
+    );
+  }, [catalog.modules, progressByLessonId]);
+
+  const visibleModules = useMemo(() => {
+    if (stageGroupFilter === 'all') return catalog.modules;
+    const group = OET_STAGE_GROUP_FILTERS.find(
+      (g) => g.id === stageGroupFilter
+    );
+    const allowed = new Set(group?.moduleIds ?? []);
+    return catalog.modules.filter((m) => allowed.has(m.id));
+  }, [catalog.modules, stageGroupFilter]);
+
   const allModulesOpen = useMemo(
-    () => Object.values(openModules).every(Boolean),
-    [openModules]
+    () =>
+      visibleModules.length > 0 &&
+      visibleModules.every((mod) => openModules[mod.id]),
+    [visibleModules, openModules]
   );
 
   function persistPreferences(
     nextProfession: OetActiveProfession,
-    nextRegulator: OetRegulatorId
+    nextRegulator: OetRegulatorId,
+    nextView: OetHubViewMode = viewMode
   ) {
     const profile = OET_REGULATOR_PROFILES[nextRegulator];
     const nextTargetScore = Math.max(
@@ -475,10 +584,13 @@ export function OetHubClient({
       profile.targetCutoffs.writing,
       profile.targetCutoffs.speaking
     );
-    router.replace(
-      `/oet?profession=${encodeURIComponent(nextProfession)}&regulator=${encodeURIComponent(nextRegulator)}`,
-      { scroll: false }
-    );
+    const params = new URLSearchParams();
+    params.set('profession', nextProfession);
+    params.set('regulator', nextRegulator);
+    if (nextView === 'structured') {
+      params.set('view', 'structured');
+    }
+    router.replace(`/oet?${params.toString()}`, { scroll: false });
     startPrefTransition(async () => {
       const res = await updateOetPreferencesAction({
         selectedProfession: nextProfession,
@@ -489,6 +601,27 @@ export function OetHubClient({
         showToast(res.error ?? 'Could not save OET settings.', 'warn');
       }
     });
+  }
+
+  function handleViewModeChange(nextView: OetHubViewMode) {
+    setViewMode(nextView);
+    const params = new URLSearchParams();
+    params.set('profession', activeProfession);
+    params.set('regulator', targetRegulator);
+    if (nextView === 'structured') {
+      params.set('view', 'structured');
+    }
+    router.replace(`/oet?${params.toString()}`, { scroll: false });
+  }
+
+  function handleStageGroupChange(nextGroup: OetStageGroupFilter) {
+    setStageGroupFilter(nextGroup);
+    if (nextGroup !== 'all') {
+      const group = OET_STAGE_GROUP_FILTERS.find((g) => g.id === nextGroup);
+      if (group && group.moduleIds[0]) {
+        setOpenModules((prev) => ({ ...prev, [group.moduleIds[0]!]: true }));
+      }
+    }
   }
 
   function handleSelectProfession(nextProf: OetActiveProfession) {
@@ -543,110 +676,223 @@ export function OetHubClient({
     }));
   }
 
+  const overallTone = getProgressTone(overallOetPct);
+  const heroRingR = 21;
+  const heroRingCirc = 2 * Math.PI * heroRingR;
+  const heroRingOffset =
+    heroRingCirc - (overallTone.ringEffectivePct / 100) * heroRingCirc;
+  const stageRingR = 19;
+  const stageRingCirc = 2 * Math.PI * stageRingR;
+  const cardRingR = 18;
+  const cardRingCirc = 2 * Math.PI * cardRingR;
+
+  const nextOetLessonCode = nextOetLesson
+    ? `${nextOetLesson.moduleId.toUpperCase()}-L${nextOetLesson.orderIndex}`
+    : 'O1-L1';
+  const nextOetLessonHref = nextOetLesson
+    ? nextOetLesson.trackScope === 'profession_switched'
+      ? `/oet/lessons/${nextOetLesson.id}?profession=${encodeURIComponent(activeProfession)}`
+      : `/oet/lessons/${nextOetLesson.id}`
+    : '/oet/lessons/o1-l1';
+
   return (
     <div className="oet-hub-shell">
-      {/* Forest-Emerald & Warm-Gold Command Banner */}
+      {/* Compact 2-Column Hero Command Bar (Unified with All Units) */}
       <header className="oet-hero-banner" data-tour="oet-hub-hero">
-        <div className="oet-hero-top">
-          <div className="oet-hero-identity">
-            <span className="oet-gold-crest">
-              <Stethoscope size={14} aria-hidden="true" />
-              <span>OET HEALTHCARE · CLINICAL COMMUNICATION STUDIO</span>
-            </span>
-            <h1 className="oet-hero-title">OET 2.0 Clinical Mastery Studio</h1>
-            <p className="oet-hero-subtitle">
-              Assalam-o-Alaikum, {studentFirstName}. Train under the Clinical
-              Apprenticeship &amp; Communication Pedagogy: Calgary-Cambridge
-              Speaking · Subtraction-First Case-Note Triage · 15m Part A Lookup.
-            </p>
+        <div className="oet-hero-command-main">
+          <div className="world-map-identity">
+            <SpeakUpCoachAvatar size={48} variant="natural" />
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span className="oet-gold-crest">
+                <Stethoscope size={13} aria-hidden="true" />
+                <span>
+                  OET HEALTHCARE · {PROFESSION_LABELS[activeProfession].toUpperCase()}{' '}
+                  · {regulatorProfile.fullName.toUpperCase()}
+                </span>
+              </span>
+              <h1 className="oet-hero-title">
+                OET 2.0 Clinical Mastery Studio
+              </h1>
+              <div className="world-map-focus-row">
+                <span className="world-map-focus-label">
+                  Current Focus: <strong>{nextOetLessonCode}</strong> ·{' '}
+                  {studentFirstName}
+                </span>
+                <Link href={nextOetLessonHref} className="world-ielts-hero-pill">
+                  <span>Continue {nextOetLessonCode} →</span>
+                </Link>
+                <button
+                  type="button"
+                  className="world-ielts-hero-pill"
+                  onClick={() => openDiagnosticTriageModal(true)}
+                >
+                  <ClipboardCheck size={12} aria-hidden="true" />
+                  <span>12-Min Clinical Diagnostic</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <Link
-            href="/oet/lessons/o1-l1"
-            className="btn btn-primary"
-            style={{ flexShrink: 0 }}
-          >
-            <span>Start Stage 1 Briefing →</span>
-          </Link>
+
+          <div className="world-map-command-right">
+            <div className="world-map-overall-box">
+              <div className="world-map-overall-top">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 52 52"
+                  aria-hidden="true"
+                  style={{ flexShrink: 0 }}
+                >
+                  <circle
+                    cx="26"
+                    cy="26"
+                    r={heroRingR}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.18)"
+                    strokeWidth="5"
+                  />
+                  <circle
+                    cx="26"
+                    cy="26"
+                    r={heroRingR}
+                    fill="none"
+                    stroke={overallTone.ringStrokeHex}
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    strokeDasharray={heroRingCirc}
+                    strokeDashoffset={heroRingOffset}
+                    transform="rotate(-90 26 26)"
+                  />
+                  <text
+                    x="26"
+                    y="30"
+                    textAnchor="middle"
+                    fontSize="12"
+                    fontWeight="800"
+                    fill="#FFFFFF"
+                    className="mono"
+                  >
+                    {overallOetPct}%
+                  </text>
+                </svg>
+
+                <div className="world-map-overall-stat mono">
+                  {masteredLessonsCount}/{catalog.totalSkillLessons} Mastered (
+                  {overallOetPct}%)
+                </div>
+              </div>
+
+              <div
+                className="progress-track"
+                role="progressbar"
+                aria-label="Overall OET clinical mastery"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={overallOetPct}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.2)',
+                  borderColor: 'rgba(255, 255, 255, 0.28)',
+                }}
+              >
+                <div
+                  className={overallTone.fillClass}
+                  style={{ width: overallTone.barWidthCss }}
+                />
+              </div>
+            </div>
+
+            <div
+              className="segmented"
+              role="group"
+              aria-label="OET Hub Display Mode"
+            >
+              <button
+                type="button"
+                className={`segmented-btn ${viewMode === 'roadmap' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'roadmap'}
+                onClick={() => handleViewModeChange('roadmap')}
+              >
+                <span>Map</span>
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${viewMode === 'structured' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'structured'}
+                onClick={() => handleViewModeChange('structured')}
+              >
+                <ListTree size={13} aria-hidden="true" />
+                <span>Syllabus</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="oet-hero-kpi-row">
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Lessons Mastered</span>
-            <span className="oet-hero-kpi-value mono">
-              {masteredLessonsCount} / {catalog.totalSkillLessons} Lessons
-            </span>
-            <span className="oet-hero-kpi-sub">
-              {catalog.authoredSkillLessons} interactive O1–O6 lessons live now
-            </span>
+        {/* Row 2: Stage-Group Filter Pills + Inline Expand/Collapse All */}
+        <div className="oet-hero-filter-toolbar world-map-filter-toolbar">
+          <div
+            className="world-map-stage-filters"
+            role="group"
+            aria-label="Filter OET clinical stages"
+          >
+            {OET_STAGE_GROUP_FILTERS.map((grp) => (
+              <button
+                key={grp.id}
+                type="button"
+                className={`world-stage-pill ${stageGroupFilter === grp.id ? 'active' : ''}`}
+                aria-pressed={stageGroupFilter === grp.id}
+                onClick={() => handleStageGroupChange(grp.id)}
+              >
+                {grp.label}
+              </button>
+            ))}
           </div>
 
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Target Regulator</span>
-            <span className="oet-hero-kpi-value">
-              {regulatorProfile.fullName}
-            </span>
-            <span className="oet-hero-kpi-sub mono">
-              L {regulatorProfile.targetCutoffs.listening} · R{' '}
-              {regulatorProfile.targetCutoffs.reading} · W{' '}
-              {regulatorProfile.targetCutoffs.writing} · S{' '}
-              {regulatorProfile.targetCutoffs.speaking}
-            </span>
-          </div>
-
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Active Profession Track</span>
-            <span className="oet-hero-kpi-value">
-              {PROFESSION_FULL_LABELS[activeProfession]}
-            </span>
-            <span className="oet-hero-kpi-sub">
-              Switches Writing (O5), Speaking (O6) &amp; Arena (O8) cases
-            </span>
-          </div>
+          <button
+            type="button"
+            className="accordion-expand-all-btn is-inline-hero"
+            onClick={handleToggleExpandAllStages}
+          >
+            <span>{allModulesOpen ? 'Collapse All' : 'Expand All'}</span>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`accordion-chevron-icon ${allModulesOpen ? 'is-rotated' : ''}`}
+            />
+          </button>
         </div>
       </header>
 
-      {/* Profession & 2026 Regulator Control Bar */}
-      <section className="oet-controls-card" data-tour="oet-track-controls">
-        <div className="oet-controls-grid">
-          <div className="oet-control-block">
-            <span className="oet-control-label">1. Profession Track</span>
-            <div
-              className="oet-profession-toggle oet-profession-toggle-five"
-              role="group"
-              aria-label="Select OET Profession Track"
-            >
-              {ALL_ACTIVE_PROFESSIONS.map((prof) => (
-                <button
-                  key={prof}
-                  type="button"
-                  className={`oet-prof-btn${activeProfession === prof ? ' is-active' : ''}`}
-                  aria-pressed={activeProfession === prof}
-                  disabled={isSavingPref}
-                  onClick={() => handleSelectProfession(prof)}
-                >
-                  <Stethoscope size={14} aria-hidden="true" />
-                  <span>{PROFESSION_LABELS[prof]}</span>
-                </button>
-              ))}
-            </div>
-            <span className="oet-shared-note">
-              <ShieldCheck size={15} aria-hidden="true" />
-              <span>
-                5 active clinical tracks live (Medicine, Nursing, Pharmacy,
-                Dentistry, Physiotherapy) · Listening &amp; Reading shared
-                across all 12 OET professions
-              </span>
-            </span>
+      {/* Compact Single-Row Profession, Regulator & Inline Tool Strip */}
+      <section className="oet-controls-card is-compact" data-tour="oet-track-controls">
+        <div className="oet-compact-bar-row">
+          <div
+            className="oet-profession-toggle oet-profession-toggle-five"
+            role="group"
+            aria-label="Select OET Profession Track"
+          >
+            {ALL_ACTIVE_PROFESSIONS.map((prof) => (
+              <button
+                key={prof}
+                type="button"
+                className={`oet-prof-btn is-compact${activeProfession === prof ? ' is-active' : ''}`}
+                aria-pressed={activeProfession === prof}
+                disabled={isSavingPref}
+                onClick={() => handleSelectProfession(prof)}
+              >
+                <Stethoscope size={13} aria-hidden="true" />
+                <span>{PROFESSION_LABELS[prof]}</span>
+              </button>
+            ))}
           </div>
 
-          <div className="oet-control-block">
-            <label htmlFor="oetRegulatorSelect" className="oet-control-label">
-              2. Target 2026 Healthcare Regulator
+          <div className="oet-compact-reg-group">
+            <label htmlFor="oetRegulatorSelect" className="sr-only">
+              Target 2026 Healthcare Regulator
             </label>
-            <div className="oet-select-wrap">
+            <div className="oet-select-wrap is-compact">
               <select
                 id="oetRegulatorSelect"
-                className="oet-select"
+                className="oet-select is-compact"
                 value={targetRegulator}
                 disabled={isSavingPref}
                 onChange={(e) =>
@@ -663,37 +909,13 @@ export function OetHubClient({
                 })}
               </select>
               <span className="select-chevron-badge" aria-hidden="true">
-                <ChevronDown size={18} strokeWidth={2.5} />
+                <ChevronDown size={16} strokeWidth={2.5} />
               </span>
-            </div>
-            <div className="oet-reg-suggest-row">
-              <span className="oet-reg-suggest-label">
-                Recommended for {PROFESSION_LABELS[activeProfession]}:
-              </span>
-              {RECOMMENDED_REGULATORS_BY_PROFESSION[activeProfession].map(
-                (regId) => {
-                  const recProf = OET_REGULATOR_PROFILES[regId];
-                  const isCurrent = targetRegulator === regId;
-                  return (
-                    <button
-                      key={regId}
-                      type="button"
-                      disabled={isSavingPref}
-                      className={`oet-reg-suggest-chip${isCurrent ? ' is-active' : ''}`}
-                      onClick={() => handleSelectRegulator(regId)}
-                    >
-                      {recProf.id === 'uk_hcpc'
-                        ? 'UK HCPC · 1,400 Total'
-                        : recProf.fullName.replace(/^UK /, 'UK ')}
-                    </button>
-                  );
-                }
-              )}
             </div>
           </div>
         </div>
 
-        <div className="oet-regulator-summary-strip">
+        <div className="oet-compact-meta-row">
           <div className="oet-cutoff-pills">
             <span className="oet-cutoff-chip mono">
               L {regulatorProfile.targetCutoffs.listening} (
@@ -714,71 +936,75 @@ export function OetHubClient({
             {typeof regulatorProfile.minAggregateScoreAcrossFour === 'number' ? (
               <span className="oet-cutoff-chip is-gold mono">
                 Min Aggregate:{' '}
-                {regulatorProfile.minAggregateScoreAcrossFour.toLocaleString()}{' '}
-                Across 4 Papers
+                {regulatorProfile.minAggregateScoreAcrossFour.toLocaleString()}
               </span>
             ) : null}
             <span className="oet-cutoff-chip is-gold">
               {regulatorProfile.allowTwoSittings
-                ? `2 Sittings Allowed (${regulatorProfile.sittingWindowMonths}m Window)`
-                : 'Strict Single Sitting Only'}
+                ? `2 Sittings (${regulatorProfile.sittingWindowMonths}m)`
+                : 'Single Sitting Only'}
             </span>
             {!regulatorProfile.acceptsOetAtHome ? (
               <span className="oet-cutoff-chip is-alert">
                 <AlertTriangle size={13} aria-hidden="true" />
-                <span>Venue Only — OET@Home Rejected</span>
+                <span>Venue Only</span>
               </span>
             ) : (
               <span className="oet-cutoff-chip">
-                Venue &amp; OET@Home Accepted
+                <ShieldCheck size={13} aria-hidden="true" />
+                <span>Venue &amp; OET@Home</span>
               </span>
             )}
           </div>
-          <p className="oet-regulator-rule-text">
-            {regulatorProfile.summaryRule}
-          </p>
-        </div>
-      </section>
 
-      {/* 12-Minute 4-Skill Clinical Diagnostic Triage & Personalized O1–O8 Study Prescription */}
-      <section
-        className="oet-diagnostic-triage-card"
-        data-tour="oet-diagnostic-triage"
-      >
-        {!triageCompletedAt && !liveTriageEval ? (
-          <div className="oet-checker-head">
-            <div className="oet-triage-intro-copy">
-              <div className="oet-module-eyebrow">
-                <span className="oet-gold-crest">
-                  <Target size={13} aria-hidden="true" />
-                  <span>12-MINUTE 4-SKILL CLINICAL DIAGNOSTIC TRIAGE</span>
-                </span>
-                <span className="oet-scope-pill mono">
-                  12 Cases · All 12 Error-Genome Families
-                </span>
-              </div>
-              <h2 className="oet-checker-title">
-                Pinpoint Your Fastest Path to Grade B+ Before Day 1 of Prep
-              </h2>
-              <p className="oet-module-subtitle">
-                Complete 12 high-discrimination clinical cases across Reading
-                Part A (45s/item + verbatim), Part C Stance, Listening Pivots
-                &amp; Commonwealth Idioms, Case-Note Triage, Calgary-Cambridge
-                Speaking, and 2026 Regulator Cutoffs to generate your
-                personalized O1–O8 High-ROI Study Prescription.
-              </p>
-            </div>
+          <div className="oet-compact-tool-toggles">
             <button
               type="button"
-              className="btn btn-primary"
-              onClick={() => openDiagnosticTriageModal(true)}
+              data-tour="oet-diagnostic-triage"
+              className="btn btn-outline-teal btn-sm"
+              aria-expanded={triageDrawerOpen}
+              onClick={() => {
+                if (triageCompletedAt || liveTriageEval) {
+                  setTriageDrawerOpen((prev) => !prev);
+                } else {
+                  openDiagnosticTriageModal(true);
+                }
+              }}
             >
-              <ClipboardCheck size={16} aria-hidden="true" />
-              <span>Start 12-Min Clinical Diagnostic Triage</span>
+              <Target size={14} aria-hidden="true" />
+              <span>
+                {triageCompletedAt || liveTriageEval
+                  ? triageDrawerOpen
+                    ? 'Hide Study Prescription'
+                    : `Study Prescription (${prescribedRoadmap.length})`
+                  : 'Start 12-Min Clinical Diagnostic Triage'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              data-tour="oet-regulator-checker"
+              className="btn btn-outline-teal btn-sm"
+              aria-expanded={checkerOpen}
+              onClick={() => setCheckerOpen((prev) => !prev)}
+            >
+              <span>
+                {checkerOpen
+                  ? 'Hide Score & Clubbing Checker'
+                  : 'Score & Clubbing Checker'}
+              </span>
+              {checkerOpen ? (
+                <ChevronUp size={14} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={14} aria-hidden="true" />
+              )}
             </button>
           </div>
-        ) : (
-          <div className="oet-triage-prescription-wrap">
+        </div>
+
+        {/* Collapsible Diagnostic Triage Prescription Drawer */}
+        {triageDrawerOpen && (triageCompletedAt || liveTriageEval) ? (
+          <div className="oet-triage-prescription-wrap oet-inline-drawer-panel">
             <div className="oet-checker-head">
               <div>
                 <div className="oet-module-eyebrow">
@@ -851,43 +1077,38 @@ export function OetHubClient({
               ))}
             </div>
           </div>
-        )}
-      </section>
+        ) : null}
 
-      {/* Interactive Quick Score & Clubbing Checker */}
-      <section
-        className="oet-checker-card"
-        data-tour="oet-regulator-checker"
-      >
-        <div className="oet-checker-head">
-          <div>
-            <h2 className="oet-checker-title">
-              2026 Quick Score &amp; Clubbing Checker
-            </h2>
-            <p className="oet-module-subtitle">
-              Test Sitting 1 (and optional Sitting 2 + delivery mode) live
-              against {regulatorProfile.fullName} rules.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="btn btn-outline-teal"
-            onClick={() => setCheckerOpen((prev) => !prev)}
-            aria-expanded={checkerOpen}
-          >
-            <span>
-              {checkerOpen ? 'Hide Score Checker' : 'Test My OET Scores'}
-            </span>
-            {checkerOpen ? (
-              <ChevronUp size={16} aria-hidden="true" />
-            ) : (
-              <ChevronDown size={16} aria-hidden="true" />
-            )}
-          </button>
-        </div>
-
+        {/* Default-Collapsed Quick Score & Clubbing Checker Drawer */}
         {checkerOpen ? (
-          <>
+          <div className="oet-inline-drawer-panel">
+            <div className="oet-reg-suggest-row">
+              <span className="oet-reg-suggest-label">
+                Recommended for {PROFESSION_LABELS[activeProfession]}:
+              </span>
+              {RECOMMENDED_REGULATORS_BY_PROFESSION[activeProfession].map(
+                (regId) => {
+                  const recProf = OET_REGULATOR_PROFILES[regId];
+                  const isCurrent = targetRegulator === regId;
+                  return (
+                    <button
+                      key={regId}
+                      type="button"
+                      disabled={isSavingPref}
+                      className={`oet-reg-suggest-chip${isCurrent ? ' is-active' : ''}`}
+                      onClick={() => handleSelectRegulator(regId)}
+                    >
+                      {recProf.id === 'uk_hcpc'
+                        ? 'UK HCPC · 1,400 Total'
+                        : recProf.fullName}
+                    </button>
+                  );
+                }
+              )}
+            </div>
+            <p className="oet-regulator-rule-text">
+              {regulatorProfile.summaryRule}
+            </p>
             <div className="oet-checker-inputs-grid">
               {(['listening', 'reading', 'writing', 'speaking'] as const).map(
                 (paper) => (
@@ -1001,37 +1222,13 @@ export function OetHubClient({
                 </ul>
               ) : null}
             </div>
-          </>
+          </div>
         ) : null}
       </section>
 
-      {/* O1–O8 Modules Toolbar & Accordion */}
-      <div className="oet-modules-toolbar">
-        <div>
-          <h2 className="oet-checker-title">
-            O1–O8 Clinical Curriculum Roadmap ({catalog.totalSkillLessons}{' '}
-            Lessons · 12 Dossiers · 6 Arena Modes)
-          </h2>
-          <p className="oet-module-subtitle">
-            All 8 stages O1–O8 are live now: {catalog.authoredSkillLessons}/
-            {catalog.totalSkillLessons} interactive clinical lessons, 12 O7
-            Lay-Register Dossiers (144 pairs + self-quiz), and all 6 O8 Capstone
-            Vault &amp; Mock Arena simulations.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="btn btn-outline-teal"
-          onClick={handleToggleExpandAllStages}
-        >
-          <span>
-            {allModulesOpen ? 'Collapse All Stages' : 'Expand All Stages'}
-          </span>
-        </button>
-      </div>
-
+      {/* O1–O8 Signature Stage Command Accordions */}
       <section className="oet-modules-stack" data-tour="oet-modules-list">
-        {catalog.modules.map((mod) => {
+        {visibleModules.map((mod) => {
           const isOpen = openModules[mod.id];
           const isShowingAll = expandedAllItems[mod.id];
           const themeClass = MODULE_THEME_CLASS[mod.id];
@@ -1046,58 +1243,147 @@ export function OetHubClient({
             mod.mockSlots?.length ??
             0;
 
+          const modMasteredCount = mod.lessons
+            ? mod.lessons.filter(
+                (l) =>
+                  (progressByLessonId[l.id]?.completedStages.length ?? 0) >= 5
+              ).length
+            : itemCount;
+          const modPct = mod.lessons
+            ? mod.lessons.length > 0
+              ? Math.round(
+                  (mod.lessons.reduce(
+                    (sum, l) =>
+                      sum +
+                      (progressByLessonId[l.id]?.completedStages.length ?? 0),
+                    0
+                  ) /
+                    (mod.lessons.length * 5)) *
+                    100
+                )
+              : 0
+            : 100;
+          const modTone = getProgressTone(modPct);
+          const modRingOffset =
+            stageRingCirc - (modTone.ringEffectivePct / 100) * stageRingCirc;
+          const isCurrentStageMod = mod.id === firstIncompleteOetModuleId;
+          const modFirstLesson =
+            mod.lessons?.find(
+              (l) =>
+                (progressByLessonId[l.id]?.completedStages.length ?? 0) < 5
+            ) ?? mod.lessons?.[0];
+          const modContinueHref = modFirstLesson
+            ? modFirstLesson.trackScope === 'profession_switched'
+              ? `/oet/lessons/${modFirstLesson.id}?profession=${encodeURIComponent(activeProfession)}`
+              : `/oet/lessons/${modFirstLesson.id}`
+            : mod.mockSlots?.[0]
+              ? `/oet/simulations/${mod.mockSlots[0].id}`
+              : '/oet/lessons/o1-l1';
+          const isCapstone = mod.id === 'o8';
+
           return (
             <article
               key={mod.id}
-              className={`oet-module-card ${themeClass}`}
+              className={`oet-module-card ${themeClass} ${isOpen ? 'is-expanded' : 'is-collapsed'}`}
             >
-              <button
-                type="button"
-                className="oet-module-header-btn"
-                aria-expanded={isOpen}
-                onClick={() => handleToggleModule(mod.id)}
-              >
-                <div className="oet-module-header-left">
-                  <div className="oet-module-eyebrow">
-                    <span className="oet-module-code-pill">
-                      STAGE {mod.stageNumber} · {mod.code}
-                    </span>
-                    <span className="oet-scope-pill">{scopeLabel}</span>
-                    <span className="oet-scope-pill mono">
-                      {mod.lessons
-                        ? `${mod.lessons.length} Lessons`
-                        : mod.specialtyDossiers
-                          ? `${mod.specialtyDossiers.length} Specialty Dossiers`
-                          : `${mod.mockSlots?.length ?? 0} Arena Modes`}
-                    </span>
-                    {mod.lessons &&
-                    mod.lessons.every(
-                      (lesson) => lesson.contentStatus === 'authored'
-                    ) ? (
-                      <span className="oet-cutoff-chip">Live Studio ✓</span>
-                    ) : null}
-                    {mod.specialtyDossiers &&
-                    mod.specialtyDossiers.every(
-                      (d) => d.contentStatus === 'authored'
-                    ) ? (
-                      <span className="oet-cutoff-chip">Live Dossier ✓</span>
-                    ) : null}
-                    {mod.mockSlots &&
-                    mod.mockSlots.every(
-                      (slot) => slot.contentStatus === 'authored'
-                    ) ? (
-                      <span className="oet-cutoff-chip">Live Arena ✓</span>
-                    ) : null}
+              <div className="oet-stage-banner-row">
+                <button
+                  type="button"
+                  className="oet-module-header-btn"
+                  aria-expanded={isOpen}
+                  onClick={() => handleToggleModule(mod.id)}
+                >
+                  <div className="oet-module-header-left-wrap">
+                    <svg
+                      width="52"
+                      height="52"
+                      viewBox="0 0 48 48"
+                      aria-hidden="true"
+                      className="stage-mastery-ring-svg"
+                    >
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r={stageRingR}
+                        fill="none"
+                        stroke={
+                          isCapstone
+                            ? 'rgba(255,255,255,0.22)'
+                            : modTone.ringTrackHex
+                        }
+                        strokeWidth="4.5"
+                      />
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r={stageRingR}
+                        fill="none"
+                        stroke={isCapstone ? '#F5C469' : modTone.ringStrokeHex}
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                        strokeDasharray={stageRingCirc.toFixed(1)}
+                        strokeDashoffset={modRingOffset.toFixed(1)}
+                        transform="rotate(-90 24 24)"
+                      />
+                      <text
+                        x="24"
+                        y="28"
+                        textAnchor="middle"
+                        fontFamily="var(--font-ibm-plex-mono), monospace"
+                        fontSize="12"
+                        fontWeight="800"
+                        fill={isCapstone ? '#FDE68A' : modTone.textHex}
+                      >
+                        {mod.lessons ? `${modPct}%` : itemCount}
+                      </text>
+                    </svg>
+
+                    <div className="oet-module-header-left">
+                      <div className="oet-module-eyebrow">
+                        <span className="oet-module-code-pill mono">
+                          STAGE {mod.stageNumber} · {mod.code}
+                        </span>
+                        <span className="oet-scope-pill">{scopeLabel}</span>
+                        {isCurrentStageMod ? (
+                          <span className="badge badge-current-stage">
+                            Current Stage
+                          </span>
+                        ) : null}
+                      </div>
+                      <h2 className="oet-module-title">{mod.title}</h2>
+                      <p className="oet-module-subtitle">{mod.subtitle}</p>
+                    </div>
                   </div>
-                  <h2 className="oet-module-title">{mod.title}</h2>
-                  <p className="oet-module-subtitle">{mod.subtitle}</p>
-                </div>
-                {isOpen ? (
-                  <ChevronUp size={22} aria-hidden="true" />
-                ) : (
-                  <ChevronDown size={22} aria-hidden="true" />
-                )}
-              </button>
+
+                  <div className="oet-module-header-right">
+                    <span className="badge badge-neutral mono stage-completed-pill">
+                      {modMasteredCount}/{itemCount}{' '}
+                      {mod.lessons ? 'Completed' : 'Live'}
+                    </span>
+                    <span
+                      className={`oet-chevron-medallion${isCapstone ? ' is-capstone' : ''}`}
+                    >
+                      <span>{isOpen ? 'Hide' : 'Explore'}</span>
+                      <ChevronDown
+                        size={17}
+                        aria-hidden="true"
+                        className={`accordion-chevron-icon ${isOpen ? 'is-rotated' : ''}`}
+                      />
+                    </span>
+                  </div>
+                </button>
+
+                {isCurrentStageMod && !isOpen ? (
+                  <div className="stage-banner-quick-action">
+                    <Link
+                      href={modContinueHref}
+                      className="btn btn-secondary btn-sm stage-go-active-btn"
+                    >
+                      Continue {mod.code} →
+                    </Link>
+                  </div>
+                ) : null}
+              </div>
 
               {isOpen ? (
                 <div className="oet-module-body">
@@ -1231,115 +1517,256 @@ export function OetHubClient({
                     </div>
                   ) : null}
 
-                  {/* Skill Lessons (O1–O6) */}
+                  {/* Skill Lessons (O1–O6) — Map & Syllabus Dual View */}
                   {mod.lessons ? (
                     <>
-                      <div className="oet-lessons-grid">
-                        {mod.lessons.map((lesson, idx) => {
-                          const collapsedExtra = !isShowingAll && idx >= 2;
-                          const progress = progressByLessonId[lesson.id];
-                          const pct = progress
-                            ? computeOetLessonCompletionPct(
-                                progress.completedStages
-                              )
-                            : 0;
-                          const isAuthored = lesson.contentStatus === 'authored';
+                      {viewMode === 'roadmap' ? (
+                        <div className="oet-lessons-grid">
+                          {mod.lessons.map((lesson, idx) => {
+                            const collapsedExtra = !isShowingAll && idx >= 2;
+                            const progress = progressByLessonId[lesson.id];
+                            const completedCount =
+                              progress?.completedStages.length ?? 0;
+                            const pct = progress
+                              ? computeOetLessonCompletionPct(
+                                  progress.completedStages
+                                )
+                              : 0;
+                            const cardTone = getProgressTone(pct);
+                            const cardRingOffset =
+                              cardRingCirc -
+                              (cardTone.ringEffectivePct / 100) * cardRingCirc;
+                            const isAuthored =
+                              lesson.contentStatus === 'authored';
+                            const lessonHref =
+                              lesson.trackScope === 'profession_switched'
+                                ? `/oet/lessons/${lesson.id}?profession=${encodeURIComponent(activeProfession)}`
+                                : `/oet/lessons/${lesson.id}`;
 
-                          return (
-                            <div
-                              key={lesson.id}
-                              className={`oet-lesson-card${isAuthored ? ' is-authored' : ''}${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
-                            >
-                              <div>
-                                <div className="oet-module-eyebrow">
-                                  <span className="oet-scope-pill mono">
-                                    {mod.code}-L{lesson.orderIndex}
-                                  </span>
-                                  <span className="oet-scope-pill mono">
-                                    <Clock size={12} aria-hidden="true" />{' '}
-                                    {lesson.estimatedTotalMin}m
-                                  </span>
-                                  <span className="oet-scope-pill">
-                                    {isAuthored
-                                      ? 'Live Interactive Studio'
-                                      : `Wave OET-${lesson.deliveryWave} Studio`}
-                                  </span>
+                            return (
+                              <div
+                                key={lesson.id}
+                                className={`oet-lesson-card oet-quest-card${isAuthored ? ' is-authored' : ''}${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
+                              >
+                                <div className="oet-quest-card-top">
+                                  <svg
+                                    width="46"
+                                    height="46"
+                                    viewBox="0 0 46 46"
+                                    aria-hidden="true"
+                                    style={{ flexShrink: 0 }}
+                                  >
+                                    <circle
+                                      cx="23"
+                                      cy="23"
+                                      r={cardRingR}
+                                      fill="none"
+                                      stroke={cardTone.ringTrackHex}
+                                      strokeWidth="5"
+                                    />
+                                    <circle
+                                      cx="23"
+                                      cy="23"
+                                      r={cardRingR}
+                                      fill="none"
+                                      stroke={cardTone.ringStrokeHex}
+                                      strokeWidth="5"
+                                      strokeLinecap="round"
+                                      strokeDasharray={cardRingCirc.toFixed(1)}
+                                      strokeDashoffset={cardRingOffset.toFixed(
+                                        1
+                                      )}
+                                      transform="rotate(-90 23 23)"
+                                    />
+                                    <text
+                                      x="23"
+                                      y="27"
+                                      textAnchor="middle"
+                                      fontFamily="var(--font-ibm-plex-mono), monospace"
+                                      fontSize="12"
+                                      fontWeight="800"
+                                      fill={cardTone.textHex}
+                                    >
+                                      {pct >= 100
+                                        ? '✓'
+                                        : `L${lesson.orderIndex}`}
+                                    </text>
+                                  </svg>
+
+                                  <div style={{ flex: 1, minWidth: 0 }}>
+                                    <div className="oet-module-eyebrow">
+                                      <span className="oet-scope-pill mono">
+                                        {mod.code}-L{lesson.orderIndex}
+                                      </span>
+                                      <span className="oet-scope-pill mono">
+                                        <Clock size={12} aria-hidden="true" />{' '}
+                                        {lesson.estimatedTotalMin}m
+                                      </span>
+                                      {pct >= 100 ? (
+                                        <span className="badge badge-emerald">
+                                          Mastered ✓
+                                        </span>
+                                      ) : lesson.id === nextOetLesson?.id ? (
+                                        <span className="badge badge-current-quest">
+                                          Current
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                    <div className="oet-lesson-card-title">
+                                      {lesson.title}
+                                    </div>
+                                  </div>
                                 </div>
-                                <div className="oet-lesson-card-title">
-                                  {lesson.title}
-                                </div>
+
                                 <p className="oet-lesson-card-summary">
                                   {lesson.summary}
                                 </p>
-                              </div>
 
-                              <div className="oet-criteria-row">
-                                {lesson.targetCriteria.slice(0, 3).map((crit) => (
-                                  <span
-                                    key={crit}
-                                    className="oet-criterion-chip"
-                                  >
-                                    {crit}
-                                  </span>
-                                ))}
-                              </div>
-
-                              {isAuthored ? (
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <div className="oet-progress-track">
-                                    <div
-                                      className="oet-progress-fill"
-                                      style={{ width: `${pct}%` }}
-                                    />
-                                  </div>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      className="mono"
-                                      style={{
-                                        fontSize: '12.5px',
-                                        fontWeight: 700,
-                                        color: '#065F46',
-                                      }}
-                                    >
-                                      {progress?.completedStages.length ?? 0}/5
-                                      stages ({pct}%)
-                                    </span>
-                                    <Link
-                                      href={
-                                        lesson.trackScope ===
-                                        'profession_switched'
-                                          ? `/oet/lessons/${lesson.id}?profession=${encodeURIComponent(activeProfession)}`
-                                          : `/oet/lessons/${lesson.id}`
-                                      }
-                                      className="btn btn-primary btn-sm"
-                                    >
-                                      <span>
-                                        {pct > 0 ? 'Continue' : 'Open Lesson'}
+                                <div className="oet-criteria-row">
+                                  {lesson.targetCriteria
+                                    .slice(0, 3)
+                                    .map((crit) => (
+                                      <span
+                                        key={crit}
+                                        className="oet-criterion-chip"
+                                      >
+                                        {crit}
                                       </span>
-                                      <ArrowRight size={14} aria-hidden="true" />
-                                    </Link>
+                                    ))}
+                                </div>
+
+                                {isAuthored ? (
+                                  <div className="oet-stage-segments-block">
+                                    <div className="oet-stage-segments-meta">
+                                      <span>5-Stage Clinical Loop</span>
+                                      <span
+                                        className="mono"
+                                        style={{
+                                          color: cardTone.textHex,
+                                          fontWeight: 800,
+                                        }}
+                                      >
+                                        {completedCount}/5 stages
+                                      </span>
+                                    </div>
+                                    <div className="oet-stage-segments">
+                                      {OET_FIVE_STAGE_LABELS.map(
+                                        (stageLabel, sIdx) => (
+                                          <span
+                                            key={stageLabel}
+                                            className={`oet-stage-segment${
+                                              progress?.completedStages.includes(
+                                                sIdx
+                                              )
+                                                ? ' is-done'
+                                                : ''
+                                            }`}
+                                            title={stageLabel}
+                                          />
+                                        )
+                                      )}
+                                    </div>
+                                    <div className="oet-quest-card-footer">
+                                      <Link
+                                        href={lessonHref}
+                                        className={`btn ${pct >= 100 ? 'btn-secondary' : 'btn-primary'} btn-sm`}
+                                      >
+                                        <span>
+                                          {pct >= 100
+                                            ? 'Review Lesson'
+                                            : pct > 0
+                                              ? 'Continue →'
+                                              : 'Start Lesson →'}
+                                        </span>
+                                      </Link>
+                                    </div>
+                                  </div>
+                                ) : null}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="structured-lessons-list">
+                          {mod.lessons.map((lesson) => {
+                            const progress = progressByLessonId[lesson.id];
+                            const stepsDone =
+                              progress?.completedStages.length ?? 0;
+                            const rowTone =
+                              stepsDone >= 5
+                                ? 'is-completed'
+                                : stepsDone > 0 ||
+                                    lesson.id === nextOetLesson?.id
+                                  ? 'is-active'
+                                  : 'is-upcoming';
+                            const lessonHref =
+                              lesson.trackScope === 'profession_switched'
+                                ? `/oet/lessons/${lesson.id}?profession=${encodeURIComponent(activeProfession)}`
+                                : `/oet/lessons/${lesson.id}`;
+                            return (
+                              <div
+                                key={lesson.id}
+                                className={`structured-lesson-row ${rowTone}`}
+                              >
+                                <span
+                                  className={`structured-lesson-orb mono ${rowTone}`}
+                                  aria-hidden="true"
+                                >
+                                  {stepsDone >= 5 ? (
+                                    <Check size={16} />
+                                  ) : (
+                                    `L${lesson.orderIndex}`
+                                  )}
+                                </span>
+                                <div className="structured-lesson-body">
+                                  <div className="structured-lesson-meta-top">
+                                    <span className="badge badge-neutral mono">
+                                      {lesson.estimatedTotalMin}m
+                                    </span>
+                                    <span className="structured-lesson-time">
+                                      {lesson.targetCriteria
+                                        .slice(0, 2)
+                                        .join(' · ')}
+                                    </span>
+                                    <span className="structured-lesson-steps-inline">
+                                      <span
+                                        className="today-step-dots"
+                                        aria-label={`${stepsDone} of 5 stages completed`}
+                                      >
+                                        {[0, 1, 2, 3, 4].map((dotIdx) => (
+                                          <span
+                                            key={dotIdx}
+                                            className={`today-step-dot ${dotIdx < stepsDone ? 'is-filled' : ''}`}
+                                            aria-hidden="true"
+                                          />
+                                        ))}
+                                      </span>
+                                      <span className="today-step-count mono">
+                                        {stepsDone}/5
+                                      </span>
+                                    </span>
+                                  </div>
+                                  <div className="structured-lesson-title">
+                                    {lesson.title}
                                   </div>
                                 </div>
-                              ) : null}
-                            </div>
-                          );
-                        })}
-                      </div>
+                                <Link
+                                  href={lessonHref}
+                                  className={`btn ${rowTone === 'is-active' ? 'btn-primary' : 'btn-secondary'} btn-sm structured-lesson-cta`}
+                                >
+                                  {stepsDone >= 5
+                                    ? 'Review'
+                                    : stepsDone > 0
+                                      ? 'Continue →'
+                                      : 'Start →'}
+                                </Link>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
 
-                      {itemCount > 2 ? (
+                      {viewMode === 'roadmap' && itemCount > 2 ? (
                         <button
                           type="button"
                           className="oet-stage-expand-btn"
@@ -1355,55 +1782,181 @@ export function OetHubClient({
                             : `Show All ${itemCount} Lessons in Stage ${mod.stageNumber} ▾`}
                         </button>
                       ) : null}
+
+                      <div className="stage-mastery-footer">
+                        <div className="stage-mastery-footer-main">
+                          <div className="stage-mastery-footer-head">
+                            <span className="stage-mastery-footer-label">
+                              STAGE MASTERY
+                            </span>
+                            <span
+                              className="stage-mastery-footer-pct mono"
+                              style={{
+                                color:
+                                  modPct < 20 ? '#065F46' : modTone.textHex,
+                              }}
+                            >
+                              {modPct}%
+                            </span>
+                          </div>
+                          <div
+                            className="progress-track stage-mastery-footer-track"
+                            role="progressbar"
+                            aria-label={`${mod.code} Stage mastery`}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={modTone.clampedPct}
+                          >
+                            <div
+                              className={
+                                modPct < 20
+                                  ? 'progress-fill-emerald'
+                                  : modTone.fillClass
+                              }
+                              style={{ width: modTone.barWidthCss }}
+                            />
+                          </div>
+                        </div>
+                        <Link
+                          href={modContinueHref}
+                          className="btn btn-ghost btn-sm stage-mastery-footer-link"
+                        >
+                          Continue {mod.code} →
+                        </Link>
+                      </div>
                     </>
                   ) : null}
 
-                  {/* O7 Specialty Lay-Register Dossiers */}
+                  {/* O7 Specialty Lay-Register Dossiers — Map & Syllabus Dual View */}
                   {mod.specialtyDossiers ? (
                     <>
-                      <div className="oet-lessons-grid">
-                        {mod.specialtyDossiers.map((dossier, idx) => {
-                          const collapsedExtra = !isShowingAll && idx >= 2;
-                          const pairCount =
-                            dossier.pairs?.length || dossier.previewPairs.length;
-                          return (
-                            <div
-                              key={dossier.id}
-                              className={`oet-lesson-card is-authored${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
-                            >
-                              <div>
-                                <div className="oet-module-eyebrow">
-                                  <span className="oet-scope-pill mono">
-                                    O7-D{dossier.orderIndex}
-                                  </span>
-                                  <span className="oet-cutoff-chip">
-                                    Live Dossier ✓
-                                  </span>
-                                  <span className="oet-scope-pill">
-                                    {pairCount} Lay Pairs + Quiz Ready
-                                  </span>
-                                </div>
-                                <div className="oet-lesson-card-title">
-                                  {dossier.specialtyTitle}
+                      {viewMode === 'roadmap' ? (
+                        <div className="oet-lessons-grid">
+                          {mod.specialtyDossiers.map((dossier, idx) => {
+                            const collapsedExtra = !isShowingAll && idx >= 2;
+                            const pairCount =
+                              dossier.pairs?.length ||
+                              dossier.previewPairs.length;
+                            return (
+                              <div
+                                key={dossier.id}
+                                className={`oet-lesson-card oet-quest-card is-authored${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
+                              >
+                                <div className="oet-quest-card-top">
+                                  <svg
+                                    width="46"
+                                    height="46"
+                                    viewBox="0 0 46 46"
+                                    aria-hidden="true"
+                                    style={{ flexShrink: 0 }}
+                                  >
+                                    <circle
+                                      cx="23"
+                                      cy="23"
+                                      r={cardRingR}
+                                      fill="none"
+                                      stroke="#FDE68A"
+                                      strokeWidth="5"
+                                    />
+                                    <circle
+                                      cx="23"
+                                      cy="23"
+                                      r={cardRingR}
+                                      fill="none"
+                                      stroke="#D97706"
+                                      strokeWidth="5"
+                                      strokeLinecap="round"
+                                      strokeDasharray={cardRingCirc.toFixed(1)}
+                                      strokeDashoffset="0"
+                                      transform="rotate(-90 23 23)"
+                                    />
+                                    <text
+                                      x="23"
+                                      y="27"
+                                      textAnchor="middle"
+                                      fontFamily="var(--font-ibm-plex-mono), monospace"
+                                      fontSize="12"
+                                      fontWeight="800"
+                                      fill="#78350F"
+                                    >
+                                      D{dossier.orderIndex}
+                                    </text>
+                                  </svg>
+                                  <div style={{ flex: 1, minWidth: 0 }}>
+                                    <div className="oet-module-eyebrow">
+                                      <span className="oet-scope-pill mono">
+                                        O7-D{dossier.orderIndex}
+                                      </span>
+                                      <span className="oet-scope-pill">
+                                        {pairCount} Lay Pairs + Quiz
+                                      </span>
+                                    </div>
+                                    <div className="oet-lesson-card-title">
+                                      {dossier.specialtyTitle}
+                                    </div>
+                                  </div>
                                 </div>
                                 <p className="oet-lesson-card-summary">
                                   {dossier.clinicalScope}
                                 </p>
+                                <button
+                                  type="button"
+                                  className="btn btn-outline-teal btn-sm"
+                                  onClick={() => openSpecialtyDossier(dossier)}
+                                >
+                                  <BookOpen size={14} aria-hidden="true" />
+                                  <span>
+                                    Open Lay-Register Dossier &amp; Quiz
+                                  </span>
+                                </button>
                               </div>
-                              <button
-                                type="button"
-                                className="btn btn-outline-teal btn-sm"
-                                onClick={() => openSpecialtyDossier(dossier)}
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="structured-lessons-list">
+                          {mod.specialtyDossiers.map((dossier) => {
+                            const pairCount =
+                              dossier.pairs?.length ||
+                              dossier.previewPairs.length;
+                            return (
+                              <div
+                                key={dossier.id}
+                                className="structured-lesson-row is-active"
                               >
-                                <BookOpen size={14} aria-hidden="true" />
-                                <span>Open Lay-Register Dossier &amp; Quiz</span>
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
+                                <span
+                                  className="structured-lesson-orb mono is-active"
+                                  aria-hidden="true"
+                                >
+                                  D{dossier.orderIndex}
+                                </span>
+                                <div className="structured-lesson-body">
+                                  <div className="structured-lesson-meta-top">
+                                    <span className="badge badge-gold mono">
+                                      {pairCount} Lay Pairs
+                                    </span>
+                                    <span className="structured-lesson-time">
+                                      {dossier.clinicalScope}
+                                    </span>
+                                  </div>
+                                  <div className="structured-lesson-title">
+                                    {dossier.specialtyTitle}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary btn-sm structured-lesson-cta"
+                                  onClick={() => openSpecialtyDossier(dossier)}
+                                >
+                                  Open Dossier
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
 
-                      {itemCount > 2 ? (
+                      {viewMode === 'roadmap' && itemCount > 2 ? (
                         <button
                           type="button"
                           className="oet-stage-expand-btn"
@@ -1422,55 +1975,138 @@ export function OetHubClient({
                     </>
                   ) : null}
 
-                  {/* O8 Capstone Recall & 185-Minute Mock Modes */}
+                  {/* O8 Capstone Recall & 185-Minute Mock Modes — Map & Syllabus Dual View */}
                   {mod.mockSlots ? (
                     <>
-                      <div className="oet-lessons-grid">
-                        {mod.mockSlots.map((slot, idx) => {
-                          const collapsedExtra = !isShowingAll && idx >= 2;
-                          const isSwitchable =
-                            slot.mode === 'case_note_triage_gauntlet' ||
-                            slot.mode === 'dual_card_osce';
-                          const arenaHref = isSwitchable
-                            ? `/oet/simulations/${slot.id}?profession=${encodeURIComponent(activeProfession)}`
-                            : `/oet/simulations/${slot.id}`;
-                          return (
-                            <div
-                              key={slot.id}
-                              className={`oet-lesson-card is-authored${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
-                            >
-                              <div>
-                                <div className="oet-module-eyebrow">
-                                  <span className="oet-scope-pill mono">
-                                    {slot.durationMin}m
-                                  </span>
-                                  <span className="oet-scope-pill">
-                                    {slot.professionScope}
-                                  </span>
-                                  <span className="oet-cutoff-chip">
-                                    Live Arena ✓
-                                  </span>
-                                </div>
-                                <div className="oet-lesson-card-title">
-                                  {slot.title}
+                      {viewMode === 'roadmap' ? (
+                        <div className="oet-lessons-grid">
+                          {mod.mockSlots.map((slot, idx) => {
+                            const collapsedExtra = !isShowingAll && idx >= 2;
+                            const isSwitchable =
+                              slot.mode === 'case_note_triage_gauntlet' ||
+                              slot.mode === 'dual_card_osce';
+                            const arenaHref = isSwitchable
+                              ? `/oet/simulations/${slot.id}?profession=${encodeURIComponent(activeProfession)}`
+                              : `/oet/simulations/${slot.id}`;
+                            return (
+                              <div
+                                key={slot.id}
+                                className={`oet-lesson-card oet-quest-card is-authored${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
+                              >
+                                <div className="oet-quest-card-top">
+                                  <svg
+                                    width="46"
+                                    height="46"
+                                    viewBox="0 0 46 46"
+                                    aria-hidden="true"
+                                    style={{ flexShrink: 0 }}
+                                  >
+                                    <circle
+                                      cx="23"
+                                      cy="23"
+                                      r={cardRingR}
+                                      fill="none"
+                                      stroke="rgba(245,196,105,0.3)"
+                                      strokeWidth="5"
+                                    />
+                                    <circle
+                                      cx="23"
+                                      cy="23"
+                                      r={cardRingR}
+                                      fill="none"
+                                      stroke="#F5C469"
+                                      strokeWidth="5"
+                                      strokeLinecap="round"
+                                      strokeDasharray={cardRingCirc.toFixed(1)}
+                                      strokeDashoffset="0"
+                                      transform="rotate(-90 23 23)"
+                                    />
+                                    <text
+                                      x="23"
+                                      y="27"
+                                      textAnchor="middle"
+                                      fontFamily="var(--font-ibm-plex-mono), monospace"
+                                      fontSize="12"
+                                      fontWeight="800"
+                                      fill="#FDE68A"
+                                    >
+                                      M{idx + 1}
+                                    </text>
+                                  </svg>
+                                  <div style={{ flex: 1, minWidth: 0 }}>
+                                    <div className="oet-module-eyebrow">
+                                      <span className="oet-scope-pill mono">
+                                        {slot.durationMin}m
+                                      </span>
+                                      <span className="oet-scope-pill">
+                                        {slot.professionScope}
+                                      </span>
+                                    </div>
+                                    <div className="oet-lesson-card-title">
+                                      {slot.title}
+                                    </div>
+                                  </div>
                                 </div>
                                 <p className="oet-lesson-card-summary">
                                   {slot.summary}
                                 </p>
+                                <Link
+                                  href={arenaHref}
+                                  className="btn btn-primary btn-sm"
+                                >
+                                  <span>Launch Arena</span>
+                                  <ArrowRight size={14} aria-hidden="true" />
+                                </Link>
                               </div>
-                              <Link
-                                href={arenaHref}
-                                className="btn btn-primary btn-sm"
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="structured-lessons-list">
+                          {mod.mockSlots.map((slot, idx) => {
+                            const isSwitchable =
+                              slot.mode === 'case_note_triage_gauntlet' ||
+                              slot.mode === 'dual_card_osce';
+                            const arenaHref = isSwitchable
+                              ? `/oet/simulations/${slot.id}?profession=${encodeURIComponent(activeProfession)}`
+                              : `/oet/simulations/${slot.id}`;
+                            return (
+                              <div
+                                key={slot.id}
+                                className="structured-lesson-row is-active"
                               >
-                                <span>Launch Arena</span>
-                                <ArrowRight size={14} aria-hidden="true" />
-                              </Link>
-                            </div>
-                          );
-                        })}
-                      </div>
+                                <span
+                                  className="structured-lesson-orb mono is-active"
+                                  aria-hidden="true"
+                                >
+                                  M{idx + 1}
+                                </span>
+                                <div className="structured-lesson-body">
+                                  <div className="structured-lesson-meta-top">
+                                    <span className="badge badge-gold mono">
+                                      {slot.durationMin}m
+                                    </span>
+                                    <span className="structured-lesson-time">
+                                      {slot.professionScope}
+                                    </span>
+                                  </div>
+                                  <div className="structured-lesson-title">
+                                    {slot.title}
+                                  </div>
+                                </div>
+                                <Link
+                                  href={arenaHref}
+                                  className="btn btn-primary btn-sm structured-lesson-cta"
+                                >
+                                  Launch Arena
+                                </Link>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
 
-                      {itemCount > 2 ? (
+                      {viewMode === 'roadmap' && itemCount > 2 ? (
                         <button
                           type="button"
                           className="oet-stage-expand-btn"

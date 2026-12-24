@@ -14,6 +14,7 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -21,6 +22,7 @@ import {
   GraduationCap,
   Headphones,
   Layers,
+  ListTree,
   Mic,
   PenLine,
   Sparkles,
@@ -29,6 +31,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   subscribeLabSignOut,
@@ -83,6 +86,36 @@ interface IeltsHubClientProps {
   progressByLessonId: Record<string, IeltsLessonProgressRecord>;
   m8Summary: IeltsM8HubSummary;
 }
+
+type IeltsHubViewMode = 'roadmap' | 'structured';
+type IeltsStageGroupFilter = 'all' | 'receptive' | 'productive' | 'capstone';
+
+const IELTS_STAGE_GROUP_FILTERS: ReadonlyArray<{
+  id: IeltsStageGroupFilter;
+  label: string;
+  moduleIds: readonly IeltsModuleId[];
+}> = [
+  {
+    id: 'all',
+    label: 'All Stages (M1–M8)',
+    moduleIds: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'],
+  },
+  {
+    id: 'receptive',
+    label: 'Orientation & Receptive (M1, M2, M5)',
+    moduleIds: ['m1', 'm2', 'm5'],
+  },
+  {
+    id: 'productive',
+    label: 'Writing & Speaking (M3, M4, M6)',
+    moduleIds: ['m3', 'm4', 'm6'],
+  },
+  {
+    id: 'capstone',
+    label: 'Lexis & Mock Arena (M7–M8)',
+    moduleIds: ['m7', 'm8'],
+  },
+];
 
 const DOSSIER_FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -280,7 +313,40 @@ export function IeltsHubClient({
     IeltsBandCriterion[]
   >(initialPreferences.weakestCriteria);
   const [triageSeededCount, setTriageSeededCount] = useState<number>(0);
+  const [triageExpanded, setTriageExpanded] = useState<boolean>(false);
   const [isSubmittingTriage, startSubmittingTriage] = useTransition();
+
+  // Wave UI-UNITS-A: Dual Map | Syllabus view, stage-group filters & focused preview toggles
+  const [viewMode, setViewMode] = useState<IeltsHubViewMode>('roadmap');
+  const [stageGroupFilter, setStageGroupFilter] =
+    useState<IeltsStageGroupFilter>('all');
+  const [showAllByModule, setShowAllByModule] = useState<
+    Record<IeltsModuleId, boolean>
+  >({
+    m1: true,
+    m2: false,
+    m3: false,
+    m4: false,
+    m5: false,
+    m6: false,
+    m7: false,
+    m8: true,
+  });
+
+  useEffect(() => {
+    const syncViewFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      setViewMode(
+        params.get('view') === 'structured' ? 'structured' : 'roadmap'
+      );
+    };
+    const rafId = window.requestAnimationFrame(syncViewFromUrl);
+    window.addEventListener('popstate', syncViewFromUrl);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('popstate', syncViewFromUrl);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isTriageOpen) return;
@@ -362,6 +428,7 @@ export function IeltsHubClient({
       setTriageCompletedAt(res.completedAt);
       setTriageWeakestCriteria(res.evaluation.weakestCriteria);
       setTriageSeededCount(res.seededRecallCount);
+      setTriageExpanded(true);
       setIsTriageOpen(false);
       showToast(
         `Diagnostic Complete — Estimated Baseline Band ${res.evaluation.estimatedBaselineBand.toFixed(1)} (${res.evaluation.correctCount}/${res.evaluation.totalCount})${res.seededRecallCount > 0 ? ` · ${res.seededRecallCount} error drills queued` : ''}.`,
@@ -727,13 +794,44 @@ export function IeltsHubClient({
   const syncIeltsUrl = (
     nextTrack: IeltsActiveTrack,
     nextBand: number,
-    nextScope: 'my_track' | 'all'
+    nextScope: 'my_track' | 'all',
+    nextView: IeltsHubViewMode = viewMode
   ) => {
     const params = new URLSearchParams();
     params.set('track', nextTrack);
     params.set('band', nextBand.toFixed(1));
     params.set('scope', nextScope);
+    if (nextView === 'structured') {
+      params.set('view', 'structured');
+    }
     router.replace(`/ielts?${params.toString()}`, { scroll: false });
+  };
+
+  const handleViewModeChange = (nextView: IeltsHubViewMode) => {
+    setViewMode(nextView);
+    syncIeltsUrl(selectedTrack, targetBand, trackViewScope, nextView);
+  };
+
+  const visibleModules = useMemo(() => {
+    if (stageGroupFilter === 'all') return catalog.modules;
+    const group = IELTS_STAGE_GROUP_FILTERS.find(
+      (g) => g.id === stageGroupFilter
+    );
+    const allowed = new Set(group?.moduleIds ?? []);
+    return catalog.modules.filter((m) => allowed.has(m.id));
+  }, [catalog.modules, stageGroupFilter]);
+
+  const handleStageGroupChange = (nextGroup: IeltsStageGroupFilter) => {
+    setStageGroupFilter(nextGroup);
+    if (nextGroup !== 'all') {
+      const group = IELTS_STAGE_GROUP_FILTERS.find((g) => g.id === nextGroup);
+      if (group && group.moduleIds[0]) {
+        setExpandedModules((prev) => ({
+          ...prev,
+          [group.moduleIds[0]!]: true,
+        }));
+      }
+    }
   };
 
   const handleTrackSwitch = (nextTrack: IeltsActiveTrack) => {
@@ -815,8 +913,8 @@ export function IeltsHubClient({
   };
 
   const allModulesExpanded =
-    catalog.modules.length > 0 &&
-    catalog.modules.every((mod) => expandedModules[mod.id]);
+    visibleModules.length > 0 &&
+    visibleModules.every((mod) => expandedModules[mod.id]);
 
   const handleToggleAllModules = () => {
     const targetOpen = !allModulesExpanded;
@@ -830,93 +928,239 @@ export function IeltsHubClient({
       m7: targetOpen,
       m8: targetOpen,
     });
+    if (targetOpen) {
+      setShowAllByModule({
+        m1: true,
+        m2: true,
+        m3: true,
+        m4: true,
+        m5: true,
+        m6: true,
+        m7: true,
+        m8: true,
+      });
+    }
   };
+
+  const heroRingR = 21;
+  const heroRingCirc = 2 * Math.PI * heroRingR;
+  const heroRingOffset =
+    heroRingCirc - (overallTone.ringEffectivePct / 100) * heroRingCirc;
+  const stageRingR = 19;
+  const stageRingCirc = 2 * Math.PI * stageRingR;
+  const cardRingR = 18;
+  const cardRingCirc = 2 * Math.PI * cardRingR;
 
   const firstBridgeMarkerAssigned = { done: false };
 
   return (
     <div className="ielts-shell">
-      {/* I1: Sleek 2-Column IELTS Hero Command Bar */}
+      {/* I1: Compact 2-Column Hero Command Bar (Unified with All Units) */}
       <section className="ielts-hero">
         <div className="ielts-hero-main">
-          <div className="ielts-hero-copy">
-            <div className="ielts-hero-badges">
-              <span className="badge badge-gold">
-                <GraduationCap size={13} aria-hidden="true" />
-                <span>Band 6.0 → 7.5+</span>
-              </span>
-              <span
-                className="hero-eyebrow-pill"
-                data-tour="ielts-advisory-banner"
-              >
-                100% Open Access — Nothing Is Locked · {completedCoreUnits}/
-                {totalCoreUnits} Core Units
-              </span>
-            </div>
-
-            <h1 className="ielts-hero-title">
-              IELTS Academic &amp; General Training Studio
-            </h1>
-
-            <div className="ielts-hero-launch-row">
-              <Link
-                href={`/ielts/lessons/${nextIeltsLesson?.id ?? 'ielts-m1-l1'}`}
-                className="btn btn-white btn-sm ielts-hero-start-btn"
-              >
-                <span>
-                  {overallStats.masteredLessons > 0 ||
-                  (nextIeltsLesson && nextIeltsLesson.id !== 'ielts-m1-l1')
-                    ? `Continue ${nextIeltsLesson ? `${nextIeltsLesson.moduleId.toUpperCase()} Lesson ${nextIeltsLesson.orderIndex}` : 'M1 Lesson 1'} →`
-                    : 'Start M1 Lesson 1 →'}
+          <div className="world-map-identity">
+            <SpeakUpCoachAvatar size={48} variant="natural" />
+            <div className="ielts-hero-copy" style={{ minWidth: 0, flex: 1 }}>
+              <div className="ielts-hero-badges">
+                <span className="badge badge-gold">
+                  <GraduationCap size={13} aria-hidden="true" />
+                  <span>Band 6.0 → 7.5+</span>
                 </span>
-              </Link>
-              {completedCoreUnits < totalCoreUnits ? (
+                <span
+                  className="hero-eyebrow-pill"
+                  data-tour="ielts-advisory-banner"
+                >
+                  100% Open Access — Nothing Is Locked · {completedCoreUnits}/
+                  {totalCoreUnits} Core Units
+                </span>
+              </div>
+
+              <h1 className="ielts-hero-title">
+                IELTS Academic &amp; General Training Studio
+              </h1>
+
+              <div className="ielts-hero-launch-row">
+                <span className="world-map-focus-label">
+                  Current Focus:{' '}
+                  <strong>
+                    {nextIeltsLesson
+                      ? `${nextIeltsLesson.moduleId.toUpperCase()} Lesson ${nextIeltsLesson.orderIndex}`
+                      : 'M1 Lesson 1'}
+                  </strong>
+                </span>
                 <Link
-                  href={`/units/${activeCoreUnitId}`}
+                  href={`/ielts/lessons/${nextIeltsLesson?.id ?? 'ielts-m1-l1'}`}
                   className="world-ielts-hero-pill"
                 >
-                  <span>Core Unit →</span>
+                  <span>
+                    {overallStats.masteredLessons > 0 ||
+                    (nextIeltsLesson && nextIeltsLesson.id !== 'ielts-m1-l1')
+                      ? `Continue ${nextIeltsLesson ? `${nextIeltsLesson.moduleId.toUpperCase()} Lesson ${nextIeltsLesson.orderIndex}` : 'M1 Lesson 1'} →`
+                      : 'Start M1 Lesson 1 →'}
+                  </span>
                 </Link>
-              ) : null}
+                <button
+                  type="button"
+                  className="world-ielts-hero-pill"
+                  onClick={handleOpenTriageModal}
+                >
+                  <Clock size={12} aria-hidden="true" />
+                  <span>
+                    {triageEvaluation || triageCompletedAt
+                      ? 'Retake 10-Min Diagnostic'
+                      : '10-Min Diagnostic'}
+                  </span>
+                </button>
+                {completedCoreUnits < totalCoreUnits ? (
+                  <Link
+                    href={`/units/${activeCoreUnitId}`}
+                    className="world-ielts-hero-pill"
+                  >
+                    <span>Core Unit →</span>
+                  </Link>
+                ) : null}
+              </div>
             </div>
           </div>
 
-          <div className="ielts-hero-progress-card">
-            <div className="ielts-hero-progress-row">
-              <span className="ielts-hero-progress-label">IELTS Progress</span>
-              <span className="mono ielts-hero-progress-val">
-                {overallStats.masteredLessons}/{overallStats.totalSkillLessons}{' '}
-                Mastered ({overallStats.overallPct}%)
-              </span>
-            </div>
-            <div
-              className="progress-track"
-              role="progressbar"
-              aria-label="Overall IELTS Studio mastery progress"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={overallStats.overallPct}
-              style={{
-                background: 'rgba(255, 255, 255, 0.2)',
-                borderColor: 'rgba(255, 255, 255, 0.3)',
-              }}
-            >
+          <div className="world-map-command-right">
+            <div className="world-map-overall-box">
+              <div className="world-map-overall-top">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 52 52"
+                  aria-hidden="true"
+                  style={{ flexShrink: 0 }}
+                >
+                  <circle
+                    cx="26"
+                    cy="26"
+                    r={heroRingR}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.18)"
+                    strokeWidth="5"
+                  />
+                  <circle
+                    cx="26"
+                    cy="26"
+                    r={heroRingR}
+                    fill="none"
+                    stroke={overallTone.ringStrokeHex}
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    strokeDasharray={heroRingCirc}
+                    strokeDashoffset={heroRingOffset}
+                    transform="rotate(-90 26 26)"
+                  />
+                  <text
+                    x="26"
+                    y="30"
+                    textAnchor="middle"
+                    fontSize="12"
+                    fontWeight="800"
+                    fill="#FFFFFF"
+                    className="mono"
+                  >
+                    {overallStats.overallPct}%
+                  </text>
+                </svg>
+
+                <div className="ielts-hero-overall-stack">
+                  <div className="world-map-overall-stat mono">
+                    {overallStats.masteredLessons}/
+                    {overallStats.totalSkillLessons} Mastered (
+                    {overallStats.overallPct}%)
+                  </div>
+                  <div className="ielts-hero-progress-meta">
+                    <span>
+                      {catalog.authoredSkillLessons} live 5-stage{' '}
+                      {catalog.authoredSkillLessons === 1
+                        ? 'lesson'
+                        : 'lessons'}{' '}
+                      · Band {targetBand.toFixed(1)}+
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               <div
-                className={overallTone.fillClass}
-                style={{ width: overallTone.barWidthCss }}
-              />
+                className="progress-track"
+                role="progressbar"
+                aria-label="Overall IELTS Studio mastery progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={overallStats.overallPct}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.2)',
+                  borderColor: 'rgba(255, 255, 255, 0.28)',
+                }}
+              >
+                <div
+                  className={overallTone.fillClass}
+                  style={{ width: overallTone.barWidthCss }}
+                />
+              </div>
             </div>
-            <div className="ielts-hero-progress-meta">
-              <span>
-                Target: <strong>Band {targetBand.toFixed(1)}+</strong>
-              </span>
-              <span>
-                {catalog.authoredSkillLessons} live 5-stage{' '}
-                {catalog.authoredSkillLessons === 1 ? 'lesson' : 'lessons'} ·{' '}
-                {catalog.modules.length} modules
-              </span>
+
+            <div
+              className="segmented"
+              role="group"
+              aria-label="IELTS Hub Display Mode"
+            >
+              <button
+                type="button"
+                className={`segmented-btn ${viewMode === 'roadmap' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'roadmap'}
+                onClick={() => handleViewModeChange('roadmap')}
+              >
+                <span>Map</span>
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${viewMode === 'structured' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'structured'}
+                onClick={() => handleViewModeChange('structured')}
+              >
+                <ListTree size={13} aria-hidden="true" />
+                <span>Syllabus</span>
+              </button>
             </div>
           </div>
+        </div>
+
+        {/* Row 2: Stage-Group Filter Pills + Inline Expand/Collapse All */}
+        <div className="world-map-filter-toolbar">
+          <div
+            className="world-map-stage-filters"
+            role="group"
+            aria-label="Filter IELTS stages"
+          >
+            {IELTS_STAGE_GROUP_FILTERS.map((grp) => (
+              <button
+                key={grp.id}
+                type="button"
+                className={`world-stage-pill ${stageGroupFilter === grp.id ? 'active' : ''}`}
+                aria-pressed={stageGroupFilter === grp.id}
+                onClick={() => handleStageGroupChange(grp.id)}
+              >
+                {grp.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="accordion-expand-all-btn is-inline-hero"
+            onClick={handleToggleAllModules}
+          >
+            <span>{allModulesExpanded ? 'Collapse All' : 'Expand All'}</span>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`accordion-chevron-icon ${allModulesExpanded ? 'is-rotated' : ''}`}
+            />
+          </button>
         </div>
       </section>
 
@@ -1081,180 +1325,161 @@ export function IeltsHubClient({
             </button>
           </nav>
 
-          <button
-            type="button"
-            className="accordion-expand-all-btn is-inline-toolbar"
-            onClick={handleToggleAllModules}
+          <div className="ielts-triage-inline-actions">
+            {triageEvaluation || triageCompletedAt ? (
+              <button
+                type="button"
+                className="accordion-expand-all-btn is-inline-toolbar"
+                aria-expanded={triageExpanded}
+                onClick={() => setTriageExpanded((prev) => !prev)}
+              >
+                <Target size={14} aria-hidden="true" />
+                <span>
+                  {triageExpanded ? 'Hide Prescription' : 'Show Prescription'}
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="accordion-expand-all-btn is-inline-toolbar"
+                onClick={handleOpenTriageModal}
+              >
+                <Target size={14} aria-hidden="true" />
+                <span>Start 10-Min Diagnostic Triage</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Wave DEPTH-5: 10-Minute 12-Item IELTS Diagnostic Triage & Study Prescription */}
+        {triageExpanded ? (
+          <div
+            className="ielts-triage-drawer"
+            aria-label="10-Minute IELTS Diagnostic Triage and Study Prescription"
           >
-            <span>{allModulesExpanded ? 'Collapse All' : 'Expand All'}</span>
-            <ChevronDown
-              size={14}
-              aria-hidden="true"
-              className={`accordion-chevron-icon ${allModulesExpanded ? 'is-rotated' : ''}`}
-            />
-          </button>
-        </div>
-      </section>
-
-      {/* Wave DEPTH-5: 10-Minute 12-Item IELTS Diagnostic Triage & Study Prescription */}
-      <section
-        className="mualim-card ielts-triage-card"
-        aria-label="10-Minute IELTS Diagnostic Triage and Study Prescription"
-      >
-        <div className="ielts-triage-header">
-          <div className="ielts-triage-header-copy">
-            <div className="ielts-triage-badges">
-              <span className="badge badge-gold">
-                <Target size={13} aria-hidden="true" />
-                <span>10-Minute Diagnostic Intake · 12 Items</span>
-              </span>
-              <span className="badge badge-teal">
-                Reading · Writing · Listening · Speaking
-              </span>
-              {triageCompletedAt ? (
-                <span className="badge badge-emerald">
-                  <CheckCircle2 size={13} aria-hidden="true" />
-                  <span>Baseline Calibrated</span>
-                </span>
-              ) : null}
-            </div>
-            <h2 className="ielts-triage-title">
-              10-Minute 4-Skill IELTS Diagnostic Triage &amp; Study Prescription
-            </h2>
-            <p className="ielts-triage-subtitle">
-              Pinpoint your Band 6.0 ceiling traps across all 4 papers in 10
-              minutes, seed missed Error-Genomes straight into your M8 Spaced
-              Recall Vault, and unlock a prioritized M1–M8 lesson plan.
-            </p>
-          </div>
-
-          <div className="ielts-triage-actions">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={handleOpenTriageModal}
-            >
-              <Clock size={16} aria-hidden="true" />
-              <span>
-                {triageEvaluation || triageCompletedAt
-                  ? 'Retake 10-Min Diagnostic'
-                  : 'Start 10-Min Diagnostic Triage'}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {triageEvaluation ? (
-          <div className="ielts-triage-results" role="status">
-            <div className="ielts-triage-summary-strip">
-              <div className="ielts-triage-band-box">
-                <span className="ielts-triage-band-label">
-                  Estimated Baseline
-                </span>
-                <strong className="mono ielts-triage-band-val">
-                  Band {triageEvaluation.estimatedBaselineBand.toFixed(1)}
-                </strong>
-                <span className="ielts-triage-band-sub">
-                  {triageEvaluation.correctCount}/{triageEvaluation.totalCount}{' '}
-                  exact ({triageEvaluation.accuracyPct}%) · Target{' '}
-                  {targetBand.toFixed(1)}
-                </span>
-              </div>
-
-              <div className="ielts-triage-papers-grid">
-                {(
-                  [
-                    ['reading', 'Reading'],
-                    ['writing', 'Writing'],
-                    ['listening', 'Listening'],
-                    ['speaking', 'Speaking'],
-                  ] as const
-                ).map(([paperKey, label]) => {
-                  const stat = triageEvaluation.paperBreakdown[paperKey];
-                  return (
-                    <div key={paperKey} className="ielts-triage-paper-pill">
-                      <span className="ielts-triage-paper-name">{label}</span>
-                      <strong className="mono">
-                        {stat.correct}/{stat.total} ({stat.accuracyPct}%)
-                      </strong>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <p className="ielts-triage-headline">
-              {triageEvaluation.readinessHeadline}
-              {triageSeededCount > 0
-                ? ` ${triageSeededCount} targeted drill${triageSeededCount === 1 ? '' : 's'} queued in your M8 Spaced Recall Vault.`
-                : ''}
-            </p>
-
-            {triageEvaluation.weakestErrorGenomes.length > 0 ? (
-              <div className="ielts-triage-genomes-row">
-                <span className="ielts-kpi-label">
-                  Priority Error-Genomes Flagged:
-                </span>
-                <div className="ielts-criteria-row">
-                  {triageEvaluation.weakestErrorGenomes.map((tag) => (
-                    <span key={tag} className="badge badge-amber mono">
-                      {tag.replace(/^eg_/, '').replace(/_/g, ' ')}
+            {triageEvaluation ? (
+              <div className="ielts-triage-results" role="status">
+                <div className="ielts-triage-summary-strip">
+                  <div className="ielts-triage-band-box">
+                    <span className="ielts-triage-band-label">
+                      Estimated Baseline
                     </span>
+                    <strong className="mono ielts-triage-band-val">
+                      Band {triageEvaluation.estimatedBaselineBand.toFixed(1)}
+                    </strong>
+                    <span className="ielts-triage-band-sub">
+                      {triageEvaluation.correctCount}/
+                      {triageEvaluation.totalCount} exact (
+                      {triageEvaluation.accuracyPct}%) · Target{' '}
+                      {targetBand.toFixed(1)}
+                    </span>
+                  </div>
+
+                  <div className="ielts-triage-papers-grid">
+                    {(
+                      [
+                        ['reading', 'Reading'],
+                        ['writing', 'Writing'],
+                        ['listening', 'Listening'],
+                        ['speaking', 'Speaking'],
+                      ] as const
+                    ).map(([paperKey, label]) => {
+                      const stat = triageEvaluation.paperBreakdown[paperKey];
+                      return (
+                        <div key={paperKey} className="ielts-triage-paper-pill">
+                          <span className="ielts-triage-paper-name">
+                            {label}
+                          </span>
+                          <strong className="mono">
+                            {stat.correct}/{stat.total} ({stat.accuracyPct}%)
+                          </strong>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <p className="ielts-triage-headline">
+                  {triageEvaluation.readinessHeadline}
+                  {triageSeededCount > 0
+                    ? ` ${triageSeededCount} targeted drill${triageSeededCount === 1 ? '' : 's'} queued in your M8 Spaced Recall Vault.`
+                    : ''}
+                </p>
+
+                {triageEvaluation.weakestErrorGenomes.length > 0 ? (
+                  <div className="ielts-triage-genomes-row">
+                    <span className="ielts-kpi-label">
+                      Priority Error-Genomes Flagged:
+                    </span>
+                    <div className="ielts-criteria-row">
+                      {triageEvaluation.weakestErrorGenomes.map((tag) => (
+                        <span key={tag} className="badge badge-amber mono">
+                          {tag.replace(/^eg_/, '').replace(/_/g, ' ')}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="ielts-triage-prescription-grid">
+                  {triageEvaluation.studyPrescription.map((item) => (
+                    <Link
+                      key={item.lessonId}
+                      href={item.href}
+                      className="ielts-triage-rx-card"
+                    >
+                      <div className="ielts-triage-rx-top">
+                        <span className="badge badge-teal mono">
+                          #{item.priorityRank} · {item.moduleCode}
+                        </span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </div>
+                      <div className="ielts-triage-rx-title">{item.title}</div>
+                      <p className="ielts-triage-rx-reason">{item.reason}</p>
+                    </Link>
                   ))}
                 </div>
               </div>
-            ) : null}
-
-            <div className="ielts-triage-prescription-grid">
-              {triageEvaluation.studyPrescription.map((item) => (
-                <Link
-                  key={item.lessonId}
-                  href={item.href}
-                  className="ielts-triage-rx-card"
-                >
-                  <div className="ielts-triage-rx-top">
-                    <span className="badge badge-teal mono">
-                      #{item.priorityRank} · {item.moduleCode}
-                    </span>
+            ) : triageCompletedAt ? (
+              <div className="ielts-triage-persisted-strip" role="status">
+                <div className="ielts-triage-persisted-copy">
+                  <strong>Saved Diagnostic Profile Active</strong>
+                  <span>
+                    Priority focus criteria:{' '}
+                    {triageWeakestCriteria.length > 0
+                      ? triageWeakestCriteria.join(' · ')
+                      : 'All 4 papers balanced — ready for M8 full mocks'}
+                  </span>
+                </div>
+                <div className="ielts-triage-persisted-links">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={handleOpenTriageModal}
+                  >
+                    <span>Retake 10-Min Diagnostic</span>
+                  </button>
+                  <Link
+                    href="/ielts/simulations/ielts-m8-s1"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <span>Open M8 Recall Vault</span>
                     <ArrowRight size={14} aria-hidden="true" />
-                  </div>
-                  <div className="ielts-triage-rx-title">{item.title}</div>
-                  <p className="ielts-triage-rx-reason">{item.reason}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ) : triageCompletedAt ? (
-          <div className="ielts-triage-persisted-strip" role="status">
-            <div className="ielts-triage-persisted-copy">
-              <strong>Saved Diagnostic Profile Active</strong>
-              <span>
-                Priority focus criteria:{' '}
-                {triageWeakestCriteria.length > 0
-                  ? triageWeakestCriteria.join(' · ')
-                  : 'All 4 papers balanced — ready for M8 full mocks'}
-              </span>
-            </div>
-            <div className="ielts-triage-persisted-links">
-              <Link
-                href="/ielts/simulations/ielts-m8-s1"
-                className="btn btn-secondary btn-sm"
-              >
-                <span>Open M8 Recall Vault</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-              <Link
-                href={
-                  selectedTrack === 'general_training'
-                    ? '/ielts/simulations/ielts-m8-s3'
-                    : '/ielts/simulations/ielts-m8-s2'
-                }
-                className="btn btn-secondary btn-sm"
-              >
-                <span>Launch Full Mock</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
+                  </Link>
+                  <Link
+                    href={
+                      selectedTrack === 'general_training'
+                        ? '/ielts/simulations/ielts-m8-s3'
+                        : '/ielts/simulations/ielts-m8-s2'
+                    }
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <span>Launch Full Mock</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </section>
@@ -1265,10 +1490,12 @@ export function IeltsHubClient({
         data-tour="ielts-module-grid"
         aria-label="IELTS M1 to M8 Curriculum Modules"
       >
-        {catalog.modules.map((mod) => {
+        {visibleModules.map((mod) => {
+          const stageNum = catalog.modules.findIndex((m) => m.id === mod.id) + 1;
           const PaperIcon = getPaperIcon(mod.paperFocus);
           const stageTheme = MODULE_STAGE_THEME_META[mod.id];
           const isExpanded = Boolean(expandedModules[mod.id]);
+          const isShowingAll = Boolean(showAllByModule[mod.id]);
 
           if (mod.lessons) {
             const visibleLessons =
@@ -1296,6 +1523,12 @@ export function IeltsHubClient({
                 ).length
               );
             }, 0);
+            const modMasteredCount = mod.lessons.filter(
+              (l) =>
+                normalizeIeltsCompletedStages(
+                  progressByLessonId[l.id]?.completedStages ?? []
+                ).length >= 5
+            ).length;
             const modPct =
               mod.lessons.length > 0
                 ? Math.round(
@@ -1303,6 +1536,17 @@ export function IeltsHubClient({
                   )
                 : 0;
             const modTone = getProgressTone(modPct);
+            const modRingOffset =
+              stageRingCirc -
+              (modTone.ringEffectivePct / 100) * stageRingCirc;
+            const modNextLesson =
+              visibleLessons.find(
+                (l) =>
+                  normalizeIeltsCompletedStages(
+                    progressByLessonId[l.id]?.completedStages ?? []
+                  ).length < 5
+              ) ?? visibleLessons[0];
+            const isCurrentStageMod = mod.id === firstIncompleteSkillModuleId;
 
             return (
               <article
@@ -1320,21 +1564,59 @@ export function IeltsHubClient({
                       onClick={() => toggleModule(mod.id)}
                     >
                       <span className="ielts-module-trigger-left">
-                        <span
-                          className="ielts-module-icon-medallion"
+                        <svg
+                          width="52"
+                          height="52"
+                          viewBox="0 0 48 48"
                           aria-hidden="true"
+                          className="stage-mastery-ring-svg"
                         >
-                          <PaperIcon size={22} />
-                        </span>
+                          <circle
+                            cx="24"
+                            cy="24"
+                            r={stageRingR}
+                            fill="none"
+                            stroke={modTone.ringTrackHex}
+                            strokeWidth="4.5"
+                          />
+                          <circle
+                            cx="24"
+                            cy="24"
+                            r={stageRingR}
+                            fill="none"
+                            stroke={modTone.ringStrokeHex}
+                            strokeWidth="4.5"
+                            strokeLinecap="round"
+                            strokeDasharray={stageRingCirc.toFixed(1)}
+                            strokeDashoffset={modRingOffset.toFixed(1)}
+                            transform="rotate(-90 24 24)"
+                          />
+                          <text
+                            x="24"
+                            y="28"
+                            textAnchor="middle"
+                            fontFamily="var(--font-ibm-plex-mono), monospace"
+                            fontSize="12"
+                            fontWeight="800"
+                            fill={modTone.textHex}
+                          >
+                            {modPct}%
+                          </text>
+                        </svg>
                         <span className="ielts-module-title-block">
                           <span className="ielts-module-badges">
-                            <span className="ielts-module-code-pill mono">
-                              {mod.code}
+                            <span className="stage-command-eyebrow mono">
+                              STAGE {stageNum} · {mod.code}
                             </span>
                             <span className="badge badge-neutral">
                               <PaperIcon size={13} aria-hidden="true" />
                               <span>{PAPER_LABELS[mod.paperFocus]}</span>
                             </span>
+                            {isCurrentStageMod ? (
+                              <span className="badge badge-current-stage">
+                                Current Stage
+                              </span>
+                            ) : null}
                             {modAddedCount > 0 ? (
                               <span
                                 key={`add-${filterDiff?.stamp}`}
@@ -1406,31 +1688,8 @@ export function IeltsHubClient({
                       </span>
 
                       <span className="ielts-module-trigger-right">
-                        <span className="ielts-module-progress-box">
-                          <span className="ielts-module-progress-labels">
-                            <span className="mono">
-                              {visibleLessons.length} lessons ·{' '}
-                              <strong style={{ color: modTone.textHex }}>
-                                {modPct}%
-                              </strong>
-                            </span>
-                          </span>
-                          <span
-                            className="progress-track"
-                            role="progressbar"
-                            aria-label={`${mod.code} ${mod.title} progress`}
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                            aria-valuenow={modPct}
-                          >
-                            <span
-                              className={modTone.fillClass}
-                              style={{
-                                width: modTone.barWidthCss,
-                                display: 'block',
-                              }}
-                            />
-                          </span>
+                        <span className="badge badge-neutral mono stage-completed-pill">
+                          {modMasteredCount}/{visibleLessons.length} Completed
                         </span>
                         <span className="ielts-chevron-medallion">
                           <span>{isExpanded ? 'Hide' : 'Explore'}</span>
@@ -1443,6 +1702,17 @@ export function IeltsHubClient({
                       </span>
                     </button>
                   </h2>
+
+                  {isCurrentStageMod && !isExpanded && modNextLesson ? (
+                    <div className="stage-banner-quick-action">
+                      <Link
+                        href={`/ielts/lessons/${modNextLesson.id}`}
+                        className="btn btn-secondary btn-sm stage-go-active-btn"
+                      >
+                        Continue {mod.code} →
+                      </Link>
+                    </div>
+                  ) : null}
                 </header>
 
                 {isExpanded ? (
@@ -1450,207 +1720,432 @@ export function IeltsHubClient({
                     id={`ielts-mod-panel-${mod.id}`}
                     className="ielts-module-accordion-panel"
                   >
-                    <div className="ielts-lessons-grid">
-                  {displayLessonsWithDiff.map((lesson) => {
-                    const progress = progressByLessonId[lesson.id];
-                    const completedStages = normalizeIeltsCompletedStages(
-                      progress?.completedStages ?? []
-                    );
-                    const lessonPct =
-                      computeIeltsLessonCompletionPct(completedStages);
-                    const lessonTone = getProgressTone(lessonPct);
-                    const matchesTrack = filterIeltsLessonForTrack(
-                      lesson.track,
-                      selectedTrack
-                    );
-                    const isJustAdded = addedLessonSet.has(lesson.id);
-                    const isJustDropped =
-                      !visibleLessonIdSet.has(lesson.id) &&
-                      droppedLessonSet.has(lesson.id);
-                    const paddedLessonNum = String(lesson.orderIndex).padStart(
-                      2,
-                      '0'
-                    );
+                    {viewMode === 'roadmap' ? (
+                      <div className="ielts-lessons-grid">
+                        {displayLessonsWithDiff.map((lesson, lIdx) => {
+                          const progress = progressByLessonId[lesson.id];
+                          const completedStages = normalizeIeltsCompletedStages(
+                            progress?.completedStages ?? []
+                          );
+                          const lessonPct =
+                            computeIeltsLessonCompletionPct(completedStages);
+                          const lessonTone = getProgressTone(lessonPct);
+                          const lessonRingOffset =
+                            cardRingCirc -
+                            (lessonTone.ringEffectivePct / 100) * cardRingCirc;
+                          const matchesTrack = filterIeltsLessonForTrack(
+                            lesson.track,
+                            selectedTrack
+                          );
+                          const isJustAdded = addedLessonSet.has(lesson.id);
+                          const isJustDropped =
+                            !visibleLessonIdSet.has(lesson.id) &&
+                            droppedLessonSet.has(lesson.id);
+                          const paddedLessonNum = String(
+                            lesson.orderIndex
+                          ).padStart(2, '0');
+                          const isCollapsedExtra =
+                            !isShowingAll &&
+                            lIdx >= 4 &&
+                            !isJustAdded &&
+                            !isJustDropped;
 
-                    if (isJustDropped) {
-                      return (
-                        <div
-                          key={`${lesson.id}-dropped-${filterDiff?.stamp}`}
-                          className="ielts-lesson-dropped-slot"
-                          aria-label={`${mod.code} Lesson ${paddedLessonNum} filtered out`}
-                        >
-                          <div className="ielts-lesson-dropped-top">
-                            <span className="mono ielts-lesson-code">
-                              {mod.code} · LESSON {paddedLessonNum}
-                            </span>
-                            <span className="ielts-diff-pill is-dropped">
-                              Filtered Out
-                            </span>
-                          </div>
-                          <div className="ielts-lesson-dropped-title">
-                            {lesson.title}
-                          </div>
-                          <p className="ielts-lesson-dropped-note">
-                            {`Hidden under ${selectedTrack === 'academic' ? 'Academic Track' : 'General Training Track'} filter — select All Tracks anytime to view.`}
-                          </p>
-                        </div>
-                      );
-                    }
-
-                    const isFirstBridgeContainer =
-                      !firstBridgeMarkerAssigned.done &&
-                      lesson.spiralBridges.length > 0;
-                    if (isFirstBridgeContainer) {
-                      firstBridgeMarkerAssigned.done = true;
-                    }
-
-                    return (
-                      <div
-                        key={
-                          isJustAdded
-                            ? `${lesson.id}-added-${filterDiff?.stamp}`
-                            : lesson.id
-                        }
-                        className={`ielts-lesson-card ${lesson.isAuthored ? 'is-authored' : 'is-skeleton'} ${matchesTrack ? '' : 'is-other-track'} ${isJustAdded ? 'is-just-added' : ''}`}
-                      >
-                        <div className="ielts-lesson-card-top">
-                          <span className="mono ielts-lesson-code">
-                            {mod.code} · LESSON {paddedLessonNum}
-                          </span>
-                          <div className="ielts-lesson-meta-pills">
-                            {isJustAdded ? (
-                              <span className="ielts-diff-pill is-added">
-                                Newly Added
-                              </span>
-                            ) : null}
-                            {lesson.track !== 'both' ? (
-                              <span
-                                className={`badge ${
-                                  lesson.track === 'academic'
-                                    ? 'badge-teal'
-                                    : 'badge-amber'
-                                }`}
+                          if (isJustDropped) {
+                            return (
+                              <div
+                                key={`${lesson.id}-dropped-${filterDiff?.stamp}`}
+                                className="ielts-lesson-dropped-slot"
+                                aria-label={`${mod.code} Lesson ${paddedLessonNum} filtered out`}
                               >
-                                {lesson.track === 'academic'
-                                  ? 'Academic'
-                                  : 'General Training'}
-                              </span>
-                            ) : null}
-                            <span className="ielts-time-chip mono">
-                              <Clock size={12} aria-hidden="true" />
-                              <span>{lesson.estimatedTotalMin}m</span>
-                            </span>
-                          </div>
-                        </div>
-
-                        <h3 className="ielts-lesson-title">{lesson.title}</h3>
-
-                        <div className="ielts-criteria-row">
-                          {lesson.targetCriteria.map((crit) => (
-                            <span
-                              key={crit}
-                              className="ielts-criterion-chip mono"
-                            >
-                              {crit.replace(/_/g, ' ')}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Unified 5-Segment Stage Progress Bar */}
-                        <div className="ielts-stage-progress-block">
-                          <div className="ielts-stage-progress-meta">
-                            <span>5-Stage Loop</span>
-                            <span
-                              className="mono"
-                              style={{
-                                color: lessonTone.textHex,
-                                fontWeight: 800,
-                              }}
-                            >
-                              {completedStages.length}/5 stages
-                            </span>
-                          </div>
-                          <div className="ielts-stage-segments">
-                            {IELTS_FIVE_STAGES.map((stage) => {
-                              const done = completedStages.includes(
-                                stage.index
-                              );
-                              return (
-                                <span
-                                  key={stage.key}
-                                  className={`ielts-stage-segment ${done ? 'is-done' : ''}`}
-                                  title={`${stage.index + 1}. ${stage.label}${done ? ' (Completed)' : ''}`}
-                                />
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        {/* Compact 1-Click Spiral Foundation Bridges back to u1–u24 */}
-                        <div
-                          className="ielts-spiral-bridges-wrap"
-                          data-tour={
-                            isFirstBridgeContainer
-                              ? 'ielts-spiral-bridges'
-                              : undefined
+                                <div className="ielts-lesson-dropped-top">
+                                  <span className="mono ielts-lesson-code">
+                                    {mod.code} · LESSON {paddedLessonNum}
+                                  </span>
+                                  <span className="ielts-diff-pill is-dropped">
+                                    Filtered Out
+                                  </span>
+                                </div>
+                                <div className="ielts-lesson-dropped-title">
+                                  {lesson.title}
+                                </div>
+                                <p className="ielts-lesson-dropped-note">
+                                  {`Hidden under ${selectedTrack === 'academic' ? 'Academic Track' : 'General Training Track'} filter — select All Tracks anytime to view.`}
+                                </p>
+                              </div>
+                            );
                           }
-                        >
-                          <span className="ielts-spiral-label">
-                            <Compass size={12} aria-hidden="true" />
-                            <span>Core Refresh:</span>
-                          </span>
-                          <div className="ielts-spiral-chips">
-                            {lesson.spiralBridges.map((bridge) => {
-                              const resolved =
-                                catalog.spiralBridgeLookup[bridge.coreLessonId];
-                              const unitLabel =
-                                resolved?.coreUnitNumber ??
-                                bridge.coreUnitId.replace(/^u/i, '');
-                              return (
-                                <Link
-                                  key={bridge.coreLessonId}
-                                  href={`/lessons/${bridge.coreLessonId}`}
-                                  className="ielts-spiral-chip mono"
-                                  title={`Unit ${unitLabel}: ${resolved?.coreLessonTitle ?? bridge.coreLessonId} (${bridge.prerequisiteSkillLabel})`}
-                                >
-                                  <span>{`U${unitLabel} →`}</span>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </div>
 
-                        <div className="ielts-lesson-card-footer">
-                          {lesson.isAuthored ? (
-                            <Link
-                              href={`/ielts/lessons/${lesson.id}`}
-                              className={`btn ${lessonPct === 100 ? 'btn-secondary' : 'btn-primary'} btn-sm`}
+                          const isFirstBridgeContainer =
+                            !firstBridgeMarkerAssigned.done &&
+                            lesson.spiralBridges.length > 0;
+                          if (isFirstBridgeContainer) {
+                            firstBridgeMarkerAssigned.done = true;
+                          }
+
+                          return (
+                            <div
+                              key={
+                                isJustAdded
+                                  ? `${lesson.id}-added-${filterDiff?.stamp}`
+                                  : lesson.id
+                              }
+                              className={`ielts-lesson-card ielts-quest-card ${lesson.isAuthored ? 'is-authored' : 'is-skeleton'} ${matchesTrack ? '' : 'is-other-track'} ${isJustAdded ? 'is-just-added' : ''} ${isCollapsedExtra ? 'ielts-stage-collapsed-extra' : ''}`}
                             >
-                              {lessonPct === 100 ? (
-                                <>
-                                  <CheckCircle2 size={15} aria-hidden="true" />
-                                  <span>Review ✓</span>
-                                </>
-                              ) : completedStages.length > 0 ? (
-                                <span>
-                                  Continue ({completedStages.length}/5) →
+                              <div className="ielts-quest-card-top">
+                                <svg
+                                  width="46"
+                                  height="46"
+                                  viewBox="0 0 46 46"
+                                  aria-hidden="true"
+                                  style={{ flexShrink: 0 }}
+                                >
+                                  <circle
+                                    cx="23"
+                                    cy="23"
+                                    r={cardRingR}
+                                    fill="none"
+                                    stroke={lessonTone.ringTrackHex}
+                                    strokeWidth="5"
+                                  />
+                                  <circle
+                                    cx="23"
+                                    cy="23"
+                                    r={cardRingR}
+                                    fill="none"
+                                    stroke={lessonTone.ringStrokeHex}
+                                    strokeWidth="5"
+                                    strokeLinecap="round"
+                                    strokeDasharray={cardRingCirc.toFixed(1)}
+                                    strokeDashoffset={lessonRingOffset.toFixed(
+                                      1
+                                    )}
+                                    transform="rotate(-90 23 23)"
+                                  />
+                                  <text
+                                    x="23"
+                                    y="27"
+                                    textAnchor="middle"
+                                    fontFamily="var(--font-ibm-plex-mono), monospace"
+                                    fontSize="12"
+                                    fontWeight="800"
+                                    fill={lessonTone.textHex}
+                                  >
+                                    {lessonPct === 100
+                                      ? '✓'
+                                      : `L${lesson.orderIndex}`}
+                                  </text>
+                                </svg>
+
+                                <div style={{ flex: 1, minWidth: 0 }}>
+                                  <div className="ielts-lesson-card-top">
+                                    <span className="mono ielts-lesson-code">
+                                      {mod.code} · LESSON {paddedLessonNum}
+                                    </span>
+                                    <div className="ielts-lesson-meta-pills">
+                                      {lessonPct === 100 ? (
+                                        <span className="badge badge-emerald">
+                                          Mastered ✓
+                                        </span>
+                                      ) : lesson.id === nextIeltsLesson?.id ? (
+                                        <span className="badge badge-current-quest">
+                                          Current
+                                        </span>
+                                      ) : null}
+                                      {isJustAdded ? (
+                                        <span className="ielts-diff-pill is-added">
+                                          Newly Added
+                                        </span>
+                                      ) : null}
+                                      {lesson.track !== 'both' ? (
+                                        <span
+                                          className={`badge ${
+                                            lesson.track === 'academic'
+                                              ? 'badge-teal'
+                                              : 'badge-amber'
+                                          }`}
+                                        >
+                                          {lesson.track === 'academic'
+                                            ? 'Academic'
+                                            : 'General Training'}
+                                        </span>
+                                      ) : null}
+                                      <span className="ielts-time-chip mono">
+                                        <Clock size={12} aria-hidden="true" />
+                                        <span>{lesson.estimatedTotalMin}m</span>
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <div className="ielts-lesson-title">
+                                    {lesson.title}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="ielts-criteria-row">
+                                {lesson.targetCriteria.map((crit) => (
+                                  <span
+                                    key={crit}
+                                    className="ielts-criterion-chip mono"
+                                  >
+                                    {crit.replace(/_/g, ' ')}
+                                  </span>
+                                ))}
+                              </div>
+
+                              {/* Unified 5-Segment Stage Progress Bar */}
+                              <div className="ielts-stage-progress-block">
+                                <div className="ielts-stage-progress-meta">
+                                  <span>5-Stage Loop</span>
+                                  <span
+                                    className="mono"
+                                    style={{
+                                      color: lessonTone.textHex,
+                                      fontWeight: 800,
+                                    }}
+                                  >
+                                    {completedStages.length}/5 stages
+                                  </span>
+                                </div>
+                                <div className="ielts-stage-segments">
+                                  {IELTS_FIVE_STAGES.map((stage) => {
+                                    const done = completedStages.includes(
+                                      stage.index
+                                    );
+                                    return (
+                                      <span
+                                        key={stage.key}
+                                        className={`ielts-stage-segment ${done ? 'is-done' : ''}`}
+                                        title={`${stage.index + 1}. ${stage.label}${done ? ' (Completed)' : ''}`}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              {/* Compact 1-Click Spiral Foundation Bridges back to u1–u24 */}
+                              <div
+                                className="ielts-spiral-bridges-wrap"
+                                data-tour={
+                                  isFirstBridgeContainer
+                                    ? 'ielts-spiral-bridges'
+                                    : undefined
+                                }
+                              >
+                                <span className="ielts-spiral-label">
+                                  <Compass size={12} aria-hidden="true" />
+                                  <span>Core Refresh:</span>
                                 </span>
-                              ) : (
-                                <span>Start Lesson →</span>
-                              )}
-                            </Link>
-                          ) : (
-                            <Link
-                              href={`/ielts/lessons/${lesson.id}`}
-                              className="btn btn-secondary btn-sm"
+                                <div className="ielts-spiral-chips">
+                                  {lesson.spiralBridges.map((bridge) => {
+                                    const resolved =
+                                      catalog.spiralBridgeLookup[
+                                        bridge.coreLessonId
+                                      ];
+                                    const unitLabel =
+                                      resolved?.coreUnitNumber ??
+                                      bridge.coreUnitId.replace(/^u/i, '');
+                                    return (
+                                      <Link
+                                        key={bridge.coreLessonId}
+                                        href={`/lessons/${bridge.coreLessonId}`}
+                                        className="ielts-spiral-chip mono"
+                                        title={`Unit ${unitLabel}: ${resolved?.coreLessonTitle ?? bridge.coreLessonId} (${bridge.prerequisiteSkillLabel})`}
+                                      >
+                                        <span>{`U${unitLabel} →`}</span>
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              <div className="ielts-lesson-card-footer">
+                                {lesson.isAuthored ? (
+                                  <Link
+                                    href={`/ielts/lessons/${lesson.id}`}
+                                    className={`btn ${lessonPct === 100 ? 'btn-secondary' : 'btn-primary'} btn-sm`}
+                                  >
+                                    {lessonPct === 100 ? (
+                                      <>
+                                        <CheckCircle2
+                                          size={15}
+                                          aria-hidden="true"
+                                        />
+                                        <span>Review ✓</span>
+                                      </>
+                                    ) : completedStages.length > 0 ? (
+                                      <span>
+                                        Continue ({completedStages.length}/5) →
+                                      </span>
+                                    ) : (
+                                      <span>Start Lesson →</span>
+                                    )}
+                                  </Link>
+                                ) : (
+                                  <Link
+                                    href={`/ielts/lessons/${lesson.id}`}
+                                    className="btn btn-secondary btn-sm"
+                                  >
+                                    <span>
+                                      Preview Wave {mod.deliveryWave} Blueprint
+                                      →
+                                    </span>
+                                  </Link>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="structured-lessons-list">
+                        {visibleLessons.map((lesson) => {
+                          const progress = progressByLessonId[lesson.id];
+                          const completedStages = normalizeIeltsCompletedStages(
+                            progress?.completedStages ?? []
+                          );
+                          const stepsDone = completedStages.length;
+                          const rowTone =
+                            stepsDone >= 5
+                              ? 'is-completed'
+                              : stepsDone > 0 ||
+                                  lesson.id === nextIeltsLesson?.id
+                                ? 'is-active'
+                                : 'is-upcoming';
+
+                          return (
+                            <div
+                              key={lesson.id}
+                              className={`structured-lesson-row ${rowTone}`}
                             >
-                              <span>Preview Wave {mod.deliveryWave} Blueprint →</span>
-                            </Link>
-                          )}
+                              <span
+                                className={`structured-lesson-orb mono ${rowTone}`}
+                                aria-hidden="true"
+                              >
+                                {stepsDone >= 5 ? (
+                                  <Check size={16} />
+                                ) : (
+                                  `L${lesson.orderIndex}`
+                                )}
+                              </span>
+
+                              <div className="structured-lesson-body">
+                                <div className="structured-lesson-meta-top">
+                                  {lesson.track !== 'both' ? (
+                                    <span
+                                      className={`badge ${lesson.track === 'academic' ? 'badge-teal' : 'badge-amber'}`}
+                                    >
+                                      {lesson.track === 'academic'
+                                        ? 'Academic'
+                                        : 'General Training'}
+                                    </span>
+                                  ) : (
+                                    <span className="badge badge-neutral">
+                                      Both Tracks
+                                    </span>
+                                  )}
+                                  <span className="structured-lesson-time">
+                                    {lesson.estimatedTotalMin}m ·{' '}
+                                    {lesson.targetCriteria.slice(0, 2).join(' · ')}
+                                  </span>
+                                  <span className="structured-lesson-steps-inline">
+                                    <span
+                                      className="today-step-dots"
+                                      aria-label={`${stepsDone} of 5 stages completed`}
+                                    >
+                                      {[0, 1, 2, 3, 4].map((dotIdx) => (
+                                        <span
+                                          key={dotIdx}
+                                          className={`today-step-dot ${dotIdx < stepsDone ? 'is-filled' : ''}`}
+                                          aria-hidden="true"
+                                        />
+                                      ))}
+                                    </span>
+                                    <span className="today-step-count mono">
+                                      {stepsDone}/5
+                                    </span>
+                                  </span>
+                                </div>
+                                <div className="structured-lesson-title">
+                                  {lesson.title}
+                                </div>
+                              </div>
+
+                              <Link
+                                href={`/ielts/lessons/${lesson.id}`}
+                                className={`btn ${rowTone === 'is-active' ? 'btn-primary' : 'btn-secondary'} btn-sm structured-lesson-cta`}
+                              >
+                                {stepsDone >= 5
+                                  ? 'Review'
+                                  : stepsDone > 0
+                                    ? 'Continue →'
+                                    : 'Start →'}
+                              </Link>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {viewMode === 'roadmap' && displayLessonsWithDiff.length > 4 ? (
+                      <button
+                        type="button"
+                        className="stage-units-expand-btn"
+                        aria-expanded={isShowingAll}
+                        onClick={() =>
+                          setShowAllByModule((prev) => ({
+                            ...prev,
+                            [mod.id]: !prev[mod.id],
+                          }))
+                        }
+                      >
+                        {isShowingAll
+                          ? `Show Focused 4-Lesson View ▲`
+                          : `Show All ${displayLessonsWithDiff.length} Lessons in ${mod.code} ▾`}
+                      </button>
+                    ) : null}
+
+                    <div className="stage-mastery-footer">
+                      <div className="stage-mastery-footer-main">
+                        <div className="stage-mastery-footer-head">
+                          <span className="stage-mastery-footer-label">
+                            STAGE MASTERY
+                          </span>
+                          <span
+                            className="stage-mastery-footer-pct mono"
+                            style={{
+                              color:
+                                modPct < 20 ? '#065F46' : modTone.textHex,
+                            }}
+                          >
+                            {modPct}%
+                          </span>
+                        </div>
+                        <div
+                          className="progress-track stage-mastery-footer-track"
+                          role="progressbar"
+                          aria-label={`${mod.code} Stage mastery`}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={modTone.clampedPct}
+                        >
+                          <div
+                            className={
+                              modPct < 20
+                                ? 'progress-fill-emerald'
+                                : modTone.fillClass
+                            }
+                            style={{ width: modTone.barWidthCss }}
+                          />
                         </div>
                       </div>
-                    );
-                  })}
+                      {modNextLesson ? (
+                        <Link
+                          href={`/ielts/lessons/${modNextLesson.id}`}
+                          className="btn btn-ghost btn-sm stage-mastery-footer-link"
+                        >
+                          Continue {mod.code} →
+                        </Link>
+                      ) : null}
                     </div>
                   </div>
                 ) : null}
@@ -1659,6 +2154,7 @@ export function IeltsHubClient({
           }
 
           if (mod.themeDossiers) {
+            const dossierTone = getProgressTone(100);
             return (
               <article
                 key={mod.id}
@@ -1675,16 +2171,49 @@ export function IeltsHubClient({
                       onClick={() => toggleModule(mod.id)}
                     >
                       <span className="ielts-module-trigger-left">
-                        <span
-                          className="ielts-module-icon-medallion"
+                        <svg
+                          width="52"
+                          height="52"
+                          viewBox="0 0 48 48"
                           aria-hidden="true"
+                          className="stage-mastery-ring-svg"
                         >
-                          <Layers size={22} />
-                        </span>
+                          <circle
+                            cx="24"
+                            cy="24"
+                            r={stageRingR}
+                            fill="none"
+                            stroke="#FDE68A"
+                            strokeWidth="4.5"
+                          />
+                          <circle
+                            cx="24"
+                            cy="24"
+                            r={stageRingR}
+                            fill="none"
+                            stroke="#D97706"
+                            strokeWidth="4.5"
+                            strokeLinecap="round"
+                            strokeDasharray={stageRingCirc.toFixed(1)}
+                            strokeDashoffset="0"
+                            transform="rotate(-90 24 24)"
+                          />
+                          <text
+                            x="24"
+                            y="28"
+                            textAnchor="middle"
+                            fontFamily="var(--font-ibm-plex-mono), monospace"
+                            fontSize="12"
+                            fontWeight="800"
+                            fill="#78350F"
+                          >
+                            12
+                          </text>
+                        </svg>
                         <span className="ielts-module-title-block">
                           <span className="ielts-module-badges">
-                            <span className="ielts-module-code-pill mono">
-                              {mod.code}
+                            <span className="stage-command-eyebrow mono">
+                              STAGE {stageNum} · {mod.code}
                             </span>
                             <span className="badge badge-neutral">
                               <Layers size={13} aria-hidden="true" />
@@ -1704,6 +2233,10 @@ export function IeltsHubClient({
                       </span>
 
                       <span className="ielts-module-trigger-right">
+                        <span className="badge badge-neutral mono stage-completed-pill">
+                          {mod.themeDossiers.length}/{mod.themeDossiers.length}{' '}
+                          Live
+                        </span>
                         <span className="ielts-chevron-medallion">
                           <span>{isExpanded ? 'Hide' : 'Explore'}</span>
                           <ChevronDown
@@ -1722,61 +2255,150 @@ export function IeltsHubClient({
                     id={`ielts-mod-panel-${mod.id}`}
                     className="ielts-module-accordion-panel"
                   >
-                    <div className="ielts-dossiers-grid">
-                  {mod.themeDossiers.map((dossier) => {
-                    const themeMeta = catalog.macroThemes.find(
-                      (t) => t.id === dossier.macroThemeId
-                    );
-                    return (
-                      <div
-                        key={dossier.id}
-                        className={`ielts-dossier-card ${dossier.isAuthored ? 'is-authored' : ''}`}
-                      >
-                        <div className="ielts-dossier-top">
-                          <span className="mono ielts-lesson-code">
-                            Theme {dossier.orderIndex}
-                          </span>
-                          <span className="badge badge-neutral mono">
-                            {dossier.plannedCollocationClusterCount} collocations
-                            · {dossier.plannedThesisDebatePairCount} debates
-                          </span>
-                        </div>
-                        <h3 className="ielts-dossier-title">{dossier.title}</h3>
-                        {themeMeta ? (
-                          <p className="ielts-dossier-focus">
-                            {themeMeta.domainFocus}
-                          </p>
-                        ) : null}
-
-                        <div className="ielts-dossier-linked-pills">
-                          {dossier.linkedLessonIds.map((lid) => (
-                            <Link
-                              key={lid}
-                              href={`/ielts/lessons/${lid}`}
-                              className="ielts-dossier-lesson-pill mono"
-                              title={lessonTitleById[lid] ?? lid}
+                    {viewMode === 'roadmap' ? (
+                      <div className="ielts-dossiers-grid">
+                        {mod.themeDossiers.map((dossier) => {
+                          const themeMeta = catalog.macroThemes.find(
+                            (t) => t.id === dossier.macroThemeId
+                          );
+                          return (
+                            <div
+                              key={dossier.id}
+                              className={`ielts-dossier-card ielts-quest-card ${dossier.isAuthored ? 'is-authored' : ''}`}
                             >
-                              <span>{formatLinkedLessonChip(lid)}</span>
-                              <ArrowRight size={11} aria-hidden="true" />
-                            </Link>
-                          ))}
-                        </div>
+                              <div className="ielts-quest-card-top">
+                                <svg
+                                  width="46"
+                                  height="46"
+                                  viewBox="0 0 46 46"
+                                  aria-hidden="true"
+                                  style={{ flexShrink: 0 }}
+                                >
+                                  <circle
+                                    cx="23"
+                                    cy="23"
+                                    r={cardRingR}
+                                    fill="none"
+                                    stroke="#FDE68A"
+                                    strokeWidth="5"
+                                  />
+                                  <circle
+                                    cx="23"
+                                    cy="23"
+                                    r={cardRingR}
+                                    fill="none"
+                                    stroke={dossierTone.ringStrokeHex}
+                                    strokeWidth="5"
+                                    strokeLinecap="round"
+                                    strokeDasharray={cardRingCirc.toFixed(1)}
+                                    strokeDashoffset="0"
+                                    transform="rotate(-90 23 23)"
+                                  />
+                                  <text
+                                    x="23"
+                                    y="27"
+                                    textAnchor="middle"
+                                    fontFamily="var(--font-ibm-plex-mono), monospace"
+                                    fontSize="12"
+                                    fontWeight="800"
+                                    fill="#78350F"
+                                  >
+                                    D{dossier.orderIndex}
+                                  </text>
+                                </svg>
+                                <div style={{ flex: 1, minWidth: 0 }}>
+                                  <div className="ielts-dossier-top">
+                                    <span className="mono ielts-lesson-code">
+                                      Theme {dossier.orderIndex}
+                                    </span>
+                                    <span className="badge badge-neutral mono">
+                                      {dossier.plannedCollocationClusterCount}{' '}
+                                      collocations ·{' '}
+                                      {dossier.plannedThesisDebatePairCount}{' '}
+                                      debates
+                                    </span>
+                                  </div>
+                                  <div className="ielts-dossier-title">
+                                    {dossier.title}
+                                  </div>
+                                </div>
+                              </div>
+                              {themeMeta ? (
+                                <p className="ielts-dossier-focus">
+                                  {themeMeta.domainFocus}
+                                </p>
+                              ) : null}
 
-                        {dossier.isAuthored ? (
-                          <div className="ielts-dossier-card-footer">
+                              <div className="ielts-dossier-linked-pills">
+                                {dossier.linkedLessonIds.map((lid) => (
+                                  <Link
+                                    key={lid}
+                                    href={`/ielts/lessons/${lid}`}
+                                    className="ielts-dossier-lesson-pill mono"
+                                    title={lessonTitleById[lid] ?? lid}
+                                  >
+                                    <span>{formatLinkedLessonChip(lid)}</span>
+                                    <ArrowRight size={11} aria-hidden="true" />
+                                  </Link>
+                                ))}
+                              </div>
+
+                              {dossier.isAuthored ? (
+                                <div className="ielts-dossier-card-footer">
+                                  <button
+                                    type="button"
+                                    className="btn btn-secondary btn-sm"
+                                    onClick={() => openDossierModal(dossier.id)}
+                                  >
+                                    <span>
+                                      Open Idea &amp; Collocation Dossier →
+                                    </span>
+                                  </button>
+                                </div>
+                              ) : null}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="structured-lessons-list">
+                        {mod.themeDossiers.map((dossier) => (
+                          <div
+                            key={dossier.id}
+                            className="structured-lesson-row is-active"
+                          >
+                            <span
+                              className="structured-lesson-orb mono is-active"
+                              aria-hidden="true"
+                            >
+                              D{dossier.orderIndex}
+                            </span>
+                            <div className="structured-lesson-body">
+                              <div className="structured-lesson-meta-top">
+                                <span className="badge badge-gold">
+                                  Theme {dossier.orderIndex}
+                                </span>
+                                <span className="structured-lesson-time">
+                                  {dossier.plannedCollocationClusterCount}{' '}
+                                  collocations ·{' '}
+                                  {dossier.plannedThesisDebatePairCount} debates
+                                </span>
+                              </div>
+                              <div className="structured-lesson-title">
+                                {dossier.title}
+                              </div>
+                            </div>
                             <button
                               type="button"
-                              className="btn btn-secondary btn-sm"
+                              className="btn btn-secondary btn-sm structured-lesson-cta"
                               onClick={() => openDossierModal(dossier.id)}
                             >
-                              <span>Open Idea &amp; Collocation Dossier →</span>
+                              Open Idea &amp; Collocation Dossier →
                             </button>
                           </div>
-                        ) : null}
+                        ))}
                       </div>
-                    );
-                  })}
-                    </div>
+                    )}
                   </div>
                 ) : null}
               </article>
@@ -1798,6 +2420,11 @@ export function IeltsHubClient({
             const completedMockCount = Object.keys(
               m8Summary.latestAttemptBySlotId
             ).length;
+            const m8Pct = Math.round((completedMockCount / 6) * 100);
+            const m8Tone = getProgressTone(m8Pct);
+            const m8RingOffset =
+              stageRingCirc -
+              (m8Tone.ringEffectivePct / 100) * stageRingCirc;
 
             return (
               <article
@@ -1818,16 +2445,49 @@ export function IeltsHubClient({
                       onClick={() => toggleModule(mod.id)}
                     >
                       <span className="ielts-m8-capstone-head-left">
-                        <span
-                          className="ielts-m8-trophy-medallion"
+                        <svg
+                          width="52"
+                          height="52"
+                          viewBox="0 0 48 48"
                           aria-hidden="true"
+                          className="stage-mastery-ring-svg"
                         >
-                          <Trophy size={26} />
-                        </span>
+                          <circle
+                            cx="24"
+                            cy="24"
+                            r={stageRingR}
+                            fill="none"
+                            stroke="rgba(255,255,255,0.2)"
+                            strokeWidth="4.5"
+                          />
+                          <circle
+                            cx="24"
+                            cy="24"
+                            r={stageRingR}
+                            fill="none"
+                            stroke="#F5C469"
+                            strokeWidth="4.5"
+                            strokeLinecap="round"
+                            strokeDasharray={stageRingCirc.toFixed(1)}
+                            strokeDashoffset={m8RingOffset.toFixed(1)}
+                            transform="rotate(-90 24 24)"
+                          />
+                          <text
+                            x="24"
+                            y="28"
+                            textAnchor="middle"
+                            fontFamily="var(--font-ibm-plex-mono), monospace"
+                            fontSize="12"
+                            fontWeight="800"
+                            fill="#FDE68A"
+                          >
+                            {m8Pct}%
+                          </text>
+                        </svg>
                         <span className="ielts-module-title-block">
                           <span className="ielts-module-badges">
                             <span className="ielts-m8-gold-code mono">
-                              {mod.code} · CAPSTONE ARENA
+                              STAGE {stageNum} · {mod.code} · CAPSTONE ARENA
                             </span>
                           </span>
                           <span className="ielts-m8-capstone-title">
@@ -1867,182 +2527,35 @@ export function IeltsHubClient({
                     className="ielts-module-accordion-panel"
                   >
                     <div className="ielts-m8-tiers-stack">
-                  {/* Tier 1: Featured Full-Width Spaced Recall Vault Hero Card */}
-                  {vaultSlot ? (
-                    <div className="ielts-m8-tier-block">
-                      <div className="ielts-m8-tier-label">
-                        <Sparkles size={14} aria-hidden="true" />
-                        <span>
-                          Tier 1 · Daily Closed-Book Memory Retention Engine
-                        </span>
-                      </div>
-                      <div
-                        id="ielts-m8-recall-vault"
-                        className="ielts-mock-card is-live-m8 ielts-m8-vault-hero"
-                      >
-                        <div className="ielts-m8-vault-hero-copy">
-                          <div className="ielts-lesson-card-top">
-                            <span className="ielts-m8-vault-kicker mono">
-                              SPACED RECALL VAULT · 1d → 3d → 7d → 14d →
-                              MASTERED
-                            </span>
-                            <span className="ielts-time-chip mono">
-                              <Clock size={12} aria-hidden="true" />
-                              <span>{vaultSlot.durationMin}m</span>
+                      {/* Tier 1: Featured Full-Width Spaced Recall Vault Hero Card */}
+                      {vaultSlot ? (
+                        <div className="ielts-m8-tier-block">
+                          <div className="ielts-m8-tier-label">
+                            <Sparkles size={14} aria-hidden="true" />
+                            <span>
+                              Tier 1 · Daily Closed-Book Memory Retention Engine
                             </span>
                           </div>
-                          <h3 className="ielts-m8-hero-card-title">
-                            {vaultSlot.title}
-                          </h3>
-                          <div className="ielts-criteria-row">
-                            {vaultSlot.coveredPapers.map((p) => (
-                              <span
-                                key={p}
-                                className="ielts-criterion-chip mono"
-                              >
-                                {p.replace(/_/g, ' ')}
-                              </span>
-                            ))}
-                            <span
-                              className={`badge mono ${
-                                m8Summary.dueRecallCount > 0
-                                  ? 'badge-amber'
-                                  : 'badge-emerald'
-                              }`}
-                            >
-                              {m8Summary.dueRecallCount} Due ·{' '}
-                              {m8Summary.masteredRecallCount} Mastered
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="ielts-m8-vault-hero-cta">
-                          <Link
-                            href={`/ielts/simulations/${vaultSlot.id}`}
-                            className="btn btn-primary"
+                          <div
+                            id="ielts-m8-recall-vault"
+                            className="ielts-mock-card is-live-m8 ielts-m8-vault-hero"
                           >
-                            <span>Open Spaced Recall Vault →</span>
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {/* Tier 2: 2-Column Championship Full 165m Mock Exams */}
-                  {fullMockSlots.length > 0 ? (
-                    <div id="ielts-m8-full-mocks" className="ielts-m8-tier-block">
-                      <div className="ielts-m8-tier-label">
-                        <Trophy size={14} aria-hidden="true" />
-                        <span>
-                          Tier 2 · Official 4-Paper Full-Length Mock
-                          Championships (165 Minutes)
-                        </span>
-                      </div>
-                      <div className="ielts-m8-full-mocks-grid">
-                        {fullMockSlots.map((sim) => {
-                          const latestAttempt =
-                            m8Summary.latestAttemptBySlotId[sim.id] ?? null;
-                          const isAcademicMock =
-                            sim.mode === 'full_mock_academic';
-
-                          return (
-                            <div
-                              key={sim.id}
-                              className="ielts-mock-card is-live-m8 ielts-m8-full-mock-card"
-                            >
+                            <div className="ielts-m8-vault-hero-copy">
                               <div className="ielts-lesson-card-top">
-                                <span className="ielts-m8-championship-ribbon mono">
-                                  <Trophy size={12} aria-hidden="true" />
-                                  <span>
-                                    FULL 4-PAPER EXAM · {sim.durationMin} MIN
-                                  </span>
-                                </span>
-                                <span
-                                  className={`badge ${isAcademicMock ? 'badge-teal' : 'badge-amber'}`}
-                                >
-                                  {isAcademicMock
-                                    ? 'Academic'
-                                    : 'General Training'}
-                                </span>
-                              </div>
-                              <h3 className="ielts-m8-hero-card-title">
-                                {sim.title}
-                              </h3>
-                              <div className="ielts-criteria-row">
-                                {sim.coveredPapers.map((p) => (
-                                  <span
-                                    key={p}
-                                    className="ielts-criterion-chip mono"
-                                  >
-                                    {p.replace(/_/g, ' ')}
-                                  </span>
-                                ))}
-                                <span className="badge badge-gold mono">
-                                  40 Listening Qs · 40 Reading Qs · 90s/Item Pace
-                                </span>
-                              </div>
-
-                              {latestAttempt ? (
-                                <div className="ielts-mock-card-status-row">
-                                  <span className="badge badge-gold mono">
-                                    Best / Latest: Band{' '}
-                                    {latestAttempt.overallBand.toFixed(1)}
-                                  </span>
-                                </div>
-                              ) : null}
-
-                              <div className="ielts-dossier-card-footer">
-                                <Link
-                                  href={`/ielts/simulations/${sim.id}`}
-                                  className="btn btn-primary"
-                                >
-                                  <span>Start Full Mock Exam →</span>
-                                </Link>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {/* Tier 3: 4-Card Official Single-Paper One-Skill Retake Grid */}
-                  {retakeSlots.length > 0 ? (
-                    <div className="ielts-m8-tier-block">
-                      <div className="ielts-m8-tier-label">
-                        <Target size={14} aria-hidden="true" />
-                        <span>
-                          Tier 3 · Official Single-Paper One-Skill Retake
-                          Simulators
-                        </span>
-                      </div>
-                      <div className="ielts-m8-retakes-grid">
-                        {retakeSlots.map((sim) => {
-                          const latestAttempt =
-                            m8Summary.latestAttemptBySlotId[sim.id] ?? null;
-                          const primaryPaper = sim.coveredPapers[0] ?? 'reading';
-                          const RetakeIcon = getPaperIcon(primaryPaper);
-
-                          return (
-                            <div
-                              key={sim.id}
-                              className="ielts-mock-card is-live-m8 ielts-m8-retake-card"
-                            >
-                              <div className="ielts-lesson-card-top">
-                                <span className="ielts-m8-retake-icon-badge">
-                                  <RetakeIcon size={14} aria-hidden="true" />
-                                  <span className="mono">One-Skill Retake</span>
+                                <span className="ielts-m8-vault-kicker mono">
+                                  SPACED RECALL VAULT · 1d → 3d → 7d → 14d →
+                                  MASTERED
                                 </span>
                                 <span className="ielts-time-chip mono">
                                   <Clock size={12} aria-hidden="true" />
-                                  <span>{sim.durationMin}m</span>
+                                  <span>{vaultSlot.durationMin}m</span>
                                 </span>
                               </div>
-                              <h3 className="ielts-dossier-title">
-                                {sim.title}
-                              </h3>
+                              <div className="ielts-m8-hero-card-title">
+                                {vaultSlot.title}
+                              </div>
                               <div className="ielts-criteria-row">
-                                {sim.coveredPapers.map((p) => (
+                                {vaultSlot.coveredPapers.map((p) => (
                                   <span
                                     key={p}
                                     className="ielts-criterion-chip mono"
@@ -2050,37 +2563,261 @@ export function IeltsHubClient({
                                     {p.replace(/_/g, ' ')}
                                   </span>
                                 ))}
-                                {sim.id === 'ielts-m8-s4' ||
-                                sim.id === 'ielts-m8-s5' ? (
-                                  <span className="badge badge-gold mono">
-                                    40 Qs · Official Endurance
-                                  </span>
-                                ) : null}
-                              </div>
-
-                              {latestAttempt ? (
-                                <div className="ielts-mock-card-status-row">
-                                  <span className="badge badge-gold mono">
-                                    Best / Latest: Band{' '}
-                                    {latestAttempt.overallBand.toFixed(1)}
-                                  </span>
-                                </div>
-                              ) : null}
-
-                              <div className="ielts-dossier-card-footer">
-                                <Link
-                                  href={`/ielts/simulations/${sim.id}`}
-                                  className="btn btn-secondary btn-sm"
+                                <span
+                                  className={`badge mono ${
+                                    m8Summary.dueRecallCount > 0
+                                      ? 'badge-amber'
+                                      : 'badge-emerald'
+                                  }`}
                                 >
-                                  <span>Launch One-Skill Retake →</span>
-                                </Link>
+                                  {m8Summary.dueRecallCount} Due ·{' '}
+                                  {m8Summary.masteredRecallCount} Mastered
+                                </span>
                               </div>
                             </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : null}
+
+                            <div className="ielts-m8-vault-hero-cta">
+                              <Link
+                                href={`/ielts/simulations/${vaultSlot.id}`}
+                                className="btn btn-primary"
+                              >
+                                <span>Open Spaced Recall Vault →</span>
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {viewMode === 'structured' ? (
+                        <div className="structured-lessons-list">
+                          {[...fullMockSlots, ...retakeSlots].map(
+                            (sim, sIdx) => {
+                              const latestAttempt =
+                                m8Summary.latestAttemptBySlotId[sim.id] ?? null;
+                              const rowTone = latestAttempt
+                                ? 'is-completed'
+                                : 'is-active';
+                              return (
+                                <div
+                                  key={sim.id}
+                                  className={`structured-lesson-row ${rowTone}`}
+                                >
+                                  <span
+                                    className={`structured-lesson-orb mono ${rowTone}`}
+                                    aria-hidden="true"
+                                  >
+                                    S{sIdx + 2}
+                                  </span>
+                                  <div className="structured-lesson-body">
+                                    <div className="structured-lesson-meta-top">
+                                      <span className="badge badge-gold mono">
+                                        {sim.durationMin}m
+                                      </span>
+                                      <span className="structured-lesson-time">
+                                        40 Listening Qs · 40 Reading Qs · Form
+                                        A/B
+                                      </span>
+                                      {latestAttempt ? (
+                                        <span className="badge badge-emerald mono">
+                                          Band{' '}
+                                          {latestAttempt.overallBand.toFixed(1)}
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                    <div className="structured-lesson-title">
+                                      {sim.title}
+                                    </div>
+                                  </div>
+                                  <Link
+                                    href={`/ielts/simulations/${sim.id}`}
+                                    className="btn btn-primary btn-sm structured-lesson-cta"
+                                  >
+                                    Launch →
+                                  </Link>
+                                </div>
+                              );
+                            }
+                          )}
+                        </div>
+                      ) : (
+                        <>
+                          {/* Tier 2: 2-Column Championship Full 165m Mock Exams */}
+                          {fullMockSlots.length > 0 ? (
+                            <div
+                              id="ielts-m8-full-mocks"
+                              className="ielts-m8-tier-block"
+                            >
+                              <div className="ielts-m8-tier-label">
+                                <Trophy size={14} aria-hidden="true" />
+                                <span>
+                                  Tier 2 · Official 4-Paper Full-Length Mock
+                                  Championships (165 Minutes)
+                                </span>
+                              </div>
+                              <div className="ielts-m8-full-mocks-grid">
+                                {fullMockSlots.map((sim) => {
+                                  const latestAttempt =
+                                    m8Summary.latestAttemptBySlotId[sim.id] ??
+                                    null;
+                                  const isAcademicMock =
+                                    sim.mode === 'full_mock_academic';
+
+                                  return (
+                                    <div
+                                      key={sim.id}
+                                      className="ielts-mock-card is-live-m8 ielts-m8-full-mock-card"
+                                    >
+                                      <div className="ielts-lesson-card-top">
+                                        <span className="ielts-m8-championship-ribbon mono">
+                                          <Trophy
+                                            size={12}
+                                            aria-hidden="true"
+                                          />
+                                          <span>
+                                            FULL 4-PAPER EXAM ·{' '}
+                                            {sim.durationMin} MIN
+                                          </span>
+                                        </span>
+                                        <span
+                                          className={`badge ${isAcademicMock ? 'badge-teal' : 'badge-amber'}`}
+                                        >
+                                          {isAcademicMock
+                                            ? 'Academic'
+                                            : 'General Training'}
+                                        </span>
+                                      </div>
+                                      <div className="ielts-m8-hero-card-title">
+                                        {sim.title}
+                                      </div>
+                                      <div className="ielts-criteria-row">
+                                        {sim.coveredPapers.map((p) => (
+                                          <span
+                                            key={p}
+                                            className="ielts-criterion-chip mono"
+                                          >
+                                            {p.replace(/_/g, ' ')}
+                                          </span>
+                                        ))}
+                                        <span className="badge badge-gold mono">
+                                          40 Listening Qs · 40 Reading Qs ·
+                                          90s/Item Pace
+                                        </span>
+                                      </div>
+
+                                      {latestAttempt ? (
+                                        <div className="ielts-mock-card-status-row">
+                                          <span className="badge badge-gold mono">
+                                            Best / Latest: Band{' '}
+                                            {latestAttempt.overallBand.toFixed(
+                                              1
+                                            )}
+                                          </span>
+                                        </div>
+                                      ) : null}
+
+                                      <div className="ielts-dossier-card-footer">
+                                        <Link
+                                          href={`/ielts/simulations/${sim.id}`}
+                                          className="btn btn-primary"
+                                        >
+                                          <span>Start Full Mock Exam →</span>
+                                        </Link>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ) : null}
+
+                          {/* Tier 3: 4-Card Official Single-Paper One-Skill Retake Grid */}
+                          {retakeSlots.length > 0 ? (
+                            <div className="ielts-m8-tier-block">
+                              <div className="ielts-m8-tier-label">
+                                <Target size={14} aria-hidden="true" />
+                                <span>
+                                  Tier 3 · Official Single-Paper One-Skill
+                                  Retake Simulators
+                                </span>
+                              </div>
+                              <div className="ielts-m8-retakes-grid">
+                                {retakeSlots.map((sim) => {
+                                  const latestAttempt =
+                                    m8Summary.latestAttemptBySlotId[sim.id] ??
+                                    null;
+                                  const primaryPaper =
+                                    sim.coveredPapers[0] ?? 'reading';
+                                  const RetakeIcon = getPaperIcon(primaryPaper);
+
+                                  return (
+                                    <div
+                                      key={sim.id}
+                                      className="ielts-mock-card is-live-m8 ielts-m8-retake-card"
+                                    >
+                                      <div className="ielts-lesson-card-top">
+                                        <span className="ielts-m8-retake-icon-badge">
+                                          <RetakeIcon
+                                            size={14}
+                                            aria-hidden="true"
+                                          />
+                                          <span className="mono">
+                                            One-Skill Retake
+                                          </span>
+                                        </span>
+                                        <span className="ielts-time-chip mono">
+                                          <Clock size={12} aria-hidden="true" />
+                                          <span>{sim.durationMin}m</span>
+                                        </span>
+                                      </div>
+                                      <div className="ielts-dossier-title">
+                                        {sim.title}
+                                      </div>
+                                      <div className="ielts-criteria-row">
+                                        {sim.coveredPapers.map((p) => (
+                                          <span
+                                            key={p}
+                                            className="ielts-criterion-chip mono"
+                                          >
+                                            {p.replace(/_/g, ' ')}
+                                          </span>
+                                        ))}
+                                        {sim.id === 'ielts-m8-s4' ||
+                                        sim.id === 'ielts-m8-s5' ? (
+                                          <span className="badge badge-gold mono">
+                                            40 Qs · Official Endurance
+                                          </span>
+                                        ) : null}
+                                      </div>
+
+                                      {latestAttempt ? (
+                                        <div className="ielts-mock-card-status-row">
+                                          <span className="badge badge-gold mono">
+                                            Best / Latest: Band{' '}
+                                            {latestAttempt.overallBand.toFixed(
+                                              1
+                                            )}
+                                          </span>
+                                        </div>
+                                      ) : null}
+
+                                      <div className="ielts-dossier-card-footer">
+                                        <Link
+                                          href={`/ielts/simulations/${sim.id}`}
+                                          className="btn btn-secondary btn-sm"
+                                        >
+                                          <span>
+                                            Launch One-Skill Retake →
+                                          </span>
+                                        </Link>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ) : null}
+                        </>
+                      )}
                     </div>
                   </div>
                 ) : null}
@@ -2289,9 +3026,9 @@ export function IeltsHubClient({
                         className="ielts-collocation-card"
                       >
                         <div className="ielts-collocation-card-head">
-                          <h3 className="ielts-collocation-phrase">
+                          <div className="ielts-collocation-phrase">
                             {cluster.phrase}
-                          </h3>
+                          </div>
                           <span className="badge badge-neutral mono">
                             {cluster.partOfSpeechOrPattern}
                           </span>
@@ -2355,9 +3092,9 @@ export function IeltsHubClient({
                         <span className="badge badge-gold mono">
                           Debate {idx + 1}
                         </span>
-                        <h3 className="ielts-debate-question">
+                        <div className="ielts-debate-question">
                           {pair.debateQuestion}
-                        </h3>
+                        </div>
                       </div>
 
                       <div className="ielts-debate-pair-grid">
@@ -2502,9 +3239,9 @@ export function IeltsHubClient({
                       <span className="badge badge-emerald">
                         Concession–Refutation Question
                       </span>
-                      <h3 className="ielts-debate-question">
+                      <div className="ielts-debate-question">
                         {forgeEvaluation.activePair.debateQuestion}
-                      </h3>
+                      </div>
                     </div>
                     <div className="ielts-debate-pair-grid">
                       <div className="ielts-debate-side is-prop">
