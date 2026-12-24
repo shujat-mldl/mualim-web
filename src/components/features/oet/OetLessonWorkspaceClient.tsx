@@ -1,15 +1,23 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
   Clock,
   Sparkles,
-  Stethoscope,
   Volume2,
 } from 'lucide-react';
 import { OetCaseNoteWritingStudio } from '@/components/features/oet/OetCaseNoteWritingStudio';
@@ -35,6 +43,7 @@ import {
   OET_FIVE_STAGES,
 } from '@/lib/oet/score-math';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CoreSpiralBridgeTarget,
   OetActiveProfession,
@@ -83,6 +92,7 @@ export function OetLessonWorkspaceClient({
   const [activeProfession, setActiveProfession] =
     useState<OetActiveProfession>(initialProfession);
   const [activeStage, setActiveStage] = useState<number>(initialStageIndex);
+  const stepperTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [completedStages, setCompletedStages] = useState<number[]>(
     normalizeOetCompletedStages(initialProgress.completedStages)
   );
@@ -159,6 +169,12 @@ export function OetLessonWorkspaceClient({
     () => computeOetLessonCompletionPct(completedStages),
     [completedStages]
   );
+  const stepTone = getProgressTone(completionPct);
+  const highestMastered =
+    completedStages.length > 0 ? Math.max(...completedStages) : 0;
+  const progressAnchor = Math.max(activeStage, highestMastered);
+  const stepperProgressPct = Math.round((progressAnchor / 4) * 100);
+  const stepperTone = getProgressTone(stepperProgressPct);
 
   function goToStage(nextIdx: number) {
     stopSpeechPlayback();
@@ -171,6 +187,27 @@ export function OetLessonWorkspaceClient({
     router.replace(`/oet/lessons/${slot.id}?stage=${clamped + 1}${profParam}`, {
       scroll: false,
     });
+  }
+
+  function handleStepperKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) {
+    const count = OET_FIVE_STAGES.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % count;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = count - 1;
+    }
+    if (nextIndex === null || nextIndex === currentIndex) return;
+    event.preventDefault();
+    goToStage(nextIndex);
+    stepperTabRefs.current[nextIndex]?.focus();
   }
 
   function handleCompleteStageAndAdvance(
@@ -198,15 +235,37 @@ export function OetLessonWorkspaceClient({
   if (!authoredLesson) {
     return (
       <div className="oet-lesson-shell">
-        <header className="oet-hero-banner">
-          <span className="oet-gold-crest">
-            {moduleCode}-L{slot.orderIndex} · WAVE OET-{slot.deliveryWave}{' '}
-            PREVIEW
-          </span>
-          <h1 className="oet-hero-title">{slot.title}</h1>
-          <p className="oet-hero-subtitle">{slot.summary}</p>
+        <header className="lesson-stage-header">
+          <div className="lesson-stage-top-links">
+            <div className="lesson-stage-node-pills">
+              <Link href="/oet" className="lesson-node-link">
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>OET Healthcare · {moduleCode}</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lesson-stage-title-row">
+            <div>
+              <h1 className="lesson-stage-heading">
+                {moduleCode}-L{slot.orderIndex} · {slot.title}
+              </h1>
+              <div className="lesson-stage-meta">
+                <span className="badge badge-stage-prominent">
+                  {moduleTitle}
+                </span>
+                <span>Wave OET-{slot.deliveryWave} Preview</span>
+              </div>
+            </div>
+            <div className="lesson-stage-right-pills">
+              <span className="badge badge-amber mono">
+                Wave OET-{slot.deliveryWave}
+              </span>
+            </div>
+          </div>
         </header>
         <section className="oet-stage-panel">
+          <p className="oet-module-subtitle">{slot.summary}</p>
           <p className="oet-module-subtitle">
             This skill studio launches in Wave OET-{slot.deliveryWave}. Explore
             live Stage 1 lessons (O1-L1 through O1-L4) in the OET Healthcare
@@ -311,51 +370,105 @@ export function OetLessonWorkspaceClient({
 
   return (
     <div className="oet-lesson-shell">
-      {/* Lesson Command Header */}
-      <header className="oet-hero-banner">
-        <div className="oet-hero-top">
-          <div className="oet-hero-identity">
-            <span className="oet-gold-crest">
-              <Stethoscope size={14} aria-hidden="true" />
-              <span>
-                {moduleCode}-L{slot.orderIndex} · {moduleTitle}
-              </span>
-            </span>
-            <h1 className="oet-hero-title">{slot.title}</h1>
-            <p className="oet-hero-subtitle">
-              {briefing.examPaperLabel} · {briefing.timeBudgetLabel} ·{' '}
-              {completedStages.length}/5 Stages ({completionPct}%)
-            </p>
+      {/* Unified "Units" Daylight Lesson Header */}
+      <header className="lesson-stage-header">
+        <div className="lesson-stage-top-links">
+          <div className="lesson-stage-node-pills">
+            <Link href="/oet" className="lesson-node-link">
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>OET Healthcare · {moduleCode}</span>
+            </Link>
           </div>
-          <Link href="/oet" className="btn btn-outline-teal">
-            <ArrowLeft size={15} aria-hidden="true" />
-            <span>Back to OET Hub</span>
-          </Link>
+        </div>
+
+        <div className="lesson-stage-title-row">
+          <div>
+            <h1 className="lesson-stage-heading">
+              {moduleCode}-L{slot.orderIndex} · {slot.title}
+            </h1>
+            <div className="lesson-stage-meta">
+              <span className="badge badge-stage-prominent">{moduleTitle}</span>
+              <span>
+                {briefing.examPaperLabel} · {briefing.timeBudgetLabel}
+              </span>
+            </div>
+          </div>
+
+          <div className="lesson-stage-right-pills">
+            <span
+              className="badge"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                fontSize: '14px',
+                fontWeight: 800,
+                background: stepTone.pillBgHex,
+                border: `1.5px solid ${stepTone.pillBorderHex}`,
+                color: stepTone.textHex,
+              }}
+            >
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>{completedStages.length} of 5 Stages Completed</span>
+            </span>
+          </div>
         </div>
       </header>
 
-      {/* 5-Stage Clinical Apprenticeship Connected Stepper */}
+      {/* Connected Filament 5-Stage Clinical Orb Stepper */}
       <nav
-        className="oet-stepper"
+        className="stepper stepper-connected oet-connected-stepper"
         data-tour="oet-lesson-stepper"
+        role="tablist"
         aria-label="OET 5-stage clinical lesson navigation"
+        style={
+          {
+            '--stepper-progress': `${stepperProgressPct}%`,
+            '--stepper-fill-color': stepperTone.ringStrokeHex,
+          } as CSSProperties
+        }
       >
+        <div className="stepper-filament-track" aria-hidden="true">
+          <div className="stepper-filament-fill" />
+        </div>
+
         {OET_FIVE_STAGES.map((stage) => {
           const isDone = completedStages.includes(stage.index);
           const isActive = activeStage === stage.index;
           return (
             <button
               key={stage.key}
+              ref={(el) => {
+                stepperTabRefs.current[stage.index] = el;
+              }}
               type="button"
-              className={`oet-step-tab${isActive ? ' is-active' : ''}${isDone ? ' is-done' : ''}`}
+              role="tab"
+              aria-selected={isActive}
               aria-current={isActive ? 'step' : undefined}
+              tabIndex={isActive ? 0 : -1}
+              className={`step-btn step-node-btn ${
+                isActive ? 'active' : isDone ? 'done' : ''
+              }`}
               onClick={() => goToStage(stage.index)}
+              onKeyDown={(event) => handleStepperKeyDown(event, stage.index)}
             >
-              <span className="oet-step-tab-num mono">
-                Stage {stage.index + 1} · {stage.durationLabel}{' '}
-                {isDone ? '✓' : ''}
-              </span>
-              <span className="oet-step-tab-label">{stage.label}</span>
+              <div className="step-node-top">
+                <span
+                  className={`step-node-orb ${
+                    isDone ? 'is-done' : isActive ? 'is-active' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  {isDone ? <Check size={16} aria-hidden="true" /> : stage.index + 1}
+                </span>
+                <span className="step-num">
+                  {isDone
+                    ? '✓ Done'
+                    : `Stage ${stage.index + 1} · ${stage.durationLabel}`}
+                </span>
+              </div>
+              <span className="step-title">{stage.label}</span>
             </button>
           );
         })}

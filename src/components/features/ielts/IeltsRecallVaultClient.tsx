@@ -17,6 +17,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { SpokenRecallRepairWidget } from '@/components/features/speaking/SpokenRecallRepairWidget';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   dispatchFluencyXpUpdate,
@@ -367,9 +368,9 @@ export function IeltsRecallVaultClient({
     <div className="ielts-shell" style={{ gap: '12px' }}>
       {/* Top Bar & Vault Header */}
       <div className="ielts-lesson-top-bar">
-        <Link href="/ielts" className="btn btn-secondary btn-sm">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Back to IELTS Studio</span>
+        <Link href="/ielts" className="lesson-node-link">
+          <ArrowLeft size={13} aria-hidden="true" />
+          <span>IELTS Studio · M8 Arena</span>
         </Link>
 
         <div className="ielts-lesson-top-pills">
@@ -388,12 +389,15 @@ export function IeltsRecallVaultClient({
         {/* Upper Sub-Zone: Vault Title, Closed-Book Clock & 4-Cell Metric Ribbon */}
         <div className="ielts-vault-header" data-tour="ielts-sim-header">
           <div className="ielts-vault-header-top">
-            <div>
-              <p className="ielts-lesson-kicker">
-                M8 — Error-Genome Closed-Book Retention Engine ·{' '}
-                {studentFirstName}
-              </p>
-              <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <SpeakUpCoachAvatar size={40} variant="natural" />
+              <div>
+                <p className="ielts-lesson-kicker">
+                  M8 — Error-Genome Closed-Book Retention Engine ·{' '}
+                  {studentFirstName}
+                </p>
+                <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
+              </div>
             </div>
 
             <div className="ielts-vault-clock-box">

@@ -7177,3 +7177,30 @@
     display: flex !important;
   }
 }
+
+/* ============================================================================
+ * Wave UI-UNITS-B — "Units" Sub-Page Unification (/ielts/lessons & /simulations)
+ * Connected Filament 5-Stage Orb Stepper & Compact Criteria Bar
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.ielts-connected-stepper {
+  margin-bottom: 0;
+}
+
+.ielts-connected-stepper .step-btn.is-locked {
+  opacity: 0.56;
+  cursor: not-allowed;
+  background: #F8FAFC;
+}
+
+.ielts-connected-stepper .step-btn.is-locked .step-node-orb {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  color: #64748B;
+}
+
+.mualim-card.ielts-mastery-criteria-bar {
+  padding: 10px 16px;
+  border-radius: 14px;
+}

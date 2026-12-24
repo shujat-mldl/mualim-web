@@ -17,6 +17,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { SpokenRecallRepairWidget } from '@/components/features/speaking/SpokenRecallRepairWidget';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { submitOetRecallVaultReviewAction } from '@/lib/oet/actions';
 import {
@@ -24,6 +25,7 @@ import {
   permuteOetRecallOptions,
   summarizeOetRecallVaultMetrics,
 } from '@/lib/oet/recall-scheduler';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   OetErrorGenomeFamily,
   OetErrorGenomeId,
@@ -187,70 +189,150 @@ export function OetRecallVaultClient({
     });
   }
 
+  const retentionPct =
+    metrics.totalQueued > 0
+      ? Math.round((metrics.masteredCount / metrics.totalQueued) * 100)
+      : 0;
+  const retentionTone = getProgressTone(retentionPct);
+  const ringR = 20;
+  const ringC = 2 * Math.PI * ringR;
+  const ringOffset = ringC * (1 - retentionPct / 100);
+
   return (
     <div className="oet-hub-shell oet-sim-shell">
-      {/* Forest-Emerald Command Header & 4-Cell Retention Strip */}
-      <header className="oet-hero-banner" data-tour="oet-sim-header">
-        <div className="oet-hero-top">
-          <div className="oet-hero-identity">
-            <Link href="/oet" className="oet-back-link">
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span>Back to OET Clinical Hub</span>
-            </Link>
-            <span className="oet-gold-crest">
-              <BrainCircuit size={14} aria-hidden="true" />
-              <span>O8-M1 · SPACED CLINICAL ERROR-GENOME VAULT</span>
-            </span>
-            <h1 className="oet-hero-title">{bundle.slot.title}</h1>
-            <p className="oet-hero-subtitle">
-              Assalam-o-Alaikum, {studentFirstName}. Eliminate recurring
-              Grade C+ clinical habits across all 12 South Asian Error-Genome
-              families on an expanding 1d → 3d → 7d → 14d spaced schedule.
-            </p>
-          </div>
-          <Link
-            href="/oet/simulations/o8-m4"
-            className="btn btn-primary"
-            style={{ flexShrink: 0 }}
-          >
-            <span>Launch 15m Part A Blitz →</span>
+      {/* Unified "Units" Daylight Top Navigation */}
+      <div className="lesson-stage-top-links">
+        <div className="lesson-stage-node-pills">
+          <Link href="/oet" className="lesson-node-link">
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>OET Healthcare · O8 Arena</span>
           </Link>
         </div>
+        <div className="oet-sim-top-pills">
+          <span
+            className="badge badge-stage-prominent"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+          >
+            <BrainCircuit size={13} aria-hidden="true" />
+            <span>O8-M1 · Spaced Error-Genome Vault</span>
+          </span>
+          <span className="badge badge-gold mono">1d → 3d → 7d → 14d</span>
+        </div>
+      </div>
 
-        <div className="oet-sim-kpi-grid">
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Due Now</span>
-            <span className="oet-hero-kpi-value mono">
+      {/* Unified Daylight Command Card & 4-Cell Metric Ribbon */}
+      <header
+        className="mualim-card oet-sim-command-card"
+        data-tour="oet-sim-header"
+      >
+        <div className="oet-sim-command-top">
+          <div className="oet-sim-command-identity">
+            <SpeakUpCoachAvatar size={44} variant="natural" />
+            <div>
+              <h1 className="lesson-stage-heading">{bundle.slot.title}</h1>
+              <p className="oet-sim-command-sub">
+                Assalam-o-Alaikum, {studentFirstName}. Eliminate recurring
+                Grade C+ clinical habits across all 12 Error-Genome families on
+                an expanding 1d → 3d → 7d → 14d ladder.
+              </p>
+            </div>
+          </div>
+
+          <div className="oet-sim-command-right">
+            <div
+              className="oet-vault-retention-ring-box"
+              aria-label={`Spaced vault mastery ${retentionPct}%`}
+            >
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 52 52"
+                aria-hidden="true"
+                style={{ flexShrink: 0 }}
+              >
+                <circle
+                  cx="26"
+                  cy="26"
+                  r={ringR}
+                  fill="none"
+                  stroke="#E2E8F0"
+                  strokeWidth="5"
+                />
+                <circle
+                  cx="26"
+                  cy="26"
+                  r={ringR}
+                  fill="none"
+                  stroke={retentionTone.ringStrokeHex}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray={ringC}
+                  strokeDashoffset={ringOffset}
+                  transform="rotate(-90 26 26)"
+                />
+                <text
+                  x="26"
+                  y="30"
+                  textAnchor="middle"
+                  fontSize="12"
+                  fontWeight="800"
+                  fill="#0F172A"
+                >
+                  {retentionPct}%
+                </text>
+              </svg>
+              <div className="oet-vault-ring-meta">
+                <span className="oet-vault-ring-label">14d Retention</span>
+                <strong className="mono oet-vault-ring-val">
+                  {metrics.masteredCount}/{metrics.totalQueued} Mastered
+                </strong>
+              </div>
+            </div>
+
+            <Link
+              href="/oet/simulations/o8-m4"
+              className="btn btn-primary btn-sm"
+              style={{ flexShrink: 0 }}
+            >
+              <span>Launch 15m Part A Blitz →</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="oet-vault-kpi-ribbon">
+          <div className="oet-vault-kpi-cell is-due">
+            <span className="oet-vault-kpi-label">Due Now</span>
+            <strong className="oet-vault-kpi-val mono">
               {metrics.dueNowCount} Cards
-            </span>
-            <span className="oet-hero-kpi-sub">
+            </strong>
+            <span className="oet-vault-kpi-sub">
               Ready for immediate closed-book review
             </span>
           </div>
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Active 1d–14d Queue</span>
-            <span className="oet-hero-kpi-value mono">
+          <div className="oet-vault-kpi-cell is-active">
+            <span className="oet-vault-kpi-label">Active 1d–14d Queue</span>
+            <strong className="oet-vault-kpi-val mono">
               {metrics.activeLearningCount} Active
-            </span>
-            <span className="oet-hero-kpi-sub">
+            </strong>
+            <span className="oet-vault-kpi-sub">
               {metrics.totalQueued} total items logged across O1–O8
             </span>
           </div>
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Mastered (14d+)</span>
-            <span className="oet-hero-kpi-value mono">
+          <div className="oet-vault-kpi-cell is-mastered">
+            <span className="oet-vault-kpi-label">Mastered (14d+)</span>
+            <strong className="oet-vault-kpi-val mono">
               {metrics.masteredCount} Mastered
-            </span>
-            <span className="oet-hero-kpi-sub">
+            </strong>
+            <span className="oet-vault-kpi-sub">
               Cleared all 4 spaced intervals cleanly
             </span>
           </div>
-          <div className="oet-hero-kpi-tile">
-            <span className="oet-hero-kpi-label">Top Focus Family</span>
-            <span className="oet-hero-kpi-value">
+          <div className="oet-vault-kpi-cell is-focus">
+            <span className="oet-vault-kpi-label">Top Focus Family</span>
+            <strong className="oet-vault-kpi-val">
               {topWeakFamily ? topWeakFamily.code : 'All Balanced'}
-            </span>
-            <span className="oet-hero-kpi-sub">
+            </strong>
+            <span className="oet-vault-kpi-sub">
               {topWeakFamily
                 ? topWeakFamily.title
                 : 'Run the 12-family diagnostic sprint below'}

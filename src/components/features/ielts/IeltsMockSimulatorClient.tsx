@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { IeltsTask1VisualCanvas } from '@/components/features/ielts/IeltsTask1VisualCanvas';
 import { PrintReportButton } from '@/components/ui/PrintReportButton';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -1211,9 +1212,9 @@ export function IeltsMockSimulatorClient({
     <div className="ielts-shell">
       {/* Top Bar */}
       <div className="ielts-lesson-top-bar">
-        <Link href="/ielts" className="btn btn-secondary btn-sm">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Back to IELTS Studio</span>
+        <Link href="/ielts" className="lesson-node-link">
+          <ArrowLeft size={13} aria-hidden="true" />
+          <span>IELTS Studio · M8 Arena</span>
         </Link>
 
         <div className="ielts-lesson-top-pills">
@@ -1237,11 +1238,14 @@ export function IeltsMockSimulatorClient({
         data-tour="ielts-sim-header"
       >
         <div className="ielts-mock-header-main">
-          <div>
-            <p className="ielts-lesson-kicker">
-              M8 Exam Simulation Crucible · Candidate: {studentFirstName}
-            </p>
-            <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <SpeakUpCoachAvatar size={38} variant="natural" />
+            <div>
+              <p className="ielts-lesson-kicker">
+                M8 Exam Simulation Crucible · Candidate: {studentFirstName}
+              </p>
+              <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
+            </div>
           </div>
 
           <div className="ielts-mock-header-controls">

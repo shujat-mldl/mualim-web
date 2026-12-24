@@ -2161,3 +2161,176 @@
     flex-wrap: wrap;
   }
 }
+
+/* ============================================================================
+ * Wave UI-UNITS-B — "Units" Sub-Page Unification (/career/lessons & /simulations)
+ * Connected Filament 5-Stage Orb Stepper & Daylight Arena/Vault Command Cards
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.career-connected-stepper {
+  margin-bottom: 0;
+}
+
+.career-sim-top-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.career-sim-command-card {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 4px solid #047857;
+  background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 110px);
+}
+
+.career-sim-command-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.career-sim-command-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.career-sim-command-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #475569;
+  max-width: 66ch;
+}
+
+.career-sim-command-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.career-vault-retention-ring-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+}
+
+.career-vault-ring-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.career-vault-ring-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.career-vault-ring-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.career-vault-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.career-vault-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+}
+
+.career-vault-kpi-cell.is-due {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+.career-vault-kpi-cell.is-mastered {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+}
+
+.career-vault-kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.career-vault-kpi-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.career-vault-kpi-sub {
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.35;
+}
+
+.career-sim-clock-box.is-daylight {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  color: #0F172A;
+}
+
+.career-sim-clock-box.is-daylight .career-sim-clock-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.career-sim-clock-box.is-daylight .career-sim-clock-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #047857;
+}
+
+@media (max-width: 900px) {
+  .career-vault-kpi-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .career-vault-kpi-ribbon {
+    grid-template-columns: 1fr;
+  }
+}

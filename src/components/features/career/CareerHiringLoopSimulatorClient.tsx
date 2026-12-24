@@ -26,6 +26,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -748,41 +749,55 @@ export function CareerHiringLoopSimulatorClient({
 
   return (
     <div className="career-hub-shell">
-      {/* ── Simulation Command Banner ── */}
-      <section
-        className="career-hero-banner"
+      {/* ── Unified "Units" Daylight Top Bar ── */}
+      <div className="lesson-stage-top-links career-no-print">
+        <div className="lesson-stage-node-pills">
+          <Link
+            href={`/career?track=${activeTrack}`}
+            className="lesson-node-link"
+          >
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>Career Studio · C8 Arena</span>
+          </Link>
+        </div>
+        <div className="career-sim-top-pills">
+          <span className="badge badge-stage-prominent mono">
+            {loopSet.slotId.toUpperCase()} · {loopSet.totalMinutes}m Capstone
+            Arena
+          </span>
+          <span className="badge badge-neutral">
+            Candidate: {studentFirstName}
+          </span>
+        </div>
+      </div>
+
+      {/* ── Unified Daylight Simulation Command Card ── */}
+      <header
+        className="mualim-card career-sim-command-card"
         data-tour="career-sim-header"
         aria-label="Hiring Loop Arena Header"
       >
-        <Link
-          href={`/career?track=${activeTrack}`}
-          className="career-back-link career-no-print"
-        >
-          <ArrowLeft size={15} aria-hidden="true" />
-          Back to Career Studio
-        </Link>
-
-        <div className="career-hero-top">
-          <div className="career-hero-identity">
-            <span className="career-gold-crest">
-              {loopSet.slotId.toUpperCase()} · {loopSet.totalMinutes}m Capstone
-              Arena · {studentFirstName}
-            </span>
-            <h1 className="career-hero-title">
-              {fullPack ? fullPack.loopTitle : loopSet.headline}
-            </h1>
-            <p className="career-hero-subtitle">{loopSet.instructions}</p>
+        <div className="career-sim-command-top">
+          <div className="career-sim-command-identity">
+            <SpeakUpCoachAvatar size={44} variant="natural" />
+            <div>
+              <h1 className="lesson-stage-heading">
+                {fullPack ? fullPack.loopTitle : loopSet.headline}
+              </h1>
+              <p className="career-sim-command-sub">{loopSet.instructions}</p>
+            </div>
           </div>
 
-          <div className="career-sim-clock-box career-no-print">
-            <div className="career-sim-clock-readout">
-              <Clock size={18} aria-hidden="true" />
+          <div className="career-sim-clock-box is-daylight career-no-print">
+            <span className="career-sim-clock-label">Simulation Clock</span>
+            <div className="career-sim-clock-readout mono">
+              <Clock size={17} aria-hidden="true" />
               <span>{formatClock(secondsLeft)}</span>
             </div>
             <div className="career-pills-row">
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
+                className="btn btn-primary btn-sm"
                 onClick={() => setClockRunning((r) => !r)}
               >
                 {clockRunning ? (
@@ -799,8 +814,7 @@ export function CareerHiringLoopSimulatorClient({
               </button>
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ color: '#FFFFFF' }}
+                className="btn btn-secondary btn-sm"
                 onClick={() => {
                   setClockRunning(false);
                   setSecondsLeft(loopSet.totalMinutes * 60);
@@ -812,7 +826,7 @@ export function CareerHiringLoopSimulatorClient({
             </div>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* ── Form A/B Switcher, 5-Track Switcher, Employer Bar & Round Tabs ── */}
       <section

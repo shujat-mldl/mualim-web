@@ -1,12 +1,20 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
+  Check,
   CheckCircle2,
   Clock,
   FolderKanban,
@@ -56,6 +64,7 @@ import {
 } from '@/lib/events/student-events';
 import type { WhisperAcousticTelemetry } from '@/lib/speaking/helpers';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import {
   resolveApiClientError,
   resolveNetworkCatchError,
@@ -112,6 +121,7 @@ export function CareerLessonWorkspaceClient({
   const { showToast } = useToast();
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [activeStage, setActiveStage] = useState<number>(initialStageIndex);
+  const stepperTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [completedStages, setCompletedStages] = useState<number[]>(
     normalizeCareerCompletedStages(initialProgress.completedStages)
   );
@@ -257,31 +267,78 @@ export function CareerLessonWorkspaceClient({
     () => computeCareerLessonCompletionPct(completedStages),
     [completedStages]
   );
+  const stepTone = getProgressTone(completionPct);
+  const highestMastered =
+    completedStages.length > 0 ? Math.max(...completedStages) : 0;
+  const progressAnchor = Math.max(activeStage, highestMastered);
+  const stepperProgressPct = Math.round((progressAnchor / 4) * 100);
+  const stepperTone = getProgressTone(stepperProgressPct);
+
+  const handleStepperKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) => {
+    const count = CAREER_FIVE_STAGES.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % count;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = count - 1;
+    }
+    if (nextIndex === null || nextIndex === currentIndex) return;
+    event.preventDefault();
+    stopSpeechPlayback();
+    setActiveStage(nextIndex);
+    stepperTabRefs.current[nextIndex]?.focus();
+  };
 
   const employerBarProfile = CAREER_EMPLOYER_BAR_PROFILES[targetEmployerBar];
 
   if (!authoredLesson) {
     return (
       <div className="career-lesson-shell">
-        <section className="career-hero-banner">
-          <Link
-            href={`/career?track=${initialTrack}`}
-            className="career-back-link"
-          >
-            <ArrowLeft size={15} aria-hidden="true" />
-            Back to Career Studio
-          </Link>
-          <span className="career-gold-crest">
-            {moduleCode} · Planned Wave CAR-{slot.deliveryWave}
-          </span>
-          <h1 className="career-hero-title">{slot.title}</h1>
-          <p className="career-hero-subtitle">{slot.summary}</p>
-        </section>
+        <header className="lesson-stage-header">
+          <div className="lesson-stage-top-links">
+            <div className="lesson-stage-node-pills">
+              <Link
+                href={`/career?track=${initialTrack}`}
+                className="lesson-node-link"
+              >
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>Career Studio · {moduleCode}</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lesson-stage-title-row">
+            <div>
+              <h1 className="lesson-stage-heading">
+                {moduleCode}-L{slot.orderIndex} · {slot.title}
+              </h1>
+              <div className="lesson-stage-meta">
+                <span className="badge badge-stage-prominent">
+                  {moduleTitle}
+                </span>
+                <span>Planned Wave CAR-{slot.deliveryWave}</span>
+              </div>
+            </div>
+            <div className="lesson-stage-right-pills">
+              <span className="badge badge-amber mono">
+                Wave CAR-{slot.deliveryWave}
+              </span>
+            </div>
+          </div>
+        </header>
 
         <section className="career-stage-panel">
           <h2 className="career-stage-heading">
             Scheduled for Wave CAR-{slot.deliveryWave}
           </h2>
+          <p className="career-subtitle">{slot.summary}</p>
           <p className="career-subtitle">
             This lesson belongs to {moduleTitle} and unlocks in Wave CAR-
             {slot.deliveryWave}. Start with our live C1 Foundation lessons
@@ -591,67 +648,110 @@ export function CareerLessonWorkspaceClient({
 
   return (
     <div className="career-lesson-shell">
-      {/* ── Lesson Header Hero ── */}
-      <section className="career-hero-banner">
-        <Link
-          href={`/career?track=${initialTrack}`}
-          className="career-back-link"
-        >
-          <ArrowLeft size={15} aria-hidden="true" />
-          Back to Career Studio
-        </Link>
-
-        <div className="career-hero-top">
-          <div className="career-hero-identity">
-            <span className="career-gold-crest">
-              {moduleCode}-L{slot.orderIndex} · {moduleTitle}
-            </span>
-            <h1 className="career-hero-title">{slot.title}</h1>
-            <p className="career-hero-subtitle">
-              Focused for {studentFirstName} · Target Bar:{' '}
-              {employerBarProfile.shortLabel} · {slot.estimatedTotalMin} min
-            </p>
+      {/* ── Unified "Units" Daylight Lesson Header ── */}
+      <header className="lesson-stage-header">
+        <div className="lesson-stage-top-links">
+          <div className="lesson-stage-node-pills">
+            <Link
+              href={`/career?track=${initialTrack}`}
+              className="lesson-node-link"
+            >
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>Career Studio · {moduleCode}</span>
+            </Link>
           </div>
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              gap: '6px',
-            }}
-          >
-            <span className="career-chip is-gold">
-              {completionPct}% Complete ({completedStages.length}/5 stages)
+        </div>
+
+        <div className="lesson-stage-title-row">
+          <div>
+            <h1 className="lesson-stage-heading">
+              {moduleCode}-L{slot.orderIndex} · {slot.title}
+            </h1>
+            <div className="lesson-stage-meta">
+              <span className="badge badge-stage-prominent">{moduleTitle}</span>
+              <span>
+                Focused for {studentFirstName} · Target Bar:{' '}
+                {employerBarProfile.shortLabel} · {slot.estimatedTotalMin} min
+              </span>
+            </div>
+          </div>
+
+          <div className="lesson-stage-right-pills">
+            <span
+              className="badge"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                fontSize: '14px',
+                fontWeight: 800,
+                background: stepTone.pillBgHex,
+                border: `1.5px solid ${stepTone.pillBorderHex}`,
+                color: stepTone.textHex,
+              }}
+            >
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>{completedStages.length} of 5 Stages Completed</span>
             </span>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* ── 5-Stage Career Mastery Stepper ── */}
+      {/* ── Connected Filament 5-Stage Career Orb Stepper ── */}
       <nav
-        className="career-stepper"
+        className="stepper stepper-connected career-connected-stepper"
         data-tour="career-lesson-stepper"
+        role="tablist"
         aria-label="5-Stage Career Lesson Progress"
+        style={
+          {
+            '--stepper-progress': `${stepperProgressPct}%`,
+            '--stepper-fill-color': stepperTone.ringStrokeHex,
+          } as CSSProperties
+        }
       >
+        <div className="stepper-filament-track" aria-hidden="true">
+          <div className="stepper-filament-fill" />
+        </div>
+
         {CAREER_FIVE_STAGES.map((stage) => {
           const isActive = activeStage === stage.index;
           const isDone = completedStages.includes(stage.index);
           return (
             <button
               key={stage.key}
+              ref={(el) => {
+                stepperTabRefs.current[stage.index] = el;
+              }}
               type="button"
-              className={`career-step-tab${isActive ? ' is-active' : ''}${isDone ? ' is-done' : ''}`}
+              role="tab"
+              aria-selected={isActive}
               aria-current={isActive ? 'step' : undefined}
+              tabIndex={isActive ? 0 : -1}
+              className={`step-btn step-node-btn ${
+                isActive ? 'active' : isDone ? 'done' : ''
+              }`}
               onClick={() => {
                 stopSpeechPlayback();
                 setActiveStage(stage.index);
               }}
+              onKeyDown={(event) => handleStepperKeyDown(event, stage.index)}
             >
-              <span className="career-step-num">
-                Stage {stage.index + 1} · {stage.durationLabel}{' '}
-                {isDone ? '✓' : ''}
-              </span>
-              <span className="career-step-label">{stage.label}</span>
+              <div className="step-node-top">
+                <span
+                  className={`step-node-orb ${
+                    isDone ? 'is-done' : isActive ? 'is-active' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  {isDone ? <Check size={16} aria-hidden="true" /> : stage.index + 1}
+                </span>
+                <span className="step-num">
+                  {isDone ? '✓ Done' : `Stage ${stage.index + 1}`}
+                </span>
+              </div>
+              <span className="step-title">{stage.label}</span>
             </button>
           );
         })}

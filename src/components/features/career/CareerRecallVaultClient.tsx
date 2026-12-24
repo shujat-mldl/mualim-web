@@ -16,12 +16,14 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { SpokenRecallRepairWidget } from '@/components/features/speaking/SpokenRecallRepairWidget';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { reviewCareerRecallItemAction } from '@/lib/career/actions';
 import {
   permuteCareerRecallOptions,
   summarizeCareerRecallVaultMetrics,
 } from '@/lib/career/recall-scheduler';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CareerErrorGenomeFamily,
   CareerErrorGenomeId,
@@ -188,74 +190,148 @@ export function CareerRecallVaultClient({
     }
   };
 
+  const totalVaultCount = metrics.activeLearningCount + metrics.masteredCount;
+  const retentionPct =
+    totalVaultCount > 0
+      ? Math.round((metrics.masteredCount / totalVaultCount) * 100)
+      : 0;
+  const retentionTone = getProgressTone(retentionPct);
+  const ringR = 20;
+  const ringC = 2 * Math.PI * ringR;
+  const ringOffset = ringC * (1 - retentionPct / 100);
+
   return (
     <div className="career-hub-shell">
-      {/* ── Spaced Vault Hero Banner ── */}
-      <section
-        className="career-hero-banner"
+      {/* ── Unified "Units" Daylight Top Navigation ── */}
+      <div className="lesson-stage-top-links career-no-print">
+        <div className="lesson-stage-node-pills">
+          <Link
+            href={`/career?track=${bundle.activeTrack}`}
+            className="lesson-node-link"
+          >
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>Career Studio · C8 Arena</span>
+          </Link>
+        </div>
+        <div className="career-sim-top-pills">
+          <span className="badge badge-stage-prominent">
+            C8-M1 · Spaced Error-Genome Vault
+          </span>
+          <span className="badge badge-gold mono">1d → 3d → 7d → 14d</span>
+        </div>
+      </div>
+
+      {/* ── Unified Daylight Command Card & 4-Cell Metric Ribbon ── */}
+      <header
+        className="mualim-card career-sim-command-card"
         data-tour="career-sim-header"
         aria-label="Spaced Career Error-Genome Vault Header"
       >
-        <Link
-          href={`/career?track=${bundle.activeTrack}`}
-          className="career-back-link"
-        >
-          <ArrowLeft size={15} aria-hidden="true" />
-          Back to Career Studio
-        </Link>
-        <div className="career-hero-top">
-          <div className="career-hero-identity">
-            <span className="career-gold-crest">
-              C8-M1 · Spaced Career Error-Genome Vault (1d -&gt; 3d -&gt; 7d
-              -&gt; 14d)
-            </span>
-            <h1 className="career-hero-title">
-              Executive Habit Retention Vault for {studentFirstName}
-            </h1>
-            <p className="career-hero-subtitle">
-              Eliminate recurring South Asian / L2 hiring traps across all 12
-              EG-CAR families. Correct recalls climb 1d -&gt; 3d -&gt; 7d -&gt;
-              14d; misses reset immediately to 1d.
-            </p>
+        <div className="career-sim-command-top">
+          <div className="career-sim-command-identity">
+            <SpeakUpCoachAvatar size={44} variant="natural" />
+            <div>
+              <h1 className="lesson-stage-heading">
+                Executive Habit Retention Vault for {studentFirstName}
+              </h1>
+              <p className="career-sim-command-sub">
+                Eliminate recurring L2 hiring traps across all 12 EG-CAR
+                families. Correct recalls climb 1d → 3d → 7d → 14d; misses
+                reset to 1d.
+              </p>
+            </div>
           </div>
-          <div className="career-pills-row">
+
+          <div className="career-sim-command-right">
+            <div
+              className="career-vault-retention-ring-box"
+              aria-label={`Career spaced vault retention ${retentionPct}%`}
+            >
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 52 52"
+                aria-hidden="true"
+                style={{ flexShrink: 0 }}
+              >
+                <circle
+                  cx="26"
+                  cy="26"
+                  r={ringR}
+                  fill="none"
+                  stroke="#E2E8F0"
+                  strokeWidth="5"
+                />
+                <circle
+                  cx="26"
+                  cy="26"
+                  r={ringR}
+                  fill="none"
+                  stroke={retentionTone.ringStrokeHex}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray={ringC}
+                  strokeDashoffset={ringOffset}
+                  transform="rotate(-90 26 26)"
+                />
+                <text
+                  x="26"
+                  y="30"
+                  textAnchor="middle"
+                  fontSize="12"
+                  fontWeight="800"
+                  fill="#0F172A"
+                >
+                  {retentionPct}%
+                </text>
+              </svg>
+              <div className="career-vault-ring-meta">
+                <span className="career-vault-ring-label">14d Retention</span>
+                <strong className="mono career-vault-ring-val">
+                  {metrics.masteredCount}/{totalVaultCount} Mastered
+                </strong>
+              </div>
+            </div>
+
             <Link
               href={`/career/simulations/c8-m2?track=${bundle.activeTrack}`}
-              className="btn btn-secondary btn-sm"
+              className="btn btn-primary btn-sm"
             >
-              Launch Full 45m Loop (Form A)
+              <span>Launch Full 45m Loop (Form A)</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        <div className="career-hero-kpi-row">
-          <div className="career-hero-kpi">
-            <span className="career-hero-kpi-label">Due Right Now</span>
-            <span className="career-hero-kpi-value">{metrics.dueNowCount}</span>
-            <span className="career-hero-kpi-sub">Ready for review</span>
+        <div className="career-vault-kpi-ribbon">
+          <div className="career-vault-kpi-cell is-due">
+            <span className="career-vault-kpi-label">Due Right Now</span>
+            <strong className="career-vault-kpi-val mono">
+              {metrics.dueNowCount}
+            </strong>
+            <span className="career-vault-kpi-sub">Ready for review</span>
           </div>
-          <div className="career-hero-kpi">
-            <span className="career-hero-kpi-label">Active Queue</span>
-            <span className="career-hero-kpi-value">
+          <div className="career-vault-kpi-cell is-active">
+            <span className="career-vault-kpi-label">Active Queue</span>
+            <strong className="career-vault-kpi-val mono">
               {metrics.activeLearningCount}
-            </span>
-            <span className="career-hero-kpi-sub">Climbing 1d -&gt; 14d</span>
+            </strong>
+            <span className="career-vault-kpi-sub">Climbing 1d → 14d</span>
           </div>
-          <div className="career-hero-kpi">
-            <span className="career-hero-kpi-label">Mastered Habits</span>
-            <span className="career-hero-kpi-value">
+          <div className="career-vault-kpi-cell is-mastered">
+            <span className="career-vault-kpi-label">Mastered Habits</span>
+            <strong className="career-vault-kpi-val mono">
               {metrics.masteredCount}
-            </span>
-            <span className="career-hero-kpi-sub">Cleared 14d gate</span>
+            </strong>
+            <span className="career-vault-kpi-sub">Cleared 14d gate</span>
           </div>
-          <div className="career-hero-kpi">
-            <span className="career-hero-kpi-label">Baseline Drills</span>
-            <span className="career-hero-kpi-value">12</span>
-            <span className="career-hero-kpi-sub">All EG-CAR-01..12</span>
+          <div className="career-vault-kpi-cell is-focus">
+            <span className="career-vault-kpi-label">Baseline Drills</span>
+            <strong className="career-vault-kpi-val mono">12</strong>
+            <span className="career-vault-kpi-sub">All EG-CAR-01..12</span>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* ── Mode Tabs & 12-Family Error-Genome Filter Pills ── */}
       <section

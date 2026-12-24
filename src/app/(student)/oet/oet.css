@@ -4216,3 +4216,228 @@
     flex-wrap: wrap;
   }
 }
+
+/* ============================================================================
+ * Wave UI-UNITS-B — "Units" Sub-Page Unification (/oet/lessons & /simulations)
+ * Connected Filament 5-Stage Orb Stepper & Daylight Arena/Vault Command Cards
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.oet-connected-stepper {
+  margin-bottom: 0;
+}
+
+.oet-sim-top-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-command-card {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 4px solid #0F766E;
+  background: linear-gradient(180deg, #F0FDF9 0%, #FFFFFF 110px);
+}
+
+.oet-sim-command-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-command-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.oet-sim-command-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #475569;
+  max-width: 66ch;
+}
+
+.oet-sim-command-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oet-vault-retention-ring-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+}
+
+.oet-vault-ring-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.oet-vault-ring-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.oet-vault-ring-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.oet-vault-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oet-vault-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+}
+
+.oet-vault-kpi-cell.is-due {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+.oet-vault-kpi-cell.is-mastered {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+}
+
+.oet-vault-kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.oet-vault-kpi-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.oet-vault-kpi-sub {
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.35;
+}
+
+.oet-sim-clock-box.is-daylight {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  color: #0F172A;
+}
+
+.oet-sim-clock-box.is-daylight .oet-sim-clock-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.oet-sim-clock-box.is-daylight .oet-sim-clock-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0F766E;
+}
+
+.oet-sim-controls-strip.is-daylight {
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.oet-sim-control-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.oet-sim-select.is-daylight {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.oet-exam-form-btn.is-daylight {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oet-exam-form-btn.is-daylight.is-active {
+  background: #0F766E;
+  border-color: #115E59;
+  color: #FFFFFF;
+}
+
+.oet-exam-form-caption.is-daylight {
+  font-size: 12px;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .oet-vault-kpi-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .oet-vault-kpi-ribbon {
+    grid-template-columns: 1fr;
+  }
+}

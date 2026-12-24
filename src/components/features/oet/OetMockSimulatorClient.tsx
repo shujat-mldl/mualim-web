@@ -30,6 +30,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -705,30 +706,48 @@ export function OetMockSimulatorClient({
 
   return (
     <div className="oet-hub-shell oet-sim-shell">
-      {/* Top Exam Command Header */}
-      <header className="oet-hero-banner" data-tour="oet-sim-header">
-        <div className="oet-hero-top">
-          <div className="oet-hero-identity">
-            <Link href="/oet" className="oet-back-link">
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span>Back to OET Clinical Hub</span>
-            </Link>
-            <span className="oet-gold-crest">
-              <Stethoscope size={14} aria-hidden="true" />
-              <span>
-                {bundle.slot.id.toUpperCase()} · OFFICIAL OET ARENA SIMULATION
-              </span>
-            </span>
-            <h1 className="oet-hero-title">{bundle.slot.title}</h1>
-            <p className="oet-hero-subtitle">
-              Candidate: {studentFirstName} · {bundle.slot.summary}
-            </p>
+      {/* Unified "Units" Daylight Top Bar */}
+      <div className="lesson-stage-top-links">
+        <div className="lesson-stage-node-pills">
+          <Link href="/oet" className="lesson-node-link">
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>OET Healthcare · O8 Arena</span>
+          </Link>
+        </div>
+        <div className="oet-sim-top-pills">
+          <span
+            className="badge badge-stage-prominent mono"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+          >
+            <Stethoscope size={13} aria-hidden="true" />
+            <span>{bundle.slot.id.toUpperCase()} · Official OET Arena</span>
+          </span>
+          <span className="badge badge-neutral">
+            Candidate: {studentFirstName}
+          </span>
+        </div>
+      </div>
+
+      {/* Unified Daylight Exam Command Card */}
+      <header
+        className="mualim-card oet-sim-command-card"
+        data-tour="oet-sim-header"
+      >
+        <div className="oet-sim-command-top">
+          <div className="oet-sim-command-identity">
+            <SpeakUpCoachAvatar size={44} variant="natural" />
+            <div>
+              <h1 className="lesson-stage-heading">{bundle.slot.title}</h1>
+              <p className="oet-sim-command-sub">
+                Candidate: {studentFirstName} · {bundle.slot.summary}
+              </p>
+            </div>
           </div>
 
-          <div className="oet-sim-clock-box">
-            <span className="oet-hero-kpi-label">Simulation Clock</span>
+          <div className="oet-sim-clock-box is-daylight">
+            <span className="oet-sim-clock-label">Simulation Clock</span>
             <span className="oet-sim-clock-readout mono">
-              <Clock size={18} aria-hidden="true" />
+              <Clock size={17} aria-hidden="true" />
               <span>{formatClock(remainingSec)}</span>
             </span>
             <div className="oet-sim-clock-actions">
@@ -746,7 +765,7 @@ export function OetMockSimulatorClient({
               </button>
               <button
                 type="button"
-                className="btn btn-outline-teal btn-sm"
+                className="btn btn-secondary btn-sm"
                 onClick={() => {
                   setTimerRunning(false);
                   setRemainingSec(totalExamSeconds);
@@ -759,14 +778,17 @@ export function OetMockSimulatorClient({
           </div>
         </div>
 
-        <div className="oet-sim-controls-strip">
+        <div className="oet-sim-controls-strip is-daylight">
           <div className="oet-sim-regulator-picker">
-            <label htmlFor="oetArenaRegulator" className="oet-hero-kpi-label">
+            <label
+              htmlFor="oetArenaRegulator"
+              className="oet-sim-control-label"
+            >
               Target 2026 Regulator
             </label>
             <select
               id="oetArenaRegulator"
-              className="oet-sim-select"
+              className="oet-sim-select is-daylight"
               value={targetRegulator}
               onChange={(e) =>
                 setTargetRegulator(e.target.value as OetRegulatorId)
@@ -786,7 +808,7 @@ export function OetMockSimulatorClient({
               role="group"
               aria-label="Select Full Mock Exam Form"
             >
-              <span className="oet-hero-kpi-label">
+              <span className="oet-sim-control-label">
                 Endurance Paper Bank (Zero-Overlap Retakes)
               </span>
               <div className="oet-exam-form-pills">
@@ -794,7 +816,7 @@ export function OetMockSimulatorClient({
                   <button
                     key={formId}
                     type="button"
-                    className={`oet-exam-form-btn${selectedExamForm === formId ? ' is-active' : ''}`}
+                    className={`oet-exam-form-btn is-daylight${selectedExamForm === formId ? ' is-active' : ''}`}
                     aria-pressed={selectedExamForm === formId}
                     onClick={() => handleSwitchExamForm(formId)}
                   >
@@ -807,7 +829,7 @@ export function OetMockSimulatorClient({
                 ))}
               </div>
               {activeFormBank ? (
-                <span className="oet-exam-form-caption">
+                <span className="oet-exam-form-caption is-daylight">
                   {activeFormBank.formLabel}
                 </span>
               ) : null}

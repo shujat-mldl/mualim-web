@@ -1,6 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -8,6 +17,7 @@ import {
   ArrowRight,
   Award,
   Calculator,
+  Check,
   CheckCircle2,
   Clock,
   Eye,
@@ -109,6 +119,7 @@ export function IeltsLessonWorkspaceClient({
   const [activeStageIndex, setActiveStageIndex] = useState<number>(
     Math.min(4, Math.max(0, initialStageIndex))
   );
+  const stepperTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [completedStages, setCompletedStages] = useState<number[]>(() =>
     normalizeIeltsCompletedStages(initialProgress.completedStages)
   );
@@ -327,6 +338,59 @@ export function IeltsLessonWorkspaceClient({
 
   const lessonPct = computeIeltsLessonCompletionPct(completedStages);
   const lessonTone = getProgressTone(lessonPct);
+  const stepTone = getProgressTone(lessonPct);
+
+  const highestMastered =
+    completedStages.length > 0 ? Math.max(...completedStages) : 0;
+  const progressAnchor = Math.max(activeStageIndex, highestMastered);
+  const stepperProgressPct = Math.round((progressAnchor / 4) * 100);
+  const stepperTone = getProgressTone(stepperProgressPct);
+
+  const handleStepperKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) => {
+    const count = IELTS_FIVE_STAGES.length;
+    const isDisabled = (idx: number) => isRecallSprintActive && idx < 4;
+    let nextIndex: number | null = null;
+
+    if (event.key === 'ArrowRight') {
+      for (let step = 1; step <= count; step += 1) {
+        const candidate = (currentIndex + step) % count;
+        if (!isDisabled(candidate)) {
+          nextIndex = candidate;
+          break;
+        }
+      }
+    } else if (event.key === 'ArrowLeft') {
+      for (let step = 1; step <= count; step += 1) {
+        const candidate = (currentIndex - step + count) % count;
+        if (!isDisabled(candidate)) {
+          nextIndex = candidate;
+          break;
+        }
+      }
+    } else if (event.key === 'Home') {
+      for (let idx = 0; idx < count; idx += 1) {
+        if (!isDisabled(idx)) {
+          nextIndex = idx;
+          break;
+        }
+      }
+    } else if (event.key === 'End') {
+      for (let idx = count - 1; idx >= 0; idx -= 1) {
+        if (!isDisabled(idx)) {
+          nextIndex = idx;
+          break;
+        }
+      }
+    }
+
+    if (nextIndex === null || nextIndex === currentIndex) return;
+    event.preventDefault();
+    setActiveStageIndex(nextIndex);
+    stepperTabRefs.current[nextIndex]?.focus();
+  };
 
   const resolveBridgeLabel = (bridge: IeltsSpiralBridgeRef): string => {
     const resolved = spiralBridgeLookup[bridge.coreLessonId];
@@ -342,18 +406,39 @@ export function IeltsLessonWorkspaceClient({
   if (!authoredLesson) {
     return (
       <div className="ielts-shell">
-        <div className="ielts-lesson-top-bar">
-          <Link href="/ielts" className="btn btn-secondary btn-sm">
-            <ArrowLeft size={15} aria-hidden="true" />
-            <span>Back to IELTS Hub</span>
-          </Link>
-          <div className="ielts-lesson-top-pills">
-            <span className="badge badge-teal mono">
-              {moduleCode} · Lesson {slot.orderIndex}
-            </span>
-            <span className="badge badge-amber mono">Wave {deliveryWave}</span>
+        <header className="lesson-stage-header">
+          <div className="lesson-stage-top-links">
+            <div className="lesson-stage-node-pills">
+              <Link href="/ielts" className="lesson-node-link">
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>IELTS Studio · {moduleCode}</span>
+              </Link>
+            </div>
           </div>
-        </div>
+
+          <div className="lesson-stage-title-row">
+            <div>
+              <h1 className="lesson-stage-heading">
+                {moduleCode}-L{slot.orderIndex} · {slot.title}
+              </h1>
+              <div className="lesson-stage-meta">
+                <span className="badge badge-stage-prominent">
+                  {moduleTitle}
+                </span>
+                <span className="badge badge-neutral">
+                  {formatTrackLabel(slot.track)}
+                </span>
+                <span>{slot.estimatedTotalMin} min total</span>
+              </div>
+            </div>
+
+            <div className="lesson-stage-right-pills">
+              <span className="badge badge-amber mono">
+                Wave {deliveryWave} Preview
+              </span>
+            </div>
+          </div>
+        </header>
 
         <section className="mualim-card ielts-blueprint-preview-card">
           <div className="ielts-blueprint-preview-header">
@@ -361,16 +446,12 @@ export function IeltsLessonWorkspaceClient({
               <GraduationCap size={14} aria-hidden="true" />
               <span>Upcoming Wave {deliveryWave} Blueprint Preview</span>
             </span>
-            <span className="badge badge-neutral">
-              {formatTrackLabel(slot.track)}
-            </span>
             <span className="ielts-time-chip mono">
               <Clock size={13} aria-hidden="true" />
               <span>{slot.estimatedTotalMin} min total</span>
             </span>
           </div>
 
-          <h1 className="ielts-lesson-main-title">{slot.title}</h1>
           <p className="ielts-blueprint-preview-sub">
             {moduleCode} — {moduleTitle}. Full interactive 5-Stage drills for
             this slot arrive in Delivery Wave {deliveryWave}. Meanwhile, your
@@ -630,135 +711,174 @@ export function IeltsLessonWorkspaceClient({
 
   return (
     <div className="ielts-shell">
-      {/* Top Breadcrumb & Lesson Header */}
-      <div className="ielts-lesson-top-bar">
-        <Link href="/ielts" className="btn btn-secondary btn-sm">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Back to IELTS Studio</span>
-        </Link>
-
-        <div className="ielts-lesson-top-pills">
-          <span className="badge badge-teal mono">
-            {moduleCode} · Lesson {slot.orderIndex}
-          </span>
-          <span className="badge badge-neutral">
-            {formatTrackLabel(slot.track)}
-          </span>
-          <span className="ielts-time-chip mono">
-            <Clock size={13} aria-hidden="true" />
-            <span>{slot.estimatedTotalMin}m</span>
-          </span>
-          <span
-            className="badge badge-emerald mono"
-            aria-label={`Lesson completion ${completedStages.length} of 5 stages`}
-          >
-            {completedStages.length}/5 Stages · {lessonPct}%
-          </span>
-        </div>
-      </div>
-
-      <header className="mualim-card ielts-lesson-header-card">
-        <div className="ielts-lesson-header-copy">
-          <p className="ielts-lesson-kicker">
-            {moduleCode} — {moduleTitle}
-          </p>
-          <h1 className="ielts-lesson-main-title">{slot.title}</h1>
+      {/* Unified "Units" Daylight Lesson Header */}
+      <header className="lesson-stage-header">
+        <div className="lesson-stage-top-links">
+          <div className="lesson-stage-node-pills">
+            <Link href="/ielts" className="lesson-node-link">
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>IELTS Studio · {moduleCode}</span>
+            </Link>
+          </div>
         </div>
 
-        {/* Connected 5-Stage Stepper */}
-        <nav
-          className="ielts-stepper"
-          data-tour="ielts-five-stage-stepper"
-          role="tablist"
-          aria-label="IELTS 5-stage lesson progression"
-        >
-          {IELTS_FIVE_STAGES.map((stage) => {
-            const isActive = activeStageIndex === stage.index;
-            const isDone = completedStages.includes(stage.index);
-            const isLockedByRecall = isRecallSprintActive && stage.index < 4;
+        <div className="lesson-stage-title-row">
+          <div>
+            <h1 className="lesson-stage-heading">
+              {moduleCode}-L{slot.orderIndex} · {slot.title}
+            </h1>
+            <div className="lesson-stage-meta">
+              <span className="badge badge-stage-prominent">{moduleTitle}</span>
+              <span className="badge badge-neutral">
+                {formatTrackLabel(slot.track)}
+              </span>
+              <span>{slot.estimatedTotalMin} min total</span>
+            </div>
+          </div>
 
-            return (
-              <button
-                key={stage.key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                disabled={isLockedByRecall}
-                onClick={() => {
-                  if (!isLockedByRecall) {
-                    setActiveStageIndex(stage.index);
-                  }
-                }}
-                className={`ielts-step-tab ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''} ${isLockedByRecall ? 'is-locked' : ''}`}
-                title={
-                  isLockedByRecall
-                    ? 'Closed-Book Sprint Active — finish or submit Recall first'
-                    : stage.description
+          <div className="lesson-stage-right-pills">
+            <span
+              className="badge"
+              aria-label={`Lesson completion ${completedStages.length} of 5 stages`}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                fontSize: '14px',
+                fontWeight: 800,
+                background: stepTone.pillBgHex,
+                border: `1.5px solid ${stepTone.pillBorderHex}`,
+                color: stepTone.textHex,
+              }}
+            >
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>{completedStages.length} of 5 Stages Completed</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Connected Filament 5-Stage Orb Stepper */}
+      <nav
+        className="stepper stepper-connected ielts-connected-stepper"
+        data-tour="ielts-five-stage-stepper"
+        role="tablist"
+        aria-label="IELTS 5-stage lesson progression"
+        style={
+          {
+            '--stepper-progress': `${stepperProgressPct}%`,
+            '--stepper-fill-color': stepperTone.ringStrokeHex,
+          } as CSSProperties
+        }
+      >
+        <div className="stepper-filament-track" aria-hidden="true">
+          <div className="stepper-filament-fill" />
+        </div>
+
+        {IELTS_FIVE_STAGES.map((stage) => {
+          const isActive = activeStageIndex === stage.index;
+          const isDone = completedStages.includes(stage.index);
+          const isLockedByRecall = isRecallSprintActive && stage.index < 4;
+
+          return (
+            <button
+              key={stage.key}
+              ref={(el) => {
+                stepperTabRefs.current[stage.index] = el;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
+              disabled={isLockedByRecall}
+              onClick={() => {
+                if (!isLockedByRecall) {
+                  setActiveStageIndex(stage.index);
                 }
-              >
-                <span className="ielts-step-num mono">
+              }}
+              onKeyDown={(event) => handleStepperKeyDown(event, stage.index)}
+              className={`step-btn step-node-btn ${
+                isActive ? 'active' : isDone ? 'done' : ''
+              } ${isLockedByRecall ? 'is-locked' : ''}`}
+              title={
+                isLockedByRecall
+                  ? 'Closed-Book Sprint Active — finish or submit Recall first'
+                  : stage.description
+              }
+            >
+              <div className="step-node-top">
+                <span
+                  className={`step-node-orb ${
+                    isDone ? 'is-done' : isActive ? 'is-active' : ''
+                  }`}
+                  aria-hidden="true"
+                >
                   {isLockedByRecall ? (
-                    <Lock size={13} aria-hidden="true" />
+                    <Lock size={14} aria-hidden="true" />
                   ) : isDone ? (
-                    '✓'
+                    <Check size={16} aria-hidden="true" />
                   ) : (
                     stage.index + 1
                   )}
                 </span>
-                <span className="ielts-step-label">{stage.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+                <span className="step-num">
+                  {isDone ? '✓ Done' : `Stage ${stage.index + 1}`}
+                </span>
+              </div>
+              <span className="step-title">{stage.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
-        {isRecallSprintActive ? (
-          <div className="ielts-closed-book-lock-banner" role="status">
-            <Lock size={15} aria-hidden="true" />
-            <span>
-              <strong>Closed-Book Sprint Active:</strong> Stages 1–4 notes are
-              temporarily locked while the {content.recall.timeLimitSec}s
-              retrieval clock runs.
-            </span>
-          </div>
-        ) : null}
-
-        {/* Live Stage Mastery Criteria Bar */}
-        <div
-          className="ielts-mastery-criteria-bar"
-          role="region"
-          aria-label="IELTS stage mastery criteria"
-        >
-          <div className="ielts-mastery-criteria-row">
-            <span className="ielts-mastery-criteria-label">
-              Stage {activeStageMeta.index + 1}:{' '}
-              <strong>{activeStageMeta.label}</strong> —{' '}
-              {activeStageMeta.description}
-            </span>
-            <span
-              className="mono ielts-mastery-criteria-pct"
-              style={{ color: lessonTone.textHex }}
-            >
-              {activeStageIndex === 2 && !isStage3FullyCompleted
-                ? `${stage3TasksDone}/${stage3TasksTotal} Tasks Verified · `
-                : ''}
-              {lessonPct}% Complete
-            </span>
-          </div>
-          <div
-            className="progress-track"
-            role="progressbar"
-            aria-label="IELTS 5-stage lesson progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={lessonPct}
-          >
-            <div
-              className={lessonTone.fillClass}
-              style={{ width: lessonTone.barWidthCss }}
-            />
-          </div>
+      {isRecallSprintActive ? (
+        <div className="ielts-closed-book-lock-banner" role="status">
+          <Lock size={15} aria-hidden="true" />
+          <span>
+            <strong>Closed-Book Sprint Active:</strong> Stages 1–4 notes are
+            temporarily locked while the {content.recall.timeLimitSec}s
+            retrieval clock runs.
+          </span>
         </div>
-      </header>
+      ) : null}
+
+      {/* Live Stage Mastery Criteria Bar */}
+      <div
+        className="mualim-card ielts-mastery-criteria-bar"
+        role="region"
+        aria-label="IELTS stage mastery criteria"
+      >
+        <div className="ielts-mastery-criteria-row">
+          <span className="ielts-mastery-criteria-label">
+            Stage {activeStageMeta.index + 1}:{' '}
+            <strong>{activeStageMeta.label}</strong> —{' '}
+            {activeStageMeta.description}
+          </span>
+          <span
+            className="mono ielts-mastery-criteria-pct"
+            style={{ color: lessonTone.textHex }}
+          >
+            {activeStageIndex === 2 && !isStage3FullyCompleted
+              ? `${stage3TasksDone}/${stage3TasksTotal} Tasks Verified · `
+              : ''}
+            {lessonPct}% Complete
+          </span>
+        </div>
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-label="IELTS 5-stage lesson progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={lessonPct}
+        >
+          <div
+            className={lessonTone.fillClass}
+            style={{ width: lessonTone.barWidthCss }}
+          />
+        </div>
+      </div>
 
       {/* =====================================================================
        * STAGE 1 — OVERVIEW
