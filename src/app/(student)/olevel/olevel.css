@@ -1,0 +1,887 @@
+/* ============================================================================
+ * SpeakUp by Mualim — Cambridge O-Level (1123), IGCSE (0500/0510) & Board SLO
+ * Route-Scoped Stylesheet (100% isolated from src/app/globals.css)
+ * Daylight Game Studio Palette · Strict >= 12px Floor · Balanced Braces
+ * Built-In Compact-Laptop / MacBook dvh Sticky Panes (Wave UI-MACBOOK)
+ * ========================================================================== */
+
+.olevel-hub-shell,
+.olevel-lesson-shell {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 48px;
+}
+
+/* ── Minimalist 2-Column Hero Command Bar (Unified with All Units) ── */
+.olevel-hero-banner {
+  background: linear-gradient(135deg, #072E27 0%, #0D4A3F 55%, #115E4F 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 16px 20px;
+  border: 1px solid rgba(245, 196, 105, 0.28);
+  box-shadow: 0 10px 26px rgba(7, 46, 39, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.olevel-hero-command-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.olevel-hero-title {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.hero-ghost-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ECFDF5;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-ghost-action-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+/* ── Cohesive Track & Grade Threshold Policy Bar ── */
+.olevel-controls-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.05);
+}
+
+.olevel-compact-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.olevel-track-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.olevel-track-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.olevel-track-btn:hover:not(.is-active) {
+  background: #ECFDF5;
+  border-color: #0F766E;
+  color: #064E3B;
+}
+
+.olevel-track-btn.is-active {
+  background: #072E27;
+  border-color: #072E27;
+  color: #FFFFFF;
+}
+
+.olevel-grade-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.olevel-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.olevel-select {
+  appearance: none;
+  min-height: 36px;
+  padding: 6px 34px 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.olevel-policy-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.olevel-policy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #F0FDF9;
+  border: 1px solid #99F6E4;
+  color: #065F46;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.olevel-policy-chip.is-gold {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #78350F;
+}
+
+.olevel-policy-chip.is-alert {
+  background: #FEF2F2;
+  border-color: #F87171;
+  color: #991B1B;
+}
+
+/* ── Inline Collapsible Grade & Threshold Verifier Drawer ── */
+.olevel-inline-drawer {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.olevel-sim-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.olevel-sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+}
+
+.olevel-sim-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.olevel-sim-input {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #94A3B8;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  background: #FFFFFF;
+}
+
+.olevel-verdict-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #064E3B;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-verdict-banner.is-gap {
+  background: #FFFBEB;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.olevel-verdict-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ── In-Workflow Guided Priority Path Bar (Above OB1–OB8) ── */
+.olevel-guided-path-bar {
+  background: linear-gradient(135deg, #F0FDF9 0%, #FFFFFF 60%, #FFFBEB 100%);
+  border: 1.5px solid #99F6E4;
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.08);
+}
+
+.olevel-guided-path-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.olevel-guided-path-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #0F172A;
+  line-height: 1.4;
+}
+
+.olevel-guided-chips-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1 1 400px;
+}
+
+.olevel-priority-path-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(217, 119, 6, 0.14);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.olevel-priority-path-chip:hover {
+  background: #FFFBEB;
+  color: #0F172A;
+  transform: translateY(-1px);
+}
+
+.olevel-prescribed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #D97706;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.olevel-prescribed-note {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border-left: 3px solid #D97706;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #78350F;
+  font-weight: 600;
+}
+
+.olevel-prescription-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.olevel-prescription-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  text-decoration: none;
+  color: #0F172A;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-prescription-card:hover {
+  border-color: #0F766E;
+}
+
+/* ── Signature OB1–OB8 Stage Command Accordions ── */
+.olevel-modules-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.olevel-module-card {
+  border-radius: 20px;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid var(--olevel-stage-accent, #0F766E);
+  background: linear-gradient(
+    180deg,
+    var(--olevel-stage-tint, #F0FDF9) 0%,
+    #FFFFFF 120px
+  );
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.olevel-module-card.is-capstone {
+  border-top: 5px solid #F5C469;
+  background: linear-gradient(135deg, #072E27 0%, #0E4D41 100%);
+  color: #FFFFFF;
+}
+
+.olevel-stage-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.olevel-module-header-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.olevel-module-header-left-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.olevel-module-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.olevel-module-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.olevel-code-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0F766E;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.olevel-module-card.is-capstone .olevel-code-pill {
+  background: rgba(245, 196, 105, 0.18);
+  color: #FDE68A;
+}
+
+.olevel-module-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #064E3B;
+}
+
+.olevel-module-card.is-capstone .olevel-module-title {
+  color: #FFFFFF;
+}
+
+.olevel-module-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.olevel-module-card.is-capstone .olevel-module-subtitle {
+  color: #D1FAE5;
+}
+
+.olevel-module-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.olevel-chevron-medallion {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.olevel-module-header-btn:hover .olevel-chevron-medallion {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.olevel-chevron-medallion.is-capstone {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(245, 196, 105, 0.45);
+  color: #FFFFFF;
+}
+
+.olevel-module-body {
+  padding: 0 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Dual Map (2-Col Tactile Quest Cards) & Syllabus Rows ── */
+.olevel-lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.olevel-quest-card {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.olevel-quest-card:hover {
+  transform: translateY(-2px);
+  border-color: #0F766E;
+  box-shadow: 0 6px 0 rgba(15, 118, 110, 0.16);
+}
+
+.olevel-quest-card.is-prescribed-priority,
+.structured-lesson-row.is-prescribed-priority {
+  border-color: #D97706;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 90px);
+}
+
+.olevel-quest-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.olevel-card-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0F172A;
+  margin-top: 3px;
+}
+
+.olevel-card-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.olevel-stage-segments-block {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.olevel-stage-segments-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.olevel-stage-segments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.olevel-stage-segment {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+}
+
+.olevel-stage-segment.is-done {
+  background: #0F766E;
+}
+
+.olevel-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.olevel-stage-collapsed-extra {
+  display: none !important;
+}
+
+.olevel-stage-expand-btn {
+  align-self: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px dashed #94A3B8;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.olevel-stage-expand-btn:hover {
+  border-color: #0F766E;
+  background: #ECFDF5;
+  color: #064E3B;
+}
+
+.olevel-stage-mastery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #E2E8F0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #334155;
+}
+
+.olevel-ob8-sim-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #0F172A;
+  font-size: 13.5px;
+}
+
+.olevel-module-card.is-capstone .structured-lesson-row {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0F172A;
+}
+
+/* ── 5-Stage Lesson Workspace & Bounded Sticky Script Studio ── */
+.olevel-stage-panel {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.05);
+}
+
+.olevel-stage-heading {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #064E3B;
+}
+
+.olevel-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.olevel-trap-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-shift-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-box-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #065F46;
+}
+
+.olevel-trap-box .olevel-box-label {
+  color: #991B1B;
+}
+
+.olevel-timing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.olevel-timing-table th,
+.olevel-timing-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: left;
+}
+
+.olevel-timing-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #475569;
+  background: #F8FAFC;
+}
+
+.olevel-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.olevel-option-btn:hover {
+  border-color: #0F766E;
+  background: #F0FDF9;
+}
+
+.olevel-option-btn.is-selected {
+  border-color: #0F766E;
+  background: #ECFDF5;
+  font-weight: 700;
+}
+
+.olevel-option-btn.is-wrong {
+  border-color: #DC2626;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.olevel-option-btn.is-correct {
+  border-color: #059669;
+  background: #ECFDF5;
+  color: #064E3B;
+}
+
+/* Wave UI-MACBOOK Compact-Laptop Bounded Split Script Studio */
+.olevel-studio-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.olevel-stimulus-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.olevel-editor-pane {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-script-textarea {
+  width: 100%;
+  min-height: clamp(200px, 34dvh, 320px);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #0F766E;
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #0F172A;
+  resize: vertical;
+}
+
+.olevel-word-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #065F46;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.olevel-word-gauge.is-over-limit {
+  background: #FEF2F2;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+
+.olevel-finding-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #7F1D1D;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.olevel-finding-card.is-medium {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #78350F;
+}
+
+@media (max-width: 1079px) {
+  .olevel-hero-command-main,
+  .olevel-studio-split,
+  .olevel-contrast-grid,
+  .olevel-prescription-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .olevel-editor-pane {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 760px) {
+  .olevel-lessons-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .olevel-stage-collapsed-extra {
+    display: flex !important;
+  }
+
+  .olevel-editor-pane {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .olevel-guided-path-bar,
+  .olevel-ob8-sim-strip,
+  .olevel-module-card {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #94A3B8 !important;
+    box-shadow: none !important;
+  }
+}
