@@ -44,6 +44,11 @@ import {
   evaluateCareerSpokenPitch,
   evaluateReverseInterviewQuestions,
 } from '@/lib/career/story-vault-pitch-evaluator';
+import {
+  evaluateConstraintShockPivot,
+  evaluateExecutiveWrittenArtifact,
+  evaluateFloorClaimingDrill,
+} from '@/lib/career/executive-corporate-depth';
 import { acousticTelemetrySchema } from '@/lib/groq/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
 import {
@@ -62,6 +67,7 @@ import type {
   CareerEmployerBarId,
   CareerErrorGenomeId,
   CareerExperienceTier,
+  CareerFloorClaimingEvaluation,
   CareerHireVerdict,
   CareerLoopFormId,
   CareerLoopStaminaTelemetry,
@@ -75,6 +81,7 @@ import type {
   CareerTechnicalTradeoffEvaluationResult,
   CareerTrackId,
   CareerWorkplaceAuthorityEvaluationResult,
+  CareerWrittenArtifactEvaluation,
 } from '@/types/career';
 
 const CAREER_LESSON_XP_BONUS = 45;
@@ -2013,6 +2020,9 @@ const submitCareerTechnicalTradeoffSchema = z.object({
   inputMode: z.enum(['voice', 'typed']).optional(),
   experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
   acousticTelemetry: acousticTelemetrySchema.optional(),
+  constraintShockPrompt: z.string().trim().max(800).optional(),
+  constraintShockPivotTranscript: z.string().trim().max(2500).optional(),
+  constraintShockDurationSec: z.number().min(0).max(300).optional(),
 });
 
 export interface SubmitCareerTechnicalTradeoffMasteryResult {
@@ -2047,6 +2057,9 @@ export async function submitCareerTechnicalTradeoffMasteryAction(
     inputMode,
     experienceTier: explicitTier,
     acousticTelemetry,
+    constraintShockPrompt,
+    constraintShockPivotTranscript,
+    constraintShockDurationSec,
   } = parsed.data;
 
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
@@ -2096,8 +2109,21 @@ export async function submitCareerTechnicalTradeoffMasteryAction(
     passBarsScore: studio.passBarsScore,
     experienceTier,
     acousticTelemetry,
+    constraintShockPrompt,
+    constraintShockPivotTranscript,
+    constraintShockDurationSec,
   });
-  const evaluation =
+  const shockEvalFallback =
+    !rawEvaluation.constraintShockEvaluation &&
+    constraintShockPrompt?.trim() &&
+    constraintShockPivotTranscript?.trim()
+      ? evaluateConstraintShockPivot({
+          shockPrompt: constraintShockPrompt,
+          pivotTranscript: constraintShockPivotTranscript,
+          durationSec: constraintShockDurationSec,
+        })
+      : rawEvaluation.constraintShockEvaluation;
+  const recalibrated =
     rawEvaluation.evaluatedBy === 'groq_llm'
       ? recalibrateEvaluationForDepthPolicy({
           evaluation: rawEvaluation,
@@ -2108,6 +2134,9 @@ export async function submitCareerTechnicalTradeoffMasteryAction(
           acousticTelemetry,
         })
       : rawEvaluation;
+  const evaluation: CareerTechnicalTradeoffEvaluationResult = shockEvalFallback
+    ? { ...recalibrated, constraintShockEvaluation: shockEvalFallback }
+    : recalibrated;
 
   const completedStages = await persistCareerStage4Evaluation({
     auth,
@@ -3224,5 +3253,140 @@ export async function submitCareerArenaLoopAction(
     reverseQaEvaluation,
     queuedErrorGenomeIds,
     upgradeActions: combinedUpgradeActions.slice(0, 4),
+  };
+}
+
+/* ============================================================================
+ * 16. Submit C6 Async Executive Written Artifact Lab (Wave DEPTH-3, Gap C1)
+ * ========================================================================== */
+
+const submitCareerWrittenArtifactSchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  artifactId: z.enum([
+    'bluf_slack_escalation_6line',
+    'one_page_rfc_tradeoff_memo',
+    'blameless_incident_postmortem',
+    'salary_counter_offer_email',
+  ]),
+  draftText: z.string().trim().min(10).max(3500),
+  track: CAREER_TRACK_ENUM.optional(),
+});
+
+export interface SubmitCareerWrittenArtifactResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerWrittenArtifactEvaluation | null;
+}
+
+export async function submitCareerWrittenArtifactAction(
+  input: z.input<typeof submitCareerWrittenArtifactSchema>
+): Promise<SubmitCareerWrittenArtifactResult> {
+  const parsed = submitCareerWrittenArtifactSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Please write at least a short draft before evaluating.',
+      evaluation: null,
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to evaluate your Executive Written Artifact.',
+      evaluation: null,
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-written:${auth.user.id}`, 40, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before evaluating another written artifact.',
+        evaluation: null,
+      };
+    }
+  }
+
+  const evaluation = evaluateExecutiveWrittenArtifact({
+    artifactId: parsed.data.artifactId,
+    draftText: parsed.data.draftText,
+    track: parsed.data.track,
+  });
+
+  return {
+    ok: true,
+    evaluation,
+  };
+}
+
+/* ============================================================================
+ * 17. Submit C6 Meeting Floor-Claiming & Interruption Drill (Wave DEPTH-3, Gap C3)
+ * ========================================================================== */
+
+const submitCareerFloorClaimingDrillSchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  drillId: z.enum([
+    'polite_floor_claiming',
+    'mid_metric_interruption_recovery',
+    'epistemic_honesty_no_bluff',
+  ]),
+  transcript: z.string().trim().min(10).max(2000),
+  durationSec: z.number().min(0).max(240).optional(),
+});
+
+export interface SubmitCareerFloorClaimingDrillResult {
+  ok: boolean;
+  error?: string;
+  evaluation: CareerFloorClaimingEvaluation | null;
+}
+
+export async function submitCareerFloorClaimingDrillAction(
+  input: z.input<typeof submitCareerFloorClaimingDrillSchema>
+): Promise<SubmitCareerFloorClaimingDrillResult> {
+  const parsed = submitCareerFloorClaimingDrillSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ??
+        'Please speak or type your meeting response before evaluating.',
+      evaluation: null,
+    };
+  }
+
+  const auth = await getAuthenticatedCareerClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to evaluate your meeting floor-claiming drill.',
+      evaluation: null,
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = checkRateLimit(`career-floor:${auth.user.id}`, 40, 60_000);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: 'Please wait a moment before evaluating another meeting drill.',
+        evaluation: null,
+      };
+    }
+  }
+
+  const evaluation = evaluateFloorClaimingDrill({
+    drillId: parsed.data.drillId,
+    transcript: parsed.data.transcript,
+    durationSec: parsed.data.durationSec,
+  });
+
+  return {
+    ok: true,
+    evaluation,
   };
 }

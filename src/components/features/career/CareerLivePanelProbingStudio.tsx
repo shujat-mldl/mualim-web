@@ -22,6 +22,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { NetworkedCoopRoomBar } from '@/components/features/speaking/NetworkedCoopRoomBar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -144,6 +145,9 @@ export function CareerLivePanelProbingStudio({
   const [inputMode, setInputMode] = useState<'voice' | 'typed'>('voice');
 
   // 2-Up Peer Co-Op seat & hidden Bar-Raiser probe card state
+  const [coopChannel, setCoopChannel] = useState<'same_pc' | 'two_laptop'>(
+    'same_pc'
+  );
   const [peerSeat, setPeerSeat] = useState<'candidate' | 'panelist'>(
     'candidate'
   );
@@ -669,6 +673,39 @@ export function CareerLivePanelProbingStudio({
       {/* ── 2-Up Peer Hiring Panel Co-Op Drawer ── */}
       {panelMode === 'peer_coop' && (
         <div className="career-coop-card">
+          <div className="career-checker-head">
+            <div className="career-pills-row">
+              <button
+                type="button"
+                className={`career-track-btn${coopChannel === 'same_pc' ? ' is-active' : ''}`}
+                aria-pressed={coopChannel === 'same_pc'}
+                onClick={() => setCoopChannel('same_pc')}
+              >
+                Same-PC Pass Headset
+              </button>
+              <button
+                type="button"
+                className={`career-track-btn${coopChannel === 'two_laptop' ? ' is-active' : ''}`}
+                aria-pressed={coopChannel === 'two_laptop'}
+                onClick={() => setCoopChannel('two_laptop')}
+              >
+                2-Laptop Live Pair Code
+              </button>
+            </div>
+          </div>
+
+          {coopChannel === 'two_laptop' && (
+            <NetworkedCoopRoomBar
+              topicId={`career-${lessonId}-${activeTrack}`}
+              topicTitle={`${studio.title} (${TRACK_LABELS[activeTrack]})`}
+              taskCue={card.openingQuestion}
+              hostRoleLabel="Candidate (Seat A)"
+              partnerRoleLabel="Bar-Raiser / Panelist (Seat B)"
+              draftTurnTranscript={draftTurnText}
+              surface="career"
+            />
+          )}
+
           <div className="career-checker-head">
             <div className="career-pills-row">
               <span className="career-gold-crest">

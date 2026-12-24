@@ -688,6 +688,7 @@ export interface CareerTechnicalTradeoffEvaluationResult {
   evaluatedBy: 'groq_llm' | 'deterministic_rubric';
   seniorityCalibrationNote?: string;
   downLevelScopeAlert?: boolean;
+  constraintShockEvaluation?: CareerConstraintShockEvaluation;
 }
 
 /* ============================================================================
@@ -1157,4 +1158,102 @@ export interface CareerDiagnosticEvaluation {
   weakestDimensions: string[];
   triggeredErrorGenomeIds: CareerErrorGenomeId[];
   prescribedLessons: CareerDiagnosticPrescriptionItem[];
+}
+
+/* ============================================================================
+ * Wave DEPTH-3 — Mid-Design Constraint Shocks, Adaptive Workplace Pushback,
+ * Async Executive Written Artifacts & Multi-Stakeholder Floor-Claiming Drills
+ * ========================================================================== */
+
+export interface CareerConstraintShockSpec {
+  shockId: string;
+  track: CareerTrackId;
+  stakeholderTag: string;
+  shockPrompt: string;
+  expectedFlipDimensions: string[];
+  targetDurationSec: number;
+}
+
+export interface CareerConstraintShockEvaluation {
+  pivotBars: number;
+  passed: boolean;
+  acknowledgedNewConstraint: boolean;
+  namedFlippedAssumption: boolean;
+  statedUpdatedTradeoff: boolean;
+  panicOrApologyCollapse: boolean;
+  wordCount: number;
+  feedbackSummary: string;
+  upgradeTip: string;
+}
+
+export type CareerAdaptivePushbackCategory =
+  | 'apologetic_fold'
+  | 'blunt_imperative_friction'
+  | 'buried_non_bluf'
+  | 'executive_stress_test';
+
+export interface CareerAdaptiveWorkplacePushback {
+  triggerCategory: CareerAdaptivePushbackCategory;
+  stakeholderLine: string;
+  coachingCue: string;
+}
+
+export type CareerWrittenArtifactId =
+  | 'bluf_slack_escalation_6line'
+  | 'one_page_rfc_tradeoff_memo'
+  | 'blameless_incident_postmortem'
+  | 'salary_counter_offer_email';
+
+export interface CareerWrittenArtifactTemplate {
+  id: CareerWrittenArtifactId;
+  title: string;
+  badgeLabel: string;
+  targetWordRange: [number, number];
+  scenarioBrief: string;
+  checklistRequirements: string[];
+  fatalTrapWarning: string;
+  modelSpecimen: string;
+}
+
+export interface CareerWrittenArtifactChecklistItem {
+  id: string;
+  label: string;
+  passed: boolean;
+}
+
+export interface CareerWrittenArtifactEvaluation {
+  artifactId: CareerWrittenArtifactId;
+  overallBars: number;
+  passed: boolean;
+  wordCount: number;
+  withinTargetWordRange: boolean;
+  checklistItems: CareerWrittenArtifactChecklistItem[];
+  detectedViolations: string[];
+  upgradeTips: string[];
+}
+
+export type CareerFloorClaimingDrillId =
+  | 'polite_floor_claiming'
+  | 'mid_metric_interruption_recovery'
+  | 'epistemic_honesty_no_bluff';
+
+export interface CareerFloorClaimingDrillSpec {
+  id: CareerFloorClaimingDrillId;
+  title: string;
+  badgeLabel: string;
+  meetingAudioCue: string;
+  speakerGender: 'female' | 'male';
+  scenarioBrief: string;
+  targetSeconds: number;
+  modelResponse: string;
+}
+
+export interface CareerFloorClaimingEvaluation {
+  drillId: CareerFloorClaimingDrillId;
+  overallBars: number;
+  passed: boolean;
+  wordCount: number;
+  checklistItems: CareerWrittenArtifactChecklistItem[];
+  detectedViolations: string[];
+  upgradeTips: string[];
 }

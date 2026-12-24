@@ -2,6 +2,7 @@ import type {
   CareerAcousticProsodyInput,
   CareerBarsDimensionId,
   CareerBarsDimensionScores,
+  CareerConstraintShockEvaluation,
   CareerEmployerBarId,
   CareerErrorGenomeId,
   CareerExperienceTier,
@@ -12,6 +13,7 @@ import type {
   CareerWorkplaceGenre,
   CareerWorkplaceTrackPacket,
 } from '../../types/career.ts';
+import { evaluateConstraintShockPivot } from './executive-corporate-depth.ts';
 import {
   analyzeCareerTranscriptSignals,
   applyCareerDepthPolicyCeilings,
@@ -162,6 +164,9 @@ export interface EvaluateCareerTechnicalTradeoffInput {
   passBarsScore?: number;
   experienceTier?: CareerExperienceTier;
   acousticTelemetry?: CareerAcousticProsodyInput;
+  constraintShockPrompt?: string;
+  constraintShockPivotTranscript?: string;
+  constraintShockDurationSec?: number;
 }
 
 export function evaluateCareerTechnicalTradeoff(
@@ -345,6 +350,36 @@ export function evaluateCareerTechnicalTradeoff(
     executive_pragmatics: round2(clamp(pragmatics, 1, 5)),
   };
 
+  let constraintShockEvaluation: CareerConstraintShockEvaluation | undefined;
+  if (
+    input.constraintShockPrompt?.trim() &&
+    input.constraintShockPivotTranscript?.trim()
+  ) {
+    constraintShockEvaluation = evaluateConstraintShockPivot({
+      shockPrompt: input.constraintShockPrompt,
+      pivotTranscript: input.constraintShockPivotTranscript,
+      durationSec: input.constraintShockDurationSec,
+    });
+    // Blend mid-design constraint shock adaptation into tradeoff_rigor cleanly
+    rawDimensionScores.tradeoff_rigor = round2(
+      clamp(
+        rawDimensionScores.tradeoff_rigor * 0.72 +
+          constraintShockEvaluation.pivotBars * 0.28,
+        1,
+        5
+      )
+    );
+    if (constraintShockEvaluation.panicOrApologyCollapse) {
+      rawDimensionScores.executive_pragmatics = Math.min(
+        rawDimensionScores.executive_pragmatics,
+        3.0
+      );
+      ceilingAlerts.push(
+        'Mid-Design Constraint Shock Collapse: Stay calm under curveballs and name the first architectural or priority flip.'
+      );
+    }
+  }
+
   const depthPolicy = applyCareerDepthPolicyCeilings({
     scores: rawDimensionScores,
     signals,
@@ -419,6 +454,11 @@ export function evaluateCareerTechnicalTradeoff(
       'Signposted reasoning cleanly so non-specialists and senior interviewers can follow effortlessly.'
     );
   }
+  if (constraintShockEvaluation?.passed) {
+    strengths.push(
+      `Adapted smoothly to the mid-design constraint shock (${constraintShockEvaluation.pivotBars.toFixed(2)} / 5.00 BARS pivot).`
+    );
+  }
   if (strengths.length === 0) {
     strengths.push(
       'Engaged with the scenario; unlock scope constraints first and state explicit Option A vs. Option B trade-offs.'
@@ -426,6 +466,9 @@ export function evaluateCareerTechnicalTradeoff(
   }
 
   const upgradeActions: string[] = [];
+  if (constraintShockEvaluation && !constraintShockEvaluation.passed) {
+    upgradeActions.push(constraintShockEvaluation.upgradeTip);
+  }
   if (jumpedWithoutClarifying) {
     upgradeActions.push(
       'Select 2–3 high-leverage clarifying questions in Phase 1 before speaking your recommendation.'
@@ -475,6 +518,7 @@ export function evaluateCareerTechnicalTradeoff(
     ...(depthPolicy.seniorityCalibrationNote
       ? { seniorityCalibrationNote: depthPolicy.seniorityCalibrationNote }
       : {}),
+    ...(constraintShockEvaluation ? { constraintShockEvaluation } : {}),
   };
 }
 

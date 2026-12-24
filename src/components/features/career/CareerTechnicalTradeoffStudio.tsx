@@ -17,6 +17,7 @@ import {
   Square,
   Unlock,
   Volume2,
+  Zap,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import {
@@ -27,11 +28,16 @@ import {
 } from '@/lib/audio/recorder';
 import { submitCareerTechnicalTradeoffMasteryAction } from '@/lib/career/actions';
 import {
+  buildDeterministicConstraintShock,
+  evaluateConstraintShockPivot,
+} from '@/lib/career/executive-corporate-depth';
+import {
   analyzeCareerTranscriptSignals,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_BARS_DIMENSION_LABELS,
 } from '@/lib/career/rubric-math';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
+import type { WhisperAcousticTelemetry } from '@/lib/speaking/helpers';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -39,6 +45,8 @@ import {
   TRANSCRIBE_UPLOAD_TIMEOUT_MS,
 } from '@/lib/ui/api-client-error';
 import type {
+  CareerConstraintShockEvaluation,
+  CareerConstraintShockSpec,
   CareerEmployerBarId,
   CareerTechnicalTradeoffEvaluationResult,
   CareerTechnicalTradeoffStudioStage,
@@ -110,6 +118,20 @@ export function CareerTechnicalTradeoffStudio({
   const [showModel, setShowModel] = useState(false);
   const [evaluation, setEvaluation] =
     useState<CareerTechnicalTradeoffEvaluationResult | null>(null);
+  const [acousticTelemetry, setAcousticTelemetry] =
+    useState<WhisperAcousticTelemetry | null>(null);
+
+  // Phase 3: Dynamic Mid-Design Constraint Shock Curveball (Gap C2)
+  const [activeShock, setActiveShock] =
+    useState<CareerConstraintShockSpec | null>(null);
+  const [isLoadingShock, setIsLoadingShock] = useState(false);
+  const [shockPivotText, setShockPivotText] = useState('');
+  const [shockPivotSec, setShockPivotSec] = useState(0);
+  const [recordingTarget, setRecordingTarget] = useState<'phase2' | 'shock'>(
+    'phase2'
+  );
+  const [localShockEval, setLocalShockEval] =
+    useState<CareerConstraintShockEvaluation | null>(null);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -146,6 +168,11 @@ export function CareerTechnicalTradeoffStudio({
     setLastFailedBlob(null);
     setEvaluation(null);
     setShowModel(false);
+    setAcousticTelemetry(null);
+    setActiveShock(null);
+    setShockPivotText('');
+    setShockPivotSec(0);
+    setLocalShockEval(null);
   };
 
   const toggleClarifier = (optId: string) => {
@@ -177,7 +204,10 @@ export function CareerTechnicalTradeoffStudio({
     };
   }, [transcript, inputMode, elapsedSec]);
 
-  const uploadRecordingBlob = async (recorded: RecordedAudioResult) => {
+  const uploadRecordingBlob = async (
+    recorded: RecordedAudioResult,
+    target: 'phase2' | 'shock' = 'phase2'
+  ) => {
     setIsTranscribing(true);
     setAudioError(null);
     const controller = new AbortController();
@@ -188,7 +218,7 @@ export function CareerTechnicalTradeoffStudio({
 
     try {
       const ext = recorded.mimeType.includes('mp4') ? 'm4a' : 'webm';
-      const file = new File([recorded.blob], `career-tradeoff.${ext}`, {
+      const file = new File([recorded.blob], `career-tradeoff-${target}.${ext}`, {
         type: recorded.mimeType || 'audio/webm',
       });
       const formData = new FormData();
@@ -204,6 +234,8 @@ export function CareerTechnicalTradeoffStudio({
       const payload = (await res.json().catch(() => ({}))) as {
         transcript?: string;
         durationSec?: number;
+        verifiedDurationSec?: number;
+        acousticTelemetry?: WhisperAcousticTelemetry;
         error?: string;
       };
 
@@ -220,16 +252,36 @@ export function CareerTechnicalTradeoffStudio({
         return;
       }
 
-      setTranscript((prev) =>
-        prev.trim()
-          ? `${prev.trim()} ${payload.transcript!.trim()}`
-          : payload.transcript!.trim()
+      const dur = Math.round(
+        payload.verifiedDurationSec ??
+          payload.durationSec ??
+          recorded.durationSec
       );
-      setElapsedSec((prev) =>
-        Math.max(prev, Math.round(payload.durationSec ?? recorded.durationSec))
-      );
+      if (target === 'shock') {
+        setShockPivotText((prev) =>
+          prev.trim()
+            ? `${prev.trim()} ${payload.transcript!.trim()}`
+            : payload.transcript!.trim()
+        );
+        setShockPivotSec((prev) => Math.max(prev, dur));
+      } else {
+        setTranscript((prev) =>
+          prev.trim()
+            ? `${prev.trim()} ${payload.transcript!.trim()}`
+            : payload.transcript!.trim()
+        );
+        setElapsedSec((prev) => Math.max(prev, dur));
+        if (payload.acousticTelemetry) {
+          setAcousticTelemetry(payload.acousticTelemetry);
+        }
+      }
       setLastFailedBlob(null);
-      showToast('Voice defense transcribed cleanly.', 'success');
+      showToast(
+        target === 'shock'
+          ? 'Constraint-shock pivot transcribed cleanly.'
+          : 'Voice defense transcribed cleanly.',
+        'success'
+      );
     } catch (err) {
       setAudioError(
         resolveNetworkCatchError(
@@ -244,9 +296,10 @@ export function CareerTechnicalTradeoffStudio({
     }
   };
 
-  const handleToggleRecording = async () => {
+  const handleToggleRecording = async (target: 'phase2' | 'shock' = 'phase2') => {
     stopSpeechPlayback();
     setAudioError(null);
+    setRecordingTarget(target);
 
     if (isRecording) {
       if (timerRef.current !== null) {
@@ -258,7 +311,7 @@ export function CareerTechnicalTradeoffStudio({
       try {
         const recorded = await recorderRef.current?.stop();
         if (recorded && recorded.blob.size > 0) {
-          await uploadRecordingBlob(recorded);
+          await uploadRecordingBlob(recorded, target);
         }
       } catch (err) {
         setAudioError(mapAudioError(err));
@@ -271,18 +324,91 @@ export function CareerTechnicalTradeoffStudio({
     }
 
     try {
-      setElapsedSec(0);
+      if (target === 'shock') setShockPivotSec(0);
+      else setElapsedSec(0);
       await recorderRef.current.start({
         onLevels: (frame) => setMicLevel(frame.volume),
       });
       setIsRecording(true);
       timerRef.current = window.setInterval(() => {
-        setElapsedSec((prev) => prev + 1);
+        if (target === 'shock') {
+          setShockPivotSec((prev) => prev + 1);
+        } else {
+          setElapsedSec((prev) => prev + 1);
+        }
       }, 1000);
     } catch (err) {
       setAudioError(mapAudioError(err));
       setInputMode('typed');
     }
+  };
+
+  const handleTriggerConstraintShock = async () => {
+    if (transcript.trim().length < 20) {
+      showToast(
+        'Record or type your Phase 2 trade-off defense first before triggering the mid-design curveball.',
+        'warn'
+      );
+      return;
+    }
+    stopSpeechPlayback();
+    setIsLoadingShock(true);
+    setLocalShockEval(null);
+
+    const fallbackShock = buildDeterministicConstraintShock({
+      track: activeTrack,
+      packetTitle: packet.roleScenarioTitle,
+      phase2Transcript: transcript.trim(),
+    });
+
+    try {
+      const res = await fetch('/api/career/workplace-turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'c5_constraint_shock',
+          track: activeTrack,
+          lessonId,
+          packetTitle: packet.roleScenarioTitle,
+          candidateTranscript: transcript.trim(),
+        }),
+      });
+      const payload = (await res.json().catch(() => ({}))) as {
+        shock?: CareerConstraintShockSpec;
+      };
+      const resolvedShock = res.ok && payload.shock ? payload.shock : fallbackShock;
+      setActiveShock(resolvedShock);
+      speakEnglishText(resolvedShock.shockPrompt, 0.98, voiceName);
+      showToast(
+        'Mid-Design Constraint Shock injected! Deliver a 45s pivot below.',
+        'warn'
+      );
+    } catch {
+      setActiveShock(fallbackShock);
+      speakEnglishText(fallbackShock.shockPrompt, 0.98, voiceName);
+      showToast(
+        'Mid-Design Constraint Shock injected! Deliver a 45s pivot below.',
+        'warn'
+      );
+    } finally {
+      setIsLoadingShock(false);
+    }
+  };
+
+  const handlePreviewShockPivot = () => {
+    if (!activeShock || shockPivotText.trim().length < 12) return;
+    const pivotRes = evaluateConstraintShockPivot({
+      shockPrompt: activeShock.shockPrompt,
+      pivotTranscript: shockPivotText.trim(),
+      durationSec: shockPivotSec || undefined,
+    });
+    setLocalShockEval(pivotRes);
+    showToast(
+      pivotRes.passed
+        ? `Constraint Pivot Verified (${pivotRes.pivotBars.toFixed(2)} / 5.00 BARS).`
+        : `Pivot scored ${pivotRes.pivotBars.toFixed(2)} BARS — check the coaching note below.`,
+      pivotRes.passed ? 'success' : 'warn'
+    );
   };
 
   const handleGradeTradeoff = async () => {
@@ -311,6 +437,19 @@ export function CareerTechnicalTradeoffStudio({
         transcript: transcript.trim(),
         durationSec: durationToSend,
         inputMode,
+        ...(acousticTelemetry ? { acousticTelemetry } : {}),
+        ...(activeShock && shockPivotText.trim()
+          ? {
+              constraintShockPrompt: activeShock.shockPrompt,
+              constraintShockPivotTranscript: shockPivotText.trim(),
+              constraintShockDurationSec:
+                shockPivotSec > 0
+                  ? shockPivotSec
+                  : Math.round(
+                      (shockPivotText.trim().split(/\s+/).length / 138) * 60
+                    ),
+            }
+          : {}),
       });
 
       if (!res.ok || !res.evaluation) {
@@ -530,16 +669,16 @@ export function CareerTechnicalTradeoffStudio({
           <div className="career-recorder-bar">
             <button
               type="button"
-              className={`btn ${isRecording ? 'btn-secondary' : 'btn-primary'}`}
+              className={`btn ${isRecording && recordingTarget === 'phase2' ? 'btn-secondary' : 'btn-primary'}`}
               disabled={isTranscribing}
-              onClick={handleToggleRecording}
+              onClick={() => handleToggleRecording('phase2')}
             >
-              {isRecording ? (
+              {isRecording && recordingTarget === 'phase2' ? (
                 <>
                   <Square size={14} aria-hidden="true" />
                   Stop Recording ({elapsedSec}s)
                 </>
-              ) : isTranscribing ? (
+              ) : isTranscribing && recordingTarget === 'phase2' ? (
                 <>
                   <Loader2 size={14} className="career-spin" aria-hidden="true" />
                   Transcribing Audio...
@@ -552,7 +691,7 @@ export function CareerTechnicalTradeoffStudio({
               )}
             </button>
 
-            {isRecording && (
+            {isRecording && recordingTarget === 'phase2' && (
               <span className="career-scope-pill">
                 Mic Level: {Math.round(micLevel * 100)}%
               </span>
@@ -562,7 +701,9 @@ export function CareerTechnicalTradeoffStudio({
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                onClick={() => uploadRecordingBlob(lastFailedBlob)}
+                onClick={() =>
+                  uploadRecordingBlob(lastFailedBlob, recordingTarget)
+                }
               >
                 Retry Transcription
               </button>
@@ -655,6 +796,132 @@ export function CareerTechnicalTradeoffStudio({
             <p className="career-rule-text">
               {packet.modelThinkingAloudTranscript}
             </p>
+          </div>
+        )}
+      </div>
+
+      {/* Phase 3 (Live Bar-Raiser Curveball): Mid-Design Constraint Shock */}
+      <div className="career-shock-card">
+        <div className="career-gate-header">
+          <div>
+            <span className="career-box-label" style={{ color: '#92400E' }}>
+              Phase 3 (Live Bar-Raiser Curveball) · Mid-Design Constraint Shock
+            </span>
+            <p className="career-card-summary">
+              Real interviews inject sudden budget, compliance, or outage shocks
+              mid-design. Trigger a track-matched curveball and deliver a crisp
+              45s architecture/priority pivot.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            disabled={isLoadingShock || transcript.trim().length < 20}
+            onClick={handleTriggerConstraintShock}
+          >
+            {isLoadingShock ? (
+              <Loader2 size={14} className="career-spin" aria-hidden="true" />
+            ) : (
+              <Zap size={14} aria-hidden="true" />
+            )}
+            <span>
+              {activeShock
+                ? 'Refresh Mid-Design Constraint Shock'
+                : 'Trigger Mid-Design Constraint Shock'}
+            </span>
+          </button>
+        </div>
+
+        {activeShock && (
+          <div className="career-shock-body">
+            <div className="career-chat-bubble is-interviewer">
+              <div className="career-chat-meta">
+                <strong>{activeShock.stakeholderTag}</strong>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() =>
+                    speakEnglishText(activeShock.shockPrompt, 0.98, voiceName)
+                  }
+                >
+                  <Volume2 size={14} aria-hidden="true" />
+                  Replay Curveball
+                </button>
+              </div>
+              <p className="career-quote-text">{activeShock.shockPrompt}</p>
+            </div>
+
+            {inputMode === 'voice' && (
+              <div className="career-recorder-bar">
+                <button
+                  type="button"
+                  className={`btn btn-sm ${isRecording && recordingTarget === 'shock' ? 'btn-secondary' : 'btn-primary'}`}
+                  disabled={isTranscribing}
+                  onClick={() => handleToggleRecording('shock')}
+                >
+                  {isRecording && recordingTarget === 'shock' ? (
+                    <>
+                      <Square size={13} aria-hidden="true" />
+                      Stop 45s Pivot ({shockPivotSec}s)
+                    </>
+                  ) : (
+                    <>
+                      <Mic size={13} aria-hidden="true" />
+                      Record 45s Constraint Pivot
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
+            <textarea
+              className="career-textarea"
+              rows={3}
+              aria-label="45-second mid-design constraint shock pivot response"
+              placeholder="Given the new constraint, first I would drop/simplify [Component X] and keep [Scope Y] local. The updated trade-off is renegotiating [SLA/Latency/EBITDA target]..."
+              value={shockPivotText}
+              onChange={(e) => setShockPivotText(e.target.value)}
+            />
+
+            <div className="career-pills-row">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={shockPivotText.trim().length < 12}
+                onClick={handlePreviewShockPivot}
+              >
+                <Sparkles size={14} aria-hidden="true" />
+                Score 45s Pivot Live
+              </button>
+              <span className="career-scope-pill">
+                Included automatically when you grade your Trade-Off Defense
+              </span>
+            </div>
+
+            {(localShockEval ?? evaluation?.constraintShockEvaluation) && (
+              <div
+                className={`career-review-note ${(localShockEval ?? evaluation?.constraintShockEvaluation)!.passed ? 'is-pass' : 'is-miss'}`}
+              >
+                <strong>
+                  Constraint Pivot:{' '}
+                  {(
+                    localShockEval ?? evaluation?.constraintShockEvaluation
+                  )!.pivotBars.toFixed(2)}{' '}
+                  / 5.00 BARS
+                </strong>{' '}
+                —{' '}
+                {
+                  (localShockEval ?? evaluation?.constraintShockEvaluation)!
+                    .feedbackSummary
+                }{' '}
+                <em>
+                  {
+                    (localShockEval ?? evaluation?.constraintShockEvaluation)!
+                      .upgradeTip
+                  }
+                </em>
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -6,10 +6,12 @@ import {
   Briefcase,
   CheckCircle2,
   Clock,
+  FileText,
   Keyboard,
   Loader2,
   MessageSquare,
   Mic,
+  Radio,
   ShieldAlert,
   Sparkles,
   Square,
@@ -22,13 +24,23 @@ import {
   type AudioRecorderController,
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
-import { submitCareerWorkplaceAuthorityMasteryAction } from '@/lib/career/actions';
+import {
+  submitCareerFloorClaimingDrillAction,
+  submitCareerWorkplaceAuthorityMasteryAction,
+  submitCareerWrittenArtifactAction,
+} from '@/lib/career/actions';
+import {
+  buildDeterministicWorkplaceTurn2Pushback,
+  CORPORATE_FLOOR_CLAIMING_DRILLS,
+  EXECUTIVE_WRITTEN_ARTIFACT_TEMPLATES,
+} from '@/lib/career/executive-corporate-depth';
 import {
   analyzeCareerTranscriptSignals,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_BARS_DIMENSION_LABELS,
 } from '@/lib/career/rubric-math';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
+import type { WhisperAcousticTelemetry } from '@/lib/speaking/helpers';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -36,11 +48,16 @@ import {
   TRANSCRIBE_UPLOAD_TIMEOUT_MS,
 } from '@/lib/ui/api-client-error';
 import type {
+  CareerAdaptiveWorkplacePushback,
   CareerEmployerBarId,
+  CareerFloorClaimingDrillId,
+  CareerFloorClaimingEvaluation,
   CareerTrackId,
   CareerWorkplaceAuthorityEvaluationResult,
   CareerWorkplaceAuthorityStudioStage,
   CareerWorkplaceGenre,
+  CareerWrittenArtifactEvaluation,
+  CareerWrittenArtifactId,
 } from '@/types/career';
 
 interface CareerWorkplaceAuthorityStudioProps {
@@ -95,6 +112,11 @@ export function CareerWorkplaceAuthorityStudio({
   const [activeTrack, setActiveTrack] = useState<CareerTrackId>(initialTrack);
   const packet = studio.tracks[activeTrack];
 
+  // Top-level C6 Mode Tabs: Spoken Pushback | Async Executive Writing | Meeting Floor-Claiming
+  const [studioTab, setStudioTab] = useState<
+    'spoken_pushback' | 'written_lab' | 'floor_claiming'
+  >('spoken_pushback');
+
   const [inputMode, setInputMode] = useState<'voice' | 'typed'>('voice');
   const [activeTurn, setActiveTurn] = useState<1 | 2>(1);
   const [turn1Text, setTurn1Text] = useState('');
@@ -102,6 +124,33 @@ export function CareerWorkplaceAuthorityStudio({
   const [turn1Sec, setTurn1Sec] = useState(0);
   const [turn2Sec, setTurn2Sec] = useState(0);
   const [turn2Unlocked, setTurn2Unlocked] = useState(false);
+  const [adaptivePushback, setAdaptivePushback] =
+    useState<CareerAdaptiveWorkplacePushback | null>(null);
+  const [isLoadingPushback, setIsLoadingPushback] = useState(false);
+  const [acousticTelemetry, setAcousticTelemetry] =
+    useState<WhisperAcousticTelemetry | null>(null);
+
+  // Tab 2: Async Executive Written Artifacts Lab (Gap C1)
+  const [selectedArtifactId, setSelectedArtifactId] =
+    useState<CareerWrittenArtifactId>('bluf_slack_escalation_6line');
+  const [writtenDraft, setWrittenDraft] = useState('');
+  const [isEvaluatingWritten, setIsEvaluatingWritten] = useState(false);
+  const [writtenEval, setWrittenEval] =
+    useState<CareerWrittenArtifactEvaluation | null>(null);
+  const [showWrittenSpecimen, setShowWrittenSpecimen] = useState(false);
+
+  // Tab 3: Multi-Stakeholder Floor-Claiming & Interruption Drills (Gap C3)
+  const [selectedDrillId, setSelectedDrillId] =
+    useState<CareerFloorClaimingDrillId>('polite_floor_claiming');
+  const [floorDraft, setFloorDraft] = useState('');
+  const [floorSec, setFloorSec] = useState(0);
+  const [isEvaluatingFloor, setIsEvaluatingFloor] = useState(false);
+  const [floorEval, setFloorEval] =
+    useState<CareerFloorClaimingEvaluation | null>(null);
+  const [showFloorModel, setShowFloorModel] = useState(false);
+  const [recordingChannel, setRecordingChannel] = useState<
+    'turn1' | 'turn2' | 'floor'
+  >('turn1');
 
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
@@ -145,6 +194,8 @@ export function CareerWorkplaceAuthorityStudio({
     setTurn1Sec(0);
     setTurn2Sec(0);
     setTurn2Unlocked(false);
+    setAdaptivePushback(null);
+    setAcousticTelemetry(null);
     setIsRecording(false);
     setMicLevel(0);
     setAudioError(null);
@@ -170,7 +221,7 @@ export function CareerWorkplaceAuthorityStudio({
 
   const uploadRecordingBlob = async (
     recorded: RecordedAudioResult,
-    targetTurn: 1 | 2
+    channel: 'turn1' | 'turn2' | 'floor'
   ) => {
     setIsTranscribing(true);
     setAudioError(null);
@@ -184,7 +235,7 @@ export function CareerWorkplaceAuthorityStudio({
       const ext = recorded.mimeType.includes('mp4') ? 'm4a' : 'webm';
       const file = new File(
         [recorded.blob],
-        `career-workplace-t${targetTurn}.${ext}`,
+        `career-workplace-${channel}.${ext}`,
         { type: recorded.mimeType || 'audio/webm' }
       );
       const formData = new FormData();
@@ -200,6 +251,8 @@ export function CareerWorkplaceAuthorityStudio({
       const payload = (await res.json().catch(() => ({}))) as {
         transcript?: string;
         durationSec?: number;
+        verifiedDurationSec?: number;
+        acousticTelemetry?: WhisperAcousticTelemetry;
         error?: string;
       };
 
@@ -216,25 +269,44 @@ export function CareerWorkplaceAuthorityStudio({
         return;
       }
 
-      const dur = Math.round(payload.durationSec ?? recorded.durationSec);
-      if (targetTurn === 1) {
+      const dur = Math.round(
+        payload.verifiedDurationSec ??
+          payload.durationSec ??
+          recorded.durationSec
+      );
+      if (channel === 'turn1') {
         setTurn1Text((prev) =>
           prev.trim()
             ? `${prev.trim()} ${payload.transcript!.trim()}`
             : payload.transcript!.trim()
         );
         setTurn1Sec((prev) => Math.max(prev, dur));
-      } else {
+        if (payload.acousticTelemetry) {
+          setAcousticTelemetry(payload.acousticTelemetry);
+        }
+      } else if (channel === 'turn2') {
         setTurn2Text((prev) =>
           prev.trim()
             ? `${prev.trim()} ${payload.transcript!.trim()}`
             : payload.transcript!.trim()
         );
         setTurn2Sec((prev) => Math.max(prev, dur));
+      } else {
+        setFloorDraft((prev) =>
+          prev.trim()
+            ? `${prev.trim()} ${payload.transcript!.trim()}`
+            : payload.transcript!.trim()
+        );
+        setFloorSec((prev) => Math.max(prev, dur));
       }
 
       setLastFailedBlob(null);
-      showToast(`Turn ${targetTurn} transcribed cleanly.`, 'success');
+      showToast(
+        channel === 'floor'
+          ? 'Meeting drill response transcribed cleanly.'
+          : `Turn ${channel === 'turn1' ? 1 : 2} transcribed cleanly.`,
+        'success'
+      );
     } catch (err) {
       setAudioError(
         resolveNetworkCatchError(
@@ -249,10 +321,14 @@ export function CareerWorkplaceAuthorityStudio({
     }
   };
 
-  const handleToggleRecording = async (targetTurn: 1 | 2) => {
+  const handleToggleRecording = async (
+    channel: 'turn1' | 'turn2' | 'floor'
+  ) => {
     stopSpeechPlayback();
     setAudioError(null);
-    setActiveTurn(targetTurn);
+    setRecordingChannel(channel);
+    if (channel === 'turn1') setActiveTurn(1);
+    else if (channel === 'turn2') setActiveTurn(2);
 
     if (isRecording) {
       if (timerRef.current !== null) {
@@ -264,7 +340,7 @@ export function CareerWorkplaceAuthorityStudio({
       try {
         const recorded = await recorderRef.current?.stop();
         if (recorded && recorded.blob.size > 0) {
-          await uploadRecordingBlob(recorded, targetTurn);
+          await uploadRecordingBlob(recorded, channel);
         }
       } catch (err) {
         setAudioError(mapAudioError(err));
@@ -277,17 +353,20 @@ export function CareerWorkplaceAuthorityStudio({
     }
 
     try {
-      if (targetTurn === 1) setTurn1Sec(0);
-      else setTurn2Sec(0);
+      if (channel === 'turn1') setTurn1Sec(0);
+      else if (channel === 'turn2') setTurn2Sec(0);
+      else setFloorSec(0);
       await recorderRef.current.start({
         onLevels: (frame) => setMicLevel(frame.volume),
       });
       setIsRecording(true);
       timerRef.current = window.setInterval(() => {
-        if (targetTurn === 1) {
+        if (channel === 'turn1') {
           setTurn1Sec((prev) => prev + 1);
-        } else {
+        } else if (channel === 'turn2') {
           setTurn2Sec((prev) => prev + 1);
+        } else {
+          setFloorSec((prev) => prev + 1);
         }
       }, 1000);
     } catch (err) {
@@ -296,7 +375,7 @@ export function CareerWorkplaceAuthorityStudio({
     }
   };
 
-  const handleUnlockPushbackTurn = () => {
+  const handleUnlockPushbackTurn = async () => {
     if (turn1Text.trim().length < 18) {
       showToast(
         'Deliver your Turn 1 opening first before facing the stakeholder pushback.',
@@ -304,13 +383,106 @@ export function CareerWorkplaceAuthorityStudio({
       );
       return;
     }
-    setTurn2Unlocked(true);
-    setActiveTurn(2);
-    speakEnglishText(
-      packet.stakeholderPushbackFollowUp,
-      0.98,
-      stakeholderVoice
-    );
+    stopSpeechPlayback();
+    setIsLoadingPushback(true);
+
+    const localFallback = buildDeterministicWorkplaceTurn2Pushback({
+      genre: packet.genre,
+      track: activeTrack,
+      stakeholderName: packet.stakeholderPersonaName,
+      turn1Transcript: turn1Text.trim(),
+      fallbackPushback: packet.stakeholderPushbackFollowUp,
+    });
+
+    try {
+      const res = await fetch('/api/career/workplace-turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'c6_adaptive_pushback',
+          track: activeTrack,
+          lessonId,
+          genre: packet.genre,
+          stakeholderName: packet.stakeholderPersonaName,
+          fallbackPushback: packet.stakeholderPushbackFollowUp,
+          candidateTranscript: turn1Text.trim(),
+        }),
+      });
+      const payload = (await res.json().catch(() => ({}))) as {
+        pushback?: CareerAdaptiveWorkplacePushback;
+      };
+      const resolved =
+        res.ok && payload.pushback ? payload.pushback : localFallback;
+      setAdaptivePushback(resolved);
+      setTurn2Unlocked(true);
+      setActiveTurn(2);
+      speakEnglishText(resolved.stakeholderLine, 0.98, stakeholderVoice);
+    } catch {
+      setAdaptivePushback(localFallback);
+      setTurn2Unlocked(true);
+      setActiveTurn(2);
+      speakEnglishText(localFallback.stakeholderLine, 0.98, stakeholderVoice);
+    } finally {
+      setIsLoadingPushback(false);
+    }
+  };
+
+  const handleEvaluateWrittenArtifact = async () => {
+    if (writtenDraft.trim().length < 15) {
+      showToast('Draft your executive artifact before evaluating.', 'warn');
+      return;
+    }
+    setIsEvaluatingWritten(true);
+    try {
+      const res = await submitCareerWrittenArtifactAction({
+        lessonId,
+        artifactId: selectedArtifactId,
+        draftText: writtenDraft.trim(),
+        track: activeTrack,
+      });
+      if (!res.ok || !res.evaluation) {
+        showToast(res.error ?? 'Could not evaluate written artifact.', 'warn');
+        return;
+      }
+      setWrittenEval(res.evaluation);
+      showToast(
+        res.evaluation.passed
+          ? `Executive Artifact Verified (${res.evaluation.overallBars.toFixed(2)} / 5.00 BARS).`
+          : `Scored ${res.evaluation.overallBars.toFixed(2)} BARS — check checklist & cultural alerts below.`,
+        res.evaluation.passed ? 'success' : 'warn'
+      );
+    } finally {
+      setIsEvaluatingWritten(false);
+    }
+  };
+
+  const handleEvaluateFloorDrill = async () => {
+    if (floorDraft.trim().length < 12) {
+      showToast('Speak or type your meeting response before evaluating.', 'warn');
+      return;
+    }
+    setIsEvaluatingFloor(true);
+    try {
+      const res = await submitCareerFloorClaimingDrillAction({
+        lessonId,
+        drillId: selectedDrillId,
+        transcript: floorDraft.trim(),
+        durationSec: floorSec || undefined,
+      });
+      if (!res.ok || !res.evaluation) {
+        showToast(res.error ?? 'Could not evaluate meeting drill.', 'warn');
+        return;
+      }
+      setFloorEval(res.evaluation);
+      showToast(
+        res.evaluation.passed
+          ? `Meeting Presence Verified (${res.evaluation.overallBars.toFixed(2)} / 5.00 BARS).`
+          : `Scored ${res.evaluation.overallBars.toFixed(2)} BARS — review coaching feedback below.`,
+        res.evaluation.passed ? 'success' : 'warn'
+      );
+    } finally {
+      setIsEvaluatingFloor(false);
+    }
   };
 
   const handleGradeWorkplaceExchange = async () => {
@@ -340,6 +512,7 @@ export function CareerWorkplaceAuthorityStudio({
         turn1DurationSec: t1Dur,
         turn2DurationSec: t2Dur,
         inputMode,
+        ...(acousticTelemetry ? { acousticTelemetry } : {}),
       });
 
       if (!res.ok || !res.evaluation) {
@@ -367,6 +540,16 @@ export function CareerWorkplaceAuthorityStudio({
     100,
     Math.round((turn1Sec / Math.max(1, packet.targetMaxSeconds)) * 100)
   );
+  const activeArtifactTemplate =
+    EXECUTIVE_WRITTEN_ARTIFACT_TEMPLATES.find(
+      (t) => t.id === selectedArtifactId
+    ) ?? EXECUTIVE_WRITTEN_ARTIFACT_TEMPLATES[0];
+  const activeFloorDrill =
+    CORPORATE_FLOOR_CLAIMING_DRILLS.find((d) => d.id === selectedDrillId) ??
+    CORPORATE_FLOOR_CLAIMING_DRILLS[0];
+  const writtenWordCount = writtenDraft.trim()
+    ? writtenDraft.trim().split(/\s+/).length
+    : 0;
 
   return (
     <section
@@ -388,6 +571,389 @@ export function CareerWorkplaceAuthorityStudio({
 
       <h2 className="career-stage-heading">{studio.title}</h2>
       <p className="career-subtitle">{studio.instructions}</p>
+
+      {/* C6 3-Mode Workplace Studio Tabs */}
+      <div
+        className="career-workplace-mode-tabs"
+        role="tablist"
+        aria-label="Workplace Authority Practice Modes"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioTab === 'spoken_pushback'}
+          className={`career-pill-btn${studioTab === 'spoken_pushback' ? ' is-active' : ''}`}
+          onClick={() => setStudioTab('spoken_pushback')}
+        >
+          <MessageSquare size={14} aria-hidden="true" />
+          <span>1. Live Spoken Pushback &amp; Negotiation</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioTab === 'written_lab'}
+          className={`career-pill-btn${studioTab === 'written_lab' ? ' is-active' : ''}`}
+          onClick={() => setStudioTab('written_lab')}
+        >
+          <FileText size={14} aria-hidden="true" />
+          <span>2. Async Executive Writing Lab</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={studioTab === 'floor_claiming'}
+          className={`career-pill-btn${studioTab === 'floor_claiming' ? ' is-active' : ''}`}
+          onClick={() => setStudioTab('floor_claiming')}
+        >
+          <Radio size={14} aria-hidden="true" />
+          <span>3. Meeting Floor-Claiming &amp; Interruption Drills</span>
+        </button>
+      </div>
+
+      {studioTab === 'written_lab' && (
+        <div className="career-depth-lab-card">
+          <div className="career-pills-row">
+            {EXECUTIVE_WRITTEN_ARTIFACT_TEMPLATES.map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                className={`career-pill-btn${selectedArtifactId === tpl.id ? ' is-active' : ''}`}
+                onClick={() => {
+                  setSelectedArtifactId(tpl.id);
+                  setWrittenDraft('');
+                  setWrittenEval(null);
+                  setShowWrittenSpecimen(false);
+                }}
+              >
+                {tpl.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="career-brief-highlight-card">
+            <div className="career-pills-row">
+              <span className="career-code-pill">
+                {activeArtifactTemplate.badgeLabel}
+              </span>
+              <span className="career-scope-pill">
+                Target Length: {activeArtifactTemplate.targetWordRange[0]}–
+                {activeArtifactTemplate.targetWordRange[1]} words (Current:{' '}
+                {writtenWordCount})
+              </span>
+            </div>
+            <p className="career-quote-text">
+              {activeArtifactTemplate.scenarioBrief}
+            </p>
+            <ul className="career-bullet-list">
+              {activeArtifactTemplate.checklistRequirements.map((req) => (
+                <li key={req}>{req}</li>
+              ))}
+            </ul>
+            <div className="career-scale-banner">
+              <ShieldAlert size={15} aria-hidden="true" />
+              <span>{activeArtifactTemplate.fatalTrapWarning}</span>
+            </div>
+          </div>
+
+          <textarea
+            className="career-textarea"
+            rows={7}
+            aria-label={`${activeArtifactTemplate.title} draft`}
+            placeholder="Write your scannable executive artifact here — lead with BLUF status or anchor, quantify impact, and avoid person-blaming or apologetic folding..."
+            value={writtenDraft}
+            onChange={(e) => setWrittenDraft(e.target.value)}
+          />
+
+          <div className="career-pills-row">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={isEvaluatingWritten || writtenDraft.trim().length < 15}
+              onClick={handleEvaluateWrittenArtifact}
+            >
+              {isEvaluatingWritten ? (
+                <Loader2 size={15} className="career-spin" aria-hidden="true" />
+              ) : (
+                <Sparkles size={15} aria-hidden="true" />
+              )}
+              Evaluate Written Artifact (BARS 1.0–5.0)
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowWrittenSpecimen((prev) => !prev)}
+            >
+              {showWrittenSpecimen
+                ? 'Hide Executive Model Specimen'
+                : 'Compare Executive Model Specimen'}
+            </button>
+          </div>
+
+          {showWrittenSpecimen && (
+            <div className="career-shift-box">
+              <span className="career-box-label">
+                Strong-Hire Executive Specimen ({activeArtifactTemplate.title})
+              </span>
+              <pre className="career-specimen-pre">
+                {activeArtifactTemplate.modelSpecimen}
+              </pre>
+            </div>
+          )}
+
+          {writtenEval && (
+            <div className="career-debrief-stack">
+              <div
+                className={`career-verdict-banner${writtenEval.passed ? '' : ' is-fail'}`}
+              >
+                <div className="career-verdict-headline">
+                  {writtenEval.passed ? (
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                  ) : (
+                    <ShieldAlert size={18} aria-hidden="true" />
+                  )}
+                  <span>
+                    {writtenEval.passed
+                      ? 'Executive Writing Bar Cleared'
+                      : 'Revision Required'}{' '}
+                    · {writtenEval.overallBars.toFixed(2)} / 5.00 BARS (
+                    {writtenEval.wordCount} words)
+                  </span>
+                </div>
+              </div>
+
+              <div className="career-pillar-grid">
+                {writtenEval.checklistItems.map((item) => (
+                  <span
+                    key={item.id}
+                    className={`career-pillar-chip${item.passed ? ' is-hit' : ''}`}
+                  >
+                    {item.passed ? '✓ ' : '✗ '}
+                    {item.label}
+                  </span>
+                ))}
+              </div>
+
+              {writtenEval.detectedViolations.length > 0 && (
+                <div className="career-trap-box">
+                  <span className="career-box-label">
+                    Detected Cultural / Genre Violations
+                  </span>
+                  <ul className="career-bullet-list">
+                    {writtenEval.detectedViolations.map((v) => (
+                      <li key={v}>{v}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="career-shift-box">
+                <span className="career-box-label">Upgrade Guidance</span>
+                <ul className="career-bullet-list">
+                  {writtenEval.upgradeTips.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {studioTab === 'floor_claiming' && (
+        <div className="career-depth-lab-card">
+          <div className="career-pills-row">
+            {CORPORATE_FLOOR_CLAIMING_DRILLS.map((drill) => (
+              <button
+                key={drill.id}
+                type="button"
+                className={`career-pill-btn${selectedDrillId === drill.id ? ' is-active' : ''}`}
+                onClick={() => {
+                  setSelectedDrillId(drill.id);
+                  setFloorDraft('');
+                  setFloorSec(0);
+                  setFloorEval(null);
+                  setShowFloorModel(false);
+                }}
+              >
+                {drill.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="career-chat-bubble is-interviewer">
+            <div className="career-chat-meta">
+              <strong>
+                {activeFloorDrill.badgeLabel} · Live Meeting Interjection
+              </strong>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() =>
+                  speakEnglishText(
+                    activeFloorDrill.meetingAudioCue,
+                    0.98,
+                    activeFloorDrill.speakerGender === 'male'
+                      ? 'daniel'
+                      : 'diana'
+                  )
+                }
+              >
+                <Volume2 size={14} aria-hidden="true" />
+                Play Meeting Audio
+              </button>
+            </div>
+            <p className="career-quote-text">
+              {activeFloorDrill.meetingAudioCue}
+            </p>
+            <p className="career-card-summary">
+              {activeFloorDrill.scenarioBrief}
+            </p>
+          </div>
+
+          <div className="career-pills-row">
+            <button
+              type="button"
+              className={`btn btn-sm ${isRecording && recordingChannel === 'floor' ? 'btn-secondary' : 'btn-primary'}`}
+              disabled={isTranscribing}
+              onClick={() => handleToggleRecording('floor')}
+            >
+              {isRecording && recordingChannel === 'floor' ? (
+                <>
+                  <Square size={13} aria-hidden="true" />
+                  Stop Recording ({floorSec}s)
+                </>
+              ) : (
+                <>
+                  <Mic size={13} aria-hidden="true" />
+                  Record {activeFloorDrill.targetSeconds}s Meeting Response
+                </>
+              )}
+            </button>
+            <span className="career-scope-pill">
+              Voice Mic or Quiet-Lab Typed · Target &lt;={' '}
+              {activeFloorDrill.targetSeconds}s
+            </span>
+          </div>
+
+          <textarea
+            className="career-textarea"
+            rows={4}
+            aria-label={`${activeFloorDrill.title} response`}
+            placeholder="Deliver a crisp 2-sentence executive response — bridge collaboratively, anchor bottom line, or state an honest non-bluffing boundary with a hard UTC timestamp..."
+            value={floorDraft}
+            onChange={(e) => setFloorDraft(e.target.value)}
+          />
+
+          <div className="career-pills-row">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={isEvaluatingFloor || floorDraft.trim().length < 12}
+              onClick={handleEvaluateFloorDrill}
+            >
+              {isEvaluatingFloor ? (
+                <Loader2 size={15} className="career-spin" aria-hidden="true" />
+              ) : (
+                <Sparkles size={15} aria-hidden="true" />
+              )}
+              Evaluate Meeting Presence (BARS 1.0–5.0)
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowFloorModel((prev) => !prev)}
+            >
+              {showFloorModel
+                ? 'Hide Executive Model'
+                : 'Compare Executive Model'}
+            </button>
+          </div>
+
+          {showFloorModel && (
+            <div className="career-shift-box">
+              <div className="career-gate-header">
+                <span className="career-box-label">
+                  Executive Model Response ({activeFloorDrill.title})
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() =>
+                    speakEnglishText(
+                      activeFloorDrill.modelResponse,
+                      0.98,
+                      modelVoice
+                    )
+                  }
+                >
+                  <Volume2 size={14} aria-hidden="true" />
+                  Hear Model
+                </button>
+              </div>
+              <p className="career-rule-text">
+                {activeFloorDrill.modelResponse}
+              </p>
+            </div>
+          )}
+
+          {floorEval && (
+            <div className="career-debrief-stack">
+              <div
+                className={`career-verdict-banner${floorEval.passed ? '' : ' is-fail'}`}
+              >
+                <div className="career-verdict-headline">
+                  {floorEval.passed ? (
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                  ) : (
+                    <ShieldAlert size={18} aria-hidden="true" />
+                  )}
+                  <span>
+                    {floorEval.passed
+                      ? 'Meeting Presence Verified'
+                      : 'Refinement Needed'}{' '}
+                    · {floorEval.overallBars.toFixed(2)} / 5.00 BARS
+                  </span>
+                </div>
+              </div>
+
+              <div className="career-pillar-grid">
+                {floorEval.checklistItems.map((item) => (
+                  <span
+                    key={item.id}
+                    className={`career-pillar-chip${item.passed ? ' is-hit' : ''}`}
+                  >
+                    {item.passed ? '✓ ' : '✗ '}
+                    {item.label}
+                  </span>
+                ))}
+              </div>
+
+              {floorEval.detectedViolations.length > 0 && (
+                <div className="career-trap-box">
+                  <span className="career-box-label">Meeting Risk Flags</span>
+                  <ul className="career-bullet-list">
+                    {floorEval.detectedViolations.map((v) => (
+                      <li key={v}>{v}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="career-shift-box">
+                <span className="career-box-label">Upgrade Coaching</span>
+                <ul className="career-bullet-list">
+                  {floorEval.upgradeTips.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {studioTab === 'spoken_pushback' && (
+        <>
 
       {/* 5-Track Switcher */}
       <div
@@ -502,7 +1068,7 @@ export function CareerWorkplaceAuthorityStudio({
                 type="button"
                 className={`btn btn-sm ${isRecording && activeTurn === 1 ? 'btn-secondary' : 'btn-primary'}`}
                 disabled={isTranscribing}
-                onClick={() => handleToggleRecording(1)}
+                onClick={() => handleToggleRecording('turn1')}
               >
                 {isRecording && activeTurn === 1 ? (
                   <>
@@ -533,30 +1099,35 @@ export function CareerWorkplaceAuthorityStudio({
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                disabled={turn1Text.trim().length < 18}
+                disabled={isLoadingPushback || turn1Text.trim().length < 18}
                 onClick={handleUnlockPushbackTurn}
               >
-                <MessageSquare size={14} aria-hidden="true" />
-                Submit Turn 1 &amp; Face Stakeholder Pushback
+                {isLoadingPushback ? (
+                  <Loader2 size={14} className="career-spin" aria-hidden="true" />
+                ) : (
+                  <MessageSquare size={14} aria-hidden="true" />
+                )}
+                Submit Turn 1 &amp; Face Live Adaptive Pushback
               </button>
             </div>
           )}
         </div>
 
-        {/* Turn 2: Counterparty Pushback + Anchor Hold */}
+        {/* Turn 2: Adaptive Counterparty Pushback + Anchor Hold */}
         {turn2Unlocked && (
           <>
             <div className="career-chat-bubble is-interviewer">
               <div className="career-chat-meta">
                 <strong>
-                  Turn 2 Pushback · {packet.stakeholderPersonaName}
+                  Turn 2 Adaptive Pushback · {packet.stakeholderPersonaName}
                 </strong>
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
                   onClick={() =>
                     speakEnglishText(
-                      packet.stakeholderPushbackFollowUp,
+                      adaptivePushback?.stakeholderLine ??
+                        packet.stakeholderPushbackFollowUp,
                       0.98,
                       stakeholderVoice
                     )
@@ -567,8 +1138,15 @@ export function CareerWorkplaceAuthorityStudio({
                 </button>
               </div>
               <p className="career-quote-text">
-                {packet.stakeholderPushbackFollowUp}
+                {adaptivePushback?.stakeholderLine ??
+                  packet.stakeholderPushbackFollowUp}
               </p>
+              {adaptivePushback?.coachingCue && (
+                <p className="career-card-summary">
+                  <strong>Adaptive Coaching Cue:</strong>{' '}
+                  {adaptivePushback.coachingCue}
+                </p>
+              )}
             </div>
 
             <div className="career-check-card">
@@ -581,7 +1159,7 @@ export function CareerWorkplaceAuthorityStudio({
                     type="button"
                     className={`btn btn-sm ${isRecording && activeTurn === 2 ? 'btn-secondary' : 'btn-primary'}`}
                     disabled={isTranscribing}
-                    onClick={() => handleToggleRecording(2)}
+                    onClick={() => handleToggleRecording('turn2')}
                   >
                     {isRecording && activeTurn === 2 ? (
                       <>
@@ -626,7 +1204,9 @@ export function CareerWorkplaceAuthorityStudio({
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              onClick={() => uploadRecordingBlob(lastFailedBlob, activeTurn)}
+              onClick={() =>
+                uploadRecordingBlob(lastFailedBlob, recordingChannel)
+              }
             >
               Retry Upload
             </button>
@@ -801,6 +1381,9 @@ export function CareerWorkplaceAuthorityStudio({
       )}
 
       {/* Footer Navigation */}
+      </>
+      )}
+
       <div className="career-footer-nav">
         <button
           type="button"

@@ -27,6 +27,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { NetworkedCoopRoomBar } from '@/components/features/speaking/NetworkedCoopRoomBar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -321,6 +322,9 @@ export function OetClinicalRolePlayStudio({
   );
 
   // 2-Up Colleague OSCE Co-Op Seat Swap & Secret Brief
+  const [coopChannel, setCoopChannel] = useState<'same_pc' | 'two_laptop'>(
+    'same_pc'
+  );
   const [seatAClinician, setSeatAClinician] = useState('Seat A (Clinician)');
   const [seatBInterlocutor, setSeatBInterlocutor] = useState(
     'Seat B (Patient & Peer Observer)'
@@ -1332,6 +1336,41 @@ export function OetClinicalRolePlayStudio({
               <span>Swap OSCE Seats ⇄</span>
             </button>
           </div>
+
+          <div
+            className="oet-profession-toggle"
+            role="group"
+            aria-label="Choose Same-PC Pass Headset or 2-Laptop Live Pair Code"
+          >
+            <button
+              type="button"
+              className={`oet-prof-btn${coopChannel === 'same_pc' ? ' is-active' : ''}`}
+              aria-pressed={coopChannel === 'same_pc'}
+              onClick={() => setCoopChannel('same_pc')}
+            >
+              <span>Same-PC Pass Headset</span>
+            </button>
+            <button
+              type="button"
+              className={`oet-prof-btn${coopChannel === 'two_laptop' ? ' is-active' : ''}`}
+              aria-pressed={coopChannel === 'two_laptop'}
+              onClick={() => setCoopChannel('two_laptop')}
+            >
+              <span>2-Laptop Live Pair Code</span>
+            </button>
+          </div>
+
+          {coopChannel === 'two_laptop' ? (
+            <NetworkedCoopRoomBar
+              topicId={`oet-${lessonId}-${activeProfession}`}
+              topicTitle={`${card.cardTitle} (${PROFESSION_TRACK_LABELS[activeProfession]})`}
+              taskCue={card.candidateBackgroundText}
+              hostRoleLabel={`Clinician (${PROFESSION_CLINICIAN_ROLES[activeProfession]})`}
+              partnerRoleLabel={`Patient (${card.patientPersonaName})`}
+              draftTurnTranscript={vspDraftText}
+              surface="oet"
+            />
+          ) : null}
 
           <div className="oet-coop-seats-grid">
             <div className="oet-coop-seat-card is-clinician">
