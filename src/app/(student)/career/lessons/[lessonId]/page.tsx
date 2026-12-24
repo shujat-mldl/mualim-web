@@ -5,6 +5,7 @@ import {
   getCareerLessonById,
   getStudentCareerLessonProgress,
   getStudentCareerPreferences,
+  getStudentCareerStoryVault,
   resolveActiveCareerTrack,
 } from '@/lib/career/queries';
 
@@ -39,10 +40,11 @@ export default async function CareerLessonPage({
     searchParams ?? Promise.resolve<CareerLessonSearchParams>({}),
   ]);
 
-  const [lookup, student, preferences] = await Promise.all([
+  const [lookup, student, preferences, initialStoryVault] = await Promise.all([
     getCareerLessonById(lessonId),
     loadStudentShellProfile(),
     getStudentCareerPreferences(),
+    getStudentCareerStoryVault(),
   ]);
 
   if (!lookup) {
@@ -65,6 +67,8 @@ export default async function CareerLessonPage({
       initialUrduSupport={student.urduSupport}
       initialTrack={initialTrack}
       targetEmployerBar={preferences.targetEmployerBar}
+      experienceTier={preferences.experienceTier}
+      initialStoryVault={initialStoryVault}
       moduleCode={lookup.module.code}
       moduleTitle={lookup.module.title}
       slot={lookup.slot}

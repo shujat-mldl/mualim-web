@@ -38,8 +38,12 @@ import {
   analyzeCareerTranscriptSignals,
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_BARS_DIMENSION_LABELS,
+  CAREER_STORY_ARCHETYPE_META,
+  CAREER_STORY_ARCHETYPE_ORDER,
 } from '@/lib/career/rubric-math';
+import { evaluatePersonalStoryVaultAlignment } from '@/lib/career/story-vault-pitch-evaluator';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
+import type { WhisperAcousticTelemetry } from '@/lib/speaking/helpers';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -53,7 +57,10 @@ import type {
   CareerBehavioralStarStudioStage,
   CareerBlindCommitteeEvaluation,
   CareerEmployerBarId,
+  CareerExperienceTier,
   CareerRedlineSurgeryEvaluation,
+  CareerStoryArchetypeSlot,
+  CareerStoryVaultCard,
   CareerTrackId,
 } from '@/types/career';
 
@@ -62,6 +69,8 @@ interface CareerBehavioralRedlineStudioProps {
   studio: CareerBehavioralStarStudioStage;
   initialTrack: CareerTrackId;
   targetEmployerBar: CareerEmployerBarId;
+  experienceTier?: CareerExperienceTier;
+  storyVault?: Record<CareerStoryArchetypeSlot, CareerStoryVaultCard>;
   onBackToTriage: () => void;
   onEvaluationSaved: (completedStages: number[], passed: boolean) => void;
   onProceedToRecall: () => void;
@@ -90,6 +99,8 @@ export function CareerBehavioralRedlineStudio({
   studio,
   initialTrack,
   targetEmployerBar,
+  experienceTier = 'early_career',
+  storyVault,
   onBackToTriage,
   onEvaluationSaved,
   onProceedToRecall,
@@ -104,6 +115,11 @@ export function CareerBehavioralRedlineStudio({
   const [recordedDurationSec, setRecordedDurationSec] = useState<number | null>(
     null
   );
+  const [capturedAcoustic, setCapturedAcoustic] =
+    useState<WhisperAcousticTelemetry | undefined>(undefined);
+  const [selectedVaultSlot, setSelectedVaultSlot] = useState<
+    CareerStoryArchetypeSlot | 'scenario_brief'
+  >('scenario_brief');
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSec, setRecordingSec] = useState(0);
   const [micLevel, setMicLevel] = useState(0);
@@ -164,13 +180,36 @@ export function CareerBehavioralRedlineStudio({
   const challenge = studio.redlineChallenge;
   const currentAnchor = CAREER_BLIND_CALIBRATION_ANCHORS[anchorIndex]!;
 
+  const savedVaultCards = useMemo(() => {
+    if (!storyVault) return [];
+    return CAREER_STORY_ARCHETYPE_ORDER.map((slotKey) => storyVault[slotKey]).filter(
+      (c): c is CareerStoryVaultCard =>
+        Boolean(
+          c &&
+            (c.storyTitle.trim().length > 0 ||
+              c.personalIActions.trim().length > 0)
+        )
+    );
+  }, [storyVault]);
+
+  const activeVaultCard =
+    selectedVaultSlot !== 'scenario_brief' && storyVault
+      ? storyVault[selectedVaultSlot]
+      : null;
+
+  const vaultAlignment = useMemo(() => {
+    if (!evaluation || !activeVaultCard || !transcript.trim()) return null;
+    return evaluatePersonalStoryVaultAlignment(transcript, activeVaultCard);
+  }, [evaluation, activeVaultCard, transcript]);
+
   const liveSignals = useMemo(() => {
     if (!transcript.trim()) return null;
     return analyzeCareerTranscriptSignals(
       transcript,
-      recordedDurationSec ?? undefined
+      recordedDurationSec ?? undefined,
+      capturedAcoustic
     );
-  }, [transcript, recordedDurationSec]);
+  }, [transcript, recordedDurationSec, capturedAcoustic]);
 
   const redlineWordCount = useMemo(() => {
     const t = redlineDraft.trim();
@@ -229,7 +268,9 @@ export function CareerBehavioralRedlineStudio({
 
       const data = (await res.json()) as {
         transcript?: string;
+        verifiedDurationSec?: number;
         verifiedSpeechSec?: number;
+        acousticTelemetry?: WhisperAcousticTelemetry;
       };
       const text = (data.transcript ?? '').trim();
       if (!text) {
@@ -242,8 +283,16 @@ export function CareerBehavioralRedlineStudio({
 
       setTranscript((prev) => (prev.trim() ? `${prev.trim()} ${text}` : text));
       setRecordedDurationSec(
-        Math.max(1, data.verifiedSpeechSec || recorded.durationSec)
+        Math.max(
+          1,
+          data.verifiedDurationSec ||
+            data.verifiedSpeechSec ||
+            recorded.durationSec
+        )
       );
+      if (data.acousticTelemetry) {
+        setCapturedAcoustic(data.acousticTelemetry);
+      }
       setLastFailedBlob(null);
       showToast('Voice response transcribed cleanly.', 'success');
     } catch (error) {
@@ -319,6 +368,8 @@ export function CareerBehavioralRedlineStudio({
         transcript,
         durationSec: recordedDurationSec ?? undefined,
         inputMode,
+        experienceTier,
+        acousticTelemetry: capturedAcoustic,
       });
       if (!res.ok || !res.evaluation) {
         showToast(res.error ?? 'Unable to grade response right now.', 'warn');
@@ -478,6 +529,64 @@ export function CareerBehavioralRedlineStudio({
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* ── Practice Mode: Scenario Brief vs. My Saved 6-Story Vault (Gap I1) ── */}
+          <div className="career-vault-selector-strip">
+            <div className="career-pills-row">
+              <span className="career-scope-pill">
+                Practice Mode: Scenario Brief vs. My Saved 6-Story Vault
+              </span>
+              <button
+                type="button"
+                className={`career-pill-btn${selectedVaultSlot === 'scenario_brief' ? ' is-active' : ''}`}
+                onClick={() => setSelectedVaultSlot('scenario_brief')}
+              >
+                Scenario Brief
+              </button>
+              {savedVaultCards.map((vc) => (
+                <button
+                  key={vc.archetypeSlot}
+                  type="button"
+                  className={`career-pill-btn${selectedVaultSlot === vc.archetypeSlot ? ' is-active' : ''}`}
+                  onClick={() => setSelectedVaultSlot(vc.archetypeSlot)}
+                >
+                  {CAREER_STORY_ARCHETYPE_META[vc.archetypeSlot].shortTag}:{' '}
+                  {(vc.storyTitle || 'Saved Story').slice(0, 28)}
+                </button>
+              ))}
+            </div>
+            {savedVaultCards.length === 0 ? (
+              <p className="career-card-summary">
+                No saved personal stories yet — draft your Ownership or Trade-Off
+                story inside the 6-Story Evidence Vault on /career to practice
+                with your own 3-bullet mental scratchpad here.
+              </p>
+            ) : activeVaultCard ? (
+              <div className="career-vault-scratchpad">
+                <div className="career-box-label" style={{ color: '#065F46' }}>
+                  3-Bullet Mental Scratchpad ·{' '}
+                  {activeVaultCard.storyTitle ||
+                    CAREER_STORY_ARCHETYPE_META[activeVaultCard.archetypeSlot]
+                      .label}
+                </div>
+                <ul className="career-bullet-list">
+                  <li>
+                    <strong>Situation:</strong>{' '}
+                    {activeVaultCard.situationStakes || '—'}
+                  </li>
+                  <li>
+                    <strong>Personal &quot;I&quot; Actions:</strong>{' '}
+                    {activeVaultCard.personalIActions || '—'}
+                  </li>
+                  <li>
+                    <strong>Metric Result:</strong>{' '}
+                    {activeVaultCard.quantifiedMetricResult ||
+                      '[VERIFY METRIC]'}
+                  </li>
+                </ul>
+              </div>
+            ) : null}
           </div>
 
           <div className="career-check-card">
@@ -754,6 +863,19 @@ export function CareerBehavioralRedlineStudio({
                   </ul>
                 )}
               </div>
+
+              {vaultAlignment && (
+                <div className="career-shared-note">
+                  <CheckCircle2 size={15} aria-hidden="true" />
+                  <span>
+                    <strong>
+                      Personal Story Vault Fidelity ({vaultAlignment.fidelityPct}
+                      %):
+                    </strong>{' '}
+                    {vaultAlignment.coachingNote}
+                  </span>
+                </div>
+              )}
 
               <div className="career-bars-grid">
                 {CAREER_BARS_DIMENSION_KEYS.map((dim: CareerBarsDimensionId) => {

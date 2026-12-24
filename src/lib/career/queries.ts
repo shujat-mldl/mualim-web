@@ -679,11 +679,13 @@ export const getCareerSimulationBundleBySlotId = cache(
     );
     if (!slot) return null;
 
-    const [preferences, recallQueue, recentAttempts] = await Promise.all([
-      getStudentCareerPreferences(),
-      getStudentCareerRecallQueue(),
-      getStudentCareerMockAttempts(slotId),
-    ]);
+    const [preferences, storyVault, recallQueue, recentAttempts] =
+      await Promise.all([
+        getStudentCareerPreferences(),
+        getStudentCareerStoryVault(),
+        getStudentCareerRecallQueue(),
+        getStudentCareerMockAttempts(slotId),
+      ]);
 
     const activeTrack = trackOverride ?? preferences.selectedTrack;
     const loopSet =
@@ -696,6 +698,7 @@ export const getCareerSimulationBundleBySlotId = cache(
       activeTrack,
       targetEmployerBar: preferences.targetEmployerBar,
       preferences,
+      storyVault,
       loopSet,
       recallQueue,
       recallMetrics: summarizeCareerRecallVaultMetrics(recallQueue),

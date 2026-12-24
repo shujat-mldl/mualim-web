@@ -51,6 +51,7 @@ import {
   computeCareerLessonCompletionPct,
   evaluateCareerHireReadiness,
 } from '@/lib/career/rubric-math';
+import { analyzeResumeBulletsToStar } from '@/lib/career/story-vault-pitch-evaluator';
 import { subscribeUrduSupportUpdate } from '@/lib/events/student-events';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type {
@@ -63,6 +64,7 @@ import type {
   CareerLessonProgressRecord,
   CareerModuleId,
   CareerPhrasebookDossierSlot,
+  CareerResumeBulletsAnalysis,
   CareerStoryArchetypeSlot,
   CareerStoryVaultCard,
   CareerStudentPreferences,
@@ -157,6 +159,12 @@ export function CareerHubClient({
   const [activeStorySlot, setActiveStorySlot] =
     useState<CareerStoryArchetypeSlot>('ownership_delivery');
   const [isSavingStory, setIsSavingStory] = useState(false);
+
+  // CV Bullet-to-STAR Gap Analyzer state (Gap H2)
+  const [cvAnalyzerOpen, setCvAnalyzerOpen] = useState(false);
+  const [cvBulletsInput, setCvBulletsInput] = useState('');
+  const [cvAnalysis, setCvAnalysis] =
+    useState<CareerResumeBulletsAnalysis | null>(null);
 
   // Accordion & preview states
   const [expandedModules, setExpandedModules] = useState<
@@ -367,6 +375,33 @@ export function CareerHubClient({
     } finally {
       setIsSavingStory(false);
     }
+  };
+
+  const handleAnalyzeCvBullets = () => {
+    if (!cvBulletsInput.trim()) {
+      showToast('Paste 1 to 5 CV bullet lines to analyze.', 'warn');
+      return;
+    }
+    const analysis = analyzeResumeBulletsToStar(
+      cvBulletsInput,
+      initialPreferences.experienceTier
+    );
+    setCvAnalysis(analysis);
+  };
+
+  const handleLoadCvDraftIntoSlot = () => {
+    if (!cvAnalysis) return;
+    setStoryVault((prev) => ({
+      ...prev,
+      [activeStorySlot]: {
+        ...prev[activeStorySlot],
+        ...cvAnalysis.suggestedStoryVaultDraft,
+      },
+    }));
+    showToast(
+      `Loaded STAR draft into "${CAREER_STORY_ARCHETYPE_META[activeStorySlot].shortTag}". Replace [VERIFY METRIC] with real numbers and click Save Story Card.`,
+      'success'
+    );
   };
 
   const allModulesExpanded = useMemo(
@@ -930,6 +965,129 @@ export function CareerHubClient({
                 Maps directly to{' '}
                 {CAREER_STORY_ARCHETYPE_META[activeStorySlot].interviewAngles}.
               </span>
+            </div>
+
+            {/* ── CV Bullet-to-STAR Gap Analyzer Drawer (Gap H2) ── */}
+            <div className="career-cv-analyzer-card">
+              <div className="career-checker-head">
+                <div>
+                  <div className="career-eyebrow">
+                    <span className="career-chip is-gold">
+                      <Sparkles size={12} aria-hidden="true" />
+                      CV Bullet-to-STAR Gap Analyzer
+                    </span>
+                    {cvAnalysis && (
+                      <span
+                        className={`career-chip${cvAnalysis.readinessScorePct >= 75 ? '' : ' is-alert'}`}
+                      >
+                        STAR Readiness: {cvAnalysis.readinessScorePct}%
+                      </span>
+                    )}
+                  </div>
+                  <p className="career-subtitle">
+                    Paste 1–5 raw resume lines to catch passive duty-listing and
+                    missing baseline/denominator metrics, then load a
+                    zero-fabrication STAR draft straight into your active slot.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  aria-expanded={cvAnalyzerOpen}
+                  onClick={() => setCvAnalyzerOpen((open) => !open)}
+                >
+                  {cvAnalyzerOpen ? 'Hide CV Analyzer' : 'Open CV Analyzer'}
+                </button>
+              </div>
+
+              {cvAnalyzerOpen && (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  }}
+                >
+                  <div className="career-field-stack">
+                    <label htmlFor="career-cv-bullets-input">
+                      Paste 1–5 CV / Resume Bullets (One Per Line · Zero PII
+                      Needed)
+                    </label>
+                    <textarea
+                      id="career-cv-bullets-input"
+                      className="career-textarea"
+                      autoComplete="off"
+                      rows={4}
+                      placeholder={
+                        '- Responsible for backend APIs\n- Redesigned checkout worker pool, cutting p99 latency from 840ms to 190ms across 1.2M daily requests'
+                      }
+                      value={cvBulletsInput}
+                      onChange={(event) => setCvBulletsInput(event.target.value)}
+                    />
+                  </div>
+                  <div className="career-pills-row">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={handleAnalyzeCvBullets}
+                    >
+                      Analyze CV Bullets
+                    </button>
+                    {cvAnalysis && cvAnalysis.bullets.length > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={handleLoadCvDraftIntoSlot}
+                      >
+                        Load Draft Into Selected Story Slot (
+                        {CAREER_STORY_ARCHETYPE_META[activeStorySlot].shortTag})
+                      </button>
+                    )}
+                  </div>
+
+                  {cvAnalysis && cvAnalysis.bullets.length > 0 && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                      }}
+                    >
+                      {cvAnalysis.bullets.map((item, idx) => (
+                        <div
+                          key={`${idx}-${item.rawBullet.slice(0, 24)}`}
+                          className="career-cv-bullet-row"
+                        >
+                          <div className="career-pills-row">
+                            <span className="career-code-pill">
+                              Bullet {idx + 1} · {item.bulletScorePct}%
+                            </span>
+                            {item.hasStrongActionVerb && (
+                              <span className="career-chip">
+                                Strong Action Verb
+                              </span>
+                            )}
+                            {item.hasAnchoredMetric && (
+                              <span className="career-chip">
+                                Anchored Metric
+                              </span>
+                            )}
+                            {item.defectBadges.map((badge) => (
+                              <span key={badge} className="career-chip is-alert">
+                                {badge}
+                              </span>
+                            ))}
+                          </div>
+                          <p className="career-rule-text">{item.rawBullet}</p>
+                          <p className="career-card-summary">
+                            {item.coachingTip}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="career-story-form-grid">

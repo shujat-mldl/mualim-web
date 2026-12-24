@@ -39,6 +39,11 @@ import {
   mapBarsToNhsZeroToThree,
   normalizeCareerCompletedStages,
 } from '@/lib/career/rubric-math';
+import {
+  detectCrossRoundDuplicateStory,
+  evaluateCareerSpokenPitch,
+  evaluateReverseInterviewQuestions,
+} from '@/lib/career/story-vault-pitch-evaluator';
 import { acousticTelemetrySchema } from '@/lib/groq/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
 import {
@@ -52,6 +57,7 @@ import type {
   CareerBarsDimensionScores,
   CareerBehavioralEvaluationResult,
   CareerBlindCommitteeEvaluation,
+  CareerCrossRoundDuplicateReport,
   CareerDiagnosticEvaluation,
   CareerEmployerBarId,
   CareerErrorGenomeId,
@@ -62,7 +68,9 @@ import type {
   CareerPanelEvaluationResult,
   CareerRecallIntervalDays,
   CareerRedlineSurgeryEvaluation,
+  CareerReverseInterviewQaEvaluation,
   CareerSkillModuleId,
+  CareerSpokenPitchEvaluation,
   CareerStoryVaultCard,
   CareerTechnicalTradeoffEvaluationResult,
   CareerTrackId,
@@ -510,6 +518,11 @@ const submitCareerFoundationMasterySchema = z.object({
   correctCount: z.number().int().min(0).max(20),
   totalCount: z.number().int().min(1).max(20),
   answersPayload: z.record(z.string().min(1), z.string().max(400)).optional(),
+  spokenPitchTranscript: z.string().trim().max(4000).optional(),
+  spokenPitchDurationSec: z.number().min(0).max(300).optional(),
+  reverseQuestionText: z.string().trim().max(1200).optional(),
+  experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
+  acousticTelemetry: acousticTelemetrySchema.optional(),
 });
 
 export interface SubmitCareerFoundationMasteryResult {
@@ -519,6 +532,8 @@ export interface SubmitCareerFoundationMasteryResult {
   estimatedBarsScore: number;
   passed: boolean;
   completedStages: number[];
+  pitchEvaluation?: CareerSpokenPitchEvaluation;
+  reverseQaEvaluation?: CareerReverseInterviewQaEvaluation;
 }
 
 export async function submitCareerFoundationMasteryAction(
@@ -536,7 +551,17 @@ export async function submitCareerFoundationMasteryAction(
     };
   }
 
-  const { lessonId, correctCount, totalCount, answersPayload } = parsed.data;
+  const {
+    lessonId,
+    correctCount,
+    totalCount,
+    answersPayload,
+    spokenPitchTranscript,
+    spokenPitchDurationSec,
+    reverseQuestionText,
+    experienceTier: explicitTier,
+    acousticTelemetry,
+  } = parsed.data;
   const authored = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
   const moduleId: CareerSkillModuleId = authored?.slot.moduleId ?? 'c1';
   const safeCorrect = Math.min(correctCount, totalCount);
@@ -545,8 +570,8 @@ export async function submitCareerFoundationMasteryAction(
     authored?.content.committeeStudio.kind === 'committee_simulator'
       ? authored.content.committeeStudio.passThresholdPct
       : 75;
-  const passed = scorePct >= passThreshold;
-  const estimatedBarsScore = mapAccuracyPctToBars(scorePct);
+  const mcqPassed = scorePct >= passThreshold;
+  const mcqBars = mapAccuracyPctToBars(scorePct);
 
   const auth = await getAuthenticatedCareerClient();
   if (auth.mode === 'unauthenticated') {
@@ -554,11 +579,57 @@ export async function submitCareerFoundationMasteryAction(
       ok: false,
       error: 'Please sign in to submit your Hiring Committee Studio check.',
       scorePct,
-      estimatedBarsScore,
-      passed,
+      estimatedBarsScore: mcqBars,
+      passed: false,
       completedStages: [],
     };
   }
+
+  const hasSpokenSubmission = typeof spokenPitchTranscript === 'string';
+  let pitchEvaluation: CareerSpokenPitchEvaluation | undefined;
+  let reverseQaEvaluation: CareerReverseInterviewQaEvaluation | undefined;
+  let passed = mcqPassed;
+  let estimatedBarsScore = mcqBars;
+
+  if (hasSpokenSubmission) {
+    const experienceTier = await resolveCareerExperienceTier(
+      auth,
+      explicitTier
+    );
+    pitchEvaluation = evaluateCareerSpokenPitch({
+      transcript: spokenPitchTranscript,
+      durationSec: spokenPitchDurationSec,
+      experienceTier,
+      acousticTelemetry,
+    });
+    reverseQaEvaluation = evaluateReverseInterviewQuestions(
+      reverseQuestionText ?? ''
+    );
+    passed = mcqPassed && pitchEvaluation.passed && reverseQaEvaluation.passed;
+    estimatedBarsScore =
+      Math.round(
+        (mcqBars * 0.35 +
+          pitchEvaluation.overallBars * 0.45 +
+          reverseQaEvaluation.reverseQaBars * 0.2) *
+          100
+      ) / 100;
+  }
+
+  const fullMasteryPayload: Record<string, unknown> = {
+    ...(answersPayload ?? {}),
+    ...(pitchEvaluation
+      ? {
+          spokenPitchBars: pitchEvaluation.overallBars,
+          spokenPitchPassed: pitchEvaluation.passed,
+        }
+      : {}),
+    ...(reverseQaEvaluation
+      ? {
+          reverseQaBars: reverseQaEvaluation.reverseQaBars,
+          reverseQaPassed: reverseQaEvaluation.passed,
+        }
+      : {}),
+  };
 
   if (auth.mode === 'dev_preview') {
     const store = getDevPreviewCareerStore();
@@ -574,7 +645,7 @@ export async function submitCareerFoundationMasteryAction(
       masteryPassed: existing.masteryPassed || passed,
       masteryScorePct: scorePct,
       estimatedBarsScore,
-      masteryPayload: answersPayload ?? {},
+      masteryPayload: fullMasteryPayload,
       updatedAt: new Date().toISOString(),
     };
     revalidatePath('/career');
@@ -585,6 +656,8 @@ export async function submitCareerFoundationMasteryAction(
       estimatedBarsScore,
       passed,
       completedStages: nextStages,
+      ...(pitchEvaluation ? { pitchEvaluation } : {}),
+      ...(reverseQaEvaluation ? { reverseQaEvaluation } : {}),
     };
   }
 
@@ -610,7 +683,7 @@ export async function submitCareerFoundationMasteryAction(
       masteryPassed: existing.masteryPassed || passed,
       masteryScorePct: scorePct,
       estimatedBarsScore,
-      masteryPayload: answersPayload ?? {},
+      masteryPayload: fullMasteryPayload,
       updatedAt: new Date().toISOString(),
     };
     return {
@@ -619,6 +692,8 @@ export async function submitCareerFoundationMasteryAction(
       estimatedBarsScore,
       passed,
       completedStages: nextStages,
+      ...(pitchEvaluation ? { pitchEvaluation } : {}),
+      ...(reverseQaEvaluation ? { reverseQaEvaluation } : {}),
     };
   }
 
@@ -636,7 +711,7 @@ export async function submitCareerFoundationMasteryAction(
       mastery_passed: Boolean(existingRow?.mastery_passed || passed),
       mastery_score_pct: scorePct,
       estimated_bars_score: estimatedBarsScore,
-      mastery_payload: (answersPayload ?? {}) as Json,
+      mastery_payload: fullMasteryPayload as Json,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'user_id,lesson_id' }
@@ -650,6 +725,8 @@ export async function submitCareerFoundationMasteryAction(
     estimatedBarsScore,
     passed,
     completedStages: nextStages,
+    ...(pitchEvaluation ? { pitchEvaluation } : {}),
+    ...(reverseQaEvaluation ? { reverseQaEvaluation } : {}),
   };
 }
 
@@ -2420,6 +2497,7 @@ const submitCareerArenaLoopSchema = z.object({
   loopForm: z.enum(['form_a', 'form_b']).optional(),
   experienceTier: CAREER_EXPERIENCE_ENUM.optional(),
   acousticTelemetry: acousticTelemetrySchema.optional(),
+  reverseQuestionText: z.string().trim().max(1200).optional(),
   round1ColdCamera: z
     .object({
       transcript: z.string().trim().min(1).max(3000),
@@ -2506,6 +2584,8 @@ export interface SubmitCareerArenaLoopResult {
   committeeHeadline: string;
   roundSummaries: CareerArenaRoundScoreSummary[];
   staminaTelemetry: CareerLoopStaminaTelemetry | null;
+  crossRoundDuplicateReport: CareerCrossRoundDuplicateReport | null;
+  reverseQaEvaluation: CareerReverseInterviewQaEvaluation | null;
   queuedErrorGenomeIds: CareerErrorGenomeId[];
   upgradeActions: string[];
 }
@@ -2539,6 +2619,8 @@ export async function submitCareerArenaLoopAction(
     committeeHeadline: error,
     roundSummaries: [],
     staminaTelemetry: null,
+    crossRoundDuplicateReport: null,
+    reverseQaEvaluation: null,
     queuedErrorGenomeIds: [],
     upgradeActions: [],
   });
@@ -2942,6 +3024,68 @@ export async function submitCareerArenaLoopAction(
     acousticTelemetry: data.acousticTelemetry,
   });
 
+  // Gap I1: Cross-Round Story Recycling Forensics across Round 1 & Round 2 (or Blitz questions)
+  const crossRoundInputs: { roundLabel: string; transcript: string }[] = [];
+  if (data.round1ColdCamera?.transcript) {
+    crossRoundInputs.push({
+      roundLabel: 'Round 1 (Cold-Camera)',
+      transcript: data.round1ColdCamera.transcript,
+    });
+  }
+  if (data.round2PanelTurns && data.round2PanelTurns.length > 0) {
+    crossRoundInputs.push({
+      roundLabel: 'Round 2 (Panel Probing)',
+      transcript: data.round2PanelTurns.map((t) => t.transcript).join(' '),
+    });
+  }
+  if (data.blitzResponses && data.blitzResponses.length >= 2) {
+    data.blitzResponses.forEach((b) => {
+      crossRoundInputs.push({
+        roundLabel: `Cold-Camera Question ${b.questionIndex + 1}`,
+        transcript: b.transcript,
+      });
+    });
+  }
+  const crossRoundDuplicateReport =
+    crossRoundInputs.length >= 2
+      ? detectCrossRoundDuplicateStory(crossRoundInputs)
+      : null;
+
+  // Gap I3: Optional Final-5-Minute Reverse Interviewing Q&A Evaluation
+  const reverseQaEvaluation =
+    data.reverseQuestionText && data.reverseQuestionText.trim().length > 0
+      ? evaluateReverseInterviewQuestions(data.reverseQuestionText)
+      : null;
+
+  const adjustedOverallBars = round2(
+    Math.max(
+      1,
+      Math.min(
+        5,
+        readiness.overallBars -
+          (crossRoundDuplicateReport?.penaltyBars ?? 0)
+      )
+    )
+  );
+  const adjustedNhsOutOf3 =
+    readiness.nhsEquivalentOutOf3 !== null
+      ? mapBarsToNhsZeroToThree(adjustedOverallBars)
+      : null;
+  const adjustedPassed =
+    readiness.passed &&
+    adjustedOverallBars >= readiness.targetOverallBars &&
+    !(crossRoundDuplicateReport?.duplicateStoryDetected && adjustedOverallBars < readiness.targetOverallBars);
+
+  const combinedUpgradeActions = [...readiness.upgradeActions];
+  if (crossRoundDuplicateReport?.committeeWarning) {
+    combinedUpgradeActions.unshift(crossRoundDuplicateReport.committeeWarning);
+  }
+  if (reverseQaEvaluation && !reverseQaEvaluation.passed) {
+    combinedUpgradeActions.push(
+      ...reverseQaEvaluation.upgradeSuggestions.slice(0, 1)
+    );
+  }
+
   const staminaTelemetry =
     loopSet.loopForms && earlyRoundBars.length > 0 && lateRoundBars.length > 0
       ? computeCareerLoopStaminaTelemetry({
@@ -2967,10 +3111,10 @@ export async function submitCareerArenaLoopAction(
         mode: modeForDb,
         careerTrack: data.track,
         targetEmployerBar: data.employerBar,
-        overallBars: readiness.overallBars,
-        nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+        overallBars: adjustedOverallBars,
+        nhsEquivalentOutOf3: adjustedNhsOutOf3,
         hireVerdict: readiness.verdict,
-        hirePassed: readiness.passed,
+        hirePassed: adjustedPassed,
         loopForm: activeForm,
         completedAt: nowIso,
       },
@@ -3002,13 +3146,16 @@ export async function submitCareerArenaLoopAction(
         target_employer_bar: data.employerBar,
         dimension_scores_json: {
           ...aggregateDims,
-          overallBars: readiness.overallBars,
-          nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+          overallBars: adjustedOverallBars,
+          nhsEquivalentOutOf3: adjustedNhsOutOf3,
           loopForm: activeForm,
           staminaDropOffBars: staminaTelemetry?.dropOffBars ?? null,
+          duplicateStoryDetected:
+            crossRoundDuplicateReport?.duplicateStoryDetected ?? false,
+          reverseQaBars: reverseQaEvaluation?.reverseQaBars ?? null,
         } as unknown as Json,
         hire_verdict: readiness.verdict,
-        hire_passed: readiness.passed,
+        hire_passed: adjustedPassed,
         status: 'completed',
         completed_at: nowIso,
       })
@@ -3026,10 +3173,10 @@ export async function submitCareerArenaLoopAction(
           mode: modeForDb,
           careerTrack: data.track,
           targetEmployerBar: data.employerBar,
-          overallBars: readiness.overallBars,
-          nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+          overallBars: adjustedOverallBars,
+          nhsEquivalentOutOf3: adjustedNhsOutOf3,
           hireVerdict: readiness.verdict,
-          hirePassed: readiness.passed,
+          hirePassed: adjustedPassed,
           loopForm: activeForm,
           completedAt: nowIso,
         },
@@ -3065,15 +3212,17 @@ export async function submitCareerArenaLoopAction(
     slotId: data.slotId,
     loopForm: activeForm,
     dimensionScores: aggregateDims,
-    overallBars: readiness.overallBars,
-    nhsEquivalentOutOf3: readiness.nhsEquivalentOutOf3,
+    overallBars: adjustedOverallBars,
+    nhsEquivalentOutOf3: adjustedNhsOutOf3,
     hireVerdict: readiness.verdict,
-    hirePassed: readiness.passed,
+    hirePassed: adjustedPassed,
     vetoTriggered: readiness.vetoTriggered,
     committeeHeadline: readiness.headline,
     roundSummaries,
     staminaTelemetry,
+    crossRoundDuplicateReport,
+    reverseQaEvaluation,
     queuedErrorGenomeIds,
-    upgradeActions: readiness.upgradeActions,
+    upgradeActions: combinedUpgradeActions.slice(0, 4),
   };
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -9,9 +9,14 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
+  FolderKanban,
+  Keyboard,
   Loader2,
+  Mic,
+  RotateCcw,
   ShieldAlert,
   Sparkles,
+  Square,
   Volume2,
 } from 'lucide-react';
 import { CareerAsyncColdCameraStudio } from '@/components/features/career/CareerAsyncColdCameraStudio';
@@ -22,6 +27,12 @@ import { CareerWorkplaceAuthorityStudio } from '@/components/features/career/Car
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
+  createAudioRecorder,
+  mapAudioError,
+  type AudioRecorderController,
+  type RecordedAudioResult,
+} from '@/lib/audio/recorder';
+import {
   recordCareerStageCompletionAction,
   submitCareerFoundationMasteryAction,
   submitCareerRecallSprintAction,
@@ -29,21 +40,39 @@ import {
 import {
   CAREER_EMPLOYER_BAR_PROFILES,
   CAREER_FIVE_STAGES,
+  CAREER_STORY_ARCHETYPE_META,
+  CAREER_STORY_ARCHETYPE_ORDER,
   computeCareerLessonCompletionPct,
   normalizeCareerCompletedStages,
 } from '@/lib/career/rubric-math';
 import {
+  evaluateCareerSpokenPitch,
+  evaluateReverseInterviewQuestions,
+} from '@/lib/career/story-vault-pitch-evaluator';
+import {
   dispatchFluencyXpUpdate,
+  subscribeLabSignOut,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
+import type { WhisperAcousticTelemetry } from '@/lib/speaking/helpers';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  resolveApiClientError,
+  resolveNetworkCatchError,
+  TRANSCRIBE_UPLOAD_TIMEOUT_MS,
+} from '@/lib/ui/api-client-error';
 import type {
   CareerAuthoredLessonEntry,
   CareerCoreSpiralBridgeTarget,
   CareerEmployerBarId,
+  CareerExperienceTier,
   CareerLessonCatalogItem,
   CareerLessonProgressRecord,
   CareerModuleCode,
+  CareerReverseInterviewQaEvaluation,
+  CareerSpokenPitchEvaluation,
+  CareerStoryArchetypeSlot,
+  CareerStoryVaultCard,
   CareerTrackId,
 } from '@/types/career';
 
@@ -52,6 +81,8 @@ interface CareerLessonWorkspaceClientProps {
   initialUrduSupport: boolean;
   initialTrack: CareerTrackId;
   targetEmployerBar: CareerEmployerBarId;
+  experienceTier: CareerExperienceTier;
+  initialStoryVault: Record<CareerStoryArchetypeSlot, CareerStoryVaultCard>;
   moduleCode: CareerModuleCode;
   moduleTitle: string;
   slot: CareerLessonCatalogItem;
@@ -67,6 +98,8 @@ export function CareerLessonWorkspaceClient({
   initialUrduSupport,
   initialTrack,
   targetEmployerBar,
+  experienceTier,
+  initialStoryVault,
   moduleCode,
   moduleTitle,
   slot,
@@ -100,14 +133,38 @@ export function CareerLessonWorkspaceClient({
     Record<string, string>
   >({});
 
-  // Stage 4 (Hiring Committee Studio)
+  // Stage 4 (Hiring Committee Studio + C1 Spoken Pitch & Reverse Q&A)
   const [studioAnswers, setStudioAnswers] = useState<Record<string, string>>(
     {}
   );
+  const [pitchInputMode, setPitchInputMode] = useState<'voice' | 'typed'>(
+    'voice'
+  );
+  const [spokenPitchTranscript, setSpokenPitchTranscript] = useState('');
+  const [spokenPitchDurationSec, setSpokenPitchDurationSec] = useState<
+    number | undefined
+  >(undefined);
+  const [pitchAcousticTelemetry, setPitchAcousticTelemetry] = useState<
+    WhisperAcousticTelemetry | undefined
+  >(undefined);
+  const [reverseQuestionText, setReverseQuestionText] = useState('');
+  const [showPitchModel, setShowPitchModel] = useState(false);
+  const [isRecordingPitch, setIsRecordingPitch] = useState(false);
+  const [pitchRecSec, setPitchRecSec] = useState(0);
+  const [isTranscribingPitch, setIsTranscribingPitch] = useState(false);
+  const [pitchAudioError, setPitchAudioError] = useState<string | null>(null);
+  const [lastFailedPitchBlob, setLastFailedPitchBlob] =
+    useState<RecordedAudioResult | null>(null);
+
+  const pitchRecorderRef = useRef<AudioRecorderController | null>(null);
+  const pitchTimerRef = useRef<number | null>(null);
+
   const [studioSubmitted, setStudioSubmitted] = useState<{
     scorePct: number;
     estimatedBarsScore: number;
     passed: boolean;
+    pitchEvaluation?: CareerSpokenPitchEvaluation;
+    reverseQaEvaluation?: CareerReverseInterviewQaEvaluation;
   } | null>(
     initialProgress.masteryScorePct !== null
       ? {
@@ -141,11 +198,52 @@ export function CareerLessonWorkspaceClient({
     const unsubscribe = subscribeUrduSupportUpdate((enabled) => {
       setUrduSupport(enabled);
     });
+    const unsubSignOut = subscribeLabSignOut(() => {
+      pitchRecorderRef.current?.cancel();
+      setIsRecordingPitch(false);
+      stopSpeechPlayback();
+    });
     return () => {
       unsubscribe();
+      unsubSignOut();
+      if (pitchTimerRef.current !== null) {
+        window.clearInterval(pitchTimerRef.current);
+      }
+      pitchRecorderRef.current?.cancel();
       stopSpeechPlayback();
     };
   }, []);
+
+  const savedVaultCards = useMemo(() => {
+    return CAREER_STORY_ARCHETYPE_ORDER.map((k) => initialStoryVault[k]).filter(
+      (c): c is CareerStoryVaultCard =>
+        Boolean(
+          c &&
+            (c.storyTitle.trim().length > 0 ||
+              c.personalIActions.trim().length > 0)
+        )
+    );
+  }, [initialStoryVault]);
+
+  const livePitchPreview = useMemo(() => {
+    if (!spokenPitchTranscript.trim()) return null;
+    return evaluateCareerSpokenPitch({
+      transcript: spokenPitchTranscript,
+      durationSec: spokenPitchDurationSec,
+      experienceTier,
+      acousticTelemetry: pitchAcousticTelemetry,
+    });
+  }, [
+    spokenPitchTranscript,
+    spokenPitchDurationSec,
+    experienceTier,
+    pitchAcousticTelemetry,
+  ]);
+
+  const liveReverseQaPreview = useMemo(() => {
+    if (!reverseQuestionText.trim()) return null;
+    return evaluateReverseInterviewQuestions(reverseQuestionText);
+  }, [reverseQuestionText]);
 
   useEffect(() => {
     if (!recallStarted || recallResult) return;
@@ -253,9 +351,143 @@ export function CareerLessonWorkspaceClient({
     }
   };
 
+  const uploadPitchBlob = async (recorded: RecordedAudioResult) => {
+    setIsTranscribingPitch(true);
+    setPitchAudioError(null);
+    const controller = new AbortController();
+    const tid = window.setTimeout(
+      () => controller.abort(),
+      TRANSCRIBE_UPLOAD_TIMEOUT_MS
+    );
+    try {
+      const ext = recorded.mimeType.includes('mp4') ? 'm4a' : 'webm';
+      const file = new File([recorded.blob], `career-c1-pitch.${ext}`, {
+        type: recorded.mimeType || 'audio/webm',
+      });
+      const fd = new FormData();
+      fd.append('audio', file);
+      fd.append('clientDurationSec', String(recorded.durationSec));
+      if (recorded.vadTelemetry) {
+        fd.append(
+          'vadPhonationRatio',
+          String(recorded.vadTelemetry.phonationRatio)
+        );
+      }
+      const res = await fetch('/api/speaking/transcribe', {
+        method: 'POST',
+        body: fd,
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        let payloadError: string | null = null;
+        try {
+          const errJson = (await res.json()) as { error?: string };
+          payloadError = errJson.error ?? null;
+        } catch {
+          payloadError = null;
+        }
+        const resolved = resolveApiClientError({
+          status: res.status,
+          retryAfterHeader: res.headers.get('Retry-After'),
+          payloadError,
+          fallbackMessage:
+            'Could not transcribe your pitch. Retry upload or switch to Quiet-Lab typing.',
+        });
+        setPitchAudioError(resolved.message);
+        setLastFailedPitchBlob(recorded);
+        return;
+      }
+      const data = (await res.json()) as {
+        transcript?: string;
+        verifiedDurationSec?: number;
+        acousticTelemetry?: WhisperAcousticTelemetry;
+      };
+      const text = (data.transcript ?? '').trim();
+      if (!text) {
+        setPitchAudioError(
+          'No clear speech detected — verify headset mute or switch to Quiet-Lab typing.'
+        );
+        setLastFailedPitchBlob(recorded);
+        return;
+      }
+      setSpokenPitchTranscript((prev) =>
+        prev.trim() ? `${prev.trim()} ${text}` : text
+      );
+      setSpokenPitchDurationSec(
+        Math.max(1, data.verifiedDurationSec || recorded.durationSec)
+      );
+      if (data.acousticTelemetry) {
+        setPitchAcousticTelemetry(data.acousticTelemetry);
+      }
+      setLastFailedPitchBlob(null);
+      showToast('Spoken pitch transcribed cleanly.', 'success');
+    } catch (err) {
+      setPitchAudioError(
+        resolveNetworkCatchError(
+          err,
+          'Upload interrupted on slow Wi-Fi — click Retry Upload.'
+        )
+      );
+      setLastFailedPitchBlob(recorded);
+    } finally {
+      window.clearTimeout(tid);
+      setIsTranscribingPitch(false);
+    }
+  };
+
+  const handleTogglePitchRecording = async () => {
+    stopSpeechPlayback();
+    setPitchAudioError(null);
+    if (isRecordingPitch) {
+      if (pitchTimerRef.current !== null) {
+        window.clearInterval(pitchTimerRef.current);
+        pitchTimerRef.current = null;
+      }
+      setIsRecordingPitch(false);
+      try {
+        const recorded = await pitchRecorderRef.current?.stop();
+        if (recorded && recorded.blob.size > 0) {
+          await uploadPitchBlob(recorded);
+        }
+      } catch (err) {
+        setPitchAudioError(mapAudioError(err));
+      }
+      return;
+    }
+    if (!pitchRecorderRef.current) {
+      pitchRecorderRef.current = createAudioRecorder();
+    }
+    try {
+      setPitchRecSec(0);
+      await pitchRecorderRef.current.start();
+      setIsRecordingPitch(true);
+      pitchTimerRef.current = window.setInterval(() => {
+        setPitchRecSec((p) => p + 1);
+      }, 1000);
+    } catch (err) {
+      setPitchAudioError(mapAudioError(err));
+      setPitchInputMode('typed');
+    }
+  };
+
   const handleSubmitStudio = async () => {
     if (committeeStudio.kind !== 'committee_simulator') return;
     stopSpeechPlayback();
+    const requiresSpokenPhase = Boolean(committeeStudio.spokenPitchPrompt);
+    if (requiresSpokenPhase && spokenPitchTranscript.trim().length < 25) {
+      showToast(
+        'Deliver or type your 60–75s Present-Past-Future pitch in Phase 2 before submitting.',
+        'warn'
+      );
+      return;
+    }
+    if (requiresSpokenPhase && reverseQuestionText.trim().length < 10) {
+      showToast(
+        'Enter your Final-5-Minute Reverse Question for the panel before submitting.',
+        'warn'
+      );
+      return;
+    }
     setIsSavingStage(true);
     try {
       const correctCount = committeeStudio.scenarios.filter(
@@ -266,6 +498,19 @@ export function CareerLessonWorkspaceClient({
         correctCount,
         totalCount: committeeStudio.scenarios.length,
         answersPayload: studioAnswers,
+        ...(requiresSpokenPhase
+          ? {
+              spokenPitchTranscript,
+              spokenPitchDurationSec:
+                spokenPitchDurationSec ??
+                Math.round(
+                  (spokenPitchTranscript.trim().split(/\s+/).length / 138) * 60
+                ),
+              reverseQuestionText,
+              experienceTier,
+              acousticTelemetry: pitchAcousticTelemetry,
+            }
+          : {}),
       });
       if (!res.ok) {
         showToast(res.error ?? 'Unable to score studio simulation.', 'warn');
@@ -276,11 +521,13 @@ export function CareerLessonWorkspaceClient({
         scorePct: res.scorePct,
         estimatedBarsScore: res.estimatedBarsScore,
         passed: res.passed,
+        pitchEvaluation: res.pitchEvaluation,
+        reverseQaEvaluation: res.reverseQaEvaluation,
       });
       showToast(
         res.passed
-          ? `Studio passed: ${res.scorePct}% (~${res.estimatedBarsScore.toFixed(2)} BARS).`
-          : `Scored ${res.scorePct}%. Review the committee rationales and retry.`,
+          ? `Stage 4 passed: ${res.scorePct}% MCQ + ${res.estimatedBarsScore.toFixed(2)} BARS!`
+          : `Stage 4 needs polish (${res.estimatedBarsScore.toFixed(2)} BARS) — inspect pitch & reverse Q&A coaching below.`,
         res.passed ? 'success' : 'warn'
       );
     } finally {
@@ -818,6 +1065,8 @@ export function CareerLessonWorkspaceClient({
             studio={committeeStudio}
             initialTrack={initialTrack}
             targetEmployerBar={targetEmployerBar}
+            experienceTier={experienceTier}
+            storyVault={initialStoryVault}
             onBackToTriage={() => setActiveStage(2)}
             onEvaluationSaved={(stages) => setCompletedStages(stages)}
             onProceedToRecall={() => setActiveStage(4)}
@@ -844,6 +1093,8 @@ export function CareerLessonWorkspaceClient({
             studio={committeeStudio}
             initialTrack={initialTrack}
             targetEmployerBar={targetEmployerBar}
+            experienceTier={experienceTier}
+            storyVault={initialStoryVault}
             onBackToTriage={() => setActiveStage(2)}
             onEvaluationSaved={(stages) => setCompletedStages(stages)}
             onProceedToRecall={() => setActiveStage(4)}
@@ -947,6 +1198,259 @@ export function CareerLessonWorkspaceClient({
             })}
           </div>
 
+          {/* ── Phase 2 (C1): Live 60–75s Spoken Pitch Production & Final-5-Min Reverse Q&A ── */}
+          {committeeStudio.spokenPitchPrompt && (
+            <div className="career-pitch-phase-card">
+              <div className="career-pills-row">
+                <span className="career-chip is-gold">
+                  Phase 2 · Live {committeeStudio.spokenPitchPrompt.targetDurationSec}s Spoken Pitch + Final-5m Reverse Q&amp;A
+                </span>
+                <span className="career-scope-pill">
+                  Required to Unlock Stage 5
+                </span>
+              </div>
+
+              <div className="career-card-title">
+                {committeeStudio.spokenPitchPrompt.promptTitle}
+              </div>
+              <p className="career-rule-text">
+                {committeeStudio.spokenPitchPrompt.scenarioPrompt}
+              </p>
+
+              {savedVaultCards.length > 0 && (
+                <div className="career-pills-row">
+                  <span className="career-scope-pill">
+                    <FolderKanban size={13} aria-hidden="true" /> Pull Anchor
+                    From My 6-Story Vault:
+                  </span>
+                  {savedVaultCards.map((vc) => (
+                    <button
+                      key={vc.archetypeSlot}
+                      type="button"
+                      className="career-pill-btn"
+                      onClick={() => {
+                        const snippet = [
+                          vc.personalIActions.trim(),
+                          vc.quantifiedMetricResult.trim(),
+                        ]
+                          .filter(Boolean)
+                          .join(' ');
+                        if (snippet) {
+                          setSpokenPitchTranscript((prev) =>
+                            prev.trim() ? `${prev.trim()} ${snippet}` : snippet
+                          );
+                          showToast(
+                            `Inserted anchor from "${CAREER_STORY_ARCHETYPE_META[vc.archetypeSlot].shortTag}".`,
+                            'success'
+                          );
+                        }
+                      }}
+                    >
+                      + {CAREER_STORY_ARCHETYPE_META[vc.archetypeSlot].shortTag}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="career-recorder-bar">
+                <button
+                  type="button"
+                  className={`career-track-btn${pitchInputMode === 'voice' ? ' is-active' : ''}`}
+                  onClick={() => setPitchInputMode('voice')}
+                >
+                  <Mic size={14} aria-hidden="true" />
+                  Voice Mic Mode
+                </button>
+                <button
+                  type="button"
+                  className={`career-track-btn${pitchInputMode === 'typed' ? ' is-active' : ''}`}
+                  onClick={() => setPitchInputMode('typed')}
+                >
+                  <Keyboard size={14} aria-hidden="true" />
+                  Quiet-Lab Typed Mode
+                </button>
+                {pitchInputMode === 'voice' && (
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${isRecordingPitch ? 'btn-secondary' : 'btn-primary'}`}
+                    disabled={isTranscribingPitch}
+                    onClick={handleTogglePitchRecording}
+                  >
+                    {isRecordingPitch ? (
+                      <>
+                        <Square size={13} aria-hidden="true" />
+                        Stop Pitch ({pitchRecSec}s)
+                      </>
+                    ) : isTranscribingPitch ? (
+                      <>
+                        <Loader2
+                          size={13}
+                          className="career-spin"
+                          aria-hidden="true"
+                        />
+                        Transcribing...
+                      </>
+                    ) : (
+                      <>
+                        <Mic size={13} aria-hidden="true" />
+                        Record 75s Pitch
+                      </>
+                    )}
+                  </button>
+                )}
+                {lastFailedPitchBlob && !isTranscribingPitch && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => uploadPitchBlob(lastFailedPitchBlob)}
+                  >
+                    <RotateCcw size={13} aria-hidden="true" />
+                    Retry Upload
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => setShowPitchModel((prev) => !prev)}
+                >
+                  {showPitchModel ? 'Hide Model Pitch & Question' : 'View Model Pitch & Question'}
+                </button>
+              </div>
+
+              {pitchAudioError && (
+                <div className="career-review-note is-miss">
+                  {pitchAudioError}
+                </div>
+              )}
+
+              {showPitchModel && (
+                <div className="career-shift-box">
+                  <div className="career-pills-row">
+                    <span className="career-box-label">
+                      Strong-Hire 75s Reference Pitch &amp; Reverse Question
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() =>
+                        speakEnglishText(
+                          committeeStudio.spokenPitchPrompt!.modelSpokenPitch,
+                          0.97,
+                          'diana'
+                        )
+                      }
+                    >
+                      <Volume2 size={13} aria-hidden="true" />
+                      Hear Pitch Model
+                    </button>
+                  </div>
+                  <p className="career-rule-text">
+                    {committeeStudio.spokenPitchPrompt.modelSpokenPitch}
+                  </p>
+                  <p className="career-card-summary" style={{ color: '#064E3B' }}>
+                    <strong>Model Reverse Question:</strong>{' '}
+                    {committeeStudio.spokenPitchPrompt.modelReverseQuestion}
+                  </p>
+                </div>
+              )}
+
+              <div className="career-field-stack">
+                <label htmlFor="career-c1-spoken-pitch">
+                  Your 60–75s Spoken Pitch (Present Hook -&gt; Past &quot;I&quot;
+                  Metric Proof -&gt; Future Fit)
+                </label>
+                <textarea
+                  id="career-c1-spoken-pitch"
+                  className="career-textarea"
+                  rows={4}
+                  autoComplete="off"
+                  placeholder="Currently I lead / own... Last quarter I built / audited... cutting [metric from X to Y]... What excites me about your role is..."
+                  value={spokenPitchTranscript}
+                  onChange={(e) => {
+                    setSpokenPitchTranscript(e.target.value);
+                    if (studioSubmitted) setStudioSubmitted(null);
+                  }}
+                />
+              </div>
+
+              {livePitchPreview && (
+                <div className="career-pillar-grid">
+                  <span
+                    className={`career-pillar-chip${livePitchPreview.pillarChecklist.presentHook ? ' is-hit' : ''}`}
+                  >
+                    Present Hook:{' '}
+                    {livePitchPreview.pillarChecklist.presentHook
+                      ? 'Locked'
+                      : 'Open in Present'}
+                  </span>
+                  <span
+                    className={`career-pillar-chip${livePitchPreview.pillarChecklist.pastProof ? ' is-hit' : ''}`}
+                  >
+                    Past &quot;I&quot; Proof + Metric:{' '}
+                    {livePitchPreview.pillarChecklist.pastProof
+                      ? 'Locked'
+                      : 'Add Metric / [VERIFY METRIC]'}
+                  </span>
+                  <span
+                    className={`career-pillar-chip${livePitchPreview.pillarChecklist.futureAlignment ? ' is-hit' : ''}`}
+                  >
+                    Future Role Fit:{' '}
+                    {livePitchPreview.pillarChecklist.futureAlignment
+                      ? 'Locked'
+                      : 'Bridge to Role'}
+                  </span>
+                  <span
+                    className={`career-pillar-chip${livePitchPreview.pillarChecklist.executiveProsody ? ' is-hit' : ''}`}
+                  >
+                    Executive Tone &amp; Budget ({livePitchPreview.signals.wordCount}w)
+                  </span>
+                </div>
+              )}
+
+              <div className="career-field-stack">
+                <label htmlFor="career-c1-reverse-qa">
+                  Final 5 Minutes: Ask Your Reverse Question to the Panel
+                </label>
+                <p className="career-card-summary">
+                  {committeeStudio.spokenPitchPrompt.reverseQuestionContext}
+                </p>
+                <textarea
+                  id="career-c1-reverse-qa"
+                  className="career-textarea"
+                  rows={2}
+                  autoComplete="off"
+                  placeholder="e.g., What separates someone who meets expectations from someone who excels in the first 90 days, and what is the toughest roadmap trade-off this quarter?"
+                  value={reverseQuestionText}
+                  onChange={(e) => {
+                    setReverseQuestionText(e.target.value);
+                    if (studioSubmitted) setStudioSubmitted(null);
+                  }}
+                />
+              </div>
+
+              {liveReverseQaPreview && (
+                <div className="career-pills-row">
+                  <span
+                    className={`career-chip${liveReverseQaPreview.passed ? '' : ' is-alert'}`}
+                  >
+                    Reverse Q&amp;A Signal:{' '}
+                    {liveReverseQaPreview.reverseQaBars.toFixed(2)} / 5.00 BARS
+                  </span>
+                  {liveReverseQaPreview.detectedArchetypes.map((arch) => (
+                    <span key={arch} className="career-chip">
+                      {arch.replace(/_/g, ' ')}
+                    </span>
+                  ))}
+                  {liveReverseQaPreview.detectedTraps.map((trap) => (
+                    <span key={trap} className="career-chip is-alert">
+                      Trap: {trap.replace(/_/g, ' ')}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {studioSubmitted && (
             <div
               className={`career-verdict-banner${studioSubmitted.passed ? '' : ' is-fail'}`}
@@ -958,14 +1462,39 @@ export function CareerLessonWorkspaceClient({
                   <ShieldAlert size={18} aria-hidden="true" />
                 )}
                 <span>
-                  Committee Studio Result: {studioSubmitted.scorePct}% (~
-                  {studioSubmitted.estimatedBarsScore.toFixed(2)} / 5.00 BARS)
+                  Committee Studio Result: {studioSubmitted.scorePct}% MCQ ·{' '}
+                  {studioSubmitted.estimatedBarsScore.toFixed(2)} / 5.00 BARS
                 </span>
               </div>
+              {studioSubmitted.pitchEvaluation && (
+                <p className="career-card-summary">
+                  <strong>Spoken Pitch:</strong>{' '}
+                  {studioSubmitted.pitchEvaluation.overallBars.toFixed(2)} BARS (
+                  {studioSubmitted.pitchEvaluation.passed ? 'Passed' : 'Revise'}
+                  )
+                  {studioSubmitted.pitchEvaluation.coachingFlags[0]
+                    ? ` — ${studioSubmitted.pitchEvaluation.coachingFlags[0]}`
+                    : ''}
+                </p>
+              )}
+              {studioSubmitted.reverseQaEvaluation && (
+                <p className="career-card-summary">
+                  <strong>Reverse Q&amp;A:</strong>{' '}
+                  {studioSubmitted.reverseQaEvaluation.reverseQaBars.toFixed(2)}{' '}
+                  BARS (
+                  {studioSubmitted.reverseQaEvaluation.passed
+                    ? 'Passed'
+                    : 'Revise'}
+                  )
+                  {studioSubmitted.reverseQaEvaluation.coachingFeedback[0]
+                    ? ` — ${studioSubmitted.reverseQaEvaluation.coachingFeedback[0]}`
+                    : ''}
+                </p>
+              )}
               <p className="career-rule-text">
                 {studioSubmitted.passed
-                  ? 'Strong committee judgment — proceed to Stage 5 to lock in your 90-second Genome Recall and earn +45 Fluency XP.'
-                  : 'Review the highlighted rationales above, adjust any missed decisions, and re-submit to reach the pass threshold.'}
+                  ? 'Strong committee judgment, spoken pitch, and closing inquiry — proceed to Stage 5 to lock in your 90-second Genome Recall and earn +45 Fluency XP.'
+                  : 'Review the highlighted rationales and Phase 2 coaching notes above, then re-submit to unlock Stage 5.'}
               </p>
             </div>
           )}

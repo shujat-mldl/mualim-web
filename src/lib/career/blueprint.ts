@@ -2007,6 +2007,18 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
               'NHS Values-Based Recruitment enforces non-compensatory patient-safety minimums regardless of strengths elsewhere.',
           },
         ],
+        spokenPitchPrompt: {
+          promptTitle: '75-Second Evidence-Backed Executive Introduction',
+          targetDurationSec: 75,
+          scenarioPrompt:
+            'Deliver a 60–75 second Present -> Past Proof -> Future Role Fit introduction tailored for a Bar-Raiser or NHS Values Panel, highlighting one personal "I" decision and one quantified outcome delta.',
+          reverseQuestionContext:
+            'Your panelist says: "Before we wrap up our last 5 minutes, what questions do you have for me about the role or team?"',
+          modelSpokenPitch:
+            'Currently I am a backend engineer owning checkout reliability for 60,000 active merchants. Last quarter, I profiled a slow ledger query, rejected a risky full rewrite, and shipped an async invoice queue that cut p95 latency from 2.4 seconds to 310 milliseconds across 40,000 daily orders. Before that, I built automated billing reconciliations at a fintech startup, and what excites me about your platform role is bringing that exact ownership discipline to your European expansion.',
+          modelReverseQuestion:
+            'What separates someone who meets expectations from someone who truly excels in the first 90 days, and what is the toughest reliability trade-off your team is navigating this quarter?',
+        },
       },
       genomeRecall: {
         title: '90-Second Hiring-Bar Recall Sprint',
@@ -2257,6 +2269,18 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
               'Links specific postgraduate training directly to a verifiable home-country impact roadmap.',
           },
         ],
+        spokenPitchPrompt: {
+          promptTitle: '75-Second Present -> Past -> Future Value Hook',
+          targetDurationSec: 75,
+          scenarioPrompt:
+            'Answer "Tell me about yourself" in 60–75 seconds starting strictly in the PRESENT (zero school-history ramble), anchoring one quantified PAST milestone, and closing with WHY this exact role next.',
+          reverseQuestionContext:
+            'The hiring manager closes with: "We have five minutes left — what would you like to ask me?"',
+          modelSpokenPitch:
+            'Currently I lead merchant onboarding engineering at PayFlow, where I simplified KYC verification and lifted first-pass approvals from 64 percent to 86 percent across 12,000 monthly signups. Previously, I rebuilt clinical appointment workflows at a health-tech team, learning how to balance strict compliance with fast UX. What excites me about your senior product platform role is bringing that mix of speed and reliability to your upcoming enterprise launch.',
+          modelReverseQuestion:
+            'Looking ahead to the next six months, what is the biggest bottleneck on the platform roadmap, and how does the team measure success for someone stepping into this role?',
+        },
       },
       genomeRecall: {
         title: '90-Second Pitch Architecture Recall',
@@ -2510,6 +2534,18 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
               'Validates the deadline goal, cites objective incident data, and offers a practical low-cost solution.',
           },
         ],
+        spokenPitchPrompt: {
+          promptTitle: 'Peer-Level Executive Opener & Active Accountability Pitch',
+          targetDurationSec: 75,
+          scenarioPrompt:
+            'Deliver a calm 60–75s flat-hierarchy introduction (zero "Respected Sir" or apologies, 125–155 WPM) highlighting one active-voice milestone you personally owned and how it fits your next global team.',
+          reverseQuestionContext:
+            'Ask one flat-hierarchy, peer-level closing question probing team feedback, escalation, or cross-functional decision culture.',
+          modelSpokenPitch:
+            'Currently I coordinate remote operations analytics for a 15-person distributed logistics team, where I audited recurring carrier failures and automated exception alerts — cutting weekly unresolved escalations from 45 tickets to 8 and saving 14 hours every week. Earlier, I redesigned onboarding runbooks after catching a handoff gap myself. What draws me to your EMEA operations role is contributing that direct ownership and proactive escalation discipline to your cross-functional launch squads.',
+          modelReverseQuestion:
+            'How does the team handle cross-functional disagreements or postmortem feedback when two squads have competing delivery priorities?',
+        },
       },
       genomeRecall: {
         title: '90-Second Executive Pragmatics Recall',
@@ -2766,6 +2802,18 @@ export const CAREER_AUTHORED_LESSONS_BY_ID: Record<
               'Compact bullet anchors prevent teleprompter reading while keeping your exact numbers and "I" verbs instantly retrievable.',
           },
         ],
+        spokenPitchPrompt: {
+          promptTitle: '75-Second Pitch Anchored in Your 6-Story Matrix',
+          targetDurationSec: 75,
+          scenarioPrompt:
+            'Deliver a 60–75s introduction pulling one real anchor story from your 6-Story Personal Vault (Present scope -> Past "I" proof + baseline delta -> Future fit).',
+          reverseQuestionContext:
+            'Close the conversation with one strategic question linking your 90-day onboarding milestones to the hiring team’s core priority.',
+          modelSpokenPitch:
+            'Currently I am a clinical quality lead overseeing discharge governance on a 32-bed acute ward, where I audited 60 delayed summaries and built a three-box reconciliation checklist that reduced anticoagulation omissions from 22 percent down to 3 percent within eight weeks. Before that, I mentored junior residents on SBAR handovers. What draws me to your Trust is bringing that structured patient-safety audit rigor to your frailty pathway next.',
+          modelReverseQuestion:
+            'Which clinical governance priority or quality-improvement audit would have the highest impact for a new hire to champion in their first 90 days?',
+        },
       },
       genomeRecall: {
         title: '90-Second Story Matrix Recall Sprint',

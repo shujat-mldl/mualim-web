@@ -1549,6 +1549,96 @@
   gap: 8px;
 }
 
+/* ── Wave DEPTH-2: CV Bullet Analyzer, Personal Story Vault & C1 Pitch/Reverse Q&A ── */
+.career-cv-analyzer-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px dashed #0F766E;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-cv-bullet-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.career-vault-selector-strip {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F0FDF9;
+  border: 1px solid #99F6E4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.career-vault-scratchpad {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #A7F3D0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.career-pitch-phase-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.career-pillar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.career-pillar-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.career-pillar-chip.is-hit {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+}
+
+.career-breadth-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #064E3B;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.career-breadth-card.is-duplicate {
+  background: #FEF2F2;
+  border-color: #DC2626;
+  color: #7F1D1D;
+}
+
 .career-spin {
   animation: career-spin-kf 1s linear infinite;
 }

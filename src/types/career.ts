@@ -294,12 +294,110 @@ export interface CareerCommitteeScenarioItem {
   explanation: string;
 }
 
+export interface CareerSpokenPitchSpec {
+  promptTitle: string;
+  targetDurationSec: number;
+  scenarioPrompt: string;
+  reverseQuestionContext: string;
+  modelSpokenPitch: string;
+  modelReverseQuestion: string;
+}
+
 export interface CareerCommitteeStudioStage {
   kind: 'committee_simulator';
   title: string;
   instructions: string;
   passThresholdPct: number;
   scenarios: CareerCommitteeScenarioItem[];
+  spokenPitchPrompt?: CareerSpokenPitchSpec;
+}
+
+export interface CareerResumeBulletAuditItem {
+  rawBullet: string;
+  hasDutyListingTrap: boolean;
+  hasStrongActionVerb: boolean;
+  hasAnchoredMetric: boolean;
+  hasMechanismOrTradeoff: boolean;
+  bulletScorePct: number;
+  defectBadges: string[];
+  coachingTip: string;
+}
+
+export interface CareerResumeBulletsAnalysis {
+  bullets: CareerResumeBulletAuditItem[];
+  readinessScorePct: number;
+  dutyListingCount: number;
+  unanchoredMetricCount: number;
+  strongActionCount: number;
+  suggestedStoryVaultDraft: Omit<
+    CareerStoryVaultCard,
+    'archetypeSlot' | 'updatedAt'
+  >;
+}
+
+export interface CareerSpokenPitchEvaluation {
+  overallBars: number;
+  passed: boolean;
+  presentHookDetected: boolean;
+  chronologicalBioBloatDetected: boolean;
+  pastProofWithMetricDetected: boolean;
+  futureAlignmentDetected: boolean;
+  pillarChecklist: {
+    presentHook: boolean;
+    pastProof: boolean;
+    futureAlignment: boolean;
+    executiveProsody: boolean;
+  };
+  signals: CareerTranscriptSignalAnalysis;
+  coachingFlags: string[];
+  triggeredErrorGenomeIds: CareerErrorGenomeId[];
+  seniorityCalibrationNote?: string;
+}
+
+export type CareerReverseQaArchetype =
+  | 'first_90_days_success_metrics'
+  | 'bottleneck_or_strategic_tradeoff'
+  | 'team_decision_culture';
+
+export type CareerReverseQaTrap =
+  | 'deferential_validation_trap'
+  | 'premature_perks_or_basic_google_trap'
+  | 'closed_yes_no_low_signal';
+
+export interface CareerReverseInterviewQaEvaluation {
+  reverseQaBars: number;
+  passed: boolean;
+  detectedArchetypes: CareerReverseQaArchetype[];
+  detectedTraps: CareerReverseQaTrap[];
+  questionCount: number;
+  coachingFeedback: string[];
+  upgradeSuggestions: string[];
+}
+
+export interface CareerCrossRoundDuplicatePair {
+  roundALabel: string;
+  roundBLabel: string;
+  tokenJaccard: number;
+  sharedMultiDigitMetrics: string[];
+}
+
+export interface CareerCrossRoundDuplicateReport {
+  duplicateStoryDetected: boolean;
+  penaltyBars: number;
+  duplicatePairs: CareerCrossRoundDuplicatePair[];
+  committeeWarning: string | null;
+}
+
+export interface CareerStoryVaultAlignmentEvaluation {
+  archetypeSlot: CareerStoryArchetypeSlot;
+  storyTitle: string;
+  fidelityPct: number;
+  preservedPersonalActions: boolean;
+  preservedMetricAnchor: boolean;
+  preservedReflection: boolean;
+  driftedIntoCollectiveWe: boolean;
+  matchedKeywords: string[];
+  coachingNote: string;
 }
 
 /* ============================================================================
@@ -918,6 +1016,7 @@ export interface CareerSimulationBundle {
   activeTrack: CareerTrackId;
   targetEmployerBar: CareerEmployerBarId;
   preferences: CareerStudentPreferences;
+  storyVault: Record<CareerStoryArchetypeSlot, CareerStoryVaultCard>;
   loopSet: CareerArenaSimulationLoopSet | null;
   recallQueue: CareerRecallQueueItem[];
   recallMetrics: CareerRecallVaultMetrics;

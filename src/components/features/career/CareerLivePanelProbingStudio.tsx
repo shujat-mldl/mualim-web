@@ -38,8 +38,12 @@ import {
 import {
   CAREER_BARS_DIMENSION_KEYS,
   CAREER_BARS_DIMENSION_LABELS,
+  CAREER_STORY_ARCHETYPE_META,
+  CAREER_STORY_ARCHETYPE_ORDER,
 } from '@/lib/career/rubric-math';
+import { evaluatePersonalStoryVaultAlignment } from '@/lib/career/story-vault-pitch-evaluator';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
+import type { WhisperAcousticTelemetry } from '@/lib/speaking/helpers';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -49,10 +53,13 @@ import {
 import type {
   CareerBarsDimensionId,
   CareerEmployerBarId,
+  CareerExperienceTier,
   CareerLivePanelProbingStudioStage,
   CareerPanelEvaluationResult,
   CareerPanelTurnSubmission,
   CareerProbingSessionState,
+  CareerStoryArchetypeSlot,
+  CareerStoryVaultCard,
   CareerTrackId,
 } from '@/types/career';
 
@@ -61,6 +68,8 @@ interface CareerLivePanelProbingStudioProps {
   studio: CareerLivePanelProbingStudioStage;
   initialTrack: CareerTrackId;
   targetEmployerBar: CareerEmployerBarId;
+  experienceTier?: CareerExperienceTier;
+  storyVault?: Record<CareerStoryArchetypeSlot, CareerStoryVaultCard>;
   onBackToTriage: () => void;
   onEvaluationSaved: (completedStages: number[], passed: boolean) => void;
   onProceedToRecall: () => void;
@@ -120,6 +129,8 @@ export function CareerLivePanelProbingStudio({
   studio,
   initialTrack,
   targetEmployerBar,
+  experienceTier = 'early_career',
+  storyVault,
   onBackToTriage,
   onEvaluationSaved,
   onProceedToRecall,
@@ -176,6 +187,36 @@ export function CareerLivePanelProbingStudio({
   const [evaluation, setEvaluation] =
     useState<CareerPanelEvaluationResult | null>(null);
   const [stagePassed, setStagePassed] = useState(false);
+  const [capturedAcoustic, setCapturedAcoustic] =
+    useState<WhisperAcousticTelemetry | undefined>(undefined);
+  const [selectedVaultSlot, setSelectedVaultSlot] = useState<
+    CareerStoryArchetypeSlot | 'scenario_brief'
+  >('scenario_brief');
+
+  const savedVaultCards = useMemo(() => {
+    if (!storyVault) return [];
+    return CAREER_STORY_ARCHETYPE_ORDER.map((k) => storyVault[k]).filter(
+      (c): c is CareerStoryVaultCard =>
+        Boolean(
+          c &&
+            (c.storyTitle.trim().length > 0 ||
+              c.personalIActions.trim().length > 0)
+        )
+    );
+  }, [storyVault]);
+
+  const activeVaultCard =
+    selectedVaultSlot !== 'scenario_brief' && storyVault
+      ? storyVault[selectedVaultSlot]
+      : null;
+
+  const vaultAlignment = useMemo(() => {
+    if (!evaluation || !activeVaultCard || submittedTurns.length === 0) {
+      return null;
+    }
+    const combined = submittedTurns.map((t) => t.transcript).join(' ');
+    return evaluatePersonalStoryVaultAlignment(combined, activeVaultCard);
+  }, [evaluation, activeVaultCard, submittedTurns]);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -278,7 +319,9 @@ export function CareerLivePanelProbingStudio({
 
       const data = (await res.json()) as {
         transcript?: string;
+        verifiedDurationSec?: number;
         verifiedSpeechSec?: number;
+        acousticTelemetry?: WhisperAcousticTelemetry;
       };
       const text = (data.transcript ?? '').trim();
       if (!text) {
@@ -291,8 +334,16 @@ export function CareerLivePanelProbingStudio({
 
       setDraftTurnText((prev) => (prev.trim() ? `${prev.trim()} ${text}` : text));
       setDraftDurationSec(
-        Math.max(10, data.verifiedSpeechSec || recorded.durationSec)
+        Math.max(
+          10,
+          data.verifiedDurationSec ||
+            data.verifiedSpeechSec ||
+            recorded.durationSec
+        )
       );
+      if (data.acousticTelemetry) {
+        setCapturedAcoustic(data.acousticTelemetry);
+      }
       setLastFailedBlob(null);
       showToast('Panel turn transcribed — review or send now.', 'success');
     } catch (error) {
@@ -475,6 +526,8 @@ export function CareerLivePanelProbingStudio({
         turns: submittedTurns,
         coopModeUsed: panelMode === 'peer_coop',
         peerChecklistIds: peerCheckedIds,
+        experienceTier,
+        acousticTelemetry: capturedAcoustic,
       });
       if (!res.ok || !res.evaluation) {
         showToast(res.error ?? 'Could not grade panel loop right now.', 'warn');
@@ -772,6 +825,56 @@ export function CareerLivePanelProbingStudio({
             );
           })}
         </div>
+      </div>
+
+      {/* ── Practice Mode: Scenario Brief vs. My Saved 6-Story Vault (Gap I1) ── */}
+      <div className="career-vault-selector-strip">
+        <div className="career-pills-row">
+          <span className="career-scope-pill">
+            Practice Mode: Scenario Brief vs. My Saved 6-Story Vault
+          </span>
+          <button
+            type="button"
+            className={`career-pill-btn${selectedVaultSlot === 'scenario_brief' ? ' is-active' : ''}`}
+            onClick={() => setSelectedVaultSlot('scenario_brief')}
+          >
+            Scenario Brief
+          </button>
+          {savedVaultCards.map((vc) => (
+            <button
+              key={vc.archetypeSlot}
+              type="button"
+              className={`career-pill-btn${selectedVaultSlot === vc.archetypeSlot ? ' is-active' : ''}`}
+              onClick={() => setSelectedVaultSlot(vc.archetypeSlot)}
+            >
+              {CAREER_STORY_ARCHETYPE_META[vc.archetypeSlot].shortTag}:{' '}
+              {(vc.storyTitle || 'Saved Story').slice(0, 26)}
+            </button>
+          ))}
+        </div>
+        {activeVaultCard && (
+          <div className="career-vault-scratchpad">
+            <div className="career-box-label" style={{ color: '#065F46' }}>
+              Active Personal Story Cue ·{' '}
+              {activeVaultCard.storyTitle ||
+                CAREER_STORY_ARCHETYPE_META[activeVaultCard.archetypeSlot].label}
+            </div>
+            <ul className="career-bullet-list">
+              <li>
+                <strong>Situation:</strong>{' '}
+                {activeVaultCard.situationStakes || '—'}
+              </li>
+              <li>
+                <strong>Personal &quot;I&quot; Actions:</strong>{' '}
+                {activeVaultCard.personalIActions || '—'}
+              </li>
+              <li>
+                <strong>Metric Result:</strong>{' '}
+                {activeVaultCard.quantifiedMetricResult || '[VERIFY METRIC]'}
+              </li>
+            </ul>
+          </div>
+        )}
       </div>
 
       {/* ── Live Multi-Turn Panel Dialogue Stream ── */}
@@ -1143,6 +1246,18 @@ export function CareerLivePanelProbingStudio({
               ))}
             </svg>
           </div>
+
+          {vaultAlignment && (
+            <div className="career-shared-note">
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>
+                <strong>
+                  Personal Story Vault Fidelity ({vaultAlignment.fidelityPct}%):
+                </strong>{' '}
+                {vaultAlignment.coachingNote}
+              </span>
+            </div>
+          )}
 
           <div className="career-bars-grid">
             {CAREER_BARS_DIMENSION_KEYS.map((dim: CareerBarsDimensionId) => (

@@ -47,6 +47,8 @@ import {
   CAREER_BARS_DIMENSION_LABELS,
   CAREER_EMPLOYER_BAR_ORDER,
   CAREER_EMPLOYER_BAR_PROFILES,
+  CAREER_STORY_ARCHETYPE_META,
+  CAREER_STORY_ARCHETYPE_ORDER,
 } from '@/lib/career/rubric-math';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
@@ -195,12 +197,24 @@ export function CareerHiringLoopSimulatorClient({
   const [r3Text, setR3Text] = useState('');
   const [r3Sec, setR3Sec] = useState(0);
 
-  // Round 4 Workplace Authority / Negotiation
+  // Round 4 Workplace Authority / Negotiation + Final-5m Reverse Question
   const [r4Turn1, setR4Turn1] = useState('');
   const [r4Turn2, setR4Turn2] = useState('');
   const [r4Turn1Sec, setR4Turn1Sec] = useState(0);
   const [r4Turn2Sec, setR4Turn2Sec] = useState(0);
   const [r4Turn2Unlocked, setR4Turn2Unlocked] = useState(false);
+  const [reverseQuestionText, setReverseQuestionText] = useState('');
+
+  const savedStoryVaultList = useMemo(() => {
+    return CAREER_STORY_ARCHETYPE_ORDER.map((k) => bundle.storyVault[k]).filter(
+      (c) =>
+        Boolean(
+          c &&
+            (c.storyTitle.trim().length > 0 ||
+              c.personalIActions.trim().length > 0)
+        )
+    );
+  }, [bundle.storyVault]);
 
   // Blitz (c8-m4) 3-Question Cold-Camera answers
   const [blitzTexts, setBlitzTexts] = useState<[string, string, string]>([
@@ -292,6 +306,7 @@ export function CareerHiringLoopSimulatorClient({
     setR4Turn1Sec(0);
     setR4Turn2Sec(0);
     setR4Turn2Unlocked(false);
+    setReverseQuestionText('');
     setBlitzTexts(['', '', '']);
     setBlitzSecs([0, 0, 0]);
     setGauntletAT1('');
@@ -573,6 +588,10 @@ export function CareerHiringLoopSimulatorClient({
         track: activeTrack,
         employerBar,
         loopForm,
+        experienceTier: bundle.preferences.experienceTier,
+        ...(reverseQuestionText.trim()
+          ? { reverseQuestionText: reverseQuestionText.trim() }
+          : {}),
       };
 
       if (loopSet.loopForms) {
@@ -935,6 +954,23 @@ export function CareerHiringLoopSimulatorClient({
               Target Cue: {fullPack.round1ColdCamera.answerFirstTargetCue}
             </p>
 
+            {savedStoryVaultList.length > 0 && (
+              <div className="career-vault-selector-strip">
+                <div className="career-pills-row">
+                  <span className="career-scope-pill">
+                    Your 6-Story Vault Cues (Use a Distinct Story in Round 1 vs.
+                    Round 2):
+                  </span>
+                  {savedStoryVaultList.map((vc) => (
+                    <span key={vc.archetypeSlot} className="career-chip">
+                      {CAREER_STORY_ARCHETYPE_META[vc.archetypeSlot].shortTag}:{' '}
+                      {(vc.storyTitle || 'Saved Story').slice(0, 26)}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="career-scratchpad-grid">
               {(['Situation', 'Personal "I" Action', 'Quantified Result'] as const).map(
                 (label, idx) => (
@@ -1046,6 +1082,23 @@ export function CareerHiringLoopSimulatorClient({
               <h2 className="career-stage-heading">
                 {activePanelCard.interviewerRoleTitle}
               </h2>
+
+              {savedStoryVaultList.length > 0 && (
+                <div className="career-vault-selector-strip">
+                  <div className="career-pills-row">
+                    <span className="career-scope-pill">
+                      6-Story Vault Breadth Reminder (Pick a Fresh Story Not
+                      Used in Round 1):
+                    </span>
+                    {savedStoryVaultList.map((vc) => (
+                      <span key={vc.archetypeSlot} className="career-chip">
+                        {CAREER_STORY_ARCHETYPE_META[vc.archetypeSlot].shortTag}
+                        : {(vc.storyTitle || 'Saved Story').slice(0, 26)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {panelMode === 'peer_coop' && (
                 <div className="career-secret-brief-box">
@@ -1391,6 +1444,25 @@ export function CareerHiringLoopSimulatorClient({
                 />
               </>
             )}
+
+            {/* Closing 5m Reverse Question for the Hiring Panel (Gap I3) */}
+            <div className="career-check-card">
+              <div className="career-field-stack">
+                <label htmlFor="career-arena-reverse-qa">
+                  Closing 5m: Your Reverse Question for the Hiring Panel
+                  (Optional / Scored on Debrief)
+                </label>
+                <textarea
+                  id="career-arena-reverse-qa"
+                  className="career-textarea"
+                  rows={2}
+                  autoComplete="off"
+                  placeholder="e.g., What distinguishes a strong hire in the first 90 days, and what is the biggest scaling bottleneck your team faces this quarter?"
+                  value={reverseQuestionText}
+                  onChange={(e) => setReverseQuestionText(e.target.value)}
+                />
+              </div>
+            </div>
           </div>
         )}
 
@@ -1633,6 +1705,58 @@ export function CareerHiringLoopSimulatorClient({
                 <p className="career-rule-text">
                   {scoreResult.staminaTelemetry.coachingRecommendation}
                 </p>
+              </div>
+            )}
+
+            {/* Cross-Round Story Breadth & Duplicate-Reuse Telemetry (Gap I1) */}
+            {scoreResult.crossRoundDuplicateReport && (
+              <div
+                className={`career-breadth-card${scoreResult.crossRoundDuplicateReport.duplicateStoryDetected ? ' is-duplicate' : ''}`}
+              >
+                <div className="career-gate-header">
+                  <span className="career-box-label">
+                    Cross-Round Story Breadth &amp; Duplicate-Reuse Forensics
+                  </span>
+                  <span
+                    className={`career-chip${scoreResult.crossRoundDuplicateReport.duplicateStoryDetected ? ' is-alert' : ''}`}
+                  >
+                    {scoreResult.crossRoundDuplicateReport.duplicateStoryDetected
+                      ? `Duplicate Story Penalty (-${scoreResult.crossRoundDuplicateReport.penaltyBars.toFixed(2)} BARS)`
+                      : 'Distinct Stories Verified Across Rounds'}
+                  </span>
+                </div>
+                <p className="career-rule-text">
+                  {scoreResult.crossRoundDuplicateReport.committeeWarning ??
+                    'Clean story diversity across rounds — your debrief packet presents independent evidence rather than repeating a single episode.'}
+                </p>
+              </div>
+            )}
+
+            {/* Final-5-Minute Reverse Q&A Signal (Gap I3) */}
+            {scoreResult.reverseQaEvaluation && (
+              <div className="career-check-card">
+                <div className="career-gate-header">
+                  <span className="career-box-label" style={{ color: '#065F46' }}>
+                    Final-5-Minute Reverse Interviewing Q&amp;A Signal
+                  </span>
+                  <span
+                    className={`career-chip${scoreResult.reverseQaEvaluation.passed ? '' : ' is-alert'}`}
+                  >
+                    {scoreResult.reverseQaEvaluation.reverseQaBars.toFixed(2)} /
+                    5.00 BARS ·{' '}
+                    {scoreResult.reverseQaEvaluation.passed
+                      ? 'Executive Inquiry'
+                      : 'Upgrade Question'}
+                  </span>
+                </div>
+                <p className="career-rule-text">
+                  {scoreResult.reverseQaEvaluation.coachingFeedback[0]}
+                </p>
+                {scoreResult.reverseQaEvaluation.upgradeSuggestions[0] && (
+                  <p className="career-card-summary">
+                    {scoreResult.reverseQaEvaluation.upgradeSuggestions[0]}
+                  </p>
+                )}
               </div>
             )}
 
