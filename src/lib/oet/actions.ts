@@ -46,6 +46,7 @@ import {
 import { gradeOetWritingSubmission } from '@/lib/oet/writing-groq-grader';
 import { OET_REDLINE_SURGERY_BY_LESSON_ID } from '@/lib/oet/writing-rigor-corpus';
 import { checkRateLimit } from '@/lib/rate-limit';
+import { evaluateSpokenRecallRepair } from '@/lib/speaking/spoken-recall-repair';
 import {
   createSupabaseServerClient,
   isSupabaseServerConfigured,
@@ -1814,6 +1815,7 @@ const submitOetRecallVaultReviewSchema = z.object({
   currentIntervalIndex: z.number().int().min(0).max(3),
   selectedAnswer: z.string().trim().min(1).max(500),
   expectedAnswer: z.string().trim().min(1).max(500),
+  spokenRepairTranscript: z.string().trim().max(1500).optional(),
 });
 
 export interface SubmitOetRecallVaultReviewResult {
@@ -1825,6 +1827,7 @@ export interface SubmitOetRecallVaultReviewResult {
   nextDueAt: string;
   mastered: boolean;
   errorGenomeTag: OetErrorGenomeId;
+  spokenRepairGateMessage?: string;
 }
 
 export async function submitOetRecallVaultReviewAction(
@@ -1852,14 +1855,38 @@ export async function submitOetRecallVaultReviewAction(
     currentIntervalIndex,
     selectedAnswer,
     expectedAnswer,
+    spokenRepairTranscript,
   } = parsed.data;
 
   const normalizedTag = normalizeOetErrorGenomeId(errorGenomeTag);
   const wasCorrect = selectedAnswer.trim() === expectedAnswer.trim();
-  const nextState = computeNextOetRecallState({
+  const baseNextState = computeNextOetRecallState({
     currentIntervalIndex,
     wasCorrect,
   });
+  let nextState = baseNextState;
+  let spokenRepairGateMessage: string | undefined;
+
+  if (
+    wasCorrect &&
+    currentIntervalIndex === 3 &&
+    spokenRepairTranscript !== undefined
+  ) {
+    const repair = evaluateSpokenRecallRepair({
+      spokenTranscript: spokenRepairTranscript,
+      targetModelAnswer: expectedAnswer,
+      vertical: 'oet',
+    });
+    if (!repair.passed) {
+      nextState = {
+        nextIntervalIndex: 3,
+        nextIntervalDays: 3,
+        nextDueAt: new Date(Date.now() + 3 * 86_400_000).toISOString(),
+        mastered: false,
+      };
+      spokenRepairGateMessage = repair.coachingNote;
+    }
+  }
   const nowIso = new Date().toISOString();
 
   const auth = await getAuthenticatedOetClient();
@@ -1898,6 +1925,7 @@ export async function submitOetRecallVaultReviewAction(
       nextDueAt: nextState.nextDueAt,
       mastered: nextState.mastered,
       errorGenomeTag: normalizedTag,
+      ...(spokenRepairGateMessage ? { spokenRepairGateMessage } : {}),
     };
   }
 
@@ -1955,6 +1983,7 @@ export async function submitOetRecallVaultReviewAction(
     nextDueAt: nextState.nextDueAt,
     mastered: nextState.mastered,
     errorGenomeTag: normalizedTag,
+    ...(spokenRepairGateMessage ? { spokenRepairGateMessage } : {}),
   };
 }
 

@@ -6,6 +6,8 @@ import {
   type ProficiencyStage,
   type TeacherCohortKpis,
   type TeacherCohortStudentRow,
+  type TeacherCrossVerticalBottleneck,
+  type TeacherCrossVerticalCohortSummary,
   type TeacherDashboardViewModel,
   type TeacherFocusAreaInsight,
   type TeacherStageCount,
@@ -69,6 +71,41 @@ export interface TeacherWritingSubmissionRowInput {
   feedback_json: unknown;
 }
 
+export interface TeacherVerticalLessonProgressRowInput {
+  user_id: string;
+  completed_stages: readonly number[] | null;
+}
+
+export interface TeacherIeltsMockAttemptRowInput {
+  user_id: string;
+  overall_band: number | null;
+  status?: string | null;
+  completed_at?: string | null;
+}
+
+export interface TeacherOetMockAttemptRowInput {
+  user_id: string;
+  paper_scores_json: unknown;
+  regulator_passed?: boolean | null;
+  status?: string | null;
+  completed_at?: string | null;
+}
+
+export interface TeacherCareerMockAttemptRowInput {
+  user_id: string;
+  dimension_scores_json: unknown;
+  hire_passed?: boolean | null;
+  status?: string | null;
+  completed_at?: string | null;
+}
+
+export interface TeacherVerticalRecallItemRowInput {
+  user_id: string;
+  error_genome_tag: string;
+  mastered?: boolean | null;
+  next_due_at?: string | null;
+}
+
 export interface AggregateTeacherCohortInput {
   profiles: readonly TeacherProfileRowInput[];
   lessonProgress: readonly TeacherLessonProgressRowInput[];
@@ -76,6 +113,15 @@ export interface AggregateTeacherCohortInput {
   coachingCards: readonly TeacherCoachingCardRowInput[];
   vocabProgress: readonly TeacherVocabProgressRowInput[];
   writingSubmissions: readonly TeacherWritingSubmissionRowInput[];
+  ieltsLessonProgress?: readonly TeacherVerticalLessonProgressRowInput[];
+  ieltsMockAttempts?: readonly TeacherIeltsMockAttemptRowInput[];
+  ieltsRecallItems?: readonly TeacherVerticalRecallItemRowInput[];
+  oetLessonProgress?: readonly TeacherVerticalLessonProgressRowInput[];
+  oetMockAttempts?: readonly TeacherOetMockAttemptRowInput[];
+  oetRecallItems?: readonly TeacherVerticalRecallItemRowInput[];
+  careerLessonProgress?: readonly TeacherVerticalLessonProgressRowInput[];
+  careerMockAttempts?: readonly TeacherCareerMockAttemptRowInput[];
+  careerRecallItems?: readonly TeacherVerticalRecallItemRowInput[];
   now?: Date;
 }
 
@@ -86,6 +132,7 @@ export interface AggregatedTeacherCohortResult {
   stageDistribution: TeacherStageCount[];
   topFocusAreas: TeacherFocusAreaInsight[];
   students: TeacherCohortStudentRow[];
+  crossVerticalCohortSummary: TeacherCrossVerticalCohortSummary;
 }
 
 function parseIsoDateToDayNumber(dateStr: string): number | null {
@@ -121,6 +168,53 @@ function isNonEmptyFeedbackJson(feedback: unknown): boolean {
     !Array.isArray(feedback) &&
     Object.keys(feedback as Record<string, unknown>).length > 0
   );
+}
+
+function extractOetMinScore(paperScoresJson: unknown): number | null {
+  if (
+    !paperScoresJson ||
+    typeof paperScoresJson !== 'object' ||
+    Array.isArray(paperScoresJson)
+  ) {
+    return null;
+  }
+  const vals = Object.values(paperScoresJson as Record<string, unknown>).filter(
+    (v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0
+  );
+  return vals.length > 0 ? Math.min(...vals) : null;
+}
+
+function extractCareerOverallBarsScore(dimensionScoresJson: unknown): number | null {
+  if (
+    !dimensionScoresJson ||
+    typeof dimensionScoresJson !== 'object' ||
+    Array.isArray(dimensionScoresJson)
+  ) {
+    return null;
+  }
+  const rec = dimensionScoresJson as Record<string, unknown>;
+  if (typeof rec.overallBars === 'number' && Number.isFinite(rec.overallBars)) {
+    return Math.round(rec.overallBars * 100) / 100;
+  }
+  const vals = [
+    rec.ownership_agency,
+    rec.structure_concision,
+    rec.tradeoff_rigor,
+    rec.impact_quantification,
+    rec.executive_pragmatics,
+  ].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  if (vals.length === 0) return null;
+  return Math.round((vals.reduce((s, n) => s + n, 0) / vals.length) * 100) / 100;
+}
+
+function isRecallDueOrActive(
+  row: TeacherVerticalRecallItemRowInput,
+  nowMs: number
+): boolean {
+  if (row.mastered) return false;
+  if (!row.next_due_at) return true;
+  const parsed = Date.parse(row.next_due_at);
+  return !Number.isFinite(parsed) || parsed <= nowMs;
 }
 
 /**
@@ -283,6 +377,130 @@ export function aggregateTeacherCohortAnalytics(
     Advanced: 0,
   };
 
+  // Cross-vertical aggregation (IELTS, OET, Career) — strictly student-filtered
+  const nowMs = now.getTime();
+  const ieltsMasteredByUser = new Map<string, number>();
+  for (const row of input.ieltsLessonProgress ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if ((row.completed_stages ?? []).length >= 5) {
+      ieltsMasteredByUser.set(
+        row.user_id,
+        (ieltsMasteredByUser.get(row.user_id) ?? 0) + 1
+      );
+    }
+  }
+
+  const oetMasteredByUser = new Map<string, number>();
+  for (const row of input.oetLessonProgress ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if ((row.completed_stages ?? []).length >= 5) {
+      oetMasteredByUser.set(
+        row.user_id,
+        (oetMasteredByUser.get(row.user_id) ?? 0) + 1
+      );
+    }
+  }
+
+  const careerMasteredByUser = new Map<string, number>();
+  for (const row of input.careerLessonProgress ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if ((row.completed_stages ?? []).length >= 5) {
+      careerMasteredByUser.set(
+        row.user_id,
+        (careerMasteredByUser.get(row.user_id) ?? 0) + 1
+      );
+    }
+  }
+
+  const ieltsLatestByUser = new Map<string, { band: number; ts: number }>();
+  for (const row of input.ieltsMockAttempts ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if (row.status && row.status !== 'completed') continue;
+    if (typeof row.overall_band !== 'number' || !Number.isFinite(row.overall_band))
+      continue;
+    const ts = row.completed_at ? Date.parse(row.completed_at) || 0 : 0;
+    const prev = ieltsLatestByUser.get(row.user_id);
+    if (!prev || ts >= prev.ts) {
+      ieltsLatestByUser.set(row.user_id, { band: row.overall_band, ts });
+    }
+  }
+
+  const oetLatestByUser = new Map<
+    string,
+    { minScore: number; regulatorPassed: boolean; ts: number }
+  >();
+  for (const row of input.oetMockAttempts ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if (row.status && row.status !== 'completed') continue;
+    const minScore = extractOetMinScore(row.paper_scores_json);
+    if (minScore === null) continue;
+    const ts = row.completed_at ? Date.parse(row.completed_at) || 0 : 0;
+    const prev = oetLatestByUser.get(row.user_id);
+    if (!prev || ts >= prev.ts) {
+      oetLatestByUser.set(row.user_id, {
+        minScore,
+        regulatorPassed: Boolean(row.regulator_passed) || minScore >= 350,
+        ts,
+      });
+    }
+  }
+
+  const careerLatestByUser = new Map<
+    string,
+    { bars: number; hirePassed: boolean; ts: number }
+  >();
+  for (const row of input.careerMockAttempts ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if (row.status && row.status !== 'completed') continue;
+    const bars = extractCareerOverallBarsScore(row.dimension_scores_json);
+    if (bars === null) continue;
+    const ts = row.completed_at ? Date.parse(row.completed_at) || 0 : 0;
+    const prev = careerLatestByUser.get(row.user_id);
+    if (!prev || ts >= prev.ts) {
+      careerLatestByUser.set(row.user_id, {
+        bars,
+        hirePassed: Boolean(row.hire_passed) || bars >= 3.7,
+        ts,
+      });
+    }
+  }
+
+  const dueGenomeCountByUser = new Map<string, number>();
+  const bottleneckCounts = new Map<string, TeacherCrossVerticalBottleneck>();
+
+  const recordRecallRows = (
+    rows: readonly TeacherVerticalRecallItemRowInput[] | undefined,
+    vertical: 'IELTS' | 'OET' | 'Career'
+  ) => {
+    for (const row of rows ?? []) {
+      if (!studentIdSet.has(row.user_id)) continue;
+      if (row.mastered) continue;
+      if (isRecallDueOrActive(row, nowMs)) {
+        dueGenomeCountByUser.set(
+          row.user_id,
+          (dueGenomeCountByUser.get(row.user_id) ?? 0) + 1
+        );
+      }
+      const cleanTag = row.error_genome_tag.trim();
+      if (!cleanTag) continue;
+      const bucketKey = `${vertical}::${cleanTag}`;
+      const existing = bottleneckCounts.get(bucketKey);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        bottleneckCounts.set(bucketKey, {
+          tag: cleanTag,
+          vertical,
+          count: 1,
+        });
+      }
+    }
+  };
+
+  recordRecallRows(input.ieltsRecallItems, 'IELTS');
+  recordRecallRows(input.oetRecallItems, 'OET');
+  recordRecallRows(input.careerRecallItems, 'Career');
+
   const students: TeacherCohortStudentRow[] = studentProfiles.map((profile) => {
     const fullName = profile.full_name.trim() || 'Student Learner';
     const cohortLabel = profile.cohort_label.trim() || 'Cohort A';
@@ -376,6 +594,13 @@ export function aggregateTeacherCohortAnalytics(
       writingEvaluatedCount: writingCountByUser.get(profile.id) ?? 0,
       pendingRetriesCount: pendingRetriesByUser.get(profile.id) ?? 0,
       isAtRiskInactive: verifiedSpeakingMin7d <= 0,
+      ieltsLessonsMastered: ieltsMasteredByUser.get(profile.id) ?? 0,
+      ieltsLatestBand: ieltsLatestByUser.get(profile.id)?.band ?? null,
+      oetLessonsMastered: oetMasteredByUser.get(profile.id) ?? 0,
+      oetLatestMinScore: oetLatestByUser.get(profile.id)?.minScore ?? null,
+      careerLessonsMastered: careerMasteredByUser.get(profile.id) ?? 0,
+      careerLatestBars: careerLatestByUser.get(profile.id)?.bars ?? null,
+      dueErrorGenomeCount: dueGenomeCountByUser.get(profile.id) ?? 0,
     };
   });
 
@@ -450,6 +675,49 @@ export function aggregateTeacherCohortAnalytics(
 
   const cohorts = Array.from(cohortSet).sort((a, b) => a.localeCompare(b));
 
+  const ieltsActiveStudents = students.filter(
+    (s) => (s.ieltsLessonsMastered ?? 0) > 0 || s.ieltsLatestBand !== null
+  ).length;
+  const ieltsBands = students
+    .map((s) => s.ieltsLatestBand)
+    .filter((b): b is number => typeof b === 'number' && Number.isFinite(b));
+  const ieltsAvgBand =
+    ieltsBands.length > 0
+      ? roundToOneDecimal(
+          ieltsBands.reduce((sum, b) => sum + b, 0) / ieltsBands.length
+        )
+      : null;
+
+  const oetActiveStudents = students.filter(
+    (s) => (s.oetLessonsMastered ?? 0) > 0 || s.oetLatestMinScore !== null
+  ).length;
+  const oetGradeBReadyCount = students.filter((s) => {
+    const rec = oetLatestByUser.get(s.id);
+    return Boolean(rec && (rec.regulatorPassed || rec.minScore >= 350));
+  }).length;
+
+  const careerActiveStudents = students.filter(
+    (s) => (s.careerLessonsMastered ?? 0) > 0 || s.careerLatestBars !== null
+  ).length;
+  const careerHireReadyCount = students.filter((s) => {
+    const rec = careerLatestByUser.get(s.id);
+    return Boolean(rec && (rec.hirePassed || rec.bars >= 3.7));
+  }).length;
+
+  const topErrorGenomeBottlenecks = Array.from(bottleneckCounts.values())
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+    .slice(0, 6);
+
+  const crossVerticalCohortSummary: TeacherCrossVerticalCohortSummary = {
+    ieltsActiveStudents,
+    ieltsAvgBand,
+    oetActiveStudents,
+    oetGradeBReadyCount,
+    careerActiveStudents,
+    careerHireReadyCount,
+    topErrorGenomeBottlenecks,
+  };
+
   return {
     generatedDatePkt,
     cohorts,
@@ -457,6 +725,7 @@ export function aggregateTeacherCohortAnalytics(
     stageDistribution,
     topFocusAreas,
     students,
+    crossVerticalCohortSummary,
   };
 }
 
@@ -512,20 +781,35 @@ const TEACHER_CSV_HEADERS: readonly string[] = [
   'Activity Status',
 ];
 
+const TEACHER_CROSS_VERTICAL_CSV_HEADERS: readonly string[] = [
+  'IELTS Latest Band',
+  'OET Min Subtest',
+  'Career Latest BARS',
+  'Due Error Genomes',
+];
+
 /**
  * Generates an RFC-4180, spreadsheet-formula-safe CSV report for the school
  * cohort roster (or currently filtered subset).
+ * Preserves the exact 14-column baseline schema by default; pass
+ * `{ includeCrossVerticalColumns: true }` to append IELTS, OET, Career,
+ * and Due Error-Genome columns.
  */
 export function buildTeacherCohortCsv(
   viewModel: Pick<
     TeacherDashboardViewModel,
     'schoolCode' | 'generatedDatePkt' | 'students'
   >,
-  rowsToExport?: readonly TeacherCohortStudentRow[]
+  rowsToExport?: readonly TeacherCohortStudentRow[],
+  options?: { includeCrossVerticalColumns?: boolean }
 ): string {
   const rows = rowsToExport ?? viewModel.students;
+  const includeCrossVertical = Boolean(options?.includeCrossVerticalColumns);
+  const headers = includeCrossVertical
+    ? [...TEACHER_CSV_HEADERS, ...TEACHER_CROSS_VERTICAL_CSV_HEADERS]
+    : TEACHER_CSV_HEADERS;
   const lines: string[] = [
-    TEACHER_CSV_HEADERS.map((header) => sanitizeCsvCell(header)).join(','),
+    headers.map((header) => sanitizeCsvCell(header)).join(','),
   ];
 
   for (const row of rows) {
@@ -545,6 +829,20 @@ export function buildTeacherCohortCsv(
       row.pendingRetriesCount,
       row.isAtRiskInactive ? 'Needs Attention (0 min / 7d)' : 'Active (7d)',
     ];
+    if (includeCrossVertical) {
+      cells.push(
+        typeof row.ieltsLatestBand === 'number'
+          ? row.ieltsLatestBand.toFixed(1)
+          : '',
+        typeof row.oetLatestMinScore === 'number'
+          ? row.oetLatestMinScore
+          : '',
+        typeof row.careerLatestBars === 'number'
+          ? row.careerLatestBars.toFixed(2)
+          : '',
+        row.dueErrorGenomeCount ?? 0
+      );
+    }
     lines.push(cells.map((cell) => sanitizeCsvCell(cell)).join(','));
   }
 

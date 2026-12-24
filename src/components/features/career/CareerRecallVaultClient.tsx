@@ -11,9 +11,11 @@ import {
   Clock,
   Filter,
   Loader2,
+  Mic,
   RefreshCw,
   ShieldAlert,
 } from 'lucide-react';
+import { SpokenRecallRepairWidget } from '@/components/features/speaking/SpokenRecallRepairWidget';
 import { useToast } from '@/components/ui/Toast';
 import { reviewCareerRecallItemAction } from '@/lib/career/actions';
 import {
@@ -65,6 +67,12 @@ export function CareerRecallVaultClient({
     Record<string, DrillReviewFeedback>
   >({});
   const [submittingKey, setSubmittingKey] = useState<string | null>(null);
+  const [repairOpenByKey, setRepairOpenByKey] = useState<
+    Record<string, boolean>
+  >({});
+  const [verifiedRepairByKey, setVerifiedRepairByKey] = useState<
+    Record<string, string>
+  >({});
 
   const metrics = useMemo(
     () => summarizeCareerRecallVaultMetrics(queueItems),
@@ -117,6 +125,14 @@ export function CareerRecallVaultClient({
   }) => {
     const chosen = selectedAnswers[params.key];
     if (!chosen) return;
+    const spokenRepairTranscript = verifiedRepairByKey[params.key];
+    if (params.currentIntervalIndex === 3 && !spokenRepairTranscript) {
+      showToast(
+        'Final 14d Mastery Gate: Speak the 15s repaired line aloud to lock in permanent mastery.',
+        'warn'
+      );
+      return;
+    }
     setSubmittingKey(params.key);
     try {
       const res = await reviewCareerRecallItemAction({
@@ -125,6 +141,7 @@ export function CareerRecallVaultClient({
         selectedAnswer: chosen,
         errorGenomeTag: params.errorGenomeTag,
         currentIntervalIndex: params.currentIntervalIndex,
+        ...(spokenRepairTranscript ? { spokenRepairTranscript } : {}),
       });
 
       if (!res.ok) {
@@ -382,8 +399,39 @@ export function CareerRecallVaultClient({
                     </div>
                   )}
 
+                  {repairOpenByKey[key] && (
+                    <SpokenRecallRepairWidget
+                      vertical="career"
+                      targetModelAnswer={drill.correctAnswer}
+                      verifiedTranscript={verifiedRepairByKey[key]}
+                      onRepairVerified={(transcript) =>
+                        setVerifiedRepairByKey((prev) => ({
+                          ...prev,
+                          [key]: transcript,
+                        }))
+                      }
+                    />
+                  )}
+
                   <div className="career-footer-nav">
                     <div className="career-pills-row">
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() =>
+                          setRepairOpenByKey((prev) => ({
+                            ...prev,
+                            [key]: !prev[key],
+                          }))
+                        }
+                      >
+                        <Mic size={13} aria-hidden="true" />
+                        <span>
+                          {repairOpenByKey[key]
+                            ? 'Hide 15s Spoken Repair'
+                            : 'Practice 15s Spoken Repair'}
+                        </span>
+                      </button>
                       <Link
                         href={`/career/lessons/${drill.lessonId}?track=${bundle.activeTrack}`}
                         className="career-bridge-link"
@@ -520,8 +568,42 @@ export function CareerRecallVaultClient({
                     </div>
                   )}
 
+                  {(item.intervalIndex === 3 || repairOpenByKey[key]) && (
+                    <SpokenRecallRepairWidget
+                      vertical="career"
+                      targetModelAnswer={item.correctAnswer}
+                      isFinal14dGate={item.intervalIndex === 3}
+                      verifiedTranscript={verifiedRepairByKey[key]}
+                      onRepairVerified={(transcript) =>
+                        setVerifiedRepairByKey((prev) => ({
+                          ...prev,
+                          [key]: transcript,
+                        }))
+                      }
+                    />
+                  )}
+
                   <div className="career-footer-nav">
                     <div className="career-pills-row">
+                      {item.intervalIndex < 3 && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() =>
+                            setRepairOpenByKey((prev) => ({
+                              ...prev,
+                              [key]: !prev[key],
+                            }))
+                          }
+                        >
+                          <Mic size={13} aria-hidden="true" />
+                          <span>
+                            {repairOpenByKey[key]
+                              ? 'Hide 15s Spoken Repair'
+                              : 'Practice 15s Spoken Repair'}
+                          </span>
+                        </button>
+                      )}
                       <Link
                         href={`/career/lessons/${item.lessonId}?track=${bundle.activeTrack}`}
                         className="career-bridge-link"
@@ -541,7 +623,12 @@ export function CareerRecallVaultClient({
                       <button
                         type="button"
                         className="btn btn-primary btn-sm"
-                        disabled={!picked || submittingKey === key}
+                        disabled={
+                          !picked ||
+                          submittingKey === key ||
+                          (item.intervalIndex === 3 &&
+                            !verifiedRepairByKey[key])
+                        }
                         onClick={() =>
                           handleReviewItem({
                             key,

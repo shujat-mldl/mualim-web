@@ -14433,3 +14433,37 @@ select.form-select:not(.game-unit-select) {
     display: none !important;
   }
 }
+
+/* WAVE DEPTH-4 — Cross-Vertical Dossier (/progress & /teacher) & 15s Spoken Repair Widget */
+.cross-vertical-dossier-section { display: flex; flex-direction: column; gap: 14px; }
+.cross-vertical-dossier-subtitle { margin: 4px 0 0; font-size: 13.5px; color: #475569; line-height: 1.5; }
+.cross-vertical-dossier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cross-vertical-dossier-card { padding: 14px 16px; border-radius: 14px; background: #F8FAFC; border: 1.5px solid #CBD5E1; display: flex; flex-direction: column; gap: 12px; }
+.cross-vertical-dossier-head { display: flex; align-items: center; gap: 10px; }
+.cross-vertical-dossier-icon { width: 36px; height: 36px; border-radius: 10px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #064E3B; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cross-vertical-dossier-title-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cross-vertical-dossier-name { font-size: 15px; font-weight: 800; color: #09111E; }
+.cross-vertical-dossier-meta { font-size: 12.5px; color: #475569; }
+.cross-vertical-dossier-kpi-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E2E8F0; }
+.cross-vertical-dossier-kpi-label { display: block; font-size: 12px; font-weight: 700; color: #475569; }
+.cross-vertical-dossier-kpi-val { font-size: 15px; font-weight: 800; color: #064E3B; margin-top: 2px; }
+.cross-vertical-dossier-actions, .cross-vertical-bottlenecks-row, .cross-vertical-roster-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cross-vertical-roster-pills { margin-top: 4px; gap: 5px; }
+.cross-vertical-roster-pill { padding: 2px 7px; border-radius: 999px; background: #F0FDF9; border: 1px solid #99F6E4; color: #065F46; font-size: 12px; font-weight: 700; }
+.spoken-repair-box { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #F0FDF9; border: 1.5px solid #0F766E; display: flex; flex-direction: column; gap: 9px; }
+.spoken-repair-box.is-gate-required { background: #FFFBEB; border-color: #D97706; }
+.spoken-repair-box.is-verified { background: #ECFDF5; border-color: #10B981; }
+.spoken-repair-head, .spoken-repair-title-group, .spoken-repair-controls, .spoken-repair-mic-row, .spoken-repair-input-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.spoken-repair-head { justify-content: space-between; }
+.spoken-repair-badge { padding: 3px 9px; border-radius: 999px; background: #FEF3C7; border: 1px solid #D97706; color: #78350F; font-size: 12px; font-weight: 800; }
+.spoken-repair-verified-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: #D1FAE5; color: #065F46; font-size: 12px; font-weight: 800; }
+.spoken-repair-hint { margin: 0; font-size: 13px; color: #334155; line-height: 1.45; }
+.spoken-repair-input { flex: 1 1 240px; padding: 8px 11px; border-radius: 9px; border: 1.5px solid #94A3B8; background: #FFFFFF; color: #0F172A; font-size: 14px; font-family: inherit; }
+.spoken-repair-alert { padding: 8px 10px; border-radius: 8px; background: #FEF2F2; border: 1px solid #F87171; color: #991B1B; font-size: 12.5px; font-weight: 600; }
+.spoken-repair-feedback { padding: 9px 11px; border-radius: 9px; font-size: 13px; line-height: 1.45; }
+.spoken-repair-feedback.is-pass { background: #ECFDF5; border: 1px solid #34D399; color: #065F46; }
+.spoken-repair-feedback.is-retry { background: #FFFBEB; border: 1px solid #F59E0B; color: #78350F; }
+.spoken-repair-feedback-head { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.spoken-repair-alerts-list { margin: 6px 0 0 18px; padding: 0; font-size: 12.5px; }
+@media (max-width: 960px) { .cross-vertical-dossier-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print { .cross-vertical-dossier-card { break-inside: avoid; border-color: #94A3B8; background: #FFFFFF; } }

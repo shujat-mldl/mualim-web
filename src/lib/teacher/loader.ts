@@ -7,10 +7,15 @@ import {
 } from '@/lib/supabase/server';
 import {
   aggregateTeacherCohortAnalytics,
+  type TeacherCareerMockAttemptRowInput,
   type TeacherCoachingCardRowInput,
+  type TeacherIeltsMockAttemptRowInput,
   type TeacherLessonProgressRowInput,
+  type TeacherOetMockAttemptRowInput,
   type TeacherProfileRowInput,
   type TeacherSpeakingSessionRowInput,
+  type TeacherVerticalLessonProgressRowInput,
+  type TeacherVerticalRecallItemRowInput,
   type TeacherVocabProgressRowInput,
   type TeacherWritingSubmissionRowInput,
 } from '@/lib/teacher/analytics';
@@ -361,6 +366,80 @@ function buildDevPreviewTeacherViewModel(now: Date = new Date()): TeacherDashboa
     ...makeWriting('stu-10', 1),
   ];
 
+  const ieltsLessonProgress: TeacherVerticalLessonProgressRowInput[] = [
+    { user_id: 'stu-01', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-01', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-02', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-06', completed_stages: [0, 1, 2, 3, 4] },
+  ];
+  const ieltsMockAttempts: TeacherIeltsMockAttemptRowInput[] = [
+    { user_id: 'stu-01', overall_band: 7.5, status: 'completed', completed_at: isoDaysAgo(now, 2) },
+    { user_id: 'stu-02', overall_band: 6.5, status: 'completed', completed_at: isoDaysAgo(now, 4) },
+    { user_id: 'stu-06', overall_band: 7.0, status: 'completed', completed_at: isoDaysAgo(now, 3) },
+  ];
+  const ieltsRecallItems: TeacherVerticalRecallItemRowInput[] = [
+    { user_id: 'stu-02', error_genome_tag: 'eg_tfng_false_vs_not_given', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+    { user_id: 'stu-03', error_genome_tag: 'eg_tfng_false_vs_not_given', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+  ];
+
+  const oetLessonProgress: TeacherVerticalLessonProgressRowInput[] = [
+    { user_id: 'stu-01', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-03', completed_stages: [0, 1, 2, 3, 4] },
+  ];
+  const oetMockAttempts: TeacherOetMockAttemptRowInput[] = [
+    {
+      user_id: 'stu-01',
+      paper_scores_json: { listening: 390, reading: 380, writing: 360, speaking: 380 },
+      regulator_passed: true,
+      status: 'completed',
+      completed_at: isoDaysAgo(now, 2),
+    },
+    {
+      user_id: 'stu-03',
+      paper_scores_json: { listening: 360, reading: 350, writing: 340, speaking: 360 },
+      regulator_passed: false,
+      status: 'completed',
+      completed_at: isoDaysAgo(now, 5),
+    },
+  ];
+  const oetRecallItems: TeacherVerticalRecallItemRowInput[] = [
+    { user_id: 'stu-03', error_genome_tag: 'eg_oet_01_jargon_leakage', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+  ];
+
+  const careerLessonProgress: TeacherVerticalLessonProgressRowInput[] = [
+    { user_id: 'stu-01', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-06', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-07', completed_stages: [0, 1, 2, 3, 4] },
+  ];
+  const careerMockAttempts: TeacherCareerMockAttemptRowInput[] = [
+    {
+      user_id: 'stu-01',
+      dimension_scores_json: { overallBars: 4.25 },
+      hire_passed: true,
+      status: 'completed',
+      completed_at: isoDaysAgo(now, 1),
+    },
+    {
+      user_id: 'stu-06',
+      dimension_scores_json: { overallBars: 3.95 },
+      hire_passed: true,
+      status: 'completed',
+      completed_at: isoDaysAgo(now, 3),
+    },
+    {
+      user_id: 'stu-07',
+      dimension_scores_json: { overallBars: 3.35 },
+      hire_passed: false,
+      status: 'completed',
+      completed_at: isoDaysAgo(now, 4),
+    },
+  ];
+  const careerRecallItems: TeacherVerticalRecallItemRowInput[] = [
+    { user_id: 'stu-07', error_genome_tag: 'eg_car_01_collective_we_masking', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+    { user_id: 'stu-08', error_genome_tag: 'eg_car_01_collective_we_masking', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+    { user_id: 'stu-02', error_genome_tag: 'eg_car_06_honorific_apology_overdeference', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+  ];
+
   const aggregated = aggregateTeacherCohortAnalytics({
     profiles,
     lessonProgress,
@@ -368,6 +447,15 @@ function buildDevPreviewTeacherViewModel(now: Date = new Date()): TeacherDashboa
     coachingCards,
     vocabProgress,
     writingSubmissions,
+    ieltsLessonProgress,
+    ieltsMockAttempts,
+    ieltsRecallItems,
+    oetLessonProgress,
+    oetMockAttempts,
+    oetRecallItems,
+    careerLessonProgress,
+    careerMockAttempts,
+    careerRecallItems,
     now,
   });
 
@@ -433,7 +521,8 @@ export const loadTeacherDashboardViewModel = cache(
       : rawSchool;
 
     // Fetch same-school analytics tables in parallel under authenticated RLS.
-    // NOTE: public.speaking_turns is intentionally NEVER queried here.
+    // NOTE: public.speaking_turns and public.career_story_vault are intentionally
+    // NEVER queried here so raw transcripts and personal stories stay private.
     const [
       profilesRes,
       lessonProgressRes,
@@ -441,6 +530,15 @@ export const loadTeacherDashboardViewModel = cache(
       coachingCardsRes,
       vocabProgressRes,
       writingSubmissionsRes,
+      ieltsLpRes,
+      ieltsMocksRes,
+      ieltsRecallRes,
+      oetLpRes,
+      oetMocksRes,
+      oetRecallRes,
+      careerLpRes,
+      careerMocksRes,
+      careerRecallRes,
     ] = await Promise.all([
       (async () => {
         const primary = await supabase
@@ -478,6 +576,33 @@ export const loadTeacherDashboardViewModel = cache(
       supabase
         .from('writing_submissions')
         .select('user_id, feedback_json'),
+      supabase
+        .from('ielts_lesson_progress')
+        .select('user_id, completed_stages'),
+      supabase
+        .from('ielts_mock_attempts')
+        .select('user_id, overall_band, status, completed_at'),
+      supabase
+        .from('ielts_recall_items')
+        .select('user_id, error_genome_tag, mastered, next_due_at'),
+      supabase
+        .from('oet_lesson_progress')
+        .select('user_id, completed_stages'),
+      supabase
+        .from('oet_mock_attempts')
+        .select('user_id, paper_scores_json, regulator_passed, status, completed_at'),
+      supabase
+        .from('oet_recall_items')
+        .select('user_id, error_genome_tag, mastered, next_due_at'),
+      supabase
+        .from('career_lesson_progress')
+        .select('user_id, completed_stages'),
+      supabase
+        .from('career_mock_attempts')
+        .select('user_id, dimension_scores_json, hire_passed, status, completed_at'),
+      supabase
+        .from('career_recall_items')
+        .select('user_id, error_genome_tag, mastered, next_due_at'),
     ]);
 
     const aggregated = aggregateTeacherCohortAnalytics({
@@ -487,6 +612,15 @@ export const loadTeacherDashboardViewModel = cache(
       coachingCards: (coachingCardsRes.data ?? []) as TeacherCoachingCardRowInput[],
       vocabProgress: (vocabProgressRes.data ?? []) as TeacherVocabProgressRowInput[],
       writingSubmissions: (writingSubmissionsRes.data ?? []) as TeacherWritingSubmissionRowInput[],
+      ieltsLessonProgress: (ieltsLpRes.error ? [] : (ieltsLpRes.data ?? [])) as TeacherVerticalLessonProgressRowInput[],
+      ieltsMockAttempts: (ieltsMocksRes.error ? [] : (ieltsMocksRes.data ?? [])) as TeacherIeltsMockAttemptRowInput[],
+      ieltsRecallItems: (ieltsRecallRes.error ? [] : (ieltsRecallRes.data ?? [])) as TeacherVerticalRecallItemRowInput[],
+      oetLessonProgress: (oetLpRes.error ? [] : (oetLpRes.data ?? [])) as TeacherVerticalLessonProgressRowInput[],
+      oetMockAttempts: (oetMocksRes.error ? [] : (oetMocksRes.data ?? [])) as TeacherOetMockAttemptRowInput[],
+      oetRecallItems: (oetRecallRes.error ? [] : (oetRecallRes.data ?? [])) as TeacherVerticalRecallItemRowInput[],
+      careerLessonProgress: (careerLpRes.error ? [] : (careerLpRes.data ?? [])) as TeacherVerticalLessonProgressRowInput[],
+      careerMockAttempts: (careerMocksRes.error ? [] : (careerMocksRes.data ?? [])) as TeacherCareerMockAttemptRowInput[],
+      careerRecallItems: (careerRecallRes.error ? [] : (careerRecallRes.data ?? [])) as TeacherVerticalRecallItemRowInput[],
     });
 
     return {

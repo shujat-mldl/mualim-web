@@ -1,14 +1,18 @@
 import Link from 'next/link';
 import {
+  ArrowRight,
   Award,
   BookOpen,
+  Briefcase,
   Check,
   Compass,
+  GraduationCap,
   Headphones,
   Layers,
   Mic,
   PenLine,
   Sparkles,
+  Stethoscope,
   Trophy,
   Zap,
 } from 'lucide-react';
@@ -775,6 +779,206 @@ export default async function ProgressPage({
           </div>
         </div>
       </section>
+
+      {/* Cross-Vertical Exam & Career Mastery Dossier (Wave DEPTH-4, Gap T3) */}
+      {data.crossVertical ? (
+        <section
+          className="mualim-card cross-vertical-dossier-section"
+          aria-label="Cross-Vertical Exam and Career Mastery Dossier"
+        >
+          <div className="card-header">
+            <div>
+              <h2
+                className="card-title"
+                style={{ fontSize: '20px', fontWeight: 800, color: '#064E3B' }}
+              >
+                Cross-Vertical Exam &amp; Career Mastery Dossier
+              </h2>
+              <p className="cross-vertical-dossier-subtitle">
+                Unified readiness snapshot across IELTS Band 7.5+, OET 2.0
+                Healthcare, and Career &amp; Interviews studios.
+              </p>
+            </div>
+            <span
+              className={`badge mono ${
+                data.crossVertical.totalDueErrorGenomes > 0
+                  ? 'badge-amber'
+                  : 'badge-emerald'
+              }`}
+            >
+              {data.crossVertical.totalDueErrorGenomes > 0
+                ? `${data.crossVertical.totalDueErrorGenomes} Due Error-Genomes`
+                : 'All Spaced Vaults Clear'}
+            </span>
+          </div>
+
+          <div className="cross-vertical-dossier-grid">
+            {/* IELTS Band 7.5+ Card */}
+            <article className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <GraduationCap size={17} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    IELTS Band 7.5+ Studio
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVertical.ielts.lessonsMastered} /{' '}
+                    {data.crossVertical.ielts.totalLessons} lessons mastered
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-row">
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Latest Mock Band
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.ielts.latestOverallBand !== null
+                      ? `Band ${data.crossVertical.ielts.latestOverallBand.toFixed(1)}`
+                      : 'No Mock Yet'}
+                  </div>
+                </div>
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Mocks Logged
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.ielts.mocksCompleted}
+                  </div>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-actions">
+                <Link href="/ielts" className="btn btn-secondary btn-sm">
+                  <span>Open IELTS Studio</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+                {data.crossVertical.ielts.dueRecallCount > 0 ? (
+                  <Link
+                    href="/ielts/simulations/ielts-m8-s1"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <span>
+                      Review {data.crossVertical.ielts.dueRecallCount} Due
+                    </span>
+                  </Link>
+                ) : null}
+              </div>
+            </article>
+
+            {/* OET 2.0 Healthcare Card */}
+            <article className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <Stethoscope size={17} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    OET 2.0 Clinical Studio
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVertical.oet.lessonsMastered} /{' '}
+                    {data.crossVertical.oet.totalLessons} lessons mastered
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-row">
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Latest Min Sub-Test
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.oet.latestOverallSubtestMin !== null
+                      ? `${data.crossVertical.oet.latestOverallSubtestMin} / 500`
+                      : 'No Mock Yet'}
+                  </div>
+                </div>
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Regulator Passes
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.oet.regulatorPassesCount} /{' '}
+                    {data.crossVertical.oet.mocksCompleted}
+                  </div>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-actions">
+                <Link href="/oet" className="btn btn-secondary btn-sm">
+                  <span>Open OET Studio</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+                {data.crossVertical.oet.dueRecallCount > 0 ? (
+                  <Link
+                    href="/oet/simulations/o8-m1"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <span>
+                      Review {data.crossVertical.oet.dueRecallCount} Due
+                    </span>
+                  </Link>
+                ) : null}
+              </div>
+            </article>
+
+            {/* Career & Interviews Card */}
+            <article className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <Briefcase size={17} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    Career &amp; Interviews Studio
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVertical.career.lessonsMastered} /{' '}
+                    {data.crossVertical.career.totalLessons} lessons mastered
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-row">
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Latest Hiring BARS
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.career.latestOverallBars !== null
+                      ? `${data.crossVertical.career.latestOverallBars.toFixed(2)} / 5.0`
+                      : 'No Loop Yet'}
+                  </div>
+                </div>
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Hire-Bar Passes
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.career.hirePassesCount} /{' '}
+                    {data.crossVertical.career.mocksCompleted}
+                  </div>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-actions">
+                <Link href="/career" className="btn btn-secondary btn-sm">
+                  <span>Open Career Studio</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+                {data.crossVertical.career.dueRecallCount > 0 ? (
+                  <Link
+                    href="/career/simulations/c8-m1"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <span>
+                      Review {data.crossVertical.career.dueRecallCount} Due
+                    </span>
+                  </Link>
+                ) : null}
+              </div>
+            </article>
+          </div>
+        </section>
+      ) : null}
 
       {/* Stage-Filterable Unit Passport Grid */}
       <ProgressUnitList

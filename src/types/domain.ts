@@ -350,6 +350,33 @@ export interface ProgressUnitSummary {
   totalVocabCount?: number;
 }
 
+export interface CrossVerticalPassportSummary {
+  ielts: {
+    lessonsMastered: number;
+    totalLessons: number;
+    latestOverallBand: number | null;
+    mocksCompleted: number;
+    dueRecallCount: number;
+  };
+  oet: {
+    lessonsMastered: number;
+    totalLessons: number;
+    latestOverallSubtestMin: number | null;
+    regulatorPassesCount: number;
+    mocksCompleted: number;
+    dueRecallCount: number;
+  };
+  career: {
+    lessonsMastered: number;
+    totalLessons: number;
+    latestOverallBars: number | null;
+    hirePassesCount: number;
+    mocksCompleted: number;
+    dueRecallCount: number;
+  };
+  totalDueErrorGenomes: number;
+}
+
 export interface ProgressViewModel {
   student: StudentShellProfile;
   overallProgressPct: number;
@@ -360,6 +387,7 @@ export interface ProgressViewModel {
   totalUnlockedVocabCount: number;
   competencies: CompetencyMetric[];
   unitSummaries: ProgressUnitSummary[];
+  crossVertical?: CrossVerticalPassportSummary;
 }
 
 export interface TeacherCohortStudentRow {
@@ -381,6 +409,29 @@ export interface TeacherCohortStudentRow {
   writingEvaluatedCount: number;
   pendingRetriesCount: number;
   isAtRiskInactive: boolean;
+  ieltsLessonsMastered?: number;
+  ieltsLatestBand?: number | null;
+  oetLessonsMastered?: number;
+  oetLatestMinScore?: number | null;
+  careerLessonsMastered?: number;
+  careerLatestBars?: number | null;
+  dueErrorGenomeCount?: number;
+}
+
+export interface TeacherCrossVerticalBottleneck {
+  tag: string;
+  vertical: 'IELTS' | 'OET' | 'Career';
+  count: number;
+}
+
+export interface TeacherCrossVerticalCohortSummary {
+  ieltsActiveStudents: number;
+  ieltsAvgBand: number | null;
+  oetActiveStudents: number;
+  oetGradeBReadyCount: number;
+  careerActiveStudents: number;
+  careerHireReadyCount: number;
+  topErrorGenomeBottlenecks: TeacherCrossVerticalBottleneck[];
 }
 
 export interface TeacherFocusAreaInsight {
@@ -421,6 +472,7 @@ export interface TeacherDashboardViewModel {
   stageDistribution: TeacherStageCount[];
   topFocusAreas: TeacherFocusAreaInsight[];
   students: TeacherCohortStudentRow[];
+  crossVerticalCohortSummary?: TeacherCrossVerticalCohortSummary;
   isDevPreview: boolean;
 }
 

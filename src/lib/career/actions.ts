@@ -51,6 +51,7 @@ import {
 } from '@/lib/career/executive-corporate-depth';
 import { acousticTelemetrySchema } from '@/lib/groq/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
+import { evaluateSpokenRecallRepair } from '@/lib/speaking/spoken-recall-repair';
 import {
   createSupabaseServerClient,
   isSupabaseServerConfigured,
@@ -2327,6 +2328,7 @@ const reviewCareerRecallItemSchema = z.object({
   selectedAnswer: z.string().trim().min(1).max(600),
   errorGenomeTag: z.string().trim().min(1).max(80).optional(),
   currentIntervalIndex: z.number().int().min(0).max(3).optional(),
+  spokenRepairTranscript: z.string().trim().max(1500).optional(),
 });
 
 export interface ReviewCareerRecallItemResult {
@@ -2339,6 +2341,7 @@ export interface ReviewCareerRecallItemResult {
   nextIntervalDays: CareerRecallIntervalDays;
   nextDueAt: string;
   mastered: boolean;
+  spokenRepairGateMessage?: string;
 }
 
 export async function reviewCareerRecallItemAction(
@@ -2359,8 +2362,14 @@ export async function reviewCareerRecallItemAction(
     };
   }
 
-  const { lessonId, itemKey, selectedAnswer, errorGenomeTag, currentIntervalIndex } =
-    parsed.data;
+  const {
+    lessonId,
+    itemKey,
+    selectedAnswer,
+    errorGenomeTag,
+    currentIntervalIndex,
+    spokenRepairTranscript,
+  } = parsed.data;
 
   const authoredEntry = CAREER_AUTHORED_LESSONS_BY_ID[lessonId];
   const matchedRecall = authoredEntry?.content.genomeRecall.items.find(
@@ -2416,14 +2425,51 @@ export async function reviewCareerRecallItemAction(
 
   const nowIso = new Date().toISOString();
 
+  const applyFinal14dSpokenGate = (
+    effectiveIndex: number,
+    baseNext: ReturnType<typeof computeNextCareerRecallState>
+  ): {
+    state: ReturnType<typeof computeNextCareerRecallState>;
+    spokenRepairGateMessage?: string;
+  } => {
+    if (
+      wasCorrect &&
+      effectiveIndex === 3 &&
+      spokenRepairTranscript !== undefined
+    ) {
+      const repair = evaluateSpokenRecallRepair({
+        spokenTranscript: spokenRepairTranscript,
+        targetModelAnswer: correctAnswer,
+        vertical: 'career',
+      });
+      if (!repair.passed) {
+        return {
+          state: {
+            nextIntervalIndex: 3,
+            nextIntervalDays: 3,
+            nextDueAt: new Date(Date.now() + 3 * 86_400_000).toISOString(),
+            mastered: false,
+          },
+          spokenRepairGateMessage: repair.coachingNote,
+        };
+      }
+    }
+    return { state: baseNext };
+  };
+
   if (auth.mode === 'dev_preview') {
     const store = getDevPreviewCareerStore();
     const compositeKey = `${lessonId}::${itemKey}`;
     const existing = store.recallItemsByKey[compositeKey];
-    const next = computeNextCareerRecallState({
-      currentIntervalIndex: existing?.intervalIndex ?? currentIntervalIndex ?? 0,
+    const effectiveIndex = existing?.intervalIndex ?? currentIntervalIndex ?? 0;
+    const baseNext = computeNextCareerRecallState({
+      currentIntervalIndex: effectiveIndex,
       wasCorrect,
     });
+    const { state: next, spokenRepairGateMessage } = applyFinal14dSpokenGate(
+      effectiveIndex,
+      baseNext
+    );
     store.recallItemsByKey[compositeKey] = {
       lessonId,
       itemKey,
@@ -2442,6 +2488,7 @@ export async function reviewCareerRecallItemAction(
       correctAnswer,
       explanation,
       ...next,
+      ...(spokenRepairGateMessage ? { spokenRepairGateMessage } : {}),
     };
   }
 
@@ -2469,11 +2516,16 @@ export async function reviewCareerRecallItemAction(
     .eq('item_key', itemKey)
     .maybeSingle();
 
-  const next = computeNextCareerRecallState({
-    currentIntervalIndex:
-      existingRow?.interval_index ?? currentIntervalIndex ?? 0,
+  const effectiveIndex =
+    existingRow?.interval_index ?? currentIntervalIndex ?? 0;
+  const baseNext = computeNextCareerRecallState({
+    currentIntervalIndex: effectiveIndex,
     wasCorrect,
   });
+  const { state: next, spokenRepairGateMessage } = applyFinal14dSpokenGate(
+    effectiveIndex,
+    baseNext
+  );
 
   const { error } = await supabase.from('career_recall_items').upsert(
     {
@@ -2512,6 +2564,7 @@ export async function reviewCareerRecallItemAction(
     correctAnswer,
     explanation,
     ...next,
+    ...(spokenRepairGateMessage ? { spokenRepairGateMessage } : {}),
   };
 }
 

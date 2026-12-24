@@ -10,11 +10,13 @@ import {
   Clock,
   Layers,
   Lock,
+  Mic,
   RotateCcw,
   Sparkles,
   Volume2,
   XCircle,
 } from 'lucide-react';
+import { SpokenRecallRepairWidget } from '@/components/features/speaking/SpokenRecallRepairWidget';
 import { useToast } from '@/components/ui/Toast';
 import {
   dispatchFluencyXpUpdate,
@@ -83,6 +85,12 @@ export function IeltsRecallVaultClient({
     useState<string>('ALL');
   const [retryCycle, setRetryCycle] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<
+    Record<string, string>
+  >({});
+  const [repairOpenByKey, setRepairOpenByKey] = useState<
+    Record<string, boolean>
+  >({});
+  const [verifiedRepairByKey, setVerifiedRepairByKey] = useState<
     Record<string, string>
   >({});
   const [batchResult, setBatchResult] =
@@ -236,15 +244,34 @@ export function IeltsRecallVaultClient({
       return;
     }
 
+    const blockedFinal14dCard = activeDeck.find((card) => {
+      const key = `${card.lessonId}::${card.itemKey}`;
+      return (
+        Boolean(selectedAnswers[key]) &&
+        card.intervalIndex === 3 &&
+        !card.mastered &&
+        !verifiedRepairByKey[key]
+      );
+    });
+    if (blockedFinal14dCard) {
+      showToast(
+        'Final 14d Mastery Gate: Speak the 15s repaired line aloud on Day-14 cards before submitting mastery.',
+        'warn'
+      );
+      return;
+    }
+
     const reviews = activeDeck
       .map((card) => {
         const key = `${card.lessonId}::${card.itemKey}`;
         const chosen = selectedAnswers[key];
         if (!chosen) return null;
+        const spokenRepairTranscript = verifiedRepairByKey[key];
         return {
           lessonId: card.lessonId,
           itemKey: card.itemKey,
           selectedAnswer: chosen,
+          ...(spokenRepairTranscript ? { spokenRepairTranscript } : {}),
         };
       })
       .filter(
@@ -574,7 +601,7 @@ export function IeltsRecallVaultClient({
         {activeDeck.length === 0 ? (
           <div className="ielts-vault-empty">
             <Sparkles size={22} aria-hidden="true" />
-            <h3>Your Due Queue Is Clear</h3>
+            <div className="ielts-stage-title">Your Due Queue Is Clear</div>
             <p>
               No Error-Genome items are overdue right now. Launch the 12-Item
               Cross-Paper Diagnostic Vault to sharpen exam rules across M1–M6.
@@ -635,7 +662,7 @@ export function IeltsRecallVaultClient({
                   <p className="ielts-vault-card-lesson">
                     Source: {card.lessonTitle}
                   </p>
-                  <h3 className="ielts-vault-card-prompt">{card.prompt}</h3>
+                  <div className="ielts-vault-card-prompt">{card.prompt}</div>
 
                   <div className="ielts-vault-options">
                     {displayOptions.map((opt) => {
@@ -664,6 +691,51 @@ export function IeltsRecallVaultClient({
                       );
                     })}
                   </div>
+
+                  {(card.intervalIndex === 3 && !card.mastered) ||
+                  repairOpenByKey[compositeKey] ? (
+                    <SpokenRecallRepairWidget
+                      vertical="ielts"
+                      targetModelAnswer={
+                        outcome?.expectedAnswer ||
+                        chosen ||
+                        displayOptions[0] ||
+                        card.prompt
+                      }
+                      isFinal14dGate={
+                        card.intervalIndex === 3 && !card.mastered
+                      }
+                      verifiedTranscript={verifiedRepairByKey[compositeKey]}
+                      onRepairVerified={(transcript) =>
+                        setVerifiedRepairByKey((prev) => ({
+                          ...prev,
+                          [compositeKey]: transcript,
+                        }))
+                      }
+                    />
+                  ) : null}
+
+                  {!(card.intervalIndex === 3 && !card.mastered) ? (
+                    <div style={{ marginTop: '8px' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() =>
+                          setRepairOpenByKey((prev) => ({
+                            ...prev,
+                            [compositeKey]: !prev[compositeKey],
+                          }))
+                        }
+                      >
+                        <Mic size={13} aria-hidden="true" />
+                        <span>
+                          {repairOpenByKey[compositeKey]
+                            ? 'Hide 15s Spoken Repair'
+                            : 'Practice 15s Spoken Repair'}
+                        </span>
+                      </button>
+                    </div>
+                  ) : null}
 
                   {outcome ? (
                     <div

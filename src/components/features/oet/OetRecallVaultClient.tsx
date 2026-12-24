@@ -9,12 +9,14 @@ import {
   CheckCircle2,
   Clock,
   Layers,
+  Mic,
   RefreshCw,
   ShieldCheck,
   Sparkles,
   Stethoscope,
   XCircle,
 } from 'lucide-react';
+import { SpokenRecallRepairWidget } from '@/components/features/speaking/SpokenRecallRepairWidget';
 import { useToast } from '@/components/ui/Toast';
 import { submitOetRecallVaultReviewAction } from '@/lib/oet/actions';
 import {
@@ -73,6 +75,12 @@ export function OetRecallVaultClient({
   const [feedbackById, setFeedbackById] = useState<
     Record<string, ReviewFeedback>
   >({});
+  const [repairOpenById, setRepairOpenById] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [verifiedRepairById, setVerifiedRepairById] = useState<
+    Record<string, string>
+  >({});
 
   const familyById = useMemo(() => {
     const map: Record<string, OetErrorGenomeFamily> = {};
@@ -109,6 +117,15 @@ export function OetRecallVaultClient({
       return;
     }
 
+    const spokenRepairTranscript = verifiedRepairById[item.id];
+    if (item.intervalIndex === 3 && !item.mastered && !spokenRepairTranscript) {
+      showToast(
+        'Final 14d Mastery Gate: Speak the 15s repaired line aloud to lock in permanent mastery.',
+        'warn'
+      );
+      return;
+    }
+
     startTransition(async () => {
       const res = await submitOetRecallVaultReviewAction({
         itemId: item.id,
@@ -118,6 +135,7 @@ export function OetRecallVaultClient({
         currentIntervalIndex: item.intervalIndex,
         selectedAnswer: chosen,
         expectedAnswer: item.correctAnswer,
+        ...(spokenRepairTranscript ? { spokenRepairTranscript } : {}),
       });
 
       if (!res.ok) {
@@ -446,11 +464,54 @@ export function OetRecallVaultClient({
                     })}
                   </div>
 
+                  {(item.intervalIndex === 3 && !item.mastered) ||
+                  repairOpenById[item.id] ? (
+                    <SpokenRecallRepairWidget
+                      vertical="oet"
+                      targetModelAnswer={item.correctAnswer}
+                      isFinal14dGate={
+                        item.intervalIndex === 3 && !item.mastered
+                      }
+                      verifiedTranscript={verifiedRepairById[item.id]}
+                      onRepairVerified={(transcript) =>
+                        setVerifiedRepairById((prev) => ({
+                          ...prev,
+                          [item.id]: transcript,
+                        }))
+                      }
+                    />
+                  ) : null}
+
                   <div className="oet-vault-card-actions">
+                    {!(item.intervalIndex === 3 && !item.mastered) ? (
+                      <button
+                        type="button"
+                        className="btn btn-outline-teal btn-sm"
+                        onClick={() =>
+                          setRepairOpenById((prev) => ({
+                            ...prev,
+                            [item.id]: !prev[item.id],
+                          }))
+                        }
+                      >
+                        <Mic size={14} aria-hidden="true" />
+                        <span>
+                          {repairOpenById[item.id]
+                            ? 'Hide 15s Spoken Repair'
+                            : 'Practice 15s Spoken Repair'}
+                        </span>
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
-                      disabled={isSaving || !selected}
+                      disabled={
+                        isSaving ||
+                        !selected ||
+                        (item.intervalIndex === 3 &&
+                          !item.mastered &&
+                          !verifiedRepairById[item.id])
+                      }
                       onClick={() => handleSubmitReview(item)}
                     >
                       <RefreshCw size={14} aria-hidden="true" />

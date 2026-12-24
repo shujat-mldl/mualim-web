@@ -20,6 +20,9 @@ import {
 } from '@/lib/dashboard/metrics';
 
 export { computeHasZeroLearningProgress };
+import { getDevPreviewCareerStore } from '@/lib/career/queries';
+import { getDevPreviewIeltsStore } from '@/lib/ielts/queries';
+import { getDevPreviewOetStore } from '@/lib/oet/queries';
 import { getDevPreviewPlacementState } from '@/lib/placement/evaluator';
 import {
   getStudentLessonProgressMap,
@@ -35,6 +38,7 @@ import {
   getInitials,
   toDisplayStage,
   type CompetencyMetric,
+  type CrossVerticalPassportSummary,
   type CurriculumUnitMetadata,
   type DashboardViewModel,
   type LessonProgressRecord,
@@ -606,8 +610,256 @@ export async function loadTodayStudioViewModel(
   };
 }
 
+const IELTS_TOTAL_LESSONS = 40;
+const OET_TOTAL_LESSONS = 44;
+const CAREER_TOTAL_LESSONS = 40;
+
+function extractOetMinSubtestScore(paperScoresJson: unknown): number | null {
+  if (
+    !paperScoresJson ||
+    typeof paperScoresJson !== 'object' ||
+    Array.isArray(paperScoresJson)
+  ) {
+    return null;
+  }
+  const scores = Object.values(paperScoresJson as Record<string, unknown>).filter(
+    (v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0
+  );
+  if (scores.length === 0) return null;
+  return Math.min(...scores);
+}
+
+function extractCareerOverallBars(dimensionScoresJson: unknown): number | null {
+  if (
+    !dimensionScoresJson ||
+    typeof dimensionScoresJson !== 'object' ||
+    Array.isArray(dimensionScoresJson)
+  ) {
+    return null;
+  }
+  const rec = dimensionScoresJson as Record<string, unknown>;
+  if (typeof rec.overallBars === 'number' && Number.isFinite(rec.overallBars)) {
+    return Math.round(rec.overallBars * 100) / 100;
+  }
+  const dims = [
+    rec.ownership_agency,
+    rec.structure_concision,
+    rec.tradeoff_rigor,
+    rec.impact_quantification,
+    rec.executive_pragmatics,
+  ].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  if (dims.length === 0) return null;
+  const mean = dims.reduce((sum, n) => sum + n, 0) / dims.length;
+  return Math.round(mean * 100) / 100;
+}
+
+function isRecallItemDueNow(
+  mastered: boolean,
+  nextDueAt: string | null | undefined,
+  nowMs: number
+): boolean {
+  if (mastered) return false;
+  if (!nextDueAt) return true;
+  const dueMs = Date.parse(nextDueAt);
+  return !Number.isFinite(dueMs) || dueMs <= nowMs;
+}
+
+async function loadCrossVerticalPassportSummary(
+  userId: string
+): Promise<CrossVerticalPassportSummary> {
+  const nowMs = Date.now();
+
+  if (!isSupabaseServerConfigured()) {
+    const ieltsStore = getDevPreviewIeltsStore();
+    const oetStore = getDevPreviewOetStore();
+    const careerStore = getDevPreviewCareerStore();
+
+    const ieltsLessonsMastered = Object.values(
+      ieltsStore.progressByLessonId
+    ).filter((p) => p.completedStages.length >= 5).length;
+    const ieltsMocks = ieltsStore.mockAttempts.filter(
+      (a) => a.status === 'completed'
+    );
+    const ieltsDue = Object.values(ieltsStore.recallItemsByKey).filter((it) =>
+      isRecallItemDueNow(it.mastered, it.nextDueAt, nowMs)
+    ).length;
+
+    const oetLessonsMastered = Object.values(
+      oetStore.progressByLessonId
+    ).filter((p) => p.completedStages.length >= 5).length;
+    const oetLatestMin = oetStore.mockAttempts[0]
+      ? extractOetMinSubtestScore(oetStore.mockAttempts[0].paperScores)
+      : null;
+    const oetPasses = oetStore.mockAttempts.filter(
+      (a) => a.regulatorPassed
+    ).length;
+    const oetDue = Object.values(oetStore.recallItemsByKey).filter((it) =>
+      isRecallItemDueNow(it.mastered, it.nextDueAt, nowMs)
+    ).length;
+
+    const careerLessonsMastered = Object.values(
+      careerStore.progressByLessonId
+    ).filter((p) => p.completedStages.length >= 5).length;
+    const careerLatestBars = careerStore.mockAttempts[0]?.overallBars ?? null;
+    const careerPasses = careerStore.mockAttempts.filter(
+      (a) => a.hirePassed
+    ).length;
+    const careerDue = Object.values(careerStore.recallItemsByKey).filter((it) =>
+      isRecallItemDueNow(it.mastered, it.nextDueAt, nowMs)
+    ).length;
+
+    return {
+      ielts: {
+        lessonsMastered: ieltsLessonsMastered,
+        totalLessons: IELTS_TOTAL_LESSONS,
+        latestOverallBand: ieltsMocks[0]?.overallBand ?? null,
+        mocksCompleted: ieltsMocks.length,
+        dueRecallCount: ieltsDue,
+      },
+      oet: {
+        lessonsMastered: oetLessonsMastered,
+        totalLessons: OET_TOTAL_LESSONS,
+        latestOverallSubtestMin: oetLatestMin,
+        regulatorPassesCount: oetPasses,
+        mocksCompleted: oetStore.mockAttempts.length,
+        dueRecallCount: oetDue,
+      },
+      career: {
+        lessonsMastered: careerLessonsMastered,
+        totalLessons: CAREER_TOTAL_LESSONS,
+        latestOverallBars: careerLatestBars,
+        hirePassesCount: careerPasses,
+        mocksCompleted: careerStore.mockAttempts.length,
+        dueRecallCount: careerDue,
+      },
+      totalDueErrorGenomes: ieltsDue + oetDue + careerDue,
+    };
+  }
+
+  const supabase = await createSupabaseServerClient();
+
+  const [
+    ieltsLpRes,
+    ieltsMocksRes,
+    ieltsRecallRes,
+    oetLpRes,
+    oetMocksRes,
+    oetRecallRes,
+    careerLpRes,
+    careerMocksRes,
+    careerRecallRes,
+  ] = await Promise.all([
+    supabase
+      .from('ielts_lesson_progress')
+      .select('completed_stages')
+      .eq('user_id', userId),
+    supabase
+      .from('ielts_mock_attempts')
+      .select('overall_band, status, completed_at')
+      .eq('user_id', userId)
+      .eq('status', 'completed')
+      .order('completed_at', { ascending: false }),
+    supabase
+      .from('ielts_recall_items')
+      .select('mastered, next_due_at')
+      .eq('user_id', userId),
+    supabase
+      .from('oet_lesson_progress')
+      .select('completed_stages')
+      .eq('user_id', userId),
+    supabase
+      .from('oet_mock_attempts')
+      .select('paper_scores_json, regulator_passed, status, completed_at')
+      .eq('user_id', userId)
+      .eq('status', 'completed')
+      .order('completed_at', { ascending: false }),
+    supabase
+      .from('oet_recall_items')
+      .select('mastered, next_due_at')
+      .eq('user_id', userId),
+    supabase
+      .from('career_lesson_progress')
+      .select('completed_stages')
+      .eq('user_id', userId),
+    supabase
+      .from('career_mock_attempts')
+      .select('dimension_scores_json, hire_passed, status, completed_at')
+      .eq('user_id', userId)
+      .eq('status', 'completed')
+      .order('completed_at', { ascending: false }),
+    supabase
+      .from('career_recall_items')
+      .select('mastered, next_due_at')
+      .eq('user_id', userId),
+  ]);
+
+  const ieltsLp = ieltsLpRes.error ? [] : (ieltsLpRes.data ?? []);
+  const ieltsMocks = ieltsMocksRes.error ? [] : (ieltsMocksRes.data ?? []);
+  const ieltsRecalls = ieltsRecallRes.error ? [] : (ieltsRecallRes.data ?? []);
+
+  const oetLp = oetLpRes.error ? [] : (oetLpRes.data ?? []);
+  const oetMocks = oetMocksRes.error ? [] : (oetMocksRes.data ?? []);
+  const oetRecalls = oetRecallRes.error ? [] : (oetRecallRes.data ?? []);
+
+  const careerLp = careerLpRes.error ? [] : (careerLpRes.data ?? []);
+  const careerMocks = careerMocksRes.error ? [] : (careerMocksRes.data ?? []);
+  const careerRecalls = careerRecallRes.error ? [] : (careerRecallRes.data ?? []);
+
+  const ieltsDue = ieltsRecalls.filter((r) =>
+    isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
+  ).length;
+  const oetDue = oetRecalls.filter((r) =>
+    isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
+  ).length;
+  const careerDue = careerRecalls.filter((r) =>
+    isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
+  ).length;
+
+  return {
+    ielts: {
+      lessonsMastered: ieltsLp.filter(
+        (row) => (row.completed_stages ?? []).length >= 5
+      ).length,
+      totalLessons: IELTS_TOTAL_LESSONS,
+      latestOverallBand:
+        typeof ieltsMocks[0]?.overall_band === 'number'
+          ? ieltsMocks[0].overall_band
+          : null,
+      mocksCompleted: ieltsMocks.length,
+      dueRecallCount: ieltsDue,
+    },
+    oet: {
+      lessonsMastered: oetLp.filter(
+        (row) => (row.completed_stages ?? []).length >= 5
+      ).length,
+      totalLessons: OET_TOTAL_LESSONS,
+      latestOverallSubtestMin: oetMocks[0]
+        ? extractOetMinSubtestScore(oetMocks[0].paper_scores_json)
+        : null,
+      regulatorPassesCount: oetMocks.filter((m) => m.regulator_passed === true)
+        .length,
+      mocksCompleted: oetMocks.length,
+      dueRecallCount: oetDue,
+    },
+    career: {
+      lessonsMastered: careerLp.filter(
+        (row) => (row.completed_stages ?? []).length >= 5
+      ).length,
+      totalLessons: CAREER_TOTAL_LESSONS,
+      latestOverallBars: careerMocks[0]
+        ? extractCareerOverallBars(careerMocks[0].dimension_scores_json)
+        : null,
+      hirePassesCount: careerMocks.filter((m) => m.hire_passed === true).length,
+      mocksCompleted: careerMocks.length,
+      dueRecallCount: careerDue,
+    },
+    totalDueErrorGenomes: ieltsDue + oetDue + careerDue,
+  };
+}
+
 export async function loadProgressViewModel(): Promise<ProgressViewModel> {
   const ctx = await loadAggregatedStudentContext();
+  const crossVertical = await loadCrossVerticalPassportSummary(ctx.student.id);
 
   const masteredVocabKeys = new Set<string>();
   for (const item of ctx.vocabProgress) {
@@ -667,5 +919,6 @@ export async function loadProgressViewModel(): Promise<ProgressViewModel> {
     totalUnlockedVocabCount,
     competencies: ctx.competencies,
     unitSummaries,
+    crossVertical,
   };
 }

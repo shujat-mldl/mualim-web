@@ -6,6 +6,7 @@ import {
   AlertCircle,
   Award,
   BookCheck,
+  Briefcase,
   Calendar,
   Download,
   Flame,
@@ -15,6 +16,7 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  Stethoscope,
   Users,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
@@ -282,7 +284,9 @@ export function TeacherAnalyticsClient({
   }
 
   function handleExportCsv() {
-    const csvContent = buildTeacherCohortCsv(data, filteredStudents);
+    const csvContent = buildTeacherCohortCsv(data, filteredStudents, {
+      includeCrossVerticalColumns: Boolean(data.crossVerticalCohortSummary),
+    });
     const safeSchoolSlug =
       data.schoolCode.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-') ||
       'school';
@@ -444,6 +448,114 @@ export function TeacherAnalyticsClient({
           </div>
         </div>
       </div>
+
+      {/* Cross-Vertical Exam & Career Readiness Strip (Wave DEPTH-4, Gap T3) */}
+      {data.crossVerticalCohortSummary ? (
+        <section
+          className="mualim-card cross-vertical-dossier-section"
+          aria-label="Cross-Vertical Exam and Career Readiness"
+        >
+          <div className="teacher-roster-head">
+            <div>
+              <h2 className="teacher-roster-title">
+                Cross-Vertical Exam &amp; Career Readiness
+              </h2>
+              <p className="teacher-roster-subtitle">
+                Same-school read-only telemetry across IELTS, OET Healthcare,
+                and Career &amp; Interviews. Personal student story vaults
+                remain strictly private.
+              </p>
+            </div>
+            <span className="badge badge-neutral">
+              <ShieldCheck size={12} aria-hidden="true" />
+              <span>Story Vaults Private</span>
+            </span>
+          </div>
+
+          <div className="cross-vertical-dossier-grid">
+            <div className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <GraduationCap size={16} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    IELTS Cohort Avg Band
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVerticalCohortSummary.ieltsActiveStudents} active
+                    learners
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-val mono">
+                {data.crossVerticalCohortSummary.ieltsAvgBand !== null
+                  ? `Band ${data.crossVerticalCohortSummary.ieltsAvgBand.toFixed(1)}`
+                  : 'No Mocks Yet'}
+              </div>
+            </div>
+
+            <div className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <Stethoscope size={16} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    OET Grade B+ Ready Learners
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVerticalCohortSummary.oetActiveStudents} active
+                    learners
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-val mono">
+                {data.crossVerticalCohortSummary.oetGradeBReadyCount} ready
+              </div>
+            </div>
+
+            <div className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <Briefcase size={16} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    Career Hire-Bar Ready Learners
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVerticalCohortSummary.careerActiveStudents}{' '}
+                    active learners
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-val mono">
+                {data.crossVerticalCohortSummary.careerHireReadyCount} ready
+              </div>
+            </div>
+          </div>
+
+          {data.crossVerticalCohortSummary.topErrorGenomeBottlenecks.length >
+          0 ? (
+            <div className="cross-vertical-bottlenecks-row">
+              <span className="cross-vertical-dossier-kpi-label">
+                Top Cohort Error-Genome Bottlenecks:
+              </span>
+              {data.crossVerticalCohortSummary.topErrorGenomeBottlenecks.map(
+                (item) => (
+                  <span
+                    key={`${item.vertical}-${item.tag}`}
+                    className="badge badge-amber mono"
+                  >
+                    {item.vertical} · {item.tag.replace(/^eg_(?:oet|car)_/i, '').replace(/_/g, ' ')} ({item.count})
+                  </span>
+                )
+              )}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       {/* Interactive Filter & Search Bar */}
       <section className="mualim-card teacher-filter-card">
@@ -639,6 +751,31 @@ export function TeacherAnalyticsClient({
                                 {student.fluencyXp} XP
                               </span>
                             </div>
+                            {(student.ieltsLatestBand !== null &&
+                              student.ieltsLatestBand !== undefined) ||
+                            (student.oetLatestMinScore !== null &&
+                              student.oetLatestMinScore !== undefined) ||
+                            (student.careerLatestBars !== null &&
+                              student.careerLatestBars !== undefined) ? (
+                              <div className="cross-vertical-roster-pills">
+                                {typeof student.ieltsLatestBand === 'number' ? (
+                                  <span className="cross-vertical-roster-pill mono">
+                                    IELTS {student.ieltsLatestBand.toFixed(1)}
+                                  </span>
+                                ) : null}
+                                {typeof student.oetLatestMinScore ===
+                                'number' ? (
+                                  <span className="cross-vertical-roster-pill mono">
+                                    OET {student.oetLatestMinScore}
+                                  </span>
+                                ) : null}
+                                {typeof student.careerLatestBars === 'number' ? (
+                                  <span className="cross-vertical-roster-pill mono">
+                                    Career {student.careerLatestBars.toFixed(2)}
+                                  </span>
+                                ) : null}
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                       </td>

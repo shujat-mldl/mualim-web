@@ -41,6 +41,7 @@ import {
 } from '@/lib/ielts/writing-evaluator';
 import { gradeIeltsWritingSubmission } from '@/lib/ielts/writing-groq-grader';
 import { checkDistributedRateLimit, checkRateLimit } from '@/lib/rate-limit';
+import { evaluateSpokenRecallRepair } from '@/lib/speaking/spoken-recall-repair';
 import {
   createSupabaseServerClient,
   createSupabaseServiceRoleClient,
@@ -119,6 +120,7 @@ const reviewSpacedRecallBatchSchema = z.object({
         lessonId: z.string().trim().min(1).max(40),
         itemKey: z.string().trim().min(1).max(64),
         selectedAnswer: z.string().trim().min(1).max(400),
+        spokenRepairTranscript: z.string().trim().max(1500).optional(),
       })
     )
     .min(1)
@@ -1907,11 +1909,33 @@ export async function reviewIeltsSpacedRecallBatchAction(
 
     const compositeKey = `${lesson.id}::${item.id}`;
     const currentIndex = existingIndexMap.get(compositeKey) ?? 0;
-    const nextSchedule = computeNextRecallSchedule({
+    const baseSchedule = computeNextRecallSchedule({
       currentIntervalIndex: currentIndex,
       wasCorrect: isCorrect,
       nowMs,
     });
+    let nextSchedule = baseSchedule;
+    if (
+      isCorrect &&
+      currentIndex === 3 &&
+      review.spokenRepairTranscript !== undefined
+    ) {
+      const repair = evaluateSpokenRecallRepair({
+        spokenTranscript: review.spokenRepairTranscript,
+        targetModelAnswer: expectedAnswer,
+        vertical: 'ielts',
+      });
+      if (!repair.passed) {
+        nextSchedule = {
+          ...baseSchedule,
+          nextIntervalIndex: 3,
+          nextIntervalDays: 3,
+          nextDueAt: new Date(nowMs + 3 * 86_400_000).toISOString(),
+          mastered: false,
+          transitionLabel: `14d Mastery Held — ${repair.coachingNote}`,
+        };
+      }
+    }
     const errorGenomeTag = normalizeIeltsErrorGenomeFamily(
       lesson.content.recall.errorGenomeTags[Math.max(0, itemIdx)] ??
         lesson.content.recall.errorGenomeTags[0] ??
