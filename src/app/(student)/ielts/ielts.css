@@ -7218,3 +7218,47 @@
   padding: 10px 16px;
   border-radius: 14px;
 }
+
+/* ============================================================================
+ * Wave UI-HUB-DECLUTTER — Minimalist IELTS Hero Ghost CTA & Open-Access Meta
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.hero-ghost-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ECFDF5;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-ghost-action-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+.world-map-overall-box .ielts-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.world-map-overall-box .ielts-hero-progress-meta {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #A7F3D0;
+  font-weight: 600;
+}

@@ -19,7 +19,6 @@ import {
   ChevronDown,
   Clock,
   Compass,
-  GraduationCap,
   Headphones,
   Layers,
   ListTree,
@@ -250,6 +249,9 @@ export function IeltsHubClient({
   progressByLessonId,
   m8Summary,
 }: IeltsHubClientProps) {
+  void activeCoreUnitId;
+  void completedCoreUnits;
+  void totalCoreUnits;
   const router = useRouter();
   const { showToast } = useToast();
   const [selectedTrack, setSelectedTrack] = useState<IeltsActiveTrack>(
@@ -961,20 +963,6 @@ export function IeltsHubClient({
           <div className="world-map-identity">
             <SpeakUpCoachAvatar size={48} variant="natural" />
             <div className="ielts-hero-copy" style={{ minWidth: 0, flex: 1 }}>
-              <div className="ielts-hero-badges">
-                <span className="badge badge-gold">
-                  <GraduationCap size={13} aria-hidden="true" />
-                  <span>Band 6.0 → 7.5+</span>
-                </span>
-                <span
-                  className="hero-eyebrow-pill"
-                  data-tour="ielts-advisory-banner"
-                >
-                  100% Open Access — Nothing Is Locked · {completedCoreUnits}/
-                  {totalCoreUnits} Core Units
-                </span>
-              </div>
-
               <h1 className="ielts-hero-title">
                 IELTS Academic &amp; General Training Studio
               </h1>
@@ -999,25 +987,15 @@ export function IeltsHubClient({
                       : 'Start M1 Lesson 1 →'}
                   </span>
                 </Link>
-                <button
-                  type="button"
-                  className="world-ielts-hero-pill"
-                  onClick={handleOpenTriageModal}
-                >
-                  <Clock size={12} aria-hidden="true" />
-                  <span>
-                    {triageEvaluation || triageCompletedAt
-                      ? 'Retake 10-Min Diagnostic'
-                      : '10-Min Diagnostic'}
-                  </span>
-                </button>
-                {completedCoreUnits < totalCoreUnits ? (
-                  <Link
-                    href={`/units/${activeCoreUnitId}`}
-                    className="world-ielts-hero-pill"
+                {!triageEvaluation && !triageCompletedAt ? (
+                  <button
+                    type="button"
+                    className="hero-ghost-action-pill"
+                    onClick={handleOpenTriageModal}
                   >
-                    <span>Core Unit →</span>
-                  </Link>
+                    <Clock size={12} aria-hidden="true" />
+                    <span>10-Min Baseline</span>
+                  </button>
                 ) : null}
               </div>
             </div>
@@ -1072,13 +1050,16 @@ export function IeltsHubClient({
                     {overallStats.totalSkillLessons} Mastered (
                     {overallStats.overallPct}%)
                   </div>
-                  <div className="ielts-hero-progress-meta">
-                    <span>
+                  <div className="ielts-hero-badges">
+                    <span
+                      className="ielts-hero-progress-meta"
+                      data-tour="ielts-advisory-banner"
+                    >
                       {catalog.authoredSkillLessons} live 5-stage{' '}
                       {catalog.authoredSkillLessons === 1
                         ? 'lesson'
                         : 'lessons'}{' '}
-                      · Band {targetBand.toFixed(1)}+
+                      · 100% Open Access — Nothing Is Locked
                     </span>
                   </div>
                 </div>
@@ -1335,7 +1316,11 @@ export function IeltsHubClient({
               >
                 <Target size={14} aria-hidden="true" />
                 <span>
-                  {triageExpanded ? 'Hide Prescription' : 'Show Prescription'}
+                  {triageExpanded
+                    ? 'Hide Study Plan'
+                    : triageEvaluation
+                      ? `Study Plan (${triageEvaluation.studyPrescription.length})`
+                      : 'Saved Study Focus'}
                 </span>
               </button>
             ) : (
@@ -1345,7 +1330,7 @@ export function IeltsHubClient({
                 onClick={handleOpenTriageModal}
               >
                 <Target size={14} aria-hidden="true" />
-                <span>Start 10-Min Diagnostic Triage</span>
+                <span>10-Min Diagnostic</span>
               </button>
             )}
           </div>

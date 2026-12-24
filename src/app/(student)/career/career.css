@@ -2365,3 +2365,49 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+ * Wave UI-HUB-DECLUTTER — Minimalist Career Hero Ghost CTA & Priority Badges
+ * Strict >= 12px floor · Daylight Palette · Balanced Braces
+ * ========================================================================== */
+
+.hero-ghost-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ECFDF5;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-ghost-action-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+.career-prescribed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #D97706;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.career-quest-card.is-prescribed-priority,
+.structured-lesson-row.is-prescribed-priority {
+  border-color: #D97706;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 90px);
+}

@@ -165,6 +165,7 @@ export function OetHubClient({
   initialPreferences,
   progressByLessonId,
 }: OetHubClientProps) {
+  void studentFirstName;
   void initialUrduSupport;
   const router = useRouter();
   const { showToast } = useToast();
@@ -244,6 +245,25 @@ export function OetHubClient({
     }
     return [];
   }, [liveTriageEval, triageCompletedAt, savedWeakestCriteria]);
+
+  const prescribedByLessonId = useMemo(
+    () => new Map(prescribedRoadmap.map((item) => [item.lessonId, item])),
+    [prescribedRoadmap]
+  );
+
+  function handleOpenScoreCheckerFromArena() {
+    setCheckerOpen(true);
+    window.requestAnimationFrame(() => {
+      const panel = document.getElementById('oet-score-checker-panel');
+      if (panel) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const firstInput = document.getElementById('oet-s1-listening');
+      if (firstInput instanceof HTMLInputElement) {
+        firstInput.focus({ preventScroll: true });
+      }
+    });
+  }
 
   const activeTriageQuestion =
     OET_DIAGNOSTIC_TRIAGE_QUESTIONS[triageStepIndex] ??
@@ -703,32 +723,28 @@ export function OetHubClient({
           <div className="world-map-identity">
             <SpeakUpCoachAvatar size={48} variant="natural" />
             <div style={{ minWidth: 0, flex: 1 }}>
-              <span className="oet-gold-crest">
-                <Stethoscope size={13} aria-hidden="true" />
-                <span>
-                  OET HEALTHCARE · {PROFESSION_LABELS[activeProfession].toUpperCase()}{' '}
-                  · {regulatorProfile.fullName.toUpperCase()}
-                </span>
-              </span>
-              <h1 className="oet-hero-title">
-                OET 2.0 Clinical Mastery Studio
-              </h1>
+              <h1 className="oet-hero-title">OET Healthcare Studio</h1>
               <div className="world-map-focus-row">
                 <span className="world-map-focus-label">
-                  Current Focus: <strong>{nextOetLessonCode}</strong> ·{' '}
-                  {studentFirstName}
+                  Current Focus: <strong>{nextOetLessonCode}</strong>
                 </span>
                 <Link href={nextOetLessonHref} className="world-ielts-hero-pill">
-                  <span>Continue {nextOetLessonCode} →</span>
+                  <span>
+                    {masteredLessonsCount === 0 && nextOetLessonCode === 'O1-L1'
+                      ? 'Start O1-L1 →'
+                      : `Continue ${nextOetLessonCode} →`}
+                  </span>
                 </Link>
-                <button
-                  type="button"
-                  className="world-ielts-hero-pill"
-                  onClick={() => openDiagnosticTriageModal(true)}
-                >
-                  <ClipboardCheck size={12} aria-hidden="true" />
-                  <span>12-Min Clinical Diagnostic</span>
-                </button>
+                {!triageCompletedAt && !liveTriageEval ? (
+                  <button
+                    type="button"
+                    className="hero-ghost-action-pill"
+                    onClick={() => openDiagnosticTriageModal(true)}
+                  >
+                    <ClipboardCheck size={12} aria-hidden="true" />
+                    <span>12-Min Baseline Check</span>
+                  </button>
+                ) : null}
               </div>
             </div>
           </div>
@@ -912,11 +928,29 @@ export function OetHubClient({
                 <ChevronDown size={16} strokeWidth={2.5} />
               </span>
             </div>
+
+            <button
+              type="button"
+              data-tour="oet-regulator-checker"
+              className="btn btn-outline-teal btn-sm oet-reg-verify-btn"
+              aria-expanded={checkerOpen}
+              onClick={() => setCheckerOpen((prev) => !prev)}
+            >
+              <span>
+                {checkerOpen ? 'Hide Score Checker' : 'Verify Scores & Clubbing'}
+              </span>
+              {checkerOpen ? (
+                <ChevronUp size={14} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={14} aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
 
-        <div className="oet-compact-meta-row">
+        <div className="oet-regulator-live-strip">
           <div className="oet-cutoff-pills">
+            <span className="oet-reg-suggest-label">Required:</span>
             <span className="oet-cutoff-chip mono">
               L {regulatorProfile.targetCutoffs.listening} (
               {mapOetScoreToGrade(regulatorProfile.targetCutoffs.listening)})
@@ -956,132 +990,14 @@ export function OetHubClient({
               </span>
             )}
           </div>
-
-          <div className="oet-compact-tool-toggles">
-            <button
-              type="button"
-              data-tour="oet-diagnostic-triage"
-              className="btn btn-outline-teal btn-sm"
-              aria-expanded={triageDrawerOpen}
-              onClick={() => {
-                if (triageCompletedAt || liveTriageEval) {
-                  setTriageDrawerOpen((prev) => !prev);
-                } else {
-                  openDiagnosticTriageModal(true);
-                }
-              }}
-            >
-              <Target size={14} aria-hidden="true" />
-              <span>
-                {triageCompletedAt || liveTriageEval
-                  ? triageDrawerOpen
-                    ? 'Hide Study Prescription'
-                    : `Study Prescription (${prescribedRoadmap.length})`
-                  : 'Start 12-Min Clinical Diagnostic Triage'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              data-tour="oet-regulator-checker"
-              className="btn btn-outline-teal btn-sm"
-              aria-expanded={checkerOpen}
-              onClick={() => setCheckerOpen((prev) => !prev)}
-            >
-              <span>
-                {checkerOpen
-                  ? 'Hide Score & Clubbing Checker'
-                  : 'Score & Clubbing Checker'}
-              </span>
-              {checkerOpen ? (
-                <ChevronUp size={14} aria-hidden="true" />
-              ) : (
-                <ChevronDown size={14} aria-hidden="true" />
-              )}
-            </button>
-          </div>
         </div>
-
-        {/* Collapsible Diagnostic Triage Prescription Drawer */}
-        {triageDrawerOpen && (triageCompletedAt || liveTriageEval) ? (
-          <div className="oet-triage-prescription-wrap oet-inline-drawer-panel">
-            <div className="oet-checker-head">
-              <div>
-                <div className="oet-module-eyebrow">
-                  <span className="oet-cutoff-chip">
-                    <CheckCircle2 size={13} aria-hidden="true" />
-                    <span>Diagnostic Baseline Complete ✓</span>
-                  </span>
-                  {liveTriageEval ? (
-                    <span className="oet-cutoff-chip is-gold mono">
-                      {liveTriageEval.correctCount}/{liveTriageEval.totalCount}{' '}
-                      ({liveTriageEval.accuracyPct}%) ·{' '}
-                      {liveTriageEval.estimatedBaselineBandLabel}
-                    </span>
-                  ) : null}
-                </div>
-                <h2 className="oet-checker-title">
-                  Your Personalized O1–O8 High-ROI Study Prescription
-                </h2>
-                <p className="oet-module-subtitle">
-                  Prioritized directly from your clinical triage gaps and
-                  aligned to {PROFESSION_LABELS[activeProfession]} ·{' '}
-                  {regulatorProfile.fullName}.
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn btn-outline-teal btn-sm"
-                onClick={() => openDiagnosticTriageModal(true)}
-              >
-                <RotateCcw size={14} aria-hidden="true" />
-                <span>Retake 12-Min Triage</span>
-              </button>
-            </div>
-
-            {savedWeakestCriteria.length > 0 ? (
-              <div className="oet-cutoff-pills">
-                <span className="oet-reg-suggest-label">
-                  Priority Focus Criteria:
-                </span>
-                {savedWeakestCriteria.map((criterion) => (
-                  <span key={criterion} className="oet-criterion-chip">
-                    {criterion}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-
-            <div className="oet-triage-prescription-grid">
-              {prescribedRoadmap.map((item) => (
-                <Link
-                  key={item.lessonId}
-                  href={`/oet/lessons/${item.lessonId}?profession=${encodeURIComponent(activeProfession)}`}
-                  className="oet-prescription-card"
-                >
-                  <div className="oet-module-eyebrow">
-                    <span className="oet-module-code-pill mono">
-                      #{item.priorityRank} · {item.moduleCode}
-                    </span>
-                    <span className="oet-scope-pill">{item.criterionCode}</span>
-                  </div>
-                  <div className="oet-lesson-card-title">
-                    {item.lessonTitle}
-                  </div>
-                  <p className="oet-lesson-card-summary">{item.reason}</p>
-                  <span className="oet-prescription-cta">
-                    <span>Open Prescribed Lesson</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ) : null}
 
         {/* Default-Collapsed Quick Score & Clubbing Checker Drawer */}
         {checkerOpen ? (
-          <div className="oet-inline-drawer-panel">
+          <div
+            id="oet-score-checker-panel"
+            className="oet-inline-drawer-panel"
+          >
             <div className="oet-reg-suggest-row">
               <span className="oet-reg-suggest-label">
                 Recommended for {PROFESSION_LABELS[activeProfession]}:
@@ -1226,6 +1142,153 @@ export function OetHubClient({
         ) : null}
       </section>
 
+      {/* Contextual Guided Study Path Bar (Above O1–O8 Curriculum) */}
+      <section
+        id="oet-guided-path-bar"
+        className="oet-guided-path-bar"
+        data-tour="oet-diagnostic-triage"
+        aria-label="OET Recommended Study Path"
+      >
+        {!triageCompletedAt && !liveTriageEval ? (
+          <div className="oet-guided-path-row">
+            <div className="oet-guided-path-copy">
+              <Target size={16} aria-hidden="true" />
+              <span>
+                <strong>New to OET?</strong> Take the 12-Min 4-Skill Clinical
+                Diagnostic to highlight your top 3 priority lessons across
+                O1–O6.
+              </span>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => openDiagnosticTriageModal(true)}
+            >
+              <span>Start 12-Min Diagnostic →</span>
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="oet-guided-path-row">
+              <div className="oet-guided-path-chips-wrap">
+                <span className="oet-guided-path-label">
+                  <Target size={14} aria-hidden="true" />
+                  <span>Your Priority Path:</span>
+                </span>
+                {prescribedRoadmap.map((item) => (
+                  <Link
+                    key={item.lessonId}
+                    href={`/oet/lessons/${item.lessonId}?profession=${encodeURIComponent(activeProfession)}`}
+                    className="oet-priority-path-chip"
+                  >
+                    <span className="mono">
+                      #{item.priorityRank} {item.lessonId.toUpperCase()}
+                    </span>
+                    <span>· {item.lessonTitle} →</span>
+                  </Link>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline-teal btn-sm"
+                aria-expanded={triageDrawerOpen}
+                onClick={() => setTriageDrawerOpen((prev) => !prev)}
+              >
+                <span>
+                  {triageDrawerOpen
+                    ? 'Hide details'
+                    : `Why these ${prescribedRoadmap.length}?`}
+                </span>
+                {triageDrawerOpen ? (
+                  <ChevronUp size={14} aria-hidden="true" />
+                ) : (
+                  <ChevronDown size={14} aria-hidden="true" />
+                )}
+              </button>
+            </div>
+
+            {triageDrawerOpen ? (
+              <div className="oet-triage-prescription-wrap oet-inline-drawer-panel">
+                <div className="oet-checker-head">
+                  <div>
+                    <div className="oet-module-eyebrow">
+                      <span className="oet-cutoff-chip">
+                        <CheckCircle2 size={13} aria-hidden="true" />
+                        <span>Diagnostic Baseline Complete ✓</span>
+                      </span>
+                      {liveTriageEval ? (
+                        <span className="oet-cutoff-chip is-gold mono">
+                          {liveTriageEval.correctCount}/
+                          {liveTriageEval.totalCount} (
+                          {liveTriageEval.accuracyPct}%) ·{' '}
+                          {liveTriageEval.estimatedBaselineBandLabel}
+                        </span>
+                      ) : null}
+                    </div>
+                    <h2 className="oet-checker-title">
+                      Your Personalized O1–O8 High-ROI Study Prescription
+                    </h2>
+                    <p className="oet-module-subtitle">
+                      Prioritized directly from your clinical triage gaps and
+                      aligned to {PROFESSION_LABELS[activeProfession]} ·{' '}
+                      {regulatorProfile.fullName}.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline-teal btn-sm"
+                    onClick={() => openDiagnosticTriageModal(true)}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    <span>Retake 12-Min Triage</span>
+                  </button>
+                </div>
+
+                {savedWeakestCriteria.length > 0 ? (
+                  <div className="oet-cutoff-pills">
+                    <span className="oet-reg-suggest-label">
+                      Priority Focus Criteria:
+                    </span>
+                    {savedWeakestCriteria.map((criterion) => (
+                      <span key={criterion} className="oet-criterion-chip">
+                        {criterion}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="oet-triage-prescription-grid">
+                  {prescribedRoadmap.map((item) => (
+                    <Link
+                      key={item.lessonId}
+                      href={`/oet/lessons/${item.lessonId}?profession=${encodeURIComponent(activeProfession)}`}
+                      className="oet-prescription-card"
+                    >
+                      <div className="oet-module-eyebrow">
+                        <span className="oet-module-code-pill mono">
+                          #{item.priorityRank} · {item.moduleCode}
+                        </span>
+                        <span className="oet-scope-pill">
+                          {item.criterionCode}
+                        </span>
+                      </div>
+                      <div className="oet-lesson-card-title">
+                        {item.lessonTitle}
+                      </div>
+                      <p className="oet-lesson-card-summary">{item.reason}</p>
+                      <span className="oet-prescription-cta">
+                        <span>Open Prescribed Lesson</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </>
+        )}
+      </section>
+
       {/* O1–O8 Signature Stage Command Accordions */}
       <section className="oet-modules-stack" data-tour="oet-modules-list">
         {visibleModules.map((mod) => {
@@ -1280,6 +1343,9 @@ export function OetHubClient({
               ? `/oet/simulations/${mod.mockSlots[0].id}`
               : '/oet/lessons/o1-l1';
           const isCapstone = mod.id === 'o8';
+          const modPrescribedCount = mod.lessons
+            ? mod.lessons.filter((l) => prescribedByLessonId.has(l.id)).length
+            : 0;
 
           return (
             <article
@@ -1347,6 +1413,11 @@ export function OetHubClient({
                         {isCurrentStageMod ? (
                           <span className="badge badge-current-stage">
                             Current Stage
+                          </span>
+                        ) : null}
+                        {modPrescribedCount > 0 ? (
+                          <span className="oet-prescribed-badge">
+                            ★ {modPrescribedCount} Prescribed
                           </span>
                         ) : null}
                       </div>
@@ -1542,11 +1613,14 @@ export function OetHubClient({
                               lesson.trackScope === 'profession_switched'
                                 ? `/oet/lessons/${lesson.id}?profession=${encodeURIComponent(activeProfession)}`
                                 : `/oet/lessons/${lesson.id}`;
+                            const prescribedItem = prescribedByLessonId.get(
+                              lesson.id
+                            );
 
                             return (
                               <div
                                 key={lesson.id}
-                                className={`oet-lesson-card oet-quest-card${isAuthored ? ' is-authored' : ''}${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
+                                className={`oet-lesson-card oet-quest-card${isAuthored ? ' is-authored' : ''}${prescribedItem ? ' is-prescribed-priority' : ''}${collapsedExtra ? ' oet-stage-collapsed-extra' : ''}`}
                               >
                                 <div className="oet-quest-card-top">
                                   <svg
@@ -1611,12 +1685,23 @@ export function OetHubClient({
                                           Current
                                         </span>
                                       ) : null}
+                                      {prescribedItem ? (
+                                        <span className="oet-prescribed-badge">
+                                          ★ Priority #{prescribedItem.priorityRank}
+                                        </span>
+                                      ) : null}
                                     </div>
                                     <div className="oet-lesson-card-title">
                                       {lesson.title}
                                     </div>
                                   </div>
                                 </div>
+
+                                {prescribedItem ? (
+                                  <p className="oet-prescribed-note">
+                                    Diagnostic Focus: {prescribedItem.reason}
+                                  </p>
+                                ) : null}
 
                                 <p className="oet-lesson-card-summary">
                                   {lesson.summary}
@@ -1703,10 +1788,13 @@ export function OetHubClient({
                               lesson.trackScope === 'profession_switched'
                                 ? `/oet/lessons/${lesson.id}?profession=${encodeURIComponent(activeProfession)}`
                                 : `/oet/lessons/${lesson.id}`;
+                            const prescribedItem = prescribedByLessonId.get(
+                              lesson.id
+                            );
                             return (
                               <div
                                 key={lesson.id}
-                                className={`structured-lesson-row ${rowTone}`}
+                                className={`structured-lesson-row ${rowTone}${prescribedItem ? ' is-prescribed-priority' : ''}`}
                               >
                                 <span
                                   className={`structured-lesson-orb mono ${rowTone}`}
@@ -1723,6 +1811,11 @@ export function OetHubClient({
                                     <span className="badge badge-neutral mono">
                                       {lesson.estimatedTotalMin}m
                                     </span>
+                                    {prescribedItem ? (
+                                      <span className="oet-prescribed-badge">
+                                        ★ Priority #{prescribedItem.priorityRank}
+                                      </span>
+                                    ) : null}
                                     <span className="structured-lesson-time">
                                       {lesson.targetCriteria
                                         .slice(0, 2)
@@ -1978,6 +2071,26 @@ export function OetHubClient({
                   {/* O8 Capstone Recall & 185-Minute Mock Modes — Map & Syllabus Dual View */}
                   {mod.mockSlots ? (
                     <>
+                      <div className="oet-o8-clubbing-strip">
+                        <div className="oet-o8-clubbing-copy">
+                          <span className="oet-cutoff-chip is-gold">
+                            {regulatorProfile.shortLabel}
+                          </span>
+                          <span>
+                            Finished an O8 mock? Verify single-sitting or
+                            12-month 2-sitting clubbing floors against{' '}
+                            <strong>{regulatorProfile.fullName}</strong>.
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={handleOpenScoreCheckerFromArena}
+                        >
+                          <ShieldCheck size={14} aria-hidden="true" />
+                          <span>Test Mock / 2-Sitting Clubbing Scores</span>
+                        </button>
+                      </div>
                       {viewMode === 'roadmap' ? (
                         <div className="oet-lessons-grid">
                           {mod.mockSlots.map((slot, idx) => {

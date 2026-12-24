@@ -2014,16 +2014,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'ielts-hub-advisory',
         eyebrow: 'Post-Unit-24 Open Access',
-        title: 'Check Your Core Readiness Without Any Hard Locks',
-        body: 'Check your open-access readiness pill in the hero and launch Start M1 Lesson 1 → immediately with zero locks.',
+        title: '100% Open-Access IELTS Mastery With Zero Locks',
+        body: 'Track all 40 live 5-stage IELTS lessons in the hero mastery box and launch Start M1 Lesson 1 → with zero locks.',
         highlights: [
-          'Inline Hero Open-Access Readiness Pill: tracks how many of the 24 core SpeakUp units you have mastered',
-          'Zero Hard Locks: click Start M1 Lesson 1 → right inside the Hero or jump back to your active Core Unit anytime',
+          'Hero Mastery Box: tracks completed IELTS skill lessons alongside the 100% Open Access status with zero clutter',
+          'Single Primary Launch: click Start M1 Lesson 1 → (or Continue) right inside the calm 2-line Hero Command Bar',
         ],
         urduBody:
-          'ہیرو بار میں اپنی بنیادی 24 یونٹس کی تیاری دیکھیں اور بغیر کسی لاک کے فوراً M1 Lesson 1 شروع کریں۔',
+          'ہیرو ماسٹری باکس میں اپنے 40 IELTS اسباق کی پیشرفت دیکھیں اور بغیر کسی لاک کے فوراً M1 Lesson 1 شروع کریں۔',
         tryItHint:
-          'Check the Open-Access Readiness pill in the Hero or click Start M1 Lesson 1 → to begin immediately.',
+          'Check your IELTS mastery progress in the Hero or click Start M1 Lesson 1 → to begin immediately.',
         targetSelector: '[data-tour="ielts-advisory-banner"]',
         fallbackSelector: '.ielts-hero',
       },
@@ -2246,16 +2246,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'oet-hub-hero',
         eyebrow: 'Clinical Command Banner',
-        title: 'Track 44 Clinical Lessons, 10 Regulators & 5 Active Professions',
-        body: 'Track 44 lessons, 10 verified 2026 regulators, 5 active professions, and your 12-Minute Diagnostic Triage.',
+        title: 'Launch Your Next Clinical Lesson & Track O1–O8 Mastery',
+        body: 'Resume your current OET lesson in one click, toggle Map or Syllabus view, and follow your inline Priority Path.',
         highlights: [
-          'Four Independent Sub-Test Cutoffs: OET never averages across Listening, Reading, Writing, and Speaking',
-          '12-Minute 4-Skill Clinical Diagnostic Triage: launch the timed baseline card below to build your personalized O1–O8 High-ROI Study Prescription',
+          'Decluttered Hero Command Bar: one primary Continue CTA, circular mastery ring, and Map/Syllabus switcher',
+          'Guided Priority Path & Lesson Badges: take the 12-Min Diagnostic to surface 1-click priority chips and ★ Priority #1–#3 badges right inside O1–O6',
         ],
         urduBody:
-          'اوپر موجود بینر میں مکمل شدہ 44 کلینیکل اسباق، 10 ہیلتھ کیئر ریگولیٹر کٹ آف اور 5 فعال پروفیشن ٹریکس ایک نظر میں دیکھیں۔',
+          'ہیرو بار سے ایک کلک میں اگلا OET سبق کھولیں، میپ یا سلیبس ویو منتخب کریں اور اپنے ترجیحی اسباق دیکھیں۔',
         tryItHint:
-          'Review your active regulator cutoffs above or scroll down to start the 12-Minute Clinical Diagnostic Triage.',
+          'Click your primary OET lesson button in the hero or follow the Guided Priority Path bar above Stage 1.',
         targetSelector: '[data-tour="oet-hub-hero"]',
         fallbackSelector: '.oet-hero-banner',
       },
@@ -2277,17 +2277,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'oet-hub-checker',
-        eyebrow: 'Live Clubbing, Aggregate & Venue Verdict',
-        title: 'Verify Single-Sitting, Two-Sitting Floors & UK HCPC 1,400 Totals',
-        body: 'Test Sitting 1 and optional Sitting 2 live against clubbing floors, UK HCPC 1,400 totals, and venue rules.',
+        eyebrow: 'Co-Located Policy & Score Verifier',
+        title: 'Verify Single-Sitting, Two-Sitting Floors & UK HCPC Totals',
+        body: 'Open Verify Scores & Clubbing beside the regulator menu (or inside Stage 8) to test 1- and 2-sitting totals.',
         highlights: [
-          'Instant Floor & Aggregate Validation: checks UK HCPC 1,400 single-sitting totals plus UK NMC, UK GPhC, and AHPRA two-sitting floor rules immediately',
-          'OET@Home Guardrail: flags whenever a chosen regulator (AHPRA, IMC, NMBI, or UK GDC) requires an official test venue',
+          'Co-Located With Regulator Cutoffs: test Sitting 1 and optional 12-month Sitting 2 directly beside your chosen regulator policy',
+          'Stage 8 Arena Shortcut: jump straight into the clubbing calculator right after finishing an O8 mock simulation',
         ],
         urduBody:
-          'اپنی پہلی اور دوسری سٹنگ کے اسکور درج کر کے فوری جانیں کہ ریگولیٹر کے کٹ آف، HCPC مجموعہ اور کم از کم فلور پورے ہوتے ہیں یا نہیں۔',
+          'ریگولیٹر مینو کے ساتھ یا Stage 8 میں موجود Verify Scores & Clubbing کھول کر ایک یا دو سٹنگز کے اسکور فوری جانچیں۔',
         tryItHint:
-          'Click Test My OET Scores here to verify single-sitting, UK HCPC 1,400, or 12-month clubbing outcomes.',
+          'Click Verify Scores & Clubbing beside the regulator dropdown to test your Sitting 1 and Sitting 2 totals.',
         targetSelector: '[data-tour="oet-regulator-checker"]',
         fallbackSelector: '.oet-checker-card',
       },
@@ -2462,16 +2462,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'career-hub-hero',
         eyebrow: 'Global Hiring Readiness Command',
-        title: 'Monitor C1–C8 Mastery, Hiring Bar & Story Vault Progress',
-        body: 'Track C1–C8 lessons mastered, your target 2026 employer bar, and your 6-Story Evidence Vault in one command banner.',
+        title: 'Launch Your Next Interview Lesson & Track C1–C8 Mastery',
+        body: 'Resume your current Career lesson in one click, switch Map or Syllabus view, and open your 6-Story Vault below.',
         highlights: [
-          'Live Readiness KPIs: see completed lessons, your active BARS or NHS 0–3 cutoff, and how many of your 6 reusable stories are drafted',
-          'Direct Stage 1 Launch: tap Start Stage 1 Briefing anytime to jump into structured hiring-bar training',
+          'Calm Hero Command Bar: one focused Continue CTA, circular mastery ring, and inline stage-group filter pills',
+          'Inline Priority Badges: complete the 10-Min Diagnostic to tag ★ Priority #1–#3 lessons directly inside C1–C6',
         ],
         urduBody:
-          'اوپر موجود بینر میں مکمل شدہ اسباق، ہدف ایمپلائر بار اور 6 ذاتی اسٹوریز کی پیشرفت ایک نظر میں دیکھیں۔',
+          'ہیرو بار سے ایک کلک میں اگلا کیریئر سبق شروع کریں، میپ یا سلیبس ویو بدلیں اور ذیل میں اپنا 6-Story Vault کھولیں۔',
         tryItHint:
-          'Review your target employer bar above or click Start Stage 1 Briefing to open C1-L1.',
+          'Click your primary Career lesson button in the hero or switch tracks and hiring bars directly below.',
         targetSelector: '[data-tour="career-hub-hero"]',
         fallbackSelector: '.career-hero-banner',
       },

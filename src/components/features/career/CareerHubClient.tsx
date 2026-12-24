@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Award,
   BookOpen,
-  Briefcase,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -146,6 +145,7 @@ export function CareerHubClient({
   progressByLessonId,
   initialStoryVault,
 }: CareerHubClientProps) {
+  void studentFirstName;
   const router = useRouter();
   const { showToast } = useToast();
   const [isSavingPref, startPrefTransition] = useTransition();
@@ -354,6 +354,11 @@ export function CareerHubClient({
     }
     return [];
   }, [diagnosticEvaluation, diagnosticCompletedAt, savedWeakestDimensions]);
+
+  const prescribedByLessonId = useMemo(
+    () => new Map(prescribedLessons.map((item) => [item.lessonId, item])),
+    [prescribedLessons]
+  );
 
   const hireReadinessVerdict = useMemo(
     () =>
@@ -604,47 +609,34 @@ export function CareerHubClient({
           <div className="world-map-identity">
             <SpeakUpCoachAvatar size={48} variant="natural" />
             <div style={{ minWidth: 0, flex: 1 }}>
-              <span className="career-gold-crest">
-                <Briefcase size={13} aria-hidden="true" />
-                <span>
-                  CAREER &amp; INTERVIEWS ·{' '}
-                  {activeTrackProfile.shortLabel.toUpperCase()} ·{' '}
-                  {activeBarProfile.shortLabel.toUpperCase()}
-                </span>
-              </span>
               <h1 className="career-hero-title">
-                Global Career &amp; Executive Interview Studio
+                Career &amp; Interview Studio
               </h1>
               <div className="world-map-focus-row">
                 <span className="world-map-focus-label">
-                  Current Focus: <strong>{nextCareerLessonCode}</strong> ·{' '}
-                  {studentFirstName}
+                  Current Focus: <strong>{nextCareerLessonCode}</strong>
                 </span>
                 <Link
                   href={nextCareerLessonHref}
                   className="world-ielts-hero-pill"
                 >
-                  <span>Continue {nextCareerLessonCode} →</span>
+                  <span>
+                    {masteredLessonCount === 0 &&
+                    nextCareerLessonCode === 'C1-L1'
+                      ? 'Start C1-L1 →'
+                      : `Continue ${nextCareerLessonCode} →`}
+                  </span>
                 </Link>
-                <button
-                  type="button"
-                  className="world-ielts-hero-pill"
-                  onClick={handleOpenDiagnosticModal}
-                >
-                  <Target size={12} aria-hidden="true" />
-                  <span>10-Min Career Diagnostic</span>
-                </button>
-                <button
-                  type="button"
-                  className="world-ielts-hero-pill"
-                  onClick={() => {
-                    setWorkbenchTab('vault');
-                    setWorkbenchOpen(true);
-                  }}
-                >
-                  <FolderKanban size={12} aria-hidden="true" />
-                  <span>{savedStoryCount}/6 Story Vault</span>
-                </button>
+                {!diagnosticCompletedAt && !diagnosticEvaluation ? (
+                  <button
+                    type="button"
+                    className="hero-ghost-action-pill"
+                    onClick={handleOpenDiagnosticModal}
+                  >
+                    <Target size={12} aria-hidden="true" />
+                    <span>10-Min Baseline</span>
+                  </button>
+                ) : null}
               </div>
             </div>
           </div>
@@ -884,7 +876,7 @@ export function CareerHubClient({
                   ? diagnosticDrawerOpen
                     ? 'Hide Study Plan'
                     : `Study Plan (${prescribedLessons.length})`
-                  : 'Start 10-Min Career Diagnostic'}
+                  : '10-Min Diagnostic'}
               </span>
             </button>
 
@@ -898,8 +890,8 @@ export function CareerHubClient({
               <Scale size={14} aria-hidden="true" />
               <span>
                 {workbenchOpen
-                  ? 'Hide Simulator & Vault'
-                  : `Hiring-Bar Simulator & 6-Story Vault (${savedStoryCount}/6)`}
+                  ? 'Hide Vault & Simulator'
+                  : `6-Story Vault & Simulator (${savedStoryCount}/6)`}
               </span>
               {workbenchOpen ? (
                 <ChevronUp size={14} aria-hidden="true" />
@@ -1596,6 +1588,9 @@ export function CareerHubClient({
               ? `/career/simulations/${mod.arenaSlots[0].id}?track=${selectedTrack}`
               : `/career/lessons/c1-l1?track=${selectedTrack}`;
           const isCapstone = mod.id === 'c8';
+          const modPrescribedCount = mod.lessons
+            ? mod.lessons.filter((l) => prescribedByLessonId.has(l.id)).length
+            : 0;
 
           return (
             <div
@@ -1677,6 +1672,11 @@ export function CareerHubClient({
                             Current Stage
                           </span>
                         )}
+                        {modPrescribedCount > 0 && (
+                          <span className="career-prescribed-badge">
+                            ★ {modPrescribedCount} Priority
+                          </span>
+                        )}
                       </div>
                       <h2 className="career-module-title">{mod.title}</h2>
                       <p className="career-subtitle">{mod.subtitle}</p>
@@ -1733,11 +1733,14 @@ export function CareerHubClient({
                             const cardRingOffset =
                               cardRingCirc -
                               (cardTone.ringEffectivePct / 100) * cardRingCirc;
+                            const prescribedItem = prescribedByLessonId.get(
+                              lesson.id
+                            );
 
                             return (
                               <div
                                 key={lesson.id}
-                                className={`career-lesson-card career-quest-card${lesson.contentStatus === 'authored' ? ' is-authored' : ''}${hidden ? ' career-stage-collapsed-extra' : ''}`}
+                                className={`career-lesson-card career-quest-card${lesson.contentStatus === 'authored' ? ' is-authored' : ''}${prescribedItem ? ' is-prescribed-priority' : ''}${hidden ? ' career-stage-collapsed-extra' : ''}`}
                               >
                                 <div className="career-quest-card-top">
                                   <svg
@@ -1799,6 +1802,11 @@ export function CareerHubClient({
                                           Current
                                         </span>
                                       ) : null}
+                                      {prescribedItem && (
+                                        <span className="career-prescribed-badge">
+                                          ★ Priority #{prescribedItem.priorityRank}
+                                        </span>
+                                      )}
                                     </div>
                                     <div className="career-card-title">
                                       {lesson.title}
@@ -1879,10 +1887,13 @@ export function CareerHubClient({
                                     lesson.id === nextCareerLesson?.id
                                   ? 'is-active'
                                   : 'is-upcoming';
+                            const prescribedItem = prescribedByLessonId.get(
+                              lesson.id
+                            );
                             return (
                               <div
                                 key={lesson.id}
-                                className={`structured-lesson-row ${rowTone}`}
+                                className={`structured-lesson-row ${rowTone}${prescribedItem ? ' is-prescribed-priority' : ''}`}
                               >
                                 <span
                                   className={`structured-lesson-orb mono ${rowTone}`}
@@ -1899,6 +1910,11 @@ export function CareerHubClient({
                                     <span className="badge badge-neutral mono">
                                       {lesson.estimatedTotalMin}m
                                     </span>
+                                    {prescribedItem && (
+                                      <span className="career-prescribed-badge">
+                                        ★ Priority #{prescribedItem.priorityRank}
+                                      </span>
+                                    )}
                                     <span className="structured-lesson-time">
                                       {lesson.targetDimensions
                                         .slice(0, 2)
