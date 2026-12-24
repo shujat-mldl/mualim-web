@@ -59,7 +59,7 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     assert.match(topbar, /handleMenuKeyDown\('exams', event\)/);
     assert.match(topbar, /topbar-nav-pill-ielts topbar-dropdown-trigger/);
     assert.match(topbar, /topbar-dropdown-menu topbar-dropdown-menu-right/);
-    assert.match(topbar, /aria-label="IELTS"/);
+    assert.match(topbar, /aria-label="IELTS & Beyond"/);
     assert.match(topbar, /if \(pathname === '\/oet'\)/);
     assert.match(topbar, /if \(pathname\.startsWith\('\/oet\/simulations\/'\)\)/);
     assert.match(

@@ -15,6 +15,7 @@ interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
+  size?: 'md' | 'lg';
 }
 
 const FOCUSABLE_SELECTOR =
@@ -26,6 +27,7 @@ export function Modal({
   onClose,
   children,
   footer,
+  size = 'md',
 }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -106,22 +108,15 @@ export function Modal({
     >
       <div
         ref={dialogRef}
-        className="modal-card"
+        className={`modal-card${size === 'lg' ? ' modal-card-lg' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '12px',
-          }}
-        >
-          <h2 id={titleId} style={{ fontSize: '18px', fontWeight: 700 }}>
+        <div className="modal-header">
+          <h2 id={titleId} className="modal-title">
             {title}
           </h2>
           <button
@@ -135,24 +130,9 @@ export function Modal({
           </button>
         </div>
 
-        <div
-          style={{
-            color: 'var(--ink-700)',
-            fontSize: '14px',
-            lineHeight: 1.55,
-          }}
-        >
-          {children}
-        </div>
+        <div className="modal-body">{children}</div>
 
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            gap: '10px',
-            marginTop: '20px',
-          }}
-        >
+        <div className="modal-footer">
           {footer ?? (
             <button
               type="button"

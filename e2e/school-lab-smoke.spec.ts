@@ -215,13 +215,15 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.keyboard.press('Escape');
     await expect(practiceDropdownMenu).toBeHidden();
 
-    // Verify warm-gold "IELTS" Exam Mastery dropdown opens with IELTS (#1), OET Healthcare (#2), and Career & Interviews (#3), then closes on Escape
+    // Verify warm-gold "IELTS & Beyond" Exam Mastery dropdown opens with IELTS (#1), OET Healthcare (#2), and Career & Interviews (#3), then closes on Escape
     const examsDropdownTrigger = page.getByRole('button', {
-      name: /^IELTS$/i,
+      name: /^IELTS & Beyond$/i,
     });
     await expect(examsDropdownTrigger).toBeVisible();
     await examsDropdownTrigger.click();
-    const examsDropdownMenu = page.getByRole('menu', { name: 'IELTS' });
+    const examsDropdownMenu = page.getByRole('menu', {
+      name: 'IELTS & Beyond',
+    });
     await expect(examsDropdownMenu).toBeVisible();
     const examMenuItems = examsDropdownMenu.getByRole('menuitem');
     await expect(examMenuItems).toHaveCount(3);

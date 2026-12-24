@@ -193,15 +193,17 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
       'LearningPathClient must not use <h3> tags (semantic heading hierarchy lock)'
     );
 
-    assert.match(loginPage, /login-feature-tile-ielts/);
-    const ieltsTileIdx = loginPage.indexOf('login-feature-tile-ielts');
-    const visualStageIdx = loginPage.indexOf('login-visual-stage');
+    assert.match(loginPage, /login-pillars-list/);
+    assert.match(loginPage, /login-feature-grid/);
+    assert.doesNotMatch(
+      loginPage,
+      /IELTS Academic &amp; General Training Studio|login-feature-tile-ielts/
+    );
+    const pillarsIdx = loginPage.indexOf('login-pillars-list');
     const featureGridIdx = loginPage.indexOf('login-feature-grid');
     assert.ok(
-      ieltsTileIdx > 0 &&
-        ieltsTileIdx < visualStageIdx &&
-        ieltsTileIdx < featureGridIdx,
-      'login-feature-tile-ielts must appear above login-visual-stage and login-feature-grid at eye level above the fold'
+      pillarsIdx > 0 && pillarsIdx < featureGridIdx,
+      'login-pillars-list must appear above login-feature-grid in the minimalist whole-platform /login hero'
     );
 
     // Exact 6 PRIMARY_NAV_ITEMS in Topbar.tsx including promoted IELTS link

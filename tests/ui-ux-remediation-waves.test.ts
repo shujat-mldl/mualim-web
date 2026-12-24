@@ -299,7 +299,7 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
     // /login <= 980px mobile hero compaction
     assert.match(
       globalsCss,
-      /@media\s*\(max-width:\s*980px\)\s*\{[\s\S]*?\.login-visual-stage,\s*\.login-feature-grid,\s*\.login-hero-footer\s*\{\s*display:\s*none;/
+      /@media\s*\(max-width:\s*980px\)\s*\{[\s\S]*?\.login-pillars-list,\s*\.login-feature-grid,\s*\.login-hero-footer\s*\{\s*display:\s*none;/
     );
   });
 
@@ -521,7 +521,7 @@ describe('Waves 1–3 UI/UX Architecture Audit Remediation Invariants (UX-01..UX
 
     // (A) /login Portal Redesign contracts
     assert.match(loginPage, /login-mobile-brand-strip/);
-    assert.match(loginPage, /login-ielts-cap-grid/);
+    assert.match(loginPage, /login-pillars-list/);
     assert.match(loginPage, /login-inline-verify-btn/);
     assert.match(loginPage, /login-forgot-help-box/);
     assert.match(loginPage, /signupRole/);

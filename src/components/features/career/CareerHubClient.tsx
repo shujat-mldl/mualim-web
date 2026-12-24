@@ -1596,6 +1596,7 @@ export function CareerHubClient({
 
       {/* ── 10-Minute Cross-Skill Career Diagnostic Modal ── */}
       <Modal
+        size="lg"
         open={diagnosticModalOpen}
         title="10-Minute Cross-Skill Career Diagnostic Intake"
         onClose={() => {
@@ -1804,6 +1805,7 @@ export function CareerHubClient({
 
       {/* ── C7 Executive Role Phrasebook Full Dossier Modal (12 Pairs + Rule + Quiz) ── */}
       <Modal
+        size="lg"
         open={Boolean(activeDossier)}
         title={
           activeDossier

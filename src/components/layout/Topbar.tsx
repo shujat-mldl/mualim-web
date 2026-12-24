@@ -54,12 +54,15 @@ interface DropdownRouteFlags {
   isSoundStressMode: boolean;
 }
 
+export type DropdownIconTone = 'emerald' | 'gold' | 'teal' | 'amber';
+
 interface DomainDropdownItem {
   label: string;
   href: string;
   isActive: (pathname: string, flags: DropdownRouteFlags) => boolean;
   description: string;
   icon: LucideIcon;
+  tone: DropdownIconTone;
 }
 
 type DomainDropdownKey = 'speaking' | 'practice' | 'exams';
@@ -124,6 +127,7 @@ export const SPEAKING_DROPDOWN_ITEMS: DomainDropdownItem[] = [
       pathname.startsWith('/speaking-studio') && !isPartnerMode,
     description: 'Live AI Speaking Coach & 6-Skill Rubric',
     icon: Mic,
+    tone: 'emerald',
   },
   {
     label: '2-Up Classmate Partner',
@@ -132,6 +136,7 @@ export const SPEAKING_DROPDOWN_ITEMS: DomainDropdownItem[] = [
       pathname.startsWith('/speaking-studio') && isPartnerMode,
     description: 'Online Pair Key Co-Op · 4 Rounds',
     icon: Users,
+    tone: 'gold',
   },
   {
     label: 'Speaking Feedback',
@@ -139,6 +144,7 @@ export const SPEAKING_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     isActive: (pathname) => pathname.startsWith('/feedback'),
     description: '6-Skill Radar & Voice-Duel Retries',
     icon: Sparkles,
+    tone: 'teal',
   },
 ];
 
@@ -150,6 +156,7 @@ export const PRACTICE_DROPDOWN_ITEMS: DomainDropdownItem[] = [
       pathname.startsWith('/practice/vocabulary') && !isSoundStressMode,
     description: 'Bilingual Cards & Tactile Flip Deck',
     icon: Layers,
+    tone: 'emerald',
   },
   {
     label: 'Sound & Stress Gym',
@@ -158,6 +165,7 @@ export const PRACTICE_DROPDOWN_ITEMS: DomainDropdownItem[] = [
       pathname.startsWith('/practice/vocabulary') && isSoundStressMode,
     description: 'Minimal Pairs & Syllable Stress',
     icon: Volume2,
+    tone: 'amber',
   },
   {
     label: 'Skill Gym',
@@ -165,6 +173,7 @@ export const PRACTICE_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     isActive: (pathname) => pathname.startsWith('/practice/writing-grammar'),
     description: 'Grammar Patterns & Guided Writing',
     icon: PenLine,
+    tone: 'gold',
   },
   {
     label: 'Listening Quests',
@@ -172,6 +181,7 @@ export const PRACTICE_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     isActive: (pathname) => pathname.startsWith('/practice/listening'),
     description: 'Ear-First Dialogues & Summaries',
     icon: Headphones,
+    tone: 'teal',
   },
 ];
 
@@ -182,6 +192,7 @@ export const EXAMS_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     isActive: (pathname) => pathname.startsWith('/ielts'),
     description: 'Academic & GT · Band 7.5+ Studio',
     icon: GraduationCap,
+    tone: 'gold',
   },
   {
     label: 'OET Healthcare',
@@ -189,6 +200,7 @@ export const EXAMS_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     isActive: (pathname) => pathname.startsWith('/oet'),
     description: 'Medicine & Nursing · Grade B / 360+ Studio',
     icon: Stethoscope,
+    tone: 'teal',
   },
   {
     label: 'Career & Interviews',
@@ -196,6 +208,7 @@ export const EXAMS_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     isActive: (pathname) => pathname.startsWith('/career'),
     description: '5-Track Hiring Panels · Executive English',
     icon: Briefcase,
+    tone: 'emerald',
   },
 ];
 
@@ -546,10 +559,10 @@ export function Topbar({
                           }}
                         >
                           <span
-                            className="topbar-dropdown-item-icon"
+                            className={`topbar-dropdown-item-icon tone-${item.tone}`}
                             aria-hidden="true"
                           >
-                            <Icon size={16} />
+                            <Icon size={18} strokeWidth={2.2} />
                           </span>
                           <span className="topbar-dropdown-item-copy">
                             <span className="topbar-dropdown-item-label">
@@ -619,10 +632,10 @@ export function Topbar({
                           }}
                         >
                           <span
-                            className="topbar-dropdown-item-icon"
+                            className={`topbar-dropdown-item-icon tone-${item.tone}`}
                             aria-hidden="true"
                           >
-                            <Icon size={16} />
+                            <Icon size={18} strokeWidth={2.2} />
                           </span>
                           <span className="topbar-dropdown-item-copy">
                             <span className="topbar-dropdown-item-label">
@@ -656,14 +669,8 @@ export function Topbar({
                   onClick={() => handleToggleMenu('exams')}
                   onKeyDown={(event) => handleTriggerKeyDown('exams', event)}
                 >
-                  <GraduationCap size={14} aria-hidden="true" />
-                  <span>
-                    {pathname.startsWith('/oet')
-                      ? 'OET'
-                      : pathname.startsWith('/career')
-                        ? 'Career'
-                        : 'IELTS'}
-                  </span>
+                  <GraduationCap size={15} strokeWidth={2.2} aria-hidden="true" />
+                  <span>IELTS &amp; Beyond</span>
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
@@ -678,7 +685,7 @@ export function Topbar({
                     }}
                     className="topbar-dropdown-menu topbar-dropdown-menu-right"
                     role="menu"
-                    aria-label="IELTS"
+                    aria-label="IELTS & Beyond"
                     onKeyDown={(event) => handleMenuKeyDown('exams', event)}
                   >
                     {EXAMS_DROPDOWN_ITEMS.map((item) => {
@@ -699,10 +706,10 @@ export function Topbar({
                           }}
                         >
                           <span
-                            className="topbar-dropdown-item-icon"
+                            className={`topbar-dropdown-item-icon tone-${item.tone}`}
                             aria-hidden="true"
                           >
-                            <Icon size={16} />
+                            <Icon size={18} strokeWidth={2.2} />
                           </span>
                           <span className="topbar-dropdown-item-copy">
                             <span className="topbar-dropdown-item-label">

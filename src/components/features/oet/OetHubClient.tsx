@@ -1497,6 +1497,7 @@ export function OetHubClient({
 
       {/* Accessible Overlay-Stack-Coordinated Clinical Lay-Register Dossier Modal */}
       <Modal
+        size="lg"
         open={activeDossier !== null}
         title={
           activeDossier
@@ -1721,6 +1722,7 @@ export function OetHubClient({
       </Modal>
       {/* 80-Idiom Bidirectional Commonwealth Patient Ear & Lay Decoder Modal */}
       <Modal
+        size="lg"
         open={idiomGymOpen}
         title="80-Idiom Commonwealth Patient Ear & Lay Decoder"
         onClose={closeIdiomGym}
@@ -2049,6 +2051,7 @@ export function OetHubClient({
 
       {/* 12-Minute 4-Skill Clinical Diagnostic Triage Modal */}
       <Modal
+        size="lg"
         open={triageModalOpen}
         title="12-Minute 4-Skill Clinical Diagnostic Triage Intake"
         onClose={closeDiagnosticTriageModal}

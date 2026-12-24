@@ -80,11 +80,8 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
       topbar,
       /const examsActive =\s*pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\);/
     );
-    assert.match(
-      topbar,
-      /pathname\.startsWith\('\/oet'\)\s*\?\s*'OET'\s*:\s*pathname\.startsWith\('\/career'\)\s*\?\s*'Career'\s*:\s*'IELTS'/
-    );
-    assert.match(topbar, /aria-label="IELTS"/);
+    assert.match(topbar, /<span>IELTS &amp; Beyond<\/span>/);
+    assert.match(topbar, /aria-label="IELTS & Beyond"/);
     assert.match(topbar, /topbar-dropdown-menu topbar-dropdown-menu-right/);
     assert.match(
       globalsCss,

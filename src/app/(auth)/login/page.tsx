@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   CheckCircle2,
+  Compass,
   Eye,
   EyeOff,
   GraduationCap,
@@ -544,68 +545,83 @@ export default function LoginPage() {
               </div>
               <div className="login-gold-kicker">
                 <Sparkles size={13} aria-hidden="true" />
-                <span>Pakistan&apos;s Speaking-First Studio</span>
+                <span>Fluency · Exams · Professional English</span>
               </div>
             </div>
 
             <h1>
-              Speak confident, natural English in every school lab session.
+              Speak clear, confident English from classroom labs to global
+              exams.
             </h1>
             <p className="login-hero-lead">
-              One joyful English studio designed for Pakistani school labs —
-              guiding learners from{' '}
+              One voice-first studio guiding learners from{' '}
               <span className="login-lead-underline">
-                Foundation to Advanced
+                24 open-access fluency units
               </span>{' '}
-              open-access mastery and full{' '}
-              <span className="login-lead-gold">IELTS Band 7.5+</span> exam
-              readiness.
+              to international academic, healthcare, and interview mastery.
             </p>
 
-            {/* Tier 1: Flagship IELTS Studio Card (1 + 2 Bento) */}
-            <div className="login-feature-tile login-feature-tile-ielts">
-              <span
-                className="login-feature-icon login-feature-icon-gold"
-                aria-hidden="true"
-              >
-                <GraduationCap size={20} />
-              </span>
-              <div className="login-ielts-card-body">
-                <span className="login-ielts-eyebrow mono">
-                  Band 6.0 – 7.5+ · Open Day 1
+            {/* Minimalist 3-Pillar Whole-Platform Architecture */}
+            <div
+              className="login-pillars-list"
+              aria-label="Platform capabilities"
+            >
+              <div className="login-pillar-row">
+                <span
+                  className="login-pillar-icon tone-emerald"
+                  aria-hidden="true"
+                >
+                  <Compass size={18} strokeWidth={2.2} />
                 </span>
-                <div className="login-feature-title">
-                  IELTS Academic &amp; General Training Studio
+                <div>
+                  <div className="login-pillar-title">
+                    24-Unit Spoken Fluency Path
+                  </div>
+                  <div className="login-pillar-desc">
+                    Foundation to Advanced speaking, listening, vocabulary &amp;
+                    grammar.
+                  </div>
                 </div>
-                <div className="login-ielts-cap-grid">
-                  <span className="login-ielts-cap-chip">
-                    <span className="login-cap-dot" aria-hidden="true" />
-                    <span>40 5-Stage Exam Lessons</span>
-                  </span>
-                  <span className="login-ielts-cap-chip">
-                    <span className="login-cap-dot" aria-hidden="true" />
-                    <span>AI Writing &amp; 3-Part Examiner</span>
-                  </span>
-                  <span className="login-ielts-cap-chip">
-                    <span className="login-cap-dot" aria-hidden="true" />
-                    <span>Single-Play Lab Listening</span>
-                  </span>
-                  <span className="login-ielts-cap-chip">
-                    <span className="login-cap-dot" aria-hidden="true" />
-                    <span>Full 165m Mock Exams</span>
-                  </span>
+              </div>
+
+              <div className="login-pillar-row">
+                <span
+                  className="login-pillar-icon tone-gold"
+                  aria-hidden="true"
+                >
+                  <GraduationCap size={18} strokeWidth={2.2} />
+                </span>
+                <div>
+                  <div className="login-pillar-title">
+                    Academic, Healthcare &amp; Hiring Studios
+                  </div>
+                  <div className="login-pillar-desc">
+                    Timed exam simulations, redline writing labs &amp; live
+                    panel interviews.
+                  </div>
+                </div>
+              </div>
+
+              <div className="login-pillar-row">
+                <span
+                  className="login-pillar-icon tone-teal"
+                  aria-hidden="true"
+                >
+                  <ShieldCheck size={18} strokeWidth={2.2} />
+                </span>
+                <div>
+                  <div className="login-pillar-title">
+                    Diagnostic &amp; Spaced Recall Engine
+                  </div>
+                  <div className="login-pillar-desc">
+                    10-minute skill triage, personal story vaults &amp;
+                    bilingual Urdu support.
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Tier 2: Consolidated 2-Column Speaking Modes */}
-            <div className="login-visual-stage">
-              <span className="login-visual-eyebrow">
-                Two Ways to Speak Every Period
-              </span>
-              <span className="login-visual-divider-line" aria-hidden="true" />
-            </div>
-
+            {/* Slimmed 2-Mode Speaking Strip */}
             <div className="login-feature-grid">
               <div className="login-mode-card">
                 <div className="login-mode-card-top">
@@ -613,15 +629,15 @@ export default function LoginPage() {
                   <img
                     src="/illustrations/coach-mascot.webp"
                     alt="3D AI English Coach mascot"
-                    width={48}
-                    height={48}
+                    width={40}
+                    height={40}
                     loading="eager"
                     className="login-mode-avatar-round"
                   />
                   <div className="login-mode-card-meta">
                     <span className="login-mode-tag-mint">
                       <Mic size={12} aria-hidden="true" />
-                      <span>Solo Lab Practice</span>
+                      <span>Solo Voice Coaching</span>
                     </span>
                     <div className="login-mode-card-title">
                       1-on-1 AI Voice Coach
@@ -629,8 +645,8 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <p className="login-mode-card-desc">
-                  0.85× Calm Orpheus voice modeling, live mic checks &amp;
-                  instant word-stress and sentence feedback.
+                  Calm voice modeling, live mic check &amp; instant word-stress
+                  feedback.
                 </p>
               </div>
 
@@ -640,15 +656,15 @@ export default function LoginPage() {
                   <img
                     src="/illustrations/partner-duo.webp"
                     alt="Two classmates practicing English side by side"
-                    width={56}
-                    height={48}
+                    width={48}
+                    height={40}
                     loading="eager"
                     className="login-mode-avatar-rect"
                   />
                   <div className="login-mode-card-meta">
                     <span className="login-mode-tag-gold">
                       <Users size={13} aria-hidden="true" />
-                      <span>2 Students · 1 PC</span>
+                      <span>Same-PC or 2-Laptop</span>
                     </span>
                     <div className="login-mode-card-title">
                       2-Up Classmate Co-Op
@@ -656,15 +672,15 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <p className="login-mode-card-desc">
-                  Share 1 school lab computer with a classmate across 4
-                  structured, turn-by-turn speaking rounds.
+                  Structured turn-by-turn speaking &amp; interview rounds with a
+                  classmate.
                 </p>
               </div>
             </div>
           </div>
 
           <div className="login-hero-footer">
-            <span>Built for Pakistani School Computer Labs</span>
+            <span>Built for School Labs &amp; Independent Study</span>
             <span className="login-hero-ready-indicator">
               <span className="login-hero-ready-dot" aria-hidden="true" />
               <span>Headset &amp; Shared-PC Ready</span>
