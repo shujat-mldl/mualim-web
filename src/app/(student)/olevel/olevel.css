@@ -1204,12 +1204,155 @@
   color: #991B1B;
 }
 
+/* ── Wave OB-3: Interactive 3-Tab Paper 2 Directed Writing, Composition, Redline & Calibration Studio ── */
+.olevel-paper2-tablist {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 14px;
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-paper2-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.olevel-paper2-tab-btn.is-active {
+  background: #072E27;
+  color: #FFFFFF;
+}
+
+.olevel-paper2-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.olevel-paper2-split.is-layout-stimulus,
+.olevel-paper2-split.is-layout-editor {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.olevel-paper2-left-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.olevel-paper2-stim-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.olevel-format-badge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-format-badge-item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #064E3B;
+  font-weight: 600;
+}
+
+.olevel-planner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.olevel-planner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-paper2-editor-pane {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-redline-defect-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.olevel-redline-defect-chip.is-active-defect {
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  color: #7F1D1D;
+}
+
+.olevel-redline-defect-chip.is-excised {
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  color: #064E3B;
+}
+
+.olevel-calibration-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1320px) and (min-width: 1080px) {
+  .olevel-calibration-sliders-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
 @media (max-width: 1079px) {
   .olevel-hero-command-main,
   .olevel-studio-split,
   .olevel-paper1-split,
+  .olevel-paper2-split,
   .olevel-contrast-grid,
-  .olevel-prescription-grid {
+  .olevel-prescription-grid,
+  .olevel-calibration-sliders-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1225,11 +1368,18 @@
     max-height: none;
     overflow-y: visible;
   }
+
+  .olevel-paper2-editor-pane {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
 }
 
 @media (max-width: 760px) {
   .olevel-lessons-grid,
-  .olevel-quote-chip-grid {
+  .olevel-quote-chip-grid,
+  .olevel-planner-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1247,6 +1397,12 @@
 
   .olevel-paper1-workbench-pane,
   .olevel-paper1-passage-scroll {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .olevel-paper2-editor-pane {
     position: static !important;
     max-height: none !important;
     overflow-y: visible !important;

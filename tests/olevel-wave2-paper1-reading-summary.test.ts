@@ -22,7 +22,10 @@ describe('Wave OB-2 — Paper 1 Reading, Own-Words Lock, Writer’s Effects & 15
   it('Test 1 — Blueprint & 18 Authored Lessons Parity (OB1=5, OB2=7, OB3=6, >=450w [¶1] Passages, 5 Stages, Nastaliq & Core Bridges)', () => {
     const catalog = getOlevelHubCatalogData();
     assert.equal(catalog.totalSkillLessons, 40);
-    assert.equal(catalog.authoredSkillLessons, 18);
+    assert.ok(
+      catalog.authoredSkillLessons >= 18,
+      `Expected >= 18 authored skill lessons, got ${catalog.authoredSkillLessons}`
+    );
 
     const ob1Ids = ['ob1-l1', 'ob1-l2', 'ob1-l3', 'ob1-l4', 'ob1-l5'];
     const ob2Ids = [
@@ -43,7 +46,10 @@ describe('Wave OB-2 — Paper 1 Reading, Own-Words Lock, Writer’s Effects & 15
       'ob3-l6',
     ];
 
-    assert.equal(Object.keys(OLEVEL_AUTHORED_LESSONS_BY_ID).length, 18);
+    assert.ok(
+      Object.keys(OLEVEL_AUTHORED_LESSONS_BY_ID).length >= 18,
+      `Expected >= 18 authored lessons in lookup`
+    );
 
     for (const id of [...ob1Ids, ...ob2Ids, ...ob3Ids]) {
       const entry = getOlevelAuthoredLesson(id);

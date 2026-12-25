@@ -1,6 +1,8 @@
 import { OB1_AUTHORED_LESSONS, OB1_LESSON_SLOTS } from './corpus-ob1.ts';
 import { OB2_AUTHORED_LESSONS, OB2_LESSON_SLOTS } from './corpus-ob2.ts';
 import { OB3_AUTHORED_LESSONS, OB3_LESSON_SLOTS } from './corpus-ob3.ts';
+import { OB4_AUTHORED_LESSONS, OB4_LESSON_SLOTS } from './corpus-ob4.ts';
+import { OB5_AUTHORED_LESSONS, OB5_LESSON_SLOTS } from './corpus-ob5.ts';
 import type {
   OlevelAuthoredLessonEntry,
   OlevelGenreDossierItem,
@@ -13,7 +15,7 @@ import type {
 /**
  * Complete 8-Module Cambridge O-Level (1123), IGCSE (0500 / 0510) &
  * Pakistani Board (FBISE / BISE) Curriculum Blueprint:
- *   - OB1..OB6: 40 total skill lessons (18 authored live across OB1–OB3; 22 planned OB4–OB6)
+ *   - OB1..OB6: 40 total skill lessons (34 authored live across OB1–OB5; 6 planned OB6)
  *   - OB7: 12 Genre, Command-Word, Sensory Lexis & Writer's-Effect Dossiers
  *   - OB8: 6 Timed Mock & Spaced Recall Arena slots
  */
@@ -26,29 +28,12 @@ const BRIDGE_PARAPHRASE = {
   prerequisiteSkillLabel: 'Own-Words Paraphrasing',
 } as const;
 
-const BRIDGE_CLAIM = {
-  coreUnitId: 'u7',
-  coreLessonId: 'u7-l1',
-  coreUnitNumber: 19,
-  coreLessonTitle: 'Spotting the Author’s Main Claim & Evidence',
-  prerequisiteSkillLabel: 'Claim & Evidence Tracking',
-} as const;
-
 const BRIDGE_FORMAL = {
   coreUnitId: 'u5',
   coreLessonId: 'u5-l2',
   coreUnitNumber: 14,
   coreLessonTitle: 'Writing a Clear Formal Email',
   prerequisiteSkillLabel: 'Modern Formal Register',
-} as const;
-
-const BRIDGE_DIPLOMATIC = {
-  coreUnitId: 'u5',
-  coreLessonId: 'u5-l5',
-  coreUnitNumber: 14,
-  coreLessonTitle:
-    'Diplomatic Register: Turning Campus Complaints Into Formal Proposals',
-  prerequisiteSkillLabel: 'Audience-Adapted Persuasion',
 } as const;
 
 const BRIDGE_SPEAK = {
@@ -63,251 +48,9 @@ const OB2_LESSONS: readonly OlevelLessonCatalogItem[] = OB2_LESSON_SLOTS;
 
 const OB3_LESSONS: readonly OlevelLessonCatalogItem[] = OB3_LESSON_SLOTS;
 
-const OB4_LESSONS: readonly OlevelLessonCatalogItem[] = [
-  {
-    id: 'ob4-l1',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 1,
-    title: 'Evaluating Opposing Stimulus Texts Without Fence-Sitting (R3)',
-    summary: 'Weigh, challenge, and expose hidden assumptions across two 450-word viewpoints.',
-    deliveryWave: 3,
-    estimatedTotalMin: 34,
-    targetAos: ['R3_analyze_evaluate', 'W1_articulate_experience'],
-    errorGenomeFocus: ['EG-OB-05'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_DIPLOMATIC],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l2',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 2,
-    title: 'Persuasive Speeches: Opening Hooks, Audience Address & Rhetoric',
-    summary: 'Write commanding assembly and council speeches with controlled rhetorical pace.',
-    deliveryWave: 3,
-    estimatedTotalMin: 34,
-    targetAos: ['W4_register_audience', 'R3_analyze_evaluate'],
-    errorGenomeFocus: ['EG-OB-05', 'EG-OB-08'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_DIPLOMATIC],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l3',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 3,
-    title: 'Formal Letters & Policy Emails: Modern Diplomatic Authority',
-    summary: 'Craft razor-sharp letters to principals, editors, and municipal directors free of colonial clichés.',
-    deliveryWave: 3,
-    estimatedTotalMin: 32,
-    targetAos: ['W4_register_audience', 'W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-08', 'EG-OB-07'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_FORMAL],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l4',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 4,
-    title: 'Structured Formal Reports: Findings, Risks & Recommendations',
-    summary: 'Organize clear subheaded reports synthesizing survey findings for school or civic committees.',
-    deliveryWave: 3,
-    estimatedTotalMin: 32,
-    targetAos: ['W2_organize_structure', 'W4_register_audience'],
-    errorGenomeFocus: ['EG-OB-08', 'EG-OB-05'],
-    trackRelevance: ['cambridge_1123', 'igcse_0510', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_FORMAL],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l5',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 5,
-    title: 'Magazine & Newspaper Articles: Headlines, Angles & Reader Appeal',
-    summary: 'Balance vivid journalistic voice with rigorous stimulus-based evaluation.',
-    deliveryWave: 3,
-    estimatedTotalMin: 34,
-    targetAos: ['W4_register_audience', 'W3_vocab_sentence_range'],
-    errorGenomeFocus: ['EG-OB-05', 'EG-OB-06'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510'],
-    coreUnitBridges: [BRIDGE_DIPLOMATIC],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l6',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 6,
-    title: 'IGCSE 0500 Extended Response: Persona Transformation (Journal/Interview)',
-    summary: 'Inhabit a character’s authentic voice while weaving implicit Text C details seamlessly.',
-    deliveryWave: 3,
-    estimatedTotalMin: 35,
-    targetAos: ['R2_implicit_attitude', 'W4_register_audience'],
-    errorGenomeFocus: ['EG-OB-01', 'EG-OB-05'],
-    trackRelevance: ['igcse_0500'],
-    coreUnitBridges: [BRIDGE_DIPLOMATIC],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l7',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 7,
-    title: 'IGCSE 0510 Informative Emails, Reviews & Balanced Articles (120–160w)',
-    summary: 'Hit every content bullet cleanly with crisp register control for high 0510 Paper 1 marks.',
-    deliveryWave: 3,
-    estimatedTotalMin: 30,
-    targetAos: ['W2_organize_structure', 'W4_register_audience'],
-    errorGenomeFocus: ['EG-OB-08', 'EG-OB-07'],
-    trackRelevance: ['igcse_0510'],
-    coreUnitBridges: [BRIDGE_FORMAL],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob4-l8',
-    moduleId: 'ob4',
-    moduleCode: 'OB4',
-    orderIndex: 8,
-    title: 'Directed Writing Redline Surgery & Blind Examiner Calibration',
-    summary: 'Upgrade a Band 3 (13/25) script to Band 5 (23/25) and calibrate your grading eye.',
-    deliveryWave: 3,
-    estimatedTotalMin: 36,
-    targetAos: ['R3_analyze_evaluate', 'W4_register_audience', 'W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-05', 'EG-OB-07', 'EG-OB-08'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_DIPLOMATIC],
-    contentStatus: 'planned',
-  },
-];
+const OB4_LESSONS: readonly OlevelLessonCatalogItem[] = OB4_LESSON_SLOTS;
 
-const OB5_LESSONS: readonly OlevelLessonCatalogItem[] = [
-  {
-    id: 'ob5-l1',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 1,
-    title: 'Descriptive Architecture: 4-Zone Spatial Camera Planning',
-    summary: 'Structure 350–450 word atmospheric descriptions across shifting light, sound, and texture.',
-    deliveryWave: 3,
-    estimatedTotalMin: 34,
-    targetAos: ['W1_articulate_experience', 'W2_organize_structure'],
-    errorGenomeFocus: ['EG-OB-04'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l2',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 2,
-    title: 'Micro-Sensory Verbs & Restrained Metaphor (Zero Purple Prose)',
-    summary: 'Replace thesaurus-stuffed clichés with exact physical verbs and understated imagery.',
-    deliveryWave: 3,
-    estimatedTotalMin: 32,
-    targetAos: ['W3_vocab_sentence_range'],
-    errorGenomeFocus: ['EG-OB-06'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l3',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 3,
-    title: 'Narrative Craft: Single-Scene Stakes & Opening In Medias Res',
-    summary: 'Start inside tension with 2 grounded characters instead of sprawling 5-year biographies.',
-    deliveryWave: 3,
-    estimatedTotalMin: 34,
-    targetAos: ['W1_articulate_experience', 'W2_organize_structure'],
-    errorGenomeFocus: ['EG-OB-06', 'EG-OB-10'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l4',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 4,
-    title: 'Pacing Climax, Controlled Dialogue & Earned Quiet Endings',
-    summary: 'Use sparse dialogue punctuation and rhythmic short sentences to land memorable resolutions.',
-    deliveryWave: 3,
-    estimatedTotalMin: 34,
-    targetAos: ['W1_articulate_experience', 'W3_vocab_sentence_range'],
-    errorGenomeFocus: ['EG-OB-06', 'EG-OB-10'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_SPEAK],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l5',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 5,
-    title: 'Sentence Variety & Punctuation Mastery (Semicolons, Colons, Em-Dashes)',
-    summary: 'Eliminate comma splices and showcase intentional syntax control for Band 5 W5 marks.',
-    deliveryWave: 3,
-    estimatedTotalMin: 30,
-    targetAos: ['W3_vocab_sentence_range', 'W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-07'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_FORMAL],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l6',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 6,
-    title: 'Narrative & Essay Tense Consistency & Subject-Verb Proofreading',
-    summary: 'Run a rapid 4-minute finite-verb audit to eradicate past/present sliding.',
-    deliveryWave: 3,
-    estimatedTotalMin: 28,
-    targetAos: ['W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-10'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_FORMAL],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l7',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 7,
-    title: 'FBISE / BISE 250–300 Word Discursive & Analytical Essays',
-    summary: 'Craft tightly thesis-driven Matric/FSc essays with real Pakistani civic evidence and zero cramming.',
-    deliveryWave: 3,
-    estimatedTotalMin: 32,
-    targetAos: ['W2_organize_structure', 'BOARD_slo_precis_translation'],
-    errorGenomeFocus: ['EG-OB-06', 'EG-OB-08'],
-    trackRelevance: ['pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_DIPLOMATIC],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob5-l8',
-    moduleId: 'ob5',
-    moduleCode: 'OB5',
-    orderIndex: 8,
-    title: 'Composition Redline Surgery: Band 3 Cliché Script -> Band 5 A*',
-    summary: 'Excise melodrama, plot drift, and comma splices across full 400-word benchmark essays.',
-    deliveryWave: 3,
-    estimatedTotalMin: 36,
-    targetAos: ['W1_articulate_experience', 'W3_vocab_sentence_range', 'W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-04', 'EG-OB-06', 'EG-OB-07'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-];
+const OB5_LESSONS: readonly OlevelLessonCatalogItem[] = OB5_LESSON_SLOTS;
 
 const OB6_LESSONS: readonly OlevelLessonCatalogItem[] = [
   {
@@ -768,6 +511,8 @@ export const OLEVEL_AUTHORED_LESSONS_BY_ID: Record<
     ...OB1_AUTHORED_LESSONS,
     ...OB2_AUTHORED_LESSONS,
     ...OB3_AUTHORED_LESSONS,
+    ...OB4_AUTHORED_LESSONS,
+    ...OB5_AUTHORED_LESSONS,
   ].map((entry) => [entry.slot.id, entry])
 );
 

@@ -26,6 +26,7 @@ import {
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import { OlevelPaper1ReadingSummaryStudio } from '@/components/features/olevel/OlevelPaper1ReadingSummaryStudio';
+import { OlevelPaper2WritingCompositionStudio } from '@/components/features/olevel/OlevelPaper2WritingCompositionStudio';
 import {
   createAudioRecorder,
   mapAudioError,
@@ -61,6 +62,7 @@ import type {
   OlevelLessonProgressRecord,
   OlevelModuleCode,
   OlevelPaper1SubmissionPayload,
+  OlevelPaper2SubmissionPayload,
 } from '@/types/olevel';
 
 interface OlevelLessonWorkspaceClientProps {
@@ -267,6 +269,30 @@ export function OlevelLessonWorkspaceClient({
     });
   }
 
+  function handleSubmitPaper2Studio(payload: OlevelPaper2SubmissionPayload) {
+    startTransition(async () => {
+      const res = await saveOlevelLessonStageAction({
+        lessonId: slot.id,
+        moduleId: slot.moduleId,
+        stageIndex: 3,
+        examTrack: initialTrack,
+        paper2Submission: payload,
+      });
+      if (!res.ok) {
+        showToast(res.error ?? 'Could not grade Paper 2 submission.', 'warn');
+        return;
+      }
+      setStudioResult(res);
+      setCompletedStages(res.completedStages);
+      showToast(
+        res.stagePassed
+          ? `Paper 2 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
+          : `Scored ${res.scorePct}% — review the examiner rubric findings below to pass Stage 4.`,
+        res.stagePassed ? 'success' : 'warn'
+      );
+    });
+  }
+
   function handleSubmitRecall() {
     startTransition(async () => {
       const res = await saveOlevelLessonStageAction({
@@ -455,6 +481,7 @@ export function OlevelLessonWorkspaceClient({
     markSchemeContrast,
     commandWordTriage,
     paper1Studio,
+    paper2Studio,
     timedScriptStudio,
     genomeRecall,
   } = authoredLesson.content;
@@ -871,9 +898,18 @@ export function OlevelLessonWorkspaceClient({
         </section>
       ) : null}
 
-      {/* STAGE 4 — PAPER 1 SPLIT-SCREEN STUDIO (OB2/OB3) OR TIMED SCRIPT STUDIO (OB1) */}
+      {/* STAGE 4 — PAPER 2 3-TAB STUDIO (OB4/OB5), PAPER 1 STUDIO (OB2/OB3), OR TIMED SCRIPT STUDIO (OB1) */}
       {activeStage === 3 ? (
-        paper1Studio ? (
+        paper2Studio ? (
+          <OlevelPaper2WritingCompositionStudio
+            spec={paper2Studio}
+            isSubmitting={isPending}
+            evaluation={studioResult?.paper2Evaluation ?? null}
+            stageCompleted={completedStages.includes(3)}
+            onSubmitPaper2={handleSubmitPaper2Studio}
+            onProceedToStage5={() => goToStage(4)}
+          />
+        ) : paper1Studio ? (
           <OlevelPaper1ReadingSummaryStudio
             spec={paper1Studio}
             isSubmitting={isPending}

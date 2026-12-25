@@ -12,6 +12,7 @@ import {
   normalizeOlevelCompletedStages,
 } from '@/lib/olevel/mark-scheme-math';
 import { evaluateOlevelPaper1Submission } from '@/lib/olevel/paper1-reading-evaluator';
+import { evaluateOlevelPaper2Submission } from '@/lib/olevel/paper2-writing-evaluator';
 import {
   buildEmptyOlevelLessonProgress,
   getDevPreviewOlevelStore,
@@ -25,6 +26,7 @@ import {
 import type {
   OlevelDiagnosticEvaluation,
   OlevelPaper1EvaluationResult,
+  OlevelPaper2EvaluationResult,
   OlevelScriptSignalAnalysis,
   OlevelSkillModuleId,
 } from '@/types/olevel';
@@ -272,6 +274,19 @@ const paper1SubmissionSchema = z.object({
   spokenDefenseText: z.string().max(2000).optional(),
 });
 
+const paper2SubmissionSchema = z.object({
+  activeTab: z.enum(['timed_studio', 'redline_surgery', 'blind_calibration']),
+  selectedTitleId: z.string().max(60).optional(),
+  plannerNotes: z.record(z.string(), z.string().max(600)).optional(),
+  draftText: z.string().max(5000).optional(),
+  redlineDraftText: z.string().max(4000).optional(),
+  calibrationScriptId: z.string().max(60).optional(),
+  guessedReadingOrContentMarks: z.number().int().min(0).max(20).optional(),
+  guessedWritingOrStyleMarks: z.number().int().min(0).max(30).optional(),
+  selectedRationale: z.string().max(600).optional(),
+  spokenPitchText: z.string().max(2000).optional(),
+});
+
 const saveOlevelStageSchema = z.object({
   lessonId: z.string().min(3).max(40),
   moduleId: OLEVEL_MODULE_ENUM,
@@ -281,6 +296,7 @@ const saveOlevelStageSchema = z.object({
   scriptText: z.string().max(4000).optional(),
   spokenDefenseText: z.string().max(2000).optional(),
   paper1Submission: paper1SubmissionSchema.optional(),
+  paper2Submission: paper2SubmissionSchema.optional(),
   recallAnswers: z.record(z.string(), z.string()).optional(),
 });
 
@@ -293,6 +309,7 @@ export interface SaveOlevelLessonStageResult {
   estimatedGradeLabel?: string;
   signalAnalysis?: OlevelScriptSignalAnalysis;
   paper1Evaluation?: OlevelPaper1EvaluationResult;
+  paper2Evaluation?: OlevelPaper2EvaluationResult;
   anchorHits?: string[];
   missedRecallIds?: string[];
   xpAwarded: number;
@@ -345,6 +362,7 @@ export async function saveOlevelLessonStageAction(
   let estimatedGradeLabel: string | undefined;
   let signalAnalysis: OlevelScriptSignalAnalysis | undefined;
   let paper1Evaluation: OlevelPaper1EvaluationResult | undefined;
+  let paper2Evaluation: OlevelPaper2EvaluationResult | undefined;
   let anchorHits: string[] | undefined;
   let missedRecallIds: string[] | undefined;
   const recallRowsToSeed: Array<{
@@ -353,7 +371,23 @@ export async function saveOlevelLessonStageAction(
   }> = [];
 
   if (stageIndex === 3) {
-    if (authored.content.paper1Studio && parsed.data.paper1Submission) {
+    if (authored.content.paper2Studio && parsed.data.paper2Submission) {
+      const evalResult = evaluateOlevelPaper2Submission(
+        authored.content.paper2Studio,
+        parsed.data.paper2Submission
+      );
+      paper2Evaluation = evalResult;
+      scorePct = evalResult.overallPct;
+      estimatedGradeLabel = evalResult.estimatedGradeLabel;
+      stagePassed = evalResult.passed;
+
+      for (const genomeId of evalResult.triggeredGenomeIds) {
+        recallRowsToSeed.push({
+          itemKey: `paper2-${parsed.data.paper2Submission.activeTab}-${genomeId.toLowerCase()}`,
+          errorGenomeTag: genomeId,
+        });
+      }
+    } else if (authored.content.paper1Studio && parsed.data.paper1Submission) {
       const evalResult = evaluateOlevelPaper1Submission(
         authored.content.paper1Studio,
         parsed.data.paper1Submission
@@ -511,6 +545,7 @@ export async function saveOlevelLessonStageAction(
       estimatedGradeLabel,
       signalAnalysis,
       paper1Evaluation,
+      paper2Evaluation,
       anchorHits,
       missedRecallIds,
       xpAwarded,

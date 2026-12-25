@@ -496,6 +496,236 @@ export interface OlevelPaper1EvaluationResult {
   summaryBreakdown?: OlevelPaper1SummaryResult;
 }
 
+export type OlevelPaper2WorkbenchMode =
+  | 'directed_writing'
+  | 'composition_and_essay'
+  | 'redline_and_calibration';
+
+export type OlevelPaper2DirectedGenre =
+  | 'speech'
+  | 'formal_letter'
+  | 'formal_report'
+  | 'magazine_article'
+  | 'persona_journal'
+  | 'igcse_0510_email';
+
+export type OlevelPaper2CompositionGenre =
+  | 'descriptive'
+  | 'narrative'
+  | 'fbise_discursive_essay';
+
+export type OlevelPaper2TabKey =
+  | 'timed_studio'
+  | 'redline_surgery'
+  | 'blind_calibration';
+
+export interface OlevelPaper2StimulusText {
+  id: string;
+  label: string;
+  authorVoice: string;
+  text: string;
+  hiddenFlawHint: string;
+}
+
+export interface OlevelPaper2EvaluationAnchor {
+  id: string;
+  label: string;
+  sourceTextId: string;
+  keywordGroups: readonly (readonly string[])[];
+}
+
+export interface OlevelPaper2DirectedSpec {
+  genre: OlevelPaper2DirectedGenre;
+  audienceLabel: string;
+  registerLabel: string;
+  maxReadingMarks: number;
+  maxWritingMarks: number;
+  minWords: number;
+  maxWords: number;
+  formatChecklist: readonly string[];
+  taskInstruction: string;
+  stimulusTexts: readonly [OlevelPaper2StimulusText, OlevelPaper2StimulusText];
+  synthesisAnchors: readonly OlevelPaper2EvaluationAnchor[];
+  modelBand5Script: string;
+}
+
+export interface OlevelPaper2PlannerBox {
+  id: string;
+  zoneLabel: string;
+  guidance: string;
+  placeholder: string;
+}
+
+export interface OlevelPaper2CompositionTitleOption {
+  id: string;
+  genre: OlevelPaper2CompositionGenre;
+  label: string;
+  titleText: string;
+}
+
+export interface OlevelPaper2CompositionSpec {
+  primaryGenre: OlevelPaper2CompositionGenre;
+  maxContentMarks: number;
+  maxStyleMarks: number;
+  minWords: number;
+  maxWords: number;
+  taskInstruction: string;
+  titleOptions: readonly OlevelPaper2CompositionTitleOption[];
+  plannerBoxes: readonly [
+    OlevelPaper2PlannerBox,
+    OlevelPaper2PlannerBox,
+    OlevelPaper2PlannerBox,
+    OlevelPaper2PlannerBox,
+  ];
+  formatChecklist: readonly string[];
+  modelBand5Title: string;
+  modelBand5Script: string;
+}
+
+export interface OlevelPaper2RedlineDefect {
+  id: string;
+  genomeId: OlevelErrorGenomeId;
+  label: string;
+  flawedSnippetPattern: string;
+  fixHint: string;
+}
+
+export interface OlevelPaper2RedlineChallenge {
+  id: string;
+  title: string;
+  category: 'directed_writing' | 'composition';
+  startingBandLabel: string;
+  targetBandLabel: string;
+  minWords: number;
+  maxWords: number;
+  stimulusContext: string;
+  flawedBand3Script: string;
+  defects: readonly OlevelPaper2RedlineDefect[];
+  upgradedBand5Reference: string;
+}
+
+export interface OlevelPaper2CalibrationScript {
+  id: string;
+  category: 'directed_writing' | 'composition';
+  examLabel: string;
+  taskSummary: string;
+  candidateExcerpt: string;
+  maxReadingOrContentMarks: number;
+  maxWritingOrStyleMarks: number;
+  officialReadingOrContentMarks: number;
+  officialWritingOrStyleMarks: number;
+  officialTotalMarks: number;
+  officialGradeLabel: string;
+  rationaleOptions: readonly [string, string, string];
+  correctRationale: string;
+  examinerCommentary: string;
+}
+
+export interface OlevelPaper2StudioSpec {
+  mode: OlevelPaper2WorkbenchMode;
+  defaultTab: OlevelPaper2TabKey;
+  paperLabel: string;
+  examConditionLabel: string;
+  directedSpec?: OlevelPaper2DirectedSpec;
+  compositionSpec?: OlevelPaper2CompositionSpec;
+  redlineChallenge: OlevelPaper2RedlineChallenge;
+  recommendedCalibrationIds: readonly string[];
+  spokenPitchQuestion: string;
+}
+
+export interface OlevelPaper2SubmissionPayload {
+  activeTab: OlevelPaper2TabKey;
+  selectedTitleId?: string;
+  plannerNotes?: Record<string, string>;
+  draftText?: string;
+  redlineDraftText?: string;
+  calibrationScriptId?: string;
+  guessedReadingOrContentMarks?: number;
+  guessedWritingOrStyleMarks?: number;
+  selectedRationale?: string;
+  spokenPitchText?: string;
+}
+
+export interface OlevelPaper2DirectedBreakdown {
+  genre: OlevelPaper2DirectedGenre;
+  readingEvaluationMarks: number;
+  maxReadingMarks: number;
+  writingStyleMarks: number;
+  maxWritingMarks: number;
+  wordCount: number;
+  minWords: number;
+  maxWords: number;
+  genreConventionPassed: boolean;
+  genreConventionFeedback: string;
+  matchedSynthesisLabels: string[];
+  missedSynthesisLabels: string[];
+  hasCounterEvaluation: boolean;
+  liftedSpans: string[];
+  colonialCalqueHits: string[];
+  commaSpliceCount: number;
+  sentenceVarietyScore: number;
+}
+
+export interface OlevelPaper2CompositionBreakdown {
+  genre: OlevelPaper2CompositionGenre;
+  contentStructureMarks: number;
+  maxContentMarks: number;
+  styleAccuracyMarks: number;
+  maxStyleMarks: number;
+  wordCount: number;
+  minWords: number;
+  maxWords: number;
+  plannerBoxesCompleted: number;
+  sensoryVerbCount: number;
+  plotDriftDetected: boolean;
+  clicheHits: string[];
+  commaSpliceCount: number;
+  tenseShiftDetected: boolean;
+  sentenceLengthStdDev: number;
+  sophisticatedPunctuationCount: number;
+}
+
+export interface OlevelPaper2RedlineBreakdown {
+  wordCount: number;
+  minWords: number;
+  maxWords: number;
+  excisedDefectIds: string[];
+  remainingDefects: Array<{
+    id: string;
+    genomeId: OlevelErrorGenomeId;
+    label: string;
+    fixHint: string;
+  }>;
+  upgradedMarksOutOf25: number;
+}
+
+export interface OlevelPaper2CalibrationBreakdown {
+  scriptId: string;
+  studentTotalMarks: number;
+  officialTotalMarks: number;
+  markDelta: number;
+  withinTolerance: boolean;
+  rationaleCorrect: boolean;
+  officialGradeLabel: string;
+  examinerCommentary: string;
+}
+
+export interface OlevelPaper2EvaluationResult {
+  activeTab: OlevelPaper2TabKey;
+  marksAwarded: number;
+  maxMarks: number;
+  overallPct: number;
+  estimatedGradeLabel: string;
+  passed: boolean;
+  criticalBlockers: string[];
+  triggeredGenomeIds: OlevelErrorGenomeId[];
+  findings: OlevelScriptSignalFinding[];
+  directedBreakdown?: OlevelPaper2DirectedBreakdown;
+  compositionBreakdown?: OlevelPaper2CompositionBreakdown;
+  redlineBreakdown?: OlevelPaper2RedlineBreakdown;
+  calibrationBreakdown?: OlevelPaper2CalibrationBreakdown;
+}
+
 export interface OlevelAuthoredLessonContent {
   examinerBriefing: {
     principalExaminerTruth: string;
@@ -524,6 +754,7 @@ export interface OlevelAuthoredLessonContent {
     ];
   };
   paper1Studio?: OlevelPaper1StudioSpec;
+  paper2Studio?: OlevelPaper2StudioSpec;
   timedScriptStudio: OlevelTimedStudioSpec;
   genomeRecall: {
     targetSeconds: number;
