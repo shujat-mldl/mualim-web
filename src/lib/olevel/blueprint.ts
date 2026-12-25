@@ -3,6 +3,7 @@ import { OB2_AUTHORED_LESSONS, OB2_LESSON_SLOTS } from './corpus-ob2.ts';
 import { OB3_AUTHORED_LESSONS, OB3_LESSON_SLOTS } from './corpus-ob3.ts';
 import { OB4_AUTHORED_LESSONS, OB4_LESSON_SLOTS } from './corpus-ob4.ts';
 import { OB5_AUTHORED_LESSONS, OB5_LESSON_SLOTS } from './corpus-ob5.ts';
+import { OB6_AUTHORED_LESSONS, OB6_LESSON_SLOTS } from './corpus-ob6.ts';
 import type {
   OlevelAuthoredLessonEntry,
   OlevelGenreDossierItem,
@@ -15,34 +16,10 @@ import type {
 /**
  * Complete 8-Module Cambridge O-Level (1123), IGCSE (0500 / 0510) &
  * Pakistani Board (FBISE / BISE) Curriculum Blueprint:
- *   - OB1..OB6: 40 total skill lessons (34 authored live across OB1–OB5; 6 planned OB6)
+ *   - OB1..OB6: 40 total skill lessons (40/40 = 100% authored live across OB1–OB6!)
  *   - OB7: 12 Genre, Command-Word, Sensory Lexis & Writer's-Effect Dossiers
  *   - OB8: 6 Timed Mock & Spaced Recall Arena slots
  */
-
-const BRIDGE_PARAPHRASE = {
-  coreUnitId: 'u7',
-  coreLessonId: 'u7-l2',
-  coreUnitNumber: 19,
-  coreLessonTitle: 'Paraphrasing Accurately in Your Own Words',
-  prerequisiteSkillLabel: 'Own-Words Paraphrasing',
-} as const;
-
-const BRIDGE_FORMAL = {
-  coreUnitId: 'u5',
-  coreLessonId: 'u5-l2',
-  coreUnitNumber: 14,
-  coreLessonTitle: 'Writing a Clear Formal Email',
-  prerequisiteSkillLabel: 'Modern Formal Register',
-} as const;
-
-const BRIDGE_SPEAK = {
-  coreUnitId: 'u6',
-  coreLessonId: 'u6-l2',
-  coreUnitNumber: 15,
-  coreLessonTitle: 'Handling Follow-Up Questions Calmly',
-  prerequisiteSkillLabel: 'Spontaneous Spoken Defense',
-} as const;
 
 const OB2_LESSONS: readonly OlevelLessonCatalogItem[] = OB2_LESSON_SLOTS;
 
@@ -52,98 +29,7 @@ const OB4_LESSONS: readonly OlevelLessonCatalogItem[] = OB4_LESSON_SLOTS;
 
 const OB5_LESSONS: readonly OlevelLessonCatalogItem[] = OB5_LESSON_SLOTS;
 
-const OB6_LESSONS: readonly OlevelLessonCatalogItem[] = [
-  {
-    id: 'ob6-l1',
-    moduleId: 'ob6',
-    moduleCode: 'OB6',
-    orderIndex: 1,
-    title: 'FBISE SLO Section A Grammar: Clauses, Phrases & Transitional Devices',
-    summary: 'Score 20/20 on unseen SLO objective grammar without rote memorization.',
-    deliveryWave: 4,
-    estimatedTotalMin: 28,
-    targetAos: ['BOARD_slo_precis_translation', 'W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-07'],
-    trackRelevance: ['pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_FORMAL],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob6-l2',
-    moduleId: 'ob6',
-    moduleCode: 'OB6',
-    orderIndex: 2,
-    title: 'Poetry Stanza Reference, Context & Literal-to-Analytical Paraphrase',
-    summary: 'Paraphrase unseen and syllabus stanzas smoothly without clunky archaic inversions.',
-    deliveryWave: 4,
-    estimatedTotalMin: 30,
-    targetAos: ['BOARD_slo_precis_translation', 'R4_writers_effects'],
-    errorGenomeFocus: ['EG-OB-03'],
-    trackRelevance: ['pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob6-l3',
-    moduleId: 'ob6',
-    moduleCode: 'OB6',
-    orderIndex: 3,
-    title: 'Idiomatic Urdu-to-English Passage Translation (Tense & Preposition Lock)',
-    summary: 'Translate continuous Urdu paragraphs into natural English free of literal L1 calques.',
-    deliveryWave: 4,
-    estimatedTotalMin: 32,
-    targetAos: ['BOARD_slo_precis_translation', 'W5_spag_accuracy'],
-    errorGenomeFocus: ['EG-OB-08', 'EG-OB-10'],
-    trackRelevance: ['pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob6-l4',
-    moduleId: 'ob6',
-    moduleCode: 'OB6',
-    orderIndex: 4,
-    title: 'IGCSE 0510 Paper 2 Listening: Self-Correction & Attitude Traps',
-    summary: 'Track speaker U-turns, implied agreement, and gap-fill word limits in 0510 Listening.',
-    deliveryWave: 4,
-    estimatedTotalMin: 32,
-    targetAos: ['R2_implicit_attitude', 'R1_explicit'],
-    errorGenomeFocus: ['EG-OB-09'],
-    trackRelevance: ['igcse_0510'],
-    coreUnitBridges: [BRIDGE_SPEAK],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob6-l5',
-    moduleId: 'ob6',
-    moduleCode: 'OB6',
-    orderIndex: 5,
-    title: 'IGCSE 0510 / 0500 Oral Endorsement: 2-Min Talk & Examiner Probing',
-    summary: 'Deliver crisp 2-minute topic talks and handle live examiner follow-ups for Grade 1 High.',
-    deliveryWave: 4,
-    estimatedTotalMin: 34,
-    targetAos: ['SL_oral_endorsement'],
-    errorGenomeFocus: ['EG-OB-12'],
-    trackRelevance: ['igcse_0510', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_SPEAK],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob6-l6',
-    moduleId: 'ob6',
-    moduleCode: 'OB6',
-    orderIndex: 6,
-    title: '2-Up Classmate Oral Viva & Spoken Essay Defense Lab',
-    summary: 'Rehearse examiner-vs-candidate questioning with live Whisper prosody feedback.',
-    deliveryWave: 4,
-    estimatedTotalMin: 34,
-    targetAos: ['SL_oral_endorsement', 'R3_analyze_evaluate'],
-    errorGenomeFocus: ['EG-OB-12', 'EG-OB-05'],
-    trackRelevance: ['igcse_0510', 'igcse_0500', 'cambridge_1123'],
-    coreUnitBridges: [BRIDGE_SPEAK],
-    contentStatus: 'planned',
-  },
-];
+const OB6_LESSONS: readonly OlevelLessonCatalogItem[] = OB6_LESSON_SLOTS;
 
 export const OB7_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
   {
@@ -513,6 +399,7 @@ export const OLEVEL_AUTHORED_LESSONS_BY_ID: Record<
     ...OB3_AUTHORED_LESSONS,
     ...OB4_AUTHORED_LESSONS,
     ...OB5_AUTHORED_LESSONS,
+    ...OB6_AUTHORED_LESSONS,
   ].map((entry) => [entry.slot.id, entry])
 );
 

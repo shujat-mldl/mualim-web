@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import { OlevelBoardOralMasteryStudio } from '@/components/features/olevel/OlevelBoardOralMasteryStudio';
 import { OlevelPaper1ReadingSummaryStudio } from '@/components/features/olevel/OlevelPaper1ReadingSummaryStudio';
 import { OlevelPaper2WritingCompositionStudio } from '@/components/features/olevel/OlevelPaper2WritingCompositionStudio';
 import {
@@ -57,6 +58,7 @@ import {
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   OlevelAuthoredLessonEntry,
+  OlevelBoardOralSubmissionPayload,
   OlevelExamTrackId,
   OlevelLessonCatalogItem,
   OlevelLessonProgressRecord,
@@ -293,6 +295,32 @@ export function OlevelLessonWorkspaceClient({
     });
   }
 
+  function handleSubmitBoardOralStudio(
+    payload: OlevelBoardOralSubmissionPayload
+  ) {
+    startTransition(async () => {
+      const res = await saveOlevelLessonStageAction({
+        lessonId: slot.id,
+        moduleId: slot.moduleId,
+        stageIndex: 3,
+        examTrack: initialTrack,
+        boardOralSubmission: payload,
+      });
+      if (!res.ok) {
+        showToast(res.error ?? 'Could not grade Stage 4 submission.', 'warn');
+        return;
+      }
+      setStudioResult(res);
+      setCompletedStages(res.completedStages);
+      showToast(
+        res.stagePassed
+          ? `Stage 4 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
+          : `Scored ${res.scorePct}% — repair the examiner findings below to pass Stage 4.`,
+        res.stagePassed ? 'success' : 'warn'
+      );
+    });
+  }
+
   function handleSubmitRecall() {
     startTransition(async () => {
       const res = await saveOlevelLessonStageAction({
@@ -482,6 +510,7 @@ export function OlevelLessonWorkspaceClient({
     commandWordTriage,
     paper1Studio,
     paper2Studio,
+    boardOralStudio,
     timedScriptStudio,
     genomeRecall,
   } = authoredLesson.content;
@@ -898,9 +927,18 @@ export function OlevelLessonWorkspaceClient({
         </section>
       ) : null}
 
-      {/* STAGE 4 — PAPER 2 3-TAB STUDIO (OB4/OB5), PAPER 1 STUDIO (OB2/OB3), OR TIMED SCRIPT STUDIO (OB1) */}
+      {/* STAGE 4 — OB6 BOARD/ORAL STUDIO, PAPER 2 STUDIO, PAPER 1 STUDIO, OR TIMED SCRIPT STUDIO */}
       {activeStage === 3 ? (
-        paper2Studio ? (
+        boardOralStudio ? (
+          <OlevelBoardOralMasteryStudio
+            spec={boardOralStudio}
+            isSubmitting={isPending}
+            evaluation={studioResult?.boardOralEvaluation ?? null}
+            stageCompleted={completedStages.includes(3)}
+            onSubmitBoardOral={handleSubmitBoardOralStudio}
+            onProceedToStage5={() => goToStage(4)}
+          />
+        ) : paper2Studio ? (
           <OlevelPaper2WritingCompositionStudio
             spec={paper2Studio}
             isSubmitting={isPending}

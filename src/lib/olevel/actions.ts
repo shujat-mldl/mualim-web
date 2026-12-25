@@ -11,6 +11,7 @@ import {
   analyzeOlevelScriptSignals,
   normalizeOlevelCompletedStages,
 } from '@/lib/olevel/mark-scheme-math';
+import { evaluateOlevelBoardOralSubmission } from '@/lib/olevel/board-oral-evaluator';
 import { evaluateOlevelPaper1Submission } from '@/lib/olevel/paper1-reading-evaluator';
 import { evaluateOlevelPaper2Submission } from '@/lib/olevel/paper2-writing-evaluator';
 import {
@@ -24,6 +25,7 @@ import {
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 import type {
+  OlevelBoardOralEvaluationResult,
   OlevelDiagnosticEvaluation,
   OlevelPaper1EvaluationResult,
   OlevelPaper2EvaluationResult,
@@ -287,6 +289,30 @@ const paper2SubmissionSchema = z.object({
   spokenPitchText: z.string().max(2000).optional(),
 });
 
+const boardOralSubmissionSchema = z.object({
+  mode: z.enum([
+    'fbise_slo_grammar_and_stanza',
+    'urdu_to_english_translation',
+    'igcse_0510_listening',
+    'oral_endorsement_and_coop_viva',
+  ]),
+  sloAnswers: z.record(z.string(), z.string().max(260)).optional(),
+  referenceContextText: z.string().max(1500).optional(),
+  paraphraseAnalysisText: z.string().max(3000).optional(),
+  englishTranslationText: z.string().max(3000).optional(),
+  listeningAnswers: z.record(z.string(), z.string().max(260)).optional(),
+  oralTranscriptTurns: z
+    .array(
+      z.object({
+        text: z.string().max(2400),
+        durationSec: z.number().min(0).max(300).optional(),
+      })
+    )
+    .max(10)
+    .optional(),
+  peerChecklistCompletedIds: z.array(z.string().max(80)).max(10).optional(),
+});
+
 const saveOlevelStageSchema = z.object({
   lessonId: z.string().min(3).max(40),
   moduleId: OLEVEL_MODULE_ENUM,
@@ -297,6 +323,7 @@ const saveOlevelStageSchema = z.object({
   spokenDefenseText: z.string().max(2000).optional(),
   paper1Submission: paper1SubmissionSchema.optional(),
   paper2Submission: paper2SubmissionSchema.optional(),
+  boardOralSubmission: boardOralSubmissionSchema.optional(),
   recallAnswers: z.record(z.string(), z.string()).optional(),
 });
 
@@ -310,6 +337,7 @@ export interface SaveOlevelLessonStageResult {
   signalAnalysis?: OlevelScriptSignalAnalysis;
   paper1Evaluation?: OlevelPaper1EvaluationResult;
   paper2Evaluation?: OlevelPaper2EvaluationResult;
+  boardOralEvaluation?: OlevelBoardOralEvaluationResult;
   anchorHits?: string[];
   missedRecallIds?: string[];
   xpAwarded: number;
@@ -363,6 +391,7 @@ export async function saveOlevelLessonStageAction(
   let signalAnalysis: OlevelScriptSignalAnalysis | undefined;
   let paper1Evaluation: OlevelPaper1EvaluationResult | undefined;
   let paper2Evaluation: OlevelPaper2EvaluationResult | undefined;
+  let boardOralEvaluation: OlevelBoardOralEvaluationResult | undefined;
   let anchorHits: string[] | undefined;
   let missedRecallIds: string[] | undefined;
   const recallRowsToSeed: Array<{
@@ -371,7 +400,23 @@ export async function saveOlevelLessonStageAction(
   }> = [];
 
   if (stageIndex === 3) {
-    if (authored.content.paper2Studio && parsed.data.paper2Submission) {
+    if (authored.content.boardOralStudio && parsed.data.boardOralSubmission) {
+      const evalResult = evaluateOlevelBoardOralSubmission(
+        authored.content.boardOralStudio,
+        parsed.data.boardOralSubmission
+      );
+      boardOralEvaluation = evalResult;
+      scorePct = evalResult.overallPct;
+      estimatedGradeLabel = evalResult.estimatedGradeLabel;
+      stagePassed = evalResult.passed;
+
+      for (const genomeId of evalResult.triggeredGenomeIds) {
+        recallRowsToSeed.push({
+          itemKey: `board-oral-${parsed.data.boardOralSubmission.mode}-${genomeId.toLowerCase()}`,
+          errorGenomeTag: genomeId,
+        });
+      }
+    } else if (authored.content.paper2Studio && parsed.data.paper2Submission) {
       const evalResult = evaluateOlevelPaper2Submission(
         authored.content.paper2Studio,
         parsed.data.paper2Submission
@@ -546,6 +591,7 @@ export async function saveOlevelLessonStageAction(
       signalAnalysis,
       paper1Evaluation,
       paper2Evaluation,
+      boardOralEvaluation,
       anchorHits,
       missedRecallIds,
       xpAwarded,
@@ -667,6 +713,8 @@ export async function saveOlevelLessonStageAction(
     estimatedGradeLabel,
     signalAnalysis,
     paper1Evaluation,
+    paper2Evaluation,
+    boardOralEvaluation,
     anchorHits,
     missedRecallIds,
     xpAwarded,

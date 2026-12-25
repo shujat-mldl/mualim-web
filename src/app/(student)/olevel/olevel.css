@@ -1338,6 +1338,195 @@
   gap: 10px;
 }
 
+/* ============================================================================
+ * Wave OB-4: OB6 Board SLO, Stanza, Urdu Translation, 0510 Listening & Oral Studio
+ * ========================================================================== */
+
+.olevel-board-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.olevel-board-workbench-pane {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-urdu-translation-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FFFDF7;
+  border: 1.5px solid #F5C469;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.olevel-urdu-translation-bdi {
+  display: inline-block;
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 17px;
+  line-height: 2.25;
+  color: #0F172A;
+}
+
+.olevel-stanza-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.olevel-stanza-line {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #0F172A;
+}
+
+.olevel-stanza-line-gutter {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  text-align: right;
+  user-select: none;
+}
+
+.olevel-listening-player {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F0FDFA;
+  border: 1.5px solid #99F6E4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.olevel-speaker-turn-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+}
+
+.olevel-speaker-turn-chip.is-speaking {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.olevel-coop-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.olevel-coop-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #334155;
+  cursor: pointer;
+}
+
+.olevel-coop-tab.is-active {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.olevel-move-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.olevel-move-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+}
+
+.olevel-move-pill.is-unlocked {
+  background: #ECFDF5;
+  border-color: #34D399;
+  color: #065F46;
+}
+
+.olevel-peer-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0F172A;
+  cursor: pointer;
+}
+
+.olevel-oral-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.olevel-oral-bubble {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+}
+
+.olevel-oral-bubble.is-examiner {
+  background: #F0FDFA;
+  border-color: #99F6E4;
+}
+
+.olevel-oral-bubble.is-candidate {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+}
+
 @media (max-width: 1320px) and (min-width: 1080px) {
   .olevel-calibration-sliders-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1350,6 +1539,7 @@
   .olevel-studio-split,
   .olevel-paper1-split,
   .olevel-paper2-split,
+  .olevel-board-split,
   .olevel-contrast-grid,
   .olevel-prescription-grid,
   .olevel-calibration-sliders-grid {
@@ -1370,6 +1560,12 @@
   }
 
   .olevel-paper2-editor-pane {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .olevel-board-workbench-pane {
     position: static;
     max-height: none;
     overflow-y: visible;
@@ -1403,6 +1599,12 @@
   }
 
   .olevel-paper2-editor-pane {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .olevel-board-workbench-pane {
     position: static !important;
     max-height: none !important;
     overflow-y: visible !important;

@@ -726,6 +726,204 @@ export interface OlevelPaper2EvaluationResult {
   calibrationBreakdown?: OlevelPaper2CalibrationBreakdown;
 }
 
+export type OlevelBoardOralMode =
+  | 'fbise_slo_grammar_and_stanza'
+  | 'urdu_to_english_translation'
+  | 'igcse_0510_listening'
+  | 'oral_endorsement_and_coop_viva';
+
+export type OlevelSloCognitiveLevel =
+  | 'Knowledge'
+  | 'Understanding'
+  | 'Application';
+
+export interface OlevelSloGrammarQuestion {
+  id: string;
+  orderIndex: number;
+  cognitiveLevel: OlevelSloCognitiveLevel;
+  skillTag: string;
+  sentenceStem: string;
+  questionText: string;
+  options: readonly [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+}
+
+export interface OlevelPoetryStanzaSpec {
+  poemTitle: string;
+  poetLabel: string;
+  stanzaLines: readonly string[];
+  referenceAnchors: readonly {
+    id: string;
+    label: string;
+    keywordGroups: readonly (readonly string[])[];
+  }[];
+  paraphraseAnchors: readonly {
+    id: string;
+    label: string;
+    keywordGroups: readonly (readonly string[])[];
+  }[];
+  modelReferenceContext: string;
+  modelAnalyticalParaphrase: string;
+}
+
+export interface OlevelUrduTranslationClauseAnchor {
+  id: string;
+  clauseNumber: number;
+  urduClause: string;
+  label: string;
+  keywordGroups: readonly (readonly string[])[];
+}
+
+export interface OlevelUrduTranslationSpec {
+  passageTitle: string;
+  urduPassageFull: string;
+  requiredAnchorTense: 'past' | 'present';
+  tenseGuidance: string;
+  clauseAnchors: readonly OlevelUrduTranslationClauseAnchor[];
+  modelEnglishTranslation: string;
+}
+
+export interface OlevelListeningTurn {
+  id: string;
+  speaker: string;
+  roleLabel: string;
+  text: string;
+}
+
+export interface OlevelListeningQuestion {
+  id: string;
+  orderIndex: number;
+  questionType: 'mcq' | 'gap_fill';
+  trapBadge: string;
+  questionText: string;
+  options?: readonly [string, string, string, string];
+  correctAnswer: string;
+  acceptedGapPatterns?: readonly string[];
+  maxWords?: number;
+  distractorTrapWords?: readonly string[];
+  explanation: string;
+}
+
+export interface OlevelListening0510Spec {
+  trackTitle: string;
+  scenarioIntro: string;
+  turns: readonly OlevelListeningTurn[];
+  questions: readonly OlevelListeningQuestion[];
+}
+
+export type OlevelOralDiscourseMove =
+  | 'STRUCTURED_OPENING_CLAIM'
+  | 'CONCRETE_EXAMPLE_OR_CAUSAL_MECHANISM'
+  | 'NUANCED_CONCESSION_OR_COUNTER_PERSPECTIVE';
+
+export interface OlevelOralTurnDelta {
+  turnIndex: number;
+  candidateExcerpt: string;
+  newlyUnlockedMoves: OlevelOralDiscourseMove[];
+  wordCount: number;
+  unexpandedRisk: boolean;
+  monotoneOrScriptRisk: boolean;
+}
+
+export interface OlevelOralExaminerState {
+  unlockedMoves: OlevelOralDiscourseMove[];
+  turnCount: number;
+  unexpandedTurnCount: number;
+  monotoneRiskCount: number;
+  grade1HighReady: boolean;
+  trajectory: OlevelOralTurnDelta[];
+}
+
+export interface OlevelOralEndorsementSpec {
+  topicId: string;
+  topicTitle: string;
+  candidateCardCue: string;
+  talkingPoints: readonly string[];
+  openingExaminerQuestion: string;
+  supportsCoopLab: boolean;
+  peerRubricChecklist?: readonly string[];
+  modelGrade1HighResponse: string;
+}
+
+export interface OlevelBoardOralStudioSpec {
+  mode: OlevelBoardOralMode;
+  studioLabel: string;
+  examConditionLabel: string;
+  sloGrammarQuestions?: readonly OlevelSloGrammarQuestion[];
+  stanzaSpec?: OlevelPoetryStanzaSpec;
+  translationSpec?: OlevelUrduTranslationSpec;
+  listeningSpec?: OlevelListening0510Spec;
+  oralSpec?: OlevelOralEndorsementSpec;
+}
+
+export interface OlevelBoardOralSubmissionPayload {
+  mode: OlevelBoardOralMode;
+  sloAnswers?: Record<string, string>;
+  referenceContextText?: string;
+  paraphraseAnalysisText?: string;
+  englishTranslationText?: string;
+  listeningAnswers?: Record<string, string>;
+  oralTranscriptTurns?: Array<{
+    text: string;
+    durationSec?: number;
+  }>;
+  oralState?: OlevelOralExaminerState;
+  peerChecklistCompletedIds?: string[];
+}
+
+export interface OlevelBoardOralEvaluationResult {
+  mode: OlevelBoardOralMode;
+  marksAwarded: number;
+  maxMarks: number;
+  overallPct: number;
+  estimatedGradeLabel: string;
+  passed: boolean;
+  criticalBlockers: string[];
+  triggeredGenomeIds: OlevelErrorGenomeId[];
+  findings: OlevelScriptSignalFinding[];
+  sloBreakdown?: Array<{
+    id: string;
+    cognitiveLevel: OlevelSloCognitiveLevel;
+    skillTag: string;
+    correct: boolean;
+    explanation: string;
+  }>;
+  stanzaBreakdown?: {
+    referenceMarks: number;
+    maxReferenceMarks: number;
+    paraphraseMarks: number;
+    maxParaphraseMarks: number;
+    liftedSpans: string[];
+    archaicInversionHits: string[];
+    techniqueOnlyFlagged: boolean;
+  };
+  translationBreakdown?: {
+    matchedClauseLabels: string[];
+    missedClauseLabels: string[];
+    calqueHits: string[];
+    tenseLockPassed: boolean;
+  };
+  listeningBreakdown?: Array<{
+    id: string;
+    orderIndex: number;
+    correct: boolean;
+    exceededWordLimit: boolean;
+    hitDistractorTrap: boolean;
+    explanation: string;
+  }>;
+  oralBreakdown?: {
+    structureDevelopmentMarks: number;
+    vocabRegisterMarks: number;
+    interactiveResponsivenessMarks: number;
+    prosodyFlowMarks: number;
+    totalOutOf40: number;
+    endorsementGradeLabel: string;
+    unlockedMoves: OlevelOralDiscourseMove[];
+    monotoneOrUnexpandedFlagged: boolean;
+  };
+}
+
 export interface OlevelAuthoredLessonContent {
   examinerBriefing: {
     principalExaminerTruth: string;
@@ -755,6 +953,7 @@ export interface OlevelAuthoredLessonContent {
   };
   paper1Studio?: OlevelPaper1StudioSpec;
   paper2Studio?: OlevelPaper2StudioSpec;
+  boardOralStudio?: OlevelBoardOralStudioSpec;
   timedScriptStudio: OlevelTimedStudioSpec;
   genomeRecall: {
     targetSeconds: number;
