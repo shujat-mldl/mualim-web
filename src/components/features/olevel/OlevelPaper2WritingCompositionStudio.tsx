@@ -678,36 +678,32 @@ export function OlevelPaper2WritingCompositionStudio({
                   onChange={(e) => setDraftText(e.target.value)}
                 />
 
-                {/* Real-Time Error-Genome Alerts */}
+                {/* Real-Time Examiner Habit Alerts */}
                 {liveLifts.length > 0 ? (
                   <div className="olevel-finding-card">
-                    <strong>[EG-OB-01] Verbatim Stimulus Lift:</strong> Rebuild
-                    copied span (“{liveLifts[0]}”) in fresh own-words syntax.
+                    <strong>Own-Words Paraphrase Alert:</strong> Rebuild copied
+                    span (“{liveLifts[0]}”) in fresh own-words syntax.
                   </div>
                 ) : null}
 
                 {liveCalques.length > 0 ? (
                   <div className="olevel-finding-card">
-                    <strong>[EG-OB-08] Colonial / L1 Calque Alert:</strong>{' '}
-                    Replace “{liveCalques[0]}” with modern international
-                    English.
+                    <strong>Modern Formal Register Alert:</strong> Replace “
+                    {liveCalques[0]}” with modern international English.
                   </div>
                 ) : null}
 
                 {liveCliches.length > 0 ? (
                   <div className="olevel-finding-card">
-                    <strong>[EG-OB-06] Memorized Cliché Alert:</strong> Cut “
+                    <strong>Memorized Cliché Alert:</strong> Cut “
                     {liveCliches[0]}” and replace with grounded concrete detail.
                   </div>
                 ) : null}
 
                 {livePlotDrift ? (
                   <div className="olevel-finding-card">
-                    <strong>
-                      [EG-OB-04] Descriptive Plot-Drift Alert:
-                    </strong>{' '}
-                    Hold your camera on sensory atmosphere — remove sequential
-                    story actions!
+                    <strong>Descriptive Framing Alert:</strong> Hold your camera
+                    on sensory atmosphere — remove sequential story actions!
                   </div>
                 ) : null}
 

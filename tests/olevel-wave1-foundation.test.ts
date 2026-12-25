@@ -262,24 +262,24 @@ describe('Wave OB-1 — Stealth O-Level (1123), IGCSE (0500/0510) & Pakistani Bo
     const cssSrc = readRepoFile('src/app/(student)/olevel/olevel.css');
     const corpusSrc = readRepoFile('src/lib/olevel/corpus-ob1.ts');
 
-    // Minimalist single-gold-CTA hero, co-located Grade Verifier, Guided Path Bar + ★ Priority badges
+    // Minimalist decluttered hero (zero awkward Start/Baseline pills), co-located Grade Verifier, Guided Path Bar + ★ Priority badges
     const heroSlice =
       hubSrc.match(
         /<header className="olevel-hero-banner"[\s\S]*?<\/header>/
       )?.[0] ?? '';
     assert.equal(
       (heroSlice.match(/className="world-ielts-hero-pill"/g) ?? []).length,
-      1,
-      'O-Level hero must render strictly ONE solid-gold primary CTA pill'
+      0,
+      'O-Level hero must remove awkward inline Start/Continue pill'
     );
-    assert.match(heroSlice, /className="hero-ghost-action-pill"/);
+    assert.doesNotMatch(heroSlice, /className="hero-ghost-action-pill"/);
     assert.match(hubSrc, /viewBox="0 0 52 52"/);
     assert.match(hubSrc, /viewBox="0 0 48 48"/);
     assert.match(hubSrc, /viewBox="0 0 46 46"/);
     assert.match(hubSrc, /id="olevel-guided-path-bar"/);
     assert.match(hubSrc, /id="olevel-grade-verifier-panel"/);
     assert.match(hubSrc, /★ Priority #\{prescribedItem\.priorityRank\}/);
-    assert.equal((hubSrc.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    assert.equal((hubSrc.match(/<Modal\s+size="lg"/g) ?? []).length, 1);
 
     // Unified Units lesson workspace + connected filament stepper
     assert.match(workspaceSrc, /className="lesson-stage-header"/);

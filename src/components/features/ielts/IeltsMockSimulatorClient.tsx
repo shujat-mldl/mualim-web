@@ -1214,7 +1214,7 @@ export function IeltsMockSimulatorClient({
       <div className="ielts-lesson-top-bar">
         <Link href="/ielts" className="lesson-node-link">
           <ArrowLeft size={13} aria-hidden="true" />
-          <span>IELTS Studio · M8 Arena</span>
+          <span>IELTS Studio · Mock Arena</span>
         </Link>
 
         <div className="ielts-lesson-top-pills">
@@ -1238,11 +1238,11 @@ export function IeltsMockSimulatorClient({
         data-tour="ielts-sim-header"
       >
         <div className="ielts-mock-header-main">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div className="ielts-mock-header-identity">
             <SpeakUpCoachAvatar size={38} variant="natural" />
-            <div>
+            <div style={{ minWidth: 0, flex: 1 }}>
               <p className="ielts-lesson-kicker">
-                M8 Exam Simulation Crucible · Candidate: {studentFirstName}
+                Exam Simulation Arena · Candidate: {studentFirstName}
               </p>
               <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
             </div>

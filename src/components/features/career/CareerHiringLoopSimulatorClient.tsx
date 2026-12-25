@@ -757,13 +757,12 @@ export function CareerHiringLoopSimulatorClient({
             className="lesson-node-link"
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>Career Studio · C8 Arena</span>
+            <span>Career Studio · Mock Arena</span>
           </Link>
         </div>
         <div className="career-sim-top-pills">
           <span className="badge badge-stage-prominent mono">
-            {loopSet.slotId.toUpperCase()} · {loopSet.totalMinutes}m Capstone
-            Arena
+            {loopSet.totalMinutes}m Capstone Hiring Arena
           </span>
           <span className="badge badge-neutral">
             Candidate: {studentFirstName}
@@ -1649,8 +1648,8 @@ export function CareerHiringLoopSimulatorClient({
             </h2>
             <p className="career-subtitle">
               Evaluated on {CAREER_EMPLOYER_BAR_PROFILES[employerBar].fullName}
-              . Missed Error-Genome habits automatically schedule into C8-M1
-              Spaced Vault.
+              . Missed Error-Genome habits automatically schedule into your
+              Spaced Recall Vault.
             </p>
           </div>
           {scoreResult && (
@@ -1817,7 +1816,7 @@ export function CareerHiringLoopSimulatorClient({
                   href={`/career/simulations/c8-m1?track=${activeTrack}`}
                   className="btn btn-secondary btn-sm"
                 >
-                  Open C8-M1 Vault
+                  Open Spaced Recall Vault
                 </Link>
               </div>
             )}

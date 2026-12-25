@@ -248,28 +248,25 @@ export function OetLessonWorkspaceClient({
           <div className="lesson-stage-title-row">
             <div>
               <h1 className="lesson-stage-heading">
-                {moduleCode}-L{slot.orderIndex} · {slot.title}
+                Lesson {slot.orderIndex} · {slot.title}
               </h1>
               <div className="lesson-stage-meta">
                 <span className="badge badge-stage-prominent">
                   {moduleTitle}
                 </span>
-                <span>Wave OET-{slot.deliveryWave} Preview</span>
+                <span>Lesson Preview</span>
               </div>
             </div>
             <div className="lesson-stage-right-pills">
-              <span className="badge badge-amber mono">
-                Wave OET-{slot.deliveryWave}
-              </span>
+              <span className="badge badge-amber">Preview</span>
             </div>
           </div>
         </header>
         <section className="oet-stage-panel">
           <p className="oet-module-subtitle">{slot.summary}</p>
           <p className="oet-module-subtitle">
-            This skill studio launches in Wave OET-{slot.deliveryWave}. Explore
-            live Stage 1 lessons (O1-L1 through O1-L4) in the OET Healthcare
-            Hub now.
+            Explore live Unit 1 Foundation lessons in the OET Healthcare Hub
+            now.
           </p>
           <div>
             <Link href="/oet" className="btn btn-primary">

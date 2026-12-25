@@ -542,7 +542,7 @@ export function OlevelPaper1ReadingSummaryStudio({
 
                       {liveLifts.length > 0 ? (
                         <div className="olevel-finding-card">
-                          <strong>[EG-OB-01] Own-Words Lock Warning:</strong>{' '}
+                          <strong>Own-Words Paraphrase Warning:</strong>{' '}
                           Verbatim span detected (“{liveLifts[0]}”). Rebuild
                           this idea in fresh wording before grading!
                         </div>
@@ -696,19 +696,16 @@ export function OlevelPaper1ReadingSummaryStudio({
 
                   {liveWritersCliches.length > 0 ? (
                     <div className="olevel-finding-card">
-                      <strong>
-                        [EG-OB-06] Banned Principal-Examiner Cliché:
-                      </strong>{' '}
-                      Remove “{liveWritersCliches[0]}” and name the exact
+                      <strong>Banned Principal-Examiner Cliché:</strong> Remove
+                      “{liveWritersCliches[0]}” and name the exact
                       emotional/sensory reader effect instead.
                     </div>
                   ) : null}
 
                   {liveOverQuotes.length > 0 ? (
                     <div className="olevel-finding-card">
-                      <strong>[EG-OB-03] Over-Quoting (&gt;8 Words):</strong>{' '}
-                      Trim long quotes down to 2–5 loaded words (“
-                      {liveOverQuotes[0]}”).
+                      <strong>Over-Quoting (&gt;8 Words):</strong> Trim long
+                      quotes down to 2–5 loaded words (“{liveOverQuotes[0]}”).
                     </div>
                   ) : null}
                 </div>
@@ -899,17 +896,17 @@ export function OlevelPaper1ReadingSummaryStudio({
 
                   {liveSummaryBullets ? (
                     <div className="olevel-finding-card">
-                      <strong>[EG-OB-02] Bullet Format Detected:</strong>{' '}
-                      Rewrite numbered or bulleted points into one continuous
-                      connected paragraph.
+                      <strong>Bullet Format Detected:</strong> Rewrite numbered
+                      or bulleted points into one continuous connected
+                      paragraph.
                     </div>
                   ) : null}
 
                   {liveSummaryLifts.length > 0 ? (
                     <div className="olevel-finding-card">
-                      <strong>[EG-OB-01] Verbatim Lift Warning:</strong>{' '}
-                      Paraphrase copied passage wording (“{liveSummaryLifts[0]}
-                      ”) into fresh compressed syntax.
+                      <strong>Own-Words Paraphrase Warning:</strong> Paraphrase
+                      copied passage wording (“{liveSummaryLifts[0]}”) into
+                      fresh compressed syntax.
                     </div>
                   ) : null}
                 </div>

@@ -711,16 +711,16 @@ export function OetMockSimulatorClient({
         <div className="lesson-stage-node-pills">
           <Link href="/oet" className="lesson-node-link">
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>OET Healthcare · O8 Arena</span>
+            <span>OET Healthcare · Mock Arena</span>
           </Link>
         </div>
         <div className="oet-sim-top-pills">
           <span
-            className="badge badge-stage-prominent mono"
+            className="badge badge-stage-prominent"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
           >
             <Stethoscope size={13} aria-hidden="true" />
-            <span>{bundle.slot.id.toUpperCase()} · Official OET Arena</span>
+            <span>Official OET Mock Arena</span>
           </span>
           <span className="badge badge-neutral">
             Candidate: {studentFirstName}

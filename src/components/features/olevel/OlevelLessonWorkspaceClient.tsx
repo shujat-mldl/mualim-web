@@ -449,33 +449,29 @@ export function OlevelLessonWorkspaceClient({
           <div className="lesson-stage-title-row">
             <div>
               <h1 className="lesson-stage-heading">
-                {moduleCode}-L{slot.orderIndex} · {slot.title}
+                Lesson {slot.orderIndex} · {slot.title}
               </h1>
               <div className="lesson-stage-meta">
                 <span className="badge badge-stage-prominent">
                   {moduleTitle}
                 </span>
-                <span>Wave OB-{slot.deliveryWave} Blueprint Preview</span>
+                <span>Lesson Preview</span>
               </div>
             </div>
             <div className="lesson-stage-right-pills">
-              <span className="badge badge-amber mono">
-                Wave OB-{slot.deliveryWave}
-              </span>
+              <span className="badge badge-amber">Preview</span>
             </div>
           </div>
         </header>
 
         <section className="olevel-stage-panel">
-          <h2 className="olevel-stage-heading">
-            Scheduled for Delivery Wave OB-{slot.deliveryWave}
-          </h2>
+          <h2 className="olevel-stage-heading">Lesson Blueprint Preview</h2>
           <p className="olevel-card-summary" style={{ color: '#0F172A' }}>
             {slot.summary}
           </p>
           <p className="olevel-card-summary">
-            Meanwhile, all 5 foundational OB1 lessons (OB1-L1 through OB1-L5)
-            and your Core SpeakUp spiral bridges below are 100% live today.
+            Meanwhile, all foundational Unit 1 lessons and your Core SpeakUp
+            spiral bridges below are 100% live today.
           </p>
           <div className="olevel-module-eyebrow">
             {slot.coreUnitBridges.map((br) => (
@@ -496,7 +492,7 @@ export function OlevelLessonWorkspaceClient({
               href={`/olevel/lessons/ob1-l1?track=${initialTrack}`}
               className="btn btn-primary btn-sm"
             >
-              <span>Open Live Lesson OB1-L1 →</span>
+              <span>Start Unit 1 · Lesson 1 →</span>
             </Link>
           </div>
         </section>

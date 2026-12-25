@@ -130,9 +130,9 @@ describe('Wave UI-PRE-V3 — Pre-Vertical-3 UI Polish (SS1 Multi-Tone Icons, SS2
       /\.modal-body\s*\{[\s\S]*?flex:\s*1 1 auto;[\s\S]*?min-height:\s*0;[\s\S]*?overflow-y:\s*auto;[\s\S]*?overscroll-behavior:\s*contain;/
     );
 
-    // OET Hub (3) & Career Hub (2) modals opt into size="lg"
-    assert.equal((oetHub.match(/<Modal\s+size="lg"/g) ?? []).length, 3);
-    assert.equal((careerHub.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    // OET Hub (2: Idiom Decoder + Clinical Diagnostic) & Career Hub (1: Diagnostic) modals opt into size="lg" (Dossiers graduated to dedicated new-tab full pages)
+    assert.equal((oetHub.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    assert.equal((careerHub.match(/<Modal\s+size="lg"/g) ?? []).length, 1);
 
     // Custom IELTS dossier & diagnostic modals enforce min-height: 0 + overflow-y: auto
     assert.match(

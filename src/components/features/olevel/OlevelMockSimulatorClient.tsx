@@ -532,7 +532,7 @@ export function OlevelMockSimulatorClient({
               className="lesson-node-link"
             >
               <ArrowLeft size={13} aria-hidden="true" />
-              <span>O-Level &amp; Board Studio · OB8 Arena</span>
+              <span>O-Level &amp; Board Studio · Mock Arena</span>
             </Link>
           </div>
           <Link
@@ -850,7 +850,7 @@ export function OlevelMockSimulatorClient({
               {countWords(p1SummaryText) > 150 ? (
                 <div className="olevel-finding-card">
                   <AlertTriangle size={13} aria-hidden="true" />{' '}
-                  <strong>[EG-OB-02] Hard 150-Word Cutoff Exceeded:</strong>{' '}
+                  <strong>Hard 150-Word Cutoff Exceeded:</strong>{' '}
                   Words past 150 are ignored by Cambridge examiners.
                 </div>
               ) : null}
@@ -1378,7 +1378,7 @@ export function OlevelMockSimulatorClient({
                 {liveTranslationCalques.map((hit) => (
                   <div key={hit.label} className="olevel-finding-card">
                     <AlertTriangle size={13} aria-hidden="true" />{' '}
-                    <strong>[EG-OB-08] “{hit.label}”:</strong> {hit.fix}
+                    <strong>Modern Register Alert (“{hit.label}”):</strong> {hit.fix}
                   </div>
                 ))}
               </div>

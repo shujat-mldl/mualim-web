@@ -118,11 +118,17 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     );
     await expect(m7Trigger).toHaveAttribute('aria-expanded', 'true');
 
-    const openDossierBtns = page.getByRole('button', {
-      name: /Open Idea & Collocation Dossier/i,
+    const openDossierLink = page
+      .getByRole('link', { name: /Open Dossier/i })
+      .first();
+    await expect(openDossierLink).toBeVisible();
+    await expect(openDossierLink).toHaveAttribute('target', '_blank');
+
+    const quickReaderBtns = page.getByRole('button', {
+      name: /Quick Reader/i,
     });
-    await expect(openDossierBtns.first()).toBeVisible();
-    await openDossierBtns.first().click();
+    await expect(quickReaderBtns.first()).toBeVisible();
+    await quickReaderBtns.first().click();
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -322,7 +328,7 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
         goldBadgeStyle.backgroundColor !== 'rgba(0, 0, 0, 0)'
     ).toBe(true);
 
-    // (b) Vault header top places title and clock side-by-side on the same horizontal row & compact height <= 240
+    // (b) Vault header top stacks full-width title ABOVE bottom clock toolbar (Wave UI-CLICKUP-POLISH z8rctf8myr)
     const vaultTitleBox = await page
       .locator('.ielts-vault-header-top > div:first-child')
       .boundingBox();
@@ -333,9 +339,8 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     expect(vaultTitleBox).not.toBeNull();
     expect(vaultClockBox).not.toBeNull();
     expect(vaultHeaderBox).not.toBeNull();
-    expect(vaultClockBox!.x).toBeGreaterThan(vaultTitleBox!.x + 300);
-    expect(Math.abs(vaultClockBox!.y - vaultTitleBox!.y)).toBeLessThan(36);
-    expect(vaultHeaderBox!.height).toBeLessThanOrEqual(240);
+    expect(vaultClockBox!.y).toBeGreaterThan(vaultTitleBox!.y);
+    expect(vaultHeaderBox!.height).toBeLessThanOrEqual(300);
 
     // Switch to the 12-Item Cross-Paper Diagnostic Vault to guarantee deterministic cards
     await page
@@ -387,7 +392,7 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     const mockHeader = page.locator('[data-tour="ielts-sim-header"]');
     await expect(mockHeader).toBeVisible();
 
-    // (d) Mock header main places title and controls on the same horizontal row & height <= 135
+    // (d) Mock header main stacks full-width title ABOVE bottom controls toolbar (Wave UI-CLICKUP-POLISH z8rctf8myr)
     const mockTitleBox = await page
       .locator('.ielts-mock-header-main > div:first-child')
       .boundingBox();
@@ -398,8 +403,8 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     expect(mockTitleBox).not.toBeNull();
     expect(mockControlsBox).not.toBeNull();
     expect(mockHeaderBox).not.toBeNull();
-    expect(mockControlsBox!.x).toBeGreaterThan(mockTitleBox!.x + 250);
-    expect(mockHeaderBox!.height).toBeLessThanOrEqual(135);
+    expect(mockControlsBox!.y).toBeGreaterThan(mockTitleBox!.y);
+    expect(mockHeaderBox!.height).toBeLessThanOrEqual(220);
 
     // Wave B: Verify 40-item Listening Endurance density (10 items/section), 90s/Item badge & Commonwealth Ear Guide
     await expect(

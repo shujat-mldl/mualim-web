@@ -317,39 +317,34 @@ export function CareerLessonWorkspaceClient({
           <div className="lesson-stage-title-row">
             <div>
               <h1 className="lesson-stage-heading">
-                {moduleCode}-L{slot.orderIndex} · {slot.title}
+                Lesson {slot.orderIndex} · {slot.title}
               </h1>
               <div className="lesson-stage-meta">
                 <span className="badge badge-stage-prominent">
                   {moduleTitle}
                 </span>
-                <span>Planned Wave CAR-{slot.deliveryWave}</span>
+                <span>Lesson Preview</span>
               </div>
             </div>
             <div className="lesson-stage-right-pills">
-              <span className="badge badge-amber mono">
-                Wave CAR-{slot.deliveryWave}
-              </span>
+              <span className="badge badge-amber">Preview</span>
             </div>
           </div>
         </header>
 
         <section className="career-stage-panel">
-          <h2 className="career-stage-heading">
-            Scheduled for Wave CAR-{slot.deliveryWave}
-          </h2>
+          <h2 className="career-stage-heading">Lesson Preview</h2>
           <p className="career-subtitle">{slot.summary}</p>
           <p className="career-subtitle">
-            This lesson belongs to {moduleTitle} and unlocks in Wave CAR-
-            {slot.deliveryWave}. Start with our live C1 Foundation lessons
-            (C1-L1 through C1-L4) to build your hiring-bar foundation today.
+            This lesson belongs to {moduleTitle}. Start with our live Unit 1
+            Foundation lessons to build your hiring-bar foundation today.
           </p>
           <div>
             <Link
               href={`/career/lessons/c1-l1?track=${initialTrack}`}
               className="btn btn-primary"
             >
-              Open Live Lesson C1-L1
+              Start Unit 1 · Lesson 1
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>

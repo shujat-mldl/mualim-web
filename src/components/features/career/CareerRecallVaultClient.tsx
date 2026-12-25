@@ -210,12 +210,12 @@ export function CareerRecallVaultClient({
             className="lesson-node-link"
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>Career Studio · C8 Arena</span>
+            <span>Career Studio · Mock Arena</span>
           </Link>
         </div>
         <div className="career-sim-top-pills">
           <span className="badge badge-stage-prominent">
-            C8-M1 · Spaced Error-Genome Vault
+            Spaced Error-Genome Vault
           </span>
           <span className="badge badge-gold mono">1d → 3d → 7d → 14d</span>
         </div>
@@ -235,8 +235,8 @@ export function CareerRecallVaultClient({
                 Executive Habit Retention Vault for {studentFirstName}
               </h1>
               <p className="career-sim-command-sub">
-                Eliminate recurring L2 hiring traps across all 12 EG-CAR
-                families. Correct recalls climb 1d → 3d → 7d → 14d; misses
+                Eliminate recurring L2 hiring traps across all 12 executive
+                habit families. Correct recalls climb 1d → 3d → 7d → 14d; misses
                 reset to 1d.
               </p>
             </div>
@@ -328,7 +328,7 @@ export function CareerRecallVaultClient({
           <div className="career-vault-kpi-cell is-focus">
             <span className="career-vault-kpi-label">Baseline Drills</span>
             <strong className="career-vault-kpi-val mono">12</strong>
-            <span className="career-vault-kpi-sub">All EG-CAR-01..12</span>
+            <span className="career-vault-kpi-sub">All 12 Habit Families</span>
           </div>
         </div>
       </header>
@@ -375,7 +375,7 @@ export function CareerRecallVaultClient({
         <div className="career-family-filter-wrap">
           <span className="career-scope-pill">
             <Filter size={13} aria-hidden="true" />
-            Filter EG-CAR Family:
+            Filter Habit Family:
           </span>
           <button
             type="button"

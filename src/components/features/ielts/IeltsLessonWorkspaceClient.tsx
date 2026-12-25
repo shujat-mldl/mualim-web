@@ -453,10 +453,10 @@ export function IeltsLessonWorkspaceClient({
           </div>
 
           <p className="ielts-blueprint-preview-sub">
-            {moduleCode} — {moduleTitle}. Full interactive 5-Stage drills for
-            this slot arrive in Delivery Wave {deliveryWave}. Meanwhile, your
-            target rubric criteria, 5-Stage timing plan, and 1-click Spiral
-            Foundation Bridges are live right now.
+            {moduleTitle}. Full interactive 5-Stage drills for this lesson are
+            being finalized. Meanwhile, your target rubric criteria, 5-Stage
+            timing plan, and 1-click Spiral Foundation Bridges are live right
+            now.
           </p>
 
           <div className="ielts-criteria-row">
@@ -522,7 +522,7 @@ export function IeltsLessonWorkspaceClient({
               href="/ielts/lessons/ielts-m1-l1"
               className="btn btn-primary btn-sm"
             >
-              <span>Open Live M1 Flagship Lesson →</span>
+              <span>Open Live Orientation Flagship Lesson →</span>
             </Link>
             <Link href="/ielts" className="btn btn-secondary btn-sm">
               <span>Back to IELTS Hub</span>

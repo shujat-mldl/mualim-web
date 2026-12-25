@@ -728,8 +728,8 @@ export function OlevelBoardOralMasteryStudio({
             {liveStanzaLifts.length > 0 ? (
               <div className="olevel-finding-card">
                 <AlertTriangle size={13} aria-hidden="true" />{' '}
-                <strong>[EG-OB-01] Verbatim Line Lift Warning:</strong> Replace
-                copied phrase “{liveStanzaLifts[0]}” with fresh prose.
+                <strong>Own-Words Paraphrase Warning:</strong> Replace copied
+                phrase “{liveStanzaLifts[0]}” with fresh prose.
               </div>
             ) : null}
 
@@ -908,7 +908,7 @@ export function OlevelBoardOralMasteryStudio({
                 {liveTranslationCalques.map((hit) => (
                   <div key={hit.label} className="olevel-finding-card">
                     <AlertTriangle size={13} aria-hidden="true" />{' '}
-                    <strong>[EG-OB-08] Live Calque Alert (“{hit.label}”):</strong>{' '}
+                    <strong>Modern Register Alert (“{hit.label}”):</strong>{' '}
                     {hit.fix}
                   </div>
                 ))}
@@ -1154,7 +1154,7 @@ export function OlevelBoardOralMasteryStudio({
                     {overLimit ? (
                       <div className="olevel-finding-card">
                         <AlertTriangle size={13} aria-hidden="true" />{' '}
-                        <strong>[EG-OB-09] Word-Limit Disqualification:</strong>{' '}
+                        <strong>Word-Limit Disqualification:</strong>{' '}
                         {wc} words exceeds the strict {limit}-word IGCSE 0510
                         ceiling (0 marks if submitted). Trim to {limit} words!
                       </div>

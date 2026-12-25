@@ -7262,3 +7262,145 @@
   color: #A7F3D0;
   font-weight: 600;
 }
+
+/* ============================================================================
+   WAVE UI-CLICKUP-POLISH: Non-Overlapping Chevrons, Top-Heading Banners &
+   Full-Page New-Tab IELTS Theme Dossier Workspace
+   ============================================================================ */
+
+/* Task z8rctf8mzx — Refined 24x24 Select Chevron & Teal Focus Ring */
+.ielts-select-wrap {
+  position: relative;
+  border: 1.5px solid #0F766E;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+}
+
+.ielts-select-wrap:focus-within {
+  outline: none;
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.ielts-select-wrap select,
+.ielts-select-wrap .ielts-control-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none !important;
+  min-height: 38px;
+  padding: 6px 40px 6px 10px;
+  border-radius: 10px;
+  color: #0F172A;
+  font-weight: 700;
+  line-height: 1.3;
+  outline: none;
+}
+
+.ielts-select-wrap select:focus,
+.ielts-select-wrap select:focus-visible,
+.ielts-select-wrap .ielts-control-select:focus,
+.ielts-select-wrap .ielts-control-select:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.ielts-select-wrap .select-chevron-badge {
+  width: 24px;
+  height: 24px;
+  right: 7px;
+  border-radius: 7px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  color: #0F766E;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Task z8rctf8myr — Top-Heading + Bottom-Controls Simulation & Recall Banners */
+.ielts-mock-header-main,
+.ielts-vault-header-top {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.ielts-mock-header-identity,
+.ielts-vault-header-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ielts-mock-header-main > .ielts-mock-header-controls,
+.ielts-vault-header-top > .ielts-vault-clock-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 118, 110, 0.14);
+}
+
+/* Task z8rctf8mzc — Full-Page New-Tab IELTS Theme Dossier Workspace */
+.ielts-dossier-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ielts-dossier-page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 40px;
+}
+
+.ielts-dossier-page-hero {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-top: 5px solid #D97706;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-dossier-page-head-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ielts-dossier-page-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 118, 110, 0.14);
+}
+
+.ielts-dossier-page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1.5px solid #E2E8F0;
+}

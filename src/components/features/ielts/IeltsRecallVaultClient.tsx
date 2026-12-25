@@ -370,11 +370,11 @@ export function IeltsRecallVaultClient({
       <div className="ielts-lesson-top-bar">
         <Link href="/ielts" className="lesson-node-link">
           <ArrowLeft size={13} aria-hidden="true" />
-          <span>IELTS Studio · M8 Arena</span>
+          <span>IELTS Studio · Mock Arena</span>
         </Link>
 
         <div className="ielts-lesson-top-pills">
-          <span className="badge badge-emerald mono">M8 · Spaced Vault</span>
+          <span className="badge badge-emerald">Spaced Recall Vault</span>
           <span className="badge badge-gold mono">
             {SPACED_RECALL_INTERVALS_DAYS.join('d → ')}d Schedule
           </span>
@@ -389,12 +389,11 @@ export function IeltsRecallVaultClient({
         {/* Upper Sub-Zone: Vault Title, Closed-Book Clock & 4-Cell Metric Ribbon */}
         <div className="ielts-vault-header" data-tour="ielts-sim-header">
           <div className="ielts-vault-header-top">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className="ielts-vault-header-identity">
               <SpeakUpCoachAvatar size={40} variant="natural" />
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <p className="ielts-lesson-kicker">
-                  M8 — Error-Genome Closed-Book Retention Engine ·{' '}
-                  {studentFirstName}
+                  Error-Genome Closed-Book Retention Engine · {studentFirstName}
                 </p>
                 <h1 className="ielts-lesson-main-title">{bundle.slot.title}</h1>
               </div>
@@ -539,7 +538,7 @@ export function IeltsRecallVaultClient({
             </div>
           ) : (
             <p className="ielts-vault-hint">
-              Any missed Stage-5 Recall item from M1–M6 enters your personal
+              Any missed Stage-5 Recall item from Units 1–6 enters your personal
               Error-Genome queue automatically. You can also launch the 12-Item
               Cross-Paper Diagnostic Vault anytime to seed and verify every
               paper.
@@ -590,7 +589,7 @@ export function IeltsRecallVaultClient({
                 ? 'Due Now — Priority Error-Genome Retrieval'
                 : deckMode === 'all_active'
                   ? 'Active Error-Genome Queue (Early Practice)'
-                  : '12-Item Cross-Paper Diagnostic Vault (M1–M6)'}
+                  : '12-Item Cross-Paper Diagnostic Vault'}
             </h2>
             <p className="ielts-vault-sub">
               Answer without checking lesson notes. Correct answers promote one
@@ -608,7 +607,8 @@ export function IeltsRecallVaultClient({
             <div className="ielts-stage-title">Your Due Queue Is Clear</div>
             <p>
               No Error-Genome items are overdue right now. Launch the 12-Item
-              Cross-Paper Diagnostic Vault to sharpen exam rules across M1–M6.
+              Cross-Paper Diagnostic Vault to sharpen exam rules across all 4
+              IELTS papers.
             </p>
             <button
               type="button"

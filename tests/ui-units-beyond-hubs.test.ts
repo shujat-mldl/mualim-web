@@ -114,8 +114,8 @@ describe('Wave UI-UNITS-A — "All Units" Design Unification Across /ielts, /oet
       );
       assert.match(
         src,
-        /Continue\s+\{mod\.code\}/,
-        `${name} hub collapsed active stage must render sibling "Continue {mod.code}" quick action`
+        /Continue\s+Unit\s+\{(?:mod\.stageNumber|stageNum)\}/,
+        `${name} hub collapsed active stage must render sibling "Continue Unit {N}" quick action`
       );
     }
 
@@ -232,8 +232,8 @@ describe('Wave UI-UNITS-A — "All Units" Design Unification Across /ielts, /oet
     assert.match(ieltsHub, /IELTS_DIAGNOSTIC_TRIAGE_ITEMS/);
     assert.match(ieltsHub, /40 live 5-stage|authoredSkillLessons\} live 5-stage/);
     assert.match(careerHub, /analyzeResumeBulletsToStar/);
-    assert.equal((oetHub.match(/<Modal\s+size="lg"/g) ?? []).length, 3);
-    assert.equal((careerHub.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    assert.equal((oetHub.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    assert.equal((careerHub.match(/<Modal\s+size="lg"/g) ?? []).length, 1);
 
     // All Spotlight Tour data-tour landmarks preserved across all 3 hubs
     for (const landmark of [

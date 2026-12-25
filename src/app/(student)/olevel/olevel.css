@@ -1761,3 +1761,112 @@
     box-shadow: none !important;
   }
 }
+
+/* ============================================================================
+   WAVE UI-CLICKUP-POLISH: Non-Overlapping Chevrons, Top-Heading Banners &
+   Full-Page New-Tab O-Level Genre Dossier Workspace
+   ============================================================================ */
+
+/* Task z8rctf8mzx — Refined 24x24 Select Chevron & Teal Focus Ring */
+.olevel-select-wrap {
+  position: relative;
+}
+
+.olevel-select-wrap select,
+.olevel-select-wrap .olevel-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none !important;
+  min-height: 38px;
+  padding: 6px 40px 6px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #0F766E;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.olevel-select-wrap select:focus,
+.olevel-select-wrap select:focus-visible,
+.olevel-select-wrap .olevel-select:focus,
+.olevel-select-wrap .olevel-select:focus-visible {
+  outline: none;
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.olevel-select-wrap .select-chevron-badge {
+  width: 24px;
+  height: 24px;
+  right: 7px;
+  border-radius: 7px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  color: #0F766E;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Task z8rctf8myr — Top-Heading + Bottom-Controls Simulation & Recall Banners */
+.olevel-vault-header-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.olevel-vault-header-main > .olevel-sim-clock-box.is-daylight,
+.olevel-vault-header-main > .olevel-vault-ring-box {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 118, 110, 0.14);
+}
+
+/* Task z8rctf8mzc — Full-Page New-Tab O-Level Genre Dossier Workspace */
+.olevel-dossier-page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 40px;
+}
+
+.olevel-dossier-page-hero {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-top: 5px solid #D97706;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.olevel-dossier-page-head-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.olevel-dossier-page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1.5px solid #E2E8F0;
+}

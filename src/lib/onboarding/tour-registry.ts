@@ -2030,15 +2030,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'ielts-hub-advisory',
         eyebrow: 'Post-Unit-24 Open Access',
         title: '100% Open-Access IELTS Mastery With Zero Locks',
-        body: 'Track all 40 live 5-stage IELTS lessons in the hero mastery box and launch Start M1 Lesson 1 → with zero locks.',
+        body: 'Track all 40 live 5-stage IELTS lessons in the hero mastery box and open Unit 1 right below with zero locks.',
         highlights: [
           'Hero Mastery Box: tracks completed IELTS skill lessons alongside the 100% Open Access status with zero clutter',
-          'Single Primary Launch: click Start M1 Lesson 1 → (or Continue) right inside the calm 2-line Hero Command Bar',
+          'Calm 2-Line Command Bar: see your current unit focus, mastery ring, and Map/Syllabus switcher at a glance',
         ],
         urduBody:
-          'ہیرو ماسٹری باکس میں اپنے 40 IELTS اسباق کی پیشرفت دیکھیں اور بغیر کسی لاک کے فوراً M1 Lesson 1 شروع کریں۔',
+          'ہیرو ماسٹری باکس میں اپنے 40 IELTS اسباق کی پیشرفت دیکھیں اور بغیر کسی لاک کے فوراً یونٹ 1 شروع کریں۔',
         tryItHint:
-          'Check your IELTS mastery progress in the Hero or click Start M1 Lesson 1 → to begin immediately.',
+          'Check your IELTS mastery progress in the Hero or open Unit 1 directly below to begin immediately.',
         targetSelector: '[data-tour="ielts-advisory-banner"]',
         fallbackSelector: '.ielts-hero',
       },
@@ -2049,7 +2049,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Choose track, band, and filter from three quick dropdowns, then use Quick-Jump pills or Expand All below.',
         highlights: [
           'Active IELTS Track & Lesson Filter Dropdowns: switch tracks anytime with live visual highlights showing added and filtered lessons',
-          'Co-Located Quick-Jump Pills & Expand All: jump directly to M1–M6, M7 Dossiers, M8 Recall/Mocks, or toggle all modules inline',
+          'Co-Located Quick-Jump Pills & Expand All: jump directly to Skill Units, Lexis Dossiers, Recall Vault, or Full Mocks inline',
         ],
         urduBody:
           'تینوں ڈراپ ڈاؤن مینو سے ٹریک، بینڈ اور فلٹر چنیں، اور نیچے Quick-Jump یا Expand All استعمال کریں۔',
@@ -2060,17 +2060,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'ielts-hub-modules',
-        eyebrow: 'M1–M8 Exam Roadmap',
-        title: 'Explore All 8 Modules, M7 Synthesis Forge & 40-Item M8 Mocks',
-        body: 'Use Quick-Jump pills, tap any M1–M8 Module card, or click Expand All to open lessons, dossiers, and mocks.',
+        eyebrow: '8-Unit Exam Roadmap',
+        title: 'Explore All 8 Units, Synthesis Forge & 40-Item Full Mocks',
+        body: 'Use Quick-Jump pills, tap any Unit card, or click Expand All to open lessons, dossiers, and mock exams.',
         highlights: [
-          'Collapsible Module Command Cards: click any M1–M8 card or Expand All to open lessons, dossiers, or capstone simulators on demand',
-          'M7 Active Synthesis Forge & M8 Endurance Mocks: draft Band 7.5+ concession-refutation paragraphs and launch 40-item mocks or the Spaced Recall Vault',
+          'Collapsible Unit Command Cards: click any Unit 1–8 card or Expand All to open lessons, dossiers, or capstone simulators on demand',
+          'Active Synthesis Forge & Endurance Mocks: draft Band 7.5+ concession-refutation paragraphs and launch 40-item mocks or the Spaced Recall Vault',
         ],
         urduBody:
-          'کسی بھی M1 تا M8 ماڈیول کارڈ یا Expand All پر کلک کر کے اسباق، ڈوزیئرز اور امتحانات کھولیں۔',
+          'کسی بھی یونٹ کارڈ یا Expand All پر کلک کر کے اسباق، ڈوزیئرز اور امتحانات کھولیں۔',
         tryItHint:
-          'Click any Module card or Expand All, then launch M1 Lesson 1 to open the 9-band mechanics studio.',
+          'Click any Unit card or Expand All, then launch Unit 1 Lesson 1 to open the 9-band mechanics studio.',
         targetSelector: '[data-tour="ielts-module-grid"]',
         fallbackSelector: '.ielts-modules-stack',
       },
@@ -2261,16 +2261,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'oet-hub-hero',
         eyebrow: 'Clinical Command Banner',
-        title: 'Launch Your Next Clinical Lesson & Track O1–O8 Mastery',
-        body: 'Resume your current OET lesson in one click, toggle Map or Syllabus view, and follow your inline Priority Path.',
+        title: 'Track Your Clinical Focus & Overall OET Mastery',
+        body: 'Check your current clinical focus, toggle Map or Syllabus view, and follow your inline Priority Path below.',
         highlights: [
-          'Decluttered Hero Command Bar: one primary Continue CTA, circular mastery ring, and Map/Syllabus switcher',
-          'Guided Priority Path & Lesson Badges: take the 12-Min Diagnostic to surface 1-click priority chips and ★ Priority #1–#3 badges right inside O1–O6',
+          'Decluttered Hero Command Bar: focused unit indicator, circular mastery ring, and Map/Syllabus switcher',
+          'Guided Priority Path & Lesson Badges: take the 12-Min Diagnostic to surface 1-click priority chips and ★ Priority #1–#3 badges across Units 1–6',
         ],
         urduBody:
-          'ہیرو بار سے ایک کلک میں اگلا OET سبق کھولیں، میپ یا سلیبس ویو منتخب کریں اور اپنے ترجیحی اسباق دیکھیں۔',
+          'ہیرو بار میں اپنا اگلا OET سبق دیکھیں، میپ یا سلیبس ویو منتخب کریں اور اپنے ترجیحی اسباق پر جائیں۔',
         tryItHint:
-          'Click your primary OET lesson button in the hero or follow the Guided Priority Path bar above Stage 1.',
+          'Toggle Map or Syllabus view in the hero or follow the Guided Priority Path bar above Unit 1.',
         targetSelector: '[data-tour="oet-hub-hero"]',
         fallbackSelector: '.oet-hero-banner',
       },
@@ -2280,7 +2280,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Switch 5 Clinical Professions & 10 Verified 2026 Regulators',
         body: 'Switch across 5 active professions and 10 verified 2026 regulators to view live cutoffs and venue rules.',
         highlights: [
-          '5-Profession Parity: switches Writing (O5), Speaking (O6), and Full 185m Mock Arena (O8) cases while Listening and Reading remain shared across all 12 OET professions',
+          '5-Profession Parity: switches Writing, Speaking OSCE, and Full 185m Mock Arena cases while Listening and Reading remain shared across all 12 OET professions',
           '10 Verified 2026 Policies: enforces UK HCPC 1,400 aggregate, AHPRA 360 R/S venue-only rules, UK GPhC, UK GDC, UK NMC, and GMC cutoffs live',
         ],
         urduBody:
@@ -2294,13 +2294,13 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'oet-hub-checker',
         eyebrow: 'Co-Located Policy & Score Verifier',
         title: 'Verify Single-Sitting, Two-Sitting Floors & UK HCPC Totals',
-        body: 'Open Verify Scores & Clubbing beside the regulator menu (or inside Stage 8) to test 1- and 2-sitting totals.',
+        body: 'Open Verify Scores & Clubbing beside the regulator menu (or inside Unit 8) to test 1- and 2-sitting totals.',
         highlights: [
           'Co-Located With Regulator Cutoffs: test Sitting 1 and optional 12-month Sitting 2 directly beside your chosen regulator policy',
-          'Stage 8 Arena Shortcut: jump straight into the clubbing calculator right after finishing an O8 mock simulation',
+          'Unit 8 Arena Shortcut: jump straight into the clubbing calculator right after finishing a full clinical mock simulation',
         ],
         urduBody:
-          'ریگولیٹر مینو کے ساتھ یا Stage 8 میں موجود Verify Scores & Clubbing کھول کر ایک یا دو سٹنگز کے اسکور فوری جانچیں۔',
+          'ریگولیٹر مینو کے ساتھ یا یونٹ 8 میں موجود Verify Scores & Clubbing کھول کر ایک یا دو سٹنگز کے اسکور فوری جانچیں۔',
         tryItHint:
           'Click Verify Scores & Clubbing beside the regulator dropdown to test your Sitting 1 and Sitting 2 totals.',
         targetSelector: '[data-tour="oet-regulator-checker"]',
@@ -2308,15 +2308,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'oet-hub-modules',
-        eyebrow: 'O1–O8 Full Clinical Curriculum',
+        eyebrow: 'Full 8-Unit Clinical Curriculum',
         title: 'Master 44 Lessons, 80-Idiom Ear Decoder, VSP & Form A/B Mocks',
-        body: 'Open 44 O1–O6 lessons, 12 O7 Dossiers, the 80-Idiom Ear Decoder, and Form A/B 84-item endurance mocks.',
+        body: 'Open 44 clinical lessons, 12 Specialty Dossiers, the 80-Idiom Ear Decoder, and Form A/B endurance mocks.',
         highlights: [
-          'Complete Depth Architecture: Redline Surgery & Blind Assessor Calibration (O5), Trust-Gated Virtual Patient OSCEs (O6), and 144 O7 Lay-Register pairs',
-          'Zero-Overlap Form A & Form B 185m Endurance Mocks: launch O8-M2 or O8-M3 for 42 Listening + 42 Reading items with Cognitive Fatigue Telemetry',
+          'Complete Depth Architecture: Redline Surgery & Blind Assessor Calibration, Trust-Gated Virtual Patient OSCEs, and 144 Lay-Register audio pairs',
+          'Zero-Overlap Form A & Form B 185m Endurance Mocks: launch full 42 Listening + 42 Reading simulations with Cognitive Fatigue Telemetry',
         ],
         urduBody:
-          'تمام 44 فعال کلینیکل اسباق، 80 محاوراتی مریض جملے، O7 ڈوزیئرز اور O8 میں فارم A اور فارم B کے مکمل 185 منٹ ماک امتحانات شروع کریں۔',
+          'تمام 44 فعال کلینیکل اسباق، 80 محاوراتی مریض جملے، اسپیشلٹی ڈوزیئرز اور فارم A اور فارم B کے مکمل 185 منٹ ماک امتحانات شروع کریں۔',
         tryItHint:
           'Click Open Lesson on a prescribed module or expand Stage 8 to launch Form A or Form B endurance mocks.',
         targetSelector: '[data-tour="oet-modules-list"]',
@@ -2425,7 +2425,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Switch across 42-item Listening, 42-item Reading, Writing, and Dual OSCE—or filter your recall vault.',
         highlights: [
           'Instant Paper Switching: inspect live answered counts across all 84 receptive items, 180–200w clinical letters, and Dual OSCE role-plays',
-          '12-Family Error-Genome Pills: isolate specific EG-OET-01..12 habits inside your 1d -> 3d -> 7d -> 14d spaced vault',
+          '12-Family Error-Genome Pills: isolate specific clinical habit families inside your 1d -> 3d -> 7d -> 14d spaced vault',
         ],
         urduBody:
           'یہاں سے چاروں او ای ٹی پرچوں یا 12 ایرر جینوم خاندانوں کے درمیان آسانی سے سوئچ کریں۔',
@@ -2457,7 +2457,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Inspect 0–500 paper verdicts, Early-vs-Late Cognitive Fatigue Telemetry, and 1d–14d repair links here.',
         highlights: [
           'Cognitive Fatigue & Pace Telemetry: compares Early Half (Q1–Q21) vs. Late Half (Q22–Q42) accuracy to flag >= 15pp drop-off plus Part A seconds/item pace',
-          'No Averaged Overall Score: every sub-test is verified independently and missed habits route automatically into O8-M1 Spaced Recall',
+          'No Averaged Overall Score: every sub-test is verified independently and missed habits route automatically into Spaced Recall',
         ],
         urduBody:
           'جمع کرانے پر ہر پرچے کا الگ 0 تا 500 اسکور، پہلے اور آخری نصف کی تھکاوٹ کی تشخیص اور اسپیسڈ ریکال والٹ لنکس یہاں دیکھیں۔',
@@ -2477,16 +2477,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'career-hub-hero',
         eyebrow: 'Global Hiring Readiness Command',
-        title: 'Launch Your Next Interview Lesson & Track C1–C8 Mastery',
-        body: 'Resume your current Career lesson in one click, switch Map or Syllabus view, and open your 6-Story Vault below.',
+        title: 'Track Your Interview Focus & Overall Career Mastery',
+        body: 'Check your current Career lesson focus, switch Map or Syllabus view, and open your 6-Story Vault below.',
         highlights: [
-          'Calm Hero Command Bar: one focused Continue CTA, circular mastery ring, and inline stage-group filter pills',
-          'Inline Priority Badges: complete the 10-Min Diagnostic to tag ★ Priority #1–#3 lessons directly inside C1–C6',
+          'Calm Hero Command Bar: focused unit indicator, circular mastery ring, and inline stage-group filter pills',
+          'Inline Priority Badges: complete the 10-Min Diagnostic to tag ★ Priority #1–#3 lessons directly inside Units 1–6',
         ],
         urduBody:
-          'ہیرو بار سے ایک کلک میں اگلا کیریئر سبق شروع کریں، میپ یا سلیبس ویو بدلیں اور ذیل میں اپنا 6-Story Vault کھولیں۔',
+          'ہیرو بار میں اپنا اگلا کیریئر سبق دیکھیں، میپ یا سلیبس ویو بدلیں اور ذیل میں اپنا 6-Story Vault کھولیں۔',
         tryItHint:
-          'Click your primary Career lesson button in the hero or switch tracks and hiring bars directly below.',
+          'Toggle Map or Syllabus in the hero or switch career tracks and hiring bars directly below.',
         targetSelector: '[data-tour="career-hub-hero"]',
         fallbackSelector: '.career-hero-banner',
       },
@@ -2510,7 +2510,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'career-hub-diagnostic',
         eyebrow: '10-Min Diagnostic & High-ROI Study Plan',
         title: 'Diagnose All 12 Career Error-Genome Habits in 10 Minutes',
-        body: 'Run the 10-minute 12-case diagnostic to uncover Error-Genome gaps and unlock a personalized C1–C8 study plan.',
+        body: 'Run the 10-minute 12-case diagnostic to uncover habit gaps and unlock a personalized career study plan.',
         highlights: [
           '12-Case Rapid Intake: audits collective "we" masking, missing metrics, honorific over-deference, cold-camera pacing, and BLUF standups',
           'Persistent Study Prescription: saves your priority lessons and queues missed Error-Genome tags for 1d–14d spaced recall',
@@ -2524,17 +2524,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'career-hub-modules',
-        eyebrow: 'C1–C8 Structured Career Curriculum',
-        title: 'Master 40 Skill Lessons, 12 Executive Dossiers & C8 Arena',
-        body: 'Open C1 foundation lessons, preview C7 executive audio dossiers, and explore C2–C8 hiring-loop modules below.',
+        eyebrow: '8-Unit Structured Career Curriculum',
+        title: 'Master 40 Skill Lessons, 12 Executive Dossiers & Hiring Arena',
+        body: 'Open Unit 1 foundation lessons, launch full-page executive dossiers, and explore all 8 career units below.',
         highlights: [
-          'Focused 2-Item Previews: expand any C1–C8 stage cleanly to open live C1 lessons or inspect upcoming wave modules',
-          'C7 Executive Audio Dossiers: tap Preview Dossier to hear deferential-to-executive reframes across 12 workplace roles',
+          'Focused 2-Item Previews: expand any Unit 1–8 card cleanly to open live lessons, phrasebooks, or capstone hiring loops',
+          'Full-Page Executive Dossiers: open any of the 12 workplace phrasebooks in a new tab with audio pairs and self-checks',
         ],
         urduBody:
-          'ذیل میں C1 کے فعال اسباق کھولیں، C7 ایگزیکٹو آڈیو ڈوزیئرز سنیں اور C2 سے C8 تک مکمل کیریئر روڈ میپ دیکھیں۔',
+          'ذیل میں یونٹ 1 کے فعال اسباق کھولیں، ایگزیکٹو آڈیو ڈوزیئرز سنیں اور تمام 8 کیریئر یونٹس کا مکمل روڈ میپ دیکھیں۔',
         tryItHint:
-          'Open any live C1 lesson card or expand Stage 7 to listen to C7 Executive Phrasebook audio pairs.',
+          'Open any live Unit 1 lesson card or expand Unit 7 to open Executive Phrasebook dossiers in a new tab.',
         targetSelector: '[data-tour="career-modules-list"]',
         fallbackSelector: '.career-modules-stack',
       },
@@ -2616,7 +2616,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
   'career-simulation': {
     routeKey: 'career-simulation',
     tourTitle: 'Career Arena & Spaced Vault Guide',
-    tourBadge: 'C8 Hiring Arena',
+    tourBadge: 'Hiring Loop Arena',
     steps: [
       {
         id: 'career-sim-clock',
@@ -2637,16 +2637,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'career-sim-nav',
         eyebrow: 'Round & Error-Genome Switcher',
-        title: 'Switch Hiring Rounds or Filter 12 Career Error-Genome Families',
-        body: 'Jump across all four hiring rounds or filter all 12 Career Error-Genome families inside C8-M1.',
+        title: 'Switch Hiring Rounds or Filter 12 Career Habit Families',
+        body: 'Jump across all four hiring rounds or filter all 12 executive habit families inside the Spaced Recall Vault.',
         highlights: [
           '4 Hiring Rounds: Cold-Camera Screen, 3-Layer Skeptical Panel, Scope Trade-Offs, and Workplace Pushback/Negotiation',
-          '1d -> 14d Spaced Vault: filter EG-CAR-01..12 habits inside C8-M1 and jump to matched Core SpeakUp bridges',
+          '1d -> 14d Spaced Vault: filter all 12 executive habit families inside your recall queue and jump to matched Core SpeakUp bridges',
         ],
         urduBody:
           'یہاں سے چاروں انٹرویو راؤنڈز یا 12 کیریئر ایرر جینوم خاندانوں کے درمیان فوراً سوئچ کریں۔',
         tryItHint:
-          'Tap the round tabs or EG-CAR family filter pills above to navigate this capstone simulation.',
+          'Tap the round tabs or habit family filter pills above to navigate this capstone simulation.',
         targetSelector: '[data-tour="career-sim-nav"]',
         fallbackSelector: '.career-controls-card',
       },
@@ -2673,7 +2673,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Inspect your printable BARS or NHS debrief, stamina drop-off telemetry, and spaced vault links.',
         highlights: [
           'Early-vs-Late Stamina Telemetry: compares Rounds 1–2 vs. Rounds 3–4 BARS to flag late-loop cognitive fatigue',
-          'Auto-Queued Retention: missed EG-CAR habits route automatically into C8-M1 for 1d -> 14d reinforcement',
+          'Auto-Queued Retention: missed executive habits route automatically into your Spaced Recall Vault for 1d -> 14d reinforcement',
         ],
         urduBody:
           'جمع کرانے کے بعد پرنٹ ایبل BARS یا NHS کمیٹی رپورٹ، اسٹیمینا گراف اور اسپیسڈ ریکال والٹ لنکس یہاں دیکھیں۔',
@@ -2693,16 +2693,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'olevel-hub-hero',
         eyebrow: 'Exam Mastery Command Bar',
-        title: 'Resume Your Current Lesson & Track OB1–OB8 Progress',
-        body: 'Resume your current exam lesson in one click, switch Map or Syllabus view, and open OB1–OB8 stages below.',
+        title: 'Track Your Current Focus & Overall 8-Unit Progress',
+        body: 'Track your current exam focus, toggle Map or Syllabus view, and open any of the 8 curriculum units below.',
         highlights: [
-          'Calm Daylight Hero: one clear Continue CTA, circular SVG mastery ring, and stage-group filters',
+          'Calm Daylight Hero: focused unit indicator, circular SVG mastery ring, and unit-group filters',
           'Map & Syllabus Toggle: switch freely between visual Quest Cards and structured lesson rows',
         ],
         urduBody:
-          'ہیرو بار سے ایک کلک میں اپنا اگلا امتحان کا سبق شروع کریں اور میپ یا سلیبس ویو بدلیں۔',
+          'ہیرو بار میں اپنا اگلا امتحان کا سبق دیکھیں اور میپ یا سلیبس ویو بدلیں۔',
         tryItHint:
-          'Click your main lesson button in the hero or filter Reading, Writing, and Board stages below.',
+          'Toggle Map or Syllabus in the hero or filter Reading, Writing, and Board units below.',
         targetSelector: '[data-tour="olevel-hub-hero"]',
         fallbackSelector: '.olevel-hero-banner',
       },
@@ -2725,32 +2725,32 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'olevel-hub-diagnostic',
         eyebrow: '10-Min 12-Case Diagnostic Triage',
-        title: 'Pinpoint Your Top 3 High-ROI Lessons Across OB1–OB6',
-        body: 'Take the 10-minute 12-case diagnostic to pinpoint Error-Genome gaps and highlight ★ Priority lessons.',
+        title: 'Pinpoint Your Top 3 High-ROI Lessons Across Units 1–6',
+        body: 'Take the 10-minute 12-case diagnostic to pinpoint exam habit gaps and highlight ★ Priority lessons.',
         highlights: [
           '12 Pakistani Exam Habits: audits verbatim lifting, 150w overflow, feature-spotting, plot drift, and L1 calques',
-          'Auto-Seeded Recall Queue: missed rules flow straight into OB8-M1 for 1d–14d spaced reinforcement',
+          'Auto-Seeded Recall Queue: missed rules flow straight into your Spaced Recall Vault for 1d–14d reinforcement',
         ],
         urduBody:
           '10 منٹ کا تشخیصی ٹیسٹ مکمل کر کے اپنی اہم کمزوریاں جانیں اور ذاتی اسٹڈی پلان حاصل کریں۔',
         tryItHint:
-          'Click Start 10-Min Diagnostic here to highlight your highest-impact OB1–OB6 lessons.',
+          'Click Start 10-Min Diagnostic here to highlight your highest-impact exam lessons.',
         targetSelector: '[data-tour="olevel-diagnostic-triage"]',
         fallbackSelector: '.olevel-guided-path-bar',
       },
       {
         id: 'olevel-hub-modules',
-        eyebrow: '100% Authored OB1–OB8 Roadmap',
+        eyebrow: '100% Authored 8-Unit Exam Roadmap',
         title: 'Master 40 Lessons, 12 Audio Dossiers & 6 Timed Mock Arenas',
-        body: 'Explore all 40 skill lessons, 12 audio-ready OB7 dossiers with Active Forge, and 6 OB8 timed arenas below.',
+        body: 'Explore all 40 skill lessons, 12 audio-ready dossiers with Active Forge, and 6 timed exam arenas below.',
         highlights: [
-          'OB7 Active Forge & 144 Audio Pairs: practice upgrading Band C/D drafts into Band 5 A* syntax with audio models',
-          'OB8 Form A & Form B Arena: launch timed papers, multi-voice 0510 listening, and your 1d–14d Recall Vault',
+          'Active Forge & 144 Audio Pairs: open any full-page dossier to upgrade Band C/D drafts into Band 5 A* syntax',
+          'Form A & Form B Mock Arena: launch timed papers, multi-voice 0510 listening, and your 1d–14d Recall Vault',
         ],
         urduBody:
           'نیچے 40 اسباق، 12 آڈیو ڈوزیئرز اور 6 ٹائمڈ ماک پیپرز پر مشتمل مکمل روڈ میپ دریافت کریں۔',
         tryItHint:
-          'Expand any stage card below to open a 5-stage lesson, OB7 Dossier Lab, or OB8 Timed Mock.',
+          'Expand any unit card below to open a 5-stage lesson, full-page Dossier, or Timed Mock.',
         targetSelector: '[data-tour="olevel-modules-list"]',
         fallbackSelector: '.olevel-modules-stack',
       },
@@ -2816,7 +2816,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Lock In Mark-Scheme Rules Under the Clock (+45 Fluency XP)',
         body: 'Pass the 90-second closed-book recall check to queue missed rules for spaced review and earn +45 Fluency XP.',
         highlights: [
-          '1d -> 14d Retention Queue: any missed rule automatically enters OB8-M1 for active spaced repair',
+          '1d -> 14d Retention Queue: any missed rule automatically enters your Spaced Recall Vault for active repair',
           '+45 Fluency XP Milestone: awarded automatically once all five lesson stages pass cleanly',
         ],
         urduBody:
@@ -2831,8 +2831,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'olevel-simulation': {
     routeKey: 'olevel-simulation',
-    tourTitle: 'OB8 Timed Mock Arena & Spaced Vault Guide',
-    tourBadge: 'OB8 Exam Arena',
+    tourTitle: 'Timed Mock Arena & Spaced Vault Guide',
+    tourBadge: 'Exam Mock Arena',
     steps: [
       {
         id: 'olevel-sim-header',
@@ -2840,7 +2840,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Control Your Exam Clock & Switch Zero-Overlap Form A / Form B',
         body: 'Control your timed countdown clock, switch zero-overlap Form A or Form B papers, and track exam readiness.',
         highlights: [
-          'Zero-Overlap Form A & Form B: practice two completely unseen exam papers on every OB8 simulation slot',
+          'Zero-Overlap Form A & Form B: practice two completely unseen exam papers on every timed simulation slot',
           'Live Tabular Clock: pause, resume, or reset your official sitting countdown anytime',
         ],
         urduBody:
@@ -2852,17 +2852,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'olevel-sim-nav',
-        eyebrow: 'Section & Error-Genome Navigator',
-        title: 'Switch Exam Sections or Filter All 12 EG-OB Recall Families',
-        body: 'Jump across early and late exam sections or filter all 12 Pakistani Error-Genome families inside OB8-M1.',
+        eyebrow: 'Section & Habit Navigator',
+        title: 'Switch Exam Sections or Filter All 12 Exam Habit Families',
+        body: 'Jump across early and late exam sections or filter all 12 exam habit families inside the Recall Vault.',
         highlights: [
           'Early vs. Late Section Map: track Reading, Summary, Directed Writing, SLO Grammar, Stanza, and Translation',
-          '1d -> 14d Recall Filters: filter Due Now, Active Ladder, or All 12 Baseline EG-OB drills inside OB8-M1',
+          '1d -> 14d Recall Filters: filter Due Now, Active Ladder, or All 12 Baseline exam-habit drills inside your vault',
         ],
         urduBody:
           'یہاں سے امتحان کے مختلف حصوں یا 12 ایرر جینوم خاندانوں کے درمیان فوراً سوئچ کریں۔',
         tryItHint:
-          'Use the section tabs or Error-Genome family filter above to navigate this arena.',
+          'Use the section tabs or Exam Habit family filter above to navigate this arena.',
         targetSelector: '[data-tour="olevel-sim-nav"]',
         fallbackSelector: '.olevel-stage-panel',
       },
@@ -2873,7 +2873,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Write under real 150-word cutoffs, listen to multi-voice 0510 tracks, or practice live oral endorsement turns.',
         highlights: [
           'Full Multimodal Support: RTL Nastaliq Urdu translation, multi-voice 0510 audio, and 2-Laptop Co-Op viva rooms',
-          '15s Spoken Repair Gate: speak repaired rules aloud inside OB8-M1 to graduate permanent 14-day mastery',
+          '15s Spoken Repair Gate: speak repaired rules aloud inside your Recall Vault to graduate permanent 14-day mastery',
         ],
         urduBody:
           '150 الفاظ کی حد، کثیر الآواز لسنگ، اردو ترجمے اور 15 سیکنڈ کی زبانی اصلاح کے ساتھ اصل امتحان کی مشق کریں۔',
@@ -2889,7 +2889,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Inspect weighted grade predictions, Early-vs-Late Cognitive Stamina Telemetry, and spaced vault repair links.',
         highlights: [
           'Early-vs-Late Stamina Telemetry: detects >= 12% late-paper drop-off so you protect your final 35 minutes',
-          'Auto-Seeded Recall Queue: missed EG-OB tags route straight to OB8-M1 for 1d -> 14d reinforcement',
+          'Auto-Seeded Recall Queue: missed exam habits route straight to your Spaced Recall Vault for 1d -> 14d reinforcement',
         ],
         urduBody:
           'جمع کرانے کے بعد متوقع گریڈ، تھکاوٹ کی تشخیص اور اسپیسڈ ریکال والٹ لنکس یہاں دیکھیں۔',

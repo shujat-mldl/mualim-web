@@ -375,8 +375,8 @@ export function OetConsultationListeningStudio({
             </span>
             {evaluation.latchedDistractorCount > 0 ? (
               <span className="oet-cutoff-chip is-alert">
-                {evaluation.latchedDistractorCount} Pre-Correction Latch
-                (EG-OET-11)
+                {evaluation.latchedDistractorCount} Distractor Self-Correction
+                Trap
               </span>
             ) : null}
             {evaluation.negativePolarityTrapCount > 0 ? (
@@ -604,7 +604,7 @@ export function OetConsultationListeningStudio({
                                 ) : null}
                                 {graded.latchedPreCorrectionDistractor ? (
                                   <span className="oet-cutoff-chip is-alert">
-                                    Pre-Correction Distractor Latch (EG-OET-11)
+                                    Distractor Self-Correction Latch
                                   </span>
                                 ) : null}
                                 {graded.latchedNegativePolarityTrap ? (

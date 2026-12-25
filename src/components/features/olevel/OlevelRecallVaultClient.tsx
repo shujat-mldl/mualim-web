@@ -213,7 +213,7 @@ export function OlevelRecallVaultClient({
               className="lesson-node-link"
             >
               <ArrowLeft size={13} aria-hidden="true" />
-              <span>O-Level &amp; Board Studio · OB8 Arena</span>
+              <span>O-Level &amp; Board Studio · Mock Arena</span>
             </Link>
           </div>
           <Link
@@ -233,9 +233,8 @@ export function OlevelRecallVaultClient({
                 Spaced Exam Error-Genome Vault
               </h1>
               <p className="olevel-card-summary" style={{ marginTop: '4px' }}>
-                Clear 12 Pakistani exam-habit families (`EG-OB-01`..`EG-OB-12`)
-                across the expanding `1d -&gt; 3d -&gt; 7d -&gt; 14d` ladder with a
-                15s spoken repair graduation gate.
+                Clear all 12 exam-habit families across the expanding 1d → 3d →
+                7d → 14d ladder with a 15s spoken repair graduation gate.
               </p>
             </div>
           </div>
@@ -353,14 +352,14 @@ export function OlevelRecallVaultClient({
               onClick={() => setActiveTab('baseline_12')}
             >
               <CheckCircle2 size={14} aria-hidden="true" />
-              <span>All 12 EG-OB Baseline Drills</span>
+              <span>All 12 Exam Habit Baseline Drills</span>
             </button>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Filter size={14} aria-hidden="true" />
             <label htmlFor="olevel-genome-filter" className="olevel-box-label">
-              Error-Genome:
+              Exam Habit:
             </label>
             <select
               id="olevel-genome-filter"
@@ -371,10 +370,10 @@ export function OlevelRecallVaultClient({
                 setFamilyFilter(e.target.value as OlevelErrorGenomeId | 'all')
               }
             >
-              <option value="all">All 12 EG-OB Families</option>
+              <option value="all">All 12 Exam Habit Families</option>
               {errorGenomeFamilies.map((fam) => (
                 <option key={fam.id} value={fam.id}>
-                  {fam.id} · {fam.title.slice(0, 32)}
+                  {fam.title.replace(/\s*\([^)]*\)/g, '').slice(0, 38)}
                 </option>
               ))}
             </select>
@@ -395,9 +394,9 @@ export function OlevelRecallVaultClient({
                 Zero Items Due in This Queue
               </h2>
               <p className="olevel-card-summary" style={{ color: '#0F172A' }}>
-                Any missed rule from Diagnostic Triage, OB1–OB6 Stage 4/5, or
-                OB8 Timed Mocks automatically queues here at 1d. Meanwhile, you
-                can sharpen all 12 Pakistani exam families in the Baseline 12
+                Any missed rule from Diagnostic Triage, Units 1–6 lessons, or
+                Timed Mock Papers automatically queues here at 1d. Meanwhile,
+                you can sharpen all 12 exam-habit families in the Baseline 12
                 deck below.
               </p>
               <div>
@@ -406,7 +405,7 @@ export function OlevelRecallVaultClient({
                   className="btn btn-primary btn-sm"
                   onClick={() => setActiveTab('baseline_12')}
                 >
-                  <span>Open All 12 EG-OB Baseline Drills →</span>
+                  <span>Open All 12 Exam Habit Baseline Drills →</span>
                 </button>
               </div>
             </div>
@@ -428,8 +427,10 @@ export function OlevelRecallVaultClient({
                   <article key={key} className="olevel-stimulus-card">
                     <div className="olevel-guided-path-row">
                       <div className="olevel-module-eyebrow">
-                        <span className="olevel-policy-chip is-gold mono">
-                          {item.errorGenomeTag}
+                        <span className="olevel-policy-chip is-gold">
+                          {fam
+                            ? fam.title.replace(/\s*\([^)]*\)/g, '').trim()
+                            : 'Exam Habit'}
                         </span>
                         <span className="olevel-policy-chip mono">
                           Rung {item.intervalIndex + 1}/4 ({item.intervalDays}d)
@@ -444,7 +445,7 @@ export function OlevelRecallVaultClient({
                         href={`/olevel/lessons/${item.lessonId}?track=${bundle.selectedTrack}`}
                         className="olevel-priority-path-chip"
                       >
-                        <span>Review {item.lessonId.toUpperCase()} →</span>
+                        <span>Review Source Lesson →</span>
                       </Link>
                     </div>
 
@@ -594,20 +595,22 @@ export function OlevelRecallVaultClient({
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <h2 className="olevel-stage-heading">
-              All 12 Canonical Pakistani Exam Error-Genome Drills (`EG-OB-01` ..
-              `EG-OB-12`)
+              All 12 Canonical Exam-Habit Baseline Drills
             </h2>
             {displayedBaseline.map((drill) => {
               const key = `baseline::${drill.itemKey}`;
               const chosen = selectedAnswers[key];
               const feedback = feedbackByKey[key];
               const repairExpanded = Boolean(repairOpenByKey[key]);
+              const drillFamily = familyMetaById[drill.errorGenomeId];
               return (
                 <article key={key} className="olevel-stimulus-card">
                   <div className="olevel-guided-path-row">
                     <div className="olevel-module-eyebrow">
-                      <span className="olevel-policy-chip is-gold mono">
-                        {drill.errorGenomeId}
+                      <span className="olevel-policy-chip is-gold">
+                        {drillFamily
+                          ? drillFamily.title.replace(/\s*\([^)]*\)/g, '').trim()
+                          : drill.domainLabel}
                       </span>
                       <span className="olevel-policy-chip">
                         {drill.domainLabel}

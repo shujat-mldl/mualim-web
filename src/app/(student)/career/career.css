@@ -2411,3 +2411,118 @@
   border-color: #D97706;
   background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 90px);
 }
+
+/* ============================================================================
+   WAVE UI-CLICKUP-POLISH: Non-Overlapping Chevrons, Top-Heading Banners &
+   Full-Page New-Tab Career Executive Dossier Workspace
+   ============================================================================ */
+
+/* Task z8rctf8mzx — Refined 24x24 Select Chevron & Teal Focus Ring */
+.career-select-wrap {
+  position: relative;
+}
+
+.career-select-wrap select,
+.career-select-wrap .career-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none !important;
+  min-height: 38px;
+  padding: 6px 40px 6px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #0F766E;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.career-select-wrap select:focus,
+.career-select-wrap select:focus-visible,
+.career-select-wrap .career-select:focus,
+.career-select-wrap .career-select:focus-visible {
+  outline: none;
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.career-select-wrap .select-chevron-badge {
+  width: 24px;
+  height: 24px;
+  right: 7px;
+  border-radius: 7px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  color: #0F766E;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Task z8rctf8myr — Top-Heading + Bottom-Controls Simulation & Recall Banners */
+.career-sim-command-top {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.career-sim-command-identity {
+  width: 100%;
+  min-width: 0;
+}
+
+.career-sim-command-top > .career-sim-clock-box.is-daylight,
+.career-sim-command-top > .career-sim-command-right {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 118, 110, 0.14);
+}
+
+/* Task z8rctf8mzc — Full-Page New-Tab Career Executive Dossier Workspace */
+.career-dossier-page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 40px;
+}
+
+.career-dossier-page-hero {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-top: 5px solid #047857;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.career-dossier-page-head-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.career-dossier-page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1.5px solid #E2E8F0;
+}

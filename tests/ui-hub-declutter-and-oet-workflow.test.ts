@@ -8,7 +8,7 @@ function readRepoFile(relPath: string): string {
 }
 
 describe('Wave UI-HUB-DECLUTTER — Minimalist Hero Command Bars (SS1–SS3) & In-Workflow OET Study Prescription + Score Verifier (SS4)', () => {
-  it('Test 1 (SS1–SS3) — Decluttered 2-line Hero Command Bars across OET, IELTS, and Career with single solid-gold CTA & conditional ghost baseline pill', () => {
+  it('Test 1 (SS1–SS3) — Decluttered 2-line Hero Command Bars across OET, IELTS, and Career (zero awkward hero Start/Baseline pills)', () => {
     const oetHub = readRepoFile('src/components/features/oet/OetHubClient.tsx');
     const ieltsHub = readRepoFile(
       'src/components/features/ielts/IeltsHubClient.tsx'
@@ -17,7 +17,7 @@ describe('Wave UI-HUB-DECLUTTER — Minimalist Hero Command Bars (SS1–SS3) & I
       'src/components/features/career/CareerHubClient.tsx'
     );
 
-    // OET Hero: no uppercase eyebrow crest above <h1>, concise title, no studentFirstName in focus row, single gold CTA + conditional ghost baseline
+    // OET Hero: no uppercase eyebrow crest above <h1>, concise title, zero awkward hero CTA/ghost pills
     const oetHeroSlice =
       oetHub.match(
         /<header className="oet-hero-banner"[\s\S]*?<\/header>/
@@ -28,15 +28,12 @@ describe('Wave UI-HUB-DECLUTTER — Minimalist Hero Command Bars (SS1–SS3) & I
     assert.doesNotMatch(oetHeroSlice, /studentFirstName/);
     assert.equal(
       (oetHeroSlice.match(/className="world-ielts-hero-pill"/g) ?? []).length,
-      1,
-      'OET hero must render strictly ONE solid-gold primary CTA pill'
+      0,
+      'OET hero must remove awkward inline Start/Continue pill'
     );
-    assert.match(
-      oetHeroSlice,
-      /!triageCompletedAt && !liveTriageEval[\s\S]*?className="hero-ghost-action-pill"/
-    );
+    assert.doesNotMatch(oetHeroSlice, /className="hero-ghost-action-pill"/);
 
-    // Career Hero: no uppercase eyebrow crest above <h1>, concise title, no studentFirstName in focus row, single gold CTA + conditional ghost baseline
+    // Career Hero: no uppercase eyebrow crest above <h1>, concise title, zero awkward hero CTA/ghost pills
     const careerHeroSlice =
       careerHub.match(
         /<section[\s\S]*?className="career-hero-banner"[\s\S]*?<\/section>/
@@ -50,15 +47,12 @@ describe('Wave UI-HUB-DECLUTTER — Minimalist Hero Command Bars (SS1–SS3) & I
     assert.doesNotMatch(careerHeroSlice, /studentFirstName/);
     assert.equal(
       (careerHeroSlice.match(/className="world-ielts-hero-pill"/g) ?? []).length,
-      1,
-      'Career hero must render strictly ONE solid-gold primary CTA pill'
+      0,
+      'Career hero must remove awkward inline Start/Continue pill'
     );
-    assert.match(
-      careerHeroSlice,
-      /!diagnosticCompletedAt && !diagnosticEvaluation[\s\S]*?className="hero-ghost-action-pill"/
-    );
+    assert.doesNotMatch(careerHeroSlice, /className="hero-ghost-action-pill"/);
 
-    // IELTS Hero: zero eyebrow badges above <h1>, single solid-gold CTA + conditional ghost baseline, open-access copy inside right .world-map-overall-box
+    // IELTS Hero: zero eyebrow badges above <h1>, zero awkward hero CTA/ghost pills, open-access copy inside right .world-map-overall-box
     const ieltsHeroSlice =
       ieltsHub.match(
         /<section className="ielts-hero">[\s\S]*?<\/section>/
@@ -75,13 +69,10 @@ describe('Wave UI-HUB-DECLUTTER — Minimalist Hero Command Bars (SS1–SS3) & I
     );
     assert.equal(
       (ieltsHeroSlice.match(/className="world-ielts-hero-pill"/g) ?? []).length,
-      1,
-      'IELTS hero must render strictly ONE solid-gold primary CTA pill'
+      0,
+      'IELTS hero must remove awkward inline Start/Continue pill'
     );
-    assert.match(
-      ieltsHeroSlice,
-      /!triageEvaluation && !triageCompletedAt[\s\S]*?className="hero-ghost-action-pill"/
-    );
+    assert.doesNotMatch(ieltsHeroSlice, /className="hero-ghost-action-pill"/);
     const ieltsOverallBox =
       ieltsHeroSlice.match(
         /<div className="world-map-overall-box">[\s\S]*?<div\s+className="progress-track"/
@@ -159,8 +150,8 @@ describe('Wave UI-HUB-DECLUTTER — Minimalist Hero Command Bars (SS1–SS3) & I
     const tourRegistry = readRepoFile('src/lib/onboarding/tour-registry.ts');
 
     assert.match(ieltsHub, /className="ielts-quick-jump-bar"/);
-    assert.equal((oetHub.match(/<Modal\s+size="lg"/g) ?? []).length, 3);
-    assert.equal((careerHub.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    assert.equal((oetHub.match(/<Modal\s+size="lg"/g) ?? []).length, 2);
+    assert.equal((careerHub.match(/<Modal\s+size="lg"/g) ?? []).length, 1);
 
     for (const [hubSrc, selector] of [
       [ieltsHub, 'ielts-advisory-banner'],

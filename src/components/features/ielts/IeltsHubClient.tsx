@@ -96,22 +96,22 @@ const IELTS_STAGE_GROUP_FILTERS: ReadonlyArray<{
 }> = [
   {
     id: 'all',
-    label: 'All Stages (M1–M8)',
+    label: 'All 8 Units',
     moduleIds: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'],
   },
   {
     id: 'receptive',
-    label: 'Orientation & Receptive (M1, M2, M5)',
+    label: 'Orientation, Reading & Listening',
     moduleIds: ['m1', 'm2', 'm5'],
   },
   {
     id: 'productive',
-    label: 'Writing & Speaking (M3, M4, M6)',
+    label: 'Writing & Speaking',
     moduleIds: ['m3', 'm4', 'm6'],
   },
   {
     id: 'capstone',
-    label: 'Lexis & Mock Arena (M7–M8)',
+    label: 'Idea Dossiers & Mock Exams',
     moduleIds: ['m7', 'm8'],
   },
 ];
@@ -954,6 +954,11 @@ export function IeltsHubClient({
   const cardRingCirc = 2 * Math.PI * cardRingR;
 
   const firstBridgeMarkerAssigned = { done: false };
+  const nextIeltsUnitNumber = nextIeltsLesson
+    ? Number(nextIeltsLesson.moduleId.replace(/^m/i, '')) || 1
+    : 1;
+  const nextIeltsLessonTitle =
+    nextIeltsLesson?.title ?? 'Official 4-Criterion Band System';
 
   return (
     <div className="ielts-shell">
@@ -971,32 +976,9 @@ export function IeltsHubClient({
                 <span className="world-map-focus-label">
                   Current Focus:{' '}
                   <strong>
-                    {nextIeltsLesson
-                      ? `${nextIeltsLesson.moduleId.toUpperCase()} Lesson ${nextIeltsLesson.orderIndex}`
-                      : 'M1 Lesson 1'}
+                    Unit {nextIeltsUnitNumber} · {nextIeltsLessonTitle}
                   </strong>
                 </span>
-                <Link
-                  href={`/ielts/lessons/${nextIeltsLesson?.id ?? 'ielts-m1-l1'}`}
-                  className="world-ielts-hero-pill"
-                >
-                  <span>
-                    {overallStats.masteredLessons > 0 ||
-                    (nextIeltsLesson && nextIeltsLesson.id !== 'ielts-m1-l1')
-                      ? `Continue ${nextIeltsLesson ? `${nextIeltsLesson.moduleId.toUpperCase()} Lesson ${nextIeltsLesson.orderIndex}` : 'M1 Lesson 1'} →`
-                      : 'Start M1 Lesson 1 →'}
-                  </span>
-                </Link>
-                {!triageEvaluation && !triageCompletedAt ? (
-                  <button
-                    type="button"
-                    className="hero-ghost-action-pill"
-                    onClick={handleOpenTriageModal}
-                  >
-                    <Clock size={12} aria-hidden="true" />
-                    <span>10-Min Baseline</span>
-                  </button>
-                ) : null}
               </div>
             </div>
           </div>
@@ -1176,7 +1158,7 @@ export function IeltsHubClient({
                 <option value="general_training">General Training Track</option>
               </select>
               <span className="select-chevron-badge" aria-hidden="true">
-                <ChevronDown size={18} strokeWidth={2.5} />
+                <ChevronDown size={14} strokeWidth={2.3} />
               </span>
             </div>
           </div>
@@ -1206,7 +1188,7 @@ export function IeltsHubClient({
                 ))}
               </select>
               <span className="select-chevron-badge" aria-hidden="true">
-                <ChevronDown size={18} strokeWidth={2.5} />
+                <ChevronDown size={14} strokeWidth={2.3} />
               </span>
             </div>
           </div>
@@ -1236,7 +1218,7 @@ export function IeltsHubClient({
                 <option value="all">All Tracks (Academic &amp; GT)</option>
               </select>
               <span className="select-chevron-badge" aria-hidden="true">
-                <ChevronDown size={18} strokeWidth={2.5} />
+                <ChevronDown size={14} strokeWidth={2.3} />
               </span>
             </div>
           </div>
@@ -1278,31 +1260,34 @@ export function IeltsHubClient({
               onClick={() => jumpToIeltsSection(firstIncompleteSkillModuleId)}
             >
               <BookOpen size={15} aria-hidden="true" />
-              <span>Skill Modules (M1–M6)</span>
+              <span>Skill Units (1–6)</span>
             </button>
             <button
               type="button"
               className="ielts-quick-jump-pill"
+              aria-label="M7 Lexis Dossiers"
               onClick={() => jumpToIeltsSection('m7', 'ielts-mod-m7')}
             >
               <Layers size={15} aria-hidden="true" />
-              <span>M7 Lexis Dossiers (12)</span>
+              <span>Lexis Dossiers (12)</span>
             </button>
             <button
               type="button"
               className={`ielts-quick-jump-pill${m8Summary.dueRecallCount > 0 ? ' is-due' : ''}`}
+              aria-label="M8 Spaced Recall"
               onClick={() => jumpToIeltsSection('m8', 'ielts-m8-recall-vault')}
             >
               <Sparkles size={15} aria-hidden="true" />
-              <span>M8 Spaced Recall ({m8Summary.dueRecallCount} Due)</span>
+              <span>Spaced Recall Vault ({m8Summary.dueRecallCount} Due)</span>
             </button>
             <button
               type="button"
               className="ielts-quick-jump-pill"
+              aria-label="M8 Full Mocks"
               onClick={() => jumpToIeltsSection('m8', 'ielts-m8-full-mocks')}
             >
               <Trophy size={15} aria-hidden="true" />
-              <span>M8 Full Mocks &amp; Retakes (6)</span>
+              <span>Full Mock Exams &amp; Retakes (6)</span>
             </button>
           </nav>
 
@@ -1387,7 +1372,7 @@ export function IeltsHubClient({
                 <p className="ielts-triage-headline">
                   {triageEvaluation.readinessHeadline}
                   {triageSeededCount > 0
-                    ? ` ${triageSeededCount} targeted drill${triageSeededCount === 1 ? '' : 's'} queued in your M8 Spaced Recall Vault.`
+                    ? ` ${triageSeededCount} targeted drill${triageSeededCount === 1 ? '' : 's'} queued in your Spaced Recall Vault.`
                     : ''}
                 </p>
 
@@ -1415,7 +1400,7 @@ export function IeltsHubClient({
                     >
                       <div className="ielts-triage-rx-top">
                         <span className="badge badge-teal mono">
-                          #{item.priorityRank} · {item.moduleCode}
+                          Priority #{item.priorityRank}
                         </span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </div>
@@ -1433,7 +1418,7 @@ export function IeltsHubClient({
                     Priority focus criteria:{' '}
                     {triageWeakestCriteria.length > 0
                       ? triageWeakestCriteria.join(' · ')
-                      : 'All 4 papers balanced — ready for M8 full mocks'}
+                      : 'All 4 papers balanced — ready for full timed mocks'}
                   </span>
                 </div>
                 <div className="ielts-triage-persisted-links">
@@ -1448,7 +1433,7 @@ export function IeltsHubClient({
                     href="/ielts/simulations/ielts-m8-s1"
                     className="btn btn-secondary btn-sm"
                   >
-                    <span>Open M8 Recall Vault</span>
+                    <span>Open Spaced Recall Vault</span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                   <Link
@@ -1591,7 +1576,7 @@ export function IeltsHubClient({
                         <span className="ielts-module-title-block">
                           <span className="ielts-module-badges">
                             <span className="stage-command-eyebrow mono">
-                              STAGE {stageNum} · {mod.code}
+                              UNIT {stageNum}
                             </span>
                             <span className="badge badge-neutral">
                               <PaperIcon size={13} aria-hidden="true" />
@@ -1694,7 +1679,7 @@ export function IeltsHubClient({
                         href={`/ielts/lessons/${modNextLesson.id}`}
                         className="btn btn-secondary btn-sm stage-go-active-btn"
                       >
-                        Continue {mod.code} →
+                        Continue Unit {stageNum} →
                       </Link>
                     </div>
                   ) : null}
@@ -1740,11 +1725,11 @@ export function IeltsHubClient({
                               <div
                                 key={`${lesson.id}-dropped-${filterDiff?.stamp}`}
                                 className="ielts-lesson-dropped-slot"
-                                aria-label={`${mod.code} Lesson ${paddedLessonNum} filtered out`}
+                                aria-label={`Unit ${stageNum} Lesson ${paddedLessonNum} filtered out`}
                               >
                                 <div className="ielts-lesson-dropped-top">
                                   <span className="mono ielts-lesson-code">
-                                    {mod.code} · LESSON {paddedLessonNum}
+                                    Unit {stageNum} · Lesson {lesson.orderIndex}
                                   </span>
                                   <span className="ielts-diff-pill is-dropped">
                                     Filtered Out
@@ -1824,7 +1809,8 @@ export function IeltsHubClient({
                                 <div style={{ flex: 1, minWidth: 0 }}>
                                   <div className="ielts-lesson-card-top">
                                     <span className="mono ielts-lesson-code">
-                                      {mod.code} · LESSON {paddedLessonNum}
+                                      Unit {stageNum} · Lesson{' '}
+                                      {lesson.orderIndex}
                                     </span>
                                     <div className="ielts-lesson-meta-pills">
                                       {lessonPct === 100 ? (
@@ -1970,10 +1956,7 @@ export function IeltsHubClient({
                                     href={`/ielts/lessons/${lesson.id}`}
                                     className="btn btn-secondary btn-sm"
                                   >
-                                    <span>
-                                      Preview Wave {mod.deliveryWave} Blueprint
-                                      →
-                                    </span>
+                                    <span>Lesson Preview →</span>
                                   </Link>
                                 )}
                               </div>
@@ -2085,7 +2068,7 @@ export function IeltsHubClient({
                       >
                         {isShowingAll
                           ? `Show Focused 4-Lesson View ▲`
-                          : `Show All ${displayLessonsWithDiff.length} Lessons in ${mod.code} ▾`}
+                          : `Show All ${displayLessonsWithDiff.length} Lessons in Unit ${stageNum} ▾`}
                       </button>
                     ) : null}
 
@@ -2108,7 +2091,7 @@ export function IeltsHubClient({
                         <div
                           className="progress-track stage-mastery-footer-track"
                           role="progressbar"
-                          aria-label={`${mod.code} Stage mastery`}
+                          aria-label={`Unit ${stageNum} Stage mastery`}
                           aria-valuemin={0}
                           aria-valuemax={100}
                           aria-valuenow={modTone.clampedPct}
@@ -2128,7 +2111,7 @@ export function IeltsHubClient({
                           href={`/ielts/lessons/${modNextLesson.id}`}
                           className="btn btn-ghost btn-sm stage-mastery-footer-link"
                         >
-                          Continue {mod.code} →
+                          Continue Unit {stageNum} →
                         </Link>
                       ) : null}
                     </div>
@@ -2198,7 +2181,7 @@ export function IeltsHubClient({
                         <span className="ielts-module-title-block">
                           <span className="ielts-module-badges">
                             <span className="stage-command-eyebrow mono">
-                              STAGE {stageNum} · {mod.code}
+                              UNIT {stageNum}
                             </span>
                             <span className="badge badge-neutral">
                               <Layers size={13} aria-hidden="true" />
@@ -2330,14 +2313,20 @@ export function IeltsHubClient({
 
                               {dossier.isAuthored ? (
                                 <div className="ielts-dossier-card-footer">
+                                  <Link
+                                    href={`/ielts/dossiers/${dossier.id}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-primary btn-sm"
+                                  >
+                                    <span>Open Dossier ↗</span>
+                                  </Link>
                                   <button
                                     type="button"
                                     className="btn btn-secondary btn-sm"
                                     onClick={() => openDossierModal(dossier.id)}
                                   >
-                                    <span>
-                                      Open Idea &amp; Collocation Dossier →
-                                    </span>
+                                    <span>Quick Reader</span>
                                   </button>
                                 </div>
                               ) : null}
@@ -2373,13 +2362,14 @@ export function IeltsHubClient({
                                 {dossier.title}
                               </div>
                             </div>
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm structured-lesson-cta"
-                              onClick={() => openDossierModal(dossier.id)}
+                            <Link
+                              href={`/ielts/dossiers/${dossier.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-primary btn-sm structured-lesson-cta"
                             >
-                              Open Idea &amp; Collocation Dossier →
-                            </button>
+                              Open Dossier ↗
+                            </Link>
                           </div>
                         ))}
                       </div>
@@ -2472,7 +2462,7 @@ export function IeltsHubClient({
                         <span className="ielts-module-title-block">
                           <span className="ielts-module-badges">
                             <span className="ielts-m8-gold-code mono">
-                              STAGE {stageNum} · {mod.code} · CAPSTONE ARENA
+                              UNIT {stageNum} · CAPSTONE ARENA
                             </span>
                           </span>
                           <span className="ielts-m8-capstone-title">
@@ -2839,18 +2829,28 @@ export function IeltsHubClient({
                     Theme {activeDossier.orderIndex}
                   </span>
                   <span className="badge badge-emerald">
-                    M7 Idea &amp; Collocation Vault
+                    Idea &amp; Collocation Vault
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm ielts-dossier-close-btn"
-                  aria-label="Close theme dossier reader"
-                  onClick={closeDossierModal}
-                >
-                  <X size={15} aria-hidden="true" />
-                  <span>Close</span>
-                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Link
+                    href={`/ielts/dossiers/${activeDossier.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-teal btn-sm"
+                  >
+                    <span>Open Full Page ↗</span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm ielts-dossier-close-btn"
+                    aria-label="Close theme dossier reader"
+                    onClick={closeDossierModal}
+                  >
+                    <X size={15} aria-hidden="true" />
+                    <span>Close</span>
+                  </button>
+                </div>
               </div>
 
               <h2

@@ -205,7 +205,7 @@ export function OetRecallVaultClient({
         <div className="lesson-stage-node-pills">
           <Link href="/oet" className="lesson-node-link">
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>OET Healthcare · O8 Arena</span>
+            <span>OET Healthcare · Mock Arena</span>
           </Link>
         </div>
         <div className="oet-sim-top-pills">
@@ -214,7 +214,7 @@ export function OetRecallVaultClient({
             style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
           >
             <BrainCircuit size={13} aria-hidden="true" />
-            <span>O8-M1 · Spaced Error-Genome Vault</span>
+            <span>Spaced Error-Genome Vault</span>
           </span>
           <span className="badge badge-gold mono">1d → 3d → 7d → 14d</span>
         </div>
