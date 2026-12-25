@@ -49,13 +49,14 @@ describe('Wave OET-1 — Stealth Healthcare Foundation, 2026 Regulatory Math & O
     const ieltsIdx = examsBlock[0].indexOf("href: '/ielts'");
     const oetIdx = examsBlock[0].indexOf("href: '/oet'");
     const careerIdx = examsBlock[0].indexOf("href: '/career'");
+    const olevelIdx = examsBlock[0].indexOf("href: '/olevel'");
     assert.ok(
-      ieltsIdx > 0 && oetIdx > ieltsIdx && careerIdx > oetIdx,
-      'Topbar EXAMS_DROPDOWN_ITEMS must place /ielts strictly before /oet and /career'
+      ieltsIdx > 0 && oetIdx > ieltsIdx && careerIdx > oetIdx && olevelIdx > careerIdx,
+      'Topbar EXAMS_DROPDOWN_ITEMS must place /ielts strictly before /oet, /career, and /olevel'
     );
     assert.doesNotMatch(
       topbar,
-      /\/pte\b|\/duolingo|\/olevel|\/board-prep/i,
+      /\/pte\b|\/duolingo\b|Coming\s+Soon/i,
       'Topbar.tsx must contain ZERO premature links for unbuilt roadmap verticals'
     );
   });

@@ -80,7 +80,7 @@ describe('Wave CAR-5 — C7 144-Pair Executive Phrasebooks, C8 Spaced Vault, For
       );
     }
 
-    // Unbuilt Verticals #3 & #4 stay 100% stealth across all 6 global nav/entry surfaces
+    // Unbuilt Verticals (PTE & Duolingo) stay 100% stealth across all 6 global nav/entry surfaces
     for (const rel of [
       'src/components/layout/Topbar.tsx',
       'src/components/layout/Sidebar.tsx',
@@ -89,7 +89,7 @@ describe('Wave CAR-5 — C7 144-Pair Executive Phrasebooks, C8 Spaced Vault, For
     ]) {
       assert.doesNotMatch(
         readRepoFile(rel),
-        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        /\/pte\b|\/duolingo\b|Coming\s+Soon/i,
         `Unbuilt vertical leak in ${rel}`
       );
     }
@@ -102,7 +102,7 @@ describe('Wave CAR-5 — C7 144-Pair Executive Phrasebooks, C8 Spaced Vault, For
     const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
       (m) => m[1]
     );
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
 
     assert.doesNotMatch(
       readRepoFile('src/app/globals.css'),
@@ -162,8 +162,8 @@ describe('Wave CAR-5 — C7 144-Pair Executive Phrasebooks, C8 Spaced Vault, For
       );
     }
 
-    // Verify 27 contextual tours registered with valid career-simulation routing & brevity
-    assert.equal(ONBOARDING_ROUTE_KEYS.length, 27);
+    // Verify 30 contextual tours registered with valid career-simulation routing & brevity
+    assert.equal(ONBOARDING_ROUTE_KEYS.length, 30);
     assert.equal(
       resolveOnboardingRouteKey('/career/simulations/c8-m1'),
       'career-simulation'

@@ -44,7 +44,8 @@ const MOBILE_BOTTOM_TABS = [
     isActive: (pathname: string) =>
       pathname.startsWith('/ielts') ||
       pathname.startsWith('/oet') ||
-      pathname.startsWith('/career'),
+      pathname.startsWith('/career') ||
+      pathname.startsWith('/olevel'),
   },
 ] as const;
 
@@ -74,7 +75,9 @@ export function MobileBottomNav({ pathname }: MobileBottomNavProps) {
                 ? 'OET'
                 : tab.href === '/ielts' && pathname.startsWith('/career')
                   ? 'Career'
-                  : tab.label}
+                  : tab.href === '/ielts' && pathname.startsWith('/olevel')
+                    ? 'Board'
+                    : tab.label}
             </span>
           </Link>
         );

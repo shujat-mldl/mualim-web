@@ -8,7 +8,7 @@ function readRepoFile(relPath: string): string {
 }
 
 describe('Wave UI-PRE-V3 — Pre-Vertical-3 UI Polish (SS1 Multi-Tone Icons, SS2 IELTS & Beyond Trigger, SS3 Scrollable Modals, SS4 Minimalist /login Hero)', () => {
-  it('Test 1 (SS1) — Multi-tone tactile Daylight Game Studio icon medallions across all 10 Topbar dropdown items', () => {
+  it('Test 1 (SS1) — Multi-tone tactile Daylight Game Studio icon medallions across all 11 Topbar dropdown items', () => {
     const topbar = readRepoFile('src/components/layout/Topbar.tsx');
     const globalsCss = readRepoFile('src/app/globals.css');
 
@@ -42,7 +42,7 @@ describe('Wave UI-PRE-V3 — Pre-Vertical-3 UI Polish (SS1 Multi-Tone Icons, SS2
 
     assert.deepEqual(speakingTones, ['emerald', 'gold', 'teal']);
     assert.deepEqual(practiceTones, ['emerald', 'amber', 'gold', 'teal']);
-    assert.deepEqual(examsTones, ['gold', 'teal', 'emerald']);
+    assert.deepEqual(examsTones, ['gold', 'teal', 'emerald', 'amber']);
 
     // All 3 dropdown renders use toned medallion + size={18} strokeWidth={2.2}
     const toneClassMatches = topbar.match(
@@ -83,22 +83,22 @@ describe('Wave UI-PRE-V3 — Pre-Vertical-3 UI Polish (SS1 Multi-Tone Icons, SS2
       6
     );
 
-    // EXAMS_DROPDOWN_ITEMS keeps exact 3 graduated items
+    // EXAMS_DROPDOWN_ITEMS keeps exact 4 graduated items (IELTS -> OET -> Career -> O-Level & Board)
     const examsBlock =
       topbar.match(
         /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
       )?.[1] ?? '';
     assert.deepEqual(
       [...examsBlock.matchAll(/label:\s*'([^']+)'/g)].map((m) => m[1]),
-      ['IELTS', 'OET Healthcare', 'Career & Interviews']
+      ['IELTS', 'OET Healthcare', 'Career & Interviews', 'O-Level & Board']
     );
     assert.deepEqual(
       [...examsBlock.matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]),
-      ['/ielts', '/oet', '/career']
+      ['/ielts', '/oet', '/career', '/olevel']
     );
 
     // Zero premature unbuilt vertical leaks
-    assert.doesNotMatch(topbar, /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b/i);
+    assert.doesNotMatch(topbar, /\/pte\b|\/duolingo\b|Coming\s+Soon/i);
   });
 
   it('Test 3 (SS3) — Universal scrollable modals across shared <Modal>, OET/Career Hub size="lg" modals, and custom IELTS modals', () => {

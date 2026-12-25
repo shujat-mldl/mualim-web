@@ -99,6 +99,13 @@ export interface TeacherCareerMockAttemptRowInput {
   completed_at?: string | null;
 }
 
+export interface TeacherOlevelMockAttemptRowInput {
+  user_id: string;
+  predicted_grade?: string | null;
+  passed_target?: boolean | null;
+  created_at?: string | null;
+}
+
 export interface TeacherVerticalRecallItemRowInput {
   user_id: string;
   error_genome_tag: string;
@@ -122,6 +129,9 @@ export interface AggregateTeacherCohortInput {
   careerLessonProgress?: readonly TeacherVerticalLessonProgressRowInput[];
   careerMockAttempts?: readonly TeacherCareerMockAttemptRowInput[];
   careerRecallItems?: readonly TeacherVerticalRecallItemRowInput[];
+  olevelLessonProgress?: readonly TeacherVerticalLessonProgressRowInput[];
+  olevelMockAttempts?: readonly TeacherOlevelMockAttemptRowInput[];
+  olevelRecallItems?: readonly TeacherVerticalRecallItemRowInput[];
   now?: Date;
 }
 
@@ -412,6 +422,17 @@ export function aggregateTeacherCohortAnalytics(
     }
   }
 
+  const olevelMasteredByUser = new Map<string, number>();
+  for (const row of input.olevelLessonProgress ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if ((row.completed_stages ?? []).length >= 5) {
+      olevelMasteredByUser.set(
+        row.user_id,
+        (olevelMasteredByUser.get(row.user_id) ?? 0) + 1
+      );
+    }
+  }
+
   const ieltsLatestByUser = new Map<string, { band: number; ts: number }>();
   for (const row of input.ieltsMockAttempts ?? []) {
     if (!studentIdSet.has(row.user_id)) continue;
@@ -465,12 +486,34 @@ export function aggregateTeacherCohortAnalytics(
     }
   }
 
+  const olevelLatestByUser = new Map<
+    string,
+    { grade: string; targetReady: boolean; ts: number }
+  >();
+  for (const row of input.olevelMockAttempts ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    const grade = (row.predicted_grade ?? '').trim();
+    if (!grade) continue;
+    const ts = row.created_at ? Date.parse(row.created_at) || 0 : 0;
+    const prev = olevelLatestByUser.get(row.user_id);
+    if (!prev || ts >= prev.ts) {
+      const targetReady =
+        row.passed_target === true ||
+        /^(?:A\*|A1|A\b|Grade\s*1)/i.test(grade);
+      olevelLatestByUser.set(row.user_id, {
+        grade,
+        targetReady,
+        ts,
+      });
+    }
+  }
+
   const dueGenomeCountByUser = new Map<string, number>();
   const bottleneckCounts = new Map<string, TeacherCrossVerticalBottleneck>();
 
   const recordRecallRows = (
     rows: readonly TeacherVerticalRecallItemRowInput[] | undefined,
-    vertical: 'IELTS' | 'OET' | 'Career'
+    vertical: 'IELTS' | 'OET' | 'Career' | 'O-Level'
   ) => {
     for (const row of rows ?? []) {
       if (!studentIdSet.has(row.user_id)) continue;
@@ -500,6 +543,7 @@ export function aggregateTeacherCohortAnalytics(
   recordRecallRows(input.ieltsRecallItems, 'IELTS');
   recordRecallRows(input.oetRecallItems, 'OET');
   recordRecallRows(input.careerRecallItems, 'Career');
+  recordRecallRows(input.olevelRecallItems, 'O-Level');
 
   const students: TeacherCohortStudentRow[] = studentProfiles.map((profile) => {
     const fullName = profile.full_name.trim() || 'Student Learner';
@@ -600,6 +644,8 @@ export function aggregateTeacherCohortAnalytics(
       oetLatestMinScore: oetLatestByUser.get(profile.id)?.minScore ?? null,
       careerLessonsMastered: careerMasteredByUser.get(profile.id) ?? 0,
       careerLatestBars: careerLatestByUser.get(profile.id)?.bars ?? null,
+      olevelLessonsMastered: olevelMasteredByUser.get(profile.id) ?? 0,
+      olevelLatestGrade: olevelLatestByUser.get(profile.id)?.grade ?? null,
       dueErrorGenomeCount: dueGenomeCountByUser.get(profile.id) ?? 0,
     };
   });
@@ -704,6 +750,14 @@ export function aggregateTeacherCohortAnalytics(
     return Boolean(rec && (rec.hirePassed || rec.bars >= 3.7));
   }).length;
 
+  const olevelActiveStudents = students.filter(
+    (s) => (s.olevelLessonsMastered ?? 0) > 0 || s.olevelLatestGrade !== null
+  ).length;
+  const olevelAStarOrTargetReadyCount = students.filter((s) => {
+    const rec = olevelLatestByUser.get(s.id);
+    return Boolean(rec && rec.targetReady);
+  }).length;
+
   const topErrorGenomeBottlenecks = Array.from(bottleneckCounts.values())
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
     .slice(0, 6);
@@ -715,6 +769,8 @@ export function aggregateTeacherCohortAnalytics(
     oetGradeBReadyCount,
     careerActiveStudents,
     careerHireReadyCount,
+    olevelActiveStudents,
+    olevelAStarOrTargetReadyCount,
     topErrorGenomeBottlenecks,
   };
 
@@ -785,6 +841,7 @@ const TEACHER_CROSS_VERTICAL_CSV_HEADERS: readonly string[] = [
   'IELTS Latest Band',
   'OET Min Subtest',
   'Career Latest BARS',
+  'O-Level Latest Grade',
   'Due Error Genomes',
 ];
 
@@ -840,6 +897,7 @@ export function buildTeacherCohortCsv(
         typeof row.careerLatestBars === 'number'
           ? row.careerLatestBars.toFixed(2)
           : '',
+        row.olevelLatestGrade ?? '',
         row.dueErrorGenomeCount ?? 0
       );
     }

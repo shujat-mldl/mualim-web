@@ -362,21 +362,27 @@ describe('Wave OB-5 — OB7 144 Audio Pairs + Active Forge & OB8 Spaced Recall V
     }
   });
 
-  it('Test 6 — 100% Stealth & Stylesheet Guardrails (Zero Public Leaks, globals.css < 14,450 Lines, Balanced Braces, >= 12px Floor & Zero Cobalt/Purple)', () => {
-    const publicSurfaces = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 6 — Post-Wave-OB-6 Entry-Surface Isolation & Stylesheet Guardrails (globals.css < 14,450 Lines, Balanced Braces, >= 12px Floor & Zero Cobalt/Purple)', () => {
+    const clutterFreeEntrySurfaces = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
-    for (const rel of publicSurfaces) {
+    for (const rel of clutterFreeEntrySurfaces) {
       assert.doesNotMatch(
         readRepoFile(rel),
         /\/olevel\b|\/board-prep\b|O-Level/i,
-        `${rel} must remain 100% stealth-clean`
+        `${rel} must remain free of /olevel banners`
       );
+    }
+    for (const navFile of [
+      'src/components/layout/Topbar.tsx',
+      'src/components/layout/Sidebar.tsx',
+      'src/components/layout/MobileBottomNav.tsx',
+    ]) {
+      const navSrc = readRepoFile(navFile);
+      assert.match(navSrc, /\/olevel\b/);
+      assert.doesNotMatch(navSrc, /\/pte\b|\/duolingo\b|Coming\s+Soon/i);
     }
 
     const globalsCss = readRepoFile('src/app/globals.css');

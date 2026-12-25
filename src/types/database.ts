@@ -114,6 +114,28 @@ export type CareerMockStatusDb = 'in_progress' | 'completed';
 
 export type PartnerRoomStatusDb = 'waiting' | 'active' | 'completed' | 'closed';
 
+export type OlevelTrackDb =
+  | 'cambridge_1123'
+  | 'igcse_0500'
+  | 'igcse_0510'
+  | 'pak_fbise_bise';
+
+export type OlevelTrackOrSharedDb = 'shared' | OlevelTrackDb;
+
+export type OlevelTargetGradeDb = 'A_star' | 'A' | 'B' | 'A1_board_90';
+
+export type OlevelExamSeriesDb = 'may_june' | 'oct_nov' | 'annual_board';
+
+export type OlevelSkillModuleDb = 'ob1' | 'ob2' | 'ob3' | 'ob4' | 'ob5' | 'ob6';
+
+export type OlevelMockModeDb =
+  | 'spaced_recall_vault'
+  | 'paper1_reading_summary_form_a'
+  | 'paper2_directed_composition_form_a'
+  | 'full_1123_double_paper_form_b'
+  | 'fbise_bise_slo_model_paper'
+  | 'igcse_oral_endorsement_viva';
+
 export interface Database {
   public: {
     Tables: {
@@ -1225,6 +1247,211 @@ export interface Database {
           },
         ];
       };
+      olevel_preferences: {
+        Row: {
+          user_id: string;
+          selected_track: OlevelTrackDb;
+          target_grade: OlevelTargetGradeDb;
+          exam_series: OlevelExamSeriesDb;
+          triage_completed_at: string | null;
+          weakest_aos: Json;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          selected_track?: OlevelTrackDb;
+          target_grade?: OlevelTargetGradeDb;
+          exam_series?: OlevelExamSeriesDb;
+          triage_completed_at?: string | null;
+          weakest_aos?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          selected_track?: OlevelTrackDb;
+          target_grade?: OlevelTargetGradeDb;
+          exam_series?: OlevelExamSeriesDb;
+          triage_completed_at?: string | null;
+          weakest_aos?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'olevel_preferences_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      olevel_lesson_progress: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: OlevelSkillModuleDb;
+          exam_track: OlevelTrackOrSharedDb;
+          completed_stages: number[];
+          core_micro_check_passed: boolean;
+          mastery_passed: boolean;
+          mastery_score_pct: number | null;
+          estimated_grade_label: string | null;
+          mastery_payload: Json;
+          recall_passed: boolean;
+          recall_score_pct: number | null;
+          milestone_awarded: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: OlevelSkillModuleDb;
+          exam_track?: OlevelTrackOrSharedDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_grade_label?: string | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          module_id?: OlevelSkillModuleDb;
+          exam_track?: OlevelTrackOrSharedDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_grade_label?: string | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'olevel_lesson_progress_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      olevel_recall_items: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index: number;
+          interval_days: number;
+          next_due_at: string;
+          last_reviewed_at: string | null;
+          mastered: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          item_key?: string;
+          error_genome_tag?: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'olevel_recall_items_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      olevel_mock_attempts: {
+        Row: {
+          id: string;
+          user_id: string;
+          slot_id: string;
+          mode: OlevelMockModeDb;
+          exam_track: OlevelTrackDb;
+          target_grade: OlevelTargetGradeDb;
+          ao_scores_json: Json;
+          achieved_marks: number | null;
+          max_marks: number | null;
+          predicted_grade: string;
+          passed_target: boolean;
+          queued_genome_tags: string[];
+          duration_sec: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          slot_id: string;
+          mode: OlevelMockModeDb;
+          exam_track: OlevelTrackDb;
+          target_grade?: OlevelTargetGradeDb;
+          ao_scores_json?: Json;
+          achieved_marks?: number | null;
+          max_marks?: number | null;
+          predicted_grade?: string;
+          passed_target?: boolean;
+          queued_genome_tags?: string[];
+          duration_sec?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          slot_id?: string;
+          mode?: OlevelMockModeDb;
+          exam_track?: OlevelTrackDb;
+          target_grade?: OlevelTargetGradeDb;
+          ao_scores_json?: Json;
+          achieved_marks?: number | null;
+          max_marks?: number | null;
+          predicted_grade?: string;
+          passed_target?: boolean;
+          queued_genome_tags?: string[];
+          duration_sec?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'olevel_mock_attempts_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -1262,6 +1489,13 @@ export interface Database {
         Returns: number;
       };
       award_career_lesson_xp: {
+        Args: {
+          p_lesson_id: string;
+          p_amount?: number;
+        };
+        Returns: number;
+      };
+      award_olevel_lesson_xp: {
         Args: {
           p_lesson_id: string;
           p_amount?: number;

@@ -6,6 +6,7 @@ import {
   AlertCircle,
   Award,
   BookCheck,
+  BookOpen,
   Briefcase,
   Calendar,
   Download,
@@ -462,8 +463,8 @@ export function TeacherAnalyticsClient({
               </h2>
               <p className="teacher-roster-subtitle">
                 Same-school read-only telemetry across IELTS, OET Healthcare,
-                and Career &amp; Interviews. Personal student story vaults
-                remain strictly private.
+                Career &amp; Interviews, and O-Level &amp; Board. Personal
+                student story vaults remain strictly private.
               </p>
             </div>
             <span className="badge badge-neutral">
@@ -532,6 +533,27 @@ export function TeacherAnalyticsClient({
               </div>
               <div className="cross-vertical-dossier-kpi-val mono">
                 {data.crossVerticalCohortSummary.careerHireReadyCount} ready
+              </div>
+            </div>
+
+            <div className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <BookOpen size={16} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    O-Level A* / Target Ready
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVerticalCohortSummary.olevelActiveStudents}{' '}
+                    active learners
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-val mono">
+                {data.crossVerticalCohortSummary.olevelAStarOrTargetReadyCount}{' '}
+                ready
               </div>
             </div>
           </div>

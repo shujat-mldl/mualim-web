@@ -62,7 +62,7 @@ describe('Wave CAR-4 — C5 Technical/Case Trade-Off Verbalizer, C6 Workplace Au
       );
     }
 
-    // Unbuilt Verticals #3 & #4 stay 100% stealth across all 6 global nav/entry surfaces
+    // Unbuilt Verticals (PTE & Duolingo) stay 100% stealth across all 6 global nav/entry surfaces
     const stealthSurfaces = [
       'src/components/layout/Topbar.tsx',
       'src/components/layout/Sidebar.tsx',
@@ -73,7 +73,7 @@ describe('Wave CAR-4 — C5 Technical/Case Trade-Off Verbalizer, C6 Workplace Au
       const content = readRepoFile(rel);
       assert.doesNotMatch(
         content,
-        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        /\/pte\b|\/duolingo\b|Coming\s+Soon/i,
         `Stealth violation: ${rel} must not expose unbuilt verticals`
       );
     }
@@ -86,7 +86,7 @@ describe('Wave CAR-4 — C5 Technical/Case Trade-Off Verbalizer, C6 Workplace Au
     const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
       (m) => m[1]
     );
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
 
     assert.doesNotMatch(
       readRepoFile('src/app/globals.css'),

@@ -796,7 +796,8 @@ export default async function ProgressPage({
               </h2>
               <p className="cross-vertical-dossier-subtitle">
                 Unified readiness snapshot across IELTS Band 7.5+, OET 2.0
-                Healthcare, and Career &amp; Interviews studios.
+                Healthcare, Career &amp; Interviews, and O-Level &amp; Board
+                studios.
               </p>
             </div>
             <span
@@ -971,6 +972,60 @@ export default async function ProgressPage({
                   >
                     <span>
                       Review {data.crossVertical.career.dueRecallCount} Due
+                    </span>
+                  </Link>
+                ) : null}
+              </div>
+            </article>
+
+            {/* O-Level & Pakistani Board Card */}
+            <article className="cross-vertical-dossier-card">
+              <div className="cross-vertical-dossier-head">
+                <span className="cross-vertical-dossier-icon">
+                  <BookOpen size={17} aria-hidden="true" />
+                </span>
+                <div className="cross-vertical-dossier-title-col">
+                  <div className="cross-vertical-dossier-name">
+                    O-Level &amp; Board Studio
+                  </div>
+                  <span className="cross-vertical-dossier-meta mono">
+                    {data.crossVertical.olevel.lessonsMastered} /{' '}
+                    {data.crossVertical.olevel.totalLessons} lessons mastered
+                  </span>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-kpi-row">
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Latest Predicted Grade
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.olevel.latestPredictedGrade ??
+                      'No Paper Yet'}
+                  </div>
+                </div>
+                <div>
+                  <span className="cross-vertical-dossier-kpi-label">
+                    Target Grade Passes
+                  </span>
+                  <div className="cross-vertical-dossier-kpi-val mono">
+                    {data.crossVertical.olevel.targetPassesCount} /{' '}
+                    {data.crossVertical.olevel.mocksCompleted}
+                  </div>
+                </div>
+              </div>
+              <div className="cross-vertical-dossier-actions">
+                <Link href="/olevel" className="btn btn-secondary btn-sm">
+                  <span>Open O-Level Studio</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+                {data.crossVertical.olevel.dueRecallCount > 0 ? (
+                  <Link
+                    href="/olevel/simulations/ob8-m1"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <span>
+                      Review {data.crossVertical.olevel.dueRecallCount} Due
                     </span>
                   </Link>
                 ) : null}

@@ -25,7 +25,10 @@ export type OnboardingRouteKey =
   | 'oet-simulation'
   | 'career-hub'
   | 'career-lesson'
-  | 'career-simulation';
+  | 'career-simulation'
+  | 'olevel-hub'
+  | 'olevel-lesson'
+  | 'olevel-simulation';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -55,6 +58,9 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'career-hub',
   'career-lesson',
   'career-simulation',
+  'olevel-hub',
+  'olevel-lesson',
+  'olevel-simulation',
 ];
 
 export interface OnboardingTourStep {
@@ -473,6 +479,15 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath.startsWith('/career/simulations/')) {
     return 'career-simulation';
+  }
+  if (cleanPath === '/olevel' || cleanPath === '/olevel/') {
+    return 'olevel-hub';
+  }
+  if (cleanPath.startsWith('/olevel/simulations/')) {
+    return 'olevel-simulation';
+  }
+  if (cleanPath.startsWith('/olevel/')) {
+    return 'olevel-lesson';
   }
   return null;
 }
@@ -2666,6 +2681,222 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Click Score Simulation above to generate your printable Hiring-Committee Debrief Packet.',
         targetSelector: '[data-tour="career-sim-scorecard"]',
         fallbackSelector: '.career-checker-card',
+      },
+    ],
+  },
+
+  'olevel-hub': {
+    routeKey: 'olevel-hub',
+    tourTitle: 'O-Level & Board Studio Guide',
+    tourBadge: 'O-Level & Board',
+    steps: [
+      {
+        id: 'olevel-hub-hero',
+        eyebrow: 'Exam Mastery Command Bar',
+        title: 'Resume Your Current Lesson & Track OB1–OB8 Progress',
+        body: 'Resume your current exam lesson in one click, switch Map or Syllabus view, and open OB1–OB8 stages below.',
+        highlights: [
+          'Calm Daylight Hero: one clear Continue CTA, circular SVG mastery ring, and stage-group filters',
+          'Map & Syllabus Toggle: switch freely between visual Quest Cards and structured lesson rows',
+        ],
+        urduBody:
+          'ہیرو بار سے ایک کلک میں اپنا اگلا امتحان کا سبق شروع کریں اور میپ یا سلیبس ویو بدلیں۔',
+        tryItHint:
+          'Click your main lesson button in the hero or filter Reading, Writing, and Board stages below.',
+        targetSelector: '[data-tour="olevel-hub-hero"]',
+        fallbackSelector: '.olevel-hero-banner',
+      },
+      {
+        id: 'olevel-hub-tracks',
+        eyebrow: '4 Official Pakistani & Cambridge Tracks',
+        title: 'Switch Between 1123, 0500, 0510 & FBISE/BISE Mark Schemes',
+        body: 'Switch across 1123, 0500, 0510, and FBISE tracks to inspect official syllabus cutoffs and grade thresholds.',
+        highlights: [
+          'Exact 2024–2029 Weights: Cambridge 1123 (50+50), 0500 (80+80), 0510 (150 weighted), and FBISE/BISE (100)',
+          'Live Threshold Simulator: open the inline Grade Verifier anytime to audit raw marks against A* / A1 cutoffs',
+        ],
+        urduBody:
+          'اپنا تعلیمی ٹریک اور ہدف گریڈ منتخب کریں تاکہ عین مطابق مارک اسکیم اور حدیں سامنے آ جائیں۔',
+        tryItHint:
+          'Switch track buttons or expand Verify Marks & Grade Thresholds directly inside this bar.',
+        targetSelector: '[data-tour="olevel-track-controls"]',
+        fallbackSelector: '.olevel-controls-card',
+      },
+      {
+        id: 'olevel-hub-diagnostic',
+        eyebrow: '10-Min 12-Case Diagnostic Triage',
+        title: 'Pinpoint Your Top 3 High-ROI Lessons Across OB1–OB6',
+        body: 'Take the 10-minute 12-case diagnostic to pinpoint Error-Genome gaps and highlight ★ Priority lessons.',
+        highlights: [
+          '12 Pakistani Exam Habits: audits verbatim lifting, 150w overflow, feature-spotting, plot drift, and L1 calques',
+          'Auto-Seeded Recall Queue: missed rules flow straight into OB8-M1 for 1d–14d spaced reinforcement',
+        ],
+        urduBody:
+          '10 منٹ کا تشخیصی ٹیسٹ مکمل کر کے اپنی اہم کمزوریاں جانیں اور ذاتی اسٹڈی پلان حاصل کریں۔',
+        tryItHint:
+          'Click Start 10-Min Diagnostic here to highlight your highest-impact OB1–OB6 lessons.',
+        targetSelector: '[data-tour="olevel-diagnostic-triage"]',
+        fallbackSelector: '.olevel-guided-path-bar',
+      },
+      {
+        id: 'olevel-hub-modules',
+        eyebrow: '100% Authored OB1–OB8 Roadmap',
+        title: 'Master 40 Lessons, 12 Audio Dossiers & 6 Timed Mock Arenas',
+        body: 'Explore all 40 skill lessons, 12 audio-ready OB7 dossiers with Active Forge, and 6 OB8 timed arenas below.',
+        highlights: [
+          'OB7 Active Forge & 144 Audio Pairs: practice upgrading Band C/D drafts into Band 5 A* syntax with audio models',
+          'OB8 Form A & Form B Arena: launch timed papers, multi-voice 0510 listening, and your 1d–14d Recall Vault',
+        ],
+        urduBody:
+          'نیچے 40 اسباق، 12 آڈیو ڈوزیئرز اور 6 ٹائمڈ ماک پیپرز پر مشتمل مکمل روڈ میپ دریافت کریں۔',
+        tryItHint:
+          'Expand any stage card below to open a 5-stage lesson, OB7 Dossier Lab, or OB8 Timed Mock.',
+        targetSelector: '[data-tour="olevel-modules-list"]',
+        fallbackSelector: '.olevel-modules-stack',
+      },
+    ],
+  },
+
+  'olevel-lesson': {
+    routeKey: 'olevel-lesson',
+    tourTitle: 'O-Level 5-Stage Exam Lesson Guide',
+    tourBadge: '5-Stage Exam Loop',
+    steps: [
+      {
+        id: 'olevel-lesson-stepper',
+        eyebrow: 'Connected 5-Stage Loop',
+        title: 'Navigate Briefing, Contrast, Triage, Timed Studio & Recall',
+        body: 'Move freely across five exam stages from Examiner Briefing and Mark-Scheme Contrast to 90s Genome Recall.',
+        highlights: [
+          'Clear 5-Stage Arc: Examiner Briefing -> Band C/D vs. A* Contrast -> Triage -> Timed Studio -> 90s Recall',
+          'Keyboard & Open Navigation: jump across stages anytime while completed orbs light up emerald green',
+        ],
+        urduBody:
+          'ہر سبق پانچ مربوط مراحل پر مشتمل ہے — کسی بھی مرحلے پر کلک کر کے آگے یا پیچھے جا سکتے ہیں۔',
+        tryItHint:
+          'Tap any stage orb above to inspect how each beat builds toward A* and A1 mastery.',
+        targetSelector: '[data-tour="olevel-lesson-stepper"]',
+        fallbackSelector: '.stepper-connected',
+      },
+      {
+        id: 'olevel-lesson-workspace',
+        eyebrow: 'Examiner Mark-Scheme Practice',
+        title: 'Train With Live Lifting, Word-Ceiling & Calque Diagnostics',
+        body: 'Compare Band C/D traps against Band 5 A* models, pass triage checks, and complete your timed exam studio.',
+        highlights: [
+          'Live Error-Genome Linting: flags 5-word copying, 150w summary overflow, colonial petitions, and comma splices',
+          'Bilingual Nastaliq Support: toggle Urdu: ON in the Topbar anytime for clear Nastaliq examiner summaries',
+        ],
+        urduBody:
+          'کمزور اور ممتاز جوابات کا موازنہ کریں اور لائیو ایرر چیک کے ساتھ اپنی تحریر بہتر بنائیں۔',
+        tryItHint:
+          'Complete the active check or timed exam workbench inside this panel to unlock the next stage.',
+        targetSelector: '[data-tour="olevel-stage-workspace"]',
+        fallbackSelector: '.olevel-stage-panel',
+      },
+      {
+        id: 'olevel-lesson-bridges',
+        eyebrow: 'Core SpeakUp Refreshers',
+        title: 'Jump to Matched Core Units 1–24 Whenever Needed',
+        body: 'Open matched Core SpeakUp Foundation Bridges anytime to refresh paraphrasing, formal register, or fluency.',
+        highlights: [
+          'Targeted Spiral Links: refresh core paraphrasing, formal email clarity, or calm spoken defense in one click',
+          'Zero Re-Teaching Bloat: keeps exam lessons laser-focused on official Cambridge and Board criteria',
+        ],
+        urduBody:
+          'بنیادی گرامر یا پیرا فریزنگ کی دہرائی کے لیے نیچے Core SpeakUp Bridges لنکس کھولیں۔',
+        tryItHint:
+          'Click any Core SpeakUp Bridge pill whenever you want a quick foundation refresher.',
+        targetSelector: '[data-tour="olevel-lesson-bridges"]',
+        fallbackSelector: '.olevel-stage-panel',
+      },
+      {
+        id: 'olevel-lesson-recall',
+        eyebrow: 'Stage 5 · 90s Genome Recall',
+        title: 'Lock In Mark-Scheme Rules Under the Clock (+45 Fluency XP)',
+        body: 'Pass the 90-second closed-book recall check to queue missed rules for spaced review and earn +45 Fluency XP.',
+        highlights: [
+          '1d -> 14d Retention Queue: any missed rule automatically enters OB8-M1 for active spaced repair',
+          '+45 Fluency XP Milestone: awarded automatically once all five lesson stages pass cleanly',
+        ],
+        urduBody:
+          'اسٹیج 5 میں 90 سیکنڈ کا ریکال چیک مکمل کر کے اپنی کمزوریاں محفوظ کریں اور +45 XP حاصل کریں۔',
+        tryItHint:
+          'Open Stage 5 when ready and press Start 90s Genome Recall to lock in your mastery.',
+        targetSelector: '[data-tour="olevel-lesson-recall"]',
+        fallbackSelector: '.olevel-stage-panel',
+      },
+    ],
+  },
+
+  'olevel-simulation': {
+    routeKey: 'olevel-simulation',
+    tourTitle: 'OB8 Timed Mock Arena & Spaced Vault Guide',
+    tourBadge: 'OB8 Exam Arena',
+    steps: [
+      {
+        id: 'olevel-sim-header',
+        eyebrow: 'Exam Command & Form Switcher',
+        title: 'Control Your Exam Clock & Switch Zero-Overlap Form A / Form B',
+        body: 'Control your timed countdown clock, switch zero-overlap Form A or Form B papers, and track exam readiness.',
+        highlights: [
+          'Zero-Overlap Form A & Form B: practice two completely unseen exam papers on every OB8 simulation slot',
+          'Live Tabular Clock: pause, resume, or reset your official sitting countdown anytime',
+        ],
+        urduBody:
+          'اوپر سے ٹائمر کنٹرول کریں اور فارم A یا فارم B کا بالکل نیا پرچہ منتخب کریں۔',
+        tryItHint:
+          'Switch between Form A and Form B or pause/reset your exam timer inside the header.',
+        targetSelector: '[data-tour="olevel-sim-header"]',
+        fallbackSelector: '.olevel-vault-header',
+      },
+      {
+        id: 'olevel-sim-nav',
+        eyebrow: 'Section & Error-Genome Navigator',
+        title: 'Switch Exam Sections or Filter All 12 EG-OB Recall Families',
+        body: 'Jump across early and late exam sections or filter all 12 Pakistani Error-Genome families inside OB8-M1.',
+        highlights: [
+          'Early vs. Late Section Map: track Reading, Summary, Directed Writing, SLO Grammar, Stanza, and Translation',
+          '1d -> 14d Recall Filters: filter Due Now, Active Ladder, or All 12 Baseline EG-OB drills inside OB8-M1',
+        ],
+        urduBody:
+          'یہاں سے امتحان کے مختلف حصوں یا 12 ایرر جینوم خاندانوں کے درمیان فوراً سوئچ کریں۔',
+        tryItHint:
+          'Use the section tabs or Error-Genome family filter above to navigate this arena.',
+        targetSelector: '[data-tour="olevel-sim-nav"]',
+        fallbackSelector: '.olevel-stage-panel',
+      },
+      {
+        id: 'olevel-sim-workspace',
+        eyebrow: 'Authentic Exam & 15s Spoken Repair Engine',
+        title: 'Complete Timed Papers, 0510 Audio & 14d Spoken Repair Gates',
+        body: 'Write under real 150-word cutoffs, listen to multi-voice 0510 tracks, or practice live oral endorsement turns.',
+        highlights: [
+          'Full Multimodal Support: RTL Nastaliq Urdu translation, multi-voice 0510 audio, and 2-Laptop Co-Op viva rooms',
+          '15s Spoken Repair Gate: speak repaired rules aloud inside OB8-M1 to graduate permanent 14-day mastery',
+        ],
+        urduBody:
+          '150 الفاظ کی حد، کثیر الآواز لسنگ، اردو ترجمے اور 15 سیکنڈ کی زبانی اصلاح کے ساتھ اصل امتحان کی مشق کریں۔',
+        tryItHint:
+          'Work through the active section below or open Practice 15s Spoken Repair inside the Recall Vault.',
+        targetSelector: '[data-tour="olevel-sim-workspace"]',
+        fallbackSelector: '.olevel-stage-panel',
+      },
+      {
+        id: 'olevel-sim-scorecard',
+        eyebrow: 'Weighted Grade & Cognitive Stamina Debrief',
+        title: 'Review Predicted Grades, Stamina Drop-Off & Queued Vault Items',
+        body: 'Inspect weighted grade predictions, Early-vs-Late Cognitive Stamina Telemetry, and spaced vault repair links.',
+        highlights: [
+          'Early-vs-Late Stamina Telemetry: detects >= 12% late-paper drop-off so you protect your final 35 minutes',
+          'Auto-Seeded Recall Queue: missed EG-OB tags route straight to OB8-M1 for 1d -> 14d reinforcement',
+        ],
+        urduBody:
+          'جمع کرانے کے بعد متوقع گریڈ، تھکاوٹ کی تشخیص اور اسپیسڈ ریکال والٹ لنکس یہاں دیکھیں۔',
+        tryItHint:
+          'Click Submit & Grade Full Mock Paper above to generate your examiner scorecard.',
+        targetSelector: '[data-tour="olevel-sim-scorecard"]',
+        fallbackSelector: '.olevel-stage-panel',
       },
     ],
   },

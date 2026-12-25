@@ -56,7 +56,7 @@ describe('Wave CAR-1 — Career & Interviews (/career) Stealth Foundation, Psych
       'src/components/layout/MobileBottomNav.tsx',
       ...clutterFreeEntrySurfaces,
     ];
-    const forbiddenUnbuiltRe = /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b/i;
+    const forbiddenUnbuiltRe = /\/pte\b|\/duolingo\b|Coming\s+Soon/i;
     for (const relPath of publicSurfaces) {
       const src = readRepoFile(relPath);
       assert.doesNotMatch(
@@ -66,7 +66,7 @@ describe('Wave CAR-1 — Career & Interviews (/career) Stealth Foundation, Psych
       );
     }
 
-    // Verify Topbar EXAMS_DROPDOWN_ITEMS places IELTS (#1), OET Healthcare (#2), Career & Interviews (#3)
+    // Verify Topbar EXAMS_DROPDOWN_ITEMS places IELTS (#1), OET Healthcare (#2), Career & Interviews (#3), O-Level & Board (#4)
     const topbar = readRepoFile('src/components/layout/Topbar.tsx');
     const examsMatch = topbar.match(
       /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
@@ -82,8 +82,9 @@ describe('Wave CAR-1 — Career & Interviews (/career) Stealth Foundation, Psych
       'IELTS',
       'OET Healthcare',
       'Career & Interviews',
+      'O-Level & Board',
     ]);
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
   });
 
   it('Test 2 — SQL Migration 0013, Database Types Parity, RLS-Only Boundary & Middleware Auth Protection', () => {

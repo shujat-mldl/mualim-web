@@ -62,7 +62,7 @@ describe('Wave CAR-3 — 3-Layer Slot-Gated Skeptical Probing, NHS Dual-Branch R
     for (const relPath of publicSurfaces) {
       assert.doesNotMatch(
         readRepoFile(relPath),
-        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        /\/pte\b|\/duolingo\b|Coming\s+Soon/i,
         `Unbuilt vertical leaked into ${relPath}`
       );
     }
@@ -75,7 +75,7 @@ describe('Wave CAR-3 — 3-Layer Slot-Gated Skeptical Probing, NHS Dual-Branch R
     const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
       (m) => m[1]
     );
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
 
     for (const cssPath of [
       'src/app/globals.css',

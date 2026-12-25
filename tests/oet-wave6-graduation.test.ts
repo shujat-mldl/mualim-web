@@ -29,7 +29,7 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     const primaryLabels = primaryNavMatch[1]!.match(/label:\s*'[^']+'/g) ?? [];
     assert.equal(primaryLabels.length, 6);
 
-    // Exported EXAMS_DROPDOWN_ITEMS has exact 3 entries: IELTS first, OET Healthcare second, Career & Interviews third
+    // Exported EXAMS_DROPDOWN_ITEMS has exact 4 graduated entries: IELTS, OET Healthcare, Career & Interviews, O-Level & Board
     const examsMatch = topbar.match(
       /export const EXAMS_DROPDOWN_ITEMS:\s*DomainDropdownItem\[\]\s*=\s*\[([\s\S]*?)\];/
     );
@@ -47,8 +47,9 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
       'IELTS',
       'OET Healthcare',
       'Career & Interviews',
+      'O-Level & Board',
     ]);
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
 
     // DomainDropdownKey includes 'exams' with full WAI-ARIA keyboard navigation & right-aligned menu CSS
     assert.match(
@@ -89,21 +90,22 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
       'IELTS Prep',
       'OET Healthcare',
       'Career & Interviews',
+      'O-Level & Board',
     ]);
-    assert.deepEqual(hrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(hrefs, ['/ielts', '/oet', '/career', '/olevel']);
 
-    // MobileBottomNav preserves exact 5 tabs and highlights active state across /ielts, /oet, and /career
+    // MobileBottomNav preserves exact 5 tabs and highlights active state across /ielts, /oet, /career, and /olevel
     const tabLabels = [
       ...mobileNav.matchAll(/label:\s*'([^']+)'/g),
     ].map((m) => m[1]);
     assert.deepEqual(tabLabels, ['Today', 'Units', 'Speak', 'Practice', 'IELTS']);
     assert.match(
       mobileNav,
-      /pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\)/
+      /pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\)\s*\|\|\s*pathname\.startsWith\('\/olevel'\)/
     );
   });
 
-  it('Test 3 — Stealth-Route Rollout Law Enforcement for Upcoming Unbuilt Verticals (#3 PTE & Duolingo, #4 O-Level / Board Prep) & Clutter-Free Entry Surfaces', () => {
+  it('Test 3 — Stealth-Route Rollout Law Enforcement for Upcoming Unbuilt Verticals (PTE & Duolingo) & Clutter-Free Entry Surfaces', () => {
     const surfaces = [
       'src/components/layout/Topbar.tsx',
       'src/components/layout/Sidebar.tsx',
@@ -114,7 +116,7 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     ];
 
     const forbiddenUnbuiltVerticalRe =
-      /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|O-Level|Duolingo\s+English|PTE\s+Academic|Coming\s+Soon/i;
+      /\/pte\b|\/duolingo\b|Duolingo\s+English|PTE\s+Academic|Coming\s+Soon/i;
 
     for (const relPath of surfaces) {
       const src = readRepoFile(relPath);
@@ -132,8 +134,8 @@ describe('Wave OET-6 — Public Navigation Graduation (IELTS-First Exam Dropdown
     ]) {
       assert.doesNotMatch(
         readRepoFile(entryPath),
-        /\/career\b|Career\s*&\s*Interviews/i,
-        `Entry clutter contract breached: ${entryPath} must remain free of /career banners`
+        /\/career\b|Career\s*&\s*Interviews|\/olevel\b|\/board-prep\b|O-Level/i,
+        `Entry clutter contract breached: ${entryPath} must remain free of /career and /olevel banners`
       );
     }
 

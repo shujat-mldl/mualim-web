@@ -336,7 +336,7 @@ test('DEPTH-4 Test 4: Cross-Vertical Cohort Aggregation, Extended CSV Export & U
   assert.equal(bilal?.careerLatestBars, 4.15);
   assert.equal(bilal?.dueErrorGenomeCount, 2);
 
-  // Extended CSV includes the 4 cross-vertical columns while default stays 14-col backward-compatible
+  // Extended CSV includes the 5 cross-vertical columns while default stays 14-col backward-compatible
   const extendedCsv = buildTeacherCohortCsv(
     {
       schoolCode: 'LHR-094',
@@ -349,10 +349,10 @@ test('DEPTH-4 Test 4: Cross-Vertical Cohort Aggregation, Extended CSV Export & U
   const csvLines = extendedCsv.split('\r\n');
   assert.match(
     csvLines[0]!,
-    /IELTS Latest Band,OET Min Subtest,Career Latest BARS,Due Error Genomes$/
+    /IELTS Latest Band,OET Min Subtest,Career Latest BARS,O-Level Latest Grade,Due Error Genomes$/
   );
-  assert.ok(extendedCsv.includes('7.5,380,,2'));
-  assert.ok(extendedCsv.includes(',,4.15,2'));
+  assert.ok(extendedCsv.includes('7.5,380,,,2'));
+  assert.ok(extendedCsv.includes(',,4.15,,2'));
 
   // Verify /progress renders the unified Cross-Vertical Mastery Dossier
   const progressPageSrc = readRepoFile('src/app/(student)/progress/page.tsx');
@@ -363,9 +363,11 @@ test('DEPTH-4 Test 4: Cross-Vertical Cohort Aggregation, Extended CSV Export & U
   assert.match(progressPageSrc, /IELTS Band 7\.5\+ Studio/);
   assert.match(progressPageSrc, /OET 2\.0 Clinical Studio/);
   assert.match(progressPageSrc, /Career &amp; Interviews Studio/);
+  assert.match(progressPageSrc, /O-Level &amp; Board Studio/);
   assert.match(progressPageSrc, /\/ielts\/simulations\/ielts-m8-s1/);
   assert.match(progressPageSrc, /\/oet\/simulations\/o8-m1/);
   assert.match(progressPageSrc, /\/career\/simulations\/c8-m1/);
+  assert.match(progressPageSrc, /\/olevel\/simulations\/ob8-m1/);
 });
 
 test('DEPTH-4 Test 5: CSS Brace Balance, >=12px Floor, Route-CSS Isolation & RLS-Only Security', () => {

@@ -374,6 +374,14 @@ export interface CrossVerticalPassportSummary {
     mocksCompleted: number;
     dueRecallCount: number;
   };
+  olevel: {
+    lessonsMastered: number;
+    totalLessons: number;
+    latestPredictedGrade: string | null;
+    targetPassesCount: number;
+    mocksCompleted: number;
+    dueRecallCount: number;
+  };
   totalDueErrorGenomes: number;
 }
 
@@ -415,12 +423,14 @@ export interface TeacherCohortStudentRow {
   oetLatestMinScore?: number | null;
   careerLessonsMastered?: number;
   careerLatestBars?: number | null;
+  olevelLessonsMastered?: number;
+  olevelLatestGrade?: string | null;
   dueErrorGenomeCount?: number;
 }
 
 export interface TeacherCrossVerticalBottleneck {
   tag: string;
-  vertical: 'IELTS' | 'OET' | 'Career';
+  vertical: 'IELTS' | 'OET' | 'Career' | 'O-Level';
   count: number;
 }
 
@@ -431,6 +441,8 @@ export interface TeacherCrossVerticalCohortSummary {
   oetGradeBReadyCount: number;
   careerActiveStudents: number;
   careerHireReadyCount: number;
+  olevelActiveStudents: number;
+  olevelAStarOrTargetReadyCount: number;
   topErrorGenomeBottlenecks: TeacherCrossVerticalBottleneck[];
 }
 

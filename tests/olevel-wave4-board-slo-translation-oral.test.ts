@@ -294,21 +294,27 @@ describe('Wave OB-4 — OB6 Board SLO Grammar, Stanza, Urdu Translation, IGCSE 0
     assert.match(studioSrc, /subscribeLabSignOut/);
   });
 
-  it('Test 6 — 100% Stealth Guard, Balanced Braces Across All 5 Stylesheets, >= 12px Floor & Zero UI Anti-Patterns', () => {
-    const publicSurfaces = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 6 — Post-Wave-OB-6 Entry-Surface Isolation, Balanced Braces Across All 5 Stylesheets, >= 12px Floor & Zero UI Anti-Patterns', () => {
+    const clutterFreeEntrySurfaces = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
-    for (const rel of publicSurfaces) {
+    for (const rel of clutterFreeEntrySurfaces) {
       assert.doesNotMatch(
         readRepoFile(rel),
         /\/olevel\b|\/board-prep\b|O-Level/i,
-        `${rel} must remain 100% stealth-clean`
+        `${rel} must remain free of /olevel banners`
       );
+    }
+    for (const navFile of [
+      'src/components/layout/Topbar.tsx',
+      'src/components/layout/Sidebar.tsx',
+      'src/components/layout/MobileBottomNav.tsx',
+    ]) {
+      const navSrc = readRepoFile(navFile);
+      assert.match(navSrc, /\/olevel\b/);
+      assert.doesNotMatch(navSrc, /\/pte\b|\/duolingo\b|Coming\s+Soon/i);
     }
 
     const stylesheets = [

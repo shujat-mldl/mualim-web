@@ -23,6 +23,7 @@ export { computeHasZeroLearningProgress };
 import { getDevPreviewCareerStore } from '@/lib/career/queries';
 import { getDevPreviewIeltsStore } from '@/lib/ielts/queries';
 import { getDevPreviewOetStore } from '@/lib/oet/queries';
+import { getDevPreviewOlevelStore } from '@/lib/olevel/queries';
 import { getDevPreviewPlacementState } from '@/lib/placement/evaluator';
 import {
   getStudentLessonProgressMap,
@@ -613,6 +614,7 @@ export async function loadTodayStudioViewModel(
 const IELTS_TOTAL_LESSONS = 40;
 const OET_TOTAL_LESSONS = 44;
 const CAREER_TOTAL_LESSONS = 40;
+const OLEVEL_TOTAL_LESSONS = 40;
 
 function extractOetMinSubtestScore(paperScoresJson: unknown): number | null {
   if (
@@ -673,6 +675,7 @@ async function loadCrossVerticalPassportSummary(
     const ieltsStore = getDevPreviewIeltsStore();
     const oetStore = getDevPreviewOetStore();
     const careerStore = getDevPreviewCareerStore();
+    const olevelStore = getDevPreviewOlevelStore();
 
     const ieltsLessonsMastered = Object.values(
       ieltsStore.progressByLessonId
@@ -708,6 +711,18 @@ async function loadCrossVerticalPassportSummary(
       isRecallItemDueNow(it.mastered, it.nextDueAt, nowMs)
     ).length;
 
+    const olevelLessonsMastered = Object.values(
+      olevelStore.progressByLessonId
+    ).filter((p) => p.completedStages.length >= 5).length;
+    const olevelLatestGrade =
+      olevelStore.mockAttempts[0]?.predictedGrade ?? null;
+    const olevelPasses = olevelStore.mockAttempts.filter(
+      (a) => a.passedTarget
+    ).length;
+    const olevelDue = Object.values(olevelStore.recallItemsByKey).filter((it) =>
+      isRecallItemDueNow(it.mastered, it.nextDueAt, nowMs)
+    ).length;
+
     return {
       ielts: {
         lessonsMastered: ieltsLessonsMastered,
@@ -732,7 +747,15 @@ async function loadCrossVerticalPassportSummary(
         mocksCompleted: careerStore.mockAttempts.length,
         dueRecallCount: careerDue,
       },
-      totalDueErrorGenomes: ieltsDue + oetDue + careerDue,
+      olevel: {
+        lessonsMastered: olevelLessonsMastered,
+        totalLessons: OLEVEL_TOTAL_LESSONS,
+        latestPredictedGrade: olevelLatestGrade,
+        targetPassesCount: olevelPasses,
+        mocksCompleted: olevelStore.mockAttempts.length,
+        dueRecallCount: olevelDue,
+      },
+      totalDueErrorGenomes: ieltsDue + oetDue + careerDue + olevelDue,
     };
   }
 
@@ -748,6 +771,9 @@ async function loadCrossVerticalPassportSummary(
     careerLpRes,
     careerMocksRes,
     careerRecallRes,
+    olevelLpRes,
+    olevelMocksRes,
+    olevelRecallRes,
   ] = await Promise.all([
     supabase
       .from('ielts_lesson_progress')
@@ -791,6 +817,18 @@ async function loadCrossVerticalPassportSummary(
       .from('career_recall_items')
       .select('mastered, next_due_at')
       .eq('user_id', userId),
+    supabase
+      .from('olevel_lesson_progress')
+      .select('completed_stages')
+      .eq('user_id', userId),
+    supabase
+      .from('olevel_mock_attempts')
+      .select('predicted_grade, passed_target')
+      .eq('user_id', userId),
+    supabase
+      .from('olevel_recall_items')
+      .select('mastered, next_due_at')
+      .eq('user_id', userId),
   ]);
 
   const ieltsLp = ieltsLpRes.error ? [] : (ieltsLpRes.data ?? []);
@@ -805,6 +843,11 @@ async function loadCrossVerticalPassportSummary(
   const careerMocks = careerMocksRes.error ? [] : (careerMocksRes.data ?? []);
   const careerRecalls = careerRecallRes.error ? [] : (careerRecallRes.data ?? []);
 
+  const olevelLp = olevelLpRes.error ? [] : (olevelLpRes.data ?? []);
+  const olevelMocks = olevelMocksRes.error ? [] : (olevelMocksRes.data ?? []);
+  const latestOlevelMock = olevelMocks[olevelMocks.length - 1];
+  const olevelRecalls = olevelRecallRes.error ? [] : (olevelRecallRes.data ?? []);
+
   const ieltsDue = ieltsRecalls.filter((r) =>
     isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
   ).length;
@@ -812,6 +855,9 @@ async function loadCrossVerticalPassportSummary(
     isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
   ).length;
   const careerDue = careerRecalls.filter((r) =>
+    isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
+  ).length;
+  const olevelDue = olevelRecalls.filter((r) =>
     isRecallItemDueNow(Boolean(r.mastered), r.next_due_at, nowMs)
   ).length;
 
@@ -853,7 +899,22 @@ async function loadCrossVerticalPassportSummary(
       mocksCompleted: careerMocks.length,
       dueRecallCount: careerDue,
     },
-    totalDueErrorGenomes: ieltsDue + oetDue + careerDue,
+    olevel: {
+      lessonsMastered: olevelLp.filter(
+        (row) => (row.completed_stages ?? []).length >= 5
+      ).length,
+      totalLessons: OLEVEL_TOTAL_LESSONS,
+      latestPredictedGrade:
+        typeof latestOlevelMock?.predicted_grade === 'string' &&
+        latestOlevelMock.predicted_grade.trim().length > 0
+          ? latestOlevelMock.predicted_grade
+          : null,
+      targetPassesCount: olevelMocks.filter((m) => m.passed_target === true)
+        .length,
+      mocksCompleted: olevelMocks.length,
+      dueRecallCount: olevelDue,
+    },
+    totalDueErrorGenomes: ieltsDue + oetDue + careerDue + olevelDue,
   };
 }
 

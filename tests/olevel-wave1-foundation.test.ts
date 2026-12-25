@@ -24,23 +24,30 @@ function readRepoFile(relPath: string): string {
 }
 
 describe('Wave OB-1 — Stealth O-Level (1123), IGCSE (0500/0510) & Pakistani Board (FBISE/BISE) Foundation', () => {
-  it('Test 1 — 100% Stealth & Isolation Guard (zero /olevel or O-Level leaks in public nav, core surfaces, globals.css, or sibling verticals)', () => {
-    const publicSurfaces = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 1 — Post-Wave-OB-6 Entry-Surface Isolation & Stylesheet Guard (zero /olevel banners in core entry surfaces, globals.css, or sibling vertical hubs)', () => {
+    const clutterFreeEntrySurfaces = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
 
-    for (const rel of publicSurfaces) {
+    for (const rel of clutterFreeEntrySurfaces) {
       const src = readRepoFile(rel);
       assert.doesNotMatch(
         src,
         /\/olevel\b|\/board-prep\b|O-Level/i,
-        `${rel} must remain 100% stealth-clean with zero /olevel or O-Level references`
+        `${rel} must remain clutter-free with zero /olevel or O-Level banners`
       );
+    }
+
+    for (const navFile of [
+      'src/components/layout/Topbar.tsx',
+      'src/components/layout/Sidebar.tsx',
+      'src/components/layout/MobileBottomNav.tsx',
+    ]) {
+      const navSrc = readRepoFile(navFile);
+      assert.match(navSrc, /\/olevel\b/);
+      assert.doesNotMatch(navSrc, /\/pte\b|\/duolingo\b|Coming\s+Soon/i);
     }
 
     const globalsCss = readRepoFile('src/app/globals.css');
@@ -61,7 +68,7 @@ describe('Wave OB-1 — Stealth O-Level (1123), IGCSE (0500/0510) & Pakistani Bo
       assert.doesNotMatch(
         src,
         /\/olevel\b/i,
-        `${name} must contain zero /olevel references during stealth Wave OB-1`
+        `${name} must contain zero /olevel references`
       );
     }
   });

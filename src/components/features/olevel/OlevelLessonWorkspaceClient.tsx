@@ -642,7 +642,10 @@ export function OlevelLessonWorkspaceClient({
 
       {/* STAGE 1 — EXAMINER BRIEFING */}
       {activeStage === 0 ? (
-        <section className="olevel-stage-panel">
+        <section
+          className="olevel-stage-panel"
+          data-tour="olevel-stage-workspace"
+        >
           <div className="olevel-guided-path-row">
             <h2 className="olevel-stage-heading">
               Stage 1 · Principal Examiner Briefing
@@ -709,7 +712,10 @@ export function OlevelLessonWorkspaceClient({
           </table>
 
           {slot.coreUnitBridges.length > 0 ? (
-            <div className="olevel-module-eyebrow">
+            <div
+              className="olevel-module-eyebrow"
+              data-tour="olevel-lesson-bridges"
+            >
               <span className="olevel-box-label">Core SpeakUp Bridges:</span>
               {slot.coreUnitBridges.map((br) => (
                 <Link
@@ -1173,7 +1179,10 @@ export function OlevelLessonWorkspaceClient({
 
       {/* STAGE 5 — 90s GENOME RECALL */}
       {activeStage === 4 ? (
-        <section className="olevel-stage-panel">
+        <section
+          className="olevel-stage-panel"
+          data-tour="olevel-lesson-recall"
+        >
           <div className="olevel-guided-path-row">
             <h2 className="olevel-stage-heading">
               Stage 5 · 90-Second Error-Genome Recall (+45 Fluency XP)

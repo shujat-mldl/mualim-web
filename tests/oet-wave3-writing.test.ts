@@ -55,7 +55,7 @@ describe('Wave OET-3 — Case-Note Triage, 6-Criterion Clinical Writing Evaluato
     );
     assert.doesNotMatch(
       topbar,
-      /\/pte\b|\/duolingo|\/olevel|\/board-prep/i
+      /\/pte\b|\/duolingo\b/i
     );
 
     const globalsCss = readRepoFile('src/app/globals.css');

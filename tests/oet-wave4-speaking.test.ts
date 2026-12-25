@@ -53,7 +53,7 @@ describe('Wave OET-4 — 9-Criterion Speaking Evaluator, OSCE Role-Play Studio &
     );
     assert.doesNotMatch(
       topbar,
-      /\/pte\b|\/duolingo|\/olevel|\/board-prep/i
+      /\/pte\b|\/duolingo\b/i
     );
 
     const globalsCss = readRepoFile('src/app/globals.css');

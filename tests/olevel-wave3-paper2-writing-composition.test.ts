@@ -231,21 +231,27 @@ describe('Wave OB-3 — Paper 2 Directed Writing, Composition, Redline Surgery &
     }
   });
 
-  it('Test 5 — 100% Stealth, Compact-Laptop 3-Col Slider & dvh CSS Bounds, Balanced Braces Across All 5 Stylesheets & UI Hygiene', () => {
-    const publicSurfaces = [
-      'src/components/layout/Topbar.tsx',
-      'src/components/layout/Sidebar.tsx',
-      'src/components/layout/MobileBottomNav.tsx',
+  it('Test 5 — Post-Wave-OB-6 Entry-Surface Isolation, Compact-Laptop 3-Col Slider & dvh CSS Bounds, Balanced Braces Across All 5 Stylesheets & UI Hygiene', () => {
+    const clutterFreeEntrySurfaces = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
       'src/app/(auth)/login/page.tsx',
     ];
-    for (const rel of publicSurfaces) {
+    for (const rel of clutterFreeEntrySurfaces) {
       assert.doesNotMatch(
         readRepoFile(rel),
         /\/olevel\b|\/board-prep\b|O-Level/i,
-        `${rel} must remain 100% stealth-clean`
+        `${rel} must remain free of /olevel banners`
       );
+    }
+    for (const navFile of [
+      'src/components/layout/Topbar.tsx',
+      'src/components/layout/Sidebar.tsx',
+      'src/components/layout/MobileBottomNav.tsx',
+    ]) {
+      const navSrc = readRepoFile(navFile);
+      assert.match(navSrc, /\/olevel\b/);
+      assert.doesNotMatch(navSrc, /\/pte\b|\/duolingo\b|Coming\s+Soon/i);
     }
 
     const stylesheets = [

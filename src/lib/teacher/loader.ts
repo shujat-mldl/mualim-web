@@ -12,6 +12,7 @@ import {
   type TeacherIeltsMockAttemptRowInput,
   type TeacherLessonProgressRowInput,
   type TeacherOetMockAttemptRowInput,
+  type TeacherOlevelMockAttemptRowInput,
   type TeacherProfileRowInput,
   type TeacherSpeakingSessionRowInput,
   type TeacherVerticalLessonProgressRowInput,
@@ -440,6 +441,36 @@ function buildDevPreviewTeacherViewModel(now: Date = new Date()): TeacherDashboa
     { user_id: 'stu-02', error_genome_tag: 'eg_car_06_honorific_apology_overdeference', mastered: false, next_due_at: isoDaysAgo(now, 1) },
   ];
 
+  const olevelLessonProgress: TeacherVerticalLessonProgressRowInput[] = [
+    { user_id: 'stu-01', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-02', completed_stages: [0, 1, 2, 3, 4] },
+    { user_id: 'stu-04', completed_stages: [0, 1, 2, 3, 4] },
+  ];
+  const olevelMockAttempts: TeacherOlevelMockAttemptRowInput[] = [
+    {
+      user_id: 'stu-01',
+      predicted_grade: 'A*',
+      passed_target: true,
+      created_at: isoDaysAgo(now, 2),
+    },
+    {
+      user_id: 'stu-02',
+      predicted_grade: 'A1 (90%+)',
+      passed_target: true,
+      created_at: isoDaysAgo(now, 3),
+    },
+    {
+      user_id: 'stu-04',
+      predicted_grade: 'B',
+      passed_target: false,
+      created_at: isoDaysAgo(now, 4),
+    },
+  ];
+  const olevelRecallItems: TeacherVerticalRecallItemRowInput[] = [
+    { user_id: 'stu-04', error_genome_tag: 'EG-OB-02', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+    { user_id: 'stu-05', error_genome_tag: 'EG-OB-08', mastered: false, next_due_at: isoDaysAgo(now, 1) },
+  ];
+
   const aggregated = aggregateTeacherCohortAnalytics({
     profiles,
     lessonProgress,
@@ -456,6 +487,9 @@ function buildDevPreviewTeacherViewModel(now: Date = new Date()): TeacherDashboa
     careerLessonProgress,
     careerMockAttempts,
     careerRecallItems,
+    olevelLessonProgress,
+    olevelMockAttempts,
+    olevelRecallItems,
     now,
   });
 
@@ -539,6 +573,9 @@ export const loadTeacherDashboardViewModel = cache(
       careerLpRes,
       careerMocksRes,
       careerRecallRes,
+      olevelLpRes,
+      olevelMocksRes,
+      olevelRecallRes,
     ] = await Promise.all([
       (async () => {
         const primary = await supabase
@@ -603,6 +640,15 @@ export const loadTeacherDashboardViewModel = cache(
       supabase
         .from('career_recall_items')
         .select('user_id, error_genome_tag, mastered, next_due_at'),
+      supabase
+        .from('olevel_lesson_progress')
+        .select('user_id, completed_stages'),
+      supabase
+        .from('olevel_mock_attempts')
+        .select('user_id, predicted_grade, passed_target, created_at'),
+      supabase
+        .from('olevel_recall_items')
+        .select('user_id, error_genome_tag, mastered, next_due_at'),
     ]);
 
     const aggregated = aggregateTeacherCohortAnalytics({
@@ -621,6 +667,9 @@ export const loadTeacherDashboardViewModel = cache(
       careerLessonProgress: (careerLpRes.error ? [] : (careerLpRes.data ?? [])) as TeacherVerticalLessonProgressRowInput[],
       careerMockAttempts: (careerMocksRes.error ? [] : (careerMocksRes.data ?? [])) as TeacherCareerMockAttemptRowInput[],
       careerRecallItems: (careerRecallRes.error ? [] : (careerRecallRes.data ?? [])) as TeacherVerticalRecallItemRowInput[],
+      olevelLessonProgress: (olevelLpRes.error ? [] : (olevelLpRes.data ?? [])) as TeacherVerticalLessonProgressRowInput[],
+      olevelMockAttempts: (olevelMocksRes.error ? [] : (olevelMocksRes.data ?? [])) as TeacherOlevelMockAttemptRowInput[],
+      olevelRecallItems: (olevelRecallRes.error ? [] : (olevelRecallRes.data ?? [])) as TeacherVerticalRecallItemRowInput[],
     });
 
     return {

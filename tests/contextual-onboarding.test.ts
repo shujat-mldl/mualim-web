@@ -288,7 +288,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 27 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, M8 Simulations, OET Healthcare Hub/Lesson/Simulation, Career Hub/Lesson/Simulation, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
+  it('tour-registry.ts defines all 30 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, M8 Simulations, OET Healthcare Hub/Lesson/Simulation, Career Hub/Lesson/Simulation, O-Level & Board Hub/Lesson/Simulation, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
@@ -317,10 +317,13 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'career-hub',
       'career-lesson',
       'career-simulation',
+      'olevel-hub',
+      'olevel-lesson',
+      'olevel-simulation',
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 27);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 30);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -458,6 +461,19 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       resolveOnboardingRouteKey('/career/simulations/c8-m2'),
       'career-simulation'
     );
+    assert.equal(resolveOnboardingRouteKey('/olevel'), 'olevel-hub');
+    assert.equal(
+      resolveOnboardingRouteKey('/olevel/lessons/ob1-l1'),
+      'olevel-lesson'
+    );
+    assert.equal(
+      resolveOnboardingRouteKey('/olevel/simulations/ob8-m1'),
+      'olevel-simulation'
+    );
+    assert.equal(
+      resolveOnboardingRouteKey('/olevel/simulations/ob8-m2'),
+      'olevel-simulation'
+    );
 
     // Non-student / teacher routes map to null
     assert.equal(resolveOnboardingRouteKey('/teacher'), null);
@@ -491,6 +507,10 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(getOnboardingTourForRoute('oet-simulation').steps.length, 4);
     assert.equal(getOnboardingTourForRoute('career-hub').steps.length, 4);
     assert.equal(getOnboardingTourForRoute('career-lesson').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('career-simulation').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('olevel-hub').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('olevel-lesson').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('olevel-simulation').steps.length, 4);
 
     // Verify Full Sheet ('sheet') is default grammar layout in both Lesson Step 4 and Skill Gym
     const grammarTabsSource = readRepoFile(

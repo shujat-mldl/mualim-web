@@ -58,8 +58,9 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
       'IELTS',
       'OET Healthcare',
       'Career & Interviews',
+      'O-Level & Board',
     ]);
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
     assert.match(topbar, /\bBriefcase\b/);
     assert.match(examsBlock, /href:\s*'\/career'[\s\S]*?icon:\s*Briefcase/);
 
@@ -78,7 +79,7 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
     );
     assert.match(
       topbar,
-      /const examsActive =\s*pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\);/
+      /const examsActive =\s*pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\)\s*\|\|\s*pathname\.startsWith\('\/olevel'\);/
     );
     assert.match(topbar, /<span>IELTS &amp; Beyond<\/span>/);
     assert.match(topbar, /aria-label="IELTS & Beyond"/);
@@ -110,22 +111,23 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
       'IELTS Prep',
       'OET Healthcare',
       'Career & Interviews',
+      'O-Level & Board',
     ]);
-    assert.deepEqual(hrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(hrefs, ['/ielts', '/oet', '/career', '/olevel']);
     assert.match(sidebar, /\bBriefcase\b/);
     assert.match(
       examGroup,
       /href:\s*'\/career'[\s\S]*?icon:\s*Briefcase[\s\S]*?tone:\s*'teal'[\s\S]*?badge:\s*'5 Tracks'/
     );
 
-    // MobileBottomNav preserves exact 5 tabs, active state across all 3 verticals, and dynamic 'Career' label
+    // MobileBottomNav preserves exact 5 tabs, active state across all 4 verticals, and dynamic 'Career' label
     const tabLabels = [...mobileNav.matchAll(/label:\s*'([^']+)'/g)].map(
       (m) => m[1]
     );
     assert.deepEqual(tabLabels, ['Today', 'Units', 'Speak', 'Practice', 'IELTS']);
     assert.match(
       mobileNav,
-      /pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\)/
+      /pathname\.startsWith\('\/ielts'\)\s*\|\|\s*pathname\.startsWith\('\/oet'\)\s*\|\|\s*pathname\.startsWith\('\/career'\)\s*\|\|\s*pathname\.startsWith\('\/olevel'\)/
     );
     assert.match(
       mobileNav,
@@ -133,7 +135,7 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
     );
   });
 
-  it('Test 3 — Clutter-Free Entry Surfaces & Stealth-Route Rollout Law for Unbuilt Verticals (#3 PTE & Duolingo, #4 O-Level / Board Prep)', () => {
+  it('Test 3 — Clutter-Free Entry Surfaces & Stealth-Route Rollout Law for Unbuilt Verticals (PTE & Duolingo)', () => {
     const entrySurfaces = [
       'src/components/features/today/TodayStudioClient.tsx',
       'src/components/features/learning-path/LearningPathClient.tsx',
@@ -142,7 +144,7 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
     for (const relPath of entrySurfaces) {
       assert.doesNotMatch(
         readRepoFile(relPath),
-        /\/career\b|Career\s*&\s*Interviews/i,
+        /\/career\b|Career\s*&\s*Interviews|\/olevel\b|\/board-prep\b|O-Level/i,
         `Clutter-free entry surface breached in ${relPath}`
       );
     }
@@ -154,7 +156,7 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
       ...entrySurfaces,
     ];
     const forbiddenUnbuiltVerticalRe =
-      /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|PTE\s+Academic|Duolingo\s+English|O-Level|Coming\s+Soon/i;
+      /\/pte\b|\/duolingo\b|PTE\s+Academic|Duolingo\s+English|Coming\s+Soon/i;
     for (const relPath of allPublicSurfaces) {
       assert.doesNotMatch(
         readRepoFile(relPath),
@@ -305,8 +307,8 @@ describe('Wave CAR-6 — Public Navigation Graduation (IELTS #1 -> OET Healthcar
     assert.match(apiRoute, /authenticateSpeakingApi\(/);
     assert.match(apiRoute, /checkDistributedRateLimit\(/);
 
-    // 7. All 27 registered Spotlight tours including career-hub, career-lesson, and career-simulation
-    assert.equal(ONBOARDING_ROUTE_KEYS.length, 27);
+    // 7. All 30 registered Spotlight tours including career-hub, career-lesson, and career-simulation
+    assert.equal(ONBOARDING_ROUTE_KEYS.length, 30);
     assert.equal(
       Object.keys(ONBOARDING_TOUR_REGISTRY).length,
       ONBOARDING_ROUTE_KEYS.length

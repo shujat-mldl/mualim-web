@@ -11,6 +11,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   BarChart3,
+  BookOpen,
   Briefcase,
   ChevronDown,
   Dumbbell,
@@ -210,6 +211,14 @@ export const EXAMS_DROPDOWN_ITEMS: DomainDropdownItem[] = [
     icon: Briefcase,
     tone: 'emerald',
   },
+  {
+    label: 'O-Level & Board',
+    href: '/olevel',
+    isActive: (pathname) => pathname.startsWith('/olevel'),
+    description: 'Cambridge 1123, 0500/0510 & FBISE · A* Studio',
+    icon: BookOpen,
+    tone: 'amber',
+  },
 ];
 
 interface TopbarProps {
@@ -254,6 +263,10 @@ function getCurrentRouteLabel(pathname: string): string {
     return 'Career Hiring Loop & Recall Arena';
   if (pathname.startsWith('/career/'))
     return 'Career 5-Stage Executive Lesson';
+  if (pathname === '/olevel') return 'O-Level & Board Mastery Studio';
+  if (pathname.startsWith('/olevel/simulations/'))
+    return 'O-Level Mock Paper & Recall Arena';
+  if (pathname.startsWith('/olevel/')) return 'O-Level 5-Stage Exam Lesson';
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
   return 'SpeakUp by Mualim';
@@ -352,7 +365,8 @@ export function Topbar({
   const examsActive =
     pathname.startsWith('/ielts') ||
     pathname.startsWith('/oet') ||
-    pathname.startsWith('/career');
+    pathname.startsWith('/career') ||
+    pathname.startsWith('/olevel');
 
   useEffect(() => {
     if (!activeOpenKey) return;

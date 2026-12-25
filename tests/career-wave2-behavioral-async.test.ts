@@ -59,7 +59,7 @@ describe('Wave CAR-2 — Behavioral STAR/SCORE Studio, Zero-Fabrication Redline 
     for (const relPath of publicNavFiles) {
       assert.doesNotMatch(
         readRepoFile(relPath),
-        /\/pte\b|\/duolingo\b|\/olevel\b|\/board-prep\b|Coming\s+Soon/i,
+        /\/pte\b|\/duolingo\b|Coming\s+Soon/i,
         `Unbuilt vertical leak found in ${relPath}`
       );
     }
@@ -72,7 +72,7 @@ describe('Wave CAR-2 — Behavioral STAR/SCORE Studio, Zero-Fabrication Redline 
     const itemHrefs = [...examsMatch[1]!.matchAll(/href:\s*'([^']+)'/g)].map(
       (m) => m[1]
     );
-    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career']);
+    assert.deepEqual(itemHrefs, ['/ielts', '/oet', '/career', '/olevel']);
 
     // Balanced braces across all 4 stylesheets & zero .career- in globals.css
     for (const cssPath of [

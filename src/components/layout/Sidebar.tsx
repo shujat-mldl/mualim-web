@@ -244,6 +244,15 @@ export function Sidebar({
           tone: 'teal',
           badge: '5 Tracks',
         },
+        {
+          label: 'O-Level & Board',
+          tooltip: 'Cambridge 1123, 0500/0510 & FBISE/BISE Studio (A* / A1)',
+          href: '/olevel',
+          isActive: (path) => path.startsWith('/olevel'),
+          icon: BookOpen,
+          tone: 'amber',
+          badge: '1123 & Board',
+        },
       ],
     },
     {
