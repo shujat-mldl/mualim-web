@@ -34,6 +34,7 @@ import {
   submitOlevelDiagnosticTriageAction,
   updateOlevelPreferencesAction,
 } from '@/lib/olevel/actions';
+import { evaluateOlevelDossierForgeAttempt } from '@/lib/olevel/corpus-dossiers-arena';
 import {
   buildOlevelPrescriptionFromSavedAos,
   OLEVEL_DIAGNOSTIC_ITEMS,
@@ -52,10 +53,12 @@ import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   OlevelAssessmentObjective,
   OlevelDiagnosticEvaluation,
+  OlevelDossierForgeEvaluation,
   OlevelExamTrackId,
   OlevelGenreDossierItem,
   OlevelHubCatalogData,
   OlevelLessonProgressRecord,
+  OlevelMockAttemptSummary,
   OlevelModuleId,
   OlevelStudentPreferences,
   OlevelTargetGradeId,
@@ -68,6 +71,7 @@ interface OlevelHubClientProps {
   initialPreferences: OlevelStudentPreferences;
   progressByLessonId: Record<string, OlevelLessonProgressRecord>;
   dueRecallCount: number;
+  recentMockAttempts?: OlevelMockAttemptSummary[];
 }
 
 type OlevelHubViewMode = 'roadmap' | 'structured';
@@ -125,10 +129,10 @@ export function OlevelHubClient({
   initialPreferences,
   progressByLessonId,
   dueRecallCount,
+  recentMockAttempts = [],
 }: OlevelHubClientProps) {
   void studentFirstName;
   void initialUrduSupport;
-  void dueRecallCount;
 
   const router = useRouter();
   const { showToast } = useToast();
@@ -172,6 +176,31 @@ export function OlevelHubClient({
   // OB7 Dossier modal
   const [activeDossier, setActiveDossier] =
     useState<OlevelGenreDossierItem | null>(null);
+  const [dossierTab, setDossierTab] = useState<'pairs' | 'forge' | 'quiz'>(
+    'pairs'
+  );
+  const [forgeDraft, setForgeDraft] = useState('');
+  const [forgeEval, setForgeEval] =
+    useState<OlevelDossierForgeEvaluation | null>(null);
+  const [showForgeModel, setShowForgeModel] = useState(false);
+  const [dossierQuizPick, setDossierQuizPick] = useState('');
+
+  const latestAttemptBySlotId = useMemo(() => {
+    const map: Record<string, OlevelMockAttemptSummary> = {};
+    for (const att of recentMockAttempts) {
+      if (!map[att.slotId]) map[att.slotId] = att;
+    }
+    return map;
+  }, [recentMockAttempts]);
+
+  const handleOpenDossier = (dossier: OlevelGenreDossierItem) => {
+    setActiveDossier(dossier);
+    setDossierTab('pairs');
+    setForgeDraft('');
+    setForgeEval(null);
+    setShowForgeModel(false);
+    setDossierQuizPick('');
+  };
 
   useEffect(() => {
     const syncView = () => {
@@ -1442,15 +1471,17 @@ export function OlevelHubClient({
                               </p>
                               <div className="olevel-card-footer">
                                 <span className="olevel-policy-chip">
-                                  {dossier.previewPairs.length} Audio Pairs Live
+                                  {dossier.fullPairs?.length ??
+                                    dossier.previewPairs.length}{' '}
+                                  Audio Pairs · Active Forge
                                 </span>
                                 <button
                                   type="button"
                                   className="btn btn-outline-teal btn-sm"
-                                  onClick={() => setActiveDossier(dossier)}
+                                  onClick={() => handleOpenDossier(dossier)}
                                 >
                                   <BookOpen size={14} aria-hidden="true" />
-                                  <span>Inspect Dossier</span>
+                                  <span>Open Dossier Lab</span>
                                 </button>
                               </div>
                             </div>
@@ -1504,6 +1535,8 @@ export function OlevelHubClient({
                       <div className="olevel-lessons-grid">
                         {mod.mockSlots.map((slot, idx) => {
                           const collapsedExtra = !isShowingAll && idx >= 2;
+                          const isVault = slot.mode === 'spaced_recall_vault';
+                          const latest = latestAttemptBySlotId[slot.id];
                           return (
                             <div
                               key={slot.id}
@@ -1522,7 +1555,7 @@ export function OlevelHubClient({
                                     cy="23"
                                     r={cardRingR}
                                     fill="none"
-                                    stroke="#E2E8F0"
+                                    stroke={latest ? '#A7F3D0' : '#FDE68A'}
                                     strokeWidth="5"
                                   />
                                   <text
@@ -1543,6 +1576,16 @@ export function OlevelHubClient({
                                       <Clock size={12} aria-hidden="true" />{' '}
                                       {slot.durationMin}m · {slot.totalMarksLabel}
                                     </span>
+                                    {isVault && dueRecallCount > 0 ? (
+                                      <span className="olevel-prescribed-badge">
+                                        {dueRecallCount} Due Now
+                                      </span>
+                                    ) : latest ? (
+                                      <span className="badge badge-emerald mono">
+                                        {latest.predictedGrade} ({latest.achievedMarks}/
+                                        {latest.maxMarks})
+                                      </span>
+                                    ) : null}
                                   </div>
                                   <div className="olevel-card-title">
                                     {slot.title}
@@ -1554,13 +1597,19 @@ export function OlevelHubClient({
                               </p>
                               <div className="olevel-card-footer">
                                 <span className="olevel-policy-chip is-gold">
-                                  Scheduled Wave OB-{slot.deliveryWave}
+                                  {isVault
+                                    ? '1d–14d Vault · 15s Spoken Gate'
+                                    : 'Form A & Form B Live'}
                                 </span>
                                 <Link
-                                  href={`/olevel/lessons/ob1-l1?track=${selectedTrack}`}
-                                  className="btn btn-secondary btn-sm"
+                                  href={`/olevel/simulations/${slot.id}?track=${selectedTrack}`}
+                                  className="btn btn-primary btn-sm"
                                 >
-                                  <span>Drill OB1 Foundation →</span>
+                                  <span>
+                                    {isVault
+                                      ? 'Open Recall Vault →'
+                                      : 'Launch Timed Mock →'}
+                                  </span>
                                 </Link>
                               </div>
                             </div>
@@ -1727,7 +1776,7 @@ export function OlevelHubClient({
         </div>
       </Modal>
 
-      {/* Modal 2: OB7 Genre, Command-Word & Writer's-Effect Dossier Previewer */}
+      {/* Modal 2: OB7 Genre, Command-Word & Writer's-Effect Dossier Lab (12 Audio Pairs + Active Forge + Examiner Check) */}
       <Modal
         size="lg"
         open={activeDossier !== null}
@@ -1735,50 +1784,269 @@ export function OlevelHubClient({
           stopSpeechPlayback();
           setActiveDossier(null);
         }}
-        title={activeDossier ? activeDossier.title : 'OB7 Dossier Preview'}
+        title={activeDossier ? activeDossier.title : 'OB7 Dossier Lab'}
       >
         {activeDossier ? (
           <div
             style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
           >
-            <div className="olevel-module-eyebrow">
-              <span className="olevel-policy-chip is-gold">
-                {activeDossier.categoryLabel}
-              </span>
-              <span className="olevel-policy-chip">
-                OB7-D{activeDossier.orderIndex}
-              </span>
+            <div className="olevel-guided-path-row">
+              <div className="olevel-module-eyebrow">
+                <span className="olevel-policy-chip is-gold">
+                  {activeDossier.categoryLabel}
+                </span>
+                <span className="olevel-policy-chip mono">
+                  OB7-D{activeDossier.orderIndex}
+                </span>
+              </div>
+              <div className="olevel-dossier-tabs" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={dossierTab === 'pairs'}
+                  className={`olevel-dossier-tab${dossierTab === 'pairs' ? ' is-active' : ''}`}
+                  onClick={() => setDossierTab('pairs')}
+                >
+                  <span>
+                    {activeDossier.fullPairs?.length ??
+                      activeDossier.previewPairs.length}{' '}
+                    Audio Pairs
+                  </span>
+                </button>
+                {activeDossier.activeForge ? (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={dossierTab === 'forge'}
+                    className={`olevel-dossier-tab${dossierTab === 'forge' ? ' is-active' : ''}`}
+                    onClick={() => setDossierTab('forge')}
+                  >
+                    <span>Active Sentence Forge</span>
+                  </button>
+                ) : null}
+                {activeDossier.quickQuizCheck ? (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={dossierTab === 'quiz'}
+                    className={`olevel-dossier-tab${dossierTab === 'quiz' ? ' is-active' : ''}`}
+                    onClick={() => setDossierTab('quiz')}
+                  >
+                    <span>Examiner Check</span>
+                  </button>
+                ) : null}
+              </div>
             </div>
+
             <p className="olevel-card-summary" style={{ color: '#0F172A' }}>
               <strong>Examiner Rule:</strong> {activeDossier.keyExaminerRule}
             </p>
-            {activeDossier.previewPairs.map((pair, idx) => (
-              <div key={idx} className="olevel-contrast-grid">
+
+            {dossierTab === 'pairs' ? (
+              <div
+                style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
+              >
+                {(activeDossier.fullPairs ?? []).map((pair, idx) => (
+                  <div key={pair.id} className="olevel-contrast-grid">
+                    <div className="olevel-trap-box">
+                      <div className="olevel-module-eyebrow">
+                        <span className="olevel-box-label">
+                          Pair {idx + 1} · Weak C/D Line
+                        </span>
+                        <span className="olevel-policy-chip mono">
+                          {pair.errorGenomeId}
+                        </span>
+                      </div>
+                      <p
+                        className="olevel-card-summary"
+                        style={{ color: '#7F1D1D' }}
+                      >
+                        {pair.weakLine}
+                      </p>
+                    </div>
+                    <div className="olevel-shift-box">
+                      <div className="olevel-module-eyebrow">
+                        <span className="olevel-box-label">A* / A1 Upgrade</span>
+                        <span className="olevel-policy-chip">
+                          {pair.voiceGender === 'female'
+                            ? 'Female Voice'
+                            : 'Male Voice'}
+                        </span>
+                      </div>
+                      <p
+                        className="olevel-card-summary"
+                        style={{ color: '#064E3B' }}
+                      >
+                        {pair.aStarUpgrade}
+                      </p>
+                      <p className="olevel-card-summary">
+                        {pair.note} · <em>{pair.followUpAnchorLine}</em>
+                      </p>
+                      <div>
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={() =>
+                            speakEnglishText(pair.aStarUpgrade, 0.95)
+                          }
+                        >
+                          <Volume2 size={14} aria-hidden="true" />
+                          <span>Hear A* Upgrade</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {dossierTab === 'forge' && activeDossier.activeForge ? (
+              <div className="olevel-forge-box">
+                <p className="olevel-card-summary" style={{ color: '#0F172A' }}>
+                  {activeDossier.activeForge.scenarioContext}
+                </p>
                 <div className="olevel-trap-box">
-                  <span className="olevel-box-label">Weak Band C/D Line</span>
+                  <span className="olevel-box-label">
+                    Flawed Band C/D Draft to Rewrite
+                  </span>
                   <p className="olevel-card-summary" style={{ color: '#7F1D1D' }}>
-                    {pair.weakLine}
+                    {activeDossier.activeForge.flawedDraftLine}
                   </p>
                 </div>
-                <div className="olevel-shift-box">
-                  <span className="olevel-box-label">A* / A1 Upgrade</span>
-                  <p className="olevel-card-summary" style={{ color: '#064E3B' }}>
-                    {pair.aStarUpgrade}
-                  </p>
-                  <p className="olevel-card-summary">{pair.note}</p>
-                  <div>
-                    <button
-                      type="button"
-                      className="btn btn-outline-teal btn-sm"
-                      onClick={() => speakEnglishText(pair.aStarUpgrade, 0.95)}
+                <label htmlFor="olevel-forge-input" className="olevel-box-label">
+                  Your Upgraded A* / Band 5 Sentence
+                </label>
+                <textarea
+                  id="olevel-forge-input"
+                  className="olevel-script-textarea"
+                  style={{ minHeight: '96px' }}
+                  placeholder="Rewrite the flawed sentence cleanly using the examiner rule..."
+                  value={forgeDraft}
+                  onChange={(e) => {
+                    setForgeDraft(e.target.value);
+                    if (forgeEval) setForgeEval(null);
+                  }}
+                />
+                <p className="olevel-card-summary">
+                  <strong>Tip:</strong> {activeDossier.activeForge.coachingTip}
+                </p>
+
+                {forgeEval ? (
+                  <div
+                    className={`olevel-verdict-banner${forgeEval.passed ? '' : ' is-gap'}`}
+                    role="status"
+                  >
+                    <div className="olevel-verdict-head">
+                      <span>
+                        {forgeEval.passed
+                          ? 'Active Forge Passed ✓'
+                          : 'Needs Refinement'}
+                      </span>
+                      <span className="mono">
+                        {forgeEval.matchedConcepts.length}/
+                        {activeDossier.activeForge.requiredConcepts.length}{' '}
+                        concepts
+                      </span>
+                    </div>
+                    <p
+                      className="olevel-card-summary"
+                      style={{ color: 'inherit' }}
                     >
-                      <Volume2 size={14} aria-hidden="true" />
-                      <span>Hear A* Upgrade</span>
-                    </button>
+                      {forgeEval.feedback}
+                    </p>
                   </div>
+                ) : null}
+
+                {showForgeModel ? (
+                  <div className="olevel-shift-box">
+                    <div className="olevel-guided-path-row">
+                      <span className="olevel-box-label">
+                        A* Reference Upgrade
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn-outline-teal btn-sm"
+                        onClick={() =>
+                          speakEnglishText(
+                            activeDossier.activeForge!.modelUpgradeLine,
+                            0.95
+                          )
+                        }
+                      >
+                        <Volume2 size={13} aria-hidden="true" />
+                        <span>Hear Model</span>
+                      </button>
+                    </div>
+                    <p
+                      className="olevel-card-summary"
+                      style={{ color: '#064E3B' }}
+                    >
+                      {activeDossier.activeForge.modelUpgradeLine}
+                    </p>
+                  </div>
+                ) : null}
+
+                <div className="olevel-card-footer">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setShowForgeModel((prev) => !prev)}
+                  >
+                    <span>
+                      {showForgeModel ? 'Hide A* Model' : 'Reveal A* Model'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={forgeDraft.trim().length < 10}
+                    onClick={() =>
+                      setForgeEval(
+                        evaluateOlevelDossierForgeAttempt(
+                          activeDossier.activeForge!,
+                          forgeDraft
+                        )
+                      )
+                    }
+                  >
+                    <span>Audit My Rewrite</span>
+                  </button>
                 </div>
               </div>
-            ))}
+            ) : null}
+
+            {dossierTab === 'quiz' && activeDossier.quickQuizCheck ? (
+              <div className="olevel-stimulus-card">
+                <span className="olevel-box-label">
+                  3-Option Examiner Tactical Check
+                </span>
+                <div className="olevel-card-title">
+                  {activeDossier.quickQuizCheck.question}
+                </div>
+                {activeDossier.quickQuizCheck.options.map((opt) => {
+                  const isPicked = dossierQuizPick === opt;
+                  const isRight =
+                    opt === activeDossier.quickQuizCheck!.correctAnswer;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      className={`olevel-option-btn${
+                        isPicked ? (isRight ? ' is-correct' : ' is-wrong') : ''
+                      }`}
+                      onClick={() => setDossierQuizPick(opt)}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+                {dossierQuizPick ? (
+                  <p className="olevel-card-summary" style={{ color: '#064E3B' }}>
+                    {activeDossier.quickQuizCheck.explanation}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </Modal>

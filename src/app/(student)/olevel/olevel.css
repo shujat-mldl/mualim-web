@@ -1527,6 +1527,136 @@
   border-color: #FCD34D;
 }
 
+/* ============================================================================
+ * Wave OB-5: OB7 3-Tab Dossier Modal & Forge + OB8 Daylight Vault & Simulator
+ * ========================================================================== */
+
+.olevel-dossier-tabs,
+.olevel-form-switcher,
+.olevel-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.olevel-dossier-tab,
+.olevel-section-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #334155;
+  cursor: pointer;
+}
+
+.olevel-dossier-tab.is-active,
+.olevel-section-tab.is-active {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.olevel-forge-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-vault-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  box-shadow: 0 4px 0 #E2E8F0;
+}
+
+.olevel-vault-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.olevel-vault-ring-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #F0FDFA;
+  border: 1.5px solid #99F6E4;
+}
+
+.olevel-vault-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.olevel-vault-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+}
+
+.olevel-vault-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.olevel-sim-clock-box.is-daylight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #FFFBEB;
+  border: 1.5px solid #F5C469;
+  color: #0F172A;
+}
+
+.olevel-sim-clock-digits {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0F172A;
+}
+
+.olevel-stamina-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+}
+
+.olevel-stamina-banner.is-fatigued {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+}
+
 @media (max-width: 1320px) and (min-width: 1080px) {
   .olevel-calibration-sliders-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1572,11 +1702,23 @@
   }
 }
 
+@media (max-width: 1120px) {
+  .olevel-board-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
   .olevel-lessons-grid,
   .olevel-quote-chip-grid,
-  .olevel-planner-grid {
+  .olevel-planner-grid,
+  .olevel-vault-kpi-ribbon {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .olevel-sim-clock-box.is-daylight {
+    align-items: flex-start;
+    width: 100%;
   }
 }
 

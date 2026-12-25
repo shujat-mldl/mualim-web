@@ -29,6 +29,7 @@ export default async function OlevelHubPage({
       initialPreferences={vm.preferences}
       progressByLessonId={vm.progressByLessonId}
       dueRecallCount={vm.dueRecallCount}
+      recentMockAttempts={vm.recentMockAttempts}
     />
   );
 }

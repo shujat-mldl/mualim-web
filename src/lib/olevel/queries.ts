@@ -1,19 +1,37 @@
 import { loadStudentShellProfile } from '../dashboard/loader.ts';
 import {
   findOlevelLessonSlot,
+  findOlevelMockSlot,
   getOlevelHubCatalogData,
+  getOlevelSimulationForms,
+  OLEVEL_AUTHORED_LESSONS_BY_ID,
 } from './blueprint.ts';
+import { OLEVEL_RECALL_BASELINE_DRILLS } from './corpus-dossiers-arena.ts';
+import { OLEVEL_DIAGNOSTIC_ITEMS } from './diagnostic-triage.ts';
 import {
   normalizeOlevelCompletedStages,
   OLEVEL_TRACK_PROFILES,
 } from './mark-scheme-math.ts';
+import {
+  normalizeOlevelErrorGenomeId,
+  permuteOlevelRecallOptions,
+  summarizeOlevelRecallVaultMetrics,
+} from './recall-scheduler.ts';
 import type {
   OlevelAssessmentObjective,
+  OlevelCognitiveStaminaTelemetry,
+  OlevelErrorGenomeId,
   OlevelExamSeriesId,
   OlevelExamTrackId,
   OlevelHubViewModel,
   OlevelLessonProgressRecord,
   OlevelLessonViewModel,
+  OlevelMockAttemptSummary,
+  OlevelMockFormId,
+  OlevelMockMode,
+  OlevelRecallIntervalDays,
+  OlevelRecallQueueItem,
+  OlevelSimulationBundle,
   OlevelSkillModuleId,
   OlevelStudentPreferences,
   OlevelTargetGradeId,
@@ -40,6 +58,7 @@ interface DevPreviewOlevelMemoryStore {
   preferences: OlevelStudentPreferences;
   progressByLessonId: Record<string, OlevelLessonProgressRecord>;
   recallItemsByKey: Record<string, DevPreviewOlevelRecallRecord>;
+  mockAttempts: OlevelMockAttemptSummary[];
   bonusXpEarned: number;
 }
 
@@ -80,9 +99,16 @@ export interface OlevelTableClientLike {
         ) => {
           maybeSingle: () => Promise<OlevelQueryResultLike>;
         };
+        order: (
+          orderCol: string,
+          opts?: { ascending?: boolean }
+        ) => {
+          limit: (n: number) => PromiseLike<OlevelQueryResultLike>;
+        } & PromiseLike<OlevelQueryResultLike>;
         maybeSingle: () => Promise<OlevelQueryResultLike>;
       } & PromiseLike<OlevelQueryResultLike>;
     };
+    insert: (values: unknown) => Promise<OlevelQueryResultLike>;
     upsert: (
       values: unknown,
       opts?: { onConflict?: string }
@@ -134,8 +160,12 @@ export function getDevPreviewOlevelStore(): DevPreviewOlevelMemoryStore {
       preferences: buildDefaultOlevelPreferences(),
       progressByLessonId: {},
       recallItemsByKey: {},
+      mockAttempts: [],
       bonusXpEarned: 0,
     };
+  }
+  if (!Array.isArray(g[DEV_PREVIEW_OLEVEL_GLOBAL_KEY]!.mockAttempts)) {
+    g[DEV_PREVIEW_OLEVEL_GLOBAL_KEY]!.mockAttempts = [];
   }
   return g[DEV_PREVIEW_OLEVEL_GLOBAL_KEY]!;
 }
@@ -352,17 +382,313 @@ export async function getStudentOlevelDueRecallCount(): Promise<number> {
   }
 }
 
+export function resolveOlevelRecallMetadata(
+  lessonId: string,
+  itemKey: string,
+  rawGenomeTag: string
+): {
+  promptText: string;
+  options: readonly [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+  canonicalGenomeTag: OlevelErrorGenomeId;
+} {
+  const authored = OLEVEL_AUTHORED_LESSONS_BY_ID[lessonId];
+  if (authored) {
+    const matched = authored.content.genomeRecall.items.find(
+      (it) => it.id === itemKey
+    );
+    if (matched) {
+      return {
+        promptText: matched.questionText,
+        options: matched.options,
+        correctAnswer: matched.correctAnswer,
+        explanation: matched.explanation,
+        canonicalGenomeTag: normalizeOlevelErrorGenomeId(matched.errorGenomeId),
+      };
+    }
+  }
+
+  const diagMatch = OLEVEL_DIAGNOSTIC_ITEMS.find((it) => it.id === itemKey);
+  if (diagMatch) {
+    const fallbackBaseline = OLEVEL_RECALL_BASELINE_DRILLS.find(
+      (b) => b.errorGenomeId === diagMatch.errorGenomeId
+    );
+    if (fallbackBaseline) {
+      return {
+        promptText: fallbackBaseline.scenarioPrompt,
+        options: fallbackBaseline.options,
+        correctAnswer: fallbackBaseline.correctAnswer,
+        explanation: fallbackBaseline.explanation,
+        canonicalGenomeTag: fallbackBaseline.errorGenomeId,
+      };
+    }
+  }
+
+  const byKey = OLEVEL_RECALL_BASELINE_DRILLS.find((b) => b.itemKey === itemKey);
+  if (byKey) {
+    return {
+      promptText: byKey.scenarioPrompt,
+      options: byKey.options,
+      correctAnswer: byKey.correctAnswer,
+      explanation: byKey.explanation,
+      canonicalGenomeTag: byKey.errorGenomeId,
+    };
+  }
+
+  const canonical = normalizeOlevelErrorGenomeId(rawGenomeTag);
+  const byGenome =
+    OLEVEL_RECALL_BASELINE_DRILLS.find((b) => b.errorGenomeId === canonical) ??
+    OLEVEL_RECALL_BASELINE_DRILLS[0]!;
+  return {
+    promptText: byGenome.scenarioPrompt,
+    options: byGenome.options,
+    correctAnswer: byGenome.correctAnswer,
+    explanation: byGenome.explanation,
+    canonicalGenomeTag: canonical,
+  };
+}
+
+function hydrateRecallQueueRow(
+  raw: {
+    id?: string;
+    lessonId: string;
+    itemKey: string;
+    errorGenomeTag: string;
+    intervalIndex: number;
+    intervalDays: number;
+    nextDueAt: string;
+    lastReviewedAt: string | null;
+    mastered: boolean;
+  },
+  nowMs: number
+): OlevelRecallQueueItem {
+  const meta = resolveOlevelRecallMetadata(
+    raw.lessonId,
+    raw.itemKey,
+    raw.errorGenomeTag
+  );
+  const clampedIndex = Math.max(0, Math.min(3, Math.floor(raw.intervalIndex))) as
+    | 0
+    | 1
+    | 2
+    | 3;
+  const intervalDays = (
+    raw.intervalDays === 1 ||
+    raw.intervalDays === 3 ||
+    raw.intervalDays === 7 ||
+    raw.intervalDays === 14
+      ? raw.intervalDays
+      : 1
+  ) as OlevelRecallIntervalDays;
+  const dueMs = Date.parse(raw.nextDueAt);
+  const isDueNow = !raw.mastered && (!Number.isFinite(dueMs) || dueMs <= nowMs);
+  const permutedOptions = permuteOlevelRecallOptions(
+    meta.options,
+    `${raw.lessonId}::${raw.itemKey}::r${clampedIndex}`
+  );
+
+  return {
+    id: raw.id ?? `${raw.lessonId}::${raw.itemKey}`,
+    lessonId: raw.lessonId,
+    itemKey: raw.itemKey,
+    errorGenomeTag: meta.canonicalGenomeTag,
+    intervalIndex: clampedIndex,
+    intervalDays,
+    nextDueAt: raw.nextDueAt,
+    lastReviewedAt: raw.lastReviewedAt,
+    mastered: Boolean(raw.mastered),
+    isDueNow,
+    promptText: meta.promptText,
+    options: permutedOptions,
+    correctAnswer: meta.correctAnswer,
+    explanation: meta.explanation,
+  };
+}
+
+export async function getStudentOlevelRecallQueue(): Promise<
+  OlevelRecallQueueItem[]
+> {
+  const nowMs = Date.now();
+  const authed = await getAuthedSupabaseForOlevel();
+  if (!authed) {
+    return Object.values(getDevPreviewOlevelStore().recallItemsByKey)
+      .map((rec) => hydrateRecallQueueRow(rec, nowMs))
+      .sort((a, b) => Date.parse(a.nextDueAt) - Date.parse(b.nextDueAt));
+  }
+  try {
+    const res = await authed.client
+      .from('olevel_recall_items')
+      .select(
+        'id, lesson_id, item_key, error_genome_tag, interval_index, interval_days, next_due_at, last_reviewed_at, mastered'
+      )
+      .eq('user_id', authed.userId);
+    if (res.error) {
+      if (isMissingOlevelTableError(res.error)) {
+        return Object.values(getDevPreviewOlevelStore().recallItemsByKey).map(
+          (rec) => hydrateRecallQueueRow(rec, nowMs)
+        );
+      }
+      return [];
+    }
+    const rows = Array.isArray(res.data)
+      ? (res.data as Record<string, unknown>[])
+      : [];
+    return rows
+      .map((row) =>
+        hydrateRecallQueueRow(
+          {
+            id: typeof row.id === 'string' ? row.id : undefined,
+            lessonId: String(row.lesson_id ?? 'ob1-l1'),
+            itemKey: String(row.item_key ?? 'baseline-eg-ob-01'),
+            errorGenomeTag: String(row.error_genome_tag ?? 'EG-OB-01'),
+            intervalIndex: Number(row.interval_index ?? 0),
+            intervalDays: Number(row.interval_days ?? 1),
+            nextDueAt:
+              typeof row.next_due_at === 'string'
+                ? row.next_due_at
+                : new Date(nowMs).toISOString(),
+            lastReviewedAt:
+              typeof row.last_reviewed_at === 'string'
+                ? row.last_reviewed_at
+                : null,
+            mastered: Boolean(row.mastered),
+          },
+          nowMs
+        )
+      )
+      .sort((a, b) => Date.parse(a.nextDueAt) - Date.parse(b.nextDueAt));
+  } catch {
+    return [];
+  }
+}
+
+function parseMockAttemptRow(
+  row: Record<string, unknown>
+): OlevelMockAttemptSummary {
+  const aoJson =
+    row.ao_scores_json && typeof row.ao_scores_json === 'object'
+      ? (row.ao_scores_json as Record<string, unknown>)
+      : {};
+  const rawForm = aoJson.formId;
+  const formId: OlevelMockFormId | undefined =
+    rawForm === 'form_a' || rawForm === 'form_b' ? rawForm : undefined;
+  const stamina =
+    aoJson.staminaTelemetry && typeof aoJson.staminaTelemetry === 'object'
+      ? (aoJson.staminaTelemetry as OlevelCognitiveStaminaTelemetry)
+      : undefined;
+
+  const rawTags = Array.isArray(row.queued_genome_tags)
+    ? row.queued_genome_tags.map((t) => normalizeOlevelErrorGenomeId(String(t)))
+    : [];
+
+  return {
+    id: String(row.id ?? `mock-${Date.now()}`),
+    slotId: String(row.slot_id ?? 'ob8-m2'),
+    mode: String(
+      row.mode ?? 'paper1_reading_summary_form_a'
+    ) as OlevelMockMode,
+    formId,
+    examTrack: String(row.exam_track ?? 'cambridge_1123') as OlevelExamTrackId,
+    targetGrade: String(row.target_grade ?? 'A_star') as OlevelTargetGradeId,
+    achievedMarks: Number(row.achieved_marks ?? 0),
+    maxMarks: Number(row.max_marks ?? 50),
+    predictedGrade: String(row.predicted_grade ?? 'C'),
+    passedTarget: Boolean(row.passed_target),
+    queuedGenomeTags: rawTags,
+    durationSec: Number(row.duration_sec ?? 0),
+    createdAt:
+      typeof row.created_at === 'string'
+        ? row.created_at
+        : new Date().toISOString(),
+    staminaTelemetry: stamina,
+  };
+}
+
+export async function getStudentOlevelRecentMockAttempts(
+  limit = 12
+): Promise<OlevelMockAttemptSummary[]> {
+  const authed = await getAuthedSupabaseForOlevel();
+  if (!authed) {
+    return getDevPreviewOlevelStore().mockAttempts.slice(0, limit);
+  }
+  try {
+    const res = await authed.client
+      .from('olevel_mock_attempts')
+      .select(
+        'id, slot_id, mode, exam_track, target_grade, ao_scores_json, achieved_marks, max_marks, predicted_grade, passed_target, queued_genome_tags, duration_sec, created_at'
+      )
+      .eq('user_id', authed.userId)
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (res.error) {
+      if (isMissingOlevelTableError(res.error)) {
+        return getDevPreviewOlevelStore().mockAttempts.slice(0, limit);
+      }
+      return [];
+    }
+    const rows = Array.isArray(res.data)
+      ? (res.data as Record<string, unknown>[])
+      : [];
+    return rows.map(parseMockAttemptRow);
+  } catch {
+    return [];
+  }
+}
+
+export async function getOlevelSimulationBundleBySlotId(
+  slotId: string,
+  options?: { trackParam?: string | string[]; formParam?: string | string[] }
+): Promise<OlevelSimulationBundle | null> {
+  const slot = findOlevelMockSlot(slotId);
+  if (!slot) return null;
+
+  const [preferences, recallQueue, recentAttempts] = await Promise.all([
+    getStudentOlevelPreferences(),
+    getStudentOlevelRecallQueue(),
+    getStudentOlevelRecentMockAttempts(16),
+  ]);
+
+  const selectedTrack = resolveActiveOlevelTrack(
+    options?.trackParam,
+    preferences.selectedTrack
+  );
+  const simulationForms = getOlevelSimulationForms(slotId) ?? undefined;
+  const slotAttempts = recentAttempts.filter((a) => a.slotId === slotId);
+
+  return {
+    slot,
+    selectedTrack,
+    targetGrade: preferences.targetGrade,
+    preferences: {
+      ...preferences,
+      selectedTrack,
+    },
+    recallQueue,
+    recallMetrics: summarizeOlevelRecallVaultMetrics(recallQueue),
+    diagnosticBaselineDrills: OLEVEL_RECALL_BASELINE_DRILLS,
+    simulationForms,
+    recentAttempts: slotAttempts,
+  };
+}
+
 export async function loadOlevelHubViewModel(options?: {
   trackParam?: string | string[];
   gradeParam?: string | string[];
 }): Promise<OlevelHubViewModel> {
-  const [student, preferences, progressByLessonId, dueRecallCount] =
-    await Promise.all([
-      loadStudentShellProfile(),
-      getStudentOlevelPreferences(),
-      getStudentOlevelProgressMap(),
-      getStudentOlevelDueRecallCount(),
-    ]);
+  const [
+    student,
+    preferences,
+    progressByLessonId,
+    dueRecallCount,
+    recentMockAttempts,
+  ] = await Promise.all([
+    loadStudentShellProfile(),
+    getStudentOlevelPreferences(),
+    getStudentOlevelProgressMap(),
+    getStudentOlevelDueRecallCount(),
+    getStudentOlevelRecentMockAttempts(12),
+  ]);
 
   const selectedTrack = resolveActiveOlevelTrack(
     options?.trackParam,
@@ -384,6 +710,7 @@ export async function loadOlevelHubViewModel(options?: {
     },
     progressByLessonId,
     dueRecallCount,
+    recentMockAttempts,
   };
 }
 

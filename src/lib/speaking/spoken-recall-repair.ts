@@ -8,7 +8,7 @@
  * into vertical-specific L2 interference habits.
  */
 
-export type SpokenRecallRepairVertical = 'career' | 'oet' | 'ielts';
+export type SpokenRecallRepairVertical = 'career' | 'oet' | 'ielts' | 'olevel';
 
 export interface SpokenRecallRepairInput {
   spokenTranscript: string;
@@ -235,6 +235,34 @@ function detectVerticalRelapses(
     if (jargonHits.length >= 2 && !OET_LAY_EXPLAINER_RE.test(spoken)) {
       alerts.push(
         `Unexplained clinical jargon cluster (${jargonHits.slice(0, 2).join(', ')}) — translate into plain lay English.`
+      );
+    }
+  } else if (vertical === 'olevel') {
+    if (
+      /\brespected\s+(?:sir|madam)\b|\bi\s+beg\s+to\s+state\b|\bkindly\s+do\s+the\s+needful\b/i.test(
+        spoken
+      )
+    ) {
+      alerts.push(
+        'Drop colonial petition formulas ("Respected Sir", "I beg to state", "kindly do the needful") — use crisp modern Cambridge/Board register.'
+      );
+    }
+    if (
+      /\bcope\s+up\s+with\b|\bdiscuss(?:ed|ing|es)?\s+about\b|\breturn(?:ed|ing|s)?\s+back\b|\bgiv(?:e|ing|es|en)\s+an?\s+exam\b/i.test(
+        spoken
+      )
+    ) {
+      alerts.push(
+        'Replace Pakistani L1 calques ("cope up with", "discuss about", "return back", "give an exam") with natural English ("cope with", "discuss", "return", "sit/take an exam").'
+      );
+    }
+    if (
+      /\bcreates?\s+a\s+vivid\s+picture\s+in\s+the\s+reader'?s?\s+mind\b|\bbolt\s+from\s+the\s+blue\b|\bcried\s+rivers\s+of\s+tears\b/i.test(
+        spoken
+      )
+    ) {
+      alerts.push(
+        'Replace stock examiner-report clichés ("creates a vivid picture...", "bolt from the blue", "cried rivers of tears") with specific connotation or physical restraint.'
       );
     }
   } else {

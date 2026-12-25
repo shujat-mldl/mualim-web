@@ -966,6 +966,42 @@ export interface OlevelAuthoredLessonEntry {
   content: OlevelAuthoredLessonContent;
 }
 
+export type OlevelDossierVoiceGender = 'female' | 'male';
+
+export interface OlevelDossierAudioPair {
+  id: string;
+  weakLine: string;
+  aStarUpgrade: string;
+  note: string;
+  followUpAnchorLine: string;
+  errorGenomeId: OlevelErrorGenomeId;
+  voiceGender: OlevelDossierVoiceGender;
+}
+
+export interface OlevelDossierQuickQuiz {
+  question: string;
+  options: readonly [string, string, string];
+  correctAnswer: string;
+  explanation: string;
+}
+
+export interface OlevelDossierActiveForgeSpec {
+  scenarioContext: string;
+  flawedDraftLine: string;
+  requiredConcepts: readonly string[];
+  forbiddenTraps: readonly string[];
+  modelUpgradeLine: string;
+  coachingTip: string;
+}
+
+export interface OlevelDossierForgeEvaluation {
+  passed: boolean;
+  matchedConcepts: string[];
+  missingConcepts: string[];
+  forbiddenTrapHits: string[];
+  feedback: string;
+}
+
 export interface OlevelGenreDossierItem {
   id: string;
   orderIndex: number;
@@ -978,7 +1014,119 @@ export interface OlevelGenreDossierItem {
     aStarUpgrade: string;
     note: string;
   }[];
+  fullPairs?: readonly OlevelDossierAudioPair[];
+  quickQuizCheck?: OlevelDossierQuickQuiz;
+  activeForge?: OlevelDossierActiveForgeSpec;
   contentStatus: 'preview' | 'authored';
+}
+
+export type OlevelRecallIntervalDays = 1 | 3 | 7 | 14;
+
+export interface OlevelRecallBaselineDrill {
+  itemKey: string;
+  lessonId: string;
+  errorGenomeId: OlevelErrorGenomeId;
+  domainLabel: string;
+  scenarioPrompt: string;
+  options: readonly [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+}
+
+export interface OlevelRecallQueueItem {
+  id: string;
+  lessonId: string;
+  itemKey: string;
+  errorGenomeTag: OlevelErrorGenomeId;
+  intervalIndex: 0 | 1 | 2 | 3;
+  intervalDays: OlevelRecallIntervalDays;
+  nextDueAt: string;
+  lastReviewedAt: string | null;
+  mastered: boolean;
+  isDueNow: boolean;
+  promptText: string;
+  options: readonly [string, string, string, string];
+  correctAnswer: string;
+  explanation: string;
+}
+
+export interface OlevelRecallVaultMetrics {
+  totalTracked: number;
+  dueNowCount: number;
+  activeCount: number;
+  masteredCount: number;
+  retentionScorePct: number;
+  countsByGenome: Record<OlevelErrorGenomeId, number>;
+}
+
+export type OlevelMockFormId = 'form_a' | 'form_b';
+
+export interface OlevelCognitiveStaminaTelemetry {
+  earlyHalfAccuracyPct: number;
+  lateHalfAccuracyPct: number;
+  deltaPct: number;
+  fatigueDetected: boolean;
+  coachingDiagnosis: string;
+}
+
+export interface OlevelMockAttemptSummary {
+  id: string;
+  slotId: string;
+  mode: OlevelMockMode;
+  formId?: OlevelMockFormId;
+  examTrack: OlevelExamTrackId;
+  targetGrade: OlevelTargetGradeId;
+  achievedMarks: number;
+  maxMarks: number;
+  predictedGrade: string;
+  passedTarget: boolean;
+  queuedGenomeTags: OlevelErrorGenomeId[];
+  durationSec: number;
+  createdAt: string;
+  staminaTelemetry?: OlevelCognitiveStaminaTelemetry;
+}
+
+export interface OlevelArenaSimulationPack {
+  slotId: string;
+  formId: OlevelMockFormId;
+  formLabel: string;
+  examCodeLabel: string;
+  paperTitle: string;
+  examinerBriefingNote: string;
+  durationMin: number;
+  maxMarks: number;
+  defaultTrack: OlevelExamTrackId;
+  /** OB8-M2 (Cambridge 1123 Paper 1): Early Comprehension + Effects, Late <=150w Summary */
+  paper1ComprehensionSpec?: OlevelPaper1StudioSpec;
+  paper1WritersEffectsSpec?: OlevelPaper1StudioSpec;
+  paper1SummarySpec?: OlevelPaper1StudioSpec;
+  /** OB8-M3 (Cambridge 1123 Paper 2): Early Directed Writing, Late Composition */
+  paper2DirectedSpec?: OlevelPaper2StudioSpec;
+  paper2CompositionSpec?: OlevelPaper2StudioSpec;
+  /** OB8-M4 (IGCSE 0510 150-Mark Weighted): Early <=120w Summary + Email, Late 0510 Listening */
+  eslSummarySpec?: OlevelPaper1StudioSpec;
+  eslEmailSpec?: OlevelPaper2StudioSpec;
+  eslListeningSpec?: OlevelBoardOralStudioSpec;
+  /** OB8-M5 (FBISE 100-Mark SLO): Early Sec A SLO + Sec B Stanza & Précis, Late Sec C Report & Urdu Translation */
+  fbiseSloGrammarSpec?: OlevelBoardOralStudioSpec;
+  fbiseStanzaSpec?: OlevelBoardOralStudioSpec;
+  fbisePrecisSpec?: OlevelPaper1StudioSpec;
+  fbiseReportSpec?: OlevelPaper2StudioSpec;
+  fbiseTranslationSpec?: OlevelBoardOralStudioSpec;
+  /** OB8-M6 (IGCSE Oral Endorsement Viva): Early 2-Min Talk + Late Socratic Probing */
+  oralVivaSpec?: OlevelBoardOralStudioSpec;
+}
+
+export interface OlevelSimulationBundle {
+  slot: OlevelMockArenaSlot;
+  selectedTrack: OlevelExamTrackId;
+  targetGrade: OlevelTargetGradeId;
+  preferences: OlevelStudentPreferences;
+  recallQueue: OlevelRecallQueueItem[];
+  recallMetrics: OlevelRecallVaultMetrics;
+  diagnosticBaselineDrills: readonly OlevelRecallBaselineDrill[];
+  simulationForms?: Readonly<Record<OlevelMockFormId, OlevelArenaSimulationPack>>;
+  recentAttempts: OlevelMockAttemptSummary[];
 }
 
 export interface OlevelMockArenaSlot {
@@ -1045,6 +1193,7 @@ export interface OlevelHubViewModel {
   preferences: OlevelStudentPreferences;
   progressByLessonId: Record<string, OlevelLessonProgressRecord>;
   dueRecallCount: number;
+  recentMockAttempts: OlevelMockAttemptSummary[];
 }
 
 export interface OlevelLessonViewModel {

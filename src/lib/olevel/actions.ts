@@ -2,13 +2,19 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { OLEVEL_AUTHORED_LESSONS_BY_ID } from '@/lib/olevel/blueprint';
+import {
+  findOlevelMockSlot,
+  getOlevelSimulationPack,
+  OLEVEL_AUTHORED_LESSONS_BY_ID,
+} from '@/lib/olevel/blueprint';
 import {
   evaluateOlevelDiagnosticTriage,
   OLEVEL_DIAGNOSTIC_ITEMS,
 } from '@/lib/olevel/diagnostic-triage';
 import {
   analyzeOlevelScriptSignals,
+  evaluateOlevelGradeSimulator,
+  mapSpeakingEndorsementGrade,
   normalizeOlevelCompletedStages,
 } from '@/lib/olevel/mark-scheme-math';
 import { evaluateOlevelBoardOralSubmission } from '@/lib/olevel/board-oral-evaluator';
@@ -18,17 +24,28 @@ import {
   buildEmptyOlevelLessonProgress,
   getDevPreviewOlevelStore,
   isMissingOlevelTableError,
+  resolveOlevelRecallMetadata,
   type OlevelTableClientLike,
 } from '@/lib/olevel/queries';
+import {
+  computeNextOlevelRecallState,
+  computeOlevelStaminaTelemetry,
+  normalizeOlevelErrorGenomeId,
+} from '@/lib/olevel/recall-scheduler';
+import { evaluateSpokenRecallRepair } from '@/lib/speaking/spoken-recall-repair';
 import {
   createSupabaseServerClient,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 import type {
   OlevelBoardOralEvaluationResult,
+  OlevelCognitiveStaminaTelemetry,
   OlevelDiagnosticEvaluation,
+  OlevelErrorGenomeId,
+  OlevelMockAttemptSummary,
   OlevelPaper1EvaluationResult,
   OlevelPaper2EvaluationResult,
+  OlevelRecallIntervalDays,
   OlevelScriptSignalAnalysis,
   OlevelSkillModuleId,
 } from '@/types/olevel';
@@ -719,5 +736,681 @@ export async function saveOlevelLessonStageAction(
     missedRecallIds,
     xpAwarded,
     newTotalXp,
+  };
+}
+
+/* ============================================================================
+ * 4. Review Spaced Error-Genome Recall Item (1d -> 3d -> 7d -> 14d + Spoken Gate)
+ * ========================================================================== */
+
+const reviewOlevelRecallSchema = z.object({
+  lessonId: z.string().min(2).max(40),
+  itemKey: z.string().min(2).max(80),
+  errorGenomeTag: z.string().min(2).max(40),
+  selectedAnswer: z.string().min(1).max(600),
+  currentIntervalIndex: z.number().int().min(0).max(3),
+  spokenRepairTranscript: z.string().max(1500).optional(),
+});
+
+export interface ReviewOlevelRecallResult {
+  ok: boolean;
+  error?: string;
+  wasCorrect: boolean;
+  correctAnswer: string;
+  explanation: string;
+  nextIntervalIndex: 0 | 1 | 2 | 3;
+  nextIntervalDays: OlevelRecallIntervalDays;
+  nextDueAt: string;
+  mastered: boolean;
+}
+
+export async function reviewOlevelRecallItemAction(
+  input: z.input<typeof reviewOlevelRecallSchema>
+): Promise<ReviewOlevelRecallResult> {
+  const parsed = reviewOlevelRecallSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: 'Invalid recall review payload.',
+      wasCorrect: false,
+      correctAnswer: '',
+      explanation: '',
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date().toISOString(),
+      mastered: false,
+    };
+  }
+
+  const auth = await getAuthenticatedOlevelClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to record your spaced recall review.',
+      wasCorrect: false,
+      correctAnswer: '',
+      explanation: '',
+      nextIntervalIndex: 0,
+      nextIntervalDays: 1,
+      nextDueAt: new Date().toISOString(),
+      mastered: false,
+    };
+  }
+
+  const {
+    lessonId,
+    itemKey,
+    errorGenomeTag,
+    selectedAnswer,
+    currentIntervalIndex,
+    spokenRepairTranscript,
+  } = parsed.data;
+  const meta = resolveOlevelRecallMetadata(lessonId, itemKey, errorGenomeTag);
+  const wasCorrect = selectedAnswer.trim() === meta.correctAnswer.trim();
+
+  // Mandatory 14-Day Spoken Repair Graduation Gate (Wave DEPTH-4 parity)
+  if (wasCorrect && currentIntervalIndex === 3) {
+    const repairText = (spokenRepairTranscript ?? '').trim();
+    if (!repairText) {
+      return {
+        ok: false,
+        error:
+          'Final 14d Mastery Gate requires completing the 15-second Spoken Repair verification before graduating.',
+        wasCorrect: false,
+        correctAnswer: meta.correctAnswer,
+        explanation: meta.explanation,
+        nextIntervalIndex: 3,
+        nextIntervalDays: 14,
+        nextDueAt: new Date().toISOString(),
+        mastered: false,
+      };
+    }
+    const repairEval = evaluateSpokenRecallRepair({
+      vertical: 'olevel',
+      targetModelAnswer: meta.correctAnswer,
+      spokenTranscript: repairText,
+    });
+    if (!repairEval.passed) {
+      return {
+        ok: false,
+        error: repairEval.coachingNote,
+        wasCorrect: false,
+        correctAnswer: meta.correctAnswer,
+        explanation: meta.explanation,
+        nextIntervalIndex: 3,
+        nextIntervalDays: 14,
+        nextDueAt: new Date().toISOString(),
+        mastered: false,
+      };
+    }
+  }
+
+  const nowIso = new Date().toISOString();
+  const nextState = computeNextOlevelRecallState({
+    currentIntervalIndex,
+    wasCorrect,
+  });
+
+  const saveInMemory = () => {
+    const store = getDevPreviewOlevelStore();
+    store.recallItemsByKey[`${lessonId}::${itemKey}`] = {
+      lessonId,
+      itemKey,
+      errorGenomeTag: meta.canonicalGenomeTag,
+      intervalIndex: nextState.nextIntervalIndex,
+      intervalDays: nextState.nextIntervalDays,
+      nextDueAt: nextState.nextDueAt,
+      lastReviewedAt: nowIso,
+      mastered: nextState.mastered,
+    };
+  };
+
+  if (auth.mode === 'dev_preview') {
+    saveInMemory();
+  } else {
+    const res = await auth.client.from('olevel_recall_items').upsert(
+      {
+        user_id: auth.userId,
+        lesson_id: lessonId,
+        item_key: itemKey,
+        error_genome_tag: meta.canonicalGenomeTag,
+        interval_index: nextState.nextIntervalIndex,
+        interval_days: nextState.nextIntervalDays,
+        next_due_at: nextState.nextDueAt,
+        last_reviewed_at: nowIso,
+        mastered: nextState.mastered,
+      },
+      { onConflict: 'user_id,lesson_id,item_key' }
+    );
+    if (res.error && isMissingOlevelTableError(res.error)) {
+      saveInMemory();
+    }
+  }
+
+  revalidatePath('/olevel');
+  revalidatePath('/olevel/simulations/ob8-m1');
+  return {
+    ok: true,
+    wasCorrect,
+    correctAnswer: meta.correctAnswer,
+    explanation: meta.explanation,
+    nextIntervalIndex: nextState.nextIntervalIndex,
+    nextIntervalDays: nextState.nextIntervalDays,
+    nextDueAt: nextState.nextDueAt,
+    mastered: nextState.mastered,
+  };
+}
+
+/* ============================================================================
+ * 5. Submit Timed OB8 Arena Exam Mock (Form A / Form B + Stamina Telemetry)
+ * ========================================================================== */
+
+const submitOlevelArenaMockSchema = z.object({
+  slotId: z.enum(['ob8-m2', 'ob8-m3', 'ob8-m4', 'ob8-m5', 'ob8-m6']),
+  formId: z.enum(['form_a', 'form_b']),
+  examTrack: OLEVEL_TRACK_ENUM,
+  targetGrade: OLEVEL_GRADE_ENUM,
+  durationSec: z.number().int().min(0).max(14400),
+  // OB8-M2 (Paper 1)
+  p1SubAnswers: z.record(z.string(), z.string().max(1500)).optional(),
+  p1SelectedQuoteIds: z.array(z.string().max(60)).max(10).optional(),
+  p1OverviewText: z.string().max(1000).optional(),
+  p1ZoomText: z.string().max(3500).optional(),
+  p1SummaryText: z.string().max(3000).optional(),
+  // OB8-M3 (Paper 2)
+  p2DirectedText: z.string().max(4500).optional(),
+  p2CompositionText: z.string().max(5000).optional(),
+  // OB8-M4 (IGCSE 0510)
+  eslSummaryText: z.string().max(2500).optional(),
+  eslEmailText: z.string().max(3000).optional(),
+  eslListeningAnswers: z.record(z.string(), z.string().max(200)).optional(),
+  // OB8-M5 (FBISE 100m)
+  fbiseSloAnswers: z.record(z.string(), z.string().max(260)).optional(),
+  fbiseStanzaRefText: z.string().max(1500).optional(),
+  fbiseStanzaParaText: z.string().max(2500).optional(),
+  fbisePrecisTitle: z.string().max(160).optional(),
+  fbisePrecisText: z.string().max(2000).optional(),
+  fbiseReportText: z.string().max(3500).optional(),
+  fbiseTranslationText: z.string().max(2500).optional(),
+  // OB8-M6 (Oral Viva)
+  oralTranscriptTurns: z
+    .array(
+      z.object({
+        text: z.string().max(2400),
+        durationSec: z.number().min(0).max(300).optional(),
+      })
+    )
+    .max(10)
+    .optional(),
+  peerChecklistCompletedIds: z.array(z.string().max(40)).max(10).optional(),
+});
+
+export interface OlevelArenaSectionScorecard {
+  sectionLabel: string;
+  half: 'early' | 'late';
+  marksAwarded: number;
+  maxMarks: number;
+  pct: number;
+  feedbackSummary: string;
+}
+
+export interface SubmitOlevelArenaMockResult {
+  ok: boolean;
+  error?: string;
+  attempt?: OlevelMockAttemptSummary;
+  sections?: OlevelArenaSectionScorecard[];
+  staminaTelemetry?: OlevelCognitiveStaminaTelemetry;
+  queuedGenomeTags?: OlevelErrorGenomeId[];
+  roiAdvice?: string;
+}
+
+export async function submitOlevelArenaMockAction(
+  input: z.input<typeof submitOlevelArenaMockSchema>
+): Promise<SubmitOlevelArenaMockResult> {
+  const parsed = submitOlevelArenaMockSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: 'Invalid mock exam submission payload.' };
+  }
+
+  const auth = await getAuthenticatedOlevelClient();
+  if (auth.mode === 'unauthenticated') {
+    return { ok: false, error: 'Please sign in to grade and save your mock sitting.' };
+  }
+
+  const { slotId, formId, examTrack, targetGrade, durationSec } = parsed.data;
+  const slot = findOlevelMockSlot(slotId);
+  const pack = getOlevelSimulationPack(slotId, formId);
+  if (!slot || !pack) {
+    return { ok: false, error: 'Mock simulation form not found.' };
+  }
+
+  const sections: OlevelArenaSectionScorecard[] = [];
+  const earlyPcts: number[] = [];
+  const latePcts: number[] = [];
+  const triggeredGenomes = new Set<OlevelErrorGenomeId>();
+
+  const recordSection = (
+    label: string,
+    half: 'early' | 'late',
+    marks: number,
+    max: number,
+    pct: number,
+    genomes: readonly OlevelErrorGenomeId[],
+    blockers: readonly string[]
+  ) => {
+    sections.push({
+      sectionLabel: label,
+      half,
+      marksAwarded: marks,
+      maxMarks: max,
+      pct,
+      feedbackSummary:
+        blockers.length > 0
+          ? blockers[0]!
+          : pct >= 75
+            ? 'Band 5 / Grade A+ execution across rubric checks.'
+            : 'Review missed mark-scheme anchors and Error-Genome tags below.',
+    });
+    if (half === 'early') earlyPcts.push(pct);
+    else latePcts.push(pct);
+    for (const g of genomes) triggeredGenomes.add(normalizeOlevelErrorGenomeId(g));
+  };
+
+  let achievedMarks = 0;
+  let maxMarks = pack.maxMarks;
+  let predictedGrade = 'C';
+  let passedTarget = false;
+  let roiAdvice = '';
+
+  if (slotId === 'ob8-m2') {
+    const compEval = evaluateOlevelPaper1Submission(
+      pack.paper1ComprehensionSpec!,
+      {
+        mode: 'comprehension_and_attitude',
+        subAnswers: parsed.data.p1SubAnswers ?? {},
+      }
+    );
+    const fxEval = evaluateOlevelPaper1Submission(
+      pack.paper1WritersEffectsSpec!,
+      {
+        mode: 'writers_effects_zoom',
+        selectedQuoteIds: parsed.data.p1SelectedQuoteIds ?? [],
+        overviewText: parsed.data.p1OverviewText ?? '',
+        zoomAnalysisText: parsed.data.p1ZoomText ?? '',
+      }
+    );
+    const sumEval = evaluateOlevelPaper1Submission(pack.paper1SummarySpec!, {
+      mode: 'summary_and_precis_compression',
+      summaryText: parsed.data.p1SummaryText ?? '',
+    });
+
+    const compScaled = Math.round((compEval.overallPct / 100) * 21);
+    const fxScaled = Math.round((fxEval.overallPct / 100) * 9);
+    const sumScaled = Math.round((sumEval.overallPct / 100) * 20);
+    recordSection(
+      'Section A · Q1/Q3(b) Comprehension & Attitude',
+      'early',
+      compScaled,
+      21,
+      compEval.overallPct,
+      compEval.triggeredGenomeIds,
+      compEval.criticalBlockers
+    );
+    recordSection(
+      'Section A · Q2 Writer’s Effects Zoom',
+      'early',
+      fxScaled,
+      9,
+      fxEval.overallPct,
+      fxEval.triggeredGenomeIds,
+      fxEval.criticalBlockers
+    );
+    recordSection(
+      'Section B · Q3(a) <=150w Continuous Summary',
+      'late',
+      sumScaled,
+      20,
+      sumEval.overallPct,
+      sumEval.triggeredGenomeIds,
+      sumEval.criticalBlockers
+    );
+
+    achievedMarks = compScaled + fxScaled + sumScaled;
+    maxMarks = 50;
+    const sim = evaluateOlevelGradeSimulator({
+      track: 'cambridge_1123',
+      targetGrade,
+      componentRawScores: { p1_reading: achievedMarks, p2_writing: achievedMarks },
+    });
+    predictedGrade = sim.predictedGrade;
+    passedTarget = sim.meetsTarget;
+    roiAdvice = sim.roiAdvice;
+  } else if (slotId === 'ob8-m3') {
+    const dirEval = evaluateOlevelPaper2Submission(pack.paper2DirectedSpec!, {
+      activeTab: 'timed_studio',
+      draftText: parsed.data.p2DirectedText ?? '',
+    });
+    const compEval = evaluateOlevelPaper2Submission(
+      pack.paper2CompositionSpec!,
+      {
+        activeTab: 'timed_studio',
+        draftText: parsed.data.p2CompositionText ?? '',
+      }
+    );
+    recordSection(
+      'Section A · Directed Writing (Opposing Texts)',
+      'early',
+      dirEval.marksAwarded,
+      dirEval.maxMarks,
+      dirEval.overallPct,
+      dirEval.triggeredGenomeIds,
+      dirEval.criticalBlockers
+    );
+    recordSection(
+      'Section B · Descriptive / Narrative Composition',
+      'late',
+      compEval.marksAwarded,
+      compEval.maxMarks,
+      compEval.overallPct,
+      compEval.triggeredGenomeIds,
+      compEval.criticalBlockers
+    );
+
+    achievedMarks = dirEval.marksAwarded + compEval.marksAwarded;
+    maxMarks = 50;
+    const sim = evaluateOlevelGradeSimulator({
+      track: 'cambridge_1123',
+      targetGrade,
+      componentRawScores: { p1_reading: achievedMarks, p2_writing: achievedMarks },
+    });
+    predictedGrade = sim.predictedGrade;
+    passedTarget = sim.meetsTarget;
+    roiAdvice = sim.roiAdvice;
+  } else if (slotId === 'ob8-m4') {
+    const sumEval = evaluateOlevelPaper1Submission(pack.eslSummarySpec!, {
+      mode: 'summary_and_precis_compression',
+      summaryText: parsed.data.eslSummaryText ?? '',
+    });
+    const emailEval = evaluateOlevelPaper2Submission(pack.eslEmailSpec!, {
+      activeTab: 'timed_studio',
+      draftText: parsed.data.eslEmailText ?? '',
+    });
+    const listenEval = evaluateOlevelBoardOralSubmission(
+      pack.eslListeningSpec!,
+      {
+        mode: 'igcse_0510_listening',
+        listeningAnswers: parsed.data.eslListeningAnswers ?? {},
+      }
+    );
+
+    const p1CombinedPct = Math.round((sumEval.overallPct + emailEval.overallPct) / 2);
+    const p1Raw60 = Math.round((p1CombinedPct / 100) * 60);
+    const p2Raw40 = Math.round((listenEval.overallPct / 100) * 40);
+
+    recordSection(
+      'Part 1A · IGCSE 0510 Focused Summary (<=120w)',
+      'early',
+      sumEval.marksAwarded,
+      sumEval.maxMarks,
+      sumEval.overallPct,
+      sumEval.triggeredGenomeIds,
+      sumEval.criticalBlockers
+    );
+    recordSection(
+      'Part 1B · IGCSE 0510 Semi-Formal Email',
+      'early',
+      emailEval.marksAwarded,
+      emailEval.maxMarks,
+      emailEval.overallPct,
+      emailEval.triggeredGenomeIds,
+      emailEval.criticalBlockers
+    );
+    recordSection(
+      'Part 2 · IGCSE 0510 Listening (1.125x Weight)',
+      'late',
+      listenEval.marksAwarded,
+      listenEval.maxMarks,
+      listenEval.overallPct,
+      listenEval.triggeredGenomeIds,
+      listenEval.criticalBlockers
+    );
+
+    const sim = evaluateOlevelGradeSimulator({
+      track: 'igcse_0510',
+      targetGrade,
+      componentRawScores: {
+        p1_rw_0510: p1Raw60,
+        p2_listening_0510: p2Raw40,
+      },
+    });
+    achievedMarks = sim.achievedWeightedMarks;
+    maxMarks = sim.maxWeightedMarks;
+    predictedGrade = sim.predictedGrade;
+    passedTarget = sim.meetsTarget;
+    roiAdvice = sim.roiAdvice;
+  } else if (slotId === 'ob8-m5') {
+    const sloEval = evaluateOlevelBoardOralSubmission(pack.fbiseSloGrammarSpec!, {
+      mode: 'fbise_slo_grammar_and_stanza',
+      sloAnswers: parsed.data.fbiseSloAnswers ?? {},
+    });
+    const stanzaEval = evaluateOlevelBoardOralSubmission(pack.fbiseStanzaSpec!, {
+      mode: 'fbise_slo_grammar_and_stanza',
+      referenceContextText: parsed.data.fbiseStanzaRefText ?? '',
+      paraphraseAnalysisText: parsed.data.fbiseStanzaParaText ?? '',
+    });
+    const precisEval = evaluateOlevelPaper1Submission(pack.fbisePrecisSpec!, {
+      mode: 'summary_and_precis_compression',
+      precisTitle: parsed.data.fbisePrecisTitle ?? '',
+      summaryText: parsed.data.fbisePrecisText ?? '',
+    });
+    const reportEval = evaluateOlevelPaper2Submission(pack.fbiseReportSpec!, {
+      activeTab: 'timed_studio',
+      draftText: parsed.data.fbiseReportText ?? '',
+    });
+    const transEval = evaluateOlevelBoardOralSubmission(
+      pack.fbiseTranslationSpec!,
+      {
+        mode: 'urdu_to_english_translation',
+        englishTranslationText: parsed.data.fbiseTranslationText ?? '',
+      }
+    );
+
+    const secAMarks = Math.round((sloEval.overallPct / 100) * 20);
+    const secBMarks = Math.round(
+      (((stanzaEval.overallPct + precisEval.overallPct) / 2) / 100) * 40
+    );
+    const secCMarks = Math.round(
+      (((reportEval.overallPct + transEval.overallPct) / 2) / 100) * 40
+    );
+
+    recordSection(
+      'Section A · Unseen SLO Objective Grammar',
+      'early',
+      secAMarks,
+      20,
+      sloEval.overallPct,
+      sloEval.triggeredGenomeIds,
+      sloEval.criticalBlockers
+    );
+    recordSection(
+      'Section B · Stanza Paraphrase & 1/3 Précis + Title',
+      'early',
+      secBMarks,
+      40,
+      Math.round((stanzaEval.overallPct + precisEval.overallPct) / 2),
+      [...stanzaEval.triggeredGenomeIds, ...precisEval.triggeredGenomeIds],
+      [...stanzaEval.criticalBlockers, ...precisEval.criticalBlockers]
+    );
+    recordSection(
+      'Section C · Formal Report & Urdu-to-English Translation',
+      'late',
+      secCMarks,
+      40,
+      Math.round((reportEval.overallPct + transEval.overallPct) / 2),
+      [...reportEval.triggeredGenomeIds, ...transEval.triggeredGenomeIds],
+      [...reportEval.criticalBlockers, ...transEval.criticalBlockers]
+    );
+
+    const sim = evaluateOlevelGradeSimulator({
+      track: 'pak_fbise_bise',
+      targetGrade,
+      componentRawScores: {
+        sec_a_objective: secAMarks,
+        sec_b_slo_precis: secBMarks,
+        sec_c_composition: secCMarks,
+      },
+    });
+    achievedMarks = sim.achievedWeightedMarks;
+    maxMarks = sim.maxWeightedMarks;
+    predictedGrade = sim.predictedGrade;
+    passedTarget = sim.meetsTarget;
+    roiAdvice = sim.roiAdvice;
+  } else {
+    // OB8-M6: IGCSE Oral Endorsement Viva (/40 -> Grade 1 High..5)
+    const turns = parsed.data.oralTranscriptTurns ?? [];
+    const oralEval = evaluateOlevelBoardOralSubmission(pack.oralVivaSpec!, {
+      mode: 'oral_endorsement_and_coop_viva',
+      oralTranscriptTurns: turns,
+      peerChecklistCompletedIds: parsed.data.peerChecklistCompletedIds ?? [],
+    });
+    const earlyTurn = turns.slice(0, 1);
+    const lateTurns = turns.length > 1 ? turns.slice(1) : turns;
+    const earlyPct = earlyTurn.length > 0
+      ? Math.min(100, Math.round((oralEval.oralBreakdown?.structureDevelopmentMarks ?? 5) * 10))
+      : 0;
+    const latePct = lateTurns.length > 0
+      ? Math.min(
+          100,
+          Math.round(
+            (((oralEval.oralBreakdown?.interactiveResponsivenessMarks ?? 5) +
+              (oralEval.oralBreakdown?.prosodyFlowMarks ?? 5)) /
+              20) *
+              100
+          )
+        )
+      : 0;
+
+    recordSection(
+      'Early Half · 2-Minute Opening Stance & Lexis',
+      'early',
+      (oralEval.oralBreakdown?.structureDevelopmentMarks ?? 0) +
+        (oralEval.oralBreakdown?.vocabRegisterMarks ?? 0),
+      20,
+      earlyPct,
+      oralEval.triggeredGenomeIds,
+      oralEval.criticalBlockers
+    );
+    recordSection(
+      'Late Half · Live Socratic Probing & Prosody',
+      'late',
+      (oralEval.oralBreakdown?.interactiveResponsivenessMarks ?? 0) +
+        (oralEval.oralBreakdown?.prosodyFlowMarks ?? 0),
+      20,
+      latePct,
+      oralEval.triggeredGenomeIds,
+      oralEval.criticalBlockers
+    );
+
+    achievedMarks = oralEval.marksAwarded;
+    maxMarks = 40;
+    predictedGrade = mapSpeakingEndorsementGrade(achievedMarks);
+    passedTarget = achievedMarks >= 33;
+    roiAdvice = passedTarget
+      ? 'Achieved Cambridge Grade 1 (High) oral endorsement standard across Claim -> Example -> Concession.'
+      : 'Expand probing replies to 35–65 natural words and explicitly concede a stakeholder limitation to cross 33/40 (Grade 1 High).';
+  }
+
+  const staminaTelemetry = computeOlevelStaminaTelemetry(earlyPcts, latePcts);
+  const queuedGenomeTags = Array.from(triggeredGenomes);
+  const nowIso = new Date().toISOString();
+
+  const attemptSummary: OlevelMockAttemptSummary = {
+    id: `mock-${slotId}-${Date.now()}`,
+    slotId,
+    mode: slot.mode,
+    formId,
+    examTrack,
+    targetGrade,
+    achievedMarks,
+    maxMarks,
+    predictedGrade,
+    passedTarget,
+    queuedGenomeTags,
+    durationSec,
+    createdAt: nowIso,
+    staminaTelemetry,
+  };
+
+  const persistMemory = () => {
+    const store = getDevPreviewOlevelStore();
+    store.mockAttempts = [attemptSummary, ...store.mockAttempts].slice(0, 24);
+    for (const tag of queuedGenomeTags) {
+      const itemKey = `baseline-${tag.toLowerCase()}`;
+      const meta = resolveOlevelRecallMetadata('ob1-l1', itemKey, tag);
+      store.recallItemsByKey[`ob1-l1::${itemKey}`] = {
+        lessonId: 'ob1-l1',
+        itemKey,
+        errorGenomeTag: meta.canonicalGenomeTag,
+        intervalIndex: 0,
+        intervalDays: 1,
+        nextDueAt: nowIso,
+        lastReviewedAt: null,
+        mastered: false,
+      };
+    }
+  };
+
+  if (auth.mode === 'dev_preview') {
+    persistMemory();
+  } else {
+    const insertRes = await auth.client.from('olevel_mock_attempts').insert({
+      user_id: auth.userId,
+      slot_id: slotId,
+      mode: slot.mode,
+      exam_track: examTrack,
+      target_grade: targetGrade,
+      ao_scores_json: {
+        formId,
+        sections,
+        staminaTelemetry,
+      },
+      achieved_marks: achievedMarks,
+      max_marks: maxMarks,
+      predicted_grade: predictedGrade,
+      passed_target: passedTarget,
+      queued_genome_tags: queuedGenomeTags,
+      duration_sec: durationSec,
+    });
+
+    if (insertRes.error && isMissingOlevelTableError(insertRes.error)) {
+      persistMemory();
+    } else if (queuedGenomeTags.length > 0) {
+      const rows = queuedGenomeTags.map((tag) => ({
+        user_id: auth.userId,
+        lesson_id: 'ob1-l1',
+        item_key: `baseline-${tag.toLowerCase()}`,
+        error_genome_tag: tag,
+        interval_index: 0,
+        interval_days: 1,
+        next_due_at: nowIso,
+        last_reviewed_at: null,
+        mastered: false,
+      }));
+      await auth.client
+        .from('olevel_recall_items')
+        .upsert(rows, { onConflict: 'user_id,lesson_id,item_key' });
+    }
+  }
+
+  revalidatePath('/olevel');
+  revalidatePath(`/olevel/simulations/${slotId}`);
+  revalidatePath('/olevel/simulations/ob8-m1');
+  return {
+    ok: true,
+    attempt: attemptSummary,
+    sections,
+    staminaTelemetry,
+    queuedGenomeTags,
+    roiAdvice,
   };
 }
