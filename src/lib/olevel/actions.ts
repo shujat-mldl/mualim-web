@@ -11,6 +11,7 @@ import {
   analyzeOlevelScriptSignals,
   normalizeOlevelCompletedStages,
 } from '@/lib/olevel/mark-scheme-math';
+import { evaluateOlevelPaper1Submission } from '@/lib/olevel/paper1-reading-evaluator';
 import {
   buildEmptyOlevelLessonProgress,
   getDevPreviewOlevelStore,
@@ -23,6 +24,7 @@ import {
 } from '@/lib/supabase/server';
 import type {
   OlevelDiagnosticEvaluation,
+  OlevelPaper1EvaluationResult,
   OlevelScriptSignalAnalysis,
   OlevelSkillModuleId,
 } from '@/types/olevel';
@@ -255,6 +257,21 @@ export async function submitOlevelDiagnosticTriageAction(
  * 3. Save Lesson Stage Progress (Stages 0–4) + Deterministic Stage 4 / 5 Scoring
  * ========================================================================== */
 
+const paper1SubmissionSchema = z.object({
+  mode: z.enum([
+    'comprehension_and_attitude',
+    'writers_effects_zoom',
+    'summary_and_precis_compression',
+  ]),
+  subAnswers: z.record(z.string(), z.string().max(1500)).optional(),
+  selectedQuoteIds: z.array(z.string().max(60)).max(12).optional(),
+  overviewText: z.string().max(1000).optional(),
+  zoomAnalysisText: z.string().max(4000).optional(),
+  precisTitle: z.string().max(160).optional(),
+  summaryText: z.string().max(3000).optional(),
+  spokenDefenseText: z.string().max(2000).optional(),
+});
+
 const saveOlevelStageSchema = z.object({
   lessonId: z.string().min(3).max(40),
   moduleId: OLEVEL_MODULE_ENUM,
@@ -263,6 +280,7 @@ const saveOlevelStageSchema = z.object({
   coreMicroCheckPassed: z.boolean().optional(),
   scriptText: z.string().max(4000).optional(),
   spokenDefenseText: z.string().max(2000).optional(),
+  paper1Submission: paper1SubmissionSchema.optional(),
   recallAnswers: z.record(z.string(), z.string()).optional(),
 });
 
@@ -274,6 +292,7 @@ export interface SaveOlevelLessonStageResult {
   scorePct?: number;
   estimatedGradeLabel?: string;
   signalAnalysis?: OlevelScriptSignalAnalysis;
+  paper1Evaluation?: OlevelPaper1EvaluationResult;
   anchorHits?: string[];
   missedRecallIds?: string[];
   xpAwarded: number;
@@ -325,6 +344,7 @@ export async function saveOlevelLessonStageAction(
   let scorePct: number | undefined;
   let estimatedGradeLabel: string | undefined;
   let signalAnalysis: OlevelScriptSignalAnalysis | undefined;
+  let paper1Evaluation: OlevelPaper1EvaluationResult | undefined;
   let anchorHits: string[] | undefined;
   let missedRecallIds: string[] | undefined;
   const recallRowsToSeed: Array<{
@@ -333,61 +353,79 @@ export async function saveOlevelLessonStageAction(
   }> = [];
 
   if (stageIndex === 3) {
-    const studio = authored.content.timedScriptStudio;
-    const rawDraft = (parsed.data.scriptText ?? '').trim();
-    if (rawDraft.length < 30) {
-      return {
-        ok: false,
-        error: `Write at least ${studio.targetMinWords} words to evaluate your exam script.`,
-        completedStages: [],
-        stagePassed: false,
-        xpAwarded: 0,
-      };
-    }
+    if (authored.content.paper1Studio && parsed.data.paper1Submission) {
+      const evalResult = evaluateOlevelPaper1Submission(
+        authored.content.paper1Studio,
+        parsed.data.paper1Submission
+      );
+      paper1Evaluation = evalResult;
+      scorePct = evalResult.overallPct;
+      estimatedGradeLabel = evalResult.estimatedGradeLabel;
+      stagePassed = evalResult.passed;
 
-    const analysis = analyzeOlevelScriptSignals(
-      rawDraft,
-      studio.taskKind,
-      studio.stimulusText,
-      { hardWordCeiling: studio.hardWordCeiling }
-    );
-    signalAnalysis = analysis;
+      for (const genomeId of evalResult.triggeredGenomeIds) {
+        recallRowsToSeed.push({
+          itemKey: `paper1-${genomeId.toLowerCase()}`,
+          errorGenomeTag: genomeId,
+        });
+      }
+    } else {
+      const studio = authored.content.timedScriptStudio;
+      const rawDraft = (parsed.data.scriptText ?? '').trim();
+      if (rawDraft.length < 30) {
+        return {
+          ok: false,
+          error: `Write at least ${studio.targetMinWords} words to evaluate your exam script.`,
+          completedStages: [],
+          stagePassed: false,
+          xpAwarded: 0,
+        };
+      }
 
-    const lowerDraft = rawDraft.toLowerCase();
-    const hits = studio.requiredContentAnchors.filter((anchor) =>
-      lowerDraft.includes(anchor.toLowerCase())
-    );
-    anchorHits = hits;
+      const analysis = analyzeOlevelScriptSignals(
+        rawDraft,
+        studio.taskKind,
+        studio.stimulusText,
+        { hardWordCeiling: studio.hardWordCeiling }
+      );
+      signalAnalysis = analysis;
 
-    const minWordPenalty =
-      analysis.wordCount < studio.targetMinWords ? 14 : 0;
-    const anchorScoreBoost = Math.min(10, hits.length * 2);
-    const combinedPct = Math.max(
-      20,
-      Math.min(
-        98,
-        analysis.estimatedBandPct - minWordPenalty + anchorScoreBoost - 4
-      )
-    );
-    scorePct = combinedPct;
-    estimatedGradeLabel =
-      combinedPct >= 85
-        ? 'A* / A1 Band'
-        : combinedPct >= 75
-          ? 'Grade A Band'
-          : combinedPct >= 65
-            ? 'Grade B Band'
-            : 'Needs Repair (<75%)';
-    stagePassed =
-      combinedPct >= 75 &&
-      analysis.overWordLimitBy === 0 &&
-      !analysis.hasBulletFormatting;
+      const lowerDraft = rawDraft.toLowerCase();
+      const hits = studio.requiredContentAnchors.filter((anchor) =>
+        lowerDraft.includes(anchor.toLowerCase())
+      );
+      anchorHits = hits;
 
-    for (const genomeId of analysis.triggeredGenomeIds) {
-      recallRowsToSeed.push({
-        itemKey: `studio-${genomeId.toLowerCase()}`,
-        errorGenomeTag: genomeId,
-      });
+      const minWordPenalty =
+        analysis.wordCount < studio.targetMinWords ? 14 : 0;
+      const anchorScoreBoost = Math.min(10, hits.length * 2);
+      const combinedPct = Math.max(
+        20,
+        Math.min(
+          98,
+          analysis.estimatedBandPct - minWordPenalty + anchorScoreBoost - 4
+        )
+      );
+      scorePct = combinedPct;
+      estimatedGradeLabel =
+        combinedPct >= 85
+          ? 'A* / A1 Band'
+          : combinedPct >= 75
+            ? 'Grade A Band'
+            : combinedPct >= 65
+              ? 'Grade B Band'
+              : 'Needs Repair (<75%)';
+      stagePassed =
+        combinedPct >= 75 &&
+        analysis.overWordLimitBy === 0 &&
+        !analysis.hasBulletFormatting;
+
+      for (const genomeId of analysis.triggeredGenomeIds) {
+        recallRowsToSeed.push({
+          itemKey: `studio-${genomeId.toLowerCase()}`,
+          errorGenomeTag: genomeId,
+        });
+      }
     }
   } else if (stageIndex === 4) {
     const recallItems = authored.content.genomeRecall.items;
@@ -472,6 +510,7 @@ export async function saveOlevelLessonStageAction(
       scorePct,
       estimatedGradeLabel,
       signalAnalysis,
+      paper1Evaluation,
       anchorHits,
       missedRecallIds,
       xpAwarded,
@@ -592,6 +631,7 @@ export async function saveOlevelLessonStageAction(
     scorePct,
     estimatedGradeLabel,
     signalAnalysis,
+    paper1Evaluation,
     anchorHits,
     missedRecallIds,
     xpAwarded,

@@ -1,4 +1,6 @@
 import { OB1_AUTHORED_LESSONS, OB1_LESSON_SLOTS } from './corpus-ob1.ts';
+import { OB2_AUTHORED_LESSONS, OB2_LESSON_SLOTS } from './corpus-ob2.ts';
+import { OB3_AUTHORED_LESSONS, OB3_LESSON_SLOTS } from './corpus-ob3.ts';
 import type {
   OlevelAuthoredLessonEntry,
   OlevelGenreDossierItem,
@@ -11,7 +13,7 @@ import type {
 /**
  * Complete 8-Module Cambridge O-Level (1123), IGCSE (0500 / 0510) &
  * Pakistani Board (FBISE / BISE) Curriculum Blueprint:
- *   - OB1..OB6: 40 total skill lessons (5 authored live in OB1; 35 planned OB2–OB6)
+ *   - OB1..OB6: 40 total skill lessons (18 authored live across OB1–OB3; 22 planned OB4–OB6)
  *   - OB7: 12 Genre, Command-Word, Sensory Lexis & Writer's-Effect Dossiers
  *   - OB8: 6 Timed Mock & Spaced Recall Arena slots
  */
@@ -30,14 +32,6 @@ const BRIDGE_CLAIM = {
   coreUnitNumber: 19,
   coreLessonTitle: 'Spotting the Author’s Main Claim & Evidence',
   prerequisiteSkillLabel: 'Claim & Evidence Tracking',
-} as const;
-
-const BRIDGE_SUMMARY = {
-  coreUnitId: 'u7',
-  coreLessonId: 'u7-l4',
-  coreUnitNumber: 19,
-  coreLessonTitle: 'Writing Concise Objective Summaries',
-  prerequisiteSkillLabel: 'Objective Summary Compression',
 } as const;
 
 const BRIDGE_FORMAL = {
@@ -65,206 +59,9 @@ const BRIDGE_SPEAK = {
   prerequisiteSkillLabel: 'Spontaneous Spoken Defense',
 } as const;
 
-const OB2_LESSONS: readonly OlevelLessonCatalogItem[] = [
-  {
-    id: 'ob2-l1',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 1,
-    title: 'Text A 900-Word Narrative Scanning & Literal Precision (R1)',
-    summary: 'Locate exact 1- and 2-mark textual details under 90-second pacing without adding outside assumptions.',
-    deliveryWave: 2,
-    estimatedTotalMin: 30,
-    targetAos: ['R1_explicit'],
-    errorGenomeFocus: ['EG-OB-01', 'EG-OB-09'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob2-l2',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 2,
-    title: 'Own-Words Paraphrase Surgery Under Mark-Scheme Locks',
-    summary: 'Rebuild multi-word abstract phrases cleanly with zero 5-word stimulus copying.',
-    deliveryWave: 2,
-    estimatedTotalMin: 32,
-    targetAos: ['R1_explicit', 'R2_implicit_attitude'],
-    errorGenomeFocus: ['EG-OB-01'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510'],
-    coreUnitBridges: [BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob2-l3',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 3,
-    title: 'Reading Between the Lines: Character Tension & Unspoken Motive (R2)',
-    summary: 'Decode subtle narrative gestures, silences, and ironic understatement for 3-mark inference items.',
-    deliveryWave: 2,
-    estimatedTotalMin: 32,
-    targetAos: ['R2_implicit_attitude'],
-    errorGenomeFocus: ['EG-OB-09'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob2-l4',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 4,
-    title: 'Q3(b) Text B Implicit Attitude & Writer Stance (5 Marks)',
-    summary: 'Structure evidence-backed 5-mark attitude responses showing whether the writer is sceptical, admiring, or ambivalent.',
-    deliveryWave: 2,
-    estimatedTotalMin: 30,
-    targetAos: ['R2_implicit_attitude', 'R3_analyze_evaluate'],
-    errorGenomeFocus: ['EG-OB-05', 'EG-OB-09'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob2-l5',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 5,
-    title: 'IGCSE 0510 Note-Making, Multiple Matching & Distractor Traps',
-    summary: 'Avoid partial-match distractors in 0510 Paper 1 reading exercises under rapid exam timing.',
-    deliveryWave: 2,
-    estimatedTotalMin: 28,
-    targetAos: ['R1_explicit', 'R5_summary_selection'],
-    errorGenomeFocus: ['EG-OB-01', 'EG-OB-09'],
-    trackRelevance: ['igcse_0510', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob2-l6',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 6,
-    title: 'Contextual Vocabulary Deductions Without a Dictionary',
-    summary: 'Infer unfamiliar word meanings from contrast markers, morphology, and narrative tone.',
-    deliveryWave: 2,
-    estimatedTotalMin: 26,
-    targetAos: ['R1_explicit', 'R4_writers_effects'],
-    errorGenomeFocus: ['EG-OB-01'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'pak_fbise_bise'],
-    coreUnitBridges: [BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob2-l7',
-    moduleId: 'ob2',
-    moduleCode: 'OB2',
-    orderIndex: 7,
-    title: 'Full Section A 16-Mark Timed Comprehension Sprint',
-    summary: 'Complete an exam-length Text A comprehension drill with point-by-point self-audit.',
-    deliveryWave: 2,
-    estimatedTotalMin: 35,
-    targetAos: ['R1_explicit', 'R2_implicit_attitude'],
-    errorGenomeFocus: ['EG-OB-01', 'EG-OB-09'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM, BRIDGE_PARAPHRASE],
-    contentStatus: 'planned',
-  },
-];
+const OB2_LESSONS: readonly OlevelLessonCatalogItem[] = OB2_LESSON_SLOTS;
 
-const OB3_LESSONS: readonly OlevelLessonCatalogItem[] = [
-  {
-    id: 'ob3-l1',
-    moduleId: 'ob3',
-    moduleCode: 'OB3',
-    orderIndex: 1,
-    title: 'Selecting High-Yield 2–4 Word Quotes for Q2 Writer’s Effects',
-    summary: 'Spot loaded verbs, sensory contrasts, and figurative anchors instead of quoting full flat sentences.',
-    deliveryWave: 2,
-    estimatedTotalMin: 30,
-    targetAos: ['R4_writers_effects'],
-    errorGenomeFocus: ['EG-OB-03'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob3-l2',
-    moduleId: 'ob3',
-    moduleCode: 'OB3',
-    orderIndex: 2,
-    title: 'Connotation Chains: Atmosphere, Suspense & Character Vulnerability',
-    summary: 'Build 3-layer Meaning -> Connotation -> Reader Effect paragraphs scoring 8–9/9 on 1123 Q2.',
-    deliveryWave: 2,
-    estimatedTotalMin: 32,
-    targetAos: ['R4_writers_effects'],
-    errorGenomeFocus: ['EG-OB-03', 'EG-OB-06'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob3-l3',
-    moduleId: 'ob3',
-    moduleCode: 'OB3',
-    orderIndex: 3,
-    title: 'IGCSE 0500 Q2(d) Dual-Paragraph Overview + 6-Image Synthesis',
-    summary: 'Deliver crisp paragraph overviews plus 6 precise image analyses within 24 minutes.',
-    deliveryWave: 2,
-    estimatedTotalMin: 35,
-    targetAos: ['R4_writers_effects'],
-    errorGenomeFocus: ['EG-OB-03'],
-    trackRelevance: ['igcse_0500', 'cambridge_1123'],
-    coreUnitBridges: [BRIDGE_CLAIM],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob3-l4',
-    moduleId: 'ob3',
-    moduleCode: 'OB3',
-    orderIndex: 4,
-    title: 'Text B 10-Point Extraction & Distractor/Example Filtering (R5)',
-    summary: 'Separate scoreable general points from statistics, anecdotes, and repeated examples.',
-    deliveryWave: 2,
-    estimatedTotalMin: 30,
-    targetAos: ['R5_summary_selection'],
-    errorGenomeFocus: ['EG-OB-02', 'EG-OB-11'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510'],
-    coreUnitBridges: [BRIDGE_SUMMARY],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob3-l5',
-    moduleId: 'ob3',
-    moduleCode: 'OB3',
-    orderIndex: 5,
-    title: 'Cohesive Continuous Prose Synthesis Under the 150-Word Cutoff',
-    summary: 'Merge 10–12 points smoothly using participial clauses and transitions inside 135–145 words.',
-    deliveryWave: 2,
-    estimatedTotalMin: 34,
-    targetAos: ['R5_summary_selection', 'W2_organize_structure', 'W3_vocab_sentence_range'],
-    errorGenomeFocus: ['EG-OB-02', 'EG-OB-01'],
-    trackRelevance: ['cambridge_1123', 'igcse_0500', 'igcse_0510'],
-    coreUnitBridges: [BRIDGE_SUMMARY],
-    contentStatus: 'planned',
-  },
-  {
-    id: 'ob3-l6',
-    moduleId: 'ob3',
-    moduleCode: 'OB3',
-    orderIndex: 6,
-    title: 'FBISE / BISE 1/3 Précis & Suitable Title Mastery',
-    summary: 'Compress 240–300 word unseen board passages into exact 1/3 third-person précis with crisp titles.',
-    deliveryWave: 2,
-    estimatedTotalMin: 30,
-    targetAos: ['BOARD_slo_precis_translation', 'R5_summary_selection'],
-    errorGenomeFocus: ['EG-OB-02', 'EG-OB-11'],
-    trackRelevance: ['pak_fbise_bise', 'cambridge_1123'],
-    coreUnitBridges: [BRIDGE_SUMMARY],
-    contentStatus: 'planned',
-  },
-];
+const OB3_LESSONS: readonly OlevelLessonCatalogItem[] = OB3_LESSON_SLOTS;
 
 const OB4_LESSONS: readonly OlevelLessonCatalogItem[] = [
   {
@@ -966,7 +763,19 @@ export const OLEVEL_MODULE_CATALOG: readonly OlevelModuleCatalog[] = [
 export const OLEVEL_AUTHORED_LESSONS_BY_ID: Record<
   string,
   OlevelAuthoredLessonEntry
-> = Object.fromEntries(OB1_AUTHORED_LESSONS.map((entry) => [entry.slot.id, entry]));
+> = Object.fromEntries(
+  [
+    ...OB1_AUTHORED_LESSONS,
+    ...OB2_AUTHORED_LESSONS,
+    ...OB3_AUTHORED_LESSONS,
+  ].map((entry) => [entry.slot.id, entry])
+);
+
+export function getOlevelAuthoredLesson(
+  lessonId: string
+): OlevelAuthoredLessonEntry | null {
+  return OLEVEL_AUTHORED_LESSONS_BY_ID[lessonId] ?? null;
+}
 
 export const OLEVEL_ALL_SKILL_LESSONS: readonly OlevelLessonCatalogItem[] =
   OLEVEL_MODULE_CATALOG.flatMap((m) => m.lessons ?? []);

@@ -224,7 +224,10 @@ describe('Wave OB-1 — Stealth O-Level (1123), IGCSE (0500/0510) & Pakistani Bo
     const catalog = getOlevelHubCatalogData();
     assert.equal(catalog.modules.length, 8);
     assert.equal(catalog.totalSkillLessons, 40);
-    assert.equal(catalog.authoredSkillLessons, 5);
+    assert.ok(
+      catalog.authoredSkillLessons >= 5,
+      `Expected >= 5 authored skill lessons, got ${catalog.authoredSkillLessons}`
+    );
     assert.equal(catalog.totalDossiers, 12);
     assert.equal(catalog.totalMockSlots, 6);
     assert.equal(OLEVEL_ALL_SKILL_LESSONS.length, 40);

@@ -302,6 +302,200 @@ export interface OlevelRecallItemSpec {
   errorGenomeId: OlevelErrorGenomeId;
 }
 
+export type OlevelPaper1WorkbenchMode =
+  | 'comprehension_and_attitude'
+  | 'writers_effects_zoom'
+  | 'summary_and_precis_compression';
+
+export interface OlevelPassageParagraph {
+  id: string;
+  number: number;
+  label: string;
+  text: string;
+  isSpotlightExtract?: boolean;
+}
+
+export interface OlevelPaper1PointAnchor {
+  id: string;
+  label: string;
+  keywordGroups: readonly (readonly string[])[];
+}
+
+export interface OlevelPaper1SubQuestion {
+  id: string;
+  code: string;
+  targetParagraphs: readonly number[];
+  maxMarks: number;
+  questionType:
+    | 'explicit_r1'
+    | 'own_words_r1_r2'
+    | 'implicit_r2'
+    | 'attitude_q3b_5m'
+    | 'vocab_context';
+  requiresOwnWords: boolean;
+  commandBadge: string;
+  questionText: string;
+  pointAnchors: readonly OlevelPaper1PointAnchor[];
+  attitudeLexicon?: readonly string[];
+  modelAnswer: string;
+  examinerNote: string;
+}
+
+export interface OlevelWritersEffectQuoteOption {
+  id: string;
+  paragraphNumber: number;
+  quoteText: string;
+  isHighYield: boolean;
+  distractorReason?: string;
+  connotationKeywords: readonly string[];
+  effectFamilyLabel: string;
+}
+
+export interface OlevelWritersEffectsSpec {
+  maxMarks: number;
+  targetParagraphNumbers: readonly number[];
+  requiredQuoteCount: number;
+  overviewTargetKeywords: readonly string[];
+  overviewInstruction: string;
+  analysisInstruction: string;
+  quoteBank: readonly OlevelWritersEffectQuoteOption[];
+  modelOverview: string;
+  modelZoomAnalysis: string;
+}
+
+export interface OlevelSummaryContentPoint {
+  id: string;
+  label: string;
+  paragraphNumber: number;
+  keywordGroups: readonly (readonly string[])[];
+}
+
+export interface OlevelSummaryDistractorTrap {
+  id: string;
+  label: string;
+  triggerKeywords: readonly string[];
+  explanation: string;
+}
+
+export interface OlevelSummaryPrecisSpec {
+  maxReadingMarks: number;
+  maxWritingMarks: number;
+  hardWordCeiling: number;
+  recommendedMinWords: number;
+  requiresPrecisTitle: boolean;
+  sourceWordCount?: number;
+  taskInstruction: string;
+  contentPoints: readonly OlevelSummaryContentPoint[];
+  distractorTraps: readonly OlevelSummaryDistractorTrap[];
+  modelTitle?: string;
+  modelSummaryText: string;
+}
+
+export interface OlevelPaper1StudioSpec {
+  mode: OlevelPaper1WorkbenchMode;
+  paperLabel: string;
+  examConditionLabel: string;
+  passageTitle: string;
+  passageIntro: string;
+  paragraphs: readonly OlevelPassageParagraph[];
+  comprehensionQuestions?: readonly OlevelPaper1SubQuestion[];
+  writersEffectsSpec?: OlevelWritersEffectsSpec;
+  summaryPrecisSpec?: OlevelSummaryPrecisSpec;
+  spokenDefenseQuestion: string;
+}
+
+export interface OlevelPaper1SubmissionPayload {
+  mode: OlevelPaper1WorkbenchMode;
+  subAnswers?: Record<string, string>;
+  selectedQuoteIds?: string[];
+  overviewText?: string;
+  zoomAnalysisText?: string;
+  precisTitle?: string;
+  summaryText?: string;
+  spokenDefenseText?: string;
+}
+
+export interface OlevelPaper1SubQuestionResult {
+  id: string;
+  code: string;
+  marksAwarded: number;
+  maxMarks: number;
+  matchedPointLabels: string[];
+  missedPointLabels: string[];
+  liftedSpans: string[];
+  bundlingFlagged: boolean;
+  attitudeComponents?: {
+    hasAttitudeLabel: boolean;
+    hasTextualCue: boolean;
+    hasImplicitWhy: boolean;
+  };
+  feedback: string;
+}
+
+export interface OlevelPaper1WritersEffectsResult {
+  marksAwarded: number;
+  maxMarks: number;
+  highYieldSelectedCount: number;
+  distractorSelectedQuotes: string[];
+  overviewCredited: boolean;
+  quoteZoomBreakdown: Array<{
+    quoteId: string;
+    quoteText: string;
+    isHighYield: boolean;
+    hasMeaningOrQuoteRef: boolean;
+    hasConnotationDepth: boolean;
+    hasReaderEffect: boolean;
+  }>;
+  bannedClicheMatches: string[];
+  overQuotedSpans: string[];
+  techniqueOnlyFlagged: boolean;
+}
+
+export interface OlevelPaper1SummaryPointResult {
+  id: string;
+  label: string;
+  paragraphNumber: number;
+  status: 'captured_before_cutoff' | 'lost_after_cutoff' | 'missed';
+}
+
+export interface OlevelPaper1SummaryResult {
+  readingContentMarks: number;
+  maxReadingMarks: number;
+  writingConcisionMarks: number;
+  maxWritingMarks: number;
+  totalMarks: number;
+  maxTotalMarks: number;
+  totalWordCount: number;
+  hardWordCeiling: number;
+  wordsOverCeiling: number;
+  scoredSegmentText: string;
+  cutoffOverflowText: string;
+  pointsCapturedBeforeCutoff: number;
+  pointsLostAfterCutoff: number;
+  pointBreakdown: OlevelPaper1SummaryPointResult[];
+  distractorTrapHits: string[];
+  liftedSpans: string[];
+  hasBulletFormatting: boolean;
+  hasOpinionInjection: boolean;
+  precisTitleValid: boolean | null;
+  precisTitleFeedback?: string;
+}
+
+export interface OlevelPaper1EvaluationResult {
+  mode: OlevelPaper1WorkbenchMode;
+  marksAwarded: number;
+  maxMarks: number;
+  overallPct: number;
+  estimatedGradeLabel: string;
+  passed: boolean;
+  criticalBlockers: string[];
+  triggeredGenomeIds: OlevelErrorGenomeId[];
+  findings: OlevelScriptSignalFinding[];
+  comprehensionBreakdown?: OlevelPaper1SubQuestionResult[];
+  writersEffectsBreakdown?: OlevelPaper1WritersEffectsResult;
+  summaryBreakdown?: OlevelPaper1SummaryResult;
+}
+
 export interface OlevelAuthoredLessonContent {
   examinerBriefing: {
     principalExaminerTruth: string;
@@ -329,6 +523,7 @@ export interface OlevelAuthoredLessonContent {
       OlevelTriageItem,
     ];
   };
+  paper1Studio?: OlevelPaper1StudioSpec;
   timedScriptStudio: OlevelTimedStudioSpec;
   genomeRecall: {
     targetSeconds: number;

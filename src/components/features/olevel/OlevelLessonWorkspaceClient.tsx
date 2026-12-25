@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import { OlevelPaper1ReadingSummaryStudio } from '@/components/features/olevel/OlevelPaper1ReadingSummaryStudio';
 import {
   createAudioRecorder,
   mapAudioError,
@@ -59,6 +60,7 @@ import type {
   OlevelLessonCatalogItem,
   OlevelLessonProgressRecord,
   OlevelModuleCode,
+  OlevelPaper1SubmissionPayload,
 } from '@/types/olevel';
 
 interface OlevelLessonWorkspaceClientProps {
@@ -236,6 +238,30 @@ export function OlevelLessonWorkspaceClient({
         res.stagePassed
           ? `Stage 4 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
           : `Scored ${res.scorePct}% — repair the Error-Genome findings below to pass Stage 4.`,
+        res.stagePassed ? 'success' : 'warn'
+      );
+    });
+  }
+
+  function handleSubmitPaper1Studio(payload: OlevelPaper1SubmissionPayload) {
+    startTransition(async () => {
+      const res = await saveOlevelLessonStageAction({
+        lessonId: slot.id,
+        moduleId: slot.moduleId,
+        stageIndex: 3,
+        examTrack: initialTrack,
+        paper1Submission: payload,
+      });
+      if (!res.ok) {
+        showToast(res.error ?? 'Could not grade Paper 1 submission.', 'warn');
+        return;
+      }
+      setStudioResult(res);
+      setCompletedStages(res.completedStages);
+      showToast(
+        res.stagePassed
+          ? `Paper 1 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
+          : `Scored ${res.scorePct}% — review the examiner findings below to pass Stage 4.`,
         res.stagePassed ? 'success' : 'warn'
       );
     });
@@ -428,6 +454,7 @@ export function OlevelLessonWorkspaceClient({
     examinerBriefing,
     markSchemeContrast,
     commandWordTriage,
+    paper1Studio,
     timedScriptStudio,
     genomeRecall,
   } = authoredLesson.content;
@@ -844,8 +871,18 @@ export function OlevelLessonWorkspaceClient({
         </section>
       ) : null}
 
-      {/* STAGE 4 — TIMED SCRIPT & SPOKEN DEFENSE STUDIO (Bounded Sticky Split) */}
+      {/* STAGE 4 — PAPER 1 SPLIT-SCREEN STUDIO (OB2/OB3) OR TIMED SCRIPT STUDIO (OB1) */}
       {activeStage === 3 ? (
+        paper1Studio ? (
+          <OlevelPaper1ReadingSummaryStudio
+            spec={paper1Studio}
+            isSubmitting={isPending}
+            evaluation={studioResult?.paper1Evaluation ?? null}
+            stageCompleted={completedStages.includes(3)}
+            onSubmitPaper1={handleSubmitPaper1Studio}
+            onProceedToStage5={() => goToStage(4)}
+          />
+        ) : (
         <section className="olevel-stage-panel">
           <div className="olevel-guided-path-row">
             <div>
@@ -1057,6 +1094,7 @@ export function OlevelLessonWorkspaceClient({
             </div>
           </div>
         </section>
+        )
       ) : null}
 
       {/* STAGE 5 — 90s GENOME RECALL */}
