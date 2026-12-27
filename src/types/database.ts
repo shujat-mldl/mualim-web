@@ -1704,6 +1704,22 @@ export interface Database {
         };
         Returns: Json;
       };
+      issue_school_access_vouchers: {
+        Args: {
+          p_bundle_id: VoucherBundleIdDb;
+          p_vouchers: Json;
+          p_duration_days?: number;
+          p_max_redemptions?: number;
+          p_expires_at?: string | null;
+        };
+        Returns: Json;
+      };
+      revoke_school_access_voucher: {
+        Args: {
+          p_voucher_id: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { CoordinatorLicenseVoucherPanel } from '@/components/features/commercial/CoordinatorLicenseVoucherPanel';
 import {
   TeacherAnalyticsClient,
   type ActivityFilter,
   type SortOption,
   type StageFilter,
 } from '@/components/features/teacher/TeacherAnalyticsClient';
+import { loadInstitutionalCommercialSummary } from '@/lib/commercial/queries';
 import { loadTeacherDashboardViewModel } from '@/lib/teacher/loader';
 
 export const metadata: Metadata = {
@@ -61,9 +63,10 @@ export default async function TeacherAnalyticsPage({
 }: {
   searchParams?: Promise<TeacherSearchParams>;
 }) {
-  const [params, viewModel] = await Promise.all([
+  const [params, viewModel, commercialSummary] = await Promise.all([
     searchParams ?? Promise.resolve<TeacherSearchParams>({}),
     loadTeacherDashboardViewModel(),
+    loadInstitutionalCommercialSummary(),
   ]);
 
   const rawCohort = firstParam(params.cohort);
@@ -71,12 +74,17 @@ export default async function TeacherAnalyticsPage({
     rawCohort && viewModel.cohorts.includes(rawCohort) ? rawCohort : 'ALL';
 
   return (
-    <TeacherAnalyticsClient
-      data={viewModel}
-      initialCohort={initialCohort}
-      initialStage={parseStageParam(params.stage)}
-      initialActivityFilter={parseActivityParam(params.status)}
-      initialSortBy={parseSortParam(params.sort)}
-    />
+    <>
+      <TeacherAnalyticsClient
+        data={viewModel}
+        initialCohort={initialCohort}
+        initialStage={parseStageParam(params.stage)}
+        initialActivityFilter={parseActivityParam(params.status)}
+        initialSortBy={parseSortParam(params.sort)}
+      />
+      {commercialSummary ? (
+        <CoordinatorLicenseVoucherPanel initialSummary={commercialSummary} />
+      ) : null}
+    </>
   );
 }

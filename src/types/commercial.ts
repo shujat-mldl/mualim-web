@@ -306,3 +306,169 @@ export const INSTITUTIONAL_LICENSE_PACKAGES: Readonly<
     maxSeatLimit: 50000,
   },
 };
+
+export interface InstitutionalVoucherLedgerItem {
+  id: string;
+  codePrefix: string;
+  bundleId: VoucherBundleId;
+  grantedPillars: readonly CurriculumPillarId[];
+  durationDays: number;
+  maxRedemptions: number;
+  redemptionsCount: number;
+  expiresAt: string | null;
+  status: VoucherStatus;
+  createdAt: string;
+}
+
+export interface IssuedOneTimeVoucherRow {
+  id: string;
+  code: string;
+  codePrefix: string;
+  bundleId: VoucherBundleId;
+  grantedPillars: readonly CurriculumPillarId[];
+  durationDays: number;
+  maxRedemptions: number;
+  expiresAt: string | null;
+  createdAt: string;
+}
+
+export type InstitutionalCommercialViewerRole = 'coordinator' | 'teacher';
+
+export interface InstitutionalCommercialSummary {
+  schoolId: string;
+  schoolCode: string;
+  schoolName: string;
+  viewerRole: InstitutionalCommercialViewerRole;
+  canManageVouchers: boolean;
+  planTier: CommercialPlanTier;
+  licenseStatus: LicenseStatus;
+  isGracePeriod: boolean;
+  isPilotDefault: boolean;
+  allowedPillars: readonly CurriculumPillarId[];
+  seatLimit: number;
+  seatsUsed: number;
+  seatsRemaining: number;
+  seatUtilizationPct: number;
+  licenseExpiresAt: string | null;
+  vouchers: readonly InstitutionalVoucherLedgerItem[];
+  activeVoucherCount: number;
+  totalVoucherRedemptions: number;
+  isPreviewFallback: boolean;
+}
+
+const ORDERED_VOUCHER_BUNDLE_IDS: readonly VoucherBundleId[] = [
+  'olevel_board_pass',
+  'ielts_band8_pass',
+  'oet_clinical_pass',
+  'career_exec_pass',
+  'all_access_pass',
+] as const;
+
+const COMMERCIAL_CSV_FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
+const COMMERCIAL_CSV_ESCAPE_TRIGGER_RE = /[",\r\n]/;
+
+export const ISSUED_VOUCHERS_CSV_HEADERS: readonly string[] = [
+  'School Code',
+  'School Name',
+  'Voucher Code',
+  'Prefix',
+  'Exam Pass Bundle',
+  'Unlocked Studios',
+  'Duration Days',
+  'Max Uses',
+  'Expires At',
+] as const;
+
+/**
+ * Returns every voucher bundle whose granted pillars are fully covered by
+ * the institution's licensed pillar set.
+ */
+export function getAllowedVoucherBundlesForPillars(
+  allowedPillars: readonly CurriculumPillarId[]
+): CommercialVoucherBundleMetadata[] {
+  const allowedSet = new Set<CurriculumPillarId>(allowedPillars);
+  return ORDERED_VOUCHER_BUNDLE_IDS.map(
+    (bundleId) => COMMERCIAL_VOUCHER_BUNDLES[bundleId]
+  ).filter((bundle) =>
+    bundle.grantedPillars.every((pillar) => allowedSet.has(pillar))
+  );
+}
+
+/**
+ * Neutralizes spreadsheet formula-injection prefixes (=, +, -, @, \t, \r)
+ * and formats values as RFC-4180 CSV cells.
+ */
+export function sanitizeCommercialCsvCell(
+  value: string | number | boolean | null | undefined
+): string {
+  if (value === null || value === undefined) {
+    return '';
+  }
+
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? String(value) : '';
+  }
+
+  if (typeof value === 'boolean') {
+    return value ? 'true' : 'false';
+  }
+
+  let text = value;
+  if (
+    COMMERCIAL_CSV_FORMULA_PREFIX_RE.test(text) ||
+    COMMERCIAL_CSV_FORMULA_PREFIX_RE.test(text.trimStart())
+  ) {
+    text = `'${text}`;
+  }
+
+  if (COMMERCIAL_CSV_ESCAPE_TRIGGER_RE.test(text)) {
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  return text;
+}
+
+export interface BuildIssuedVouchersCsvParams {
+  schoolCode: string;
+  schoolName: string;
+  rows: readonly IssuedOneTimeVoucherRow[];
+}
+
+/**
+ * Generates an RFC-4180, formula-injection-safe CSV distribution sheet for a
+ * newly issued one-time batch of checksummed SpeakUp access vouchers.
+ */
+export function buildIssuedVouchersCsv({
+  schoolCode,
+  schoolName,
+  rows,
+}: BuildIssuedVouchersCsvParams): string {
+  const lines: string[] = [
+    ISSUED_VOUCHERS_CSV_HEADERS.map((header) =>
+      sanitizeCommercialCsvCell(header)
+    ).join(','),
+  ];
+
+  for (const row of rows) {
+    const bundleMeta = COMMERCIAL_VOUCHER_BUNDLES[row.bundleId];
+    const unlockedStudios = row.grantedPillars
+      .map((pillar) => CURRICULUM_PILLAR_LABELS[pillar] ?? pillar)
+      .join(' · ');
+
+    const cells = [
+      schoolCode,
+      schoolName,
+      row.code,
+      row.codePrefix,
+      bundleMeta?.displayName ?? row.bundleId,
+      unlockedStudios,
+      row.durationDays,
+      row.maxRedemptions,
+      row.expiresAt ?? 'No Expiration',
+    ];
+
+    lines.push(cells.map((cell) => sanitizeCommercialCsvCell(cell)).join(','));
+  }
+
+  return lines.join('\r\n');
+}

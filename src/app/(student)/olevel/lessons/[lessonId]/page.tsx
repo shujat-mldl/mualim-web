@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { OlevelLessonWorkspaceClient } from '@/components/features/olevel/OlevelLessonWorkspaceClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { loadOlevelLessonViewModel } from '@/lib/olevel/queries';
 
 export const dynamic = 'force-dynamic';
@@ -33,26 +35,37 @@ export default async function OlevelLessonPage({
     searchParams ?? Promise.resolve<OlevelLessonSearchParams>({}),
   ]);
 
-  const vm = await loadOlevelLessonViewModel(lessonId, {
-    trackParam: resolvedSearchParams.track,
-  });
+  const [vm, entitlementPassport] = await Promise.all([
+    loadOlevelLessonViewModel(lessonId, {
+      trackParam: resolvedSearchParams.track,
+    }),
+    loadStudentEntitlementPassport(),
+  ]);
 
   if (!vm) {
     notFound();
   }
 
   return (
-    <OlevelLessonWorkspaceClient
-      studentFirstName={vm.studentFirstName}
-      initialUrduSupport={vm.initialUrduSupport}
-      initialTrack={vm.preferences.selectedTrack}
-      moduleCode={vm.moduleCode}
-      moduleTitle={vm.moduleTitle}
-      slot={vm.slot}
-      authoredLesson={vm.authoredLesson}
-      nextLessonId={vm.nextLessonId}
-      initialProgress={vm.initialProgress}
-      initialStageIndex={parseInitialStageIndex(resolvedSearchParams.stage)}
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'olevel', kind: 'lesson', lessonId }}
+      contentTitle={vm.slot.title}
+      hubHref="/olevel"
+      sampleLessonHref="/olevel/lessons/ob1-l1"
+    >
+      <OlevelLessonWorkspaceClient
+        studentFirstName={vm.studentFirstName}
+        initialUrduSupport={vm.initialUrduSupport}
+        initialTrack={vm.preferences.selectedTrack}
+        moduleCode={vm.moduleCode}
+        moduleTitle={vm.moduleTitle}
+        slot={vm.slot}
+        authoredLesson={vm.authoredLesson}
+        nextLessonId={vm.nextLessonId}
+        initialProgress={vm.initialProgress}
+        initialStageIndex={parseInitialStageIndex(resolvedSearchParams.stage)}
+      />
+    </VerticalSoftUpgradeGate>
   );
 }

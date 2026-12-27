@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import { CareerDossierPageClient } from '@/components/features/career/CareerDossierPageClient';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { CAREER_AUTHORED_PHRASEBOOK_DOSSIERS } from '@/lib/career/blueprint';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +13,10 @@ interface CareerDossierPageProps {
 export default async function CareerDossierPage({
   params,
 }: CareerDossierPageProps) {
-  const { dossierId } = await params;
+  const [{ dossierId }, entitlementPassport] = await Promise.all([
+    params,
+    loadStudentEntitlementPassport(),
+  ]);
   const idx = CAREER_AUTHORED_PHRASEBOOK_DOSSIERS.findIndex(
     (d) => d.id === dossierId
   );
@@ -28,19 +33,27 @@ export default async function CareerDossierPage({
       : null;
 
   return (
-    <CareerDossierPageClient
-      dossier={dossier}
-      totalDossiers={CAREER_AUTHORED_PHRASEBOOK_DOSSIERS.length}
-      prevDossier={
-        prevDossier
-          ? { id: prevDossier.id, title: prevDossier.dossierTitle }
-          : null
-      }
-      nextDossier={
-        nextDossier
-          ? { id: nextDossier.id, title: nextDossier.dossierTitle }
-          : null
-      }
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'career', kind: 'dossier', dossierIndex: idx + 1 }}
+      contentTitle={dossier.dossierTitle}
+      hubHref="/career"
+      sampleLessonHref="/career/lessons/c1-l1"
+    >
+      <CareerDossierPageClient
+        dossier={dossier}
+        totalDossiers={CAREER_AUTHORED_PHRASEBOOK_DOSSIERS.length}
+        prevDossier={
+          prevDossier
+            ? { id: prevDossier.id, title: prevDossier.dossierTitle }
+            : null
+        }
+        nextDossier={
+          nextDossier
+            ? { id: nextDossier.id, title: nextDossier.dossierTitle }
+            : null
+        }
+      />
+    </VerticalSoftUpgradeGate>
   );
 }

@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { IeltsMockSimulatorClient } from '@/components/features/ielts/IeltsMockSimulatorClient';
 import { IeltsRecallVaultClient } from '@/components/features/ielts/IeltsRecallVaultClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import { getIeltsSimulationBundleBySlotId } from '@/lib/ielts/queries';
 import type { IeltsActiveTrack } from '@/types/ielts';
@@ -35,28 +37,35 @@ export default async function IeltsSimulationPage({
 
   const preferredTrack = parseTrackOverride(resolvedSearchParams.track);
 
-  const [bundle, student] = await Promise.all([
+  const [bundle, student, entitlementPassport] = await Promise.all([
     getIeltsSimulationBundleBySlotId(slotId, preferredTrack),
     loadStudentShellProfile(),
+    loadStudentEntitlementPassport(),
   ]);
 
   if (!bundle) {
     notFound();
   }
 
-  if (bundle.slot.mode === 'spaced_recall_vault') {
-    return (
-      <IeltsRecallVaultClient
-        studentFirstName={student.firstName}
-        bundle={bundle}
-      />
-    );
-  }
-
   return (
-    <IeltsMockSimulatorClient
-      studentFirstName={student.firstName}
-      bundle={bundle}
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'ielts', kind: 'simulation_arena', slotId }}
+      contentTitle={bundle.slot.title}
+      hubHref="/ielts"
+      sampleLessonHref="/ielts/lessons/ielts-m1-l1"
+    >
+      {bundle.slot.mode === 'spaced_recall_vault' ? (
+        <IeltsRecallVaultClient
+          studentFirstName={student.firstName}
+          bundle={bundle}
+        />
+      ) : (
+        <IeltsMockSimulatorClient
+          studentFirstName={student.firstName}
+          bundle={bundle}
+        />
+      )}
+    </VerticalSoftUpgradeGate>
   );
 }

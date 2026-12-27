@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { OetLessonWorkspaceClient } from '@/components/features/oet/OetLessonWorkspaceClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getOetLessonById,
@@ -39,10 +41,11 @@ export default async function OetLessonPage({
     searchParams ?? Promise.resolve<OetLessonSearchParams>({}),
   ]);
 
-  const [lookup, student, preferences] = await Promise.all([
+  const [lookup, student, preferences, entitlementPassport] = await Promise.all([
     getOetLessonById(lessonId),
     loadStudentShellProfile(),
     getStudentOetPreferences(),
+    loadStudentEntitlementPassport(),
   ]);
 
   if (!lookup) {
@@ -60,19 +63,27 @@ export default async function OetLessonPage({
   );
 
   return (
-    <OetLessonWorkspaceClient
-      studentFirstName={student.firstName}
-      initialUrduSupport={student.urduSupport}
-      initialProfession={initialProfession}
-      targetRegulator={preferences.targetRegulator}
-      moduleCode={lookup.module.code}
-      moduleTitle={lookup.module.title}
-      slot={lookup.slot}
-      authoredLesson={lookup.authoredLesson}
-      nextLessonId={lookup.nextLessonId}
-      spiralBridgeLookup={lookup.spiralBridgeLookup}
-      initialProgress={initialProgress}
-      initialStageIndex={parseInitialStageIndex(resolvedSearchParams.stage)}
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'oet', kind: 'lesson', lessonId }}
+      contentTitle={lookup.slot.title}
+      hubHref="/oet"
+      sampleLessonHref="/oet/lessons/o1-l1"
+    >
+      <OetLessonWorkspaceClient
+        studentFirstName={student.firstName}
+        initialUrduSupport={student.urduSupport}
+        initialProfession={initialProfession}
+        targetRegulator={preferences.targetRegulator}
+        moduleCode={lookup.module.code}
+        moduleTitle={lookup.module.title}
+        slot={lookup.slot}
+        authoredLesson={lookup.authoredLesson}
+        nextLessonId={lookup.nextLessonId}
+        spiralBridgeLookup={lookup.spiralBridgeLookup}
+        initialProgress={initialProgress}
+        initialStageIndex={parseInitialStageIndex(resolvedSearchParams.stage)}
+      />
+    </VerticalSoftUpgradeGate>
   );
 }

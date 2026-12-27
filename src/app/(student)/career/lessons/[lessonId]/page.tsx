@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import { CareerLessonWorkspaceClient } from '@/components/features/career/CareerLessonWorkspaceClient';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getCareerLessonById,
@@ -40,12 +42,14 @@ export default async function CareerLessonPage({
     searchParams ?? Promise.resolve<CareerLessonSearchParams>({}),
   ]);
 
-  const [lookup, student, preferences, initialStoryVault] = await Promise.all([
-    getCareerLessonById(lessonId),
-    loadStudentShellProfile(),
-    getStudentCareerPreferences(),
-    getStudentCareerStoryVault(),
-  ]);
+  const [lookup, student, preferences, initialStoryVault, entitlementPassport] =
+    await Promise.all([
+      getCareerLessonById(lessonId),
+      loadStudentShellProfile(),
+      getStudentCareerPreferences(),
+      getStudentCareerStoryVault(),
+      loadStudentEntitlementPassport(),
+    ]);
 
   if (!lookup) {
     notFound();
@@ -62,21 +66,29 @@ export default async function CareerLessonPage({
   );
 
   return (
-    <CareerLessonWorkspaceClient
-      studentFirstName={student.firstName}
-      initialUrduSupport={student.urduSupport}
-      initialTrack={initialTrack}
-      targetEmployerBar={preferences.targetEmployerBar}
-      experienceTier={preferences.experienceTier}
-      initialStoryVault={initialStoryVault}
-      moduleCode={lookup.module.code}
-      moduleTitle={lookup.module.title}
-      slot={lookup.slot}
-      authoredLesson={lookup.authoredLesson}
-      nextLessonId={lookup.nextLessonId}
-      spiralBridgeLookup={lookup.spiralBridgeLookup}
-      initialProgress={initialProgress}
-      initialStageIndex={parseInitialStageIndex(resolvedSearchParams.stage)}
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'career', kind: 'lesson', lessonId }}
+      contentTitle={lookup.slot.title}
+      hubHref="/career"
+      sampleLessonHref="/career/lessons/c1-l1"
+    >
+      <CareerLessonWorkspaceClient
+        studentFirstName={student.firstName}
+        initialUrduSupport={student.urduSupport}
+        initialTrack={initialTrack}
+        targetEmployerBar={preferences.targetEmployerBar}
+        experienceTier={preferences.experienceTier}
+        initialStoryVault={initialStoryVault}
+        moduleCode={lookup.module.code}
+        moduleTitle={lookup.module.title}
+        slot={lookup.slot}
+        authoredLesson={lookup.authoredLesson}
+        nextLessonId={lookup.nextLessonId}
+        spiralBridgeLookup={lookup.spiralBridgeLookup}
+        initialProgress={initialProgress}
+        initialStageIndex={parseInitialStageIndex(resolvedSearchParams.stage)}
+      />
+    </VerticalSoftUpgradeGate>
   );
 }

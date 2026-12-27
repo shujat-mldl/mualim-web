@@ -1,11 +1,20 @@
 import {
+  ALL_CURRICULUM_PILLARS,
   COMMERCIAL_VOUCHER_BUNDLES,
   DIRECT_POOL_SCHOOL_CODE,
   DIRECT_POOL_SCHOOL_ID,
+  DIRECT_POOL_SCHOOL_NAME,
+  buildIssuedVouchersCsv,
+  getAllowedVoucherBundlesForPillars,
+  sanitizeCommercialCsvCell,
   type CommercialPlanTier,
   type CurriculumPillarId,
   type EffectiveEntitlementPassport,
   type EntitlementSourceType,
+  type InstitutionalCommercialSummary,
+  type InstitutionalCommercialViewerRole,
+  type InstitutionalVoucherLedgerItem,
+  type IssuedOneTimeVoucherRow,
   type LicenseStatus,
   type SchoolLicenseSnapshot,
   type StudentEntitlementGrant,
@@ -23,6 +32,12 @@ import {
   validateVoucherCodeChecksum,
   type VoucherValidationErrorCode,
 } from './voucher-codec.ts';
+
+export {
+  buildIssuedVouchersCsv,
+  getAllowedVoucherBundlesForPillars,
+  sanitizeCommercialCsvCell,
+};
 
 /**
  * Server-only RLS-scoped entitlement & voucher queries.
@@ -64,6 +79,8 @@ export interface DevPreviewVoucherRecord {
 export interface DevPreviewCommercialStore {
   activePreviewUserId: string;
   activePreviewSchoolCode: string;
+  activePreviewRole: InstitutionalCommercialViewerRole;
+  schoolNamesByCode: Record<string, string>;
   licensesBySchoolCode: Record<string, SchoolLicenseSnapshot>;
   vouchersBySha256: Record<string, DevPreviewVoucherRecord>;
   entitlementsByUserId: Record<string, StudentEntitlementGrant[]>;
@@ -146,9 +163,33 @@ function createSeededDevPreviewCommercialStore(): DevPreviewCommercialStore {
     };
   }
 
+  const seededCampusCode = generateSignedVoucherCode(
+    new Uint8Array([12, 4, 27, 9, 30, 15, 3, 21, 18, 6, 11])
+  );
+  const seededCampusSha = hashVoucherCodeSha256(seededCampusCode);
+  vouchersBySha256[seededCampusSha] = {
+    id: 'dev-voucher-lhr-094-cohort-olevel',
+    codeSha256: seededCampusSha,
+    codePrefix: extractVoucherCodePrefix(seededCampusCode),
+    schoolCode: 'LHR-094',
+    bundleId: 'olevel_board_pass',
+    grantedPillars: ['olevel'],
+    durationDays: 180,
+    maxRedemptions: 30,
+    redemptionsCount: 6,
+    expiresAt: null,
+    status: 'active',
+    createdAt: seededAt,
+  };
+
   return {
     activePreviewUserId: 'preview-student',
     activePreviewSchoolCode: 'LHR-094',
+    activePreviewRole: 'coordinator',
+    schoolNamesByCode: {
+      'LHR-094': 'Model Secondary School, Lahore',
+      [DIRECT_POOL_SCHOOL_CODE]: DIRECT_POOL_SCHOOL_NAME,
+    },
     licensesBySchoolCode: {
       'LHR-094': {
         id: 'dev-license-lhr-094',
@@ -576,5 +617,612 @@ export function redeemVoucherInDevPreviewStore(params: {
     activatedAt,
     expiresAt,
     passport,
+  };
+}
+
+export type IssueVoucherBatchErrorCode =
+  | 'UNAUTHENTICATED'
+  | 'COORDINATOR_ROLE_REQUIRED'
+  | 'DIRECT_POOL_ISSUANCE_FORBIDDEN'
+  | 'INVALID_BUNDLE_ID'
+  | 'INVALID_DURATION_DAYS'
+  | 'INVALID_MAX_REDEMPTIONS'
+  | 'INVALID_BATCH_SIZE'
+  | 'INVALID_EXPIRES_AT'
+  | 'SCHOOL_LICENSE_INACTIVE'
+  | 'BUNDLE_EXCEEDS_SCHOOL_PILLARS'
+  | 'DUPLICATE_VOUCHER_HASH'
+  | 'RATE_LIMITED'
+  | 'MIGRATION_PENDING'
+  | 'SERVER_ERROR';
+
+export type RevokeVoucherErrorCode =
+  | 'UNAUTHENTICATED'
+  | 'COORDINATOR_ROLE_REQUIRED'
+  | 'DIRECT_POOL_ISSUANCE_FORBIDDEN'
+  | 'VOUCHER_NOT_FOUND'
+  | 'RATE_LIMITED'
+  | 'MIGRATION_PENDING'
+  | 'SERVER_ERROR';
+
+export type DevPreviewIssueVoucherBatchResult =
+  | {
+      ok: true;
+      schoolCode: string;
+      schoolName: string;
+      issuedCount: number;
+      rows: readonly IssuedOneTimeVoucherRow[];
+      ledgerItems: readonly InstitutionalVoucherLedgerItem[];
+    }
+  | {
+      ok: false;
+      errorCode: IssueVoucherBatchErrorCode;
+      error: string;
+    };
+
+export type DevPreviewRevokeVoucherResult =
+  | {
+      ok: true;
+      voucherId: string;
+      alreadyRevoked: boolean;
+    }
+  | {
+      ok: false;
+      errorCode: RevokeVoucherErrorCode;
+      error: string;
+    };
+
+function toLedgerItem(
+  record: DevPreviewVoucherRecord
+): InstitutionalVoucherLedgerItem {
+  return {
+    id: record.id,
+    codePrefix: record.codePrefix,
+    bundleId: record.bundleId,
+    grantedPillars: [...record.grantedPillars],
+    durationDays: record.durationDays,
+    maxRedemptions: record.maxRedemptions,
+    redemptionsCount: record.redemptionsCount,
+    expiresAt: record.expiresAt,
+    status: record.status,
+    createdAt: record.createdAt,
+  };
+}
+
+function parseVoucherLedgerRow(
+  raw: unknown
+): InstitutionalVoucherLedgerItem | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const row = raw as Record<string, unknown>;
+  const id = typeof row.id === 'string' ? row.id : '';
+  const codePrefix = typeof row.code_prefix === 'string' ? row.code_prefix : '';
+  const bundleId =
+    typeof row.bundle_id === 'string' &&
+    ALLOWED_BUNDLE_IDS.has(row.bundle_id as VoucherBundleId)
+      ? (row.bundle_id as VoucherBundleId)
+      : null;
+
+  if (!id || !codePrefix || !bundleId) return null;
+
+  const rawStatus = typeof row.status === 'string' ? row.status : 'active';
+  const status: VoucherStatus =
+    rawStatus === 'exhausted' || rawStatus === 'revoked' ? rawStatus : 'active';
+
+  return {
+    id,
+    codePrefix,
+    bundleId,
+    grantedPillars: sanitizeCurriculumPillars(
+      Array.isArray(row.granted_pillars)
+        ? row.granted_pillars.map((value) => String(value))
+        : []
+    ),
+    durationDays:
+      typeof row.duration_days === 'number' && Number.isFinite(row.duration_days)
+        ? row.duration_days
+        : 180,
+    maxRedemptions:
+      typeof row.max_redemptions === 'number' &&
+      Number.isFinite(row.max_redemptions)
+        ? row.max_redemptions
+        : 1,
+    redemptionsCount:
+      typeof row.redemptions_count === 'number' &&
+      Number.isFinite(row.redemptions_count)
+        ? row.redemptions_count
+        : 0,
+    expiresAt: typeof row.expires_at === 'string' ? row.expires_at : null,
+    status,
+    createdAt:
+      typeof row.created_at === 'string'
+        ? row.created_at
+        : new Date().toISOString(),
+  };
+}
+
+function computeEffectiveLicenseStatus(
+  license: SchoolLicenseSnapshot | null,
+  nowMs: number
+): {
+  planTier: CommercialPlanTier;
+  licenseStatus: LicenseStatus;
+  isGracePeriod: boolean;
+  isPilotDefault: boolean;
+  allowedPillars: readonly CurriculumPillarId[];
+  seatLimit: number;
+  seatsUsed: number;
+  seatsRemaining: number;
+  seatUtilizationPct: number;
+  licenseExpiresAt: string | null;
+} {
+  if (!license) {
+    return {
+      planTier: 'pilot_all_access',
+      licenseStatus: 'active',
+      isGracePeriod: false,
+      isPilotDefault: true,
+      allowedPillars: [...ALL_CURRICULUM_PILLARS],
+      seatLimit: 250,
+      seatsUsed: 0,
+      seatsRemaining: 250,
+      seatUtilizationPct: 0,
+      licenseExpiresAt: null,
+    };
+  }
+
+  const parsedExpiresMs = license.expiresAt ? Date.parse(license.expiresAt) : null;
+  const isPastExpiry =
+    parsedExpiresMs !== null &&
+    Number.isFinite(parsedExpiresMs) &&
+    parsedExpiresMs <= nowMs;
+
+  let resolvedStatus: LicenseStatus = license.status;
+  if (license.status === 'active' && isPastExpiry) {
+    resolvedStatus = 'expired';
+  }
+
+  const seatLimit = Math.max(1, license.seatLimit);
+  const seatsUsed = Math.max(0, license.seatsUsed);
+  const seatsRemaining = Math.max(0, seatLimit - seatsUsed);
+  const seatUtilizationPct = Math.min(
+    100,
+    Math.max(0, Math.round((seatsUsed / seatLimit) * 100))
+  );
+
+  return {
+    planTier: license.planTier,
+    licenseStatus: resolvedStatus,
+    isGracePeriod: resolvedStatus === 'grace_period',
+    isPilotDefault: false,
+    allowedPillars: sanitizeCurriculumPillars(license.allowedPillars),
+    seatLimit,
+    seatsUsed,
+    seatsRemaining,
+    seatUtilizationPct,
+    licenseExpiresAt: license.expiresAt,
+  };
+}
+
+/**
+ * Executes a coordinator-verified batch voucher issuance in the local
+ * dev-preview store, mirroring Migration 0017 `issue_school_access_vouchers`.
+ * Only SHA-256 hashes and prefixes are stored; plaintext codes are returned once.
+ */
+export function issueVoucherBatchInDevPreviewStore(params: {
+  bundleId: VoucherBundleId;
+  quantity: number;
+  durationDays?: number;
+  maxRedemptions?: number;
+  expiresAt?: string | null;
+  schoolCode?: string;
+  viewerRole?: InstitutionalCommercialViewerRole | 'student';
+  nowMs?: number;
+}): DevPreviewIssueVoucherBatchResult {
+  const store = getDevPreviewCommercialStore();
+  const nowMs = params.nowMs ?? Date.now();
+  const viewerRole = params.viewerRole ?? store.activePreviewRole;
+
+  if (viewerRole !== 'coordinator') {
+    return {
+      ok: false,
+      errorCode: 'COORDINATOR_ROLE_REQUIRED',
+      error:
+        'Only campus coordinators can issue institutional access vouchers.',
+    };
+  }
+
+  const schoolCode = (
+    params.schoolCode?.trim() || store.activePreviewSchoolCode
+  ).toUpperCase();
+
+  if (schoolCode === DIRECT_POOL_SCHOOL_CODE) {
+    return {
+      ok: false,
+      errorCode: 'DIRECT_POOL_ISSUANCE_FORBIDDEN',
+      error:
+        'Institutional batch vouchers cannot be issued on the IND-DIRECT independent learner pool.',
+    };
+  }
+
+  if (!ALLOWED_BUNDLE_IDS.has(params.bundleId)) {
+    return {
+      ok: false,
+      errorCode: 'INVALID_BUNDLE_ID',
+      error: 'Select a valid SpeakUp exam pass bundle.',
+    };
+  }
+
+  const bundleMeta = COMMERCIAL_VOUCHER_BUNDLES[params.bundleId];
+  const quantity = Math.trunc(params.quantity);
+  if (!Number.isInteger(params.quantity) || quantity < 1 || quantity > 100) {
+    return {
+      ok: false,
+      errorCode: 'INVALID_BATCH_SIZE',
+      error: 'Batch size must be a whole number between 1 and 100 vouchers.',
+    };
+  }
+
+  const durationDays = params.durationDays ?? bundleMeta.defaultDurationDays;
+  if (
+    !Number.isInteger(durationDays) ||
+    durationDays < 7 ||
+    durationDays > 1095
+  ) {
+    return {
+      ok: false,
+      errorCode: 'INVALID_DURATION_DAYS',
+      error: 'Pass validity duration must be between 7 and 1,095 days.',
+    };
+  }
+
+  const maxRedemptions = params.maxRedemptions ?? 1;
+  if (
+    !Number.isInteger(maxRedemptions) ||
+    maxRedemptions < 1 ||
+    maxRedemptions > 5000
+  ) {
+    return {
+      ok: false,
+      errorCode: 'INVALID_MAX_REDEMPTIONS',
+      error: 'Maximum redemptions per voucher must be between 1 and 5,000.',
+    };
+  }
+
+  let normalizedExpiresAt: string | null = null;
+  if (params.expiresAt !== undefined && params.expiresAt !== null && params.expiresAt.trim() !== '') {
+    const parsedExp = Date.parse(params.expiresAt);
+    if (!Number.isFinite(parsedExp) || parsedExp <= nowMs) {
+      return {
+        ok: false,
+        errorCode: 'INVALID_EXPIRES_AT',
+        error: 'Voucher expiration date must be a valid future timestamp.',
+      };
+    }
+    normalizedExpiresAt = new Date(parsedExp).toISOString();
+  }
+
+  const license = store.licensesBySchoolCode[schoolCode] ?? null;
+  if (license) {
+    const licenseExpired =
+      license.expiresAt !== null &&
+      Number.isFinite(Date.parse(license.expiresAt)) &&
+      Date.parse(license.expiresAt) <= nowMs;
+
+    if (
+      (license.status !== 'active' && license.status !== 'grace_period') ||
+      licenseExpired
+    ) {
+      return {
+        ok: false,
+        errorCode: 'SCHOOL_LICENSE_INACTIVE',
+        error:
+          'Your campus license is expired or suspended. Renew your campus license before issuing new vouchers.',
+      };
+    }
+
+    const allowedSet = new Set<CurriculumPillarId>(license.allowedPillars);
+    const withinAllowedPillars = bundleMeta.grantedPillars.every((pillar) =>
+      allowedSet.has(pillar)
+    );
+    if (!withinAllowedPillars) {
+      return {
+        ok: false,
+        errorCode: 'BUNDLE_EXCEEDS_SCHOOL_PILLARS',
+        error: `${bundleMeta.displayName} includes studios outside your current campus license pillars.`,
+      };
+    }
+  }
+
+  const createdAt = new Date(nowMs).toISOString();
+  const rows: IssuedOneTimeVoucherRow[] = [];
+  const ledgerItems: InstitutionalVoucherLedgerItem[] = [];
+  const generatedInBatch = new Set<string>();
+
+  for (let idx = 0; idx < quantity; idx += 1) {
+    let code = generateSignedVoucherCode();
+    let codeSha256 = hashVoucherCodeSha256(code);
+    let attempts = 0;
+    while (
+      (generatedInBatch.has(codeSha256) ||
+        store.vouchersBySha256[codeSha256] !== undefined) &&
+      attempts < 10
+    ) {
+      code = generateSignedVoucherCode();
+      codeSha256 = hashVoucherCodeSha256(code);
+      attempts += 1;
+    }
+
+    generatedInBatch.add(codeSha256);
+    const codePrefix = extractVoucherCodePrefix(code);
+    const voucherId = `dev-voucher-${schoolCode.toLowerCase()}-${nowMs}-${idx + 1}-${codeSha256.slice(0, 8)}`;
+
+    const storedRecord: DevPreviewVoucherRecord = {
+      id: voucherId,
+      codeSha256,
+      codePrefix,
+      schoolCode,
+      bundleId: params.bundleId,
+      grantedPillars: [...bundleMeta.grantedPillars],
+      durationDays,
+      maxRedemptions,
+      redemptionsCount: 0,
+      expiresAt: normalizedExpiresAt,
+      status: 'active',
+      createdAt,
+    };
+
+    store.vouchersBySha256[codeSha256] = storedRecord;
+    rows.push({
+      id: voucherId,
+      code,
+      codePrefix,
+      bundleId: params.bundleId,
+      grantedPillars: [...bundleMeta.grantedPillars],
+      durationDays,
+      maxRedemptions,
+      expiresAt: normalizedExpiresAt,
+      createdAt,
+    });
+    ledgerItems.push(toLedgerItem(storedRecord));
+  }
+
+  const schoolName =
+    store.schoolNamesByCode[schoolCode] ?? `Campus ${schoolCode}`;
+
+  return {
+    ok: true,
+    schoolCode,
+    schoolName,
+    issuedCount: rows.length,
+    rows,
+    ledgerItems,
+  };
+}
+
+/**
+ * Revokes an institutional voucher in the local dev-preview store,
+ * mirroring Migration 0017 `revoke_school_access_voucher`.
+ */
+export function revokeVoucherInDevPreviewStore(params: {
+  voucherId: string;
+  schoolCode?: string;
+  viewerRole?: InstitutionalCommercialViewerRole | 'student';
+}): DevPreviewRevokeVoucherResult {
+  const store = getDevPreviewCommercialStore();
+  const viewerRole = params.viewerRole ?? store.activePreviewRole;
+
+  if (viewerRole !== 'coordinator') {
+    return {
+      ok: false,
+      errorCode: 'COORDINATOR_ROLE_REQUIRED',
+      error: 'Only campus coordinators can revoke access vouchers.',
+    };
+  }
+
+  const schoolCode = (
+    params.schoolCode?.trim() || store.activePreviewSchoolCode
+  ).toUpperCase();
+
+  if (schoolCode === DIRECT_POOL_SCHOOL_CODE) {
+    return {
+      ok: false,
+      errorCode: 'DIRECT_POOL_ISSUANCE_FORBIDDEN',
+      error:
+        'Voucher revocation is not available on the IND-DIRECT independent learner pool.',
+    };
+  }
+
+  const target = Object.values(store.vouchersBySha256).find(
+    (record) =>
+      record.id === params.voucherId &&
+      record.schoolCode !== null &&
+      record.schoolCode.toUpperCase() === schoolCode
+  );
+
+  if (!target) {
+    return {
+      ok: false,
+      errorCode: 'VOUCHER_NOT_FOUND',
+      error: 'No matching campus voucher was found for your school.',
+    };
+  }
+
+  if (target.status === 'revoked') {
+    return {
+      ok: true,
+      voucherId: target.id,
+      alreadyRevoked: true,
+    };
+  }
+
+  target.status = 'revoked';
+  return {
+    ok: true,
+    voucherId: target.id,
+    alreadyRevoked: false,
+  };
+}
+
+export interface LoadInstitutionalCommercialSummaryOptions {
+  schoolCodeOverride?: string;
+  viewerRoleOverride?: InstitutionalCommercialViewerRole;
+  nowMs?: number;
+}
+
+/**
+ * Loads the campus license, seat utilization, and coordinator voucher ledger
+ * strictly via RLS-scoped Supabase queries (authenticated session client only),
+ * with graceful dev-preview and pre-Migration-0016 fallback.
+ */
+export async function loadInstitutionalCommercialSummary(
+  options?: LoadInstitutionalCommercialSummaryOptions
+): Promise<InstitutionalCommercialSummary | null> {
+  const nowMs = options?.nowMs ?? Date.now();
+
+  if (!isSupabaseServerConfiguredEnv()) {
+    const store = getDevPreviewCommercialStore();
+    const schoolCode = (
+      options?.schoolCodeOverride?.trim() || store.activePreviewSchoolCode
+    ).toUpperCase();
+    const viewerRole = options?.viewerRoleOverride ?? store.activePreviewRole;
+    const license = store.licensesBySchoolCode[schoolCode] ?? null;
+    const computed = computeEffectiveLicenseStatus(license, nowMs);
+    const canManageVouchers =
+      viewerRole === 'coordinator' && schoolCode !== DIRECT_POOL_SCHOOL_CODE;
+
+    const vouchers = canManageVouchers
+      ? Object.values(store.vouchersBySha256)
+          .filter(
+            (item) =>
+              item.schoolCode !== null &&
+              item.schoolCode.toUpperCase() === schoolCode
+          )
+          .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+          .map((item) => toLedgerItem(item))
+      : [];
+
+    const activeVoucherCount = vouchers.filter(
+      (item) => item.status === 'active'
+    ).length;
+    const totalVoucherRedemptions = vouchers.reduce(
+      (sum, item) => sum + item.redemptionsCount,
+      0
+    );
+
+    return {
+      schoolId: license?.schoolId ?? '00000000-0000-4000-8000-000000000094',
+      schoolCode,
+      schoolName:
+        store.schoolNamesByCode[schoolCode] ?? `Campus ${schoolCode}`,
+      viewerRole,
+      canManageVouchers,
+      ...computed,
+      vouchers,
+      activeVoucherCount,
+      totalVoucherRedemptions,
+      isPreviewFallback: true,
+    };
+  }
+
+  const { createSupabaseServerClient } = await import('../supabase/server');
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return null;
+  }
+
+  const { data: profileRow } = await supabase
+    .from('profiles')
+    .select('role, school_id')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  const rawRole = String(profileRow?.role ?? '').trim().toLowerCase();
+  if (rawRole !== 'coordinator' && rawRole !== 'teacher') {
+    return null;
+  }
+  const viewerRole: InstitutionalCommercialViewerRole =
+    rawRole === 'coordinator' ? 'coordinator' : 'teacher';
+
+  const schoolId = profileRow?.school_id ?? null;
+  if (!schoolId) {
+    return null;
+  }
+
+  const { data: schoolRow } = await supabase
+    .from('schools')
+    .select('id, code, name')
+    .eq('id', schoolId)
+    .maybeSingle();
+
+  const schoolCode = (schoolRow?.code ?? 'CAMPUS').toUpperCase();
+  const schoolName = schoolRow?.name ?? `Campus ${schoolCode}`;
+
+  let license: SchoolLicenseSnapshot | null = null;
+  const { data: licenseRow, error: licenseError } = await supabase
+    .from('school_licenses')
+    .select(
+      'id, school_id, plan_tier, status, allowed_pillars, seat_limit, seats_used, starts_at, expires_at, billing_notes, updated_at'
+    )
+    .eq('school_id', schoolId)
+    .maybeSingle();
+
+  if (!licenseError && licenseRow) {
+    license = parseSchoolLicenseRow(licenseRow, schoolCode);
+  } else if (licenseError && !isMissingCommercialTableError(licenseError)) {
+    license = null;
+  }
+
+  const computed = computeEffectiveLicenseStatus(license, nowMs);
+  const canManageVouchers =
+    viewerRole === 'coordinator' && schoolCode !== DIRECT_POOL_SCHOOL_CODE;
+
+  let vouchers: InstitutionalVoucherLedgerItem[] = [];
+  if (canManageVouchers) {
+    const { data: voucherRows, error: vouchersError } = await supabase
+      .from('access_vouchers')
+      .select(
+        'id, code_prefix, bundle_id, granted_pillars, duration_days, max_redemptions, redemptions_count, expires_at, status, created_at'
+      )
+      .eq('school_id', schoolId)
+      .order('created_at', { ascending: false })
+      .limit(100);
+
+    if (!vouchersError && Array.isArray(voucherRows)) {
+      vouchers = voucherRows
+        .map((row) => parseVoucherLedgerRow(row))
+        .filter(
+          (item): item is InstitutionalVoucherLedgerItem => item !== null
+        );
+    } else if (
+      vouchersError &&
+      !isMissingCommercialTableError(vouchersError)
+    ) {
+      vouchers = [];
+    }
+  }
+
+  const activeVoucherCount = vouchers.filter(
+    (item) => item.status === 'active'
+  ).length;
+  const totalVoucherRedemptions = vouchers.reduce(
+    (sum, item) => sum + item.redemptionsCount,
+    0
+  );
+
+  return {
+    schoolId,
+    schoolCode,
+    schoolName,
+    viewerRole,
+    canManageVouchers,
+    ...computed,
+    vouchers,
+    activeVoucherCount,
+    totalVoucherRedemptions,
+    isPreviewFallback: false,
   };
 }

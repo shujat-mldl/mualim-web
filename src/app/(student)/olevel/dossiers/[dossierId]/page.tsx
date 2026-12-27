@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { OlevelDossierPageClient } from '@/components/features/olevel/OlevelDossierPageClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { OB7_GENRE_DOSSIERS } from '@/lib/olevel/blueprint';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +13,10 @@ interface OlevelDossierPageProps {
 export default async function OlevelDossierPage({
   params,
 }: OlevelDossierPageProps) {
-  const { dossierId } = await params;
+  const [{ dossierId }, entitlementPassport] = await Promise.all([
+    params,
+    loadStudentEntitlementPassport(),
+  ]);
   const idx = OB7_GENRE_DOSSIERS.findIndex((d) => d.id === dossierId);
 
   if (idx < 0) {
@@ -24,15 +29,23 @@ export default async function OlevelDossierPage({
     idx < OB7_GENRE_DOSSIERS.length - 1 ? OB7_GENRE_DOSSIERS[idx + 1]! : null;
 
   return (
-    <OlevelDossierPageClient
-      dossier={dossier}
-      totalDossiers={OB7_GENRE_DOSSIERS.length}
-      prevDossier={
-        prevDossier ? { id: prevDossier.id, title: prevDossier.title } : null
-      }
-      nextDossier={
-        nextDossier ? { id: nextDossier.id, title: nextDossier.title } : null
-      }
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'olevel', kind: 'dossier', dossierIndex: idx + 1 }}
+      contentTitle={dossier.title}
+      hubHref="/olevel"
+      sampleLessonHref="/olevel/lessons/ob1-l1"
+    >
+      <OlevelDossierPageClient
+        dossier={dossier}
+        totalDossiers={OB7_GENRE_DOSSIERS.length}
+        prevDossier={
+          prevDossier ? { id: prevDossier.id, title: prevDossier.title } : null
+        }
+        nextDossier={
+          nextDossier ? { id: nextDossier.id, title: nextDossier.title } : null
+        }
+      />
+    </VerticalSoftUpgradeGate>
   );
 }
