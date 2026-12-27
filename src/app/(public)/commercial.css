@@ -1,0 +1,1421 @@
+/* ============================================================================
+ * SpeakUp by Mualim — Wave COM-2 Route-Scoped Commercial, Public Funnel,
+ * Pricing Seat Calculator, Plan Passport & Voucher Redemption Styles
+ * Zero edits to src/app/globals.css · Zero Cobalt/Purple tokens · >= 12px floor
+ * ============================================================================ */
+
+/* ---------- Public Shell Header & Footer ---------- */
+.public-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f8fafc 0%, #f0fdfa 46%, #f8fafc 100%);
+  color: #0f172a;
+}
+
+.public-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.public-shell-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.public-shell-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 2px 4px;
+}
+
+.public-shell-brand:focus-visible,
+.public-shell-nav-link:focus-visible,
+.public-shell-cta-ghost:focus-visible,
+.public-shell-cta-primary:focus-visible,
+.try-studio-tab:focus-visible,
+.try-studio-preset-btn:focus-visible,
+.try-studio-action-btn:focus-visible,
+.try-studio-textarea:focus-visible,
+.pricing-currency-btn:focus-visible,
+.pricing-pkg-btn:focus-visible,
+.pricing-seat-preset-btn:focus-visible,
+.pricing-seat-slider:focus-visible,
+.plan-passport-cta-btn:focus-visible,
+.plan-passport-secondary-link:focus-visible,
+.voucher-modal-input:focus-visible,
+.login-direct-learner-chip:focus-visible,
+.login-public-funnel-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.public-shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.public-shell-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.public-shell-nav-link:hover {
+  background: #f0fdfa;
+  border-color: #ccfbf1;
+  color: #0f766e;
+}
+
+.public-shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.public-shell-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.public-shell-cta-ghost:hover {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.public-shell-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.public-shell-cta-primary:hover {
+  background: #115e59;
+}
+
+.public-shell-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+.public-shell-footer {
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.public-shell-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #475569;
+}
+
+.public-shell-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.public-shell-footer-links a {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.public-shell-footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Public /try 3-Minute Demo Studio ---------- */
+.try-studio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.try-studio-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 62%, #115e59 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 14px 32px rgba(6, 78, 59, 0.14);
+}
+
+.try-studio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(254, 243, 199, 0.18);
+  border: 1px solid rgba(254, 243, 199, 0.4);
+  color: #fef3c7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.try-studio-hero h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.try-studio-hero-lead {
+  margin: 10px 0 0;
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #ecfdf5;
+}
+
+.try-studio-hero-chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.try-studio-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.try-studio-tablist {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.try-studio-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  min-height: 68px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.try-studio-tab:hover {
+  border-color: #0d9488;
+  background: #f0fdfa;
+}
+
+.try-studio-tab.is-active {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
+}
+
+.try-studio-tab-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.try-studio-tab-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.try-studio-tab.is-active .try-studio-tab-title {
+  color: #0f766e;
+}
+
+.try-studio-tab-meta {
+  font-size: 12px;
+  color: #475569;
+}
+
+.try-studio-tab-score {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #047857;
+}
+
+.try-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.try-studio-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.try-studio-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.try-studio-card-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+.try-studio-badge-teal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.try-studio-badge-amber {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.try-studio-source-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0f766e;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.try-studio-source-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f766e;
+  margin-bottom: 6px;
+}
+
+.try-studio-source-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1e293b;
+  white-space: pre-line;
+}
+
+.try-studio-brief {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.try-studio-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.try-studio-preset-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.try-studio-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.try-studio-preset-btn:hover {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.try-studio-preset-btn.is-selected {
+  border-color: #0f766e;
+  background: #ccfbf1;
+  color: #115e59;
+}
+
+.try-studio-textarea-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.try-studio-word-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.try-studio-textarea {
+  width: 100%;
+  min-height: 118px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 15px;
+  line-height: 1.55;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.try-studio-textarea:focus {
+  border-color: #0f766e;
+}
+
+.try-studio-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.try-studio-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.try-studio-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.try-studio-action-btn:hover {
+  background: #115e59;
+}
+
+.try-studio-action-btn.is-secondary {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.try-studio-action-btn.is-secondary:hover {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.try-studio-audio-status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.try-studio-urdu-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-family: var(--font-noto-nastaliq-urdu), 'Jameel Noori Nastaleeq', serif;
+  font-size: 16px;
+  line-height: 2;
+  text-align: right;
+}
+
+.try-studio-score-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.try-studio-score-number {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0f766e;
+}
+
+.try-studio-score-number.is-high {
+  color: #047857;
+}
+
+.try-studio-score-number.is-mid {
+  color: #b45309;
+}
+
+.try-studio-score-number.is-low {
+  color: #be123c;
+}
+
+.try-studio-feedback-section {
+  margin-bottom: 14px;
+}
+
+.try-studio-feedback-heading {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.try-studio-feedback-heading.is-strength {
+  color: #047857;
+}
+
+.try-studio-feedback-heading.is-upgrade {
+  color: #b45309;
+}
+
+.try-studio-feedback-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.try-studio-model-drawer {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.try-studio-model-compare {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.try-studio-model-col {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.try-studio-model-col.is-model {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.try-studio-model-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #047857;
+  margin-bottom: 5px;
+}
+
+.try-studio-summary-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1px solid #99f6e4;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.try-studio-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.try-studio-summary-top h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #064e3b;
+}
+
+.try-studio-summary-metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.try-studio-summary-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.try-studio-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Public /pricing Showcase & Campus Seat Calculator ---------- */
+.pricing-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pricing-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 65%, #115e59 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pricing-hero h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.pricing-hero-lead {
+  margin: 10px 0 0;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #ecfdf5;
+}
+
+.pricing-currency-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  gap: 4px;
+}
+
+.pricing-currency-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #ecfdf5;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pricing-currency-btn.is-active {
+  background: #ffffff;
+  color: #064e3b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+
+.pricing-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pricing-section-head h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #064e3b;
+}
+
+.pricing-section-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.pricing-bundles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pricing-bundle-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pricing-bundle-card.is-starter {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.pricing-bundle-card.is-featured {
+  border: 2px solid #d97706;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.1);
+}
+
+.pricing-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.pricing-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pricing-price-amount {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f766e;
+  letter-spacing: -0.02em;
+}
+
+.pricing-bundle-card.is-featured .pricing-price-amount {
+  color: #b45309;
+}
+
+.pricing-price-period {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.pricing-card-desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.pricing-pillar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pricing-pillar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pricing-voucher-note {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Institutional Campus Calculator */
+.pricing-calc-shell {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.pricing-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pricing-pkg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pricing-pkg-btn.is-active {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+}
+
+.pricing-pkg-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.pricing-pkg-segment {
+  font-size: 12px;
+  color: #475569;
+}
+
+.pricing-seat-controls {
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.pricing-seat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pricing-seat-slider {
+  width: 100%;
+  accent-color: #0f766e;
+  cursor: pointer;
+}
+
+.pricing-seat-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.pricing-seat-preset-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pricing-seat-preset-btn.is-active {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.pricing-quote-card {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1px solid #99f6e4;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pricing-quote-total {
+  font-size: 30px;
+  font-weight: 800;
+  color: #064e3b;
+  line-height: 1.1;
+}
+
+.pricing-quote-sub {
+  font-size: 13px;
+  color: #475569;
+}
+
+.pricing-feature-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.pricing-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pricing-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pricing-matrix-col {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.pricing-matrix-col.is-paid {
+  border-color: #99f6e4;
+  background: #f0fdfa;
+}
+
+.pricing-matrix-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #064e3b;
+  margin-bottom: 10px;
+}
+
+/* ---------- /progress In-App Student Plan Passport & Voucher Modal ---------- */
+.plan-passport-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1px solid #99f6e4;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plan-passport-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.plan-passport-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #064e3b;
+}
+
+.plan-passport-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.plan-passport-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plan-passport-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plan-passport-grace-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plan-passport-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.plan-passport-pillar-tile {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-passport-pillar-tile.is-unlocked {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+}
+
+.plan-passport-pillar-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.plan-passport-pillar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.plan-passport-pillar-tile.is-unlocked .plan-passport-pillar-status {
+  color: #047857;
+}
+
+.plan-passport-grants-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan-passport-grants-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f766e;
+}
+
+.plan-passport-grants-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plan-passport-grant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plan-passport-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plan-passport-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plan-passport-cta-btn:hover {
+  background: #115e59;
+}
+
+.plan-passport-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.plan-passport-secondary-link:hover {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+/* Voucher Redeem Modal Body */
+.voucher-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.voucher-modal-intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.voucher-modal-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.voucher-modal-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.voucher-modal-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.voucher-modal-status.is-valid {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+.voucher-modal-status.is-warn {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.voucher-modal-status.is-error {
+  background: #ffe4e6;
+  border: 1px solid #fda4af;
+  color: #be123c;
+}
+
+/* ---------- /login Direct Learner Chip & Public Funnel Footer ---------- */
+.login-direct-learner-chip {
+  margin-top: 8px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed #0d9488;
+  background: #f0fdfa;
+  color: #115e59;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.login-direct-learner-chip:hover {
+  background: #ccfbf1;
+  border-color: #0f766e;
+}
+
+.login-public-funnel-strip {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-public-funnel-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f766e;
+  text-decoration: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.login-public-funnel-link:hover {
+  background: #f0fdfa;
+  text-decoration: underline;
+}
+
+/* ---------- Responsive Breakpoints (1024px School Lab -> 360px Mobile) ---------- */
+@media (max-width: 1024px) {
+  .try-studio-tablist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .try-studio-grid,
+  .pricing-calc-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-bundles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plan-passport-pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .public-shell-header-inner {
+    padding: 10px 14px;
+  }
+
+  .public-shell-main {
+    padding: 18px 14px 40px;
+  }
+
+  .public-shell-nav-link,
+  .public-shell-cta-ghost,
+  .public-shell-cta-primary,
+  .try-studio-action-btn,
+  .try-studio-preset-btn,
+  .pricing-currency-btn,
+  .pricing-seat-preset-btn,
+  .plan-passport-cta-btn,
+  .plan-passport-secondary-link,
+  .login-direct-learner-chip {
+    min-height: 44px;
+  }
+
+  .try-studio-hero,
+  .pricing-hero,
+  .try-studio-card,
+  .pricing-calc-shell,
+  .plan-passport-card {
+    padding: 16px;
+  }
+
+  .try-studio-tablist,
+  .try-studio-model-compare,
+  .pricing-bundles-grid,
+  .pricing-pkg-grid,
+  .pricing-matrix-grid,
+  .plan-passport-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-public-funnel-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Print Hygiene ---------- */
+@media print {
+  .public-shell-header,
+  .public-shell-footer,
+  .try-studio-cta-row,
+  .try-studio-toolbar,
+  .try-studio-preset-row,
+  .pricing-currency-toggle,
+  .plan-passport-actions,
+  .login-direct-learner-chip,
+  .login-public-funnel-strip {
+    display: none !important;
+  }
+}

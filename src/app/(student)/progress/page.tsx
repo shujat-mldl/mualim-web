@@ -16,8 +16,10 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react';
+import { StudentPlanPassportCard } from '@/components/features/commercial/StudentPlanPassportCard';
 import { ProgressUnitList } from '@/components/features/progress/ProgressUnitList';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { loadProgressViewModel } from '@/lib/dashboard/loader';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { ProficiencyStage } from '@/types/domain';
@@ -83,9 +85,10 @@ function getCompetencyTier(score: number): {
 export default async function ProgressPage({
   searchParams,
 }: ProgressPageProps) {
-  const [params, data] = await Promise.all([
+  const [params, data, entitlementPassport] = await Promise.all([
     searchParams ?? Promise.resolve<ProgressSearchParams>({}),
     loadProgressViewModel(),
+    loadStudentEntitlementPassport(),
   ]);
   const rawStage = Array.isArray(params.stage) ? params.stage[0] : params.stage;
   const parsedStage: 'All' | ProficiencyStage =
@@ -779,6 +782,9 @@ export default async function ProgressPage({
           </div>
         </div>
       </section>
+
+      {/* In-App Access Plan Passport & Checksummed Voucher Activation (Wave COM-2) */}
+      <StudentPlanPassportCard initialPassport={entitlementPassport} />
 
       {/* Cross-Vertical Exam & Career Mastery Dossier (Wave DEPTH-4, Gap T3) */}
       {data.crossVertical ? (

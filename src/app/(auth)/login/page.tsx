@@ -1,11 +1,13 @@
 'use client';
 
 import {
+  useEffect,
   useRef,
   useState,
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
@@ -21,6 +23,7 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
+import '@/app/(public)/commercial.css';
 import { SHARED_LAB_STORAGE_KEY } from '@/components/layout/SharedLabGuard';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useToast } from '@/components/ui/Toast';
@@ -32,6 +35,7 @@ import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
 } from '@/lib/supabase/client';
+import { DIRECT_POOL_SCHOOL_CODE } from '@/types/commercial';
 import type { SchoolSummary } from '@/types/domain';
 
 type AuthMode = 'signin' | 'signup';
@@ -118,6 +122,9 @@ export default function LoginPage() {
 
   const signInTabRef = useRef<HTMLButtonElement | null>(null);
   const signUpTabRef = useRef<HTMLButtonElement | null>(null);
+  const verifySchoolCodeRef = useRef<
+    (codeToCheck: string) => Promise<SchoolSummary | null>
+  >(async () => null);
 
   function handleModeChange(nextMode: AuthMode) {
     if (nextMode === authMode) return;
@@ -246,6 +253,36 @@ export default function LoginPage() {
     inFlightVerifyRef.current = { code: trimmed, promise };
     return promise;
   }
+
+  useEffect(() => {
+    verifySchoolCodeRef.current = verifySchoolCode;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const shouldOpenSignup = params.get('mode') === 'signup';
+    const prefillSchool = params.get('school')?.trim().toUpperCase() ?? '';
+    const hasValidPrefillSchool = prefillSchool.length >= 3;
+
+    if (!shouldOpenSignup && !hasValidPrefillSchool) return;
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (shouldOpenSignup) {
+        setAuthMode('signup');
+        setSignupRole('student');
+      }
+      if (hasValidPrefillSchool) {
+        setSchoolCode(prefillSchool);
+        void verifySchoolCodeRef.current(prefillSchool);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function handleSignIn(activeSchool: SchoolSummary) {
     if (!identifier.trim() || !password) {
@@ -898,6 +935,19 @@ export default function LoginPage() {
                   </button>
                 </div>
 
+                {authMode === 'signup' && signupRole === 'student' ? (
+                  <button
+                    type="button"
+                    className="login-direct-learner-chip"
+                    onClick={() => {
+                      setSchoolCode(DIRECT_POOL_SCHOOL_CODE);
+                      void verifySchoolCode(DIRECT_POOL_SCHOOL_CODE);
+                    }}
+                  >
+                    Independent learner without a school code? Use Direct Access
+                  </button>
+                ) : null}
+
                 {schoolError ? (
                   <div
                     id="schoolCodeError"
@@ -1116,6 +1166,15 @@ export default function LoginPage() {
               </button>
             </form>
           )}
+
+          <div className="login-public-funnel-strip">
+            <Link href="/try" className="login-public-funnel-link">
+              Try 3-Min Interactive Demo →
+            </Link>
+            <Link href="/pricing" className="login-public-funnel-link">
+              Plans &amp; Campus Licensing
+            </Link>
+          </div>
         </div>
       </section>
     </div>

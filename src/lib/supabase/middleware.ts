@@ -2,6 +2,14 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import type { Database } from '@/types/database';
 
+export const PUBLIC_MARKETING_PREFIXES = ['/try', '/pricing'] as const;
+
+export function isPublicMarketingRoute(pathname: string): boolean {
+  return PUBLIC_MARKETING_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
+
 const PROTECTED_ROUTE_PREFIXES = [
   '/dashboard',
   '/learning-path',
@@ -54,9 +62,9 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
-  // Self-authenticating API routes verify sessions directly (authenticateSpeakingApi,
-  // verify-school, register, evaluate, health), so skip redundant Auth RTT here.
-  if (pathname.startsWith('/api/')) {
+  // Self-authenticating API routes and zero-login public marketing funnels (/try, /pricing)
+  // bypass redundant Supabase Auth RTT here so anonymous visitors load instantaneously.
+  if (pathname.startsWith('/api/') || isPublicMarketingRoute(pathname)) {
     return NextResponse.next({ request });
   }
 
