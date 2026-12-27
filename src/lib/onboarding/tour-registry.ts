@@ -486,7 +486,7 @@ export function resolveOnboardingRouteKey(
   if (cleanPath.startsWith('/olevel/simulations/')) {
     return 'olevel-simulation';
   }
-  if (cleanPath.startsWith('/olevel/')) {
+  if (cleanPath.startsWith('/olevel/lessons/')) {
     return 'olevel-lesson';
   }
   return null;

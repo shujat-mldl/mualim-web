@@ -25,6 +25,21 @@ export const verifySchoolResponseSchema = z.object({
   code: z.string(),
   name: z.string(),
   sharedLabTimeoutSec: z.number().int().positive().optional(),
+  planTier: z
+    .enum([
+      'pilot_all_access',
+      'school_olevel_core',
+      'medical_college_oet',
+      'university_career_ielts',
+      'enterprise_all_pillars',
+      'direct_b2c_pool',
+    ])
+    .optional(),
+  allowedPillars: z
+    .array(z.enum(['core_fluency', 'olevel', 'ielts', 'oet', 'career']))
+    .optional(),
+  seatsRemaining: z.number().int().min(0).optional(),
+  isDirectPool: z.boolean().optional(),
 });
 
 // ============================================================================

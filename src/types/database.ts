@@ -136,6 +136,34 @@ export type OlevelMockModeDb =
   | 'fbise_bise_slo_model_paper'
   | 'igcse_oral_endorsement_viva';
 
+export type CommercialPlanTierDb =
+  | 'pilot_all_access'
+  | 'school_olevel_core'
+  | 'medical_college_oet'
+  | 'university_career_ielts'
+  | 'enterprise_all_pillars'
+  | 'direct_b2c_pool';
+
+export type LicenseStatusDb =
+  | 'active'
+  | 'grace_period'
+  | 'expired'
+  | 'suspended';
+
+export type VoucherBundleIdDb =
+  | 'olevel_board_pass'
+  | 'ielts_band8_pass'
+  | 'oet_clinical_pass'
+  | 'career_exec_pass'
+  | 'all_access_pass';
+
+export type VoucherStatusDb = 'active' | 'exhausted' | 'revoked';
+
+export type EntitlementSourceTypeDb =
+  | 'voucher'
+  | 'scholarship'
+  | 'institutional_addon';
+
 export interface Database {
   public: {
     Tables: {
@@ -1452,6 +1480,162 @@ export interface Database {
           },
         ];
       };
+      school_licenses: {
+        Row: {
+          id: string;
+          school_id: string;
+          plan_tier: CommercialPlanTierDb;
+          status: LicenseStatusDb;
+          allowed_pillars: string[];
+          seat_limit: number;
+          seats_used: number;
+          starts_at: string;
+          expires_at: string | null;
+          billing_notes: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          school_id: string;
+          plan_tier?: CommercialPlanTierDb;
+          status?: LicenseStatusDb;
+          allowed_pillars?: string[];
+          seat_limit?: number;
+          seats_used?: number;
+          starts_at?: string;
+          expires_at?: string | null;
+          billing_notes?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          school_id?: string;
+          plan_tier?: CommercialPlanTierDb;
+          status?: LicenseStatusDb;
+          allowed_pillars?: string[];
+          seat_limit?: number;
+          seats_used?: number;
+          starts_at?: string;
+          expires_at?: string | null;
+          billing_notes?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'school_licenses_school_id_fkey';
+            columns: ['school_id'];
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      access_vouchers: {
+        Row: {
+          id: string;
+          code_sha256: string;
+          code_prefix: string;
+          school_id: string | null;
+          bundle_id: VoucherBundleIdDb;
+          granted_pillars: string[];
+          duration_days: number;
+          max_redemptions: number;
+          redemptions_count: number;
+          expires_at: string | null;
+          status: VoucherStatusDb;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          code_sha256: string;
+          code_prefix: string;
+          school_id?: string | null;
+          bundle_id: VoucherBundleIdDb;
+          granted_pillars: string[];
+          duration_days?: number;
+          max_redemptions?: number;
+          redemptions_count?: number;
+          expires_at?: string | null;
+          status?: VoucherStatusDb;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          code_sha256?: string;
+          code_prefix?: string;
+          school_id?: string | null;
+          bundle_id?: VoucherBundleIdDb;
+          granted_pillars?: string[];
+          duration_days?: number;
+          max_redemptions?: number;
+          redemptions_count?: number;
+          expires_at?: string | null;
+          status?: VoucherStatusDb;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'access_vouchers_school_id_fkey';
+            columns: ['school_id'];
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'access_vouchers_created_by_fkey';
+            columns: ['created_by'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      student_entitlements: {
+        Row: {
+          id: string;
+          user_id: string;
+          voucher_id: string | null;
+          source_type: EntitlementSourceTypeDb;
+          bundle_id: VoucherBundleIdDb;
+          granted_pillars: string[];
+          activated_at: string;
+          expires_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          voucher_id?: string | null;
+          source_type: EntitlementSourceTypeDb;
+          bundle_id: VoucherBundleIdDb;
+          granted_pillars: string[];
+          activated_at?: string;
+          expires_at: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          voucher_id?: string | null;
+          source_type?: EntitlementSourceTypeDb;
+          bundle_id?: VoucherBundleIdDb;
+          granted_pillars?: string[];
+          activated_at?: string;
+          expires_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'student_entitlements_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_entitlements_voucher_id_fkey';
+            columns: ['voucher_id'];
+            referencedRelation: 'access_vouchers';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -1501,6 +1685,24 @@ export interface Database {
           p_amount?: number;
         };
         Returns: number;
+      };
+      claim_school_license_seat: {
+        Args: {
+          p_school_id: string;
+        };
+        Returns: Json;
+      };
+      release_school_license_seat: {
+        Args: {
+          p_school_id: string;
+        };
+        Returns: number;
+      };
+      redeem_access_voucher: {
+        Args: {
+          p_code_sha256: string;
+        };
+        Returns: Json;
       };
     };
     Enums: Record<string, never>;
