@@ -104,6 +104,13 @@ function isMissingColumnError(
   );
 }
 
+function isSupabaseServerConfiguredEnv(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
 export interface ResolveSessionContextOptions {
   devPreviewRole?: SystemUserRole;
 }
@@ -111,13 +118,7 @@ export interface ResolveSessionContextOptions {
 export async function resolveAuthenticatedSessionContext(
   options?: ResolveSessionContextOptions
 ): Promise<AuthenticatedSessionContext | null> {
-  const {
-    createSupabaseServerClient,
-    createSupabaseServiceRoleClient,
-    isSupabaseServerConfigured,
-  } = await import('../supabase/server');
-
-  if (!isSupabaseServerConfigured()) {
+  if (!isSupabaseServerConfiguredEnv()) {
     if (process.env.NODE_ENV === 'production') {
       return null;
     }
@@ -158,6 +159,9 @@ export async function resolveAuthenticatedSessionContext(
       isDevPreview: true,
     };
   }
+
+  const { createSupabaseServerClient, createSupabaseServiceRoleClient } =
+    await import('../supabase/server');
 
   const supabase = await createSupabaseServerClient();
   const {
@@ -370,10 +374,9 @@ export async function resolveAuthenticatedSessionContext(
 
 export async function requireSuperAdminPageSession(): Promise<AuthenticatedSessionContext> {
   const { redirect } = await import('next/navigation');
-  const { isSupabaseServerConfigured } = await import('../supabase/server');
 
   const isLocalPreview =
-    !isSupabaseServerConfigured() && process.env.NODE_ENV !== 'production';
+    !isSupabaseServerConfiguredEnv() && process.env.NODE_ENV !== 'production';
 
   const ctx = await resolveAuthenticatedSessionContext(
     isLocalPreview ? { devPreviewRole: 'super_admin' } : undefined
@@ -388,4 +391,44 @@ export async function requireSuperAdminPageSession(): Promise<AuthenticatedSessi
   }
 
   return ctx;
+}
+
+export type RequireSuperAdminActionResult =
+  | { ok: true; session: AuthenticatedSessionContext }
+  | {
+      ok: false;
+      errorCode: 'UNAUTHENTICATED' | 'FORBIDDEN_SUPER_ADMIN_ONLY';
+      error: string;
+    };
+
+export async function requireSuperAdminActionSession(
+  options?: ResolveSessionContextOptions
+): Promise<RequireSuperAdminActionResult> {
+  const isLocalPreview =
+    !isSupabaseServerConfiguredEnv() && process.env.NODE_ENV !== 'production';
+
+  const ctx = await resolveAuthenticatedSessionContext(
+    isLocalPreview
+      ? { devPreviewRole: options?.devPreviewRole ?? 'super_admin' }
+      : undefined
+  );
+
+  if (!ctx) {
+    return {
+      ok: false,
+      errorCode: 'UNAUTHENTICATED',
+      error: 'Please sign in as a Mualim Super Admin to continue.',
+    };
+  }
+
+  if (ctx.role !== 'super_admin') {
+    return {
+      ok: false,
+      errorCode: 'FORBIDDEN_SUPER_ADMIN_ONLY',
+      error:
+        'This action is restricted strictly to Mualim Super Administrators.',
+    };
+  }
+
+  return { ok: true, session: ctx };
 }

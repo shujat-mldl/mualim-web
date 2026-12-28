@@ -80,6 +80,112 @@ export const MUALIM_HQ_SCHOOL_NAME = 'Mualim Staff & Administration' as const;
 export const INDEPENDENT_TRIAL_DAYS = 15 as const;
 export const INDEPENDENT_MONTHLY_PRICE_PKR = 5000 as const;
 
+export const UNBOUND_RESET_DEVICE_SHA256 =
+  '0000000000000000000000000000000000000000000000000000000000000000' as const;
+
+export type IndependentLearnerEffectiveTier =
+  | 'trial_active'
+  | 'post_trial_unit1_only'
+  | 'monthly_subscribed';
+
+export interface AdminSchoolSummaryRow {
+  id: string;
+  code: string;
+  name: string;
+  city: string;
+  sharedLabTimeoutSec: number;
+  isActive: boolean;
+  labSetupPinHint: string | null;
+  studentCount: number;
+  teacherCount: number;
+  activeLabWorkstationCount: number;
+  boundPersonalDeviceCount: number;
+  createdAt: string;
+}
+
+export interface AdminSchoolTeacherRow {
+  userId: string;
+  fullName: string;
+  email: string;
+  role: 'teacher' | 'coordinator';
+  schoolId: string;
+  schoolCode: string;
+  schoolName: string;
+  createdAt: string;
+}
+
+export interface AdminMualimStaffRow {
+  userId: string;
+  fullName: string;
+  email: string;
+  role: 'mualim_staff' | 'super_admin';
+  createdAt: string;
+}
+
+export interface AdminIndependentLearnerRow {
+  userId: string;
+  fullName: string;
+  email: string;
+  trialStartedAt: string;
+  trialEndsAt: string;
+  trialDaysRemaining: number;
+  effectiveTier: IndependentLearnerEffectiveTier;
+  subscriptionStatus: IndependentSubscriptionStatus;
+  monthlyPricePkr: number;
+  currentPeriodEnd: string | null;
+  billingNotes: string;
+  createdAt: string;
+}
+
+export interface AdminStudentPersonalDeviceRow {
+  userId: string;
+  studentName: string;
+  studentEmail: string;
+  cohortLabel: string;
+  schoolId: string;
+  schoolCode: string;
+  schoolName: string;
+  isCurrentlyBound: boolean;
+  deviceLabel: string;
+  boundAt: string;
+  lastSeenAt: string;
+  resetCount: number;
+  lastResetAt: string | null;
+}
+
+export interface AdminLabWorkstationRow {
+  id: string;
+  schoolId: string;
+  schoolCode: string;
+  schoolName: string;
+  stationLabel: string;
+  isRevoked: boolean;
+  revokedAt: string | null;
+  lastSeenAt: string;
+  createdAt: string;
+}
+
+export interface AdminPortalDashboardData {
+  kpis: {
+    activeSchoolCount: number;
+    totalSchoolStudents: number;
+    totalTeachers: number;
+    mualimStaffCount: number;
+    independentTotalCount: number;
+    independentTrialActiveCount: number;
+    independentSubscribedCount: number;
+    boundPersonalDevicesCount: number;
+    activeLabWorkstationsCount: number;
+  };
+  schools: AdminSchoolSummaryRow[];
+  teachers: AdminSchoolTeacherRow[];
+  mualimStaff: AdminMualimStaffRow[];
+  independentLearners: AdminIndependentLearnerRow[];
+  personalDevices: AdminStudentPersonalDeviceRow[];
+  labWorkstations: AdminLabWorkstationRow[];
+  isDevPreview: boolean;
+}
+
 export interface IndependentSubscriptionSnapshot {
   userId: string;
   trialStartedAt: string;
