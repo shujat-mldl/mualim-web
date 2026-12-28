@@ -66,6 +66,13 @@ export type IndependentSubscriptionStatus =
   | 'expired'
   | 'cancelled';
 
+export type IndependentAccessTier =
+  | 'staff_unrestricted'
+  | 'school_unrestricted'
+  | 'trial_active'
+  | 'monthly_subscribed'
+  | 'post_trial_unit1_only';
+
 export const DIRECT_POOL_SCHOOL_CODE = 'IND-DIRECT' as const;
 export const DIRECT_POOL_SCHOOL_ID =
   '00000000-0000-4000-8000-000000000001' as const;
@@ -241,11 +248,20 @@ export interface EffectiveEntitlementPassport {
   licenseExpiresAt: string | null;
   seatsRemaining: number | null;
   evaluatedAt: string;
+  viewerRole?: SystemUserRole;
+  tenantKind?: TenantKind;
+  independentAccessTier?: IndependentAccessTier;
+  isPostTrialUnitOneLocked?: boolean;
+  trialDaysRemaining?: number | null;
+  trialEndsAt?: string | null;
+  subscriptionEndsAt?: string | null;
+  monthlyPricePkr?: number;
 }
 
 export type VerticalContentTargetKind =
   | 'hub'
   | 'diagnostic_triage'
+  | 'unit'
   | 'lesson'
   | 'dossier'
   | 'simulation_arena';
@@ -253,6 +269,7 @@ export type VerticalContentTargetKind =
 export interface VerticalContentAccessTarget {
   pillar: CurriculumPillarId;
   kind: VerticalContentTargetKind;
+  unitId?: string | null;
   lessonId?: string | null;
   dossierIndex?: number | null;
   slotId?: string | null;

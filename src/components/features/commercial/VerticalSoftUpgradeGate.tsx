@@ -23,6 +23,7 @@ import {
   ALL_CURRICULUM_PILLARS,
   COMMERCIAL_VOUCHER_BUNDLES,
   CURRICULUM_PILLAR_LABELS,
+  INDEPENDENT_MONTHLY_PRICE_PKR,
   type CurriculumPillarId,
   type EffectiveEntitlementPassport,
   type StudentEntitlementGrant,
@@ -109,6 +110,10 @@ export function VerticalSoftUpgradeGate({
     return <>{children}</>;
   }
 
+  const isPostTrialIndependent =
+    effectivePassport.independentAccessTier === 'post_trial_unit1_only';
+  const monthlyPricePkr =
+    effectivePassport.monthlyPricePkr ?? INDEPENDENT_MONTHLY_PRICE_PKR;
   const recommendedBundleId =
     decision.recommendedBundleId ??
     getRecommendedBundleForPillar(target.pillar);
@@ -127,7 +132,9 @@ export function VerticalSoftUpgradeGate({
           <div className="soft-preview-ribbon-copy">
             <Sparkles size={15} aria-hidden="true" />
             <span>
-              Free Sample Preview · Full interactive access to this starter unit
+              {isPostTrialIndependent
+                ? 'Free Unit-1 Access · Full interactive access to this starter unit (PKR 5,000/mo unlocks all units)'
+                : 'Free Sample Preview · Full interactive access to this starter unit'}
             </span>
           </div>
 
@@ -180,7 +187,11 @@ export function VerticalSoftUpgradeGate({
           <div>
             <div className="soft-upgrade-eyebrow">
               <Lock size={13} aria-hidden="true" />
-              <span>{pillarLabel} Studio · Exam Pass Required</span>
+              <span>
+                {isPostTrialIndependent
+                  ? `${pillarLabel} · 15-Day Trial Ended`
+                  : `${pillarLabel} Studio · Exam Pass Required`}
+              </span>
             </div>
             <h2 className="soft-upgrade-title">{upgradeHeadline}</h2>
             <div className="soft-upgrade-target-chip">
@@ -215,29 +226,59 @@ export function VerticalSoftUpgradeGate({
         </div>
 
         <div className="soft-upgrade-passes-grid">
-          <div className="soft-upgrade-pass-card">
-            <div className="soft-upgrade-pass-kicker">
-              Recommended Single Studio
+          {isPostTrialIndependent ? (
+            <div className="soft-upgrade-pass-card is-featured">
+              <div className="soft-upgrade-pass-kicker">
+                Recommended · Independent Monthly Plan
+              </div>
+              <div className="soft-upgrade-pass-name">
+                Full All-Modules Monthly Subscription
+              </div>
+              <div className="soft-upgrade-pass-price mono">
+                {currency === 'PKR'
+                  ? `PKR ${monthlyPricePkr.toLocaleString('en-US')} / month`
+                  : '$18 USD / month'}
+              </div>
+              <div className="soft-upgrade-pass-duration">
+                30-day rolling full access across all 5 modules
+              </div>
+              <p className="soft-upgrade-pass-desc">
+                Unlocks all 24 Core Spoken Fluency units plus full IELTS, OET
+                Healthcare, Career &amp; Interviews, and O-Level &amp; Board
+                lessons, dossiers, and timed mock simulators.
+              </p>
             </div>
-            <div className="soft-upgrade-pass-name">
-              {recommendedBundle.displayName}
+          ) : (
+            <div className="soft-upgrade-pass-card">
+              <div className="soft-upgrade-pass-kicker">
+                Recommended Single Studio
+              </div>
+              <div className="soft-upgrade-pass-name">
+                {recommendedBundle.displayName}
+              </div>
+              <div className="soft-upgrade-pass-price mono">
+                {currency === 'PKR'
+                  ? `PKR ${recommendedBundle.pricePkr.toLocaleString()}`
+                  : `$${recommendedBundle.priceUsd}`}
+              </div>
+              <div className="soft-upgrade-pass-duration">
+                {recommendedBundle.defaultDurationDays}-day full studio pass
+              </div>
+              <p className="soft-upgrade-pass-desc">
+                {recommendedBundle.tagline}
+              </p>
             </div>
-            <div className="soft-upgrade-pass-price mono">
-              {currency === 'PKR'
-                ? `PKR ${recommendedBundle.pricePkr.toLocaleString()}`
-                : `$${recommendedBundle.priceUsd}`}
-            </div>
-            <div className="soft-upgrade-pass-duration">
-              {recommendedBundle.defaultDurationDays}-day full studio pass
-            </div>
-            <p className="soft-upgrade-pass-desc">
-              {recommendedBundle.tagline}
-            </p>
-          </div>
+          )}
 
-          <div className="soft-upgrade-pass-card is-featured">
+          <div
+            className={`soft-upgrade-pass-card${
+              isPostTrialIndependent ? '' : ' is-featured'
+            }`}
+          >
             <div className="soft-upgrade-pass-kicker">
-              Best Value · Full Year
+              {isPostTrialIndependent
+                ? 'Voucher Pass · Full Year'
+                : 'Best Value · Full Year'}
             </div>
             <div className="soft-upgrade-pass-name">
               {allAccessBundle.displayName}
@@ -271,7 +312,11 @@ export function VerticalSoftUpgradeGate({
             rel="noopener noreferrer"
             className="coord-secondary-btn"
           >
-            <span>Compare Exam Passes &amp; Campus Plans</span>
+            <span>
+              {isPostTrialIndependent
+                ? `Subscribe Monthly (PKR ${monthlyPricePkr.toLocaleString('en-US')}/mo)`
+                : 'Compare Exam Passes & Campus Plans'}
+            </span>
             <ExternalLink size={14} aria-hidden="true" />
           </Link>
         </div>
@@ -283,7 +328,11 @@ export function VerticalSoftUpgradeGate({
           </Link>
           <Link href={sampleLessonHref} className="soft-upgrade-nav-link">
             <Sparkles size={14} aria-hidden="true" />
-            <span>Try Free Starter Lesson</span>
+            <span>
+              {isPostTrialIndependent
+                ? 'Open Free Unit 1'
+                : 'Try Free Starter Lesson'}
+            </span>
           </Link>
           <Link
             href="/pricing"

@@ -1,4 +1,5 @@
 import { VocabularyLabClient } from '@/components/features/practice/VocabularyLabClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import { getStudentVocabProgress } from '@/lib/progress/queries';
@@ -12,14 +13,25 @@ export default async function VocabularyPracticePage({
     view?: string | string[];
   }>;
 }) {
-  const [params, units, vocabProgress, student] = await Promise.all([
-    searchParams,
-    getAllUnitsMetadata(),
-    getStudentVocabProgress(),
-    loadStudentShellProfile(),
-  ]);
+  const [params, units, vocabProgress, student, entitlementPassport] =
+    await Promise.all([
+      searchParams,
+      getAllUnitsMetadata(),
+      getStudentVocabProgress(),
+      loadStudentShellProfile(),
+      loadStudentEntitlementPassport(),
+    ]);
 
-  const unlockedUnits = units.filter((unit) => unit.vocab.length > 0);
+  const unitsWithVocab = units.filter((unit) => unit.vocab.length > 0);
+  const isPostTrialUnit1Only =
+    entitlementPassport.independentAccessTier === 'post_trial_unit1_only' &&
+    !entitlementPassport.unlockedPillars.includes('core_fluency');
+  const unit1Only = unitsWithVocab.filter((u) => u.id === 'u1');
+  const unlockedUnits = isPostTrialUnit1Only
+    ? unit1Only.length > 0
+      ? unit1Only
+      : unitsWithVocab.slice(0, 1)
+    : unitsWithVocab;
 
   const unitParam = Array.isArray(params.unit) ? params.unit[0] : params.unit;
   const initialFilterUnitId =

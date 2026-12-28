@@ -3263,6 +3263,221 @@
   }
 }
 
+/* ---------- Wave ADM-3: Independent Trial Status Strip & Featured Monthly Plan ---------- */
+.trial-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px solid #99f6e4;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+  color: #0f172a;
+}
+
+.trial-status-strip.is-post-trial {
+  border-color: #fde68a;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.trial-status-strip.is-subscribed {
+  border-color: #99f6e4;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+}
+
+.trial-status-strip-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trial-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trial-status-pill.is-trial {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.trial-status-pill.is-post-trial {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.trial-status-pill.is-subscribed {
+  background: #047857;
+  color: #ffffff;
+}
+
+.trial-status-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.trial-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trial-status-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.trial-status-cta:hover {
+  background: #115e59;
+}
+
+.trial-status-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.trial-status-link:hover {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.trial-status-cta:focus-visible,
+.trial-status-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+}
+
+.pricing-independent-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px;
+  border-radius: 18px;
+  border: 2px solid #0f766e;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 65%, #fffbeb 100%);
+  box-shadow: 0 10px 26px rgba(15, 118, 110, 0.08);
+}
+
+.pricing-independent-featured-copy h2 {
+  margin: 10px 0 8px;
+  font-size: 22px;
+  color: #064e3b;
+}
+
+.pricing-independent-featured-lead {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #334155;
+}
+
+.pricing-independent-featured-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pricing-independent-tier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+
+.pricing-independent-tier-label {
+  font-weight: 600;
+  color: #475569;
+}
+
+.pricing-independent-tier-val {
+  font-weight: 700;
+  color: #047857;
+}
+
+.pricing-independent-price-block {
+  padding: 6px 0 4px;
+}
+
+.pricing-cta-full {
+  width: 100%;
+}
+
+.pricing-mt-10 {
+  margin-top: 10px;
+}
+
+.pricing-mt-14 {
+  margin-top: 14px;
+}
+
+.pricing-voucher-note-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pricing-seat-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .pricing-independent-featured {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .trial-status-cta,
+  .trial-status-link {
+    min-height: 44px;
+  }
+}
+
 /* ---------- Print Hygiene ---------- */
 @media print {
   .public-shell-header,
@@ -3279,6 +3494,7 @@
   .coord-revoke-btn,
   .soft-preview-ribbon,
   .soft-upgrade-drawer-card,
+  .trial-status-strip,
   .admin-portal-topbar,
   .admin-ops-session-bar,
   .admin-tablist,

@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import {
   UnitOverviewClient,
   type UnitStripItem,
 } from '@/components/features/learning-path/UnitOverviewClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import {
   deriveUnitStatuses,
   getUnitProgressPct,
@@ -21,13 +23,19 @@ export default async function UnitOverviewPage({
 }) {
   const { unitId } = await params;
 
-  const [allUnits, progressByLessonId, vocabProgress, student] =
-    await Promise.all([
-      getAllUnitsMetadata(),
-      getStudentLessonProgressMap(),
-      getStudentVocabProgress(),
-      loadStudentShellProfile(),
-    ]);
+  const [
+    allUnits,
+    progressByLessonId,
+    vocabProgress,
+    student,
+    entitlementPassport,
+  ] = await Promise.all([
+    getAllUnitsMetadata(),
+    getStudentLessonProgressMap(),
+    getStudentVocabProgress(),
+    loadStudentShellProfile(),
+    loadStudentEntitlementPassport(),
+  ]);
 
   const unit = allUnits.find((item) => item.id === unitId);
   if (!unit) {
@@ -61,13 +69,21 @@ export default async function UnitOverviewPage({
   ).size;
 
   return (
-    <UnitOverviewClient
-      unit={unit}
-      allUnits={allUnitSummaries}
-      progressByLessonId={progressByLessonId}
-      unitProgressPct={unitProgressPct}
-      unitVocabMasteredCount={unitVocabMasteredCount}
-      initialUrduSupport={student.urduSupport}
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{ pillar: 'core_fluency', kind: 'unit', unitId: unit.id }}
+      contentTitle={unit.title}
+      hubHref="/learning-path"
+      sampleLessonHref="/units/u1"
+    >
+      <UnitOverviewClient
+        unit={unit}
+        allUnits={allUnitSummaries}
+        progressByLessonId={progressByLessonId}
+        unitProgressPct={unitProgressPct}
+        unitVocabMasteredCount={unitVocabMasteredCount}
+        initialUrduSupport={student.urduSupport}
+      />
+    </VerticalSoftUpgradeGate>
   );
 }

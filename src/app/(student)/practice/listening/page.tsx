@@ -1,4 +1,5 @@
 import { ListeningQuestsClient } from '@/components/features/practice/ListeningQuestsClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { buildListeningUnitQuestsSummaries } from '@/lib/curriculum/listening-quests';
 import { deriveUnitStatuses } from '@/lib/curriculum/progress-logic';
 import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
@@ -13,12 +14,14 @@ export default async function ListeningPracticePage({
     quest?: string | string[];
   }>;
 }) {
-  const [params, units, progressByLessonId, student] = await Promise.all([
-    searchParams,
-    getAllUnitsWithLessons(),
-    getStudentLessonProgressMap(),
-    loadStudentShellProfile(),
-  ]);
+  const [params, units, progressByLessonId, student, entitlementPassport] =
+    await Promise.all([
+      searchParams,
+      getAllUnitsWithLessons(),
+      getStudentLessonProgressMap(),
+      loadStudentShellProfile(),
+      loadStudentEntitlementPassport(),
+    ]);
 
   const unitStatuses = deriveUnitStatuses(
     units,
@@ -27,9 +30,18 @@ export default async function ListeningPracticePage({
   );
 
   const unitsWithLessons = units.filter((unit) => unit.lessons.length > 0);
-  const listeningUnits = buildListeningUnitQuestsSummaries(
+  const allListeningUnits = buildListeningUnitQuestsSummaries(
     unitsWithLessons
   ).filter((unit) => unit.quests.length > 0);
+  const isPostTrialUnit1Only =
+    entitlementPassport.independentAccessTier === 'post_trial_unit1_only' &&
+    !entitlementPassport.unlockedPillars.includes('core_fluency');
+  const unit1Only = allListeningUnits.filter((u) => u.id === 'u1');
+  const listeningUnits = isPostTrialUnit1Only
+    ? unit1Only.length > 0
+      ? unit1Only
+      : allListeningUnits.slice(0, 1)
+    : allListeningUnits;
 
   const unitParam = Array.isArray(params.unit) ? params.unit[0] : params.unit;
   const questParam = Array.isArray(params.quest)

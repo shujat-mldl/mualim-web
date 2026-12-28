@@ -1,4 +1,6 @@
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { SpeakingStudioClient } from '@/components/features/speaking/SpeakingStudioClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import { loadSpeakingStudioContext } from '@/lib/speaking/loader';
 
@@ -28,14 +30,15 @@ export default async function SpeakingStudioPage({
   }>;
 }) {
   const params = await searchParams;
-  const [context, student] = await Promise.all([
+  const [context, student, entitlementPassport] = await Promise.all([
     loadSpeakingStudioContext(params),
     loadStudentShellProfile(),
+    loadStudentEntitlementPassport(),
   ]);
   const initialPlaybackRate = parsePlaybackRate(firstParam(params.speed));
   const initialStudioMode = parseStudioMode(firstParam(params.mode));
 
-  return (
+  const studioClient = (
     <SpeakingStudioClient
       key={initialStudioMode}
       studentId={student.id}
@@ -45,4 +48,36 @@ export default async function SpeakingStudioPage({
       initialStudioMode={initialStudioMode}
     />
   );
+
+  const resolvedUnitId = (
+    context.initialTopic.unitId ??
+    firstParam(params.unit) ??
+    'u1'
+  )
+    .trim()
+    .toLowerCase();
+
+  if (
+    entitlementPassport.independentAccessTier === 'post_trial_unit1_only' &&
+    !entitlementPassport.unlockedPillars.includes('core_fluency') &&
+    resolvedUnitId !== 'u1'
+  ) {
+    return (
+      <VerticalSoftUpgradeGate
+        initialPassport={entitlementPassport}
+        target={{
+          pillar: 'core_fluency',
+          kind: 'unit',
+          unitId: resolvedUnitId,
+        }}
+        contentTitle={context.initialTopic.topicTitle}
+        hubHref="/speaking-studio?unit=u1"
+        sampleLessonHref="/speaking-studio?unit=u1"
+      >
+        {studioClient}
+      </VerticalSoftUpgradeGate>
+    );
+  }
+
+  return studioClient;
 }

@@ -19,6 +19,7 @@ import {
   ALL_CURRICULUM_PILLARS,
   COMMERCIAL_VOUCHER_BUNDLES,
   CURRICULUM_PILLAR_LABELS,
+  INDEPENDENT_MONTHLY_PRICE_PKR,
   type CommercialPlanTier,
   type CurriculumPillarId,
   type EffectiveEntitlementPassport,
@@ -42,6 +43,31 @@ function formatExpiryDate(iso: string): string {
     month: 'short',
     day: 'numeric',
   });
+}
+
+function resolvePassportBadgeLabel(
+  passport: EffectiveEntitlementPassport
+): string {
+  const pricePkr = (
+    passport.monthlyPricePkr ?? INDEPENDENT_MONTHLY_PRICE_PKR
+  ).toLocaleString('en-US');
+
+  switch (passport.independentAccessTier) {
+    case 'staff_unrestricted':
+      return 'Mualim Staff · Full Day-1 Access';
+    case 'school_unrestricted':
+      return 'Partner School · Full Unrestricted Access';
+    case 'trial_active': {
+      const days = Math.max(1, passport.trialDaysRemaining ?? 1);
+      return `15-Day Full-Access Trial · ${days} day${days === 1 ? '' : 's'} left`;
+    }
+    case 'monthly_subscribed':
+      return `Monthly Subscriber · PKR ${pricePkr}/mo`;
+    case 'post_trial_unit1_only':
+      return 'Free Tier · Unit 1 Open per Module';
+    default:
+      return PLAN_BADGE_LABELS[passport.planTier];
+  }
 }
 
 function mergeRedeemedGrantIntoPassport(
@@ -103,8 +129,13 @@ export function StudentPlanPassportCard({
     return resolved;
   }, [initialPassport, optimisticRedemptions]);
 
-  const planBadgeLabel = PLAN_BADGE_LABELS[passport.planTier];
+  const planBadgeLabel = resolvePassportBadgeLabel(passport);
   const unlockedCount = passport.unlockedPillars.length;
+  const isPostTrialIndependent =
+    passport.independentAccessTier === 'post_trial_unit1_only';
+  const pricePkr = (
+    passport.monthlyPricePkr ?? INDEPENDENT_MONTHLY_PRICE_PKR
+  ).toLocaleString('en-US');
 
   return (
     <section
@@ -115,11 +146,22 @@ export function StudentPlanPassportCard({
         <div>
           <h2>Your Access Plan &amp; Unlocked Studios</h2>
           <p className="plan-passport-subtitle">
-            {unlockedCount} of {ALL_CURRICULUM_PILLARS.length} mastery studios
-            fully unlocked on tenant{' '}
-            <span className="mono">{passport.schoolCode}</span>. Locked studios
-            still keep Diagnostic Triage, Unit 1 Lesson 1, and Dossier 1 open
-            free.
+            {isPostTrialIndependent ? (
+              <>
+                Your 15-day full-access trial has ended. Unit 1 of each of the 5
+                modules remains open for free — activate a{' '}
+                <strong>PKR {pricePkr}/month</strong> subscription or redeem a
+                voucher to unlock all units and mock simulators.
+              </>
+            ) : (
+              <>
+                {unlockedCount} of {ALL_CURRICULUM_PILLARS.length} mastery
+                studios fully unlocked on tenant{' '}
+                <span className="mono">{passport.schoolCode}</span>. Locked
+                studios still keep Diagnostic Triage, Unit 1 Lesson 1, and
+                Dossier 1 open free.
+              </>
+            )}
           </p>
         </div>
 
@@ -157,7 +199,11 @@ export function StudentPlanPassportCard({
                 ) : (
                   <>
                     <Lock size={13} aria-hidden="true" />
-                    <span>Free Sample + Voucher Unlock</span>
+                    <span>
+                      {isPostTrialIndependent
+                        ? `Unit 1 Open · PKR ${pricePkr}/mo Full`
+                        : 'Free Sample + Voucher Unlock'}
+                    </span>
                   </>
                 )}
               </span>

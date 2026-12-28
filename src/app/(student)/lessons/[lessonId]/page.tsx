@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
+import { VerticalSoftUpgradeGate } from '@/components/features/commercial/VerticalSoftUpgradeGate';
 import { LessonWorkspaceClient } from '@/components/features/lesson/LessonWorkspaceClient';
+import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { getLessonById } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import { getStudentLessonProgress } from '@/lib/progress/queries';
@@ -33,10 +35,11 @@ export default async function LessonWorkspacePage({
   ]);
   const initialStepIndex = parseInitialStepIndex(resolvedSearchParams.step);
 
-  const [bundle, progress, student] = await Promise.all([
+  const [bundle, progress, student, entitlementPassport] = await Promise.all([
     getLessonById(lessonId),
     getStudentLessonProgress(lessonId),
     loadStudentShellProfile(),
+    loadStudentEntitlementPassport(),
   ]);
 
   if (!bundle) {
@@ -44,16 +47,29 @@ export default async function LessonWorkspacePage({
   }
 
   return (
-    <LessonWorkspaceClient
-      studentId={student.id}
-      hasZeroProgress={Boolean(student.hasZeroProgress)}
-      unit={bundle.unit}
-      lesson={bundle.lesson}
-      initialProgress={progress}
-      initialUrduSupport={student.urduSupport}
-      initialFluencyXp={student.fluencyXp}
-      speakingTodayMin={student.speakingTodayMin}
-      initialStepIndex={initialStepIndex}
-    />
+    <VerticalSoftUpgradeGate
+      initialPassport={entitlementPassport}
+      target={{
+        pillar: 'core_fluency',
+        kind: 'lesson',
+        unitId: bundle.unit.id,
+        lessonId,
+      }}
+      contentTitle={bundle.lesson.title}
+      hubHref="/learning-path"
+      sampleLessonHref="/lessons/u1-l1"
+    >
+      <LessonWorkspaceClient
+        studentId={student.id}
+        hasZeroProgress={Boolean(student.hasZeroProgress)}
+        unit={bundle.unit}
+        lesson={bundle.lesson}
+        initialProgress={progress}
+        initialUrduSupport={student.urduSupport}
+        initialFluencyXp={student.fluencyXp}
+        speakingTodayMin={student.speakingTodayMin}
+        initialStepIndex={initialStepIndex}
+      />
+    </VerticalSoftUpgradeGate>
   );
 }

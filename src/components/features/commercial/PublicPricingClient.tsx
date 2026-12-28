@@ -11,9 +11,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
+  ALL_CURRICULUM_PILLARS,
   COMMERCIAL_VOUCHER_BUNDLES,
   CURRICULUM_PILLAR_LABELS,
-  DIRECT_POOL_SCHOOL_CODE,
+  INDEPENDENT_MONTHLY_PRICE_PKR,
+  INDEPENDENT_TRIAL_DAYS,
   INSTITUTIONAL_LICENSE_PACKAGES,
   type CommercialPlanTier,
   type VoucherBundleId,
@@ -46,7 +48,8 @@ const CAMPUS_PACKAGE_ORDER: readonly CampusPackageTier[] = [
 
 const SEAT_PRESETS: readonly number[] = [100, 250, 500, 1000, 2500];
 
-const DIRECT_SIGNUP_HREF = `/login?mode=signup&school=${DIRECT_POOL_SCHOOL_CODE}`;
+const DIRECT_SIGNUP_HREF = '/login?mode=signup&independent=1';
+const INDEPENDENT_MONTHLY_PRICE_USD = 18;
 
 function formatMoney(amount: number, currency: CurrencyCode): string {
   if (currency === 'PKR') {
@@ -98,12 +101,14 @@ export function PublicPricingClient() {
             <Sparkles size={13} aria-hidden="true" />
             <span>Transparent Pakistan (PKR) &amp; Global (USD) Pricing</span>
           </span>
-          <h1>Exam Passes &amp; Institutional Campus Seat Licensing</h1>
+          <h1>Independent Subscriptions, Exam Passes &amp; Campus Licensing</h1>
           <p className="pricing-hero-lead">
-            Every learner starts free on the full 24-Unit Core Spoken Fluency
-            path plus free Unit 1 Lesson 1, Diagnostic Triage, and Dossier 1
-            samples across all four exam studios. Upgrade anytime with a
-            scratch-card access voucher or campus license.
+            Independent learners start with a full {INDEPENDENT_TRIAL_DAYS}-day
+            all-modules trial with zero school code required. After Day{' '}
+            {INDEPENDENT_TRIAL_DAYS}, Unit 1 of every module stays open free, or
+            continue full access for PKR{' '}
+            {INDEPENDENT_MONTHLY_PRICE_PKR.toLocaleString('en-US')}/month.
+            Partner schools unlock all 5 modules from Day 1.
           </p>
         </div>
 
@@ -131,14 +136,83 @@ export function PublicPricingClient() {
         </div>
       </section>
 
+      {/* Featured Independent Learner Plan Hero Card */}
+      <section
+        className="pricing-independent-featured"
+        aria-label="Independent Learner 15-Day Free Trial and Monthly Subscription"
+      >
+        <div className="pricing-independent-featured-copy">
+          <span className="try-studio-badge-amber">
+            <Sparkles size={13} aria-hidden="true" />
+            <span>
+              {INDEPENDENT_TRIAL_DAYS}-Day Full-Access Free Trial · Zero School
+              Code
+            </span>
+          </span>
+          <h2>Independent Learner All-Modules Subscription</h2>
+          <p className="pricing-independent-featured-lead">
+            Sign up in seconds with your personal email. Explore all 24 Spoken
+            Fluency units plus IELTS, OET Healthcare, Career &amp; Interviews,
+            and O-Level &amp; Board completely free for {INDEPENDENT_TRIAL_DAYS}{' '}
+            days. After Day {INDEPENDENT_TRIAL_DAYS}, Unit 1 of every module
+            stays free forever — or keep 100% full access with a monthly
+            subscription.
+          </p>
+
+          <div className="pricing-pillar-chips">
+            {ALL_CURRICULUM_PILLARS.map((pillar) => (
+              <span key={pillar} className="pricing-pillar-chip">
+                <Check size={12} aria-hidden="true" />
+                <span>{CURRICULUM_PILLAR_LABELS[pillar]}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="pricing-independent-featured-box">
+          <div className="pricing-independent-tier-row">
+            <span className="pricing-independent-tier-label">Days 1–15</span>
+            <span className="pricing-independent-tier-val mono">
+              Free Full Access
+            </span>
+          </div>
+          <div className="pricing-independent-tier-row">
+            <span className="pricing-independent-tier-label">
+              Day 16+ Free Tier
+            </span>
+            <span className="pricing-independent-tier-val">
+              Unit 1 of Every Module
+            </span>
+          </div>
+          <div className="pricing-independent-price-block">
+            <div className="pricing-price-amount mono">
+              {currency === 'PKR'
+                ? `PKR ${INDEPENDENT_MONTHLY_PRICE_PKR.toLocaleString('en-US')}`
+                : `$${INDEPENDENT_MONTHLY_PRICE_USD} USD`}
+            </div>
+            <div className="pricing-price-period">
+              / month · Full All-5-Modules Access
+            </div>
+          </div>
+
+          <Link
+            href={DIRECT_SIGNUP_HREF}
+            className="public-shell-cta-primary pricing-cta-full"
+          >
+            <span>Start {INDEPENDENT_TRIAL_DAYS}-Day Free Trial</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       {/* Section 1: Individual Learners & Exam Passes */}
       <section aria-label="Individual Learners and Exam Passes">
         <div className="pricing-section-head">
           <div>
-            <h2>Individual Learners &amp; Exam Passes</h2>
+            <h2>Individual Learners &amp; Voucher Exam Passes</h2>
             <p className="pricing-section-sub">
-              Start free with Direct Independent Access or unlock a dedicated
-              exam studio via a checksummed voucher code.
+              Prefer a prepaid voucher or single-exam bundle? Unlock a dedicated
+              studio anytime with a checksummed scratch-card voucher.
             </p>
           </div>
           <Link href="/try" className="public-shell-cta-ghost">
@@ -151,21 +225,24 @@ export function PublicPricingClient() {
           <article className="pricing-bundle-card is-starter">
             <div>
               <span className="try-studio-badge-teal">
-                Always Free Starter
+                15-Day Trial + Free Unit-1 Tier
               </span>
-              <div className="pricing-card-title" style={{ marginTop: '10px' }}>
+              <div className="pricing-card-title pricing-mt-10">
                 Direct Independent Starter
               </div>
               <div className="pricing-price-line">
                 <span className="pricing-price-amount mono">
                   {currency === 'PKR' ? '0 PKR' : '$0 USD'}
                 </span>
-                <span className="pricing-price-period">forever open</span>
+                <span className="pricing-price-period">
+                  15-day full trial · Unit 1 free forever
+                </span>
               </div>
               <p className="pricing-card-desc">
-                Full 24-Unit Core Spoken Fluency pathway plus free Diagnostic
-                Triage, Unit 1 Lesson 1, and Dossier 1 preview inside O-Level
-                &amp; Board, IELTS, OET Healthcare, and Career &amp; Interviews.
+                Full 15-day trial across all 5 studios with zero school code.
+                After Day 15, Unit 1 of Core Fluency, O-Level &amp; Board,
+                IELTS, OET Healthcare, and Career &amp; Interviews stays open
+                forever.
               </p>
             </div>
 
@@ -173,20 +250,19 @@ export function PublicPricingClient() {
               <div className="pricing-pillar-chips">
                 <span className="pricing-pillar-chip">
                   <Check size={12} aria-hidden="true" />
-                  <span>{CURRICULUM_PILLAR_LABELS.core_fluency}</span>
+                  <span>15-Day Full Trial</span>
                 </span>
                 <span className="pricing-pillar-chip">
                   <Check size={12} aria-hidden="true" />
-                  <span>4 Exam Previews</span>
+                  <span>Unit 1 Across All 5 Modules</span>
                 </span>
               </div>
-              <div style={{ marginTop: '14px' }}>
+              <div className="pricing-mt-14">
                 <Link
                   href={DIRECT_SIGNUP_HREF}
-                  className="public-shell-cta-primary"
-                  style={{ width: '100%' }}
+                  className="public-shell-cta-primary pricing-cta-full"
                 >
-                  <span>Start Free Account</span>
+                  <span>Start 15-Day Free Trial</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
@@ -216,10 +292,7 @@ export function PublicPricingClient() {
                       ? 'Best Value · Full Year (365 Days)'
                       : `${bundle.defaultDurationDays}-Day Exam Pass`}
                   </span>
-                  <div
-                    className="pricing-card-title"
-                    style={{ marginTop: '10px' }}
-                  >
+                  <div className="pricing-card-title pricing-mt-10">
                     {bundle.displayName}
                   </div>
                   <div className="pricing-price-line">
@@ -242,15 +315,14 @@ export function PublicPricingClient() {
                       </span>
                     ))}
                   </div>
-                  <div style={{ marginTop: '14px' }}>
+                  <div className="pricing-mt-14">
                     <Link
                       href={DIRECT_SIGNUP_HREF}
-                      className={
+                      className={`${
                         isFeatured
                           ? 'public-shell-cta-primary'
                           : 'public-shell-cta-ghost'
-                      }
-                      style={{ width: '100%' }}
+                      } pricing-cta-full`}
                     >
                       <span>Create Account &amp; Redeem Voucher</span>
                       <ArrowRight size={15} aria-hidden="true" />
@@ -263,7 +335,7 @@ export function PublicPricingClient() {
         </div>
 
         <div className="pricing-voucher-note">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="pricing-voucher-note-row">
             <KeyRound size={18} color="#0f766e" aria-hidden="true" />
             <span>
               <strong>Already have a scratch-card or academy voucher?</strong>{' '}
@@ -295,7 +367,11 @@ export function PublicPricingClient() {
 
         <div className="pricing-calc-shell">
           <div>
-            <div className="pricing-pkg-grid" role="group" aria-label="Choose institutional package">
+            <div
+              className="pricing-pkg-grid"
+              role="group"
+              aria-label="Choose institutional package"
+            >
               {CAMPUS_PACKAGE_ORDER.map((tier) => {
                 const pkg = INSTITUTIONAL_LICENSE_PACKAGES[tier];
                 const active = tier === selectedCampusTier;
@@ -320,7 +396,7 @@ export function PublicPricingClient() {
               <div className="pricing-seat-head">
                 <label
                   htmlFor="campusSeatSlider"
-                  style={{ fontSize: '14px', fontWeight: 700 }}
+                  className="pricing-seat-label"
                 >
                   Licensed Student Seats
                 </label>
@@ -362,21 +438,21 @@ export function PublicPricingClient() {
               </div>
             </div>
 
-            <p className="pricing-card-desc" style={{ marginTop: '14px' }}>
+            <p className="pricing-card-desc pricing-mt-14">
               {selectedPackage.description}
             </p>
           </div>
 
-          <aside className="pricing-quote-card" aria-label="Estimated campus quote">
+          <aside
+            className="pricing-quote-card"
+            aria-label="Estimated campus quote"
+          >
             <div>
               <span className="try-studio-badge-teal">
                 <Building2 size={13} aria-hidden="true" />
                 <span>{selectedPackage.institutionSegment}</span>
               </span>
-              <div
-                className="pricing-quote-total mono"
-                style={{ marginTop: '10px' }}
-              >
+              <div className="pricing-quote-total mono pricing-mt-10">
                 {formatMoney(annualCampusTotal, currency)}
               </div>
               <div className="pricing-quote-sub mono">
@@ -398,7 +474,8 @@ export function PublicPricingClient() {
               <li>
                 <ShieldCheck size={16} color="#0f766e" aria-hidden="true" />
                 <span>
-                  Shared-PC Headset Lab Guard with 10-minute idle auto-sign-out
+                  100% open across all 5 modules from Day 1 with shared-PC
+                  headset lab guard
                 </span>
               </li>
               <li>
@@ -411,7 +488,8 @@ export function PublicPricingClient() {
               <li>
                 <ShieldCheck size={16} color="#0f766e" aria-hidden="true" />
                 <span>
-                  Atomic seat-cap protection plus batch student voucher issuance
+                  Authorized school lab workstations + 1 personal device per
+                  student
                 </span>
               </li>
             </ul>
@@ -421,22 +499,25 @@ export function PublicPricingClient() {
                 <span>Test 3-Minute Demo First</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
-              <Link href="/login?mode=signup" className="public-shell-cta-ghost">
-                Coordinator / Student Portal
+              <Link
+                href="/login?mode=signup"
+                className="public-shell-cta-ghost"
+              >
+                School &amp; Teacher Portal
               </Link>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Section 3: Taste-Before-Paywall Transparency Matrix */}
+      {/* Section 3: Access Transparency Matrix */}
       <section aria-label="Taste Before Paywall Transparency Matrix">
         <div className="pricing-section-head">
           <div>
-            <h2>Taste-Before-Paywall Transparency</h2>
+            <h2>Access &amp; Free Trial Transparency</h2>
             <p className="pricing-section-sub">
-              Learners always evaluate quality firsthand before activating an
-              exam pass or campus seat.
+              Every learner evaluates SpeakUp firsthand before committing to a
+              monthly subscription or campus seat.
             </p>
           </div>
         </div>
@@ -444,28 +525,28 @@ export function PublicPricingClient() {
         <div className="pricing-matrix-grid">
           <div className="pricing-matrix-col">
             <div className="pricing-matrix-title">
-              Included Free on Every Account
+              Free 15-Day Trial &amp; Forever Unit-1 Tier
             </div>
             <ul className="pricing-feature-list">
               <li>
                 <Check size={16} color="#047857" aria-hidden="true" />
                 <span>
-                  Full 24-Unit Core Spoken Fluency path (Foundation to Advanced)
+                  Days 1–15: 100% full unrestricted access across all 24 Core
+                  Fluency units and all 4 exam studios
                 </span>
               </li>
               <li>
                 <Check size={16} color="#047857" aria-hidden="true" />
                 <span>
-                  Complete hub roadmaps and baseline Diagnostic Triage across
-                  all 4 exam studios
+                  Day 16+ Free Tier: Unit 1 of every module (Core Fluency,
+                  IELTS, OET, Career &amp; O-Level) stays open forever
                 </span>
               </li>
               <li>
                 <Check size={16} color="#047857" aria-hidden="true" />
                 <span>
-                  Unit 1 Lesson 1 interactive studio and Dossier #1 sample in
-                  O-Level &amp; Board, IELTS, OET Healthcare, and Career &amp;
-                  Interviews
+                  Complete hub roadmaps, Diagnostic Triage, and Dossier #1
+                  samples remain open at 0 PKR
                 </span>
               </li>
             </ul>
@@ -473,28 +554,30 @@ export function PublicPricingClient() {
 
           <div className="pricing-matrix-col is-paid">
             <div className="pricing-matrix-title">
-              Unlocked via Exam Pass Voucher or Campus License
+              PKR {INDEPENDENT_MONTHLY_PRICE_PKR.toLocaleString('en-US')}/Month
+              Subscription or Partner School Access
             </div>
             <ul className="pricing-feature-list">
               <li>
                 <Check size={16} color="#0f766e" aria-hidden="true" />
                 <span>
-                  All 40+ full exam mastery lessons (Unit 1 Lesson 2 through
-                  Unit 6) per unlocked vertical
+                  All 24 Spoken Fluency units (Units 1–24) plus vocabulary,
+                  listening, and writing-grammar labs
                 </span>
               </li>
               <li>
                 <Check size={16} color="#0f766e" aria-hidden="true" />
                 <span>
-                  Complete genre, clinical, and interview reference dossiers
-                  (Dossier #2 onward) with audio drill decks
+                  All 40+ mastery lessons and reference dossiers across IELTS,
+                  OET Healthcare, Career &amp; Interviews, and O-Level &amp;
+                  Board
                 </span>
               </li>
               <li>
                 <Check size={16} color="#0f766e" aria-hidden="true" />
                 <span>
                   Timed full-length Form A &amp; Form B mock simulations plus
-                  1d / 3d / 7d / 14d spaced error-genome recall vaults
+                  spaced error-genome recall vaults
                 </span>
               </li>
             </ul>

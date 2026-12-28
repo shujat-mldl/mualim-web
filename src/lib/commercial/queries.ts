@@ -4,6 +4,9 @@ import {
   DIRECT_POOL_SCHOOL_CODE,
   DIRECT_POOL_SCHOOL_ID,
   DIRECT_POOL_SCHOOL_NAME,
+  INDEPENDENT_MONTHLY_PRICE_PKR,
+  INDEPENDENT_TRIAL_DAYS,
+  MUALIM_HQ_SCHOOL_CODE,
   buildIssuedVouchersCsv,
   getAllowedVoucherBundlesForPillars,
   sanitizeCommercialCsvCell,
@@ -11,6 +14,8 @@ import {
   type CurriculumPillarId,
   type EffectiveEntitlementPassport,
   type EntitlementSourceType,
+  type IndependentSubscriptionSnapshot,
+  type IndependentSubscriptionStatus,
   type InstitutionalCommercialSummary,
   type InstitutionalCommercialViewerRole,
   type InstitutionalVoucherLedgerItem,
@@ -18,6 +23,8 @@ import {
   type LicenseStatus,
   type SchoolLicenseSnapshot,
   type StudentEntitlementGrant,
+  type SystemUserRole,
+  type TenantKind,
   type VoucherBundleId,
   type VoucherStatus,
 } from '../../types/commercial.ts';
@@ -84,6 +91,10 @@ export interface DevPreviewCommercialStore {
   licensesBySchoolCode: Record<string, SchoolLicenseSnapshot>;
   vouchersBySha256: Record<string, DevPreviewVoucherRecord>;
   entitlementsByUserId: Record<string, StudentEntitlementGrant[]>;
+  independentSubscriptionsByUserId: Record<
+    string,
+    IndependentSubscriptionSnapshot
+  >;
 }
 
 const DEV_PREVIEW_COMMERCIAL_GLOBAL_KEY = '__mualim_dev_commercial_store_v1__';
@@ -223,6 +234,7 @@ function createSeededDevPreviewCommercialStore(): DevPreviewCommercialStore {
     },
     vouchersBySha256,
     entitlementsByUserId: {},
+    independentSubscriptionsByUserId: {},
   };
 }
 
@@ -356,14 +368,93 @@ function parseEntitlementGrantRow(raw: unknown): StudentEntitlementGrant | null 
   };
 }
 
+const VALID_SYSTEM_USER_ROLES = new Set<SystemUserRole>([
+  'student',
+  'teacher',
+  'coordinator',
+  'mualim_staff',
+  'super_admin',
+]);
+
+const VALID_INDEPENDENT_SUB_STATUSES = new Set<IndependentSubscriptionStatus>([
+  'trialing',
+  'active',
+  'expired',
+  'cancelled',
+]);
+
+function isMissingColumnQueryError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { code?: string; message?: string };
+  const code = String(e.code ?? '');
+  const msg = String(e.message ?? '').toLowerCase();
+  return (
+    code === '42703' ||
+    code === 'PGRST204' ||
+    msg.includes('column') ||
+    msg.includes('schema cache')
+  );
+}
+
+function parseIndependentSubscriptionRow(
+  raw: unknown,
+  fallbackUserId: string
+): IndependentSubscriptionSnapshot | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const row = raw as Record<string, unknown>;
+  const rawStatus =
+    typeof row.subscription_status === 'string'
+      ? (row.subscription_status as IndependentSubscriptionStatus)
+      : 'trialing';
+  const subscriptionStatus: IndependentSubscriptionStatus =
+    VALID_INDEPENDENT_SUB_STATUSES.has(rawStatus) ? rawStatus : 'trialing';
+
+  if (
+    typeof row.trial_started_at !== 'string' ||
+    typeof row.trial_ends_at !== 'string'
+  ) {
+    return null;
+  }
+
+  return {
+    userId: typeof row.user_id === 'string' ? row.user_id : fallbackUserId,
+    trialStartedAt: row.trial_started_at,
+    trialEndsAt: row.trial_ends_at,
+    subscriptionStatus,
+    monthlyPricePkr:
+      typeof row.monthly_price_pkr === 'number' &&
+      Number.isFinite(row.monthly_price_pkr) &&
+      row.monthly_price_pkr > 0
+        ? row.monthly_price_pkr
+        : INDEPENDENT_MONTHLY_PRICE_PKR,
+    currentPeriodStart:
+      typeof row.current_period_start === 'string'
+        ? row.current_period_start
+        : null,
+    currentPeriodEnd:
+      typeof row.current_period_end === 'string'
+        ? row.current_period_end
+        : null,
+    activatedBy:
+      typeof row.activated_by === 'string' ? row.activated_by : null,
+    billingNotes:
+      typeof row.billing_notes === 'string' ? row.billing_notes : '',
+    createdAt: typeof row.created_at === 'string' ? row.created_at : undefined,
+    updatedAt: typeof row.updated_at === 'string' ? row.updated_at : undefined,
+  };
+}
+
 export interface LoadEntitlementPassportOptions {
   schoolCodeOverride?: string;
   userIdOverride?: string;
   nowMs?: number;
+  viewerRoleOverride?: SystemUserRole;
+  tenantKindOverride?: TenantKind;
+  independentSubscriptionOverride?: IndependentSubscriptionSnapshot | null;
 }
 
 /**
- * Loads the authenticated student's effective 5-pillar entitlement passport
+ * Loads the authenticated learner's effective 5-pillar entitlement passport
  * strictly via RLS-scoped Supabase queries (or the in-memory dev-preview store
  * when Supabase credentials are unconfigured in local development).
  */
@@ -380,12 +471,34 @@ export async function loadStudentEntitlementPassport(
     const userId = options?.userIdOverride?.trim() || store.activePreviewUserId;
     const license = store.licensesBySchoolCode[schoolCode] ?? null;
     const activeGrants = store.entitlementsByUserId[userId] ?? [];
+    const storedSub = store.independentSubscriptionsByUserId[userId];
+
+    const hasPhase3Overrides =
+      options?.viewerRoleOverride !== undefined ||
+      options?.tenantKindOverride !== undefined ||
+      options?.independentSubscriptionOverride !== undefined ||
+      storedSub !== undefined;
+
+    if (!hasPhase3Overrides) {
+      return resolveEffectiveEntitlementPassport({
+        schoolCode,
+        license,
+        activeGrants,
+        nowMs,
+      });
+    }
 
     return resolveEffectiveEntitlementPassport({
       schoolCode,
       license,
       activeGrants,
       nowMs,
+      viewerRole: options?.viewerRoleOverride,
+      tenantKind: options?.tenantKindOverride,
+      independentSubscription:
+        options?.independentSubscriptionOverride !== undefined
+          ? options.independentSubscriptionOverride
+          : storedSub,
     });
   }
 
@@ -404,26 +517,72 @@ export async function loadStudentEntitlementPassport(
     });
   }
 
-  const { data: profileRow } = await supabase
+  // Load profile school_id & role via RLS-scoped authenticated client
+  let schoolId: string | null = null;
+  let viewerRole: SystemUserRole = 'student';
+
+  const profileQuery = await supabase
     .from('profiles')
-    .select('school_id')
+    .select('school_id, role')
     .eq('id', user.id)
     .maybeSingle();
 
-  const schoolId = profileRow?.school_id ?? null;
+  if (profileQuery.error && isMissingColumnQueryError(profileQuery.error)) {
+    const legacyProfile = await supabase
+      .from('profiles')
+      .select('school_id')
+      .eq('id', user.id)
+      .maybeSingle();
+    schoolId = legacyProfile.data?.school_id ?? null;
+  } else if (!profileQuery.error && profileQuery.data) {
+    schoolId = profileQuery.data.school_id ?? null;
+    const rawRole = String(profileQuery.data.role ?? 'student')
+      .trim()
+      .toLowerCase() as SystemUserRole;
+    if (VALID_SYSTEM_USER_ROLES.has(rawRole)) {
+      viewerRole = rawRole;
+    }
+  }
+
   let schoolCode = DIRECT_POOL_SCHOOL_CODE as string;
+  let rawTenantKind: string | null = null;
 
   if (schoolId) {
-    const { data: schoolRow } = await supabase
+    const schoolQuery = await supabase
       .from('schools')
-      .select('code')
+      .select('code, tenant_kind, is_active')
       .eq('id', schoolId)
       .maybeSingle();
 
-    if (schoolRow?.code) {
-      schoolCode = schoolRow.code.toUpperCase();
+    if (schoolQuery.error && isMissingColumnQueryError(schoolQuery.error)) {
+      const legacySchool = await supabase
+        .from('schools')
+        .select('code')
+        .eq('id', schoolId)
+        .maybeSingle();
+      if (legacySchool.data?.code) {
+        schoolCode = legacySchool.data.code.toUpperCase();
+      }
+    } else if (!schoolQuery.error && schoolQuery.data) {
+      if (schoolQuery.data.code) {
+        schoolCode = schoolQuery.data.code.toUpperCase();
+      }
+      if (typeof schoolQuery.data.tenant_kind === 'string') {
+        rawTenantKind = schoolQuery.data.tenant_kind.trim().toLowerCase();
+      }
     }
   }
+
+  const tenantKind: TenantKind =
+    viewerRole === 'super_admin' ||
+    viewerRole === 'mualim_staff' ||
+    schoolCode === MUALIM_HQ_SCHOOL_CODE ||
+    rawTenantKind === 'mualim_hq'
+      ? 'mualim_hq'
+      : schoolCode === DIRECT_POOL_SCHOOL_CODE ||
+          rawTenantKind === 'independent_pool'
+        ? 'independent_pool'
+        : 'school';
 
   let license: SchoolLicenseSnapshot | null = null;
   if (schoolId) {
@@ -458,11 +617,50 @@ export async function loadStudentEntitlementPassport(
     activeGrants = [];
   }
 
+  let independentSubscription: IndependentSubscriptionSnapshot | null = null;
+  if (tenantKind === 'independent_pool') {
+    const { data: subRow, error: subError } = await supabase
+      .from('independent_learner_subscriptions')
+      .select(
+        'user_id, trial_started_at, trial_ends_at, subscription_status, monthly_price_pkr, current_period_start, current_period_end, activated_by, billing_notes, created_at, updated_at'
+      )
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (!subError && subRow) {
+      independentSubscription = parseIndependentSubscriptionRow(
+        subRow,
+        user.id
+      );
+    }
+
+    if (!independentSubscription) {
+      const createdMs = user.created_at ? Date.parse(user.created_at) : nowMs;
+      const anchorMs = Number.isFinite(createdMs) ? createdMs : nowMs;
+      independentSubscription = {
+        userId: user.id,
+        trialStartedAt: new Date(anchorMs).toISOString(),
+        trialEndsAt: new Date(
+          anchorMs + INDEPENDENT_TRIAL_DAYS * 24 * 60 * 60 * 1000
+        ).toISOString(),
+        subscriptionStatus: 'trialing',
+        monthlyPricePkr: INDEPENDENT_MONTHLY_PRICE_PKR,
+        currentPeriodStart: null,
+        currentPeriodEnd: null,
+        activatedBy: null,
+        billingNotes: '',
+      };
+    }
+  }
+
   return resolveEffectiveEntitlementPassport({
     schoolCode,
     license,
     activeGrants,
     nowMs,
+    viewerRole,
+    tenantKind,
+    independentSubscription,
   });
 }
 
