@@ -24,6 +24,7 @@ import {
   DIRECT_POOL_SCHOOL_CODE,
   DIRECT_POOL_SCHOOL_ID,
   DIRECT_POOL_SCHOOL_NAME,
+  MUALIM_HQ_SCHOOL_CODE,
 } from '@/types/commercial';
 
 const LOCAL_PREVIEW_SCHOOLS: Record<
@@ -44,12 +45,32 @@ const LOCAL_PREVIEW_SCHOOLS: Record<
   },
 };
 
+function isMissingSchoolMetaColumnError(
+  error: { code?: string; message?: string } | null | undefined
+): boolean {
+  if (!error) return false;
+  const code = String(error.code ?? '');
+  const message = String(error.message ?? '').toLowerCase();
+  return (
+    code === '42703' ||
+    code === 'PGRST204' ||
+    message.includes('tenant_kind') ||
+    message.includes('is_active')
+  );
+}
+
 function evaluateLicenseAvailability(license: {
   status: string;
   seat_limit: number;
   seats_used: number;
   expires_at: string | null;
-}): { allowed: true; seatsRemaining: number } | { allowed: false; code: 'LICENSE_EXPIRED' | 'SEAT_LIMIT_REACHED'; error: string } {
+}):
+  | { allowed: true; seatsRemaining: number }
+  | {
+      allowed: false;
+      code: 'LICENSE_EXPIRED' | 'SEAT_LIMIT_REACHED';
+      error: string;
+    } {
   const nowMs = Date.now();
   const expiresMs = license.expires_at ? Date.parse(license.expires_at) : null;
   const isPastExpiry =
@@ -118,7 +139,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          parsed.error.issues[0]?.message ?? 'Please enter a valid school code.',
+          parsed.error.issues[0]?.message ??
+          'Please enter a valid school code.',
       },
       { status: 400 }
     );
@@ -145,7 +167,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'School code not recognized. Use LHR-094 or IND-DIRECT for local development preview or configure Supabase credentials.',
+            'School code not recognized. Use LHR-094 for local development preview or configure Supabase credentials.',
         },
         { status: 404 }
       );
@@ -184,25 +206,86 @@ export async function POST(request: Request) {
     return NextResponse.json(validated, { status: 200 });
   }
 
+  if (schoolCode === MUALIM_HQ_SCHOOL_CODE) {
+    return NextResponse.json(
+      { error: 'No school found for that code. Check with your teacher.' },
+      { status: 404 }
+    );
+  }
+
+  if (schoolCode === DIRECT_POOL_SCHOOL_CODE) {
+    return NextResponse.json(
+      {
+        error:
+          'Independent learners do not need a school code. Select "Independent learners" to continue with your email.',
+      },
+      { status: 400 }
+    );
+  }
+
   try {
     const supabase = createSupabaseServiceRoleClient();
-    const { data, error } = await supabase
+
+    let data: {
+      id: string;
+      code: string;
+      name: string;
+      shared_lab_timeout_sec: number;
+      tenant_kind?: string;
+      is_active?: boolean;
+    } | null = null;
+    let schoolError: { code?: string; message?: string } | null = null;
+
+    const fullQuery = await supabase
       .from('schools')
-      .select('id, code, name, shared_lab_timeout_sec')
+      .select('id, code, name, shared_lab_timeout_sec, tenant_kind, is_active')
       .eq('code', schoolCode)
       .maybeSingle();
 
-    if (error) {
+    if (fullQuery.error && isMissingSchoolMetaColumnError(fullQuery.error)) {
+      const legacyQuery = await supabase
+        .from('schools')
+        .select('id, code, name, shared_lab_timeout_sec')
+        .eq('code', schoolCode)
+        .maybeSingle();
+      data = legacyQuery.data;
+      schoolError = legacyQuery.error;
+    } else {
+      data = fullQuery.data;
+      schoolError = fullQuery.error;
+    }
+
+    if (schoolError) {
       return NextResponse.json(
         { error: 'Unable to verify school code right now. Please retry.' },
         { status: 500 }
       );
     }
 
-    if (!data) {
+    if (!data || data.tenant_kind === 'mualim_hq') {
       return NextResponse.json(
-        { error: 'No school found for that code. Check with your lab teacher.' },
+        { error: 'No school found for that code. Check with your teacher.' },
         { status: 404 }
+      );
+    }
+
+    if (data.tenant_kind === 'independent_pool') {
+      return NextResponse.json(
+        {
+          error:
+            'Independent learners do not need a school code. Select "Independent learners" to continue with your email.',
+        },
+        { status: 400 }
+      );
+    }
+
+    if (data.is_active === false) {
+      return NextResponse.json(
+        {
+          error:
+            'This school code is currently paused. Please contact your school teacher or Mualim support.',
+        },
+        { status: 403 }
       );
     }
 
@@ -223,6 +306,9 @@ export async function POST(request: Request) {
       isDirectPool: data.code.toUpperCase() === DIRECT_POOL_SCHOOL_CODE,
     };
 
+    // Optional school_licenses lookup: NEVER fail school verification with
+    // HTTP 500 if school_licenses is absent, ungranted (42501), or unreadable.
+    // Only block when a license row is actually returned AND explicitly inactive/full.
     const { data: licenseRow, error: licenseError } = await supabase
       .from('school_licenses')
       .select(
@@ -231,17 +317,14 @@ export async function POST(request: Request) {
       .eq('school_id', data.id)
       .maybeSingle();
 
-    if (licenseError && !isMissingCommercialTableError(licenseError)) {
-      return NextResponse.json(
-        {
-          error:
-            'Unable to verify institution license status right now. Please retry.',
-        },
-        { status: 500 }
-      );
-    }
-
-    if (!licenseError && licenseRow) {
+    if (licenseError) {
+      if (!isMissingCommercialTableError(licenseError)) {
+        console.warn(
+          '[verify-school] Skipping optional school_licenses check due to query error:',
+          licenseError.code ?? licenseError.message
+        );
+      }
+    } else if (licenseRow) {
       const availability = evaluateLicenseAvailability({
         status: licenseRow.status,
         seat_limit: licenseRow.seat_limit,

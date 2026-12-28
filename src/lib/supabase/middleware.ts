@@ -25,6 +25,7 @@ const PROTECTED_ROUTE_PREFIXES = [
   '/career',
   '/olevel',
   '/teacher',
+  '/admin',
 ];
 
 function isProtectedRoute(pathname: string): boolean {

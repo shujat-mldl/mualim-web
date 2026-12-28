@@ -242,27 +242,33 @@ describe('Wave COM-2 — Public /try Demo Studio, /pricing Campus Calculator, /l
     assert.equal(Object.keys(COMMERCIAL_VOUCHER_BUNDLES).length, 5);
   });
 
-  it('Test 3 — /login Query-Param Prefill & 1-Click Direct Learner Access Without Regressing Any Legacy Login Contract', () => {
+  it('Test 3 — /login Query-Param Prefill, Independent Learners Zero-Code Mode & Legacy Login Guardrails', () => {
     const loginSrc = readRepoFile('src/app/(auth)/login/page.tsx');
 
-    // New Wave COM-2 wiring
-    assert.match(
-      loginSrc,
-      /import\s*\{\s*DIRECT_POOL_SCHOOL_CODE\s*\}\s*from\s*'@\/types\/commercial'/
-    );
+    // Wave COM-2 + Wave ADM-1 zero-code independent learner wiring
+    assert.match(loginSrc, /DIRECT_POOL_SCHOOL_CODE/);
     assert.match(loginSrc, /new URLSearchParams\(window\.location\.search\)/);
     assert.doesNotMatch(
       loginSrc,
       /\buseSearchParams\b/,
       'login/page.tsx must not use Next.js useSearchParams() to keep static build clean without Suspense wrappers'
     );
-    assert.match(loginSrc, /login-direct-learner-chip/);
+    assert.match(loginSrc, /params\.get\('independent'\)\s*===\s*'1'/);
+    assert.match(loginSrc, /<span>Independent learners<\/span>/);
     assert.match(
       loginSrc,
-      /Independent learner without a school code\? Use Direct Access/
+      /\{signupRole === 'school_student' \? \([\s\S]*?id="schoolCodeInput"/
     );
     assert.match(loginSrc, /href="\/try"/);
     assert.match(loginSrc, /href="\/pricing"/);
+
+    // Public layout & Try Studio independent CTA links
+    const publicLayoutSrc = readRepoFile('src/app/(public)/layout.tsx');
+    const tryClientSrc = readRepoFile(
+      'src/components/features/commercial/PublicTryStudioClient.tsx'
+    );
+    assert.match(publicLayoutSrc, /\/login\?mode=signup&independent=1/);
+    assert.match(tryClientSrc, /\/login\?mode=signup&independent=1/);
 
     // Legacy /login regex protection across all existing suites
     assert.doesNotMatch(

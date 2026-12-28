@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
-import { DIRECT_POOL_SCHOOL_CODE } from '@/types/commercial';
 import './commercial.css';
 
-const DIRECT_SIGNUP_HREF = `/login?mode=signup&school=${DIRECT_POOL_SCHOOL_CODE}`;
+const DIRECT_SIGNUP_HREF = '/login?mode=signup&independent=1';
 
 export default function PublicCommercialLayout({
   children,

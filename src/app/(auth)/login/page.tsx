@@ -20,6 +20,7 @@ import {
   Mic,
   ShieldCheck,
   Sparkles,
+  User,
   UserPlus,
   Users,
 } from 'lucide-react';
@@ -30,20 +31,38 @@ import { useToast } from '@/components/ui/Toast';
 import {
   normalizeStudentLoginEmail,
   shouldSkipBlurSchoolVerify,
+  validateDirectEmailAddress,
 } from '@/lib/auth/student-identifier';
 import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
 } from '@/lib/supabase/client';
-import { DIRECT_POOL_SCHOOL_CODE } from '@/types/commercial';
+import {
+  DIRECT_POOL_SCHOOL_CODE,
+  INDEPENDENT_MONTHLY_PRICE_PKR,
+  INDEPENDENT_TRIAL_DAYS,
+  type SystemUserRole,
+  type TenantKind,
+} from '@/types/commercial';
 import type { SchoolSummary } from '@/types/domain';
 
 type AuthMode = 'signin' | 'signup';
-type SignupRole = 'student' | 'teacher';
+type LoginAudience = 'school_student' | 'independent' | 'teacher';
+
+interface SessionDestinationPayload {
+  ok?: boolean;
+  role?: SystemUserRole;
+  tenantKind?: TenantKind;
+  schoolCode?: string;
+  schoolName?: string;
+  destination?: '/admin' | '/teacher' | '/dashboard';
+  code?: string;
+  error?: string;
+}
 
 const AUTH_FETCH_TIMEOUT_MS = 15_000;
 const AUTH_TIMEOUT_MESSAGE =
-  'School network took too long to respond. Please check Wi-Fi and try again.';
+  'Network took too long to respond. Please check Wi-Fi and try again.';
 
 async function fetchWithTimeout(
   url: string,
@@ -59,8 +78,18 @@ async function fetchWithTimeout(
   }
 }
 
-function resolvePostAuthRedirect(isSchoolStaff: boolean): string {
-  const fallback = isSchoolStaff ? '/teacher' : '/dashboard';
+function resolvePostAuthRedirect(
+  role: SystemUserRole,
+  fallbackDestination?: '/admin' | '/teacher' | '/dashboard'
+): string {
+  const fallback =
+    fallbackDestination ??
+    (role === 'super_admin'
+      ? '/admin'
+      : role === 'teacher' || role === 'coordinator'
+        ? '/teacher'
+        : '/dashboard');
+
   if (typeof window === 'undefined') {
     return fallback;
   }
@@ -78,8 +107,19 @@ function resolvePostAuthRedirect(isSchoolStaff: boolean): string {
   ) {
     return fallback;
   }
+
+  const isSuperAdmin = role === 'super_admin';
+  const isSchoolStaff = role === 'teacher' || role === 'coordinator';
+
+  if (
+    !isSuperAdmin &&
+    (candidate === '/admin' || candidate.startsWith('/admin/'))
+  ) {
+    return fallback;
+  }
   if (
     !isSchoolStaff &&
+    !isSuperAdmin &&
     (candidate === '/teacher' || candidate.startsWith('/teacher/'))
   ) {
     return fallback;
@@ -87,12 +127,34 @@ function resolvePostAuthRedirect(isSchoolStaff: boolean): string {
   return candidate;
 }
 
+async function fetchSessionDestination(): Promise<{
+  status: number;
+  payload: SessionDestinationPayload;
+}> {
+  try {
+    const response = await fetchWithTimeout('/api/auth/session-destination', {
+      method: 'GET',
+      cache: 'no-store',
+    });
+    const payload = (await response.json()) as SessionDestinationPayload;
+    return { status: response.status, payload };
+  } catch {
+    return {
+      status: 500,
+      payload: {
+        ok: false,
+        error: 'Unable to determine account destination right now.',
+      },
+    };
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const { showToast } = useToast();
 
   const [authMode, setAuthMode] = useState<AuthMode>('signin');
-  const [signupRole, setSignupRole] = useState<SignupRole>('student');
+  const [signupRole, setSignupRole] = useState<LoginAudience>('school_student');
   const [forgotHelpOpen, setForgotHelpOpen] = useState(false);
 
   const [schoolCode, setSchoolCode] = useState('');
@@ -129,11 +191,34 @@ export default function LoginPage() {
   function handleModeChange(nextMode: AuthMode) {
     if (nextMode === authMode) return;
     setAuthMode(nextMode);
-    setSignupRole('student');
+    if (nextMode === 'signup' && signupRole === 'teacher') {
+      setSignupRole('school_student');
+    }
     setForgotHelpOpen(false);
     setFormError(null);
     setShowSignInShortcut(false);
     setShowPassword(false);
+  }
+
+  function handleAudienceSelect(nextAudience: LoginAudience) {
+    if (nextAudience === signupRole) return;
+    setSignupRole(nextAudience);
+    setForgotHelpOpen(false);
+    setFormError(null);
+    setShowSignInShortcut(false);
+    if (nextAudience !== 'school_student') {
+      setSchoolError(null);
+    }
+  }
+
+  function handleOpenTeacherSignIn() {
+    setAuthMode('signin');
+    setSignupRole('teacher');
+    setForgotHelpOpen(false);
+    setFormError(null);
+    setShowSignInShortcut(false);
+    setShowPassword(false);
+    setSchoolError(null);
   }
 
   function handleAuthTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
@@ -155,11 +240,11 @@ export default function LoginPage() {
     }
   }
 
-  function persistSharedLabPreference() {
+  function persistSharedLabPreference(enabled: boolean) {
     try {
       window.sessionStorage.setItem(
         SHARED_LAB_STORAGE_KEY,
-        sharedLabMode ? 'true' : 'false'
+        enabled ? 'true' : 'false'
       );
     } catch {
       // Ignore storage errors if blocked.
@@ -262,19 +347,42 @@ export default function LoginPage() {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const shouldOpenSignup = params.get('mode') === 'signup';
+    const roleParam = params.get('role')?.trim().toLowerCase() ?? '';
+    const isIndependentParam =
+      params.get('independent') === '1' || roleParam === 'independent';
+    const isTeacherParam = roleParam === 'teacher';
     const prefillSchool = params.get('school')?.trim().toUpperCase() ?? '';
-    const hasValidPrefillSchool = prefillSchool.length >= 3;
+    const isLegacyDirectPoolLink = prefillSchool === DIRECT_POOL_SCHOOL_CODE;
+    const hasValidPrefillSchool =
+      prefillSchool.length >= 3 && !isLegacyDirectPoolLink;
 
-    if (!shouldOpenSignup && !hasValidPrefillSchool) return;
+    if (
+      !shouldOpenSignup &&
+      !isIndependentParam &&
+      !isTeacherParam &&
+      !isLegacyDirectPoolLink &&
+      !hasValidPrefillSchool
+    ) {
+      return;
+    }
 
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
+      if (isTeacherParam) {
+        setAuthMode('signin');
+        setSignupRole('teacher');
+        return;
+      }
       if (shouldOpenSignup) {
         setAuthMode('signup');
-        setSignupRole('student');
+      }
+      if (isIndependentParam || isLegacyDirectPoolLink) {
+        setSignupRole('independent');
+        return;
       }
       if (hasValidPrefillSchool) {
+        setSignupRole('school_student');
         setSchoolCode(prefillSchool);
         void verifySchoolCodeRef.current(prefillSchool);
       }
@@ -284,7 +392,7 @@ export default function LoginPage() {
     };
   }, []);
 
-  async function handleSignIn(activeSchool: SchoolSummary) {
+  async function handleSchoolStudentSignIn(activeSchool: SchoolSummary) {
     if (!identifier.trim() || !password) {
       setFormError('Please enter your Student ID or school email and password.');
       return;
@@ -305,12 +413,12 @@ export default function LoginPage() {
     setSubmitting(true);
 
     try {
-      persistSharedLabPreference();
+      persistSharedLabPreference(sharedLabMode);
 
       if (!isSupabaseConfigured()) {
         if (process.env.NODE_ENV === 'production') {
           setFormError(
-            'Authentication service is not configured. Please contact your school lab administrator.'
+            'Authentication service is not configured. Please contact your school administrator.'
           );
           return;
         }
@@ -319,7 +427,7 @@ export default function LoginPage() {
           'success'
         );
         setShowPassword(false);
-        router.push(resolvePostAuthRedirect(false));
+        router.push(resolvePostAuthRedirect('student', '/dashboard'));
         return;
       }
 
@@ -338,7 +446,6 @@ export default function LoginPage() {
       }
 
       // Enforce multi-school tenancy: profile must match verified school.
-      // Select role with zero-downtime fallback if migration 0006 is not applied yet.
       let profile: { school_id: string; role?: string } | null = null;
       let profileError: { code?: string; message?: string } | null = null;
 
@@ -375,11 +482,31 @@ export default function LoginPage() {
         return;
       }
 
-      const isSchoolStaff =
-        profile.role === 'teacher' || profile.role === 'coordinator';
+      const destRes = await fetchSessionDestination();
+      if (destRes.status === 403) {
+        await supabase.auth.signOut();
+        setFormError(
+          destRes.payload.error ??
+            'This school account is currently paused. Please contact your teacher.'
+        );
+        return;
+      }
+
+      const resolvedRole: SystemUserRole =
+        destRes.payload.ok && destRes.payload.role
+          ? destRes.payload.role
+          : profile.role === 'super_admin' ||
+              profile.role === 'teacher' ||
+              profile.role === 'coordinator' ||
+              profile.role === 'mualim_staff'
+            ? profile.role
+            : 'student';
+
       showToast(`Welcome back to ${activeSchool.name}`, 'success');
       setShowPassword(false);
-      router.push(resolvePostAuthRedirect(isSchoolStaff));
+      router.push(
+        resolvePostAuthRedirect(resolvedRole, destRes.payload.destination)
+      );
       router.refresh();
     } catch {
       setFormError('Unable to sign in right now. Please try again.');
@@ -388,7 +515,113 @@ export default function LoginPage() {
     }
   }
 
-  async function handleSignUp(activeSchool: SchoolSummary) {
+  async function handleDirectEmailSignIn() {
+    if (!identifier.trim() || !password) {
+      setFormError('Please enter your email address and password.');
+      return;
+    }
+
+    let loginEmail: string;
+    try {
+      loginEmail = validateDirectEmailAddress(identifier);
+    } catch (error) {
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : 'Please enter a valid email address.'
+      );
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      persistSharedLabPreference(false);
+
+      if (!isSupabaseConfigured()) {
+        if (process.env.NODE_ENV === 'production') {
+          setFormError(
+            'Authentication service is not configured. Please contact Mualim support.'
+          );
+          return;
+        }
+        const previewRole: SystemUserRole =
+          signupRole === 'teacher' ? 'teacher' : 'student';
+        const previewDest =
+          signupRole === 'teacher' ? '/teacher' : '/dashboard';
+        showToast(
+          signupRole === 'teacher'
+            ? 'Signed in to Teacher Portal (local development preview)'
+            : 'Signed in as Independent Learner (local development preview)',
+          'success'
+        );
+        setShowPassword(false);
+        router.push(resolvePostAuthRedirect(previewRole, previewDest));
+        return;
+      }
+
+      const supabase = createSupabaseBrowserClient();
+      const { data: authData, error: authError } =
+        await supabase.auth.signInWithPassword({
+          email: loginEmail,
+          password,
+        });
+
+      if (authError || !authData.user) {
+        setFormError(authError?.message ?? 'Invalid email address or password.');
+        return;
+      }
+
+      const destRes = await fetchSessionDestination();
+      if (destRes.status === 403) {
+        await supabase.auth.signOut();
+        setFormError(
+          destRes.payload.error ??
+            'This account is currently paused. Please contact your teacher or Mualim support.'
+        );
+        return;
+      }
+
+      if (!destRes.payload.ok || !destRes.payload.role) {
+        setShowPassword(false);
+        router.push(resolvePostAuthRedirect('student', '/dashboard'));
+        router.refresh();
+        return;
+      }
+
+      const { role, tenantKind, schoolName, destination } = destRes.payload;
+
+      if (
+        signupRole === 'independent' &&
+        tenantKind === 'school' &&
+        role === 'student'
+      ) {
+        await supabase.auth.signOut();
+        setFormError(
+          'This student account belongs to a partner school. Select "School Student" above and enter your School Code to sign in.'
+        );
+        return;
+      }
+
+      const welcomeLabel =
+        role === 'super_admin'
+          ? 'Welcome to Mualim Administration Portal'
+          : schoolName
+            ? `Welcome back to ${schoolName}`
+            : 'Welcome back to SpeakUp';
+
+      showToast(welcomeLabel, 'success');
+      setShowPassword(false);
+      router.push(resolvePostAuthRedirect(role, destination));
+      router.refresh();
+    } catch {
+      setFormError('Unable to sign in right now. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleSchoolStudentSignUp(activeSchool: SchoolSummary) {
     const trimmedName = fullName.trim();
     const effectiveCohort = cohortLabel.trim() || 'Cohort A';
 
@@ -426,12 +659,13 @@ export default function LoginPage() {
     setSubmitting(true);
 
     try {
-      persistSharedLabPreference();
+      persistSharedLabPreference(sharedLabMode);
 
       const registerResponse = await fetchWithTimeout('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          accountType: 'school_student',
           schoolCode: activeSchool.code,
           fullName: trimmedName,
           cohortLabel: effectiveCohort,
@@ -461,7 +695,7 @@ export default function LoginPage() {
       if (!isSupabaseConfigured()) {
         if (process.env.NODE_ENV === 'production') {
           setFormError(
-            'Authentication service is not configured. Please contact your school lab administrator.'
+            'Authentication service is not configured. Please contact your school administrator.'
           );
           return;
         }
@@ -470,7 +704,7 @@ export default function LoginPage() {
           'success'
         );
         setShowPassword(false);
-        router.push(resolvePostAuthRedirect(false));
+        router.push(resolvePostAuthRedirect('student', '/dashboard'));
         return;
       }
 
@@ -494,7 +728,121 @@ export default function LoginPage() {
         'success'
       );
       setShowPassword(false);
-      router.push(resolvePostAuthRedirect(false));
+      router.push(resolvePostAuthRedirect('student', '/dashboard'));
+      router.refresh();
+    } catch (error) {
+      const isAbort = error instanceof Error && error.name === 'AbortError';
+      setFormError(
+        isAbort
+          ? AUTH_TIMEOUT_MESSAGE
+          : 'Network issue while creating your account. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleIndependentSignUp() {
+    const trimmedName = fullName.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 80) {
+      setFormError('Please enter your full name (2 to 80 characters).');
+      return;
+    }
+
+    try {
+      validateDirectEmailAddress(identifier);
+    } catch (error) {
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : 'Please enter a valid email address.'
+      );
+      return;
+    }
+
+    if (password.length < 8) {
+      setFormError('Password must be at least 8 characters long.');
+      return;
+    }
+
+    if (password.length > 72) {
+      setFormError('Password must be 72 characters or fewer.');
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      persistSharedLabPreference(false);
+
+      const registerResponse = await fetchWithTimeout('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          accountType: 'independent_learner',
+          fullName: trimmedName,
+          identifier: identifier.trim(),
+          password,
+        }),
+      });
+
+      const payload = (await registerResponse.json()) as {
+        ok?: boolean;
+        email?: string;
+        trialDays?: number;
+        mode?: string;
+        error?: string;
+      };
+
+      if (!registerResponse.ok || !payload.ok || !payload.email) {
+        if (registerResponse.status === 409) {
+          setShowSignInShortcut(true);
+        }
+        setFormError(
+          payload.error ??
+            'Unable to create your independent learner account right now. Please try again.'
+        );
+        return;
+      }
+
+      if (!isSupabaseConfigured()) {
+        if (process.env.NODE_ENV === 'production') {
+          setFormError(
+            'Authentication service is not configured. Please contact Mualim support.'
+          );
+          return;
+        }
+        showToast(
+          'Welcome! Your 15-day full-access trial is now active.',
+          'success'
+        );
+        setShowPassword(false);
+        router.push(resolvePostAuthRedirect('student', '/dashboard'));
+        return;
+      }
+
+      const supabase = createSupabaseBrowserClient();
+      const { data: authData, error: signInError } =
+        await supabase.auth.signInWithPassword({
+          email: payload.email,
+          password,
+        });
+
+      if (signInError || !authData.user) {
+        setShowSignInShortcut(true);
+        setFormError(
+          'Your account was created, but automatic sign-in failed. Switch to Sign In to log in.'
+        );
+        return;
+      }
+
+      showToast(
+        'Welcome! Your 15-day full-access trial is now active.',
+        'success'
+      );
+      setShowPassword(false);
+      router.push(resolvePostAuthRedirect('student', '/dashboard'));
       router.refresh();
     } catch (error) {
       const isAbort = error instanceof Error && error.name === 'AbortError';
@@ -513,22 +861,66 @@ export default function LoginPage() {
     setFormError(null);
     setShowSignInShortcut(false);
 
-    const activeSchool =
-      verifiedSchool &&
-      verifiedSchool.code === schoolCode.trim().toUpperCase()
-        ? verifiedSchool
-        : await verifySchoolCode(schoolCode);
+    if (signupRole === 'school_student') {
+      const activeSchool =
+        verifiedSchool &&
+        verifiedSchool.code === schoolCode.trim().toUpperCase()
+          ? verifiedSchool
+          : await verifySchoolCode(schoolCode);
 
-    if (!activeSchool) {
+      if (!activeSchool) {
+        return;
+      }
+
+      if (authMode === 'signin') {
+        await handleSchoolStudentSignIn(activeSchool);
+      } else {
+        await handleSchoolStudentSignUp(activeSchool);
+      }
       return;
     }
 
     if (authMode === 'signin') {
-      await handleSignIn(activeSchool);
+      await handleDirectEmailSignIn();
     } else {
-      await handleSignUp(activeSchool);
+      await handleIndependentSignUp();
     }
   }
+
+  const isSchoolStudent = signupRole === 'school_student';
+  const isIndependent = signupRole === 'independent';
+  const isTeacher = signupRole === 'teacher';
+
+  const identifierLabel = isSchoolStudent
+    ? authMode === 'signup'
+      ? 'Roll ID or School Email'
+      : 'Student ID or School Email'
+    : isIndependent
+      ? 'Email Address'
+      : 'Teacher or Staff Email';
+
+  const identifierHint = isSchoolStudent
+    ? 'Roll ID e.g. 2026-042'
+    : isIndependent
+      ? 'Personal email e.g. name@email.com'
+      : 'Work email e.g. teacher@school.edu.pk';
+
+  const identifierPlaceholder = isSchoolStudent
+    ? '2026-042 or student@school.edu.pk'
+    : isIndependent
+      ? 'name@email.com'
+      : 'teacher@school.edu.pk';
+
+  const headingSubcopy =
+    authMode === 'signin'
+      ? isSchoolStudent
+        ? 'Enter your school code and Roll ID or email to start your session.'
+        : isIndependent
+          ? 'Sign in directly with your personal email — no school code needed.'
+          : 'Sign in directly with your work email to open your portal.'
+      : isSchoolStudent
+        ? 'Join your school English studio with your verified school code.'
+        : 'Create your account with just your email — no school code needed.';
 
   return (
     <div className="login-layout">
@@ -751,7 +1143,7 @@ export default function LoginPage() {
           <div
             className="segmented login-mode-tabs"
             role="tablist"
-            aria-label="Student account access mode"
+            aria-label="Account access mode"
           >
             <button
               ref={signInTabRef}
@@ -785,79 +1177,91 @@ export default function LoginPage() {
                 ? 'Sign in to SpeakUp'
                 : 'Create your studio account'}
             </h2>
-            <p>
-              {authMode === 'signin'
-                ? 'Enter your school code and Roll ID or email to start your session.'
-                : 'Join your school English lab with your verified school code.'}
-            </p>
+            <p>{headingSubcopy}</p>
           </div>
 
-          {authMode === 'signup' ? (
-            <div className="login-role-picker">
-              <span className="login-role-picker-label">I am joining as</span>
-              <div
-                className="login-role-toggle-grid"
-                role="group"
-                aria-label="Select account role"
+          {/* Role / Audience Selector */}
+          <div className="login-role-picker">
+            <span className="login-role-picker-label">
+              {authMode === 'signin' ? 'I am signing in as' : 'I am joining as'}
+            </span>
+            <div
+              className={
+                authMode === 'signin'
+                  ? 'login-role-toggle-grid login-audience-grid-3'
+                  : 'login-role-toggle-grid'
+              }
+              role="group"
+              aria-label="Select account audience"
+            >
+              <button
+                type="button"
+                className={`login-role-toggle-btn${
+                  isSchoolStudent ? ' is-active' : ''
+                }`}
+                aria-pressed={isSchoolStudent}
+                onClick={() => handleAudienceSelect('school_student')}
               >
+                <GraduationCap size={15} aria-hidden="true" />
+                <span>School Student</span>
+              </button>
+
+              <button
+                type="button"
+                className={`login-role-toggle-btn${
+                  isIndependent ? ' is-active' : ''
+                }`}
+                aria-pressed={isIndependent}
+                onClick={() => handleAudienceSelect('independent')}
+              >
+                <User size={15} aria-hidden="true" />
+                <span>Independent learners</span>
+              </button>
+
+              {authMode === 'signin' ? (
                 <button
                   type="button"
                   className={`login-role-toggle-btn${
-                    signupRole === 'student' ? ' is-active' : ''
+                    isTeacher ? ' is-active' : ''
                   }`}
-                  aria-pressed={signupRole === 'student'}
-                  onClick={() => {
-                    setSignupRole('student');
-                    setFormError(null);
-                  }}
-                >
-                  <GraduationCap size={15} aria-hidden="true" />
-                  <span>Student</span>
-                </button>
-                <button
-                  type="button"
-                  className={`login-role-toggle-btn${
-                    signupRole === 'teacher' ? ' is-active' : ''
-                  }`}
-                  aria-pressed={signupRole === 'teacher'}
-                  onClick={() => {
-                    setSignupRole('teacher');
-                    setFormError(null);
-                  }}
+                  aria-pressed={isTeacher}
+                  onClick={() => handleAudienceSelect('teacher')}
                 >
                   <ShieldCheck size={15} aria-hidden="true" />
-                  <span>Lab Teacher</span>
+                  <span>Teacher</span>
                 </button>
-              </div>
+              ) : null}
+            </div>
+          </div>
+
+          {authMode === 'signup' && isIndependent ? (
+            <div className="login-independent-trial-callout" role="note">
+              <Sparkles size={15} aria-hidden="true" />
+              <span>
+                {INDEPENDENT_TRIAL_DAYS}-day full-access trial · After Day{' '}
+                {INDEPENDENT_TRIAL_DAYS}, Unit 1 of every module stays free (PKR{' '}
+                {INDEPENDENT_MONTHLY_PRICE_PKR.toLocaleString('en-US')}/month
+                full access)
+              </span>
             </div>
           ) : null}
 
-          {authMode === 'signup' && signupRole === 'teacher' ? (
-            <div className="login-teacher-provision-card" role="note">
-              <div className="login-teacher-provision-title">
-                <ShieldCheck size={16} aria-hidden="true" />
-                <span>School-Provisioned Teacher Access</span>
-              </div>
-              <p className="login-teacher-provision-copy">
-                Lab Teacher &amp; Coordinator accounts are provisioned by your
-                school administrator to protect student analytics. Already
-                provisioned? Sign in directly with your school code and teacher
-                email.
-              </p>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm login-teacher-switch-btn"
-                onClick={() => handleModeChange('signin')}
-              >
-                <span>Switch to Teacher Sign In →</span>
-              </button>
+          {authMode === 'signin' && isTeacher ? (
+            <div className="login-staff-signin-note" role="note">
+              <ShieldCheck size={15} aria-hidden="true" />
+              <span>
+                Sign in with your school Teacher, Mualim Staff, or Admin email
+                address.
+              </span>
             </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit}
-              autoComplete={sharedLabMode ? 'off' : 'on'}
-              noValidate
-            >
+          ) : null}
+
+          <form
+            onSubmit={handleSubmit}
+            autoComplete={isSchoolStudent && sharedLabMode ? 'off' : 'on'}
+            noValidate
+          >
+            {signupRole === 'school_student' ? (
               <div className="form-group">
                 <div className="login-field-label-row">
                   <label className="form-label" htmlFor="schoolCodeInput">
@@ -935,19 +1339,6 @@ export default function LoginPage() {
                   </button>
                 </div>
 
-                {authMode === 'signup' && signupRole === 'student' ? (
-                  <button
-                    type="button"
-                    className="login-direct-learner-chip"
-                    onClick={() => {
-                      setSchoolCode(DIRECT_POOL_SCHOOL_CODE);
-                      void verifySchoolCode(DIRECT_POOL_SCHOOL_CODE);
-                    }}
-                  >
-                    Independent learner without a school code? Use Direct Access
-                  </button>
-                ) : null}
-
                 {schoolError ? (
                   <div
                     id="schoolCodeError"
@@ -958,31 +1349,41 @@ export default function LoginPage() {
                   </div>
                 ) : null}
               </div>
+            ) : null}
 
-              {authMode === 'signup' ? (
-                <div className="login-signup-name-grid">
-                  <div className="form-group">
-                    <div className="login-field-label-row">
-                      <label className="form-label" htmlFor="fullNameInput">
-                        Full Name
-                      </label>
-                      <span className="login-field-micro-hint">
-                        Appears on reports
-                      </span>
-                    </div>
-                    <input
-                      id="fullNameInput"
-                      className="form-input"
-                      type="text"
-                      placeholder="e.g. Amina Tariq"
-                      value={fullName}
-                      onChange={(event) => setFullName(event.target.value)}
-                      autoComplete={sharedLabMode ? 'off' : 'name'}
-                      maxLength={80}
-                      required
-                    />
+            {authMode === 'signup' ? (
+              <div
+                className={
+                  isSchoolStudent
+                    ? 'login-signup-name-grid'
+                    : 'login-signup-name-single'
+                }
+              >
+                <div className="form-group">
+                  <div className="login-field-label-row">
+                    <label className="form-label" htmlFor="fullNameInput">
+                      Full Name
+                    </label>
+                    <span className="login-field-micro-hint">
+                      Appears on reports
+                    </span>
                   </div>
+                  <input
+                    id="fullNameInput"
+                    className="form-input"
+                    type="text"
+                    placeholder="e.g. Amina Tariq"
+                    value={fullName}
+                    onChange={(event) => setFullName(event.target.value)}
+                    autoComplete={
+                      isSchoolStudent && sharedLabMode ? 'off' : 'name'
+                    }
+                    maxLength={80}
+                    required
+                  />
+                </div>
 
+                {isSchoolStudent ? (
                   <div className="form-group">
                     <label className="form-label" htmlFor="cohortLabelInput">
                       Cohort / Section
@@ -998,98 +1399,103 @@ export default function LoginPage() {
                       maxLength={32}
                     />
                   </div>
-                </div>
-              ) : null}
-
-              <div className="form-group">
-                <div className="login-field-label-row">
-                  <label className="form-label" htmlFor="studentIdInput">
-                    {authMode === 'signup'
-                      ? 'Roll ID or School Email'
-                      : 'Student ID or School Email'}
-                  </label>
-                  <span id="studentIdHint" className="login-field-micro-hint">
-                    Roll ID e.g. <strong>2026-042</strong>
-                  </span>
-                </div>
-                <input
-                  id="studentIdInput"
-                  className="form-input"
-                  type="text"
-                  inputMode="email"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  placeholder="2026-042 or student@school.edu.pk"
-                  value={identifier}
-                  onChange={(event) => setIdentifier(event.target.value)}
-                  autoComplete={sharedLabMode ? 'off' : 'username'}
-                  aria-describedby="studentIdHint"
-                  maxLength={120}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <div className="login-field-label-row">
-                  <label className="form-label" htmlFor="passwordInput">
-                    {authMode === 'signup' ? 'Create Password' : 'Password'}
-                  </label>
-                  {authMode === 'signin' ? (
-                    <button
-                      type="button"
-                      className="login-forgot-btn"
-                      aria-expanded={forgotHelpOpen}
-                      onClick={() => setForgotHelpOpen((prev) => !prev)}
-                    >
-                      Forgot password?
-                    </button>
-                  ) : null}
-                </div>
-                <div className="login-input-with-action">
-                  <input
-                    id="passwordInput"
-                    className="form-input login-input-has-eye"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder={
-                      authMode === 'signin'
-                        ? 'Enter your password'
-                        : 'At least 8 characters'
-                    }
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    autoComplete={
-                      sharedLabMode
-                        ? 'off'
-                        : authMode === 'signin'
-                          ? 'current-password'
-                          : 'new-password'
-                    }
-                    minLength={authMode === 'signup' ? 8 : undefined}
-                    maxLength={72}
-                    required
-                  />
-                  <button
-                    type="button"
-                    className="login-password-eye-btn"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    aria-pressed={showPassword}
-                    onClick={() => setShowPassword((prev) => !prev)}
-                  >
-                    {showPassword ? (
-                      <EyeOff size={16} aria-hidden="true" />
-                    ) : (
-                      <Eye size={16} aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-                {authMode === 'signin' && forgotHelpOpen ? (
-                  <div className="login-forgot-help-box" role="status">
-                    Ask your school lab teacher to issue a password reset from
-                    the Teacher Portal.
-                  </div>
                 ) : null}
               </div>
+            ) : null}
 
+            <div className="form-group">
+              <div className="login-field-label-row">
+                <label className="form-label" htmlFor="studentIdInput">
+                  {identifierLabel}
+                </label>
+                <span id="studentIdHint" className="login-field-micro-hint">
+                  {identifierHint}
+                </span>
+              </div>
+              <input
+                id="studentIdInput"
+                className="form-input"
+                type={isSchoolStudent ? 'text' : 'email'}
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder={identifierPlaceholder}
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                autoComplete={
+                  isSchoolStudent && sharedLabMode ? 'off' : 'username'
+                }
+                aria-describedby="studentIdHint"
+                maxLength={120}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <div className="login-field-label-row">
+                <label className="form-label" htmlFor="passwordInput">
+                  {authMode === 'signup' ? 'Create Password' : 'Password'}
+                </label>
+                {authMode === 'signin' ? (
+                  <button
+                    type="button"
+                    className="login-forgot-btn"
+                    aria-expanded={forgotHelpOpen}
+                    onClick={() => setForgotHelpOpen((prev) => !prev)}
+                  >
+                    Forgot password?
+                  </button>
+                ) : null}
+              </div>
+              <div className="login-input-with-action">
+                <input
+                  id="passwordInput"
+                  className="form-input login-input-has-eye"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder={
+                    authMode === 'signin'
+                      ? 'Enter your password'
+                      : 'At least 8 characters'
+                  }
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete={
+                    isSchoolStudent && sharedLabMode
+                      ? 'off'
+                      : authMode === 'signin'
+                        ? 'current-password'
+                        : 'new-password'
+                  }
+                  minLength={authMode === 'signup' ? 8 : undefined}
+                  maxLength={72}
+                  required
+                />
+                <button
+                  type="button"
+                  className="login-password-eye-btn"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                >
+                  {showPassword ? (
+                    <EyeOff size={16} aria-hidden="true" />
+                  ) : (
+                    <Eye size={16} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+              {authMode === 'signin' && forgotHelpOpen ? (
+                <div className="login-forgot-help-box" role="status">
+                  {isSchoolStudent
+                    ? 'Ask your school teacher to issue a password reset from the Teacher Portal.'
+                    : isIndependent
+                      ? 'Contact Mualim support from your registered email address for a password reset.'
+                      : 'Contact your school administrator or Mualim Administration to reset your staff password.'}
+                </div>
+              ) : null}
+            </div>
+
+            {isSchoolStudent ? (
               <label
                 className="checkbox-card login-lab-guard-card"
                 data-active={sharedLabMode ? 'true' : 'false'}
@@ -1117,55 +1523,72 @@ export default function LoginPage() {
                   </div>
                 </div>
               </label>
+            ) : null}
 
-              {formError ? (
-                <div
-                  id="loginFormError"
-                  role="alert"
-                  className="login-form-error-box"
-                >
-                  <div>{formError}</div>
-                  {showSignInShortcut && authMode === 'signup' ? (
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      style={{ marginTop: '8px' }}
-                      onClick={() => handleModeChange('signin')}
-                    >
-                      Switch to Sign In
-                    </button>
-                  ) : null}
-                </div>
-              ) : null}
-
-              <button
-                type="submit"
-                className="btn btn-primary btn-lg login-submit-cta"
-                disabled={submitting}
+            {formError ? (
+              <div
+                id="loginFormError"
+                role="alert"
+                className="login-form-error-box"
               >
-                {submitting ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" />
-                    <span>
-                      {authMode === 'signin'
-                        ? 'Signing In…'
-                        : 'Creating Account…'}
-                    </span>
-                  </>
-                ) : authMode === 'signin' ? (
-                  <>
-                    <span>Sign In to Studio</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </>
-                ) : (
-                  <>
-                    <UserPlus size={16} aria-hidden="true" />
-                    <span>Create Student Account</span>
-                  </>
-                )}
+                <div>{formError}</div>
+                {showSignInShortcut && authMode === 'signup' ? (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    style={{ marginTop: '8px' }}
+                    onClick={() => handleModeChange('signin')}
+                  >
+                    Switch to Sign In
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+
+            <button
+              type="submit"
+              className="btn btn-primary btn-lg login-submit-cta"
+              disabled={submitting}
+            >
+              {submitting ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  <span>
+                    {authMode === 'signin'
+                      ? 'Signing In…'
+                      : 'Creating Account…'}
+                  </span>
+                </>
+              ) : authMode === 'signin' ? (
+                <>
+                  <span>Sign In to Studio</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </>
+              ) : isIndependent ? (
+                <>
+                  <UserPlus size={16} aria-hidden="true" />
+                  <span>Start 15-Day Free Trial</span>
+                </>
+              ) : (
+                <>
+                  <UserPlus size={16} aria-hidden="true" />
+                  <span>Create Student Account</span>
+                </>
+              )}
+            </button>
+          </form>
+
+          {authMode === 'signup' ? (
+            <div className="login-staff-switch-row">
+              <button
+                type="button"
+                className="login-staff-switch-btn"
+                onClick={handleOpenTeacherSignIn}
+              >
+                Teacher or Mualim Staff? Sign in with your email →
               </button>
-            </form>
-          )}
+            </div>
+          ) : null}
 
           <div className="login-public-funnel-strip">
             <Link href="/try" className="login-public-funnel-link">

@@ -48,6 +48,19 @@ export function shouldSkipBlurSchoolVerify(input: {
 }
 
 /**
+ * Validates and normalizes a direct real email address for Independent
+ * Learners, Teachers, Mualim Staff, and Super Admins who sign in or register
+ * without a school code.
+ */
+export function validateDirectEmailAddress(raw: string): string {
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed || !trimmed.includes('@') || !BASIC_EMAIL_REGEX.test(trimmed)) {
+    throw new Error('Please enter a valid email address.');
+  }
+  return trimmed;
+}
+
+/**
  * Normalizes a student login identifier (either a real school email or a Roll ID)
  * into a deterministic Supabase Auth email scoped to the verified school code.
  *
@@ -101,12 +114,13 @@ export function normalizeStudentLoginEmail(
 
 export const registerStudentRequestSchema = z
   .object({
+    accountType: z.enum(['school_student', 'independent_learner']).optional(),
     schoolCode: z
       .string()
       .trim()
-      .min(3, 'Enter a valid school code (e.g. LHR-094).')
       .max(32, 'School code is too long.')
-      .transform((value) => value.toUpperCase()),
+      .optional()
+      .transform((value) => (value ? value.toUpperCase() : undefined)),
     fullName: z
       .string()
       .trim()
@@ -129,6 +143,33 @@ export const registerStudentRequestSchema = z
       .max(72, 'Password must be 72 characters or fewer.'),
   })
   .superRefine((data, ctx) => {
+    const effectiveAccountType = data.accountType ?? 'school_student';
+
+    if (effectiveAccountType === 'independent_learner') {
+      try {
+        validateDirectEmailAddress(data.identifier);
+      } catch (error) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['identifier'],
+          message:
+            error instanceof Error
+              ? error.message
+              : 'Please enter a valid email address.',
+        });
+      }
+      return;
+    }
+
+    if (!data.schoolCode || data.schoolCode.length < 3) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['schoolCode'],
+        message: 'Enter a valid school code (e.g. LHR-094).',
+      });
+      return;
+    }
+
     try {
       normalizeStudentLoginEmail(data.identifier, data.schoolCode);
     } catch (error) {

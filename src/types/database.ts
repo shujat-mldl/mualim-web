@@ -20,7 +20,20 @@ export type SpeakingSpeakerDb = 'ai' | 'student';
 
 export type WritingSourceTypeDb = 'lesson' | 'extra_hub';
 
-export type UserRoleDb = 'student' | 'teacher' | 'coordinator';
+export type UserRoleDb =
+  | 'student'
+  | 'teacher'
+  | 'coordinator'
+  | 'mualim_staff'
+  | 'super_admin';
+
+export type TenantKindDb = 'school' | 'independent_pool' | 'mualim_hq';
+
+export type IndependentSubscriptionStatusDb =
+  | 'trialing'
+  | 'active'
+  | 'expired'
+  | 'cancelled';
 
 export type PlacedStageDb = 'foundation' | 'developing' | 'intermediate';
 
@@ -174,14 +187,22 @@ export interface Database {
           name: string;
           city: string;
           shared_lab_timeout_sec: number;
+          tenant_kind?: TenantKindDb;
+          is_active?: boolean;
+          lab_setup_pin_sha256?: string | null;
+          lab_setup_pin_hint?: string | null;
           created_at: string;
         };
         Insert: {
           id?: string;
           code: string;
           name: string;
-          city: string;
+          city?: string;
           shared_lab_timeout_sec?: number;
+          tenant_kind?: TenantKindDb;
+          is_active?: boolean;
+          lab_setup_pin_sha256?: string | null;
+          lab_setup_pin_hint?: string | null;
           created_at?: string;
         };
         Update: {
@@ -190,6 +211,10 @@ export interface Database {
           name?: string;
           city?: string;
           shared_lab_timeout_sec?: number;
+          tenant_kind?: TenantKindDb;
+          is_active?: boolean;
+          lab_setup_pin_sha256?: string | null;
+          lab_setup_pin_hint?: string | null;
           created_at?: string;
         };
         Relationships: [];
@@ -1632,6 +1657,162 @@ export interface Database {
             foreignKeyName: 'student_entitlements_voucher_id_fkey';
             columns: ['voucher_id'];
             referencedRelation: 'access_vouchers';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      independent_learner_subscriptions: {
+        Row: {
+          user_id: string;
+          trial_started_at: string;
+          trial_ends_at: string;
+          subscription_status: IndependentSubscriptionStatusDb;
+          monthly_price_pkr: number;
+          current_period_start: string | null;
+          current_period_end: string | null;
+          activated_by: string | null;
+          billing_notes: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          trial_started_at?: string;
+          trial_ends_at?: string;
+          subscription_status?: IndependentSubscriptionStatusDb;
+          monthly_price_pkr?: number;
+          current_period_start?: string | null;
+          current_period_end?: string | null;
+          activated_by?: string | null;
+          billing_notes?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          trial_started_at?: string;
+          trial_ends_at?: string;
+          subscription_status?: IndependentSubscriptionStatusDb;
+          monthly_price_pkr?: number;
+          current_period_start?: string | null;
+          current_period_end?: string | null;
+          activated_by?: string | null;
+          billing_notes?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'independent_learner_subscriptions_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'independent_learner_subscriptions_activated_by_fkey';
+            columns: ['activated_by'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      school_lab_workstations: {
+        Row: {
+          id: string;
+          school_id: string;
+          station_label: string;
+          token_sha256: string;
+          authorized_by: string | null;
+          revoked_at: string | null;
+          last_seen_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          school_id: string;
+          station_label: string;
+          token_sha256: string;
+          authorized_by?: string | null;
+          revoked_at?: string | null;
+          last_seen_at?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          school_id?: string;
+          station_label?: string;
+          token_sha256?: string;
+          authorized_by?: string | null;
+          revoked_at?: string | null;
+          last_seen_at?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'school_lab_workstations_school_id_fkey';
+            columns: ['school_id'];
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'school_lab_workstations_authorized_by_fkey';
+            columns: ['authorized_by'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      student_personal_devices: {
+        Row: {
+          user_id: string;
+          school_id: string;
+          device_token_sha256: string;
+          device_label: string;
+          bound_at: string;
+          last_seen_at: string;
+          reset_count: number;
+          last_reset_at: string | null;
+          last_reset_by: string | null;
+        };
+        Insert: {
+          user_id: string;
+          school_id: string;
+          device_token_sha256: string;
+          device_label?: string;
+          bound_at?: string;
+          last_seen_at?: string;
+          reset_count?: number;
+          last_reset_at?: string | null;
+          last_reset_by?: string | null;
+        };
+        Update: {
+          user_id?: string;
+          school_id?: string;
+          device_token_sha256?: string;
+          device_label?: string;
+          bound_at?: string;
+          last_seen_at?: string;
+          reset_count?: number;
+          last_reset_at?: string | null;
+          last_reset_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'student_personal_devices_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_personal_devices_school_id_fkey';
+            columns: ['school_id'];
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_personal_devices_last_reset_by_fkey';
+            columns: ['last_reset_by'];
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];

@@ -51,11 +51,48 @@ export type EntitlementSourceType =
   | 'scholarship'
   | 'institutional_addon';
 
+export type SystemUserRole =
+  | 'student'
+  | 'teacher'
+  | 'coordinator'
+  | 'mualim_staff'
+  | 'super_admin';
+
+export type TenantKind = 'school' | 'independent_pool' | 'mualim_hq';
+
+export type IndependentSubscriptionStatus =
+  | 'trialing'
+  | 'active'
+  | 'expired'
+  | 'cancelled';
+
 export const DIRECT_POOL_SCHOOL_CODE = 'IND-DIRECT' as const;
 export const DIRECT_POOL_SCHOOL_ID =
   '00000000-0000-4000-8000-000000000001' as const;
 export const DIRECT_POOL_SCHOOL_NAME =
   'SpeakUp Direct Independent Learners' as const;
+
+export const MUALIM_HQ_SCHOOL_CODE = 'MUALIM-HQ' as const;
+export const MUALIM_HQ_SCHOOL_ID =
+  '00000000-0000-4000-8000-000000000002' as const;
+export const MUALIM_HQ_SCHOOL_NAME = 'Mualim Staff & Administration' as const;
+
+export const INDEPENDENT_TRIAL_DAYS = 15 as const;
+export const INDEPENDENT_MONTHLY_PRICE_PKR = 5000 as const;
+
+export interface IndependentSubscriptionSnapshot {
+  userId: string;
+  trialStartedAt: string;
+  trialEndsAt: string;
+  subscriptionStatus: IndependentSubscriptionStatus;
+  monthlyPricePkr: number;
+  currentPeriodStart: string | null;
+  currentPeriodEnd: string | null;
+  activatedBy: string | null;
+  billingNotes: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
 
 export interface SchoolLicenseSnapshot {
   id: string;

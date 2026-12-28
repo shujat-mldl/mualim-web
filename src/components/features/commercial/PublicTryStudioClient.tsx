@@ -26,13 +26,12 @@ import {
 } from '@/lib/commercial/try-demo-engine';
 import {
   COMMERCIAL_VOUCHER_BUNDLES,
-  DIRECT_POOL_SCHOOL_CODE,
   type CurriculumPillarId,
 } from '@/types/commercial';
 
 type PresetTier = 'weak' | 'developing' | 'mastery';
 
-const DIRECT_SIGNUP_HREF = `/login?mode=signup&school=${DIRECT_POOL_SCHOOL_CODE}`;
+const DIRECT_SIGNUP_HREF = '/login?mode=signup&independent=1';
 
 function buildInitialDrafts(): Record<CurriculumPillarId, string> {
   const drafts = {} as Record<CurriculumPillarId, string>;
