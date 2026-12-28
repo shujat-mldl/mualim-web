@@ -301,7 +301,7 @@ describe('Wave ADM-1 — Migration 0018, Super-Admin Auth, Zero-500 School Verif
 
     const adminPageSrc = readRepoFile('src/app/admin/page.tsx');
     assert.match(adminPageSrc, /export const dynamic = 'force-dynamic';/);
-    assert.match(adminPageSrc, /requireSuperAdminPageSession\(\)/);
+    assert.match(adminPageSrc, /resolveSuperAdminPortalGateState\(\)/);
     assert.match(adminPageSrc, /<h1>Mualim Administration Portal<\/h1>/);
     assert.match(adminPageSrc, /href="\/dashboard"/);
     assert.match(adminPageSrc, /href="\/teacher"/);

@@ -1,14 +1,42 @@
 import Link from 'next/link';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import '@/app/(public)/commercial.css';
+import { AdminAuthPortalClient } from '@/components/features/admin/AdminAuthPortalClient';
 import { AdminPortalClient } from '@/components/features/admin/AdminPortalClient';
 import { BrandLogo } from '@/components/ui/BrandLogo';
-import { requireSuperAdminPageSession } from '@/lib/admin/auth';
+import {
+  requireSuperAdminPageSession,
+  resolveSuperAdminPortalGateState,
+} from '@/lib/admin/auth';
 import { loadAdminPortalDashboardData } from '@/lib/admin/queries';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPortalPage() {
+  const gate = await resolveSuperAdminPortalGateState();
+
+  if (gate.status === 'unauthenticated') {
+    return (
+      <AdminAuthPortalClient
+        initialMode={gate.allowFirstTimeBootstrap ? 'bootstrap' : 'signin'}
+        allowFirstTimeBootstrap={gate.allowFirstTimeBootstrap}
+        migration0018Ready={gate.migration0018Ready}
+      />
+    );
+  }
+
+  if (gate.status === 'forbidden_role') {
+    return (
+      <AdminAuthPortalClient
+        initialMode="switch_account"
+        allowFirstTimeBootstrap={gate.allowFirstTimeBootstrap}
+        migration0018Ready={true}
+        currentEmail={gate.session.email}
+        currentRole={gate.session.role}
+      />
+    );
+  }
+
   const adminCtx = await requireSuperAdminPageSession();
   const dashboardData = await loadAdminPortalDashboardData(adminCtx);
 

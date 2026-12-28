@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import {
   DIRECT_POOL_SCHOOL_CODE,
   MUALIM_HQ_SCHOOL_CODE,
@@ -6,6 +7,8 @@ import {
   type SystemUserRole,
   type TenantKind,
 } from '../../types/commercial.ts';
+import { validateDirectEmailAddress } from '../auth/student-identifier.ts';
+import { getDevPreviewAdminStore } from './queries.ts';
 
 export type SessionDestinationPath = '/admin' | '/teacher' | '/dashboard';
 
@@ -431,4 +434,493 @@ export async function requireSuperAdminActionSession(
   }
 
   return { ok: true, session: ctx };
+}
+
+// ============================================================================
+// Wave ADM-5: Dedicated /admin Self-Auth Gate & One-Time First-Admin Bootstrap
+// ============================================================================
+
+export interface SuperAdminExistenceCheck {
+  exists: boolean;
+  migration0018Ready: boolean;
+}
+
+export async function checkAnySuperAdminExists(options?: {
+  devPreviewSuperAdminCount?: number;
+  useDevPreviewStore?: boolean;
+}): Promise<SuperAdminExistenceCheck> {
+  const isLocalPreview =
+    Boolean(options?.useDevPreviewStore) ||
+    (!isSupabaseServerConfiguredEnv() && process.env.NODE_ENV !== 'production');
+
+  if (isLocalPreview) {
+    if (options?.devPreviewSuperAdminCount !== undefined) {
+      return {
+        exists: options.devPreviewSuperAdminCount > 0,
+        migration0018Ready: true,
+      };
+    }
+    const store = getDevPreviewAdminStore();
+    const exists = store.mualimStaff.some((m) => m.role === 'super_admin');
+    return { exists, migration0018Ready: true };
+  }
+
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    // Fail closed if service_role is absent in live mode so bootstrap never opens unsafely.
+    return { exists: true, migration0018Ready: true };
+  }
+
+  try {
+    const { createSupabaseServiceRoleClient } = await import(
+      '../supabase/server'
+    );
+    const supabaseAdmin = createSupabaseServiceRoleClient();
+
+    const { count, error } = await supabaseAdmin
+      .from('profiles')
+      .select('id', { count: 'exact', head: true })
+      .eq('role', 'super_admin');
+
+    if (error) {
+      if (isMissingColumnError(error)) {
+        return { exists: false, migration0018Ready: false };
+      }
+      return { exists: true, migration0018Ready: true };
+    }
+
+    return {
+      exists: (count ?? 0) > 0,
+      migration0018Ready: true,
+    };
+  } catch {
+    return { exists: true, migration0018Ready: true };
+  }
+}
+
+export type SuperAdminPortalGateResult =
+  | {
+      status: 'authorized';
+      session: AuthenticatedSessionContext;
+    }
+  | {
+      status: 'unauthenticated';
+      allowFirstTimeBootstrap: boolean;
+      migration0018Ready: boolean;
+    }
+  | {
+      status: 'forbidden_role';
+      session: AuthenticatedSessionContext;
+      allowFirstTimeBootstrap: boolean;
+    };
+
+export type DevPreviewAdminGateMode =
+  | 'authorized'
+  | 'unauthenticated_empty'
+  | 'unauthenticated_locked'
+  | 'forbidden_student';
+
+export async function resolveSuperAdminPortalGateState(options?: {
+  devPreviewMode?: DevPreviewAdminGateMode;
+}): Promise<SuperAdminPortalGateResult> {
+  const isLocalPreview =
+    !isSupabaseServerConfiguredEnv() && process.env.NODE_ENV !== 'production';
+
+  if (isLocalPreview) {
+    const mode: DevPreviewAdminGateMode =
+      options?.devPreviewMode ?? 'authorized';
+
+    if (mode === 'authorized') {
+      const session = await resolveAuthenticatedSessionContext({
+        devPreviewRole: 'super_admin',
+      });
+      if (session) {
+        return { status: 'authorized', session };
+      }
+    }
+
+    if (mode === 'unauthenticated_empty') {
+      return {
+        status: 'unauthenticated',
+        allowFirstTimeBootstrap: true,
+        migration0018Ready: true,
+      };
+    }
+
+    if (mode === 'unauthenticated_locked') {
+      return {
+        status: 'unauthenticated',
+        allowFirstTimeBootstrap: false,
+        migration0018Ready: true,
+      };
+    }
+
+    const studentSession = await resolveAuthenticatedSessionContext({
+      devPreviewRole: 'student',
+    });
+    const check = await checkAnySuperAdminExists({ useDevPreviewStore: true });
+    if (studentSession) {
+      return {
+        status: 'forbidden_role',
+        session: studentSession,
+        allowFirstTimeBootstrap: !check.exists,
+      };
+    }
+
+    return {
+      status: 'unauthenticated',
+      allowFirstTimeBootstrap: !check.exists,
+      migration0018Ready: check.migration0018Ready,
+    };
+  }
+
+  const ctx = await resolveAuthenticatedSessionContext();
+  if (ctx && ctx.role === 'super_admin') {
+    return { status: 'authorized', session: ctx };
+  }
+
+  const check = await checkAnySuperAdminExists();
+
+  if (!ctx) {
+    return {
+      status: 'unauthenticated',
+      allowFirstTimeBootstrap: !check.exists,
+      migration0018Ready: check.migration0018Ready,
+    };
+  }
+
+  return {
+    status: 'forbidden_role',
+    session: ctx,
+    allowFirstTimeBootstrap: !check.exists,
+  };
+}
+
+export type BootstrapFirstSuperAdminResult =
+  | { ok: true; email: string }
+  | {
+      ok: false;
+      errorCode:
+        | 'VALIDATION_ERROR'
+        | 'BOOTSTRAP_LOCKED'
+        | 'EXISTING_EMAIL_PASSWORD_MISMATCH'
+        | 'MIGRATION_0018_REQUIRED'
+        | 'SERVER_ERROR';
+      error: string;
+    };
+
+function isDuplicateEmailAuthError(error: {
+  code?: string;
+  status?: number;
+  message?: string;
+}): boolean {
+  const code = (error.code ?? '').toLowerCase();
+  const message = (error.message ?? '').toLowerCase();
+  return (
+    code === 'email_exists' ||
+    code === 'user_already_exists' ||
+    error.status === 409 ||
+    message.includes('already been registered') ||
+    message.includes('already exists') ||
+    message.includes('duplicate')
+  );
+}
+
+export async function bootstrapFirstSuperAdminAccount(input: {
+  fullName: string;
+  email: string;
+  password: string;
+  useDevPreviewStore?: boolean;
+}): Promise<BootstrapFirstSuperAdminResult> {
+  const fullName = (input.fullName ?? '').trim();
+  if (fullName.length < 2 || fullName.length > 80) {
+    return {
+      ok: false,
+      errorCode: 'VALIDATION_ERROR',
+      error: 'Full name must be between 2 and 80 characters.',
+    };
+  }
+
+  let normalizedEmail: string;
+  try {
+    normalizedEmail = validateDirectEmailAddress(input.email ?? '');
+  } catch (err) {
+    return {
+      ok: false,
+      errorCode: 'VALIDATION_ERROR',
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Please enter a valid email address.',
+    };
+  }
+
+  const password = input.password ?? '';
+  if (password.length < 8 || password.length > 72) {
+    return {
+      ok: false,
+      errorCode: 'VALIDATION_ERROR',
+      error: 'Password must be between 8 and 72 characters.',
+    };
+  }
+
+  const usePreview =
+    Boolean(input.useDevPreviewStore) ||
+    (!isSupabaseServerConfiguredEnv() && process.env.NODE_ENV !== 'production');
+
+  const existenceCheck = await checkAnySuperAdminExists({
+    useDevPreviewStore: usePreview,
+  });
+
+  if (existenceCheck.exists) {
+    return {
+      ok: false,
+      errorCode: 'BOOTSTRAP_LOCKED',
+      error:
+        'Initial Super Admin setup is permanently locked because a Super Admin account already exists. Please sign in.',
+    };
+  }
+
+  const nowIso = new Date().toISOString();
+
+  if (usePreview) {
+    const store = getDevPreviewAdminStore();
+    const hasHq = store.schools.some(
+      (s) => s.code.toUpperCase() === MUALIM_HQ_SCHOOL_CODE
+    );
+    if (!hasHq) {
+      store.schools.push({
+        id: MUALIM_HQ_SCHOOL_ID,
+        code: MUALIM_HQ_SCHOOL_CODE,
+        name: MUALIM_HQ_SCHOOL_NAME,
+        city: 'Pakistan',
+        sharedLabTimeoutSec: 3600,
+        tenantKind: 'mualim_hq',
+        isActive: true,
+        labSetupPinSha256: null,
+        labSetupPinHint: null,
+        createdAt: nowIso,
+      });
+    }
+
+    const existingStaff = store.mualimStaff.find(
+      (m) => m.email.toLowerCase() === normalizedEmail
+    );
+    if (existingStaff) {
+      existingStaff.fullName = fullName;
+      existingStaff.role = 'super_admin';
+    } else {
+      store.mualimStaff.unshift({
+        userId: randomUUID(),
+        fullName,
+        email: normalizedEmail,
+        role: 'super_admin',
+        createdAt: nowIso,
+      });
+    }
+
+    return { ok: true, email: normalizedEmail };
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return {
+      ok: false,
+      errorCode: 'SERVER_ERROR',
+      error: 'Server authentication credentials are not configured.',
+    };
+  }
+
+  try {
+    const { createSupabaseServiceRoleClient } = await import(
+      '../supabase/server'
+    );
+    const supabaseAdmin = createSupabaseServiceRoleClient();
+
+    // Atomic re-check right before mutation
+    const { count: currentAdminCount, error: recountError } =
+      await supabaseAdmin
+        .from('profiles')
+        .select('id', { count: 'exact', head: true })
+        .eq('role', 'super_admin');
+
+    if (recountError && isMissingColumnError(recountError)) {
+      return {
+        ok: false,
+        errorCode: 'MIGRATION_0018_REQUIRED',
+        error:
+          'Database migration 0018 has not been applied yet. Paste supabase/migrations/0018_admin_portal_trials_subscriptions_and_devices.sql into your Supabase SQL Editor once, then click Create Super Admin Account again.',
+      };
+    }
+
+    if ((currentAdminCount ?? 0) > 0) {
+      return {
+        ok: false,
+        errorCode: 'BOOTSTRAP_LOCKED',
+        error:
+          'Initial Super Admin setup is permanently locked because a Super Admin account already exists. Please sign in.',
+      };
+    }
+
+    // Ensure MUALIM-HQ exists in public.schools
+    let hqSchoolId: string = MUALIM_HQ_SCHOOL_ID;
+    const hqUpsert = await supabaseAdmin
+      .from('schools')
+      .upsert(
+        {
+          id: MUALIM_HQ_SCHOOL_ID,
+          code: MUALIM_HQ_SCHOOL_CODE,
+          name: MUALIM_HQ_SCHOOL_NAME,
+          city: 'Pakistan',
+          shared_lab_timeout_sec: 3600,
+          tenant_kind: 'mualim_hq',
+          is_active: true,
+        },
+        { onConflict: 'code' }
+      )
+      .select('id')
+      .maybeSingle();
+
+    if (hqUpsert.error && isMissingColumnError(hqUpsert.error)) {
+      const legacyHq = await supabaseAdmin
+        .from('schools')
+        .upsert(
+          {
+            id: MUALIM_HQ_SCHOOL_ID,
+            code: MUALIM_HQ_SCHOOL_CODE,
+            name: MUALIM_HQ_SCHOOL_NAME,
+            city: 'Pakistan',
+            shared_lab_timeout_sec: 3600,
+          },
+          { onConflict: 'code' }
+        )
+        .select('id')
+        .maybeSingle();
+
+      if (legacyHq.data?.id) {
+        hqSchoolId = legacyHq.data.id;
+      }
+    } else if (hqUpsert.data?.id) {
+      hqSchoolId = hqUpsert.data.id;
+    }
+
+    let targetUserId = '';
+    let createdNewAuthUser = false;
+
+    const { data: createdData, error: createError } =
+      await supabaseAdmin.auth.admin.createUser({
+        email: normalizedEmail,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          full_name: fullName,
+          role: 'super_admin',
+          school_id: hqSchoolId,
+          school_code: MUALIM_HQ_SCHOOL_CODE,
+          cohort_label: 'Administration',
+        },
+      });
+
+    if (!createError && createdData.user) {
+      targetUserId = createdData.user.id;
+      createdNewAuthUser = true;
+    } else if (createError && isDuplicateEmailAuthError(createError)) {
+      // Email already exists in auth.users while 0 super_admins exist.
+      // Verify password ownership via throwaway stateless anon client before promoting.
+      const { createClient } = await import('@supabase/supabase-js');
+      const verifierClient = createClient(url, anonKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
+      const { data: signInData, error: signInError } =
+        await verifierClient.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
+
+      if (signInError || !signInData.user?.id) {
+        return {
+          ok: false,
+          errorCode: 'EXISTING_EMAIL_PASSWORD_MISMATCH',
+          error:
+            'An account with this email already exists. Enter its existing password to promote it to Super Admin, or choose another email address.',
+        };
+      }
+
+      targetUserId = signInData.user.id;
+      await supabaseAdmin.auth.admin
+        .updateUserById(targetUserId, {
+          email_confirm: true,
+          user_metadata: {
+            full_name: fullName,
+            role: 'super_admin',
+            school_id: hqSchoolId,
+            school_code: MUALIM_HQ_SCHOOL_CODE,
+            cohort_label: 'Administration',
+          },
+        })
+        .catch(() => null);
+    } else {
+      return {
+        ok: false,
+        errorCode: 'SERVER_ERROR',
+        error:
+          createError?.message ??
+          'Unable to create Super Admin account right now. Please retry.',
+      };
+    }
+
+    const { error: profileError } = await supabaseAdmin
+      .from('profiles')
+      .upsert(
+        {
+          id: targetUserId,
+          school_id: hqSchoolId,
+          role: 'super_admin',
+          full_name: fullName,
+          cohort_label: 'Administration',
+          urdu_support: false,
+        },
+        { onConflict: 'id' }
+      );
+
+    if (profileError) {
+      if (createdNewAuthUser) {
+        try {
+          await supabaseAdmin.auth.admin.deleteUser(targetUserId);
+        } catch {
+          // Non-fatal rollback cleanup failure.
+        }
+      }
+
+      const pgCode = String(profileError.code ?? '');
+      const pgMsg = String(profileError.message ?? '').toLowerCase();
+      if (
+        pgCode === '23514' ||
+        pgMsg.includes('profiles_role_check') ||
+        isMissingColumnError(profileError)
+      ) {
+        return {
+          ok: false,
+          errorCode: 'MIGRATION_0018_REQUIRED',
+          error:
+            'Database migration 0018 has not been applied yet. Paste supabase/migrations/0018_admin_portal_trials_subscriptions_and_devices.sql into your Supabase SQL Editor once, then click Create Super Admin Account again.',
+        };
+      }
+
+      return {
+        ok: false,
+        errorCode: 'SERVER_ERROR',
+        error:
+          'Unable to save Super Admin profile right now. Please check database permissions and retry.',
+      };
+    }
+
+    return { ok: true, email: normalizedEmail };
+  } catch {
+    return {
+      ok: false,
+      errorCode: 'SERVER_ERROR',
+      error: 'Unable to complete Super Admin bootstrap right now.',
+    };
+  }
 }

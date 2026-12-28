@@ -3689,6 +3689,246 @@
   }
 }
 
+/* ---------- Wave ADM-5: Dedicated /admin Self-Auth & One-Time First-Admin Bootstrap ---------- */
+.admin-auth-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f8fafc 0%, #f0fdfa 52%, #fffbeb 100%);
+  color: #0f172a;
+}
+
+.admin-auth-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px 56px;
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-auth-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-auth-header h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  color: #064e3b;
+}
+
+.admin-auth-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.admin-auth-migration-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-auth-migration-warn svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.admin-auth-migration-warn p {
+  margin: 4px 0 0;
+}
+
+.admin-auth-warn-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #78350f;
+}
+
+.admin-auth-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-auth-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.admin-auth-mode-pill.is-active {
+  background: #ffffff;
+  color: #0f766e;
+  border-color: #99f6e4;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.admin-auth-mode-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.24);
+}
+
+.admin-auth-bootstrap-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #99f6e4;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+  color: #115e59;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.admin-auth-bootstrap-banner svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #0f766e;
+}
+
+.admin-auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-auth-password-input {
+  padding-right: 46px;
+}
+
+.admin-auth-eye-btn {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+}
+
+.admin-auth-eye-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.admin-auth-eye-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.24);
+}
+
+.admin-auth-submit-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.admin-auth-switch-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-auth-switch-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.admin-auth-switch-head svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.admin-auth-switch-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #78350f;
+}
+
+.admin-auth-switch-copy {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #78350f;
+}
+
+.admin-auth-switch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-auth-quick-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .admin-auth-main {
+    padding: 20px 14px 36px;
+  }
+
+  .admin-auth-card {
+    padding: 20px;
+  }
+
+  .admin-auth-mode-switch,
+  .admin-auth-quick-links {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Print Hygiene ---------- */
 @media print {
   .public-shell-header,
@@ -3710,7 +3950,9 @@
   .admin-portal-topbar,
   .admin-ops-session-bar,
   .admin-tablist,
-  .admin-row-actions {
+  .admin-row-actions,
+  .admin-auth-mode-switch,
+  .admin-auth-submit-btn {
     display: none !important;
   }
 }
