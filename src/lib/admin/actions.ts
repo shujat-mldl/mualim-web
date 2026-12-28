@@ -28,6 +28,8 @@ import {
   computeIndependentLearnerEffectiveState,
   generateSchoolLabSetupPin,
   getDevPreviewAdminStore,
+  listAllSupabaseAuthUsers,
+  type SupabaseAdminAuthUser,
 } from './queries.ts';
 
 const ADMIN_ACTION_RATE_LIMIT_MAX = 60;
@@ -92,6 +94,10 @@ async function enforceSuperAdminGuard(
     };
   }
 
+  if (isProductionMissingServiceRole(authResult.session)) {
+    return PRODUCTION_MISSING_SERVICE_ROLE_FAILURE;
+  }
+
   return { ok: true, session: authResult.session };
 }
 
@@ -104,6 +110,131 @@ function isLiveSupabaseAdminMode(session: AuthenticatedSessionContext): boolean 
         process.env.SUPABASE_SERVICE_ROLE_KEY
     )
   );
+}
+
+function isProductionMissingServiceRole(
+  session: AuthenticatedSessionContext
+): boolean {
+  return (
+    !session.isDevPreview &&
+    process.env.NODE_ENV === 'production' &&
+    !isLiveSupabaseAdminMode(session)
+  );
+}
+
+const PRODUCTION_MISSING_SERVICE_ROLE_FAILURE: AdminActionFailure = {
+  ok: false,
+  errorCode: 'SERVER_ERROR',
+  error:
+    'Server authentication service-role key (SUPABASE_SERVICE_ROLE_KEY) is missing in production.',
+};
+
+function isMissingColumnError(
+  error: { code?: string; message?: string } | null | undefined
+): boolean {
+  if (!error) return false;
+  const code = String(error.code ?? '');
+  const message = String(error.message ?? '').toLowerCase();
+  return (
+    code === '42703' ||
+    code === 'PGRST204' ||
+    message.includes('column') ||
+    message.includes('schema cache')
+  );
+}
+
+async function findExistingAuthUserByEmail(
+  supabaseAdmin: ReturnType<
+    typeof import('../supabase/server').createSupabaseServiceRoleClient
+  >,
+  normalizedEmail: string
+): Promise<SupabaseAdminAuthUser | null> {
+  const target = normalizedEmail.trim().toLowerCase();
+  const users = await listAllSupabaseAuthUsers(supabaseAdmin);
+  return (
+    users.find(
+      (u) => typeof u.email === 'string' && u.email.trim().toLowerCase() === target
+    ) ?? null
+  );
+}
+
+/**
+ * Verifies live GoTrue password sign-in via a stateless throwaway anon client
+ * immediately after provisioning or password reset. If the first attempt fails,
+ * repairs via `updateUserById({ email, password, email_confirm: true })` and
+ * re-verifies before reporting success.
+ */
+async function verifyAndRepairGoTruePasswordLogin(params: {
+  supabaseAdmin: ReturnType<
+    typeof import('../supabase/server').createSupabaseServiceRoleClient
+  >;
+  userId: string;
+  email: string;
+  password: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) {
+    return {
+      ok: false,
+      error: 'Supabase authentication environment variables are not configured.',
+    };
+  }
+
+  try {
+    const { createClient } = await import('@supabase/supabase-js');
+    const createStatelessVerifier = () =>
+      createClient(url, anonKey, {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+          detectSessionInUrl: false,
+        },
+      });
+
+    const firstVerifier = createStatelessVerifier();
+    const firstAttempt = await firstVerifier.auth.signInWithPassword({
+      email: params.email,
+      password: params.password,
+    });
+
+    if (!firstAttempt.error && firstAttempt.data.user) {
+      await firstVerifier.auth.signOut().catch(() => null);
+      return { ok: true };
+    }
+
+    await params.supabaseAdmin.auth.admin.updateUserById(params.userId, {
+      email: params.email,
+      password: params.password,
+      email_confirm: true,
+    });
+
+    const secondVerifier = createStatelessVerifier();
+    const secondAttempt = await secondVerifier.auth.signInWithPassword({
+      email: params.email,
+      password: params.password,
+    });
+
+    if (!secondAttempt.error && secondAttempt.data.user) {
+      await secondVerifier.auth.signOut().catch(() => null);
+      return { ok: true };
+    }
+
+    return {
+      ok: false,
+      error:
+        secondAttempt.error?.message ??
+        'Supabase Auth could not verify password sign-in for this account.',
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Supabase Auth could not verify password sign-in for this account.',
+    };
+  }
 }
 
 async function revalidateAdminPortalPath(): Promise<void> {
@@ -208,6 +339,9 @@ export async function registerAdminSchoolAction(
   const nowIso = new Date().toISOString();
 
   if (!isLiveSupabaseAdminMode(guard.session)) {
+    if (isProductionMissingServiceRole(guard.session)) {
+      return PRODUCTION_MISSING_SERVICE_ROLE_FAILURE;
+    }
     const store = getDevPreviewAdminStore();
     const exists = store.schools.some(
       (s) => s.code.toUpperCase() === code.toUpperCase()
@@ -635,7 +769,7 @@ export interface ProvisionSchoolTeacherInput {
 }
 
 export type ProvisionSchoolTeacherResult =
-  | { ok: true; teacher: AdminSchoolTeacherRow }
+  | { ok: true; teacher: AdminSchoolTeacherRow; updatedExisting?: boolean }
   | AdminActionFailure;
 
 export async function provisionSchoolTeacherAction(
@@ -672,6 +806,9 @@ export async function provisionSchoolTeacherAction(
   const nowIso = new Date().toISOString();
 
   if (!isLiveSupabaseAdminMode(guard.session)) {
+    if (isProductionMissingServiceRole(guard.session)) {
+      return PRODUCTION_MISSING_SERVICE_ROLE_FAILURE;
+    }
     const store = getDevPreviewAdminStore();
     const school = store.schools.find((s) => s.id === schoolId);
     if (!school || school.tenantKind !== 'school') {
@@ -682,14 +819,48 @@ export async function provisionSchoolTeacherAction(
       };
     }
 
-    const emailTaken =
-      store.teachers.some((t) => t.email.toLowerCase() === email) ||
-      store.mualimStaff.some((m) => m.email.toLowerCase() === email);
-    if (emailTaken) {
+    const existingStaff = store.mualimStaff.find(
+      (m) => m.email.toLowerCase() === email
+    );
+    if (existingStaff) {
+      if (existingStaff.role === 'super_admin') {
+        return {
+          ok: false,
+          errorCode: 'CANNOT_REMOVE_SUPER_ADMIN',
+          error:
+            'This email belongs to a Super Admin account and cannot be reassigned as a school teacher.',
+        };
+      }
       return {
         ok: false,
         errorCode: 'DUPLICATE_EMAIL',
-        error: 'An account with this email address already exists.',
+        error:
+          'This email belongs to a Mualim Staff account and cannot be reassigned to a partner school.',
+      };
+    }
+
+    const existingTeacher = store.teachers.find(
+      (t) => t.email.toLowerCase() === email
+    );
+    if (existingTeacher) {
+      existingTeacher.fullName = fullName;
+      existingTeacher.role = role;
+      existingTeacher.schoolId = school.id;
+      await revalidateAdminPortalPath();
+      return {
+        ok: true,
+        teacher: {
+          userId: existingTeacher.userId,
+          fullName: existingTeacher.fullName,
+          email: existingTeacher.email,
+          role: existingTeacher.role,
+          schoolId: school.id,
+          schoolCode: school.code,
+          schoolName: school.name,
+          authConfirmed: true,
+          createdAt: existingTeacher.createdAt,
+        },
+        updatedExisting: true,
       };
     }
 
@@ -714,8 +885,10 @@ export async function provisionSchoolTeacherAction(
         schoolId: school.id,
         schoolCode: school.code,
         schoolName: school.name,
+        authConfirmed: true,
         createdAt: nowIso,
       },
+      updatedExisting: false,
     };
   }
 
@@ -745,11 +918,21 @@ export async function provisionSchoolTeacherAction(
       };
     }
 
+    let targetUserId = '';
+    let targetCreatedAt = nowIso;
+    let createdNewAuthUser = false;
+    let updatedExisting = false;
+
     const { data: createdData, error: createError } =
       await supabaseAdmin.auth.admin.createUser({
         email,
         password,
         email_confirm: true,
+        app_metadata: {
+          mualim_role: role,
+          school_id: school.id,
+          school_code: school.code,
+        },
         user_metadata: {
           school_id: school.id,
           school_code: school.code,
@@ -759,14 +942,81 @@ export async function provisionSchoolTeacherAction(
         },
       });
 
-    if (createError || !createdData.user) {
-      if (createError && isDuplicateAuthEmailError(createError)) {
+    if (!createError && createdData.user) {
+      targetUserId = createdData.user.id;
+      targetCreatedAt = createdData.user.created_at ?? nowIso;
+      createdNewAuthUser = true;
+    } else if (createError && isDuplicateAuthEmailError(createError)) {
+      const existingUser = await findExistingAuthUserByEmail(
+        supabaseAdmin,
+        email
+      );
+      if (!existingUser) {
         return {
           ok: false,
           errorCode: 'DUPLICATE_EMAIL',
           error: 'An account with this email address already exists.',
         };
       }
+
+      const { data: existingProfile } = await supabaseAdmin
+        .from('profiles')
+        .select('id, role')
+        .eq('id', existingUser.id)
+        .maybeSingle();
+
+      if (existingProfile?.role === 'super_admin') {
+        return {
+          ok: false,
+          errorCode: 'CANNOT_REMOVE_SUPER_ADMIN',
+          error:
+            'This email belongs to a Super Admin account and cannot be reassigned as a school teacher.',
+        };
+      }
+      if (existingProfile?.role === 'mualim_staff') {
+        return {
+          ok: false,
+          errorCode: 'DUPLICATE_EMAIL',
+          error:
+            'This email belongs to a Mualim Staff account and cannot be reassigned to a partner school.',
+        };
+      }
+
+      const { error: updateAuthError } =
+        await supabaseAdmin.auth.admin.updateUserById(existingUser.id, {
+          email,
+          password,
+          email_confirm: true,
+          app_metadata: {
+            ...(existingUser.app_metadata ?? {}),
+            mualim_role: role,
+            school_id: school.id,
+            school_code: school.code,
+          },
+          user_metadata: {
+            ...(existingUser.user_metadata ?? {}),
+            school_id: school.id,
+            school_code: school.code,
+            full_name: fullName,
+            cohort_label: 'Faculty',
+            role,
+          },
+        });
+
+      if (updateAuthError) {
+        return {
+          ok: false,
+          errorCode: 'SERVER_ERROR',
+          error:
+            updateAuthError.message ??
+            'Unable to repair existing teacher credentials right now.',
+        };
+      }
+
+      targetUserId = existingUser.id;
+      targetCreatedAt = existingUser.created_at ?? nowIso;
+      updatedExisting = true;
+    } else {
       return {
         ok: false,
         errorCode: 'SERVER_ERROR',
@@ -775,12 +1025,11 @@ export async function provisionSchoolTeacherAction(
       };
     }
 
-    const createdUser = createdData.user;
     const { error: profileError } = await supabaseAdmin
       .from('profiles')
       .upsert(
         {
-          id: createdUser.id,
+          id: targetUserId,
           school_id: school.id,
           role,
           full_name: fullName,
@@ -791,10 +1040,12 @@ export async function provisionSchoolTeacherAction(
       );
 
     if (profileError) {
-      try {
-        await supabaseAdmin.auth.admin.deleteUser(createdUser.id);
-      } catch {
-        // Ignore cleanup failure; server error is returned below.
+      if (createdNewAuthUser) {
+        try {
+          await supabaseAdmin.auth.admin.deleteUser(targetUserId);
+        } catch {
+          // Ignore cleanup failure; server error is returned below.
+        }
       }
       return {
         ok: false,
@@ -804,19 +1055,42 @@ export async function provisionSchoolTeacherAction(
       };
     }
 
+    const handshake = await verifyAndRepairGoTruePasswordLogin({
+      supabaseAdmin,
+      userId: targetUserId,
+      email,
+      password,
+    });
+    if (!handshake.ok) {
+      if (createdNewAuthUser) {
+        try {
+          await supabaseAdmin.auth.admin.deleteUser(targetUserId);
+        } catch {
+          // Non-fatal rollback cleanup.
+        }
+      }
+      return {
+        ok: false,
+        errorCode: 'SERVER_ERROR',
+        error: handshake.error,
+      };
+    }
+
     await revalidateAdminPortalPath();
     return {
       ok: true,
       teacher: {
-        userId: createdUser.id,
+        userId: targetUserId,
         fullName,
         email,
         role,
         schoolId: school.id,
         schoolCode: school.code,
         schoolName: school.name,
-        createdAt: createdUser.created_at ?? nowIso,
+        authConfirmed: true,
+        createdAt: targetCreatedAt,
       },
+      updatedExisting,
     };
   } catch {
     return {
@@ -850,7 +1124,7 @@ export interface ProvisionMualimStaffInput {
 }
 
 export type ProvisionMualimStaffResult =
-  | { ok: true; staff: AdminMualimStaffRow }
+  | { ok: true; staff: AdminMualimStaffRow; updatedExisting?: boolean }
   | AdminActionFailure;
 
 export async function provisionMualimStaffAction(
@@ -887,16 +1161,58 @@ export async function provisionMualimStaffAction(
   const nowIso = new Date().toISOString();
 
   if (!isLiveSupabaseAdminMode(guard.session)) {
+    if (isProductionMissingServiceRole(guard.session)) {
+      return PRODUCTION_MISSING_SERVICE_ROLE_FAILURE;
+    }
     const store = getDevPreviewAdminStore();
-    const emailTaken =
-      store.mualimStaff.some((m) => m.email.toLowerCase() === email) ||
-      store.teachers.some((t) => t.email.toLowerCase() === email);
-    if (emailTaken) {
+
+    const existingStaff = store.mualimStaff.find(
+      (m) => m.email.toLowerCase() === email
+    );
+    if (existingStaff) {
+      if (existingStaff.role === 'super_admin') {
+        return {
+          ok: false,
+          errorCode: 'CANNOT_REMOVE_SUPER_ADMIN',
+          error:
+            'This email belongs to a Super Admin account and already has unrestricted access.',
+        };
+      }
+      existingStaff.fullName = fullName;
+      await revalidateAdminPortalPath();
       return {
-        ok: false,
-        errorCode: 'DUPLICATE_EMAIL',
-        error: 'An account with this email address already exists.',
+        ok: true,
+        staff: {
+          ...existingStaff,
+          authConfirmed: true,
+        },
+        updatedExisting: true,
       };
+    }
+
+    const existingTeacherIdx = store.teachers.findIndex(
+      (t) => t.email.toLowerCase() === email
+    );
+    if (existingTeacherIdx !== -1) {
+      const moved = store.teachers[existingTeacherIdx]!;
+      store.teachers.splice(existingTeacherIdx, 1);
+      const promotedStaff: AdminMualimStaffRow = {
+        userId: moved.userId,
+        fullName,
+        email,
+        role: 'mualim_staff',
+        authConfirmed: true,
+        createdAt: moved.createdAt,
+      };
+      store.mualimStaff.push({
+        userId: promotedStaff.userId,
+        fullName: promotedStaff.fullName,
+        email: promotedStaff.email,
+        role: 'mualim_staff',
+        createdAt: promotedStaff.createdAt,
+      });
+      await revalidateAdminPortalPath();
+      return { ok: true, staff: promotedStaff, updatedExisting: true };
     }
 
     const userId = randomUUID();
@@ -905,12 +1221,19 @@ export async function provisionMualimStaffAction(
       fullName,
       email,
       role: 'mualim_staff',
+      authConfirmed: true,
       createdAt: nowIso,
     };
-    store.mualimStaff.push(newStaff);
+    store.mualimStaff.push({
+      userId,
+      fullName,
+      email,
+      role: 'mualim_staff',
+      createdAt: nowIso,
+    });
 
     await revalidateAdminPortalPath();
-    return { ok: true, staff: newStaff };
+    return { ok: true, staff: newStaff, updatedExisting: false };
   }
 
   try {
@@ -919,7 +1242,8 @@ export async function provisionMualimStaffAction(
     );
     const supabaseAdmin = createSupabaseServiceRoleClient();
 
-    const { data: hqSchool, error: hqError } = await supabaseAdmin
+    let hqSchoolId: string = MUALIM_HQ_SCHOOL_ID;
+    const hqUpsert = await supabaseAdmin
       .from('schools')
       .upsert(
         {
@@ -934,23 +1258,59 @@ export async function provisionMualimStaffAction(
         { onConflict: 'code' }
       )
       .select('id, code, name')
-      .single();
+      .maybeSingle();
 
-    if (hqError || !hqSchool) {
+    if (hqUpsert.error && isMissingColumnError(hqUpsert.error)) {
+      const legacyHq = await supabaseAdmin
+        .from('schools')
+        .upsert(
+          {
+            id: MUALIM_HQ_SCHOOL_ID,
+            code: MUALIM_HQ_SCHOOL_CODE,
+            name: MUALIM_HQ_SCHOOL_NAME,
+            city: 'Pakistan',
+            shared_lab_timeout_sec: 3600,
+          },
+          { onConflict: 'code' }
+        )
+        .select('id, code, name')
+        .maybeSingle();
+
+      if (legacyHq.error || !legacyHq.data) {
+        return {
+          ok: false,
+          errorCode: 'SERVER_ERROR',
+          error: 'Unable to locate MUALIM-HQ tenant for staff provisioning.',
+        };
+      }
+      hqSchoolId = legacyHq.data.id;
+    } else if (hqUpsert.error || !hqUpsert.data) {
       return {
         ok: false,
         errorCode: 'SERVER_ERROR',
         error: 'Unable to locate MUALIM-HQ tenant for staff provisioning.',
       };
+    } else {
+      hqSchoolId = hqUpsert.data.id;
     }
+
+    let targetUserId = '';
+    let targetCreatedAt = nowIso;
+    let createdNewAuthUser = false;
+    let updatedExisting = false;
 
     const { data: createdData, error: createError } =
       await supabaseAdmin.auth.admin.createUser({
         email,
         password,
         email_confirm: true,
+        app_metadata: {
+          mualim_role: 'mualim_staff',
+          school_id: hqSchoolId,
+          school_code: MUALIM_HQ_SCHOOL_CODE,
+        },
         user_metadata: {
-          school_id: hqSchool.id,
+          school_id: hqSchoolId,
           school_code: MUALIM_HQ_SCHOOL_CODE,
           full_name: fullName,
           cohort_label: 'Mualim Staff',
@@ -958,14 +1318,73 @@ export async function provisionMualimStaffAction(
         },
       });
 
-    if (createError || !createdData.user) {
-      if (createError && isDuplicateAuthEmailError(createError)) {
+    if (!createError && createdData.user) {
+      targetUserId = createdData.user.id;
+      targetCreatedAt = createdData.user.created_at ?? nowIso;
+      createdNewAuthUser = true;
+    } else if (createError && isDuplicateAuthEmailError(createError)) {
+      const existingUser = await findExistingAuthUserByEmail(
+        supabaseAdmin,
+        email
+      );
+      if (!existingUser) {
         return {
           ok: false,
           errorCode: 'DUPLICATE_EMAIL',
           error: 'An account with this email address already exists.',
         };
       }
+
+      const { data: existingProfile } = await supabaseAdmin
+        .from('profiles')
+        .select('id, role')
+        .eq('id', existingUser.id)
+        .maybeSingle();
+
+      if (existingProfile?.role === 'super_admin') {
+        return {
+          ok: false,
+          errorCode: 'CANNOT_REMOVE_SUPER_ADMIN',
+          error:
+            'This email belongs to a Super Admin account and already has unrestricted access.',
+        };
+      }
+
+      const { error: updateAuthError } =
+        await supabaseAdmin.auth.admin.updateUserById(existingUser.id, {
+          email,
+          password,
+          email_confirm: true,
+          app_metadata: {
+            ...(existingUser.app_metadata ?? {}),
+            mualim_role: 'mualim_staff',
+            school_id: hqSchoolId,
+            school_code: MUALIM_HQ_SCHOOL_CODE,
+          },
+          user_metadata: {
+            ...(existingUser.user_metadata ?? {}),
+            school_id: hqSchoolId,
+            school_code: MUALIM_HQ_SCHOOL_CODE,
+            full_name: fullName,
+            cohort_label: 'Mualim Staff',
+            role: 'mualim_staff',
+          },
+        });
+
+      if (updateAuthError) {
+        return {
+          ok: false,
+          errorCode: 'SERVER_ERROR',
+          error:
+            updateAuthError.message ??
+            'Unable to update existing Mualim Staff credentials right now.',
+        };
+      }
+
+      targetUserId = existingUser.id;
+      targetCreatedAt = existingUser.created_at ?? nowIso;
+      updatedExisting = true;
+    } else {
       return {
         ok: false,
         errorCode: 'SERVER_ERROR',
@@ -975,13 +1394,12 @@ export async function provisionMualimStaffAction(
       };
     }
 
-    const createdUser = createdData.user;
     const { error: profileError } = await supabaseAdmin
       .from('profiles')
       .upsert(
         {
-          id: createdUser.id,
-          school_id: hqSchool.id,
+          id: targetUserId,
+          school_id: hqSchoolId,
           role: 'mualim_staff',
           full_name: fullName,
           cohort_label: 'Mualim Staff',
@@ -991,10 +1409,12 @@ export async function provisionMualimStaffAction(
       );
 
     if (profileError) {
-      try {
-        await supabaseAdmin.auth.admin.deleteUser(createdUser.id);
-      } catch {
-        // Ignore cleanup failure; error returned below.
+      if (createdNewAuthUser) {
+        try {
+          await supabaseAdmin.auth.admin.deleteUser(targetUserId);
+        } catch {
+          // Ignore cleanup failure; error returned below.
+        }
       }
       return {
         ok: false,
@@ -1003,16 +1423,39 @@ export async function provisionMualimStaffAction(
       };
     }
 
+    const handshake = await verifyAndRepairGoTruePasswordLogin({
+      supabaseAdmin,
+      userId: targetUserId,
+      email,
+      password,
+    });
+    if (!handshake.ok) {
+      if (createdNewAuthUser) {
+        try {
+          await supabaseAdmin.auth.admin.deleteUser(targetUserId);
+        } catch {
+          // Non-fatal rollback cleanup.
+        }
+      }
+      return {
+        ok: false,
+        errorCode: 'SERVER_ERROR',
+        error: handshake.error,
+      };
+    }
+
     await revalidateAdminPortalPath();
     return {
       ok: true,
       staff: {
-        userId: createdUser.id,
+        userId: targetUserId,
         fullName,
         email,
         role: 'mualim_staff',
-        createdAt: createdUser.created_at ?? nowIso,
+        authConfirmed: true,
+        createdAt: targetCreatedAt,
       },
+      updatedExisting,
     };
   } catch {
     return {
@@ -2045,6 +2488,171 @@ export async function revokeSchoolLabWorkstationAction(
       ok: false,
       errorCode: 'SERVER_ERROR',
       error: 'Unable to revoke school lab workstation right now.',
+    };
+  }
+}
+
+// ============================================================================
+// 12. Reset Admin-Managed Account Password (Staff, Teacher & Self Super Admin)
+// ============================================================================
+const resetManagedPasswordSchema = z.object({
+  targetUserId: z.string().trim().min(1, 'Target user ID is required.'),
+  newPassword: z
+    .string()
+    .min(8, 'Password must be at least 8 characters long.')
+    .max(72, 'Password must be 72 characters or fewer.'),
+});
+
+export interface ResetAdminAccountPasswordInput {
+  targetUserId: string;
+  newPassword: string;
+}
+
+export type ResetAdminAccountPasswordResult =
+  | { ok: true; userId: string; email: string }
+  | AdminActionFailure;
+
+export async function resetAdminManagedAccountPasswordAction(
+  input: ResetAdminAccountPasswordInput,
+  authOverride?: ResolveSessionContextOptions
+): Promise<ResetAdminAccountPasswordResult> {
+  const guard = await enforceSuperAdminGuard(authOverride);
+  if (!guard.ok) return guard;
+
+  const parsed = resetManagedPasswordSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      errorCode: 'VALIDATION_ERROR',
+      error: parsed.error.issues[0]?.message ?? 'Invalid password reset input.',
+    };
+  }
+
+  const { targetUserId, newPassword } = parsed.data;
+
+  if (!isLiveSupabaseAdminMode(guard.session)) {
+    if (isProductionMissingServiceRole(guard.session)) {
+      return PRODUCTION_MISSING_SERVICE_ROLE_FAILURE;
+    }
+    const store = getDevPreviewAdminStore();
+
+    const staffMatch = store.mualimStaff.find((m) => m.userId === targetUserId);
+    if (staffMatch) {
+      if (
+        staffMatch.role === 'super_admin' &&
+        targetUserId !== guard.session.userId
+      ) {
+        return {
+          ok: false,
+          errorCode: 'CANNOT_REMOVE_SUPER_ADMIN',
+          error:
+            'Another Super Admin password cannot be modified from this panel.',
+        };
+      }
+      await revalidateAdminPortalPath();
+      return { ok: true, userId: targetUserId, email: staffMatch.email };
+    }
+
+    const teacherMatch = store.teachers.find((t) => t.userId === targetUserId);
+    if (teacherMatch) {
+      await revalidateAdminPortalPath();
+      return { ok: true, userId: targetUserId, email: teacherMatch.email };
+    }
+
+    const indMatch = store.independentLearners.find(
+      (l) => l.userId === targetUserId
+    );
+    if (indMatch) {
+      await revalidateAdminPortalPath();
+      return { ok: true, userId: targetUserId, email: indMatch.email };
+    }
+
+    return {
+      ok: false,
+      errorCode: 'STAFF_NOT_FOUND',
+      error: 'Target account was not found.',
+    };
+  }
+
+  try {
+    const { createSupabaseServiceRoleClient } = await import(
+      '../supabase/server'
+    );
+    const supabaseAdmin = createSupabaseServiceRoleClient();
+
+    const { data: targetProfile } = await supabaseAdmin
+      .from('profiles')
+      .select('id, role')
+      .eq('id', targetUserId)
+      .maybeSingle();
+
+    if (
+      targetProfile?.role === 'super_admin' &&
+      targetUserId !== guard.session.userId
+    ) {
+      return {
+        ok: false,
+        errorCode: 'CANNOT_REMOVE_SUPER_ADMIN',
+        error:
+          'Another Super Admin password cannot be modified from this panel.',
+      };
+    }
+
+    const { data: authLookup, error: lookupError } =
+      await supabaseAdmin.auth.admin.getUserById(targetUserId);
+
+    if (lookupError || !authLookup?.user) {
+      return {
+        ok: false,
+        errorCode: 'STAFF_NOT_FOUND',
+        error: 'Target authentication account was not found.',
+      };
+    }
+
+    const targetEmail = (authLookup.user.email ?? '').trim().toLowerCase();
+
+    const { error: updateError } =
+      await supabaseAdmin.auth.admin.updateUserById(targetUserId, {
+        password: newPassword,
+        email_confirm: true,
+      });
+
+    if (updateError) {
+      return {
+        ok: false,
+        errorCode: 'SERVER_ERROR',
+        error:
+          updateError.message ?? 'Unable to reset account password right now.',
+      };
+    }
+
+    if (targetEmail) {
+      const handshake = await verifyAndRepairGoTruePasswordLogin({
+        supabaseAdmin,
+        userId: targetUserId,
+        email: targetEmail,
+        password: newPassword,
+      });
+      if (!handshake.ok) {
+        return {
+          ok: false,
+          errorCode: 'SERVER_ERROR',
+          error: handshake.error,
+        };
+      }
+    }
+
+    await revalidateAdminPortalPath();
+    return {
+      ok: true,
+      userId: targetUserId,
+      email: targetEmail,
+    };
+  } catch {
+    return {
+      ok: false,
+      errorCode: 'SERVER_ERROR',
+      error: 'Unable to reset account password right now. Please retry.',
     };
   }
 }

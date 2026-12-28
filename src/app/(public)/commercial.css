@@ -3967,6 +3967,55 @@
   }
 }
 
+/* ---------- Wave ADM-7: Inline Password Reset Bar & Wrapped Action Pills ---------- */
+.admin-row-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-inline-reset-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #99f6e4;
+  background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+}
+
+.admin-inline-reset-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-inline-reset-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-inline-reset-controls .admin-btn-primary {
+  min-height: 40px;
+}
+
+@media (max-width: 640px) {
+  .admin-inline-reset-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-inline-reset-controls .admin-btn-primary,
+  .admin-row-actions-wrap .admin-btn-secondary,
+  .admin-row-actions-wrap .admin-btn-danger {
+    min-height: 44px;
+  }
+}
+
 /* ---------- Print Hygiene ---------- */
 @media print {
   .public-shell-header,

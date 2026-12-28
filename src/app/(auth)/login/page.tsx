@@ -609,14 +609,63 @@ export default function LoginPage() {
       }
 
       const supabase = createSupabaseBrowserClient();
-      const { data: authData, error: authError } =
-        await supabase.auth.signInWithPassword({
-          email: loginEmail,
-          password,
-        });
+      const firstAttempt = await supabase.auth.signInWithPassword({
+        email: loginEmail,
+        password,
+      });
 
-      if (authError || !authData.user) {
-        setFormError(authError?.message ?? 'Invalid email address or password.');
+      let activeUser = firstAttempt.data.user;
+      let activeError = firstAttempt.error;
+
+      if (
+        (activeError || !activeUser) &&
+        (sourceMode === 'mualim_staff' ||
+          sourceMode === 'teacher' ||
+          sourceMode === 'auto_email_fallback')
+      ) {
+        const diagResponse = await fetch('/api/auth/staff-signin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify({
+            email: loginEmail,
+            audience: sourceMode,
+          }),
+        }).catch(() => null);
+
+        if (diagResponse && diagResponse.ok) {
+          const diagPayload = (await diagResponse.json().catch(() => null)) as {
+            ok?: boolean;
+            status?: string;
+            message?: string;
+          } | null;
+
+          if (diagPayload?.ok) {
+            if (diagPayload.status === 'repaired_retry_signin') {
+              const retryAttempt = await supabase.auth.signInWithPassword({
+                email: loginEmail,
+                password,
+              });
+              activeUser = retryAttempt.data.user;
+              activeError = retryAttempt.error;
+            }
+
+            if (
+              (activeError || !activeUser) &&
+              typeof diagPayload.message === 'string' &&
+              diagPayload.message.trim()
+            ) {
+              setFormError(diagPayload.message);
+              return;
+            }
+          }
+        }
+      }
+
+      if (activeError || !activeUser) {
+        setFormError(
+          activeError?.message ?? 'Invalid email address or password.'
+        );
         return;
       }
 

@@ -404,18 +404,19 @@ export function buildDashboardDataFromDevStore(
       schoolId: t.schoolId,
       schoolCode: school?.code ?? 'SCHOOL',
       schoolName: school?.name ?? 'Partner School',
+      authConfirmed: true,
       createdAt: t.createdAt,
     };
   });
 
-  const mualimStaff: AdminMualimStaffRow[] = [...store.mualimStaff].sort(
-    (a, b) => {
+  const mualimStaff: AdminMualimStaffRow[] = [...store.mualimStaff]
+    .map((m) => ({ ...m, authConfirmed: true }))
+    .sort((a, b) => {
       if (a.role !== b.role) {
         return a.role === 'super_admin' ? -1 : 1;
       }
       return a.fullName.localeCompare(b.fullName);
-    }
-  );
+    });
 
   const independentLearners: AdminIndependentLearnerRow[] =
     store.independentLearners.map((learner) => {
@@ -557,6 +558,67 @@ function isMissingColumnOrTableError(
   );
 }
 
+export interface SupabaseAdminAuthUser {
+  id: string;
+  email?: string | null;
+  email_confirmed_at?: string | null;
+  created_at?: string | null;
+  app_metadata?: Record<string, unknown> | null;
+  user_metadata?: Record<string, unknown> | null;
+}
+
+/**
+ * Paginates `supabaseAdmin.auth.admin.listUsers` across up to `maxPages` pages
+ * so directories and staff/teacher lookups never miss users past page 1.
+ * Deduplicates by user ID and never throws if the admin Auth API errors.
+ */
+export async function listAllSupabaseAuthUsers(
+  supabaseAdmin: {
+    auth: {
+      admin: {
+        listUsers: (params: {
+          page: number;
+          perPage: number;
+        }) => Promise<{
+          data?: { users?: SupabaseAdminAuthUser[] } | null;
+          error?: unknown;
+        }>;
+      };
+    };
+  },
+  maxPages = 10,
+  perPage = 1000
+): Promise<SupabaseAdminAuthUser[]> {
+  const seen = new Map<string, SupabaseAdminAuthUser>();
+  const boundedMaxPages = Math.max(1, maxPages);
+  const boundedPerPage = Math.max(1, Math.min(1000, perPage));
+
+  for (let page = 1; page <= boundedMaxPages; page += 1) {
+    try {
+      const res = await supabaseAdmin.auth.admin.listUsers({
+        page,
+        perPage: boundedPerPage,
+      });
+      if (res.error) {
+        break;
+      }
+      const batch = res.data?.users ?? [];
+      for (const user of batch) {
+        if (user && typeof user.id === 'string' && user.id.length > 0) {
+          seen.set(user.id, user);
+        }
+      }
+      if (batch.length < boundedPerPage) {
+        break;
+      }
+    } catch {
+      break;
+    }
+  }
+
+  return [...seen.values()];
+}
+
 /**
  * Loads the complete 4-tab Super-Admin Portal dataset.
  * Strictly verifies `adminSession.role === 'super_admin'`.
@@ -616,13 +678,13 @@ export async function loadAdminPortalDashboardData(
     rawSchools = fullSchoolsQuery.data ?? [];
   }
 
-  // 2. Load profiles, subscriptions, devices, lab workstations, and Auth users in parallel
+  // 2. Load profiles, subscriptions, devices, lab workstations, and all Auth users in parallel
   const [
     profilesRes,
     subsRes,
     devicesRes,
     workstationsRes,
-    authUsersRes,
+    authUsers,
   ] = await Promise.all([
     supabaseAdmin
       .from('profiles')
@@ -642,16 +704,15 @@ export async function loadAdminPortalDashboardData(
       .select(
         'id, school_id, station_label, revoked_at, last_seen_at, created_at'
       ),
-    supabaseAdmin.auth.admin
-      .listUsers({ page: 1, perPage: 1000 })
-      .catch(() => ({ data: { users: [] }, error: null })),
+    listAllSupabaseAuthUsers(supabaseAdmin),
   ]);
 
+  const authUserById = new Map<string, SupabaseAdminAuthUser>();
   const emailByUserId = new Map<string, string>();
   const createdAtByUserId = new Map<string, string>();
-  const authUsers = authUsersRes.data?.users ?? [];
   for (const authUser of authUsers) {
     if (authUser.id) {
+      authUserById.set(authUser.id, authUser);
       emailByUserId.set(authUser.id, authUser.email ?? '');
       if (authUser.created_at) {
         createdAtByUserId.set(authUser.id, authUser.created_at);
@@ -723,20 +784,25 @@ export async function loadAdminPortalDashboardData(
 
   const teachers: AdminSchoolTeacherRow[] = [];
   const mualimStaff: AdminMualimStaffRow[] = [];
+  const seenMualimStaffIds = new Set<string>();
   const independentLearners: AdminIndependentLearnerRow[] = [];
 
   for (const profile of profiles) {
     const school = schoolMetaById.get(profile.school_id);
     const role = (profile.role ?? 'student').trim().toLowerCase();
     const email = emailByUserId.get(profile.id) ?? '';
+    const authUser = authUserById.get(profile.id);
+    const authConfirmed = Boolean(email && authUser?.email_confirmed_at);
     const createdAt = createdAtByUserId.get(profile.id) ?? profile.updated_at;
 
     if (role === 'super_admin' || role === 'mualim_staff') {
+      seenMualimStaffIds.add(profile.id);
       mualimStaff.push({
         userId: profile.id,
         fullName: profile.full_name,
         email,
         role: role === 'super_admin' ? 'super_admin' : 'mualim_staff',
+        authConfirmed,
         createdAt,
       });
       continue;
@@ -805,6 +871,7 @@ export async function loadAdminPortalDashboardData(
         schoolId: profile.school_id,
         schoolCode: school?.code ?? 'SCHOOL',
         schoolName: school?.name ?? 'Partner School',
+        authConfirmed,
         createdAt,
       });
     } else {
@@ -813,6 +880,73 @@ export async function loadAdminPortalDashboardData(
         (studentCountBySchool.get(profile.school_id) ?? 0) + 1
       );
     }
+  }
+
+  // Self-heal orphaned MUALIM-HQ staff Auth users whose profile upsert was interrupted
+  // or defaulted to 'student' by handle_new_user(). Never downgrades a super_admin.
+  for (const authUser of authUsers) {
+    if (!authUser.id || seenMualimStaffIds.has(authUser.id)) {
+      continue;
+    }
+    const existingProfile = profileById.get(authUser.id);
+    if (
+      existingProfile &&
+      (existingProfile.role ?? '').trim().toLowerCase() === 'super_admin'
+    ) {
+      continue;
+    }
+
+    const appRole =
+      typeof authUser.app_metadata?.mualim_role === 'string'
+        ? authUser.app_metadata.mualim_role.trim().toLowerCase()
+        : '';
+    const legacyMetaStaff =
+      typeof authUser.user_metadata?.role === 'string' &&
+      authUser.user_metadata.role.trim().toLowerCase() === 'mualim_staff' &&
+      typeof authUser.user_metadata?.school_code === 'string' &&
+      authUser.user_metadata.school_code.trim().toUpperCase() ===
+        MUALIM_HQ_SCHOOL_CODE;
+
+    if (appRole !== 'mualim_staff' && !legacyMetaStaff) {
+      continue;
+    }
+
+    const resolvedFullName =
+      existingProfile?.full_name?.trim() ||
+      (typeof authUser.user_metadata?.full_name === 'string'
+        ? authUser.user_metadata.full_name.trim()
+        : '') ||
+      'Mualim Staff';
+
+    try {
+      await supabaseAdmin.from('profiles').upsert(
+        {
+          id: authUser.id,
+          school_id: mualimHqSchoolId,
+          role: 'mualim_staff',
+          full_name: resolvedFullName,
+          cohort_label: 'Mualim Staff',
+          urdu_support: false,
+        },
+        { onConflict: 'id' }
+      );
+    } catch {
+      // Non-fatal self-heal error; still surface the staff member in the directory.
+    }
+
+    const email = authUser.email ?? '';
+    seenMualimStaffIds.add(authUser.id);
+    mualimStaff.push({
+      userId: authUser.id,
+      fullName: resolvedFullName,
+      email,
+      role: 'mualim_staff',
+      authConfirmed: Boolean(email && authUser.email_confirmed_at),
+      createdAt:
+        authUser.created_at ??
+        existingProfile?.updated_at ??
+        new Date(nowMs).toISOString(),
+    });
   }
 
   const personalDevices: AdminStudentPersonalDeviceRow[] = deviceRows.map(

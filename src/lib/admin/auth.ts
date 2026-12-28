@@ -54,6 +54,32 @@ export function parseSuperAdminEmailAllowlist(rawEnv?: string): Set<string> {
   return result;
 }
 
+const SERVER_PROVISIONED_ROLES = new Set<SystemUserRole>([
+  'super_admin',
+  'mualim_staff',
+  'teacher',
+  'coordinator',
+]);
+
+/**
+ * Extracts a server-provisioned role strictly from Supabase's server-only
+ * `app_metadata.mualim_role` field (writable ONLY via service_role).
+ * NEVER reads or trusts client-writable `user_metadata.role`.
+ */
+export function extractTrustedAppMetadataRole(
+  appMetadata: Record<string, unknown> | null | undefined
+): SystemUserRole | null {
+  if (!appMetadata || typeof appMetadata !== 'object') {
+    return null;
+  }
+  const raw = appMetadata.mualim_role;
+  if (typeof raw !== 'string') {
+    return null;
+  }
+  const normalized = raw.trim().toLowerCase() as SystemUserRole;
+  return SERVER_PROVISIONED_ROLES.has(normalized) ? normalized : null;
+}
+
 export function resolveDestinationForRole(
   role: SystemUserRole
 ): SessionDestinationPath {
@@ -325,6 +351,56 @@ export async function resolveAuthenticatedSessionContext(
       schoolName = MUALIM_HQ_SCHOOL_NAME;
       tenantKind = 'mualim_hq';
       isSchoolActive = true;
+    }
+  }
+
+  // Server-only app_metadata.mualim_role self-healing (never trusts user_metadata.role).
+  const trustedAppRole = extractTrustedAppMetadataRole(
+    user.app_metadata as Record<string, unknown> | undefined
+  );
+  if (
+    trustedAppRole &&
+    (!profile || normalizeSystemUserRole(profile.role) === 'student') &&
+    !isAllowlistedSuperAdmin
+  ) {
+    const appMetaSchoolId =
+      typeof user.app_metadata?.school_id === 'string'
+        ? user.app_metadata.school_id.trim()
+        : '';
+    const targetSchoolId =
+      profile?.school_id ||
+      appMetaSchoolId ||
+      (trustedAppRole === 'mualim_staff' || trustedAppRole === 'super_admin'
+        ? MUALIM_HQ_SCHOOL_ID
+        : '');
+
+    resolvedRole = trustedAppRole;
+    if (targetSchoolId) {
+      resolvedSchoolId = targetSchoolId;
+    }
+
+    if (Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) && resolvedSchoolId) {
+      try {
+        const supabaseAdmin = createSupabaseServiceRoleClient();
+        await supabaseAdmin.from('profiles').upsert(
+          {
+            id: user.id,
+            school_id: resolvedSchoolId,
+            role: trustedAppRole,
+            full_name: resolvedFullName,
+            cohort_label:
+              trustedAppRole === 'mualim_staff'
+                ? 'Mualim Staff'
+                : trustedAppRole === 'super_admin'
+                  ? 'Administration'
+                  : 'Faculty',
+            urdu_support: false,
+          },
+          { onConflict: 'id' }
+        );
+      } catch {
+        // Non-fatal profile self-heal failure; session still resolves trusted role.
+      }
     }
   }
 
@@ -812,6 +888,11 @@ export async function bootstrapFirstSuperAdminAccount(input: {
         email: normalizedEmail,
         password,
         email_confirm: true,
+        app_metadata: {
+          mualim_role: 'super_admin',
+          school_id: hqSchoolId,
+          school_code: MUALIM_HQ_SCHOOL_CODE,
+        },
         user_metadata: {
           full_name: fullName,
           role: 'super_admin',
@@ -850,6 +931,11 @@ export async function bootstrapFirstSuperAdminAccount(input: {
       await supabaseAdmin.auth.admin
         .updateUserById(targetUserId, {
           email_confirm: true,
+          app_metadata: {
+            mualim_role: 'super_admin',
+            school_id: hqSchoolId,
+            school_code: MUALIM_HQ_SCHOOL_CODE,
+          },
           user_metadata: {
             full_name: fullName,
             role: 'super_admin',
@@ -923,4 +1009,106 @@ export async function bootstrapFirstSuperAdminAccount(input: {
       error: 'Unable to complete Super Admin bootstrap right now.',
     };
   }
+}
+
+// ============================================================================
+// Wave ADM-7: Deterministic Staff & Teacher Sign-In Diagnostic Classifier
+// ============================================================================
+
+export type StaffSignInAudience =
+  | 'mualim_staff'
+  | 'teacher'
+  | 'auto_email_fallback';
+
+export type StaffSignInDiagnosticStatus =
+  | 'account_not_found'
+  | 'wrong_portal_role'
+  | 'needs_confirmation_repair'
+  | 'password_mismatch';
+
+export interface ClassifyStaffSignInAccountInput {
+  audience: StaffSignInAudience;
+  email: string;
+  authExists: boolean;
+  emailConfirmed: boolean;
+  effectiveRole: SystemUserRole | null;
+  tenantKind: TenantKind | null;
+}
+
+export interface StaffSignInDiagnosticDecision {
+  status: StaffSignInDiagnosticStatus;
+  message: string;
+}
+
+export function classifyStaffSignInAccountState(
+  input: ClassifyStaffSignInAccountInput
+): StaffSignInDiagnosticDecision {
+  const email = input.email.trim().toLowerCase();
+
+  if (!input.authExists) {
+    if (input.audience === 'mualim_staff') {
+      return {
+        status: 'account_not_found',
+        message: `No Mualim Staff account exists for ${email} yet. Open /admin → Mualim Staff to create this staff account.`,
+      };
+    }
+    if (input.audience === 'teacher') {
+      return {
+        status: 'account_not_found',
+        message: `No Teacher account exists for ${email} yet. Open /admin → Schools & Teachers to provision this teacher account.`,
+      };
+    }
+    return {
+      status: 'account_not_found',
+      message: `No SpeakUp account exists for ${email}. Check the email address or switch to Create Account.`,
+    };
+  }
+
+  const isStaffRole =
+    input.effectiveRole === 'mualim_staff' ||
+    input.effectiveRole === 'super_admin';
+  const isTeacherRole =
+    input.effectiveRole === 'teacher' || input.effectiveRole === 'coordinator';
+
+  if (input.audience === 'mualim_staff' && !isStaffRole) {
+    return {
+      status: 'wrong_portal_role',
+      message: isTeacherRole
+        ? `This email (${email}) is registered as a School Teacher, not Mualim Staff. Select "Teacher" above to sign in.`
+        : `This email (${email}) is currently a learner account, not Mualim Staff. Open /admin → Mualim Staff and submit ${email} under Register Mualim Staff to grant staff access and set its password.`,
+    };
+  }
+
+  if (input.audience === 'teacher' && !isTeacherRole && !isStaffRole) {
+    return {
+      status: 'wrong_portal_role',
+      message: `This email (${email}) is a learner account, not a School Teacher. Select "Independent learners" or "School Student" above, or provision this teacher email in /admin → Schools & Teachers.`,
+    };
+  }
+
+  if (!input.emailConfirmed && (isStaffRole || isTeacherRole)) {
+    return {
+      status: 'needs_confirmation_repair',
+      message: `Confirming authentication status for ${email} and retrying sign-in…`,
+    };
+  }
+
+  if (input.audience === 'mualim_staff' || isStaffRole) {
+    return {
+      status: 'password_mismatch',
+      message: `Mualim Staff account found for ${email}, but the password did not match. Open /admin → Mualim Staff and click "Reset Password" next to ${email} to set a fresh verified password.`,
+    };
+  }
+
+  if (input.audience === 'teacher' || isTeacherRole) {
+    return {
+      status: 'password_mismatch',
+      message: `Teacher account found for ${email}, but the password did not match. Open /admin → Schools & Teachers and click "Reset Password" next to ${email} to set a fresh verified password.`,
+    };
+  }
+
+  return {
+    status: 'password_mismatch',
+    message: `Invalid password for ${email}. Please check your password or use Forgot password?`,
+  };
 }

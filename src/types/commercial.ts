@@ -147,6 +147,7 @@ export interface AdminSchoolTeacherRow {
   schoolId: string;
   schoolCode: string;
   schoolName: string;
+  authConfirmed?: boolean;
   createdAt: string;
 }
 
@@ -155,6 +156,7 @@ export interface AdminMualimStaffRow {
   fullName: string;
   email: string;
   role: 'mualim_staff' | 'super_admin';
+  authConfirmed?: boolean;
   createdAt: string;
 }
 

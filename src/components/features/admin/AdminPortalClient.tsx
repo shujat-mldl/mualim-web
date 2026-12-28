@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -13,6 +14,8 @@ import {
   CheckCircle2,
   Copy,
   CreditCard,
+  Eye,
+  EyeOff,
   KeyRound,
   Laptop,
   Loader2,
@@ -40,6 +43,7 @@ import {
   provisionSchoolTeacherAction,
   registerAdminSchoolAction,
   removeMualimStaffAction,
+  resetAdminManagedAccountPasswordAction,
   resetStudentPersonalDeviceAction,
   revokeSchoolLabWorkstationAction,
   rotateSchoolLabSetupPinAction,
@@ -146,6 +150,7 @@ export function AdminPortalClient({
   const [teacherName, setTeacherName] = useState('');
   const [teacherEmail, setTeacherEmail] = useState('');
   const [teacherPassword, setTeacherPassword] = useState('');
+  const [showTeacherPassword, setShowTeacherPassword] = useState(false);
   const [teacherRole, setTeacherRole] = useState<'teacher' | 'coordinator'>(
     'teacher'
   );
@@ -156,7 +161,35 @@ export function AdminPortalClient({
   const [staffName, setStaffName] = useState('');
   const [staffEmail, setStaffEmail] = useState('');
   const [staffPassword, setStaffPassword] = useState('');
+  const [showStaffPassword, setShowStaffPassword] = useState(false);
   const [staffFormError, setStaffFormError] = useState<string | null>(null);
+
+  // Inline 1-Click Reset Password state (Teachers & Mualim Staff)
+  const [resetTarget, setResetTarget] = useState<{
+    userId: string;
+    fullName: string;
+    email: string;
+    kind: 'staff' | 'teacher';
+  } | null>(null);
+  const [resetNewPassword, setResetNewPassword] = useState('');
+  const [showResetNewPassword, setShowResetNewPassword] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setSchools(initialData.schools);
+      setTeachers(initialData.teachers);
+      setMualimStaff(initialData.mualimStaff);
+      setIndependentLearners(initialData.independentLearners);
+      setPersonalDevices(initialData.personalDevices);
+      setLabWorkstations(initialData.labWorkstations);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialData]);
 
   // Tab 3: Independent Learners state
   const [indFilter, setIndFilter] = useState<IndependentFilter>('all');
@@ -433,19 +466,31 @@ export function AdminPortalClient({
         return;
       }
 
-      setTeachers((prev) => [res.teacher, ...prev]);
-      setSchools((prev) =>
-        prev.map((s) =>
-          s.id === res.teacher.schoolId
-            ? { ...s, teacherCount: s.teacherCount + 1 }
-            : s
-        )
+      const alreadyExisted = teachers.some(
+        (item) => item.userId === res.teacher.userId
       );
+      setTeachers((prev) =>
+        alreadyExisted
+          ? prev.map((item) =>
+              item.userId === res.teacher.userId ? res.teacher : item
+            )
+          : [res.teacher, ...prev]
+      );
+      if (!alreadyExisted) {
+        setSchools((prev) =>
+          prev.map((s) =>
+            s.id === res.teacher.schoolId
+              ? { ...s, teacherCount: s.teacherCount + 1 }
+              : s
+          )
+        );
+      }
       setTeacherName('');
       setTeacherEmail('');
       setTeacherPassword('');
+      setShowTeacherPassword(false);
       showToast(
-        `${res.teacher.fullName} can now sign in at /login → Teacher.`,
+        `${res.teacher.fullName} (${res.teacher.email}) is verified & ready to sign in at /login → Teacher.`,
         'success'
       );
       router.refresh();
@@ -472,14 +517,80 @@ export function AdminPortalClient({
         return;
       }
 
-      setMualimStaff((prev) => [...prev, res.staff]);
+      setMualimStaff((prev) => {
+        const exists = prev.some((m) => m.userId === res.staff.userId);
+        return exists
+          ? prev.map((m) => (m.userId === res.staff.userId ? res.staff : m))
+          : [...prev, res.staff];
+      });
       setStaffName('');
       setStaffEmail('');
       setStaffPassword('');
+      setShowStaffPassword(false);
       showToast(
-        `Provisioned Mualim Staff account for ${res.staff.fullName}.`,
+        `${res.staff.fullName} (${res.staff.email}) is verified & ready to sign in at /login → Mualim Staff.`,
         'success'
       );
+      router.refresh();
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  function handleOpenResetPassword(target: {
+    userId: string;
+    fullName: string;
+    email: string;
+    kind: 'staff' | 'teacher';
+  }) {
+    setResetTarget(target);
+    setResetNewPassword('');
+    setShowResetNewPassword(false);
+    setResetError(null);
+  }
+
+  async function handleResetAccountPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!resetTarget) return;
+    setResetError(null);
+    setBusyKey(`reset-password:${resetTarget.userId}`);
+
+    try {
+      const res = await resetAdminManagedAccountPasswordAction({
+        targetUserId: resetTarget.userId,
+        newPassword: resetNewPassword,
+      });
+
+      if (!res.ok) {
+        setResetError(res.error);
+        return;
+      }
+
+      if (resetTarget.kind === 'staff') {
+        setMualimStaff((prev) =>
+          prev.map((m) =>
+            m.userId === resetTarget.userId ? { ...m, authConfirmed: true } : m
+          )
+        );
+      } else {
+        setTeachers((prev) =>
+          prev.map((t) =>
+            t.userId === resetTarget.userId ? { ...t, authConfirmed: true } : t
+          )
+        );
+      }
+
+      const portalHint =
+        resetTarget.kind === 'staff'
+          ? '/login → Mualim Staff'
+          : '/login → Teacher';
+      showToast(
+        `Verified password updated for ${resetTarget.fullName} (${res.email || resetTarget.email}). Ready to sign in at ${portalHint}.`,
+        'success'
+      );
+      setResetTarget(null);
+      setResetNewPassword('');
+      setShowResetNewPassword(false);
       router.refresh();
     } finally {
       setBusyKey(null);
@@ -1021,6 +1132,7 @@ export function AdminPortalClient({
                   <input
                     id="adminTeacherName"
                     type="text"
+                    autoComplete="off"
                     className="admin-field-input"
                     placeholder="e.g. Ms. Ayesha Siddiqa"
                     value={teacherName}
@@ -1041,6 +1153,7 @@ export function AdminPortalClient({
                     <input
                       id="adminTeacherEmail"
                       type="email"
+                      autoComplete="off"
                       className="admin-field-input"
                       placeholder="teacher@school.edu.pk"
                       value={teacherEmail}
@@ -1056,17 +1169,38 @@ export function AdminPortalClient({
                     >
                       Initial Password
                     </label>
-                    <input
-                      id="adminTeacherPassword"
-                      type="password"
-                      className="admin-field-input"
-                      placeholder="At least 8 characters"
-                      value={teacherPassword}
-                      onChange={(e) => setTeacherPassword(e.target.value)}
-                      minLength={8}
-                      maxLength={72}
-                      required
-                    />
+                    <div className="admin-auth-password-wrap">
+                      <input
+                        id="adminTeacherPassword"
+                        type={showTeacherPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        className="admin-field-input admin-auth-password-input"
+                        placeholder="At least 8 characters"
+                        value={teacherPassword}
+                        onChange={(e) => setTeacherPassword(e.target.value)}
+                        minLength={8}
+                        maxLength={72}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="admin-auth-eye-btn"
+                        aria-label={
+                          showTeacherPassword
+                            ? 'Hide password'
+                            : 'Show password'
+                        }
+                        onClick={() =>
+                          setShowTeacherPassword((prev) => !prev)
+                        }
+                      >
+                        {showTeacherPassword ? (
+                          <EyeOff size={16} aria-hidden="true" />
+                        ) : (
+                          <Eye size={16} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -1226,6 +1360,93 @@ export function AdminPortalClient({
               </div>
             </div>
 
+            {resetTarget?.kind === 'teacher' ? (
+              <form
+                onSubmit={(event) => void handleResetAccountPassword(event)}
+                className="admin-inline-reset-box"
+              >
+                <div className="admin-inline-reset-head">
+                  <div>
+                    <div className="admin-cell-primary">
+                      Reset Verified Password — {resetTarget.fullName}
+                    </div>
+                    <div className="admin-cell-secondary mono">
+                      {resetTarget.email}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="admin-btn-secondary"
+                    onClick={() => {
+                      setResetTarget(null);
+                      setResetNewPassword('');
+                      setResetError(null);
+                    }}
+                  >
+                    <X size={14} aria-hidden="true" />
+                    <span>Cancel</span>
+                  </button>
+                </div>
+
+                <div className="admin-inline-reset-controls">
+                  <div className="admin-auth-password-wrap">
+                    <input
+                      id="adminResetAccountPassword"
+                      type={showResetNewPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      className="admin-field-input admin-auth-password-input"
+                      placeholder="New password (at least 8 characters)"
+                      aria-label="New verified password"
+                      value={resetNewPassword}
+                      onChange={(e) => setResetNewPassword(e.target.value)}
+                      minLength={8}
+                      maxLength={72}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="admin-auth-eye-btn"
+                      aria-label={
+                        showResetNewPassword
+                          ? 'Hide password'
+                          : 'Show password'
+                      }
+                      onClick={() =>
+                        setShowResetNewPassword((prev) => !prev)
+                      }
+                    >
+                      {showResetNewPassword ? (
+                        <EyeOff size={16} aria-hidden="true" />
+                      ) : (
+                        <Eye size={16} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="admin-btn-primary"
+                    disabled={
+                      busyKey === `reset-password:${resetTarget.userId}`
+                    }
+                  >
+                    {busyKey === `reset-password:${resetTarget.userId}` ? (
+                      <Loader2 size={15} className="animate-spin" />
+                    ) : (
+                      <KeyRound size={15} aria-hidden="true" />
+                    )}
+                    <span>Save Verified Password</span>
+                  </button>
+                </div>
+
+                {resetError ? (
+                  <div className="admin-error-banner" role="alert">
+                    {resetError}
+                  </div>
+                ) : null}
+              </form>
+            ) : null}
+
             <div className="admin-table-wrap">
               <table className="admin-data-table">
                 <thead>
@@ -1235,12 +1456,13 @@ export function AdminPortalClient({
                     <th>Role</th>
                     <th>School</th>
                     <th>Provisioned</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {teachers.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="admin-empty-cell">
+                      <td colSpan={6} className="admin-empty-cell">
                         No school teachers provisioned yet.
                       </td>
                     </tr>
@@ -1263,6 +1485,23 @@ export function AdminPortalClient({
                           {teacher.schoolName}
                         </td>
                         <td>{formatShortDate(teacher.createdAt)}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="admin-btn-secondary"
+                            onClick={() =>
+                              handleOpenResetPassword({
+                                userId: teacher.userId,
+                                fullName: teacher.fullName,
+                                email: teacher.email,
+                                kind: 'teacher',
+                              })
+                            }
+                          >
+                            <KeyRound size={14} aria-hidden="true" />
+                            <span>Reset Password</span>
+                          </button>
+                        </td>
                       </tr>
                     ))
                   )}
@@ -1310,6 +1549,7 @@ export function AdminPortalClient({
                   <input
                     id="adminStaffName"
                     type="text"
+                    autoComplete="off"
                     className="admin-field-input"
                     placeholder="e.g. Zainab Farooq"
                     value={staffName}
@@ -1329,6 +1569,7 @@ export function AdminPortalClient({
                   <input
                     id="adminStaffEmail"
                     type="email"
+                    autoComplete="off"
                     className="admin-field-input"
                     placeholder="name@mualim.app"
                     value={staffEmail}
@@ -1344,17 +1585,34 @@ export function AdminPortalClient({
                   >
                     Initial Password
                   </label>
-                  <input
-                    id="adminStaffPassword"
-                    type="password"
-                    className="admin-field-input"
-                    placeholder="At least 8 characters"
-                    value={staffPassword}
-                    onChange={(e) => setStaffPassword(e.target.value)}
-                    minLength={8}
-                    maxLength={72}
-                    required
-                  />
+                  <div className="admin-auth-password-wrap">
+                    <input
+                      id="adminStaffPassword"
+                      type={showStaffPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      className="admin-field-input admin-auth-password-input"
+                      placeholder="At least 8 characters"
+                      value={staffPassword}
+                      onChange={(e) => setStaffPassword(e.target.value)}
+                      minLength={8}
+                      maxLength={72}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="admin-auth-eye-btn"
+                      aria-label={
+                        showStaffPassword ? 'Hide password' : 'Show password'
+                      }
+                      onClick={() => setShowStaffPassword((prev) => !prev)}
+                    >
+                      {showStaffPassword ? (
+                        <EyeOff size={16} aria-hidden="true" />
+                      ) : (
+                        <Eye size={16} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {staffFormError ? (
@@ -1384,6 +1642,93 @@ export function AdminPortalClient({
                 <span className="admin-pill-emerald">Self-Lockout Guarded</span>
               </div>
 
+              {resetTarget?.kind === 'staff' ? (
+                <form
+                  onSubmit={(event) => void handleResetAccountPassword(event)}
+                  className="admin-inline-reset-box"
+                >
+                  <div className="admin-inline-reset-head">
+                    <div>
+                      <div className="admin-cell-primary">
+                        Reset Verified Password — {resetTarget.fullName}
+                      </div>
+                      <div className="admin-cell-secondary mono">
+                        {resetTarget.email}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="admin-btn-secondary"
+                      onClick={() => {
+                        setResetTarget(null);
+                        setResetNewPassword('');
+                        setResetError(null);
+                      }}
+                    >
+                      <X size={14} aria-hidden="true" />
+                      <span>Cancel</span>
+                    </button>
+                  </div>
+
+                  <div className="admin-inline-reset-controls">
+                    <div className="admin-auth-password-wrap">
+                      <input
+                        id="adminResetAccountPassword"
+                        type={showResetNewPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        className="admin-field-input admin-auth-password-input"
+                        placeholder="New password (at least 8 characters)"
+                        aria-label="New verified password"
+                        value={resetNewPassword}
+                        onChange={(e) => setResetNewPassword(e.target.value)}
+                        minLength={8}
+                        maxLength={72}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="admin-auth-eye-btn"
+                        aria-label={
+                          showResetNewPassword
+                            ? 'Hide password'
+                            : 'Show password'
+                        }
+                        onClick={() =>
+                          setShowResetNewPassword((prev) => !prev)
+                        }
+                      >
+                        {showResetNewPassword ? (
+                          <EyeOff size={16} aria-hidden="true" />
+                        ) : (
+                          <Eye size={16} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="admin-btn-primary"
+                      disabled={
+                        busyKey === `reset-password:${resetTarget.userId}`
+                      }
+                    >
+                      {busyKey === `reset-password:${resetTarget.userId}` ? (
+                        <Loader2 size={15} className="animate-spin" />
+                      ) : (
+                        <KeyRound size={15} aria-hidden="true" />
+                      )}
+                      <span>Save Verified Password</span>
+                    </button>
+                  </div>
+
+                  {resetError ? (
+                    <div className="admin-error-banner" role="alert">
+                      {resetError}
+                    </div>
+                  ) : null}
+                </form>
+              ) : null}
+
               <div className="admin-table-wrap">
                 <table className="admin-data-table">
                   <thead>
@@ -1409,35 +1754,87 @@ export function AdminPortalClient({
                             </div>
                           </td>
                           <td>
-                            <span
-                              className={
-                                isSuperAdmin
-                                  ? 'admin-badge-amber'
-                                  : 'admin-badge-teal'
-                              }
-                            >
-                              {isSuperAdmin ? 'Super Admin' : 'Mualim Staff'}
-                            </span>
+                            <div className="admin-row-actions-wrap">
+                              <span
+                                className={
+                                  isSuperAdmin
+                                    ? 'admin-badge-amber'
+                                    : 'admin-badge-teal'
+                                }
+                              >
+                                {isSuperAdmin ? 'Super Admin' : 'Mualim Staff'}
+                              </span>
+                              <span
+                                className={
+                                  member.authConfirmed === false
+                                    ? 'admin-badge-amber'
+                                    : 'admin-badge-emerald'
+                                }
+                              >
+                                {member.authConfirmed === false
+                                  ? 'Needs Password Sync'
+                                  : 'Auth Verified'}
+                              </span>
+                            </div>
                           </td>
                           <td>{formatShortDate(member.createdAt)}</td>
                           <td>
-                            {isSuperAdmin || isSelf ? (
+                            {isSuperAdmin && !isSelf ? (
                               <span className="admin-protected-tag">
                                 <ShieldCheck size={13} aria-hidden="true" />
                                 <span>Protected</span>
                               </span>
+                            ) : isSelf ? (
+                              <div className="admin-row-actions-wrap">
+                                <button
+                                  type="button"
+                                  className="admin-btn-secondary"
+                                  onClick={() =>
+                                    handleOpenResetPassword({
+                                      userId: member.userId,
+                                      fullName: member.fullName,
+                                      email: member.email,
+                                      kind: 'staff',
+                                    })
+                                  }
+                                >
+                                  <KeyRound size={14} aria-hidden="true" />
+                                  <span>Reset Password</span>
+                                </button>
+                                <span className="admin-protected-tag">
+                                  <ShieldCheck size={13} aria-hidden="true" />
+                                  <span>Protected</span>
+                                </span>
+                              </div>
                             ) : (
-                              <button
-                                type="button"
-                                className="admin-btn-danger"
-                                disabled={
-                                  busyKey === `remove-staff:${member.userId}`
-                                }
-                                onClick={() => void handleRemoveStaff(member)}
-                              >
-                                <Trash2 size={14} aria-hidden="true" />
-                                <span>Remove Staff Access</span>
-                              </button>
+                              <div className="admin-row-actions-wrap">
+                                <button
+                                  type="button"
+                                  className="admin-btn-secondary"
+                                  onClick={() =>
+                                    handleOpenResetPassword({
+                                      userId: member.userId,
+                                      fullName: member.fullName,
+                                      email: member.email,
+                                      kind: 'staff',
+                                    })
+                                  }
+                                >
+                                  <KeyRound size={14} aria-hidden="true" />
+                                  <span>Reset Password</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="admin-btn-danger"
+                                  disabled={
+                                    busyKey === `remove-staff:${member.userId}`
+                                  }
+                                  onClick={() => void handleRemoveStaff(member)}
+                                >
+                                  <Trash2 size={14} aria-hidden="true" />
+                                  <span>Remove Staff Access</span>
+                                </button>
+                              </div>
                             )}
                           </td>
                         </tr>
