@@ -198,7 +198,9 @@ const loadAggregatedStudentContext = cache(
       const showPlacementInvite =
         !devPlacement.completed &&
         previewStudent.role !== 'teacher' &&
-        previewStudent.role !== 'coordinator';
+        previewStudent.role !== 'coordinator' &&
+        previewStudent.role !== 'mualim_staff' &&
+        previewStudent.role !== 'super_admin';
 
       return {
         student: previewStudent,
@@ -399,9 +401,12 @@ const loadAggregatedStudentContext = cache(
     const firstName =
       profile.full_name.trim().split(/\s+/)[0] ?? profile.full_name;
 
-    const resolvedRole =
+    const resolvedRole: NonNullable<StudentShellProfile['role']> =
       'role' in profile &&
-      (profile.role === 'teacher' || profile.role === 'coordinator')
+      (profile.role === 'teacher' ||
+        profile.role === 'coordinator' ||
+        profile.role === 'mualim_staff' ||
+        profile.role === 'super_admin')
         ? profile.role
         : 'student';
 
@@ -443,6 +448,8 @@ const loadAggregatedStudentContext = cache(
       !placementCompleted &&
       resolvedRole !== 'teacher' &&
       resolvedRole !== 'coordinator' &&
+      resolvedRole !== 'mualim_staff' &&
+      resolvedRole !== 'super_admin' &&
       !hasAnyLessonProgress(progressByLessonId);
 
     return {

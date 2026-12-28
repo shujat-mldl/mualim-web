@@ -50,7 +50,11 @@ import {
 import type { SchoolSummary } from '@/types/domain';
 
 type AuthMode = 'signin' | 'signup';
-type LoginAudience = 'school_student' | 'independent' | 'teacher';
+type LoginAudience =
+  | 'school_student'
+  | 'independent'
+  | 'teacher'
+  | 'mualim_staff';
 
 interface SessionDestinationPayload {
   ok?: boolean;
@@ -197,7 +201,10 @@ export default function LoginPage() {
   function handleModeChange(nextMode: AuthMode) {
     if (nextMode === authMode) return;
     setAuthMode(nextMode);
-    if (nextMode === 'signup' && signupRole === 'teacher') {
+    if (
+      nextMode === 'signup' &&
+      (signupRole === 'teacher' || signupRole === 'mualim_staff')
+    ) {
       setSignupRole('school_student');
     }
     setForgotHelpOpen(false);
@@ -220,6 +227,16 @@ export default function LoginPage() {
   function handleOpenTeacherSignIn() {
     setAuthMode('signin');
     setSignupRole('teacher');
+    setForgotHelpOpen(false);
+    setFormError(null);
+    setShowSignInShortcut(false);
+    setShowPassword(false);
+    setSchoolError(null);
+  }
+
+  function handleOpenMualimStaffSignIn() {
+    setAuthMode('signin');
+    setSignupRole('mualim_staff');
     setForgotHelpOpen(false);
     setFormError(null);
     setShowSignInShortcut(false);
@@ -357,6 +374,8 @@ export default function LoginPage() {
     const isIndependentParam =
       params.get('independent') === '1' || roleParam === 'independent';
     const isTeacherParam = roleParam === 'teacher';
+    const isMualimStaffParam =
+      roleParam === 'mualim_staff' || roleParam === 'staff';
     const prefillSchool = params.get('school')?.trim().toUpperCase() ?? '';
     const isLegacyDirectPoolLink = prefillSchool === DIRECT_POOL_SCHOOL_CODE;
     const hasValidPrefillSchool =
@@ -366,6 +385,7 @@ export default function LoginPage() {
       !shouldOpenSignup &&
       !isIndependentParam &&
       !isTeacherParam &&
+      !isMualimStaffParam &&
       !isLegacyDirectPoolLink &&
       !hasValidPrefillSchool
     ) {
@@ -375,6 +395,11 @@ export default function LoginPage() {
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
+      if (isMualimStaffParam) {
+        setAuthMode('signin');
+        setSignupRole('mualim_staff');
+        return;
+      }
       if (isTeacherParam) {
         setAuthMode('signin');
         setSignupRole('teacher');
@@ -530,7 +555,9 @@ export default function LoginPage() {
     }
   }
 
-  async function handleDirectEmailSignIn() {
+  async function handleDirectEmailSignIn(
+    sourceMode: LoginAudience | 'auto_email_fallback' = signupRole
+  ) {
     if (!identifier.trim() || !password) {
       setFormError('Please enter your email address and password.');
       return;
@@ -561,13 +588,19 @@ export default function LoginPage() {
           return;
         }
         const previewRole: SystemUserRole =
-          signupRole === 'teacher' ? 'teacher' : 'student';
+          sourceMode === 'teacher'
+            ? 'teacher'
+            : sourceMode === 'mualim_staff'
+              ? 'mualim_staff'
+              : 'student';
         const previewDest =
-          signupRole === 'teacher' ? '/teacher' : '/dashboard';
+          sourceMode === 'teacher' ? '/teacher' : '/dashboard';
         showToast(
-          signupRole === 'teacher'
+          sourceMode === 'teacher'
             ? 'Signed in to Teacher Portal (local development preview)'
-            : 'Signed in as Independent Learner (local development preview)',
+            : sourceMode === 'mualim_staff'
+              ? 'Signed in as Mualim Staff (local development preview)'
+              : 'Signed in as Independent Learner (local development preview)',
           'success'
         );
         setShowPassword(false);
@@ -607,7 +640,8 @@ export default function LoginPage() {
       const { role, tenantKind, schoolName, destination } = destRes.payload;
 
       if (
-        signupRole === 'independent' &&
+        (signupRole === 'independent' ||
+          sourceMode === 'auto_email_fallback') &&
         tenantKind === 'school' &&
         role === 'student'
       ) {
@@ -618,12 +652,36 @@ export default function LoginPage() {
         return;
       }
 
+      if (
+        signupRole === 'mualim_staff' &&
+        role !== 'mualim_staff' &&
+        role !== 'super_admin'
+      ) {
+        await supabase.auth.signOut();
+        setFormError(
+          role === 'teacher' || role === 'coordinator'
+            ? 'This email is a School Teacher account. Select "Teacher" above to sign in.'
+            : 'This email is a learner account. Select "Independent learners" or "School Student" above to sign in.'
+        );
+        return;
+      }
+
+      if (signupRole === 'teacher' && role === 'student') {
+        await supabase.auth.signOut();
+        setFormError(
+          'This email is a learner account. Select "Independent learners" or "School Student" above to sign in.'
+        );
+        return;
+      }
+
       const welcomeLabel =
         role === 'super_admin'
           ? 'Welcome to Mualim Administration Portal'
-          : schoolName
-            ? `Welcome back to ${schoolName}`
-            : 'Welcome back to SpeakUp';
+          : role === 'mualim_staff'
+            ? 'Welcome back — Mualim Staff full access active'
+            : schoolName
+              ? `Welcome back to ${schoolName}`
+              : 'Welcome back to SpeakUp';
 
       showToast(welcomeLabel, 'success');
       setShowPassword(false);
@@ -896,6 +954,18 @@ export default function LoginPage() {
     setShowSignInShortcut(false);
 
     if (signupRole === 'school_student') {
+      // Frictionless fallback: if a user leaves School Code empty on Sign In and types
+      // a full @ email (e.g. Independent learner, Teacher, or Mualim Staff), route cleanly
+      // through direct email sign-in while still enforcing School Code for school students.
+      if (
+        authMode === 'signin' &&
+        !schoolCode.trim() &&
+        identifier.trim().includes('@')
+      ) {
+        await handleDirectEmailSignIn('auto_email_fallback');
+        return;
+      }
+
       const activeSchool =
         verifiedSchool &&
         verifiedSchool.code === schoolCode.trim().toUpperCase()
@@ -915,7 +985,7 @@ export default function LoginPage() {
     }
 
     if (authMode === 'signin') {
-      await handleDirectEmailSignIn();
+      await handleDirectEmailSignIn(signupRole);
     } else {
       await handleIndependentSignUp();
     }
@@ -924,6 +994,7 @@ export default function LoginPage() {
   const isSchoolStudent = signupRole === 'school_student';
   const isIndependent = signupRole === 'independent';
   const isTeacher = signupRole === 'teacher';
+  const isMualimStaff = signupRole === 'mualim_staff';
 
   const identifierLabel = isSchoolStudent
     ? authMode === 'signup'
@@ -931,19 +1002,25 @@ export default function LoginPage() {
       : 'Student ID or School Email'
     : isIndependent
       ? 'Email Address'
-      : 'Teacher or Staff Email';
+      : isMualimStaff
+        ? 'Mualim Staff Email'
+        : 'Teacher Email';
 
   const identifierHint = isSchoolStudent
     ? 'Roll ID e.g. 2026-042'
     : isIndependent
       ? 'Personal email e.g. name@email.com'
-      : 'Work email e.g. teacher@school.edu.pk';
+      : isMualimStaff
+        ? 'Staff email e.g. staff@mualim.app'
+        : 'Work email e.g. teacher@school.edu.pk';
 
   const identifierPlaceholder = isSchoolStudent
     ? '2026-042 or student@school.edu.pk'
     : isIndependent
       ? 'name@email.com'
-      : 'teacher@school.edu.pk';
+      : isMualimStaff
+        ? 'staff@mualim.app'
+        : 'teacher@school.edu.pk';
 
   const headingSubcopy =
     authMode === 'signin'
@@ -951,7 +1028,9 @@ export default function LoginPage() {
         ? 'Enter your school code and Roll ID or email to start your session.'
         : isIndependent
           ? 'Sign in directly with your personal email — no school code needed.'
-          : 'Sign in directly with your work email to open your portal.'
+          : isMualimStaff
+            ? 'Sign in with your Mualim Staff email — all studios open from Day 1.'
+            : 'Sign in directly with your work email to open your portal.'
       : isSchoolStudent
         ? 'Join your school English studio with your verified school code.'
         : 'Create your account with just your email — no school code needed.';
@@ -1222,7 +1301,7 @@ export default function LoginPage() {
             <div
               className={
                 authMode === 'signin'
-                  ? 'login-role-toggle-grid login-audience-grid-3'
+                  ? 'login-role-toggle-grid login-audience-grid-4'
                   : 'login-role-toggle-grid'
               }
               role="group"
@@ -1253,17 +1332,31 @@ export default function LoginPage() {
               </button>
 
               {authMode === 'signin' ? (
-                <button
-                  type="button"
-                  className={`login-role-toggle-btn${
-                    isTeacher ? ' is-active' : ''
-                  }`}
-                  aria-pressed={isTeacher}
-                  onClick={() => handleAudienceSelect('teacher')}
-                >
-                  <ShieldCheck size={15} aria-hidden="true" />
-                  <span>Teacher</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className={`login-role-toggle-btn${
+                      isTeacher ? ' is-active' : ''
+                    }`}
+                    aria-pressed={isTeacher}
+                    onClick={() => handleAudienceSelect('teacher')}
+                  >
+                    <ShieldCheck size={15} aria-hidden="true" />
+                    <span>Teacher</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`login-role-toggle-btn${
+                      isMualimStaff ? ' is-active' : ''
+                    }`}
+                    aria-pressed={isMualimStaff}
+                    onClick={() => handleAudienceSelect('mualim_staff')}
+                  >
+                    <Sparkles size={15} aria-hidden="true" />
+                    <span>Mualim Staff</span>
+                  </button>
+                </>
               ) : null}
             </div>
           </div>
@@ -1285,8 +1378,8 @@ export default function LoginPage() {
               <div className="login-staff-signin-note" role="note">
                 <ShieldCheck size={15} aria-hidden="true" />
                 <span>
-                  Sign in with your school Teacher, Mualim Staff, or Admin email
-                  address.
+                  Sign in with your school Teacher email address to open the
+                  Teacher Portal.
                 </span>
               </div>
               <button
@@ -1300,6 +1393,16 @@ export default function LoginPage() {
                 </span>
               </button>
             </>
+          ) : null}
+
+          {authMode === 'signin' && isMualimStaff ? (
+            <div className="login-staff-signin-note" role="note">
+              <Sparkles size={15} aria-hidden="true" />
+              <span>
+                Sign in with your Mualim Staff email for unrestricted Day-1
+                studio access.
+              </span>
+            </div>
           ) : null}
 
           <form
@@ -1625,13 +1728,25 @@ export default function LoginPage() {
 
           {authMode === 'signup' ? (
             <div className="login-staff-switch-row">
-              <button
-                type="button"
-                className="login-staff-switch-btn"
-                onClick={handleOpenTeacherSignIn}
-              >
+              <div className="login-staff-switch-caption">
                 Teacher or Mualim Staff? Sign in with your email →
-              </button>
+              </div>
+              <div className="login-staff-footer-links">
+                <button
+                  type="button"
+                  className="login-staff-switch-btn"
+                  onClick={handleOpenTeacherSignIn}
+                >
+                  Teacher? Sign in →
+                </button>
+                <button
+                  type="button"
+                  className="login-staff-switch-btn"
+                  onClick={handleOpenMualimStaffSignIn}
+                >
+                  Mualim Staff? Sign in →
+                </button>
+              </div>
             </div>
           ) : null}
 

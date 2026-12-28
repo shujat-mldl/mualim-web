@@ -64,7 +64,10 @@ export default async function LearningPathPage({
       initialViewMode={parseViewParam(params.view)}
       placementCompleted={Boolean(student.placementCompleted)}
       isStaff={
-        student.role === 'teacher' || student.role === 'coordinator'
+        student.role === 'teacher' ||
+        student.role === 'coordinator' ||
+        student.role === 'mualim_staff' ||
+        student.role === 'super_admin'
       }
     />
   );

@@ -19,7 +19,7 @@ export interface SchoolSummary {
 
 export interface StudentShellProfile {
   id: string;
-  role?: 'student' | 'teacher' | 'coordinator';
+  role?: 'student' | 'teacher' | 'coordinator' | 'mualim_staff' | 'super_admin';
   fullName: string;
   firstName: string;
   initials: string;

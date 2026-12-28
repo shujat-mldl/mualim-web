@@ -197,7 +197,7 @@ export function clearAllOnboardingSessionState(): void {
 
 export interface AutoOpenContextualTourParams {
   isTeacherRoute: boolean;
-  role?: 'student' | 'teacher' | 'coordinator';
+  role?: 'student' | 'teacher' | 'coordinator' | 'mualim_staff' | 'super_admin';
   hasZeroProgress: boolean;
   forcePreview: boolean;
   dismissedInSession: boolean;
@@ -214,6 +214,8 @@ export function shouldAutoOpenContextualTour(
     !params.isTeacherRoute &&
     params.role !== 'teacher' &&
     params.role !== 'coordinator' &&
+    params.role !== 'mualim_staff' &&
+    params.role !== 'super_admin' &&
     (params.hasZeroProgress || params.forcePreview) &&
     !params.dismissedInSession
   );

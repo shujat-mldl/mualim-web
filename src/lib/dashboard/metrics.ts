@@ -410,7 +410,13 @@ export function buildRetriesSummary(
 }
 
 export interface ZeroLearningProgressInput {
-  role?: 'student' | 'teacher' | 'coordinator';
+  role?:
+    | 'student'
+    | 'teacher'
+    | 'coordinator'
+    | 'mualim_staff'
+    | 'super_admin'
+    | (string & {});
   hasLessonProgress: boolean;
   practicedVocabCount: number;
   completedSpeakingSessionsCount: number;
@@ -431,6 +437,8 @@ export function computeHasZeroLearningProgress(
   return (
     params.role !== 'teacher' &&
     params.role !== 'coordinator' &&
+    params.role !== 'mualim_staff' &&
+    params.role !== 'super_admin' &&
     params.hasLessonProgress === false &&
     params.practicedVocabCount === 0 &&
     params.completedSpeakingSessionsCount === 0 &&

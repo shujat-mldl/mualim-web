@@ -3929,6 +3929,44 @@
   }
 }
 
+/* ---------- Wave ADM-6: /login 2x2 Audience Grid & Staff Shortcut Row ---------- */
+.login-audience-grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.login-audience-grid-4 .login-role-toggle-btn {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  gap: 6px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.login-staff-switch-caption {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.login-staff-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 400px) {
+  .login-audience-grid-4 .login-role-toggle-btn {
+    padding: 8px 6px;
+    font-size: 12px;
+    min-height: 44px;
+  }
+}
+
 /* ---------- Print Hygiene ---------- */
 @media print {
   .public-shell-header,
