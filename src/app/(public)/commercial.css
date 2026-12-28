@@ -3478,6 +3478,217 @@
   }
 }
 
+/* ---------- Wave ADM-4: Lab Workstation Setup Modal & Personal Device Blocked Gate ---------- */
+.login-lab-setup-trigger {
+  width: 100%;
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed #0d9488;
+  background: #f0fdfa;
+  color: #115e59;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.login-lab-setup-trigger:hover {
+  background: #ccfbf1;
+  border-color: #0f766e;
+}
+
+.login-lab-setup-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+}
+
+.login-error-shortcut-btn {
+  margin-top: 8px;
+}
+
+.device-blocked-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f0fdfa 55%, #f8fafc 100%);
+  color: #0f172a;
+}
+
+.device-blocked-card {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.device-blocked-brand {
+  display: flex;
+  align-items: center;
+}
+
+.device-blocked-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.device-blocked-card h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.device-blocked-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #334155;
+}
+
+.device-blocked-bound-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.device-blocked-bound-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f766e;
+}
+
+.device-blocked-bound-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.device-blocked-bound-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.device-blocked-school-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.device-blocked-rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.device-blocked-rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.device-blocked-rules svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #0f766e;
+}
+
+.device-blocked-signout-btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+.lab-setup-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lab-setup-modal-intro {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.lab-setup-active-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 13px;
+}
+
+.lab-setup-active-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lab-setup-success-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .device-blocked-card {
+    padding: 20px;
+  }
+
+  .login-lab-setup-trigger {
+    min-height: 44px;
+  }
+}
+
 /* ---------- Print Hygiene ---------- */
 @media print {
   .public-shell-header,
@@ -3489,6 +3700,7 @@
   .plan-passport-actions,
   .login-direct-learner-chip,
   .login-public-funnel-strip,
+  .login-lab-setup-trigger,
   .coord-generator-card,
   .coord-onetime-card,
   .coord-revoke-btn,

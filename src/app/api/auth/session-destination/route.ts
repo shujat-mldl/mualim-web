@@ -1,12 +1,20 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import {
   resolveAuthenticatedSessionContext,
   resolveDestinationForRole,
 } from '@/lib/admin/auth';
+import {
+  DEVICE_COOKIE_MAX_AGE_SEC,
+  verifyOrBindSchoolStudentDevice,
+} from '@/lib/admin/device-guard';
+import {
+  LAB_STATION_COOKIE_NAME,
+  PERSONAL_DEVICE_COOKIE_NAME,
+} from '@/types/commercial';
 
 export const dynamic = 'force-dynamic';
 
-async function handleSessionDestination() {
+async function handleSessionDestination(request: NextRequest) {
   const ctx = await resolveAuthenticatedSessionContext();
 
   if (!ctx) {
@@ -32,7 +40,28 @@ async function handleSessionDestination() {
     );
   }
 
-  return NextResponse.json(
+  const deviceDecision = await verifyOrBindSchoolStudentDevice({
+    session: ctx,
+    labCookieValue: request.cookies.get(LAB_STATION_COOKIE_NAME)?.value,
+    personalCookieValue: request.cookies.get(PERSONAL_DEVICE_COOKIE_NAME)
+      ?.value,
+    userAgent: request.headers.get('user-agent'),
+  });
+
+  if (!deviceDecision.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: deviceDecision.code,
+        boundDeviceLabel: deviceDecision.boundDeviceLabel,
+        boundAt: deviceDecision.boundAt,
+        error: deviceDecision.error,
+      },
+      { status: 403 }
+    );
+  }
+
+  const response = NextResponse.json(
     {
       ok: true,
       role: ctx.role,
@@ -40,15 +69,33 @@ async function handleSessionDestination() {
       schoolCode: ctx.schoolCode,
       schoolName: ctx.schoolName,
       destination: resolveDestinationForRole(ctx.role),
+      deviceMode: deviceDecision.mode,
+      stationLabel: deviceDecision.stationLabel ?? null,
     },
     { status: 200 }
   );
+
+  if (deviceDecision.setPersonalDeviceCookieValue) {
+    response.cookies.set(
+      PERSONAL_DEVICE_COOKIE_NAME,
+      deviceDecision.setPersonalDeviceCookieValue,
+      {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: DEVICE_COOKIE_MAX_AGE_SEC,
+      }
+    );
+  }
+
+  return response;
 }
 
-export async function GET() {
-  return handleSessionDestination();
+export async function GET(request: NextRequest) {
+  return handleSessionDestination(request);
 }
 
-export async function POST() {
-  return handleSessionDestination();
+export async function POST(request: NextRequest) {
+  return handleSessionDestination(request);
 }

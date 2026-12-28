@@ -90,6 +90,35 @@ export const INDEPENDENT_MONTHLY_PRICE_PKR = 5000 as const;
 export const UNBOUND_RESET_DEVICE_SHA256 =
   '0000000000000000000000000000000000000000000000000000000000000000' as const;
 
+export const LAB_STATION_COOKIE_NAME = 'mualim_lab_station' as const;
+export const PERSONAL_DEVICE_COOKIE_NAME = 'mualim_personal_device' as const;
+
+export type DeviceEnforcementMode =
+  | 'exempt_staff'
+  | 'exempt_independent'
+  | 'exempt_dev_preview'
+  | 'authorized_school_lab_pc'
+  | 'personal_device_newly_bound'
+  | 'personal_device_rebound_after_admin_reset'
+  | 'personal_device_verified'
+  | 'personal_device_needs_cookie_claim';
+
+export type DeviceAccessDecision =
+  | {
+      allowed: true;
+      mode: DeviceEnforcementMode;
+      deviceLabel?: string;
+      stationLabel?: string;
+      setPersonalDeviceCookieValue?: string;
+    }
+  | {
+      allowed: false;
+      code: 'PERSONAL_DEVICE_LIMIT_REACHED';
+      boundDeviceLabel: string;
+      boundAt: string;
+      error: string;
+    };
+
 export type IndependentLearnerEffectiveTier =
   | 'trial_active'
   | 'post_trial_unit1_only'

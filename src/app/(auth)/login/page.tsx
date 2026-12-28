@@ -18,6 +18,7 @@ import {
   GraduationCap,
   Loader2,
   Mic,
+  Monitor,
   ShieldCheck,
   Sparkles,
   User,
@@ -25,6 +26,7 @@ import {
   Users,
 } from 'lucide-react';
 import '@/app/(public)/commercial.css';
+import { LabWorkstationSetupModal } from '@/components/features/commercial/PersonalDeviceEnforcementClient';
 import { SHARED_LAB_STORAGE_KEY } from '@/components/layout/SharedLabGuard';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useToast } from '@/components/ui/Toast';
@@ -41,6 +43,7 @@ import {
   DIRECT_POOL_SCHOOL_CODE,
   INDEPENDENT_MONTHLY_PRICE_PKR,
   INDEPENDENT_TRIAL_DAYS,
+  type DeviceEnforcementMode,
   type SystemUserRole,
   type TenantKind,
 } from '@/types/commercial';
@@ -56,6 +59,8 @@ interface SessionDestinationPayload {
   schoolCode?: string;
   schoolName?: string;
   destination?: '/admin' | '/teacher' | '/dashboard';
+  deviceMode?: DeviceEnforcementMode;
+  stationLabel?: string | null;
   code?: string;
   error?: string;
 }
@@ -133,7 +138,7 @@ async function fetchSessionDestination(): Promise<{
 }> {
   try {
     const response = await fetchWithTimeout('/api/auth/session-destination', {
-      method: 'GET',
+      method: 'POST',
       cache: 'no-store',
     });
     const payload = (await response.json()) as SessionDestinationPayload;
@@ -156,6 +161,7 @@ export default function LoginPage() {
   const [authMode, setAuthMode] = useState<AuthMode>('signin');
   const [signupRole, setSignupRole] = useState<LoginAudience>('school_student');
   const [forgotHelpOpen, setForgotHelpOpen] = useState(false);
+  const [labModalOpen, setLabModalOpen] = useState(false);
 
   const [schoolCode, setSchoolCode] = useState('');
   const [verifiedSchool, setVerifiedSchool] = useState<SchoolSummary | null>(
@@ -492,6 +498,15 @@ export default function LoginPage() {
         return;
       }
 
+      if (destRes.payload.deviceMode === 'authorized_school_lab_pc') {
+        persistSharedLabPreference(true);
+      } else if (
+        destRes.payload.deviceMode === 'personal_device_newly_bound' ||
+        destRes.payload.deviceMode === 'personal_device_rebound_after_admin_reset'
+      ) {
+        persistSharedLabPreference(false);
+      }
+
       const resolvedRole: SystemUserRole =
         destRes.payload.ok && destRes.payload.role
           ? destRes.payload.role
@@ -721,6 +736,25 @@ export default function LoginPage() {
           'Your account was created, but automatic sign-in failed. Switch to Sign In to log in.'
         );
         return;
+      }
+
+      const destRes = await fetchSessionDestination();
+      if (destRes.status === 403) {
+        await supabase.auth.signOut();
+        setFormError(
+          destRes.payload.error ??
+            'Personal device limit reached. Ask your school or Mualim administrator for assistance.'
+        );
+        return;
+      }
+
+      if (destRes.payload.deviceMode === 'authorized_school_lab_pc') {
+        persistSharedLabPreference(true);
+      } else if (
+        destRes.payload.deviceMode === 'personal_device_newly_bound' ||
+        destRes.payload.deviceMode === 'personal_device_rebound_after_admin_reset'
+      ) {
+        persistSharedLabPreference(false);
       }
 
       showToast(
@@ -1247,13 +1281,25 @@ export default function LoginPage() {
           ) : null}
 
           {authMode === 'signin' && isTeacher ? (
-            <div className="login-staff-signin-note" role="note">
-              <ShieldCheck size={15} aria-hidden="true" />
-              <span>
-                Sign in with your school Teacher, Mualim Staff, or Admin email
-                address.
-              </span>
-            </div>
+            <>
+              <div className="login-staff-signin-note" role="note">
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>
+                  Sign in with your school Teacher, Mualim Staff, or Admin email
+                  address.
+                </span>
+              </div>
+              <button
+                type="button"
+                className="login-lab-setup-trigger"
+                onClick={() => setLabModalOpen(true)}
+              >
+                <Monitor size={14} aria-hidden="true" />
+                <span>
+                  Setting up a school computer lab PC? Authorize Lab Workstation
+                </span>
+              </button>
+            </>
           ) : null}
 
           <form
@@ -1535,8 +1581,7 @@ export default function LoginPage() {
                 {showSignInShortcut && authMode === 'signup' ? (
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{ marginTop: '8px' }}
+                    className="btn btn-secondary btn-sm login-error-shortcut-btn"
                     onClick={() => handleModeChange('signin')}
                   >
                     Switch to Sign In
@@ -1600,6 +1645,11 @@ export default function LoginPage() {
           </div>
         </div>
       </section>
+
+      <LabWorkstationSetupModal
+        open={labModalOpen}
+        onClose={() => setLabModalOpen(false)}
+      />
     </div>
   );
 }
