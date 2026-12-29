@@ -174,6 +174,146 @@ export function permuteOlevelRecallOptions(
   return copy;
 }
 
+/**
+ * Generic arity-preserving Fisher-Yates permutation for 2-, 3-, 4-, or N-option
+ * MCQs using deterministic FNV-1a + xorshift32 without mutating the input array.
+ */
+export function permuteOlevelMcqOptions(
+  options: readonly string[],
+  seedKey: string
+): string[] {
+  const copy = [...options];
+  if (copy.length <= 1) return copy;
+
+  let state = fnv1a32(seedKey || 'olevel-mcq-seed');
+  if (state === 0) state = 0x9e3779b9;
+
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    const j = (state >>> 0) % (i + 1);
+    const tmp = copy[i]!;
+    copy[i] = copy[j]!;
+    copy[j] = tmp;
+  }
+
+  return copy;
+}
+
+export interface OlevelMcqAuditEntry {
+  id: string;
+  options: readonly string[];
+  correctAnswer: string;
+}
+
+export interface OlevelMcqPsychometricReport {
+  totalItems: number;
+  allCorrectIncluded: boolean;
+  allOptionsUnique: boolean;
+  zeroBoilerplateDuplicateSuffixes: boolean;
+  firstOptionCorrectCount: number;
+  firstOptionCorrectPct: number;
+  strictlyLongestCorrectCount: number;
+  strictlyLongestCorrectPct: number;
+  violatingItemIds: string[];
+}
+
+function countAuditWords(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function normalizedTrailingWords(text: string, n: number): string | null {
+  const tokens = text
+    .toLowerCase()
+    .replace(/[^a-z0-9'\s]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length < n) return null;
+  return tokens.slice(-n).join(' ');
+}
+
+/**
+ * Pure psychometric auditor measuring answer-position bias, length-cue bias,
+ * key integrity, uniqueness, and anti-boilerplate distractor diversity.
+ */
+export function auditOlevelMcqBankPsychometrics(
+  items: readonly OlevelMcqAuditEntry[]
+): OlevelMcqPsychometricReport {
+  let allCorrectIncluded = true;
+  let allOptionsUnique = true;
+  let zeroBoilerplateDuplicateSuffixes = true;
+  let firstOptionCorrectCount = 0;
+  let strictlyLongestCorrectCount = 0;
+  const violatingSet = new Set<string>();
+
+  for (const item of items) {
+    const opts = item.options;
+    const correctIncluded = opts.includes(item.correctAnswer);
+    if (!correctIncluded) {
+      allCorrectIncluded = false;
+      violatingSet.add(item.id);
+    }
+
+    const trimmedSet = new Set(opts.map((o) => o.trim()));
+    if (trimmedSet.size !== opts.length) {
+      allOptionsUnique = false;
+      violatingSet.add(item.id);
+    }
+
+    if (opts[0] === item.correctAnswer) {
+      firstOptionCorrectCount += 1;
+    }
+
+    const distractors = opts.filter((o) => o !== item.correctAnswer);
+    if (distractors.length > 0) {
+      const seenSuffixes = new Set<string>();
+      for (const dist of distractors) {
+        const tail = normalizedTrailingWords(dist, 5);
+        if (tail) {
+          if (seenSuffixes.has(tail)) {
+            zeroBoilerplateDuplicateSuffixes = false;
+            violatingSet.add(item.id);
+          } else {
+            seenSuffixes.add(tail);
+          }
+        }
+      }
+
+      const keyWords = countAuditWords(item.correctAnswer);
+      const keyChars = item.correctAnswer.trim().length;
+      const maxDistWords = Math.max(...distractors.map(countAuditWords));
+      const maxDistChars = Math.max(...distractors.map((d) => d.trim().length));
+      if (keyWords > maxDistWords && keyChars > maxDistChars + 6) {
+        strictlyLongestCorrectCount += 1;
+      }
+    }
+  }
+
+  const totalItems = items.length;
+  const firstOptionCorrectPct =
+    totalItems > 0
+      ? Number(((firstOptionCorrectCount / totalItems) * 100).toFixed(1))
+      : 0;
+  const strictlyLongestCorrectPct =
+    totalItems > 0
+      ? Number(((strictlyLongestCorrectCount / totalItems) * 100).toFixed(1))
+      : 0;
+
+  return {
+    totalItems,
+    allCorrectIncluded,
+    allOptionsUnique,
+    zeroBoilerplateDuplicateSuffixes,
+    firstOptionCorrectCount,
+    firstOptionCorrectPct,
+    strictlyLongestCorrectCount,
+    strictlyLongestCorrectPct,
+    violatingItemIds: Array.from(violatingSet),
+  };
+}
+
 export function summarizeOlevelRecallVaultMetrics(
   items: readonly OlevelRecallQueueItem[]
 ): OlevelRecallVaultMetrics {

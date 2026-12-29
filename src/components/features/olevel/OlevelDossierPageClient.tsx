@@ -13,6 +13,7 @@ import {
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { evaluateOlevelDossierForgeAttempt } from '@/lib/olevel/corpus-dossiers-arena';
 import { OLEVEL_ERROR_GENOME_FAMILIES } from '@/lib/olevel/mark-scheme-math';
+import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type {
   OlevelDossierForgeEvaluation,
@@ -63,6 +64,16 @@ export function OlevelDossierPageClient({
   }, []);
 
   const allPairs = useMemo(() => dossier.fullPairs ?? [], [dossier]);
+  const permutedQuizOptions = useMemo(
+    () =>
+      dossier.quickQuizCheck
+        ? permuteOlevelMcqOptions(
+            dossier.quickQuizCheck.options,
+            `${dossier.id}:quiz`
+          )
+        : [],
+    [dossier]
+  );
 
   const filteredPairs = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -297,7 +308,7 @@ export function OlevelDossierPageClient({
               </div>
             ) : null}
 
-            {showForgeModel ? (
+            {showForgeModel && forgeEval ? (
               <div className="olevel-shift-box">
                 <div className="olevel-guided-path-row">
                   <span className="olevel-box-label">A* Reference Upgrade</span>
@@ -322,15 +333,25 @@ export function OlevelDossierPageClient({
             ) : null}
 
             <div className="olevel-card-footer">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => setShowForgeModel((prev) => !prev)}
-              >
-                <span>
-                  {showForgeModel ? 'Hide A* Model' : 'Reveal A* Model'}
-                </span>
-              </button>
+              <div className="olevel-module-eyebrow">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={!forgeEval}
+                  onClick={() => setShowForgeModel((prev) => !prev)}
+                >
+                  <span>
+                    {showForgeModel && forgeEval
+                      ? 'Hide A* Model'
+                      : 'Reveal A* Model'}
+                  </span>
+                </button>
+                {!forgeEval ? (
+                  <span className="olevel-model-lock-note">
+                    Audit your own rewrite first to unlock the A* model
+                  </span>
+                ) : null}
+              </div>
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -358,7 +379,7 @@ export function OlevelDossierPageClient({
             <div className="olevel-card-title">
               {dossier.quickQuizCheck.question}
             </div>
-            {dossier.quickQuizCheck.options.map((opt) => {
+            {permutedQuizOptions.map((opt) => {
               const isPicked = quizPick === opt;
               const isRight = opt === dossier.quickQuizCheck!.correctAnswer;
               return (

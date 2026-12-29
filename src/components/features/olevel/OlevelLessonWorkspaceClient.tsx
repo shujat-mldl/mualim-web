@@ -51,11 +51,16 @@ import {
 } from '@/lib/olevel/draft-autosave';
 import {
   analyzeOlevelScriptSignals,
+  buildOlevelStage2ContrastSpotCheck,
+  buildOlevelStage3FadedScaffold,
   computeOlevelLessonCompletionPct,
+  computeOlevelUnlockedMaxStage,
+  isOlevelStageAccessible,
   normalizeOlevelCompletedStages,
   OLEVEL_FIVE_STAGES,
   OLEVEL_TRACK_PROFILES,
 } from '@/lib/olevel/mark-scheme-math';
+import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -106,11 +111,34 @@ export function OlevelLessonWorkspaceClient({
   const [isPending, startTransition] = useTransition();
 
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
-  const [activeStage, setActiveStage] = useState<number>(initialStageIndex);
   const [completedStages, setCompletedStages] = useState<number[]>(() =>
     normalizeOlevelCompletedStages(initialProgress.completedStages)
   );
+  const [activeStage, setActiveStage] = useState<number>(() => {
+    const initialDone = normalizeOlevelCompletedStages(
+      initialProgress.completedStages
+    );
+    return isOlevelStageAccessible(initialStageIndex, initialDone)
+      ? initialStageIndex
+      : computeOlevelUnlockedMaxStage(initialDone);
+  });
+  const [retrySeed, setRetrySeed] = useState(0);
   const stepperTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const stage2SpotCheck = useMemo(
+    () =>
+      authoredLesson
+        ? buildOlevelStage2ContrastSpotCheck(authoredLesson, `try${retrySeed}`)
+        : null,
+    [authoredLesson, retrySeed]
+  );
+  const stage3FadedFrame = useMemo(
+    () =>
+      authoredLesson
+        ? buildOlevelStage3FadedScaffold(authoredLesson, `try${retrySeed}`)
+        : null,
+    [authoredLesson, retrySeed]
+  );
 
   // Stage 1 micro-check
   const [microPick, setMicroPick] = useState<string>(
@@ -119,8 +147,22 @@ export function OlevelLessonWorkspaceClient({
       : ''
   );
 
-  // Stage 3 command-word triage
+  // Stage 2 active spot-check
+  const [stage2Pick, setStage2Pick] = useState<string>(() =>
+    normalizeOlevelCompletedStages(initialProgress.completedStages).includes(1) &&
+    authoredLesson
+      ? buildOlevelStage2ContrastSpotCheck(authoredLesson, 'try0').correctAnswer
+      : ''
+  );
+
+  // Stage 3 command-word triage + faded analytical frame
   const [triagePicks, setTriagePicks] = useState<Record<string, string>>({});
+  const [stage3FadedPick, setStage3FadedPick] = useState<string>(() =>
+    normalizeOlevelCompletedStages(initialProgress.completedStages).includes(2) &&
+    authoredLesson
+      ? buildOlevelStage3FadedScaffold(authoredLesson, 'try0').correctAnswer
+      : ''
+  );
 
   // Stage 4 timed script & optional spoken defense (hydrated from masteryPayload)
   const savedMasteryPayload = initialProgress.masteryPayload ?? null;
@@ -259,6 +301,7 @@ export function OlevelLessonWorkspaceClient({
 
   const trackProfile = OLEVEL_TRACK_PROFILES[initialTrack];
   const completionPct = computeOlevelLessonCompletionPct(completedStages);
+  const unlockedMaxStage = computeOlevelUnlockedMaxStage(completedStages);
   const stepTone = getProgressTone(completionPct);
   const highestMastered =
     completedStages.length > 0 ? Math.max(...completedStages) : 0;
@@ -274,9 +317,17 @@ export function OlevelLessonWorkspaceClient({
     });
   }, [authoredLesson, scriptDraft]);
 
-  function goToStage(nextIdx: number) {
+  function goToStage(nextIdx: number, overrideCompletedStages?: number[]) {
     stopSpeechPlayback();
     const clamped = Math.min(4, Math.max(0, nextIdx));
+    const effectiveCompleted = overrideCompletedStages ?? completedStages;
+    if (!isOlevelStageAccessible(clamped, effectiveCompleted)) {
+      showToast(
+        `Complete Stage ${computeOlevelUnlockedMaxStage(effectiveCompleted) + 1} first to unlock Stage ${clamped + 1}.`,
+        'warn'
+      );
+      return;
+    }
     setActiveStage(clamped);
     router.replace(
       `/olevel/lessons/${slot.id}?track=${encodeURIComponent(initialTrack)}&stage=${clamped + 1}`,
@@ -288,13 +339,23 @@ export function OlevelLessonWorkspaceClient({
     event: KeyboardEvent<HTMLButtonElement>,
     currentIndex: number
   ) {
-    const count = OLEVEL_FIVE_STAGES.length;
+    const accessibleIndices: number[] = OLEVEL_FIVE_STAGES.map(
+      (s) => s.index
+    ).filter((idx) => isOlevelStageAccessible(idx, completedStages));
+    if (accessibleIndices.length <= 1) return;
+    const pos = accessibleIndices.indexOf(currentIndex);
     let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % count;
-    else if (event.key === 'ArrowLeft')
-      nextIndex = (currentIndex - 1 + count) % count;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = count - 1;
+    if (event.key === 'ArrowRight') {
+      nextIndex =
+        accessibleIndices[(pos + 1 + accessibleIndices.length) % accessibleIndices.length]!;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex =
+        accessibleIndices[(pos - 1 + accessibleIndices.length) % accessibleIndices.length]!;
+    } else if (event.key === 'Home') {
+      nextIndex = accessibleIndices[0]!;
+    } else if (event.key === 'End') {
+      nextIndex = accessibleIndices[accessibleIndices.length - 1]!;
+    }
     if (nextIndex === null || nextIndex === currentIndex) return;
     event.preventDefault();
     goToStage(nextIndex);
@@ -315,7 +376,7 @@ export function OlevelLessonWorkspaceClient({
         return;
       }
       setCompletedStages(res.completedStages);
-      goToStage(stageIdx + 1);
+      goToStage(stageIdx + 1, res.completedStages);
     });
   }
 
@@ -387,12 +448,21 @@ export function OlevelLessonWorkspaceClient({
       setStudioResult(res);
       setCompletedStages(res.completedStages);
       removeOlevelDraftSnapshot(lessonDraftKey);
-      showToast(
-        res.stagePassed
-          ? `Paper 2 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
-          : `Scored ${res.scorePct}% — review the examiner rubric findings below to pass Stage 4.`,
-        res.stagePassed ? 'success' : 'warn'
-      );
+      if (res.requiresTimedStudioForMastery) {
+        showToast(
+          res.calibrationOrRedlinePassed
+            ? 'Warm-up drill passed! Switch to Timed Paper 2 Studio and submit your essay for Stage 4 Mastery.'
+            : `Warm-up scored ${res.scorePct}% — refine and complete your original Timed Paper 2 Studio essay for Stage 4 Mastery.`,
+          res.calibrationOrRedlinePassed ? 'success' : 'warn'
+        );
+      } else {
+        showToast(
+          res.stagePassed
+            ? `Paper 2 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
+            : `Scored ${res.scorePct}% — review the examiner rubric findings below to pass Stage 4.`,
+          res.stagePassed ? 'success' : 'warn'
+        );
+      }
     });
   }
 
@@ -614,12 +684,33 @@ export function OlevelLessonWorkspaceClient({
 
   const microCheckCorrect =
     microPick === examinerBriefing.microCheck.correctAnswer;
+  const microCheckOptions = permuteOlevelMcqOptions(
+    examinerBriefing.microCheck.options,
+    `${slot.id}:s1:micro:try${retrySeed}`
+  );
+  const stage2Verified =
+    completedStages.includes(1) ||
+    Boolean(stage2SpotCheck && stage2Pick === stage2SpotCheck.correctAnswer);
   const triageAllAnswered = commandWordTriage.items.every((it) =>
     Boolean(triagePicks[it.id])
   );
   const triageCorrectCount = commandWordTriage.items.filter(
     (it) => triagePicks[it.id] === it.correctAnswer
   ).length;
+  const stage3FadedCorrect =
+    completedStages.includes(2) ||
+    Boolean(
+      stage3FadedFrame && stage3FadedPick === stage3FadedFrame.correctAnswer
+    );
+  const stage3ReadyToAdvance =
+    completedStages.includes(2) ||
+    (triageAllAnswered && triageCorrectCount >= 3 && stage3FadedCorrect);
+  const canRevealOb1Model = Boolean(
+    studioResult ||
+      completedStages.includes(3) ||
+      initialProgress.masteryPassed ||
+      initialProgress.masteryPayload?.scriptText
+  );
   const recallAllAnswered = genomeRecall.items.every((it) =>
     Boolean(recallAnswers[it.id])
   );
@@ -699,6 +790,10 @@ export function OlevelLessonWorkspaceClient({
         {OLEVEL_FIVE_STAGES.map((stage) => {
           const isActive = activeStage === stage.index;
           const isDone = completedStages.includes(stage.index);
+          const isAccessible = isOlevelStageAccessible(
+            stage.index,
+            completedStages
+          );
           return (
             <button
               key={stage.key}
@@ -709,9 +804,17 @@ export function OlevelLessonWorkspaceClient({
               role="tab"
               aria-selected={isActive}
               aria-current={isActive ? 'step' : undefined}
+              aria-disabled={!isAccessible}
+              disabled={!isAccessible}
               tabIndex={isActive ? 0 : -1}
               className={`step-btn step-node-btn ${
-                isActive ? 'active' : isDone ? 'done' : ''
+                isActive
+                  ? 'active'
+                  : isDone
+                    ? 'done'
+                    : !isAccessible
+                      ? 'is-locked'
+                      : ''
               }`}
               onClick={() => goToStage(stage.index)}
               onKeyDown={(e) => handleStepperKeyDown(e, stage.index)}
@@ -728,7 +831,9 @@ export function OlevelLessonWorkspaceClient({
                 <span className="step-num">
                   {isDone
                     ? '✓ Done'
-                    : `Stage ${stage.index + 1} · ${stage.durationLabel}`}
+                    : !isAccessible
+                      ? `Locked · Pass Stage ${unlockedMaxStage + 1}`
+                      : `Stage ${stage.index + 1} · ${stage.durationLabel}`}
                 </span>
               </div>
               <span className="step-title">{stage.label}</span>
@@ -835,7 +940,7 @@ export function OlevelLessonWorkspaceClient({
             <div className="olevel-card-title">
               {examinerBriefing.microCheck.questionText}
             </div>
-            {examinerBriefing.microCheck.options.map((opt) => {
+            {microCheckOptions.map((opt) => {
               const isPicked = microPick === opt;
               const isRight =
                 opt === examinerBriefing.microCheck.correctAnswer;
@@ -936,6 +1041,45 @@ export function OlevelLessonWorkspaceClient({
             </div>
           ))}
 
+          {stage2SpotCheck ? (
+            <div className="olevel-spotcheck-card">
+              <div className="olevel-module-eyebrow">
+                <span className="olevel-policy-chip is-gold">
+                  Active Stage 2 Spot-Check
+                </span>
+                <span className="olevel-box-label">
+                  Spot the Band 5 Upgrade Mechanism
+                </span>
+              </div>
+              <div className="olevel-card-title">
+                {stage2SpotCheck.promptText}
+              </div>
+              {stage2SpotCheck.options.map((opt) => {
+                const isPicked = stage2Pick === opt;
+                const isRight = opt === stage2SpotCheck.correctAnswer;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    className={`olevel-option-btn${
+                      isPicked ? (isRight ? ' is-correct' : ' is-wrong') : ''
+                    }`}
+                    onClick={() => setStage2Pick(opt)}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+              {stage2Pick ? (
+                <p className="olevel-examiner-coaching-note">
+                  {stage2Pick === stage2SpotCheck.correctAnswer
+                    ? stage2SpotCheck.explanation
+                    : 'Not quite — re-read Pair 1 above and identify the exact mark-scheme mechanism that earns Band 5.'}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
           <div className="olevel-card-footer">
             <button
               type="button"
@@ -947,10 +1091,10 @@ export function OlevelLessonWorkspaceClient({
             <button
               type="button"
               className="btn btn-primary"
-              disabled={isPending}
+              disabled={!stage2Verified || isPending}
               onClick={() => handleCompleteSimpleStage(1)}
             >
-              <span>Mark Contrast Reviewed &amp; Continue</span>
+              <span>Mark Contrast Verified &amp; Continue</span>
               <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
@@ -983,7 +1127,10 @@ export function OlevelLessonWorkspaceClient({
                   {item.stimulusLine}
                 </p>
                 <div className="olevel-card-title">{item.questionText}</div>
-                {item.options.map((opt) => {
+                {permuteOlevelMcqOptions(
+                  item.options,
+                  `${slot.id}:s3:${item.id}:try${retrySeed}`
+                ).map((opt) => {
                   const isPicked = chosen === opt;
                   const isRight = opt === item.correctAnswer;
                   return (
@@ -1013,14 +1160,65 @@ export function OlevelLessonWorkspaceClient({
             );
           })}
 
+          {stage3FadedFrame ? (
+            <div className="olevel-faded-frame-card">
+              <div className="olevel-module-eyebrow">
+                <span className="olevel-policy-chip is-gold">
+                  Guided Faded Analytical Frame
+                </span>
+                <span className="olevel-box-label">
+                  {stage3FadedFrame.contextHeading}
+                </span>
+              </div>
+              <div className="olevel-trap-box">
+                <span className="olevel-box-label">Weak Band C/D Script</span>
+                <p className="olevel-examiner-coaching-note">
+                  {stage3FadedFrame.weakExcerpt}
+                </p>
+              </div>
+              <div className="olevel-faded-stem-box">
+                <span className="olevel-box-label">
+                  Complete the Band 5 Analytical Upgrade
+                </span>
+                <p className="olevel-examiner-coaching-note">
+                  {stage3FadedFrame.fadedStemWithBlank}
+                </p>
+              </div>
+              {stage3FadedFrame.options.map((opt) => {
+                const isPicked = stage3FadedPick === opt;
+                const isRight = opt === stage3FadedFrame.correctAnswer;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    className={`olevel-option-btn${
+                      isPicked ? (isRight ? ' is-correct' : ' is-wrong') : ''
+                    }`}
+                    onClick={() => setStage3FadedPick(opt)}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+              {stage3FadedPick ? (
+                <p className="olevel-examiner-coaching-note">
+                  {stage3FadedPick === stage3FadedFrame.correctAnswer
+                    ? `Verified Band 5 clause: ${stage3FadedFrame.coachingNote}`
+                    : 'That completion slips back into Band 3 habits — choose the clause that fulfills the Band 5 mark-scheme rule.'}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
           <div className="olevel-card-footer">
             <span className="olevel-policy-chip mono">
-              Accuracy: {triageCorrectCount}/{commandWordTriage.items.length}
+              Triage: {triageCorrectCount}/{commandWordTriage.items.length} ·
+              Faded Frame: {stage3FadedCorrect ? 'Verified ✓' : 'Pending'}
             </span>
             <button
               type="button"
               className="btn btn-primary"
-              disabled={!triageAllAnswered || triageCorrectCount < 3 || isPending}
+              disabled={!stage3ReadyToAdvance || isPending}
               onClick={() => handleCompleteSimpleStage(2)}
             >
               <span>Continue to Stage 4: Timed Script Studio</span>
@@ -1084,15 +1282,26 @@ export function OlevelLessonWorkspaceClient({
                 Stage 4 · {timedScriptStudio.taskTitle}
               </h2>
             </div>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => setShowModelScript((prev) => !prev)}
-            >
-              <span>
-                {showModelScript ? 'Hide A* Reference' : 'Inspect A* Reference'}
-              </span>
-            </button>
+            <div className="olevel-module-eyebrow">
+              {!canRevealOb1Model ? (
+                <span className="olevel-model-lock-note">
+                  Submit your first draft to unlock the Band 5 A* reference
+                  model
+                </span>
+              ) : null}
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={!canRevealOb1Model}
+                onClick={() => setShowModelScript((prev) => !prev)}
+              >
+                <span>
+                  {showModelScript && canRevealOb1Model
+                    ? 'Hide A* Reference'
+                    : 'Inspect A* Reference'}
+                </span>
+              </button>
+            </div>
           </div>
 
           <div className="olevel-studio-split">
@@ -1118,7 +1327,7 @@ export function OlevelLessonWorkspaceClient({
                 </p>
               </div>
 
-              {showModelScript ? (
+              {showModelScript && canRevealOb1Model ? (
                 <div className="olevel-stimulus-card">
                   <span className="olevel-box-label">
                     {timedScriptStudio.modelResponseTitle}
@@ -1374,7 +1583,10 @@ export function OlevelLessonWorkspaceClient({
                       </span>
                     </div>
                     <div className="olevel-card-title">{item.questionText}</div>
-                    {item.options.map((opt) => {
+                    {permuteOlevelMcqOptions(
+                      item.options,
+                      `${slot.id}:s5:${item.id}:try${retrySeed}`
+                    ).map((opt) => {
                       const isPicked = chosen === opt;
                       const isRight = opt === item.correctAnswer;
                       return (
@@ -1429,6 +1641,22 @@ export function OlevelLessonWorkspaceClient({
                         : ''}
                     </span>
                     <div className="olevel-module-eyebrow">
+                      {!recallResult.stagePassed ? (
+                        <button
+                          type="button"
+                          className="btn btn-outline-teal btn-sm"
+                          onClick={() => {
+                            setRecallResult(null);
+                            setRecallAnswers({});
+                            setRecallSecondsLeft(
+                              authoredLesson.content.genomeRecall.targetSeconds
+                            );
+                            setRetrySeed((n) => n + 1);
+                          }}
+                        >
+                          <span>Retry 90s Recall</span>
+                        </button>
+                      ) : null}
                       {nextLessonId ? (
                         <Link
                           href={`/olevel/lessons/${nextLessonId}?track=${initialTrack}`}

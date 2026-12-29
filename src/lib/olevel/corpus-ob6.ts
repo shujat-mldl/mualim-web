@@ -167,8 +167,8 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'In "What the committee announced surprised every parent," why is "What the committee announced" a noun clause rather than a relative (adjective) clause?',
           options: [
             'Because it contains a finite verb ("announced") and functions directly as the grammatical subject of "surprised".',
-            'Because it begins with the word "What" and always modifies the word "parent".',
-            'Because it lacks a subject and works as a prepositional phrase.',
+            'Because it begins with the relative pronoun "What" and directly modifies the preceding noun "parent" across the main clause.',
+            'Because it lacks any finite predicate verb and functions purely as an introductory prepositional phrase of cause.',
           ],
           correctAnswer:
             'Because it contains a finite verb ("announced") and functions directly as the grammatical subject of "surprised".',
@@ -232,9 +232,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What grammatical function does "that her grandfather had framed" perform?',
             options: [
+              'Prepositional phrase introducing an object',
               'Adjective (relative) clause modifying "certificate"',
               'Adverbial clause of time modifying "kept"',
-              'Prepositional phrase introducing an object',
             ],
             correctAnswer: 'Adjective (relative) clause modifying "certificate"',
             explanation:
@@ -248,9 +248,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How should "Despite the heavy fog" be classified in SLO Section A?',
             options: [
-              'Prepositional phrase showing concession',
               'Subordinate adverb clause of concession',
               'Infinitive phrase functioning as subject',
+              'Prepositional phrase showing concession',
             ],
             correctAnswer: 'Prepositional phrase showing concession',
             explanation:
@@ -276,9 +276,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which conditional structure is demonstrated here?',
             options: [
+              'Zero Conditional (general scientific truth)',
               'Inverted Third Conditional (past unreal hypothesis)',
               'First Conditional (likely future consequence)',
-              'Zero Conditional (general scientific truth)',
             ],
             correctAnswer: 'Inverted Third Conditional (past unreal hypothesis)',
             explanation:
@@ -299,7 +299,7 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             skillTag: 'Finite vs. Non-Finite Verb',
             sentenceStem: 'Exhausted by the hike, Bilal rested beneath the cedar tree.',
             questionText: 'Which word in the sentence functions as a past participle introducing a participial phrase?',
-            options: ['Exhausted', 'rested', 'beneath', 'hike'],
+            options: ['hike', 'Exhausted', 'rested', 'beneath'],
             correctAnswer: 'Exhausted',
             explanation: '"Exhausted" modifies "Bilal" without a helping verb, heading the participial phrase "Exhausted by the hike".',
           },
@@ -310,7 +310,7 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             skillTag: 'Modal Obligation vs. Possibility',
             sentenceStem: 'Candidates ______ switch off all smartwatches before the invigilator breaks the seal.',
             questionText: 'Select the modal expressing strict institutional obligation.',
-            options: ['must', 'might', 'could', 'would'],
+            options: ['could', 'would', 'must', 'might'],
             correctAnswer: 'must',
             explanation: '"Must" expresses mandatory exam-hall obligation, whereas "might/could" indicate mere possibility.',
           },
@@ -321,7 +321,7 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             skillTag: 'Correlative Conjunction Pair',
             sentenceStem: 'Scarcely had the bell rung ______ the corridor filled with chatter.',
             questionText: 'Choose the grammatically exact correlative partner for "Scarcely".',
-            options: ['when', 'than', 'then', 'that'],
+            options: ['than', 'then', 'that', 'when'],
             correctAnswer: 'when',
             explanation: '"Scarcely / Hardly ... when" is the fixed pair; "than" pairs strictly with "No sooner".',
           },
@@ -349,10 +349,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             sentenceStem: 'Although the monsoon arrived late, the farmers saved half the harvest.',
             questionText: 'Identify the exact type of subordinate clause at the start of the sentence.',
             options: [
+              'Prepositional phrase of time',
               'Adverbial clause of concession',
               'Noun clause in apposition',
               'Non-defining relative clause',
-              'Prepositional phrase of time',
             ],
             correctAnswer: 'Adverbial clause of concession',
             explanation: '"Although" introduces a full clause contrasting an obstacle with an unexpected outcome.',
@@ -365,10 +365,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             sentenceStem: 'Proofreading every essay aloud reduces careless tense errors.',
             questionText: 'What grammatical role does "Proofreading every essay aloud" play?',
             options: [
+              'Subordinate adverbial clause expressing habitual exam manner',
+              'Infinitive verbal phrase indicating future examination purpose',
               'Gerund phrase serving as the sentence subject',
-              'Participial phrase modifying "reduces"',
-              'Adverbial clause of manner',
-              'Infinitive phrase showing purpose',
+              'Participial modifier describing the main verb "reduces" directly',
             ],
             correctAnswer: 'Gerund phrase serving as the sentence subject',
             explanation: 'It functions as a noun ("It reduces careless tense errors") headed by the -ing verbal "Proofreading".',
@@ -380,7 +380,7 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             skillTag: 'Transitional Device Selection',
             sentenceStem: 'The district library extended evening hours; ______, daily student attendance rose by forty percent.',
             questionText: 'Choose the transitional device that accurately links cause to documented outcome.',
-            options: ['consequently', 'nevertheless', 'meanwhile', 'conversely'],
+            options: ['nevertheless', 'meanwhile', 'conversely', 'consequently'],
             correctAnswer: 'consequently',
             explanation: 'Higher attendance is a direct result of extended hours, so "consequently" fits cleanly.',
           },
@@ -403,10 +403,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             sentenceStem: 'Flawed stem: "Walking through the archive, the dusty manuscripts amazed us."',
             questionText: 'Which revision eliminates the dangling participial modifier?',
             options: [
+              'Walking through the archive; the dusty manuscripts amazed us.',
               'Walking through the archive, we were amazed by the dusty manuscripts.',
               'Walking through the archive, the dusty manuscripts were very amazing.',
               'The dusty manuscripts walked through the archive and amazed us.',
-              'Walking through the archive; the dusty manuscripts amazed us.',
             ],
             correctAnswer:
               'Walking through the archive, we were amazed by the dusty manuscripts.',
@@ -420,10 +420,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             sentenceStem: 'If the drainage channel had been cleared in May, the courtyard ______ flooded last night.',
             questionText: 'Select the verb phrase that keeps the Third Conditional grammatically consistent.',
             options: [
-              'would not have',
-              'will not have',
               'would not be',
               'had not been',
+              'would not have',
+              'will not have',
             ],
             correctAnswer: 'would not have',
             explanation: 'Past-unreal "If + had + V3" pairs with "would (not) have + V3" ("would not have flooded").',
@@ -457,7 +457,7 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             id: 'ob6-l1-r1',
             questionText:
               'In "No sooner had the lights returned ______ the projector rebooted," which word completes the correlative pair?',
-            options: ['than', 'when', 'then', 'that'],
+            options: ['when', 'then', 'that', 'than'],
             correctAnswer: 'than',
             explanation:
               '"No sooner ... than" is fixed; "Scarcely / Hardly ... when" is the separate pair.',
@@ -517,9 +517,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Why does "The poet uses personification in line 3 to create beauty" score poorly on an SLO stanza paraphrase?',
           options: [
+            'Because FBISE and Cambridge examiners strictly forbid referencing metaphors, similes, or poetic imagery anywhere inside Section B answers.',
+            'Because high-band stanza paraphrases are required to reproduce the original verse rhythm using neat rhyming couplets in modern English.',
             'It names a literary term without translating the image’s literal meaning or thematic significance into clear prose.',
-            'Because examiners forbid mentioning metaphors or imagery altogether.',
-            'Because stanza paraphrases must be written in rhyming couplets.',
           ],
           correctAnswer:
             'It names a literary term without translating the image’s literal meaning or thematic significance into clear prose.',
@@ -598,9 +598,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Verse line: "Still the small brass rim holds steady heat."',
             questionText: 'Which explanation avoids bare technique-spotting?',
             options: [
+              'Behold, still doth the battered brass rim hold steady yellow warmth beside the icy windowpane against the blowing storm.',
               'The modest metal casing symbolizes enduring warmth and reliability despite harsh surroundings.',
-              'The writer uses alliteration and imagery which sounds pleasant.',
-              'Behold, still doth the brass rim hold steady heat.',
+              'The poet uses smooth consonant alliteration and vivid visual imagery throughout the stanza so the verse sounds pleasant aloud.',
             ],
             correctAnswer:
               'The modest metal casing symbolizes enduring warmth and reliability despite harsh surroundings.',
@@ -613,9 +613,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Reference-to-Context opener for an unseen stanza.',
             questionText: 'What must the Reference & Context block include?',
             options: [
+              'A comprehensive 200-word historical biography detailing the poet’s birthplace, university degrees, childhood influences, and major literary awards.',
+              'Every end-rhyming pair and stanza line number copied verbatim from the question paper into a neatly labelled margin list.',
               'Poem title, poet/speaker identity, and the immediate situational context preceding or framing the lines.',
-              'A 200-word biography of the poet’s childhood and school prizes.',
-              'Every rhyming pair copied verbatim in bullet points.',
             ],
             correctAnswer:
               'Poem title, poet/speaker identity, and the immediate situational context preceding or framing the lines.',
@@ -630,8 +630,8 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which prose version captures the personification accurately?',
             options: [
               'Every careful repair defies the destructive force of the gale, reflecting disciplined persistence.',
-              'The poet uses personification because wind cannot demand things.',
-              'Each patient stitch refuses the demand of the wind.',
+              'The poet relies purely on decorative personification here because winter wind literally lacks a human voice to make spoken demands.',
+              'Each patient stitch along the torn sail canvas calmly refuses the aggressive demand of the howling winter wind outside.',
             ],
             correctAnswer:
               'Every careful repair defies the destructive force of the gale, reflecting disciplined persistence.',
@@ -767,10 +767,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which mistake immediately triggers a penalty in a poetry stanza paraphrase?',
             options: [
-              'Copying 4+ consecutive words from the stanza verbatim or keeping archaic inversions like "doth".',
-              'Explaining the thematic significance of a central image in clear modern prose.',
               'Naming the poem title and immediate context before paraphrasing.',
               'Using linking transitions such as "Although" to show contrast in the stanza.',
+              'Copying 4+ consecutive words from the stanza verbatim or keeping archaic inversions like "doth".',
+              'Explaining the thematic significance of a central image in clear modern prose.',
             ],
             correctAnswer:
               'Copying 4+ consecutive words from the stanza verbatim or keeping archaic inversions like "doth".',
@@ -783,10 +783,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How should you treat a poetic metaphor during an analytical paraphrase?',
             options: [
-              'Translate what the figurative image symbolizes about human resilience, emotion, or conflict.',
               'Write only "The poet uses a strong metaphor to beautify the poem."',
               'Skip figurative lines and paraphrase only literal descriptions.',
               'Replace every noun with a longer dictionary synonym without changing syntax.',
+              'Translate what the figurative image symbolizes about human resilience, emotion, or conflict.',
             ],
             correctAnswer:
               'Translate what the figurative image symbolizes about human resilience, emotion, or conflict.',
@@ -902,9 +902,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Urdu clause: "طلبہ نے کالج سے فراغت کے بعد بڑی محنت کی۔"',
             questionText: 'Which translation is 100% free of Pakistani L1 calques?',
             options: [
+              'After passing out from college, the students did hard struggle.',
               'After graduating from college, the students worked diligently.',
               'After passing out from college, the students did hard work.',
-              'After passing out from college, the students did hard struggle.',
             ],
             correctAnswer:
               'After graduating from college, the students worked diligently.',
@@ -917,9 +917,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Urdu clause: "صبح سے بارش ہو رہی تھی۔"',
             questionText: 'Which tense correctly matches "رہی تھی" with a starting time ("صبح سے")?',
             options: [
-              'It had been raining since morning.',
               'It was raining since morning.',
               'It is raining from morning.',
+              'It had been raining since morning.',
             ],
             correctAnswer: 'It had been raining since morning.',
             explanation:
@@ -945,9 +945,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Urdu clause: "میرے خیال میں ہمیں وقت کی قدر کرنی چاہیے۔"',
             questionText: 'Which opener avoids the calque "According to me"?',
             options: [
+              'By my thinking, we must do respect of time.',
               'In my view, we ought to value our time.',
               'According to me, we should value time.',
-              'By my thinking, we must do respect of time.',
             ],
             correctAnswer: 'In my view, we ought to value our time.',
             explanation:
@@ -1058,10 +1058,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which sentence corrects BOTH "entered into" and "returned back"?',
             options: [
+              'She gave an exam and returned back to her house.',
               'She entered the examination hall calmly and returned home after noon.',
               'She entered into the examination hall calmly and returned back home.',
               'She entered in the hall and reverted back home after noon.',
-              'She gave an exam and returned back to her house.',
             ],
             correctAnswer:
               'She entered the examination hall calmly and returned home after noon.',
@@ -1074,10 +1074,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How should an Urdu paragraph built around "جایا کرتے تھے / پڑھا کرتے تھے" be anchored in English?',
             options: [
-              'In consistent past / past-habitual tense ("used to go", "would study", simple past).',
-              'In simple present tense to make the passage feel immediate.',
-              'In future continuous tense throughout all clauses.',
+              'In future continuous tense across the opening lines to preserve the rhythmic flow of the original Urdu narrative.',
               'Alternating freely between present and past in every second clause.',
+              'In consistent past / past-habitual tense ("used to go", "would study", simple past).',
+              'In continuous present tense throughout all five clauses so the historical scene feels vivid and immediate to examiners.',
             ],
             correctAnswer:
               'In consistent past / past-habitual tense ("used to go", "would study", simple past).',
@@ -1129,9 +1129,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'In an IGCSE 0510 gap-fill capped at "NO MORE THAN THREE WORDS", what happens if a candidate writes "on the science block roof" (5 words) when the key is "science block roof"?',
           options: [
+            'Half a mark is deducted gently for adding an unnecessary preposition, leaving half credit for the accurate core noun.',
             'The examiner awards 0 marks automatically because the response exceeds the strict 3-word ceiling.',
-            'The examiner ignores the extra words and still awards full credit.',
-            'Half a mark is deducted for the preposition.',
+            'The examiner ignores harmless introductory prepositions and still awards full credit whenever the key noun appears anywhere in the line.',
           ],
           correctAnswer:
             'The examiner awards 0 marks automatically because the response exceeds the strict 3-word ceiling.',
@@ -1191,7 +1191,7 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Audio line: "The lab ordered forty-five panels initially, though the grant let us install sixty."',
             questionText: 'How many panels are actually being installed?',
-            options: ['60 panels', '45 panels', '105 panels'],
+            options: ['45 panels', '105 panels', '60 panels'],
             correctAnswer: '60 panels',
             explanation:
               '"Initially" flags 45 as a superseded plan; "let us install sixty" gives the final count.',
@@ -1218,9 +1218,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Gap-fill rule: NO MORE THAN TWO WORDS. Answer detail: "quarterly dust cleaning".',
             questionText: 'Which written answer avoids automatic 0-mark disqualification?',
             options: [
+              'the quarterly dust cleaning',
               'dust cleaning',
               'cleaning dust off every panel',
-              'the quarterly dust cleaning',
             ],
             correctAnswer: 'dust cleaning',
             explanation:
@@ -1233,9 +1233,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Tariq: "Auditing bills took ages." Sana: "True, though that spreadsheet saved us from buying oversized batteries."',
             questionText: 'What do both speakers agree on?',
             options: [
-              'Reviewing historical electricity bills was time-consuming.',
               'The school should buy the largest batteries available.',
               'The spreadsheet contained major calculation errors.',
+              'Reviewing historical electricity bills was time-consuming.',
             ],
             correctAnswer:
               'Reviewing historical electricity bills was time-consuming.',
@@ -1360,10 +1360,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               questionText:
                 'What point do Tariq and Sana explicitly agree about during the discussion?',
               options: [
+                'The school auditorium roof is stronger than the science block.',
                 'Checking and vetting ongoing upkeep costs was time-consuming.',
                 'The alumni grant was smaller than expected.',
                 'Mock exams should be moved to Thursday afternoon.',
-                'The school auditorium roof is stronger than the science block.',
               ],
               correctAnswer:
                 'Checking and vetting ongoing upkeep costs was time-consuming.',
@@ -1378,10 +1378,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               questionText:
                 'What best describes Sana’s overall outlook by the end of the conversation?',
               options: [
-                'Cautiously optimistic about both savings and student physics audits.',
-                'Regretful that the council funded the project.',
                 'Convinced the panels should be relocated again.',
                 'Anxious that students will ignore the corridor display.',
+                'Cautiously optimistic about both savings and student physics audits.',
+                'Regretful that the council funded the project.',
               ],
               correctAnswer:
                 'Cautiously optimistic about both savings and student physics audits.',
@@ -1419,10 +1419,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'When an 0510 Listening gap-fill states "NO MORE THAN THREE WORDS", what score does a factually accurate 4-word answer receive?',
             options: [
-              '0 marks automatically — word ceilings are strictly enforced.',
               'Full marks if the first three words contain the key noun.',
               'Half a mark deducted only on spelling errors.',
               'Full marks when the extra word is "the" or "in".',
+              '0 marks automatically — word ceilings are strictly enforced.',
             ],
             correctAnswer:
               '0 marks automatically — word ceilings are strictly enforced.',
@@ -1484,9 +1484,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Why do Cambridge oral examiners interrupt a memorized opening like "Respected examiner, since time immemorial technology has..."?',
           options: [
+            'Because Cambridge 0510 oral examiners prohibit candidates from discussing digital tools or modern classroom technology on the topic card.',
+            'Because the official spoken endorsement mark scheme rewards brief single-sentence answers rather than developed conversational explanations.',
             'Because scripted recitation hides spontaneous interactive responsiveness and caps candidates below Grade 1 (High).',
-            'Because candidates are not allowed to mention technology.',
-            'Because the exam requires strictly one-sentence replies.',
           ],
           correctAnswer:
             'Because scripted recitation hides spontaneous interactive responsiveness and caps candidates below Grade 1 (High).',
@@ -1548,8 +1548,8 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which reply unlocks the Nuanced Concession move?',
             options: [
               'Admittedly, copying whole essays weakens thinking; however, using AI purely to critique our own drafts builds sharper editing habits.',
-              'No, teenagers are never lazy.',
-              'Respected examiner, AI is a blessing of modern science.',
+              'No, secondary students are never lazy with homework because every ambitious learner already prefers writing long practice drafts entirely by hand.',
+              'Respected examiner, artificial intelligence is truly a remarkable blessing of modern science and every coin naturally carries two opposite sides in life.',
             ],
             correctAnswer:
               'Admittedly, copying whole essays weakens thinking; however, using AI purely to critique our own drafts builds sharper editing habits.',
@@ -1562,9 +1562,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Examiner probe: "Can you give an example from your own school?"',
             questionText: 'Which turn earns full Interactive Development credit?',
             options: [
+              'That is all I wish to mention on this sub-topic right now, thank you very much for asking such an interesting question today.',
               'For example, in our science revision club, shy students practice speaking explanations privately before presenting to the full class, which noticeably raises participation.',
-              'Yes, many students in my school have phones.',
-              'That is all thank you for asking.',
+              'Yes, almost every secondary student in my neighbourhood carries a smartphone at home and watches short educational clips whenever board examinations approach in spring.',
             ],
             correctAnswer:
               'For example, in our science revision club, shy students practice speaking explanations privately before presenting to the full class, which noticeably raises participation.',
@@ -1577,9 +1577,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Spoken prosody check during a 2-minute topic talk.',
             questionText: 'What speaking habit protects your Pronunciation & Prosody mark?',
             options: [
+              'Delivering rehearsed notes rapidly at 220 words per minute without stopping to breathe so you sound effortlessly fluent.',
+              'Reading down quietly from a handwritten bulleted sheet word for word to guarantee zero grammatical slips during probing.',
               'Varied pacing with natural pauses at clause boundaries instead of rushing a memorized paragraph.',
-              'Speaking at 220 words per minute without stopping to breathe.',
-              'Reading silently off a handwritten script word for word.',
             ],
             correctAnswer:
               'Varied pacing with natural pauses at clause boundaries instead of rushing a memorized paragraph.',
@@ -1654,10 +1654,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which 3-move progression unlocks Grade 1 (High) in live IGCSE Oral Endorsement probing?',
             options: [
-              'Clear Opening Claim -> Concrete Real-World Example -> Nuanced Concession & Counter-Balance.',
-              'Memorized Opening Formula -> Short Yes/No Replies -> "That is all thank you."',
               'Reading a written essay aloud without looking up at the examiner.',
               'Speaking as quickly as possible while avoiding any counter-arguments.',
+              'Clear Opening Claim -> Concrete Real-World Example -> Nuanced Concession & Counter-Balance.',
+              'Memorized Opening Formula -> Short Yes/No Replies -> "That is all thank you."',
             ],
             correctAnswer:
               'Clear Opening Claim -> Concrete Real-World Example -> Nuanced Concession & Counter-Balance.',
@@ -1670,10 +1670,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why is a 10-word reply like "Yes, teachers are better because they care about students" penalized in Part 2 probing?',
             options: [
-              'It leaves the claim under-expanded without specific examples, causal depth, or lexical variety.',
-              'Because expressing a personal opinion is forbidden in IGCSE Oral.',
-              'Because the word "teachers" is considered informal.',
+              'Because stating a clear personal viewpoint directly is penalized on the official IGCSE Oral Endorsement mark scheme.',
+              'Because referring to classroom educators simply as "teachers" sounds overly informal during an academic speaking viva.',
               'Because replies must always disagree with the examiner.',
+              'It leaves the claim under-expanded without specific examples, causal depth, or lexical variety.',
             ],
             correctAnswer:
               'It leaves the claim under-expanded without specific examples, causal depth, or lexical variety.',
@@ -1726,8 +1726,8 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'In a 2-Up Classmate Oral Viva, what is the Peer Examiner’s highest-value intervention after the Candidate makes a bold policy claim?',
           options: [
             'Press politely on one overlooked practical trade-off or affected group so the Candidate must demonstrate nuanced concession.',
-            'Stay silent and award 40/40 regardless of answer length.',
-            'Interrupt every 3 seconds to correct minor accents.',
+            'Remain completely silent throughout the conversation and award 40/40 automatically regardless of response depth or register control.',
+            'Interrupt the Candidate every three seconds mid-sentence to correct minor regional pronunciation patterns and single-word article slips.',
           ],
           correctAnswer:
             'Press politely on one overlooked practical trade-off or affected group so the Candidate must demonstrate nuanced concession.',
@@ -1788,9 +1788,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Peer Examiner asks: "If cities restrict late-night tuition academies, what happens to students whose parents cannot help with homework?"',
             questionText: 'Which defense earns Grade 1 (High) + Band 5 R3 evaluation?',
             options: [
+              'Private evening tuition academies are completely useless for every secondary candidate across Pakistan and should simply be closed overnight without offering schools any alternative revision support.',
               'That is a fair concern; although some households rely on outside support, funding structured afternoon help-desks inside public schools delivers equitable coaching without exhausting late-night commutes.',
-              'Parents should simply teach every subject themselves.',
-              'Tuition academies are totally useless for everyone.',
+              'Working parents should simply review every single secondary science and mathematics syllabus chapter with their teenagers at the dining table each evening rather than paying external coaching centres.',
             ],
             correctAnswer:
               'That is a fair concern; although some households rely on outside support, funding structured afternoon help-desks inside public schools delivers equitable coaching without exhausting late-night commutes.',
@@ -1803,9 +1803,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Peer Rubric Audit during a 2-Laptop Co-Op session.',
             questionText: 'Which signal tells the Peer Examiner the Candidate has NOT unlocked Move 2 yet?',
             options: [
-              'The Candidate repeats abstract opinions without giving a concrete city, school, or cause-effect illustration.',
               'The Candidate uses a clear signpost like "For instance, in Karachi markets..."',
               'The Candidate concedes a drawback before offering a solution.',
+              'The Candidate repeats abstract opinions without giving a concrete city, school, or cause-effect illustration.',
             ],
             correctAnswer:
               'The Candidate repeats abstract opinions without giving a concrete city, school, or cause-effect illustration.',
@@ -1819,8 +1819,8 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which transition naturally links an oral argument to a Paper 2 Directed Speech?',
             options: [
               'While rapid bans sound decisive on paper, lasting civic habits grow faster when convenience and accountability move together.',
-              'Respected examiner, today my topic is plastic bags since time immemorial.',
-              'I agree with Article 1 because it is completely right.',
+              'Respected examiner, today my chosen speaking topic is single-use plastic shopping bags which have harmed nature since time immemorial across the entire world.',
+              'I strongly agree with every single sentence printed in Article 1 because its environmental recommendations are completely right and need zero further debate.',
             ],
             correctAnswer:
               'While rapid bans sound decisive on paper, lasting civic habits grow faster when convenience and accountability move together.',
@@ -1833,9 +1833,9 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine: 'Managing awkward silence during a live viva.',
             questionText: 'What is the calmest way to buy 2 seconds of thinking time under tough questioning?',
             options: [
+              'Pivot abruptly away from the examiner’s follow-up question to recite an unrelated pre-memorized paragraph about modern student discipline.',
               'Acknowledge the angle briefly ("That raises a crucial trade-off regarding cost...") before presenting your balanced answer.',
-              'Stop speaking for 15 seconds and stare at the desk.',
-              'Change the subject completely to a memorized paragraph.',
+              'Stop speaking abruptly for fifteen full seconds and stare quietly down at the desk until the examiner switches to an easier prompt.',
             ],
             correctAnswer:
               'Acknowledge the angle briefly ("That raises a crucial trade-off regarding cost...") before presenting your balanced answer.',
@@ -1901,10 +1901,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does rehearsing a Spoken Essay Defense directly strengthen Cambridge 1123 Paper 2 Directed Writing?',
             options: [
+              'Because viva sessions remove the need for paragraphing in written exams.',
               'Live counter-probing forces you to test opposing stakeholder flaws and build balanced R3 concessions.',
               'Because Paper 2 is graded purely on speaking speed.',
               'Because spoken defenses allow copying stimulus passages verbatim.',
-              'Because viva sessions remove the need for paragraphing in written exams.',
             ],
             correctAnswer:
               'Live counter-probing forces you to test opposing stakeholder flaws and build balanced R3 concessions.',
@@ -1917,10 +1917,10 @@ export const OB6_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which peer-viva habit should a Candidate eliminate before an official IGCSE Oral Endorsement?',
             options: [
-              'Opening with "Respected examiner, today my topic is..." and giving single-clause replies to follow-ups.',
-              'Giving concrete local examples from school or community life.',
-              'Conceding a genuine drawback before proposing a practical safeguard.',
+              'Acknowledging a genuine stakeholder drawback politely before proposing a workable safeguard that addresses the underlying concern.',
               'Maintaining steady conversational pacing with natural pauses.',
+              'Opening with "Respected examiner, today my topic is..." and giving single-clause replies to follow-ups.',
+              'Illustrating each abstract argument with concrete local examples drawn from everyday school or neighbourhood civic life.',
             ],
             correctAnswer:
               'Opening with "Respected examiner, today my topic is..." and giving single-clause replies to follow-ups.',

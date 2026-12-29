@@ -1,4 +1,6 @@
+import { permuteOlevelMcqOptions } from './recall-scheduler.ts';
 import type {
+  OlevelAuthoredLessonEntry,
   OlevelErrorGenomeFamily,
   OlevelErrorGenomeId,
   OlevelExamTrackId,
@@ -1035,5 +1037,274 @@ export function evaluateOlevelSpokenReasoningRehearsal(input: {
     matchedAnchors,
     hasCausalReasoning,
     coachingNote,
+  };
+}
+
+/**
+ * Computes the highest stage index (0..4) unlocked for sequential first-pass
+ * progression: returns the first incomplete stage index, or 4 when all stages
+ * 0..4 are mastered.
+ */
+export function computeOlevelUnlockedMaxStage(
+  completedStages: readonly number[]
+): number {
+  const done = new Set(normalizeOlevelCompletedStages(completedStages));
+  for (let idx = 0; idx <= 4; idx += 1) {
+    if (!done.has(idx)) {
+      return idx;
+    }
+  }
+  return 4;
+}
+
+/**
+ * Returns true if the student may open `stageIndex` (0..4): either already
+ * completed for review or within the unlocked sequential frontier.
+ */
+export function isOlevelStageAccessible(
+  stageIndex: number,
+  completedStages: readonly number[]
+): boolean {
+  if (!Number.isInteger(stageIndex) || stageIndex < 0 || stageIndex > 4) {
+    return false;
+  }
+  const done = normalizeOlevelCompletedStages(completedStages);
+  if (done.includes(stageIndex)) return true;
+  return stageIndex <= computeOlevelUnlockedMaxStage(done);
+}
+
+export interface OlevelStage2SpotCheck {
+  promptText: string;
+  targetPairLabel: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+}
+
+const STAGE2_MISCONCEPTION_TEMPLATES: Record<OlevelErrorGenomeId, string> = {
+  'EG-OB-01':
+    'Copies long uninterrupted phrases directly from the source passage so the examiner recognizes the original terminology accurately.',
+  'EG-OB-02':
+    'Extends the answer past the published word ceiling using bullet points so every possible point fits onto the page.',
+  'EG-OB-03':
+    'Lists literary terms such as metaphor and imagery while stating that the phrase creates a vivid picture in the reader’s mind.',
+  'EG-OB-04':
+    'Replaces slow sensory atmosphere with a dramatic chain of chronological action twists to keep the storyline exciting.',
+  'EG-OB-05':
+    'Summarizes both opposing articles neutrally in equal paragraphs without taking a firm stance or challenging weak claims.',
+  'EG-OB-06':
+    'Inserts pre-memorized dramatic idioms and emotional clichés to elevate vocabulary sophistication across every paragraph.',
+  'EG-OB-07':
+    'Joins consecutive independent clauses rapidly with bare commas to maintain brisk narrative momentum throughout the script.',
+  'EG-OB-08':
+    'Opens with formal colonial petition formulas and literal Urdu-to-English idioms to project traditional academic respect.',
+  'EG-OB-09':
+    'Repeats the same textual idea twice using slightly different adjectives so a single inference looks fuller for two marks.',
+  'EG-OB-10':
+    'Shifts freely between past and present narration verbs mid-paragraph to make pivotal moments feel immediate and lively.',
+  'EG-OB-11':
+    'Omits a concise précis heading and weaves personal advice for society into the final lines to demonstrate engagement.',
+  'EG-OB-12':
+    'Delivers brief one-sentence oral replies without examples or concessions so grammatical errors remain safely minimized.',
+};
+
+function hashLessonSeed(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Deterministic Stage 2 Active Contrast Spot-Check builder requiring learners
+ * to identify the exact Band 5 upgrade mechanism before advancing to Stage 3.
+ */
+export function buildOlevelStage2ContrastSpotCheck(
+  lesson: OlevelAuthoredLessonEntry,
+  seedSuffix = 's2'
+): OlevelStage2SpotCheck {
+  const pair = lesson.content.markSchemeContrast.pairs[0]!;
+  const genomeId = pair.errorGenomeId;
+  const family = OLEVEL_ERROR_GENOME_FAMILIES.find((f) => f.id === genomeId);
+
+  const rawCorrect = pair.examinerAnnotation.trim();
+  const correctAnswer =
+    rawCorrect.length >= 24
+      ? rawCorrect
+      : (family?.examinerFixRule ??
+        'Replaces the Band C/D mark-loss habit with concise, mark-scheme-aligned precision.');
+
+  const otherGenomeIds = OLEVEL_ERROR_GENOME_FAMILIES.map((f) => f.id).filter(
+    (id) => id !== genomeId
+  );
+  const seedNum = hashLessonSeed(`${lesson.slot.id}:${seedSuffix}`);
+  const d1Id = otherGenomeIds[seedNum % otherGenomeIds.length]!;
+  const d2Id =
+    otherGenomeIds[(seedNum + 5) % otherGenomeIds.length] === d1Id
+      ? otherGenomeIds[(seedNum + 6) % otherGenomeIds.length]!
+      : otherGenomeIds[(seedNum + 5) % otherGenomeIds.length]!;
+
+  let dist1 = STAGE2_MISCONCEPTION_TEMPLATES[d1Id];
+  let dist2 = STAGE2_MISCONCEPTION_TEMPLATES[d2Id];
+  if (dist1 === correctAnswer) {
+    dist1 =
+      'Relies on decorative rare vocabulary and extended preamble length rather than addressing the examiner criterion directly.';
+  }
+  if (dist2 === correctAnswer || dist2 === dist1) {
+    dist2 =
+      'Preserves the original Band C/D phrasing structure while adding extra adjectives to increase overall sentence length.';
+  }
+
+  const options = permuteOlevelMcqOptions(
+    [correctAnswer, dist1, dist2],
+    `${lesson.slot.id}:stage2:${seedSuffix}`
+  );
+
+  return {
+    promptText: `In "${pair.label}", which exact mark-scheme upgrade lifts the Weak C/D script into ${pair.targetBandLabel}?`,
+    targetPairLabel: pair.label,
+    options,
+    correctAnswer,
+    explanation: `Verified Band 5 mechanism (${genomeId}): ${correctAnswer}`,
+  };
+}
+
+export interface OlevelStage3FadedFrame {
+  contextHeading: string;
+  weakExcerpt: string;
+  fadedStemWithBlank: string;
+  options: string[];
+  correctAnswer: string;
+  coachingNote: string;
+}
+
+const STAGE3_BAND3_CONTRAST_FALLBACKS: Record<OlevelErrorGenomeId, string> = {
+  'EG-OB-01':
+    'copies the exact original wording straight from the passage without changing key vocabulary',
+  'EG-OB-02':
+    'adds an extra forty words of background examples and bullet points beyond the strict limit',
+  'EG-OB-03':
+    'uses an effective metaphor that simply creates a vivid picture in the reader’s mind',
+  'EG-OB-04':
+    'then suddenly ran down the corridor where an unexpected dramatic argument broke out',
+  'EG-OB-05':
+    'agrees politely that both texts have good points and bad points without judging either side',
+  'EG-OB-06':
+    'struck like a bolt from the blue before waking up to realize it was all a dream',
+  'EG-OB-07':
+    'keeps rushing forward without full stops, every separate clause is joined by a bare comma',
+  'EG-OB-08':
+    'begs to state most humbly that students cannot cope up before giving their final exam',
+  'EG-OB-09':
+    'repeats the very same point twice using close synonyms without adding a second textual reason',
+  'EG-OB-10':
+    'walked past the doorway yesterday and suddenly notices everyone whispers right now',
+  'EG-OB-11':
+    'concludes by stating that I personally think our citizens must follow this useful advice',
+  'EG-OB-12':
+    'agrees briefly in one short sentence because technology is very good for students today',
+};
+
+function extractMeaningfulClause(
+  script: string,
+  minWords: number,
+  maxWords: number
+): { clause: string; startIdx: number; endIdx: number } {
+  const clean = script.replace(/\s+/g, ' ').trim();
+  const words = clean.split(' ').filter(Boolean);
+  if (words.length <= minWords) {
+    return { clause: clean, startIdx: 0, endIdx: clean.length };
+  }
+
+  // Prefer a self-contained middle/ending clause bounded by punctuation
+  const sentenceParts = clean
+    .split(/(?<=[.!?;:—–])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  for (const part of sentenceParts) {
+    const pw = part.split(/\s+/).filter(Boolean);
+    if (pw.length >= minWords && pw.length <= maxWords) {
+      const idx = clean.indexOf(part);
+      if (idx >= 0) {
+        return { clause: part, startIdx: idx, endIdx: idx + part.length };
+      }
+    }
+  }
+
+  // Otherwise slice a crisp 7–11 word span starting around the second quarter
+  const targetLen = Math.min(maxWords, Math.max(minWords, Math.min(10, Math.floor(words.length * 0.45))));
+  const startWord = Math.min(
+    Math.max(1, Math.floor(words.length * 0.25)),
+    Math.max(0, words.length - targetLen)
+  );
+  const sliceText = words.slice(startWord, startWord + targetLen).join(' ');
+  const idx = clean.indexOf(sliceText);
+  if (idx >= 0) {
+    return { clause: sliceText, startIdx: idx, endIdx: idx + sliceText.length };
+  }
+  return { clause: sliceText, startIdx: 0, endIdx: sliceText.length };
+}
+
+/**
+ * Deterministic Stage 3 Guided Faded Analytical Scaffold (Sweller worked-example
+ * fading): blanks a key Band 5 clause from contrast pair #2 so the student
+ * completes the analytical upgrade before entering Stage 4 blank-page drafting.
+ */
+export function buildOlevelStage3FadedScaffold(
+  lesson: OlevelAuthoredLessonEntry,
+  seedSuffix = 's3'
+): OlevelStage3FadedFrame {
+  const pair =
+    lesson.content.markSchemeContrast.pairs[1] ??
+    lesson.content.markSchemeContrast.pairs[0]!;
+  const cleanTarget = pair.targetScript.replace(/\s+/g, ' ').trim();
+  const cleanWeak = pair.weakScript.replace(/\s+/g, ' ').trim();
+
+  const extracted = extractMeaningfulClause(cleanTarget, 6, 14);
+  const correctAnswer = extracted.clause.trim();
+  const fadedStemWithBlank =
+    cleanTarget.slice(0, extracted.startIdx) +
+    '[ ______ ]' +
+    cleanTarget.slice(extracted.endIdx);
+
+  const targetWordCount = correctAnswer.split(/\s+/).filter(Boolean).length;
+  const weakWords = cleanWeak.split(/\s+/).filter(Boolean);
+  const weakSliceLen = Math.min(
+    weakWords.length,
+    Math.max(6, Math.min(15, targetWordCount + 1))
+  );
+  let weakDistractor = weakWords.slice(0, weakSliceLen).join(' ').trim();
+  if (!weakDistractor || weakDistractor === correctAnswer) {
+    weakDistractor =
+      'repeats the surface wording from the prompt without demonstrating precision or analytical control';
+  }
+
+  let contrastDistractor =
+    STAGE3_BAND3_CONTRAST_FALLBACKS[pair.errorGenomeId] ??
+    'relies on general surface commentary without anchoring the exact examiner criterion';
+  if (
+    contrastDistractor === correctAnswer ||
+    contrastDistractor === weakDistractor
+  ) {
+    contrastDistractor =
+      'adds vague decorative filler while leaving the underlying Band C/D mark-loss flaw untouched';
+  }
+
+  const options = permuteOlevelMcqOptions(
+    [correctAnswer, weakDistractor, contrastDistractor],
+    `${lesson.slot.id}:stage3-fade:${seedSuffix}`
+  );
+
+  return {
+    contextHeading: `Guided Faded Analytical Frame · ${pair.label}`,
+    weakExcerpt: cleanWeak,
+    fadedStemWithBlank: fadedStemWithBlank.includes('[ ______ ]')
+      ? fadedStemWithBlank
+      : `${cleanTarget} [ ______ ]`,
+    options,
+    correctAnswer,
+    coachingNote: pair.examinerAnnotation,
   };
 }

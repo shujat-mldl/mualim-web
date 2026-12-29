@@ -400,9 +400,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'Why does "‘Clawed’ creates a vivid picture of wind in the reader’s mind" stay stuck in Band 2 on Q2?',
       options: [
+        'Because Question 2 Writer’s Effects asks candidates to write a continuous 150-word summary of the whole narrative.',
         'It uses a generic cliché without unpacking the predatory, sharp-nailed intrusion or claustrophobic menace.',
-        'Because examiners disallow quoting single verbs.',
-        'Because Q2 requires a summary of the whole passage.',
+        'Because Cambridge Paper 1 examiners forbid quoting short single verbs and require copying entire descriptive sentences.',
       ],
       correctAnswer:
         'It uses a generic cliché without unpacking the predatory, sharp-nailed intrusion or claustrophobic menace.',
@@ -534,9 +534,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'Which phrase best explains the connotation of "cradled the cracked porcelain bowl"?',
       options: [
+        'It demonstrates that the character possesses sturdy physical arms alongside polite, courteous table manners around fragile kitchenware.',
+        'It creates an immediately vivid picture of antique painted porcelain inside the attentive reader’s mind throughout that paragraph.',
         'It evokes tender, protective care as if holding an infant, showing the bowl carries deep sentimental value.',
-        'It shows the character has strong arms and nice manners.',
-        'It creates a vivid picture of porcelain in the reader’s mind.',
       ],
       correctAnswer:
         'It evokes tender, protective care as if holding an infant, showing the bowl carries deep sentimental value.',
@@ -662,8 +662,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
         'Why should you delete "In addition to the point mentioned above, I strongly believe" from a 150-word Q3(a) summary?',
       options: [
         'It wastes 11 words of your hard 150-word ceiling AND injects banned personal opinion.',
-        'Because Q3(a) must be written entirely in bullet points.',
-        'Because summaries must be at least 220 words long.',
+        'Because Cambridge Q3(a) continuous summaries must be formatted strictly as concise numbered margin bullet points.',
+        'Because top-band Paper 1 summaries are expected to reach at least 220 continuous words for full credit.',
       ],
       correctAnswer:
         'It wastes 11 words of your hard 150-word ceiling AND injects banned personal opinion.',
@@ -795,9 +795,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'What lifts a Paper 2 Directed Writing script from Band 3 ("summarizing both texts") into Band 5 R3 Evaluation?',
       options: [
+        'Remaining strictly neutral in every body paragraph so your letter never favours one competing recommendation over the other.',
         'Conceding an opposing claim’s appeal, exposing its overlooked flaw, and proposing a realistic stakeholder safeguard.',
-        'Copying two full sentences from each stimulus text to prove accuracy.',
-        'Remaining strictly neutral so you never take a side.',
+        'Copying two full anchor sentences verbatim from each printed stimulus text so examiners verify textual accuracy immediately.',
       ],
       correctAnswer:
         'Conceding an opposing claim’s appeal, exposing its overlooked flaw, and proposing a realistic stakeholder safeguard.',
@@ -921,9 +921,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'Which formal letter opening meets Band 5 W4 Register on Cambridge 1123 & IGCSE 0510?',
       options: [
-        'Dear Principal, I am writing on behalf of Year 11 students to propose staggered laboratory booking hours.',
         'Respected Sir, I beg to state that I want to bring in your kind notice about lab hours.',
         'Hey Sir, kindly do the needful and fix the lab timetable fast.',
+        'Dear Principal, I am writing on behalf of Year 11 students to propose staggered laboratory booking hours.',
       ],
       correctAnswer:
         'Dear Principal, I am writing on behalf of Year 11 students to propose staggered laboratory booking hours.',
@@ -1056,8 +1056,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
         'Why do Cambridge examiners downgrade a Descriptive essay that begins "First I woke up, packed my bag, and suddenly a thief ran past"?',
       options: [
         'It commits Descriptive-into-Narrative plot drift (EG-OB-04) instead of holding a sensory spatial focus.',
-        'Because Descriptive compositions forbid mentioning people.',
-        'Because verbs are not allowed in Descriptive writing.',
+        'Because Cambridge Paper 2 Descriptive compositions strictly forbid portraying human figures or background dialogue anywhere.',
+        'Because dynamic action verbs are barred inside Descriptive scenes in favour of static adjective lists only.',
       ],
       correctAnswer:
         'It commits Descriptive-into-Narrative plot drift (EG-OB-04) instead of holding a sensory spatial focus.',
@@ -1189,9 +1189,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'How do top-band descriptive writers convey deep quietness inside an exam hall or library without clichés?',
       options: [
+        'By introducing a sudden car chase outside the building.',
         'By spotlighting tiny micro-sounds (turning pages, clock ticks, fan clicks) that prove the surrounding stillness.',
         'By writing "It was dead silent like a graveyard and pin-drop silence prevailed."',
-        'By introducing a sudden car chase outside the building.',
       ],
       correctAnswer:
         'By spotlighting tiny micro-sounds (turning pages, clock ticks, fan clicks) that prove the surrounding stillness.',
@@ -1323,9 +1323,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'Which narrative ending best earns Band 5 W1/W2 marks in a 350–450 word Cambridge 1123 Composition?',
       options: [
-        'A restrained physical gesture echoing an earlier object that reveals quiet character change.',
         'Revealing in the final sentence that the protagonist woke up from a dream.',
         'Adding "Moral of the story: honesty is the best policy" at the bottom.',
+        'A restrained physical gesture echoing an earlier object that reveals quiet character change.',
       ],
       correctAnswer:
         'A restrained physical gesture echoing an earlier object that reveals quiet character change.',
@@ -1455,8 +1455,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
         'Which sentence repairs the comma splice in "The bell rang, however nobody closed their script" with Band 5 W5 accuracy?',
       options: [
         'The bell rang; however, nobody closed their script.',
-        'The bell rang, however, nobody closed their script.',
-        'The bell rang however; nobody closed their script.',
+        'The bell rang, however, nobody stopped writing their essay.',
+        'The bell rang however; nobody put down their pen.',
       ],
       correctAnswer: 'The bell rang; however, nobody closed their script.',
       explanation:
@@ -1576,9 +1576,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'Which English translation of "وہ دو گھنٹے سے امتحان کی تیاری کر رہی تھی" maintains exact Board tense & idiom accuracy?',
       options: [
+        'She is preparing for the exam since two hours.',
         'She had been preparing for the examination for two hours.',
         'She was preparing for giving the exam from two hours.',
-        'She is preparing for the exam since two hours.',
       ],
       correctAnswer: 'She had been preparing for the examination for two hours.',
       explanation:
@@ -1709,9 +1709,9 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       question:
         'Which spoken reply unlocks Move 3 (Nuanced Concession) for Grade 1 (High) Oral Endorsement?',
       options: [
+        'Respected examiner, digital tablets are truly an extraordinary blessing of modern science since time immemorial across schools worldwide.',
+        'Yes, digital tablets are definitely very convenient and modern for secondary pupils to carry around school. That is all.',
         'Admittedly, offline tablets require careful charging plans; however, sharing curated study packs cuts textbook printing waste significantly.',
-        'Respected examiner, tablets are a blessing since time immemorial.',
-        'Yes, tablets are very good. That is all.',
       ],
       correctAnswer:
         'Admittedly, offline tablets require careful charging plans; however, sharing curated study packs cuts textbook printing waste significantly.',
@@ -1765,10 +1765,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'In Cambridge 1123 Paper 1 Q3(a), what happens if your 9th and 10th valid summary points appear at words 158–172?',
       options: [
+        'You earn bonus marks for thoroughness if you use bullet points.',
         'Examiners stop marking after word 150, so both late points earn 0 marks.',
         'Examiners award full credit if the prose is grammatically neat.',
         'Only 1 mark is deducted for going 22 words past the ceiling.',
-        'You earn bonus marks for thoroughness if you use bullet points.',
       ],
       correctAnswer:
         'Examiners stop marking after word 150, so both late points earn 0 marks.',
@@ -1783,10 +1783,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which Q2 analysis of "the gale clawed at the timber shutters" achieves Band 5 R4 credit?',
       options: [
-        '"Clawed" turns the storm into a desperate, sharp-nailed predator trying to breach shelter, building claustrophobic menace.',
-        'The writer uses personification in "clawed" which creates a vivid picture in the reader’s mind.',
         '"Clawed at the timber shutters" makes the paragraph very interesting and exciting to read.',
         'This quote proves the wind was blowing strongly outside the wooden house.',
+        '"Clawed" turns the storm into a desperate, sharp-nailed predator trying to breach shelter, building claustrophobic menace.',
+        'The writer uses personification in "clawed" which creates a vivid picture in the reader’s mind.',
       ],
       correctAnswer:
         '"Clawed" turns the storm into a desperate, sharp-nailed predator trying to breach shelter, building claustrophobic menace.',
@@ -1801,10 +1801,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'You selected the Descriptive title "A railway platform before monsoon rain." Which opening preserves pure Descriptive Band 5 craft?',
       options: [
-        'Low grey clouds pressed down above the rusted awning while tea steam curled beside stacked canvas trunks.',
         'First I woke up at six, packed my suitcase, and suddenly a thief snatched my ticket on the platform.',
         'Once upon a time my uncle missed his express train and chased it down the tracks.',
         'In this essay I will explain three advantages and disadvantages of train travel.',
+        'Low grey clouds pressed down above the rusted awning while tea steam curled beside stacked canvas trunks.',
       ],
       correctAnswer:
         'Low grey clouds pressed down above the rusted awning while tea steam curled beside stacked canvas trunks.',
@@ -1837,10 +1837,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which narrative line replaces stock melodrama with Band 5 W1/W3 physical restraint?',
       options: [
+        'The sun shone like a golden ball of fire across the dead silent graveyard street.',
         'She folded the scholarship letter slowly along its crease and placed it quietly beside her untouched tea.',
         'Like a bolt from the blue, my blood froze in my veins and she cried rivers of tears.',
         'Then my alarm rang loudly and I woke up realizing it was all a dream.',
-        'The sun shone like a golden ball of fire across the dead silent graveyard street.',
       ],
       correctAnswer:
         'She folded the scholarship letter slowly along its crease and placed it quietly beside her untouched tea.',
@@ -1855,10 +1855,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which revision cleanly fixes the comma splice in "The lights flickered out, however the choir kept singing"?',
       options: [
-        'The lights flickered out; however, the choir kept singing.',
-        'The lights flickered out, however, the choir kept singing.',
-        'The lights flickered out however; the choir kept singing.',
+        'The lights flickered out however; the vocalists continued performing calmly.',
         'The lights flickered out, the choir kept singing steadily.',
+        'The lights flickered out; however, the choir kept singing.',
+        'The lights flickered out, however, the choir never paused its verse.',
       ],
       correctAnswer: 'The lights flickered out; however, the choir kept singing.',
       explanation:
@@ -1872,10 +1872,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which formal email sentence is 100% free of colonial petition templates and Urdu-to-English L1 calques?',
       options: [
-        'Dear Coordinator, we discussed practical ways to cope with overlapping deadlines before sitting the mocks.',
         'Respected Sir, I beg to state that we discussed about coping up with giving the mocks.',
         'According to me, students must return back early and kindly do the needful.',
         'After passing out from school, my cousin brother entered into the office.',
+        'Dear Coordinator, we discussed practical ways to cope with overlapping deadlines before sitting the mocks.',
       ],
       correctAnswer:
         'Dear Coordinator, we discussed practical ways to cope with overlapping deadlines before sitting the mocks.',
@@ -1907,10 +1907,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which translation keeps consistent past-habitual and perfect-continuous tense lock with zero present-tense sliding?',
       options: [
+        'Years ago, students were walking to the hall and return home every night.',
         'Years ago, students used to walk to the reading hall where it had been raining since dawn.',
         'Years ago, students go to the reading hall where it was raining since dawn.',
         'Years ago, students walked to the hall and suddenly borrow three history books.',
-        'Years ago, students were walking to the hall and return home every night.',
       ],
       correctAnswer:
         'Years ago, students used to walk to the reading hall where it had been raining since dawn.',
@@ -1925,10 +1925,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which opening fulfills BOTH FBISE/BISE précis objectivity AND the mandatory title requirement for a 240-word passage?',
       options: [
-        'Title: Civic Value of Public Libraries (78 words of third-person objective prose with zero opinions).',
-        'No title, 145 words beginning "I strongly believe public libraries are wonderful for Pakistan."',
         'Title: My Amazing Thoughts on Why Every Student Must Love Reading Today (12 words long).',
         'A 5-bullet list copying full sentences straight from the source text.',
+        'Title: Civic Value of Public Libraries (78 words of third-person objective prose with zero opinions).',
+        'No title, 145 words beginning "I strongly believe public libraries are wonderful for Pakistan."',
       ],
       correctAnswer:
         'Title: Civic Value of Public Libraries (78 words of third-person objective prose with zero opinions).',
@@ -1943,10 +1943,10 @@ export const OLEVEL_RECALL_BASELINE_DRILLS: readonly OlevelRecallBaselineDrill[]
       scenarioPrompt:
         'Which live oral response earns Grade 1 (High) responsiveness during examiner follow-up probing?',
       options: [
+        'Respected examiner, today my chosen speaking topic is peer study groups and why study groups are very useful for students in our country. That is all.',
+        'Yes, I completely agree with that question because studying with attentive classmates always feels more enjoyable than reading textbooks silently alone at home.',
+        'No, studying independently inside a quiet bedroom is universally superior for every teenager preparing for annual board examinations across all subjects.',
         'In my view, peer study groups boost confidence; for example, explaining biology diagrams aloud exposes hidden gaps, though teachers still need to verify accuracy.',
-        'Respected examiner, today my topic is study groups. Yes, study groups are good. That is all.',
-        'Yes, I agree completely with that question.',
-        'No, studying alone is always better for everyone.',
       ],
       correctAnswer:
         'In my view, peer study groups boost confidence; for example, explaining biology diagrams aloud exposes hidden gaps, though teachers still need to verify accuracy.',
@@ -3432,9 +3432,9 @@ const OB8_M4_FORM_A: OlevelArenaSimulationPack = {
             'How did Ayesha’s view of younger pupils’ interest change?',
           options: [
             'She moved from expecting boredom to seeing genuine enthusiasm once sprouting began.',
-            'She decided younger pupils should skip the workshop.',
-            'She complained that recycled envelopes tore easily.',
-            'She wanted basketball trials moved outdoors.',
+            'She decided that younger Grade 6 pupils should skip the Saturday seed workshop altogether.',
+            'She complained to the coordinator that recycled paper envelopes tore easily during damp weather.',
+            'She asked the coach to move inter-house basketball trials onto the shaded outdoor court.',
           ],
           correctAnswer:
             'She moved from expecting boredom to seeing genuine enthusiasm once sprouting began.',
@@ -3661,10 +3661,10 @@ const OB8_M4_FORM_B: OlevelArenaSimulationPack = {
           trapBadge: 'Shared Agreement',
           questionText: 'What do Kamran and Nadia both agree about?',
           options: [
+            'Migratory coastal kingfishers only hunt along the narrow mangrove channels strictly after midnight.',
             'The early morning start is worth the effort once they reach the quiet creeks.',
-            'Waterproof cameras should be left on shore.',
-            'Dredging barges improved the east slipway.',
-            'Kingfishers only appear at midnight.',
+            'Expensive waterproof field cameras should remain safely locked inside the shore storage locker.',
+            'Recent municipal dredging barges noticeably improved boat access along the eastern concrete slipway.',
           ],
           correctAnswer:
             'The early morning start is worth the effort once they reach the quiet creeks.',
@@ -3699,7 +3699,7 @@ const OB8_M5_FORM_A: OlevelArenaSimulationPack = {
         skillTag: 'Correlative Conjunction',
         sentenceStem: 'No sooner had the train whistled ______ the platform gates swung shut.',
         questionText: 'Choose the exact correlative partner for "No sooner".',
-        options: ['than', 'when', 'then', 'that'],
+        options: ['then', 'that', 'than', 'when'],
         correctAnswer: 'than',
         explanation: '"No sooner ... than" is fixed; "Hardly/Scarcely" takes "when".',
       },
@@ -3711,10 +3711,10 @@ const OB8_M5_FORM_A: OlevelArenaSimulationPack = {
         sentenceStem: 'Whatever the committee decides will guide next semester’s lab schedule.',
         questionText: 'What function does "Whatever the committee decides" serve?',
         options: [
+          'Introductory prepositional phrase modifying the noun "schedule" directly',
+          'Defining relative clause qualifying the noun "semester" across the verb',
+          'Subordinate adverbial clause indicating exact campus place or location',
           'Noun clause acting as the subject of "will guide"',
-          'Prepositional phrase modifying "schedule"',
-          'Relative clause qualifying "semester"',
-          'Adverbial clause of place',
         ],
         correctAnswer: 'Noun clause acting as the subject of "will guide"',
         explanation: 'It contains subject + finite verb and replaces the pronoun "It".',
@@ -3728,9 +3728,9 @@ const OB8_M5_FORM_A: OlevelArenaSimulationPack = {
         questionText: 'Classify "Soaked by the sudden downpour".',
         options: [
           'Participial phrase modifying "the cyclists"',
-          'Independent main clause',
-          'Noun clause in apposition',
-          'Adverbial clause of condition',
+          'Complete independent main clause with finite verb',
+          'Restrictive noun clause standing in direct apposition',
+          'Subordinate adverbial clause expressing weather condition',
         ],
         correctAnswer: 'Participial phrase modifying "the cyclists"',
         explanation: 'No finite verb + past participle modifier -> participial phrase.',
@@ -3742,7 +3742,7 @@ const OB8_M5_FORM_A: OlevelArenaSimulationPack = {
         skillTag: 'Transitional Logic',
         sentenceStem: 'Bus fares doubled last autumn; ______, bicycle sales rose sharply among college students.',
         questionText: 'Select the accurate cause-and-effect transition.',
-        options: ['consequently', 'nevertheless', 'conversely', 'meanwhile'],
+        options: ['meanwhile', 'consequently', 'nevertheless', 'conversely'],
         correctAnswer: 'consequently',
         explanation: 'Rising bicycle sales are the direct outcome of higher fares.',
       },
@@ -3753,7 +3753,7 @@ const OB8_M5_FORM_A: OlevelArenaSimulationPack = {
         skillTag: 'Proximity SVA',
         sentenceStem: 'Neither the extra chairs nor the podium microphone ______ arrived yet.',
         questionText: 'Choose the grammatically exact verb.',
-        options: ['has', 'have', 'are', 'were'],
+        options: ['are', 'were', 'has', 'have'],
         correctAnswer: 'has',
         explanation: 'Agrees with the nearer singular noun "microphone".',
       },
@@ -4045,7 +4045,7 @@ const OB8_M5_FORM_B: OlevelArenaSimulationPack = {
         skillTag: 'Correlative Pair',
         sentenceStem: 'Hardly had the power returned ______ the lab computers rebooted.',
         questionText: 'Select the exact correlative partner for "Hardly".',
-        options: ['when', 'than', 'then', 'that'],
+        options: ['than', 'then', 'that', 'when'],
         correctAnswer: 'when',
         explanation: '"Hardly / Scarcely ... when" is the fixed correlative pair.',
       },
@@ -4073,10 +4073,10 @@ const OB8_M5_FORM_B: OlevelArenaSimulationPack = {
         sentenceStem: 'Revising past papers under timed conditions strengthens exam stamina.',
         questionText: 'What grammatical role does "Revising past papers under timed conditions" play?',
         options: [
+          'Prepositional phrase',
           'Gerund phrase serving as the subject',
           'Participial phrase modifying "stamina"',
           'Infinitive clause of purpose',
-          'Prepositional phrase',
         ],
         correctAnswer: 'Gerund phrase serving as the subject',
         explanation: 'It occupies the noun subject slot ("It strengthens exam stamina").',
@@ -4088,7 +4088,7 @@ const OB8_M5_FORM_B: OlevelArenaSimulationPack = {
         skillTag: 'Transitional Contrast',
         sentenceStem: 'Online lectures expand rural reach; ______, unreliable bandwidth still interrupts live labs.',
         questionText: 'Choose the exact contrastive transition.',
-        options: ['nevertheless', 'therefore', 'furthermore', 'consequently'],
+        options: ['furthermore', 'consequently', 'nevertheless', 'therefore'],
         correctAnswer: 'nevertheless',
         explanation: 'Signals a direct obstacle contrasting the initial benefit.',
       },
@@ -4099,7 +4099,7 @@ const OB8_M5_FORM_B: OlevelArenaSimulationPack = {
         skillTag: 'Third Conditional',
         sentenceStem: 'If the drainage culvert had been cleared earlier, the lane ______ flooded overnight.',
         questionText: 'Choose the grammatically consistent verb phrase.',
-        options: ['would not have', 'will not have', 'would not be', 'had not been'],
+        options: ['will not have', 'would not be', 'had not been', 'would not have'],
         correctAnswer: 'would not have',
         explanation: 'Past unreal "If + had + V3" pairs with "would not have + V3".',
       },

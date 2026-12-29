@@ -233,9 +233,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Title: "Describe a wholesale fruit and spice market just before dawn." Which structural plan unlocks Band 5 W2 without Plot Drift?',
           options: [
-            '1. Waking up at 4 a.m. -> 2. Bus breaks down -> 3. Catching a thief -> 4. Returning home for tea.',
             '1. Wide blue-black courtyard under sodium lamps -> 2. Mid-ground wooden crates, porters & scale clatter -> 3. Close-up on wet citrus peel, crushed cardamom & brass weights -> 4. First pink sunlight transforming steam and shadow.',
             '1. Explaining why fruit vitamins are healthy for Pakistan’s economy.',
+            '1. Waking up late at 4 a.m. in a rush -> 2. Minibus tyre bursts midway down the bypass -> 3. Chasing a pickpocket through narrow bazaar lanes -> 4. Returning home triumphantly for morning tea with the family.',
           ],
           correctAnswer:
             '1. Wide blue-black courtyard under sodium lamps -> 2. Mid-ground wooden crates, porters & scale clatter -> 3. Close-up on wet citrus peel, crushed cardamom & brass weights -> 4. First pink sunlight transforming steam and shadow.',
@@ -298,9 +298,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Descriptive title: "Describe a railway waiting room during a winter fog delay."',
             questionText: 'Which development breaks the Descriptive genre lock?',
             options: [
+              'Closing as morning sun burns thin gold streaks through frosted glass.',
               'Suddenly a mysterious spy drops a briefcase and a ten-minute chase breaks out across the tracks.',
               'Zooming from fog-blurred skylights to steaming clay teacups and the muffled rhythmic cough of an idling engine.',
-              'Closing as morning sun burns thin gold streaks through frosted glass.',
             ],
             correctAnswer:
               'Suddenly a mysterious spy drops a briefcase and a ten-minute chase breaks out across the tracks.',
@@ -314,9 +314,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Target word count for Cambridge 1123 Paper 2 Section B Composition.',
             questionText: 'What is the official target length window?',
             options: [
-              '350–450 tightly crafted words across 4 cohesive paragraphs.',
               '150 words.',
-              '900 words of unedited stream-of-consciousness.',
+              '900 words of unedited stream-of-consciousness prose spanning four pages.',
+              '350–450 tightly crafted words across 4 cohesive paragraphs.',
             ],
             correctAnswer:
               '350–450 tightly crafted words across 4 cohesive paragraphs.',
@@ -331,7 +331,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Why do Band 5 descriptions combine sight with sound, smell, and temperature?',
             options: [
               'Multi-sensory precision immerses the examiner physically inside the scene rather than reciting a flat visual list.',
-              'Examiners subtract marks if you describe colours.',
+              'Cambridge descriptive mark schemes penalize visual colour words unless you replace every colour adjective with abstract metaphors.',
               'Smell words count for double words.',
             ],
             correctAnswer:
@@ -346,9 +346,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Ending a Descriptive essay without "Finally we left."',
             questionText: 'What gives a Descriptive composition natural momentum and closure?',
             options: [
+              'Closing the descriptive piece with "In conclusion, wholesale fruit and spice markets remain economically vital for bustling Pakistani cities."',
               'A subtle shift in light, weather, or sound tempo across a 20-minute real-time window.',
               'Waking up and realizing the market was a dream.',
-              'Writing "In conclusion, markets are very useful for cities."',
             ],
             correctAnswer:
               'A subtle shift in light, weather, or sound tempo across a 20-minute real-time window.',
@@ -501,10 +501,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What happens when a Cambridge Descriptive essay includes "First we drove there... suddenly a thief ran... finally police arrived"?',
             options: [
+              'Nothing — Descriptive and Narrative are graded identically.',
               'Examiners penalize Descriptive-to-Narrative Plot Drift (EG-OB-04), capping marks in Band 2.',
               'Examiners award bonus excitement marks.',
-              'It counts as a Directed Writing speech.',
-              'Nothing — Descriptive and Narrative are graded identically.',
+              'Turning a Descriptive prompt into a crime storyline automatically earns full marks under Narrative criteria instead.',
             ],
             correctAnswer:
               'Examiners penalize Descriptive-to-Narrative Plot Drift (EG-OB-04), capping marks in Band 2.',
@@ -517,10 +517,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the strongest way to close a 4-zone Descriptive composition?',
             options: [
+              '"Suddenly my bedside alarm rang loudly and I realized the entire dramatic market episode had been nothing but a vivid dream."',
+              '"In conclusion, this place is very important."',
               'A subtle real-time shift in light, weather, or ambient sound across the same location.',
               '"Finally we got back into our car and drove home."',
-              '"Then my alarm rang and it was all a dream."',
-              '"In conclusion, this place is very important."',
             ],
             correctAnswer:
               'A subtle real-time shift in light, weather, or ambient sound across the same location.',
@@ -631,9 +631,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Draft line: "The rain fell like glistening pearls from the dark and stormy sky."',
             questionText: 'Which rewrite upgrades this into Band 5 restrained craft?',
             options: [
-              'Rain slanted in silver needles across the courtyard tiles, raising a sharp smell of wet lime plaster and bruised mint.',
-              'The torrential liquid gems poured from the ominous, terrifying sky.',
+              'The torrential liquid diamonds poured dramatically down from the ominous, terrifyingly blackened firmament onto the soaked rooftop tiles below.',
               'It rained very hard on the roof and made everything wet.',
+              'Rain slanted in silver needles across the courtyard tiles, raising a sharp smell of wet lime plaster and bruised mint.',
             ],
             correctAnswer:
               'Rain slanted in silver needles across the courtyard tiles, raising a sharp smell of wet lime plaster and bruised mint.',
@@ -648,7 +648,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which verb-driven revision elevates W3 instantly?',
             options: [
               'As the iron blades slowed to a heavy tick and stalled, stagnant heat settled thick beneath the rafters.',
-              'The super slow fan stopped and the dark room became super hot.',
+              'The extraordinarily slow ceiling fan gradually stopped spinning and the pitch-dark bedroom quickly became unbearably sticky and super hot.',
               'The fan halted like a bolt from the blue.',
             ],
             correctAnswer:
@@ -663,9 +663,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Why examiners penalize misused thesaurus words.',
             questionText: 'What happens if you swap "rain" for an obscure word used in the wrong collocation?',
             options: [
-              'Inaccurate pretentious vocabulary lowers W3 marks far more than crisp, natural, exact words.',
-              'Examiners award 15/15 for any 12-letter word regardless of accuracy.',
               'Simple precise verbs cannot reach Band 5.',
+              'Inaccurate pretentious vocabulary lowers W3 marks far more than crisp, natural, exact words.',
+              'Cambridge markers award 15/15 for W3 whenever a composition includes rare twelve-letter dictionary words even if slightly misused.',
             ],
             correctAnswer:
               'Inaccurate pretentious vocabulary lowers W3 marks far more than crisp, natural, exact words.',
@@ -679,9 +679,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'One-metaphor discipline per paragraph.',
             questionText: 'Why should each paragraph sustain one clear image family instead of mixing four clashing metaphors?',
             options: [
-              'Sustained restraint builds cohesive mood, whereas mixed metaphors sound chaotic and forced.',
-              'Cambridge bans more than two nouns per paragraph.',
+              'Cambridge descriptive mark schemes discourage using more than two concrete physical nouns inside any single descriptive paragraph.',
               'Only poetry uses metaphor.',
+              'Sustained restraint builds cohesive mood, whereas mixed metaphors sound chaotic and forced.',
             ],
             correctAnswer:
               'Sustained restraint builds cohesive mood, whereas mixed metaphors sound chaotic and forced.',
@@ -835,7 +835,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Why does "sagged above the terracotta parapet" score higher on W3 than "hung ominously in the resplendent firmament"?',
             options: [
               'Exact, grounded physical verbs and concrete nouns create genuine sensory immersion without pretentious purple prose.',
-              'Short words are always graded higher than long words.',
+              'Short single-syllable words are universally graded higher than multi-syllable verbs regardless of sensory precision or atmosphere.',
               'Examiners dislike the word "firmament" only on Fridays.',
               'Adjectives earn zero marks.',
             ],
@@ -850,10 +850,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which phrase is an immediate Band-capping academy cliché to cut on sight?',
             options: [
+              '"Cool downdraft combed sideways through the neem canopy."',
               '"It was a dark and stormy night in pin-drop silence until thunder hit like a bolt from the blue."',
               '"A loose shutter tapped twice against the damp plaster."',
-              '"A single struck match warmed the rim of the brass kettle."',
-              '"Cool downdraft combed sideways through the neem canopy."',
+              '"A single struck sulphur match briefly warmed the tarnished rim of the old brass kettle beside the shuttered kitchen doorway."',
             ],
             correctAnswer:
               '"It was a dark and stormy night in pin-drop silence until thunder hit like a bolt from the blue."',
@@ -905,9 +905,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which opening line launches a Band 5 400-word narrative immediately In Medias Res?',
           options: [
-            'My name is Hamza, I am sixteen years old, and last Tuesday I woke up and brushed my teeth before going to the station.',
-            'Twelve minutes before the Khyber Mail pulled out of Platform Four, I realized the scholarship envelope still lay flat beside my father’s spectacles at home.',
             'In life, punctuality is a very important virtue that everyone must remember.',
+            'My name is Hamza, I am sixteen years old, and last Tuesday morning I woke up early, brushed my teeth, packed my blue backpack carefully, and walked slowly down the lane toward the station.',
+            'Twelve minutes before the Khyber Mail pulled out of Platform Four, I realized the scholarship envelope still lay flat beside my father’s spectacles at home.',
           ],
           correctAnswer:
             'Twelve minutes before the Khyber Mail pulled out of Platform Four, I realized the scholarship envelope still lay flat beside my father’s spectacles at home.',
@@ -971,7 +971,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Why is the "2 characters, 1 location, 1 hour" scope ideal?',
             options: [
               'It leaves room for vivid sensory atmosphere, authentic tension, and nuanced character emotion instead of rushed plot summaries.',
-              'Examiners ban stories with three names.',
+              'Cambridge Section B narratives penalize any story introducing more than two named characters or a single outdoor location.',
               'Short scenes cannot have climaxes.',
             ],
             correctAnswer:
@@ -986,9 +986,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Narration line: "She glanced at the timetable, drops her satchel, and hurried down the ramp."',
             questionText: 'Which Error-Genome fires immediately?',
             options: [
-              'EG-OB-10 (Tense inconsistency: "drops" slides into present between "glanced" and "hurried").',
-              'EG-OB-01 (Verbatim lifting).',
               'EG-OB-11 (Missing précis title).',
+              'EG-OB-10 (Tense inconsistency: "drops" slides into present between "glanced" and "hurried").',
+              'EG-OB-01 (Verbatim lifting from the prompt title without fresh synonyms).',
             ],
             correctAnswer:
               'EG-OB-10 (Tense inconsistency: "drops" slides into present between "glanced" and "hurried").',
@@ -1002,9 +1002,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Backstory rule in single-scene narratives.',
             questionText: 'How do Band 5 writers slip essential background context into an In Medias Res scene?',
             options: [
-              'Weave 1 brief phrase organically inside action ("the worn envelope Father had ironed flat the night before") instead of pausing for a 100-word biography.',
-              'Start with "Five years ago in 2019...".',
+              'Dedicate your entire opening 140-word paragraph to "Five years ago in 2019..." explaining your grandfather’s childhood, schooling, and family history thoroughly.',
               'Add a footnote.',
+              'Weave 1 brief phrase organically inside action ("the worn envelope Father had ironed flat the night before") instead of pausing for a 100-word biography.',
             ],
             correctAnswer:
               'Weave 1 brief phrase organically inside action ("the worn envelope Father had ironed flat the night before") instead of pausing for a 100-word biography.',
@@ -1166,10 +1166,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does opening "In Medias Res" outperform a two-paragraph childhood backstory on a 400-word narrative?',
             options: [
-              'It creates immediate emotional stakes and preserves word budget for rich scene tension and character nuance.',
               'Examiners never read Paragraph 1.',
-              'Backstory is illegal in British fiction.',
+              'Including even a single brief hint of earlier family backstory is strictly barred under Cambridge 1123 Paper 2 narrative rules.',
               'It makes the story under 100 words.',
+              'It creates immediate emotional stakes and preserves word budget for rich scene tension and character nuance.',
             ],
             correctAnswer:
               'It creates immediate emotional stakes and preserves word budget for rich scene tension and character nuance.',
@@ -1183,7 +1183,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'What does the "all a dream" ending signal to a Cambridge examiner?',
             options: [
               'An unearned cliché shortcut that undermines every emotional stake built earlier (EG-OB-06).',
-              'Creative genius worthy of 25/25.',
+              'A clever structural twist worthy of 25/25 because it surprises the reader unexpectedly.',
               'Correct use of past tense.',
               'Strong formal register.',
             ],
@@ -1237,9 +1237,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which dialogue punctuation follows strict Band 5 W5 conventions?',
           options: [
-            '"You promised to keep the lantern dry", Tariq muttered.',
             '“You promised to keep the compass dry,” Tariq murmured, without turning from the rail.',
             '"You promised to keep the compass dry." Tariq murmured.',
+            '"You promised to keep the brass lantern dry inside the canvas pouch", Tariq muttered darkly.',
           ],
           correctAnswer:
             '“You promised to keep the compass dry,” Tariq murmured, without turning from the rail.',
@@ -1302,9 +1302,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Dialogue layout rule in Cambridge Narrative essays.',
             questionText: 'What must happen every time a different character begins speaking?',
             options: [
-              'Start a fresh paragraph line so the reader tracks speakers effortlessly.',
-              'Keep all speakers mashed inside one long paragraph.',
               'Write "Speaker 1:" like a drama script.',
+              'Start a fresh paragraph line so the reader tracks speakers effortlessly.',
+              'Keep every character’s spoken dialogue compressed inside one continuous paragraph so action moves faster without white space.',
             ],
             correctAnswer:
               'Start a fresh paragraph line so the reader tracks speakers effortlessly.',
@@ -1318,9 +1318,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Speech tag capitalization: “Wait beside the bow,” ___ whispered.',
             questionText: 'Should "he" or "He" follow the comma inside quotation marks?',
             options: [
-              'Lowercase "he" (unless a proper name), because the speech tag continues the same sentence.',
               'Capital "He" always.',
-              'Put a semicolon after "whispered".',
+              'Always capitalize "He" immediately after a closing quotation mark even when the speech tag ends with a comma.',
+              'Lowercase "he" (unless a proper name), because the speech tag continues the same sentence.',
             ],
             correctAnswer:
               'Lowercase "he" (unless a proper name), because the speech tag continues the same sentence.',
@@ -1336,7 +1336,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Cut the explicit moral lecture and show one small physical act of restored trust.',
               'Put three exclamation marks after "pride".',
-              'Add "In conclusion," in front of it.',
+              'Keep the moral maxim intact and add "In conclusion, readers must always remember..." to make the lesson unmistakable.',
             ],
             correctAnswer:
               'Cut the explicit moral lecture and show one small physical act of restored trust.',
@@ -1350,9 +1350,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Sentence pacing at the moment of crisis.',
             questionText: 'Why does pairing one 5-word sentence with a 24-word descriptive sentence raise Style marks?',
             options: [
+              'Short sentences save fountain-pen ink while examiners penalize complex multi-clause sentences inside narrative prose.',
               'Deliberate sentence-length contrast controls reader pulse and showcases mature syntactic range (W3).',
               'Short sentences save ink.',
-              'Examiners dislike complex sentences.',
             ],
             correctAnswer:
               'Deliberate sentence-length contrast controls reader pulse and showcases mature syntactic range (W3).',
@@ -1505,10 +1505,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which dialogue punctuation is 100% accurate under Cambridge Band 5 W5?',
             options: [
+              '"Keep the compass buttoned inside your coat." he murmured softly.',
+              'Keep the compass buttoned inside your coat, the boy muttered.',
               '“Keep the compass buttoned inside your coat,” he whispered.',
-              '"Keep the compass buttoned inside your coat", He whispered.',
-              '"Keep the compass buttoned inside your coat." he whispered.',
-              'Keep the compass buttoned inside your coat, he whispered.',
+              '"Keep the compass buttoned inside your coat", He said quietly.',
             ],
             correctAnswer:
               '“Keep the compass buttoned inside your coat,” he whispered.',
@@ -1521,10 +1521,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why should you avoid closing a narrative with "That day I learned honesty is the best policy"?',
             options: [
-              'Explicit moralizing sounds juvenile; an understated physical gesture delivers far stronger Band 5 resonance.',
               'Examiners dislike honest characters.',
-              'Proverbs are only for Directed Writing.',
+              'Ending a story with a direct moral proverb is penalized solely because proverbs belong exclusively inside Directed Writing speeches.',
               'It makes the essay too vivid.',
+              'Explicit moralizing sounds juvenile; an understated physical gesture delivers far stronger Band 5 resonance.',
             ],
             correctAnswer:
               'Explicit moralizing sounds juvenile; an understated physical gesture delivers far stronger Band 5 resonance.',
@@ -1570,9 +1570,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which sentence repairs the comma splice ("The bridge fog thickened, nobody crossed the iron tracks") with Band 5 control?',
           options: [
+            'The bridge fog thickened, it was very foggy.',
             'The bridge fog thickened; still, nobody stepped onto the iron tracks.',
             'The bridge fog thickened, however nobody crossed the iron tracks.',
-            'The bridge fog thickened, it was very foggy.',
           ],
           correctAnswer:
             'The bridge fog thickened; still, nobody stepped onto the iron tracks.',
@@ -1635,9 +1635,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Sentence: "The lantern dimmed, shadows stretched across the workshop floor."',
             questionText: 'What error weakens this sentence?',
             options: [
-              'Comma splice — two complete sentences joined only by a comma (replace comma with `;` or `.`).',
-              'Tense shift.',
+              'Erratic past-to-present verb tense sliding across two independent descriptive clauses without an anchor verb.',
               'Missing quotation marks.',
+              'Comma splice — two complete sentences joined only by a comma (replace comma with `;` or `.`).',
             ],
             correctAnswer:
               'Comma splice — two complete sentences joined only by a comma (replace comma with `;` or `.`).',
@@ -1666,9 +1666,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Using "however" between two full sentences.',
             questionText: 'Which punctuation pattern is 100% spotless?',
             options: [
+              '"The kiln cooled slowly however red embers still burned inside the ash pit."',
               '"The kiln cooled slowly; however, red embers still glowed beneath the grate."',
-              '"The kiln cooled slowly, however, red embers still glowed beneath the grate."',
-              '"The kiln cooled slowly however red embers still glowed beneath the grate."',
+              '"The kiln cooled slowly, however, red embers still pulsed under the iron mesh."',
             ],
             correctAnswer:
               '"The kiln cooled slowly; however, red embers still glowed beneath the grate."',
@@ -1682,9 +1682,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Moderation rule for advanced punctuation.',
             questionText: 'Should you put a semicolon or em-dash inside every single sentence?',
             options: [
-              'No — deploy 3–5 purposeful semicolons, colons, or em-dashes across a 400-word essay for natural rhythm.',
-              'Yes — 25 semicolons earn extra marks.',
+              'Yes — placing at least twenty semicolons and colons across every paragraph guarantees full W5 punctuation marks automatically.',
               'Avoid them completely.',
+              'No — deploy 3–5 purposeful semicolons, colons, or em-dashes across a 400-word essay for natural rhythm.',
             ],
             correctAnswer:
               'No — deploy 3–5 purposeful semicolons, colons, or em-dashes across a 400-word essay for natural rhythm.',
@@ -1837,10 +1837,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which punctuation pattern accurately links two full sentences using "however"?',
             options: [
+              'Opening clause A: however; closing sentence B.',
               'Clause A; however, Clause B.',
-              'Clause A, however, Clause B.',
-              'Clause A however Clause B.',
-              'Clause A: however; Clause B.',
+              'Main clause one, however, contrasting clause two.',
+              'Independent clause A however subordinate clause B.',
             ],
             correctAnswer: 'Clause A; however, Clause B.',
             explanation:
@@ -1852,10 +1852,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the golden grammatical check before placing a colon `:`?',
             options: [
-              'Ensure the words before the colon form a complete standalone sentence.',
-              'Always write "such as:" directly before a list.',
               'Only use colons inside dialogue.',
               'Place a comma right after the colon.',
+              'Ensure the words before the colon form a complete standalone sentence.',
+              'Always place a formal colon directly after "such as:" or "including:" before listing descriptive nouns.',
             ],
             correctAnswer:
               'Ensure the words before the colon form a complete standalone sentence.',
@@ -1901,9 +1901,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Spot the dual verb error: "Each of the backup batteries were dead, so Nurse Amina checks the kerosene wick and whispered quietly."',
           options: [
-            '"Each ... was dead" (singular head noun) AND "checked" (locked past tense matching "whispered").',
             'Change "whispered" to "whispering" only.',
-            'No errors exist in this sentence.',
+            'Both finite verbs match plural "batteries" and maintain vivid immediate narrative pacing cleanly without any error.',
+            '"Each ... was dead" (singular head noun) AND "checked" (locked past tense matching "whispered").',
           ],
           correctAnswer:
             '"Each ... was dead" (singular head noun) AND "checked" (locked past tense matching "whispered").',
@@ -1965,7 +1965,11 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Sentence: "Neither of the spare fuse cartridges ___ intact."',
             questionText: 'Which verb satisfies strict formal agreement?',
-            options: ['was', 'were', 'are being'],
+            options: [
+              'was',
+              'were (plural agreeing with "lanterns")',
+              'are being',
+            ],
             correctAnswer: 'was',
             explanation:
               '"Neither of + plural noun" takes singular "was" in formal Cambridge writing.',
@@ -1976,7 +1980,11 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Narration excerpt: "He checked the voltage dial, sighs quietly, and tightened the brass clamp."',
             questionText: 'Which word breaks tense consistency?',
-            options: ['"sighs" -> must be past simple "sighed".', '"checked"', '"tightened"'],
+            options: [
+              '"tightened"',
+              '"sighs" -> must be past simple "sighed".',
+              '"checked" -> must be present "checks"',
+            ],
             correctAnswer: '"sighs" -> must be past simple "sighed".',
             explanation:
               'Keep parallel finite verbs strictly matched in past simple (EG-OB-10).',
@@ -1988,9 +1996,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Dialogue rule inside a past-tense story.',
             questionText: 'Is present tense allowed INSIDE quotation marks ("‘The engine needs oil,’ he said") in a past-tense story?',
             options: [
-              'Yes — characters speak in their own present moment inside quotes, while all outside narration stays locked in past tense.',
-              'No — dialogue must also be in past perfect.',
+              'No — spoken words inside quotation marks must always shift into past perfect to match outside narrative tense.',
               'Only questions may use present tense.',
+              'Yes — characters speak in their own present moment inside quotes, while all outside narration stays locked in past tense.',
             ],
             correctAnswer:
               'Yes — characters speak in their own present moment inside quotes, while all outside narration stays locked in past tense.',
@@ -2003,7 +2011,11 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Sentence: "The cluster of storm clouds over the foothills ___ blocking the moonlight."',
             questionText: 'Which verb agrees with the true head subject?',
-            options: ['was (head subject = singular "cluster")', 'were', 'have been'],
+            options: [
+              'was (head subject = singular "cluster")',
+              'were (plural agreeing with "lanterns")',
+              'have been',
+            ],
             correctAnswer: 'was (head subject = singular "cluster")',
             explanation:
               'Ignore intervening prepositional phrases ("of storm clouds over the foothills").',
@@ -2155,7 +2167,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Which verb correctly completes: "The row of porcelain switches along the damp wall ___ corroded"?',
             options: [
               'was (agrees with singular head subject "row")',
-              'were (agrees with "switches")',
+              'were (plural agreeing with nearest noun "switches")',
               'are being',
               'have been',
             ],
@@ -2169,10 +2181,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How should you proofread for EG-OB-10 tense sliding in the final 4 minutes of Paper 2?',
             options: [
-              'Scan every finite narration verb outside quotation marks to verify 100% alignment with your chosen anchor tense.',
-              'Change all dialogue into past perfect.',
-              'Delete every verb ending in -ed.',
               'Check only the title.',
+              'Scan every finite narration verb outside quotation marks to verify 100% alignment with your chosen anchor tense.',
+              'Convert every spoken present-tense line inside character dialogue into past perfect during your final proofread.',
+              'Delete every verb ending in -ed.',
             ],
             correctAnswer:
               'Scan every finite narration verb outside quotation marks to verify 100% alignment with your chosen anchor tense.',
@@ -2224,9 +2236,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which opening paragraph earns top FBISE SLO discursive essay marks on urban water conservation and rooftop solar?',
           options: [
-            'Since time immemorial, water has been a blessing and sun is a double-edged sword in the modern world.',
             'As groundwater tables sink beneath Lahore and Karachi while summer grid tariffs soar, pairing rooftop rainwater harvesting with domestic solar panels is no longer a luxury—it is the most practical safeguard for urban resilience.',
             'I beg to state that Pakistan has water problems and we should all be very good citizens.',
+            'Since time immemorial, clean water has been an invaluable blessing for humanity and solar power is truly a remarkable double-edged sword in the modern globalized world where every citizen must awaken and work together.',
           ],
           correctAnswer:
             'As groundwater tables sink beneath Lahore and Karachi while summer grid tariffs soar, pairing rooftop rainwater harvesting with domestic solar panels is no longer a luxury—it is the most practical safeguard for urban resilience.',
@@ -2289,9 +2301,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'FBISE SLO unseen essay word window.',
             questionText: 'What length balances analytical depth and zero error fatigue?',
             options: [
+              '700 sprawling words padded with memorized Urdu-translated couplets and broad slogans.',
               '250–300 tightly structured words across 4 cohesive paragraphs.',
               '90 words in one block.',
-              '700 words filled with memorized poetry.',
             ],
             correctAnswer:
               '250–300 tightly structured words across 4 cohesive paragraphs.',
@@ -2305,9 +2317,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Role of Paragraph 3 in a 4-paragraph discursive essay.',
             questionText: 'Why does Paragraph 3 include a brief counter-argument before rebutting it?',
             options: [
-              'Weighing a real practical objection (like upfront solar cost) proves independent critical thinking rather than rote repetition.',
               'It cancels out your thesis.',
-              'Board markers deduct marks for mentioning costs.',
+              'FBISE and BISE examiners deduct cohesion marks whenever a discursive essay mentions practical financial or installation drawbacks.',
+              'Weighing a real practical objection (like upfront solar cost) proves independent critical thinking rather than rote repetition.',
             ],
             correctAnswer:
               'Weighing a real practical objection (like upfront solar cost) proves independent critical thinking rather than rote repetition.',
@@ -2322,7 +2334,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which two L1 calques must be deleted immediately?',
             options: [
               'Delete "about" after "discuss" and delete "up" inside "cope up with".',
-              'Delete "must" and "cities".',
+              'Delete the modal verb "must" and pluralize "drought" while leaving both prepositions intact.',
               'No fixes needed.',
             ],
             correctAnswer:
@@ -2337,9 +2349,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Using real Pakistani civic examples in SLO essays.',
             questionText: 'Why do concrete examples (monsoon recharge wells, net-metered rooftop panels) beat vague global clichés?',
             options: [
-              'Specific, verifiable local mechanisms demonstrate genuine SLO comprehension instead of guide-book cramming.',
-              'Examiners ban mentioning countries other than Pakistan.',
               'Slogans are too short.',
+              'Specific, verifiable local mechanisms demonstrate genuine SLO comprehension instead of guide-book cramming.',
+              'Board SLO rubrics prohibit referencing regional city examples unless you quote textbook definitions word for word.',
             ],
             correctAnswer:
               'Specific, verifiable local mechanisms demonstrate genuine SLO comprehension instead of guide-book cramming.',
@@ -2485,10 +2497,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What separates an A1 (90%+) FBISE SLO discursive essay from an average guide-book essay?',
             options: [
-              'A crisp thesis, concrete local civic evidence, an honest counter-argument + rebuttal, and clean calque-free English inside 250–300 words.',
-              'Five unrelated memorized quotations and "Since time immemorial...".',
+              'Opening with "Since time immemorial..." followed by five loosely linked memorized proverbs and repeated sweeping slogans across 500 words.',
               'Writing 650 words repeating the title.',
               'Starting with "Respected Examiner, I beg to state...".',
+              'A crisp thesis, concrete local civic evidence, an honest counter-argument + rebuttal, and clean calque-free English inside 250–300 words.',
             ],
             correctAnswer:
               'A crisp thesis, concrete local civic evidence, an honest counter-argument + rebuttal, and clean calque-free English inside 250–300 words.',
@@ -2502,7 +2514,7 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Which pair of calques frequently costs marks in Pakistani Board essays?',
             options: [
               '"discuss about" and "cope up with".',
-              '"although" and "however".',
+              '"although", "however", and "consequently" in formal prose.',
               '"aquifer" and "municipal".',
               'Semicolons and colons.',
             ],
@@ -2555,9 +2567,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Why did the anonymized Narrative script in Blind Calibration ("bolt from the blue... I run toward... it was all a dream") land at 16/25 instead of 23/25?',
           options: [
+            'Because Cambridge O-Level 1123 narratives require at least 800 continuous words across eight fully developed chapters.',
             'Stacked academy clichés, an unearned dream ending, and past-to-present tense sliding capped both Content and Style.',
             'Because it took place at a train station.',
-            'Because narratives must be 800 words.',
           ],
           correctAnswer:
             'Stacked academy clichés, an unearned dream ending, and past-to-present tense sliding capped both Content and Style.',
@@ -2619,7 +2631,11 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Anonymized Descriptive Script: 4 sensory zones, varied short & complex sentences, semicolons/em-dashes, zero plot drift, quiet light-shift ending.',
             questionText: 'Which mark band fits best?',
-            options: ['22–24/25 (Grade A* / Band 5)', '11/25 (Grade D)', '15/25 (Grade B)'],
+            options: [
+              '11/25 (Grade D — Uncontrolled Tense)',
+              '15/25 (Grade B)',
+              '22–24/25 (Grade A* / Band 5)',
+            ],
             correctAnswer: '22–24/25 (Grade A* / Band 5)',
             explanation:
               'Meets every top-band Cambridge descriptor.',
@@ -2630,7 +2646,11 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Descriptive script starts "First we woke up at five... suddenly a robber ran... finally we returned home."',
             questionText: 'Which mark band fits best?',
-            options: ['10–12/25 (Grade D — Plot Drift)', '23/25 (Grade A*)', '20/25 (Grade A)'],
+            options: [
+              '10–12/25 (Grade D — Plot Drift)',
+              '23/25 (Grade A* — Band 5)',
+              '20/25 (Grade A)',
+            ],
             correctAnswer: '10–12/25 (Grade D — Plot Drift)',
             explanation:
               'Severe EG-OB-04 genre collapse.',
@@ -2642,9 +2662,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'During Redline Surgery, you cut all clichés and plot drift, leaving 75 words total.',
             questionText: 'Why will that still fail the Redline Mastery Gate?',
             options: [
+              'Redline surgery strictly forbids adding fresh sensory detail and requires only deleting flawed phrases until every warning disappears.',
               'Excising defects must replace weak lines with rich sensory Band 5 prose keeping word count inside the target window.',
               '75 words is too long.',
-              'Redline surgery forbids adding new words.',
             ],
             correctAnswer:
               'Excising defects must replace weak lines with rich sensory Band 5 prose keeping word count inside the target window.',
@@ -2658,9 +2678,9 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Final 4-minute Paper 2 Section B checklist.',
             questionText: 'Which four checks recover the most marks right before pens-down?',
             options: [
-              'Genre Lock -> Zero Clichés -> Locked Anchor Tense -> Zero Comma Splices.',
               'Adding "bolt from the blue" twice.',
-              'Writing "The End" in giant letters.',
+              'Highlighting memorized idioms in bold capital letters and signing "The End" neatly below the final paragraph.',
+              'Genre Lock -> Zero Clichés -> Locked Anchor Tense -> Zero Comma Splices.',
             ],
             correctAnswer:
               'Genre Lock -> Zero Clichés -> Locked Anchor Tense -> Zero Comma Splices.',
@@ -2820,10 +2840,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does an atmospheric 4-zone description with zero action plot beat a robbery chase on a Descriptive title?',
             options: [
-              'Cambridge rewards sustained genre fidelity, sensory precision, and controlled pacing; action plots trigger Band-capping Plot Drift (EG-OB-04).',
-              'Robbers are banned in British English.',
               'Examiners dislike reading verbs.',
               'Plot chases are only for summaries.',
+              'Cambridge rewards sustained genre fidelity, sensory precision, and controlled pacing; action plots trigger Band-capping Plot Drift (EG-OB-04).',
+              'Action vocabulary involving pickpockets or street chases is strictly disallowed across all Cambridge 1123 Paper 2 genres.',
             ],
             correctAnswer:
               'Cambridge rewards sustained genre fidelity, sensory precision, and controlled pacing; action plots trigger Band-capping Plot Drift (EG-OB-04).',
@@ -2836,10 +2856,10 @@ export const OB5_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What happens when you eliminate all embedded clichés, tense slides, and comma splices in Redline Surgery?',
             options: [
-              'A flat Band 3 (13/25) draft immediately rises into Band 5 (22–24/25 A*) territory.',
-              'The score drops by 5 marks.',
+              'Stripping away memorized idioms typically lowers a Band 3 script by five marks for sounding overly plain.',
               'Only spelling changes.',
               'Word count disappears.',
+              'A flat Band 3 (13/25) draft immediately rises into Band 5 (22–24/25 A*) territory.',
             ],
             correctAnswer:
               'A flat Band 3 (13/25) draft immediately rises into Band 5 (22–24/25 A*) territory.',

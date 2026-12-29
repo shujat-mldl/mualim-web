@@ -48,6 +48,7 @@ import {
   createInitialOlevelOralState,
   detectUrduTranslationCalques,
 } from '@/lib/olevel/board-oral-evaluator';
+import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import {
   playDialogueSequence,
   speakEnglishText,
@@ -1346,7 +1347,10 @@ export function OlevelMockSimulatorClient({
                         gap: '6px',
                       }}
                     >
-                      {(q.options ?? []).map((opt) => (
+                      {permuteOlevelMcqOptions(
+                        q.options ?? [],
+                        `${bundle.slot.id}:${formId}:${q.id}`
+                      ).map((opt) => (
                         <button
                           key={opt}
                           type="button"
@@ -1394,7 +1398,10 @@ export function OlevelMockSimulatorClient({
                 <div
                   style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}
                 >
-                  {q.options.map((opt) => (
+                  {permuteOlevelMcqOptions(
+                    q.options,
+                    `${bundle.slot.id}:${formId}:${q.id}`
+                  ).map((opt) => (
                     <button
                       key={opt}
                       type="button"

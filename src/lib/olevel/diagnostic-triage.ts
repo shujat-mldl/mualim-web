@@ -28,10 +28,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which answer earns full marks for "Using your own words, explain how the harbor master reacted"?',
     options: [
-      'He stayed stubbornly impervious to the merchants’ frantic appeals.',
       'He firmly refused to be swayed by the traders’ urgent requests to leave sooner.',
-      'The harbor master did not like the merchants because they were greedy.',
-      'He remained stubbornly calm while ignoring everyone at the port.',
+      'He stayed stubbornly impervious to the merchants’ frantic appeals for an early departure from the quay.',
+      'The harbor master disliked the visiting merchants personally because their impatience slowed down port inspections.',
+      'He remained visibly irritated while ordering every merchant vessel to anchor silently until morning tide.',
     ],
     correctAnswer:
       'He firmly refused to be swayed by the traders’ urgent requests to leave sooner.',
@@ -50,10 +50,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'How do Cambridge examiners mark Q3(a) continuous summaries that exceed 150 words?',
     options: [
-      'They reward all 11 points if the vocabulary is sophisticated.',
+      'They reward all 11 points generously whenever the candidate maintains varied vocabulary and formal connectives throughout.',
+      'They only deduct a single writing penalty mark for every thirty excess words written beyond the guidance.',
       'They draw a hard cutoff at 150 words, so Points 9–11 beyond word 150 earn 0 marks.',
-      'They only deduct 1 mark total for every 30 extra words.',
-      'They accept bulleted notes up to 200 words as long as the facts match.',
+      'They accept clear bulleted notes up to 200 words provided every textual fact remains accurate and distinct.',
     ],
     correctAnswer:
       'They draw a hard cutoff at 150 words, so Points 9–11 beyond word 150 earn 0 marks.',
@@ -72,10 +72,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which analysis achieves Level 5 (A*) credit on Q2 Writer’s Effects?',
     options: [
-      'The writer uses personification in "clawed", which creates a vivid picture in the reader’s mind.',
+      'The writer uses striking personification in "clawed" alongside dramatic architectural imagery, which creates a very vivid picture in the reader’s mind and makes the description of the railway station immediately memorable for the audience.',
+      'This is an effective descriptive metaphor because brown iron oxide naturally weakens damp railway beams over decades, showing readers the realistic scientific pace at which neglected Victorian steel structures deteriorate.',
+      'The writer wants readers to notice that the abandoned depot urgently requires municipal restoration funding by repeating harsh consonant sounds across the opening paragraph to emphasize structural danger.',
       '"Clawed" literally means scraping with sharp nails; its predatory connotation makes decay feel aggressive and relentless, as if the rust is slowly tearing apart a skeletal ("ribs") structure.',
-      'This is an effective metaphor because rust is brown and old iron roofs get damaged over time.',
-      'The writer wants us to know the station needs repair by using strong imagery.',
     ],
     correctAnswer:
       '"Clawed" literally means scraping with sharp nails; its predatory connotation makes decay feel aggressive and relentless, as if the rust is slowly tearing apart a skeletal ("ribs") structure.',
@@ -94,10 +94,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which opening plan stays strictly true to a high-band Descriptive task instead of drifting into Narrative plot?',
     options: [
-      'Start with waking up late, rushing through traffic, losing a ticket, and chasing the conductor.',
+      'Start by waking up late in panic, rushing through evening traffic jams, losing your laminated ticket near the entrance gate, and chasing a shouting conductor across the crowded tarmac before climbing aboard.',
       'Frame 4 sensory zones: amber glare across exhaust haze -> overlapping conductor calls -> hot vinyl seats & cardamom tea steam -> taillights blurring into dusk.',
-      'Invent a dramatic mystery where a stranger leaves a locked suitcase beside your bench.',
-      'Write a balanced essay debating the pros and cons of public transport in big cities.',
+      'Invent a suspenseful thriller plot where a nervous passenger drops a padlocked leather suitcase beside your waiting bench and vanishes into the departing bus queue without looking back.',
+      'Write a balanced four-paragraph discursive argument weighing the economic advantages and maintenance challenges of intercity coach terminals across rapidly growing South Asian cities.',
     ],
     correctAnswer:
       'Frame 4 sensory zones: amber glare across exhaust haze -> overlapping conductor calls -> hot vinyl seats & cardamom tea steam -> taillights blurring into dusk.',
@@ -116,10 +116,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'What separates an A* Directed Writing script (22–25/25) from a Band 3 script (14/25)?',
     options: [
-      'Quoting both articles word-for-word in equal paragraphs without taking a clear side.',
       'Addressing the council directly, synthesizing ideas from both texts, exposing implicit flaws in the weaker claims, and arguing a well-supported recommendation.',
-      'Ignoring the two stimulus texts and writing purely from personal experience.',
-      'Using formal colonial salutations such as "Respected Sir, I beg to state".',
+      'Quoting full topic sentences from both printed articles verbatim in equal body paragraphs while remaining strictly neutral so the examiner sees balanced respect for every speaker’s perspective.',
+      'Setting aside the two printed stimulus articles quickly so you can fill all 350 words with original personal anecdotes about classmates using messaging apps during science lessons.',
+      'Opening with traditional petition salutations such as "Respected Sir, I beg to state most humbly" and closing with "Thanking you in anticipation, your obedient student" to signal high formality.',
     ],
     correctAnswer:
       'Addressing the council directly, synthesizing ideas from both texts, exposing implicit flaws in the weaker claims, and arguing a well-supported recommendation.',
@@ -138,10 +138,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Why do senior examiners penalize this ending under W1 and W3?',
     options: [
-      'Because examiners forbid any mention of emotions in narratives.',
+      'Because Cambridge examiners penalize any direct depiction of personal grief, embarrassment, or disappointment inside first-person narrative essays.',
+      'Because extended figurative similes and sensory metaphors are credited strictly under Paper 1 Writer’s Effects rather than Paper 2 Section B narratives.',
       'Memorized clichés and the "it was all a dream" reset erase genuine stakes and signal pre-rehearsed phrasing.',
-      'Because metaphors are only allowed in Paper 1 Reading.',
-      'Because narrative essays must always be written in the third person.',
+      'Because high-band Cambridge 1123 narrative compositions must maintain a detached third-person omniscient viewpoint from the opening line to the final sentence.',
     ],
     correctAnswer:
       'Memorized clichés and the "it was all a dream" reset erase genuine stakes and signal pre-rehearsed phrasing.',
@@ -160,10 +160,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which revision eliminates the comma splice for Band 5 W5 sentence control?',
     options: [
-      'The monsoon drain overflowed within minutes, therefore commuters abandoned their motorbikes.',
-      'Because the monsoon drain overflowed within minutes; commuters abandoned their motorbikes.',
+      'The monsoon drain overflowed within minutes, therefore exhausted evening commuters abandoned their stalled motorbikes along the curb.',
+      'Because the monsoon drain overflowed within minutes; stranded riders quickly left their flooded scooters beside the pavement.',
+      'The monsoon drain overflowed within minutes, and, frustrated travellers hastily parked their stalled motorcycles near the walkway.',
       'The monsoon drain overflowed within minutes; consequently, commuters abandoned their motorbikes along the curb.',
-      'The monsoon drain overflowed within minutes, and, commuters abandoned their motorbikes.',
     ],
     correctAnswer:
       'The monsoon drain overflowed within minutes; consequently, commuters abandoned their motorbikes along the curb.',
@@ -182,10 +182,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which rewrite removes every Pakistani L1 calque while sounding authentically polite and formal?',
     options: [
-      'Respected Sir, students cannot cope up with the syllabus before giving exams; kindly look into it.',
+      'Respected Sir, several students are struggling to cope up with the revised syllabus before giving their final board exams, so kindly look into the pacing schedule immediately.',
       'Dear Principal, several students are struggling to manage the revised syllabus ahead of sitting their final examinations, so I would appreciate your reviewing the pacing schedule.',
-      'Hey Principal, this syllabus is way too long for us to give exams so fix it soon.',
-      'Most humbly and respectfully, I submit that we discussed about the syllabus and want to return back to old chapters.',
+      'Hey Principal, this updated syllabus feels way too heavy for everyone before we give our annual exams next month, so please cut two chapters from the timetable soon.',
+      'Most humbly and respectfully, I submit before your good self that we discussed about the revised syllabus and wish to return back to the earlier pacing plan without delay.',
     ],
     correctAnswer:
       'Dear Principal, several students are struggling to manage the revised syllabus ahead of sitting their final examinations, so I would appreciate your reviewing the pacing schedule.',
@@ -204,10 +204,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which response secures both marks cleanly?',
     options: [
-      'She was nervous and felt very anxious about entering the office.',
       'First, she feared the curator would dismiss her cracked sketches as amateur; second, she overheard a tense phone call inside and worried about interrupting.',
-      'She hesitated because she stood outside the door for a long time without knocking.',
-      'Nadia is a shy student who always feels scared when meeting adults.',
+      'She felt intensely nervous, deeply anxious, and visibly unsettled about stepping into the senior curator’s quiet office without an official appointment letter.',
+      'She hesitated outside the wooden doorway because she paused silently in the empty museum hallway for several awkward minutes before raising her hand.',
+      'Nadia is naturally a quiet, reserved art student who consistently feels intimidated whenever she must speak face-to-face with experienced gallery directors.',
     ],
     correctAnswer:
       'First, she feared the curator would dismiss her cracked sketches as amateur; second, she overheard a tense phone call inside and worried about interrupting.',
@@ -226,10 +226,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which correction locks consistent narrative tense?',
     options: [
-      'When the power cut hits the exam hall, the invigilator grabbed his torch and walked swiftly.',
+      'When the sudden power cut hits the crowded exam hall, the senior invigilator grabbed his metal torch and walked swiftly toward the nervous back row.',
+      'When the sudden power cut had hitting the crowded exam hall, the senior invigilator was grab his metal torch and walked swiftly past every silent desk.',
       'When the power cut hit the exam hall, the invigilator grabbed his torch and walked swiftly toward the back row while everyone held their breath.',
-      'When the power cut had hitting the exam hall, the invigilator was grab his torch.',
-      'Keep the mixed tenses because shifting to present makes it sound more dramatic.',
+      'Keep the shifting past and present verbs intact because jumping suddenly into present tense creates vivid immediacy during a suspenseful exam-hall crisis.',
     ],
     correctAnswer:
       'When the power cut hit the exam hall, the invigilator grabbed his torch and walked swiftly toward the back row while everyone held their breath.',
@@ -248,10 +248,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which précis approach meets strict FBISE/BISE SLO marking rules?',
     options: [
-      'Write 140 words including "I think Pakistan should copy this idea in Lahore" with no heading.',
+      'Draft 140 continuous words ending with "I strongly believe Pakistan should enforce rooftop tanks across Lahore immediately" while leaving out any separate heading.',
+      'Copy the opening topic sentence from each paragraph word-for-word to preserve technical accuracy and keep the summary near 115 words without paraphrasing.',
+      'Organize six numbered bullet points listing local neighbourhood examples from your own city alongside a brief personal conclusion praising municipal engineers.',
       'Add a concise title ("Urban Benefits of Rainwater Harvesting") and condense the core facts objectively into ~75–80 third-person words with zero personal opinion.',
-      'Copy the first sentence of each paragraph verbatim to reach 100 words.',
-      'Write 6 numbered bullet points with personal examples from your neighborhood.',
     ],
     correctAnswer:
       'Add a concise title ("Urban Benefits of Rainwater Harvesting") and condense the core facts objectively into ~75–80 third-person words with zero personal opinion.',
@@ -270,10 +270,10 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     questionText:
       'Which spoken response earns Grade 1 (High) oral endorsement?',
     options: [
-      'Yes, tablets are very good and light to carry. That is all.',
+      'Yes, tablets are definitely very modern, light to carry in school backpacks, and helpful for checking homework quickly, so every school should switch completely away from heavy paper books.',
       'I support a blended model rather than a full switch: while tablets update science diagrams instantly and cut heavy bag weight, printed books still protect deep reading focus during long exam prep without screen fatigue.',
-      'In this modern era of globalization, technology has pros and cons like two sides of a coin.',
-      'I do not know, maybe teachers should decide because they know better.',
+      'In this fast-changing modern era of globalization and rapid digital innovation, educational technology clearly carries both advantages and disadvantages like two opposite sides of the very same silver coin.',
+      'Honestly, I cannot decide whether digital screens or traditional paper textbooks are superior because experienced teachers and ministry planners understand curriculum budgets much better than secondary students do.',
     ],
     correctAnswer:
       'I support a blended model rather than a full switch: while tablets update science diagrams instantly and cut heavy bag weight, printed books still protect deep reading focus during long exam prep without screen fatigue.',

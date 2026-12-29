@@ -234,9 +234,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'In Cambridge IGCSE ESL (0510), a candidate scores 54/60 on Paper 1 (R&W), 32/40 on Paper 2 (Listening), and 38/40 on Paper 3 (Speaking). How does Cambridge compute their official 150-mark overall grade total?',
           options: [
-            '54 + 32 + 38 = 124/140 combined across all three papers.',
             '(54 x 1.75) + (32 x 1.125) = 94.5 + 36 = 130.5 -> 131/150; Speaking is endorsed separately (Grade 1 High) with 0 weight in the written grade.',
-            'Paper 1 and Paper 2 are weighted 50/50 and Speaking adds 10 bonus marks.',
+            '54 + 32 + 38 = 124/140 combined across all three papers, then converted directly into a percentage scale so oral fluency offsets minor Paper 2 listening slips.',
+            'Paper 1 and Paper 2 are weighted equally at 50% each out of 100 marks while strong Paper 3 Speaking scores contribute up to 10 discretionary bonus marks.',
           ],
           correctAnswer:
             '(54 x 1.75) + (32 x 1.125) = 94.5 + 36 = 130.5 -> 131/150; Speaking is endorsed separately (Grade 1 High) with 0 weight in the written grade.',
@@ -300,9 +300,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which planning skeleton protects Band 5 W1/W2 marks?',
             options: [
-              'A chronological mystery where a student discovers a hidden note in an encyclopedia.',
+              'A gripping chronological mystery in which a worried student discovers a coded envelope hidden inside an encyclopedia, chases a suspicious visitor down the stairwell, and resolves the secret before closing bell.',
               '4 spatial zones: doorway hushed air -> rhythmic page turns & pen scratches -> desk lamps casting pools on worn tables -> dusk rain tapping the high panes.',
-              'An argument essay proving libraries are better than online study videos.',
+              'A structured persuasive argument weighing how traditional printed reference rooms cultivate deeper academic stamina than short-form revision clips watched on handheld smartphones at home.',
             ],
             correctAnswer:
               '4 spatial zones: doorway hushed air -> rhythmic page turns & pen scratches -> desk lamps casting pools on worn tables -> dusk rain tapping the high panes.',
@@ -317,9 +317,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which time split prevents rushing Section C (Essay + Translation)?',
             options: [
+              'Spend 110m crafting exhaustive Section B stanza paraphrases and comprehension notes, leaving roughly 30m at the close for Section C composition.',
+              'Write the high-mark Section C essay and Urdu translation first over 120m, then rush through Section A objective MCQs in the closing 5m.',
               'Spend 25m on Section A, 75m on Section B, and 80m on Section C (including 8m proofreading).',
-              'Spend 110m perfecting Section B stanza paraphrases and finish Section C in 30m.',
-              'Write Section C essay first for 120m and guess Section A MCQs in 5m.',
             ],
             correctAnswer:
               'Spend 25m on Section A, 75m on Section B, and 80m on Section C (including 8m proofreading).',
@@ -334,9 +334,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which single verb breaks W5 grammatical consistency?',
             options: [
-              '"opened" should be "opens"',
+              '"opened" should be revised to "opens" so every clause in the sentence reads in dramatic present tense',
               '"notices" shifts erratically into present tense and must be "noticed"',
-              '"flickering" is a participle and cannot follow "lantern"',
+              '"flickering" is a present participle modifier and cannot grammatically follow the concrete noun "lantern"',
             ],
             correctAnswer:
               '"notices" shifts erratically into present tense and must be "noticed"',
@@ -351,8 +351,8 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which response pattern earns Grade 1 High oral endorsement?',
             options: [
-              'Recite a memorized 200-word essay on "Youth and Globalization" without pausing.',
-              'Answer "No, because studies are important" and wait silently for the next question.',
+              'Recite a polished 200-word pre-memorized monologue on "Youth Empowerment in the Age of Globalization" continuously without pausing for examiner follow-up prompts or personal examples.',
+              'Answer succinctly "No, because board examinations are our primary duty right now" and wait quietly for the examiner to introduce an easier conversational topic.',
               'Give a direct stance, cite a concrete skill gained (budgeting or customer communication), and note one boundary (protecting mock-exam revision hours).',
             ],
             correctAnswer:
@@ -402,10 +402,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which mistake most commonly drags a strong Pakistani candidate’s Descriptive essay down into Band 3?',
             options: [
-              'Using subtle auditory and tactile details',
               'Drifting from static sensory atmosphere into a chronological action plot',
-              'Planning 4 spatial zones before writing',
-              'Using a mix of short and complex sentences',
+              'Relying on quiet auditory cues and understated tactile details rather than loud dramatic similes',
+              'Structuring four distinct spatial camera zones carefully during a five-minute pre-writing plan',
+              'Alternating brief rhythmic sentences with multi-clause observations across all four paragraphs',
             ],
             correctAnswer:
               'Drifting from static sensory atmosphere into a chronological action plot',
@@ -418,10 +418,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'In IGCSE ESL 0510, how much weight does Paper 3 Speaking carry in the 150-mark overall A*–G grade?',
             options: [
-              '30% of the total 150 marks',
-              '20% of the total 150 marks',
+              '30% of the overall weighted written certificate score across both reading and writing components',
+              '20% of the final 150-mark grade total, scaled directly alongside Paper 2 Listening tasks',
+              '50% averaged jointly with Paper 2 Listening so oral fluency lifts weaker comprehension marks',
               '0% — it is reported separately as an endorsement from Grade 1 (High) to Grade 5',
-              '50% combined with Listening',
             ],
             correctAnswer:
               '0% — it is reported separately as an endorsement from Grade 1 (High) to Grade 5',
@@ -545,9 +545,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is implied (R2) about her reaction?',
             options: [
-              'She was tired from standing all morning.',
+              'She felt physically worn out from standing beside the dusty ledger counter all morning long.',
               'She grew alarmed because her records could not withstand formal verification.',
-              'She smiled because she liked showing handwritten summaries.',
+              'She smiled warmly at first because she felt proud showcasing her neatly copied handwritten summaries.',
             ],
             correctAnswer:
               'She grew alarmed because her records could not withstand formal verification.',
@@ -562,9 +562,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which answer avoids EG-OB-01 verbatim lifting?',
             options: [
-              'Unchecked groundwater extraction left suburban wells perilously depleted.',
               'Years of unregulated pumping have dangerously drained water levels in outer-city wells.',
-              'People in suburbs wasted lots of tap water during summer.',
+              'Unchecked groundwater extraction over recent decades has left suburban residential wells perilously depleted.',
+              'Careless suburban residents wasted excessive municipal tap water washing driveways throughout the dry summer.',
             ],
             correctAnswer:
               'Years of unregulated pumping have dangerously drained water levels in outer-city wells.',
@@ -579,9 +579,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which answer earns strictly 2/2 marks?',
             options: [
-              'He spoke calmly and used a very soothing, peaceful tone of voice.',
+              'He spoke steadily in a reassuring, gentle, and deeply peaceful tone of voice so every worried passenger felt calm throughout the crossing.',
+              'He was a seasoned maritime captain who had piloted commuter ferries safely across rough monsoon river currents for over twenty consecutive years.',
               'He announced exact docking times every ten minutes over the loudspeaker, and he distributed warm tea to families waiting on the lower deck.',
-              'He was a brave captain who had sailed for twenty years.',
             ],
             correctAnswer:
               'He announced exact docking times every ten minutes over the loudspeaker, and he distributed warm tea to families waiting on the lower deck.',
@@ -596,9 +596,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What implicit contrast does the writer highlight?',
             options: [
-              'The committee did not understand how prototypes work.',
+              'The technical review committee failed to grasp how small-scale engineering prototypes operate in rural settings.',
               'Their vocal praise was hollow because they refused practical financial backing.',
-              'Field trials were already fully funded by another agency.',
+              'Upcoming municipal field trials had already secured full grant coverage from an external regional agency.',
             ],
             correctAnswer:
               'Their vocal praise was hollow because they refused practical financial backing.',
@@ -647,10 +647,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does lifting 6 consecutive words from Text A lose marks on an "own words" question?',
             options: [
-              'Examiners dislike complex vocabulary',
               'The mark scheme requires proof of comprehension through fresh lexical and syntactic paraphrasing',
-              'Only Paper 2 rewards own words',
-              'Lifting is allowed as long as you add quotation marks',
+              'Senior examiners discourage candidates from writing complex multi-syllable words inside short Paper 1 responses',
+              'Fresh own-words phrasing is strictly a Paper 2 composition rule rather than a Paper 1 reading requirement',
+              'Copying long verbatim spans earns full credit automatically whenever you surround the phrase with quotation marks',
             ],
             correctAnswer:
               'The mark scheme requires proof of comprehension through fresh lexical and syntactic paraphrasing',
@@ -663,10 +663,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How do you avoid 1-mark point bundling on a 2-mark comprehension question?',
             options: [
-              'Write the same point twice using two adjectives',
+              'Restate the same core textual idea twice using two contrasting descriptive adjectives for extra emphasis',
+              'Draft a detailed 150-word continuous paragraph covering every background event in that section of Text A',
               'Ensure Point 2 introduces a completely distinct fact or inference from the passage',
-              'Write a full 150-word paragraph',
-              'Copy the entire sentence from the passage',
+              'Copy the complete supporting sentence directly from the passage so no factual nuance gets omitted',
             ],
             correctAnswer:
               'Ensure Point 2 introduces a completely distinct fact or inference from the passage',
@@ -724,9 +724,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which sentence executes all 3 steps (Meaning -> Connotation -> Effect) for the phrase "swallowed by fog"?',
           options: [
-            'The writer uses personification in "swallowed by fog" to create a vivid picture in the reader’s mind.',
+            'The writer deploys striking personification in "swallowed by fog" to create a remarkably vivid picture in the reader’s mind and draw our curiosity deeper into the misty mountain setting.',
             '"Swallowed" literally means consumed whole; its predatory connotation implies the fog is an overpowering force devouring the hillside, leaving the reader feeling uneasy and claustrophobic.',
-            '"Swallowed by fog" means there was heavy white mist covering the whole mountain.',
+            '"Swallowed by fog" simply explains that dense, low-hanging winter mist drifted rapidly across the upper ridge until every rocky trail and shepherd hut disappeared completely from view.',
           ],
           correctAnswer:
             '"Swallowed" literally means consumed whole; its predatory connotation implies the fog is an overpowering force devouring the hillside, leaving the reader feeling uneasy and claustrophobic.',
@@ -790,9 +790,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which word inside this quote yields the richest connotation zoom?',
             options: [
-              '"stone" because floors are made of rock',
               '"sliced" (paired with "razor-thin") — suggests sharp, surgical coldness cutting through darkness rather than gentle warmth',
-              '"floor" because it shows the room was indoors',
+              '"stone" — highlights that the historic hallway floor was paved with solid quarried rock slabs instead of soft timber planks',
+              '"floor" — confirms explicitly for the reader that the narrator is standing indoors rather than watching dawn from the open courtyard',
             ],
             correctAnswer:
               '"sliced" (paired with "razor-thin") — suggests sharp, surgical coldness cutting through darkness rather than gentle warmth',
@@ -807,9 +807,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What mark-scheme defect caps this response at Band 1–2?',
             options: [
-              'It fails to mention the author’s birth year',
+              'It omits biographical context about the author’s historical era and literary movement from the opening sentence',
+              'It places a non-restrictive comma directly before the relative pronoun "which" inside a short analytical clause',
               'Generic feature-spotting with zero specific word connotation or atmospheric effect (EG-OB-03)',
-              'It uses a comma before "which"',
             ],
             correctAnswer:
               'Generic feature-spotting with zero specific word connotation or atmospheric effect (EG-OB-03)',
@@ -824,9 +824,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which reader effect is most accurately linked to "coughed" and "surrendering"?',
             options: [
-              'It shows the machine was brand new and efficient.',
+              'It suggests the standby diesel unit was freshly installed and running reliably under heavy afternoon electrical demand.',
               'It humanizes the generator as an exhausted, failing creature giving up a battle against the heat, creating anxious vulnerability.',
-              'It proves the author likes humorous cartoons about machines.',
+              'It signals that the narrator treats neighbourhood power failures with lighthearted comic exaggeration to amuse readers.',
             ],
             correctAnswer:
               'It humanizes the generator as an exhausted, failing creature giving up a battle against the heat, creating anxious vulnerability.',
@@ -841,9 +841,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why do Cambridge and FBISE examiners penalize this ending?',
             options: [
-              'Because dreams are grammatically incorrect',
               'It is a worn-out cliché (EG-OB-06) that destroys narrative realism and emotional payoff',
-              'Because narratives must end with dialogue',
+              'Because shifting from crisis imagery into waking consciousness breaks formal sequence-of-tenses grammar rules',
+              'Because top-band Cambridge and FBISE narrative compositions are required to close with spoken direct dialogue',
             ],
             correctAnswer:
               'It is a worn-out cliché (EG-OB-06) that destroys narrative realism and emotional payoff',
@@ -968,9 +968,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'A Text B summary asks for "the benefits of urban cycling lanes." Which item MUST be excluded to save words for real R5 content points?',
           options: [
-            'Lower municipal road-maintenance spending over time',
+            'Lower municipal road-maintenance spending over time as lighter commuter bicycles reduce heavy surface cracking',
+            'Reduced long-term respiratory illness across crowded residential corridors caused by lower vehicle tailpipe emissions',
             'An illustrative anecdote mentioning "for example, Ahmed cycles 4 km to his bank every Tuesday"',
-            'Reduced respiratory illness from lower tailpipe emissions',
           ],
           correctAnswer:
             'An illustrative anecdote mentioning "for example, Ahmed cycles 4 km to his bank every Tuesday"',
@@ -1034,9 +1034,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which Error-Genome defect must be removed?',
             options: [
+              'The technical adjective "coastal" sounds overly academic for a concise Paper 1 summary and should be simplified to "sea" (EG-OB-01)',
               'Opinion injection ("In my opinion, the author rightly warns") — summaries must stay strictly objective and third-person (EG-OB-11)',
-              'The word "coastal" is too advanced',
-              'It needs a bullet point in front of it',
+              'The opening clause lacks a numbered margin bullet point showing the examiner clearly where Content Point 1 begins (EG-OB-02)',
             ],
             correctAnswer:
               'Opinion injection ("In my opinion, the author rightly warns") — summaries must stay strictly objective and third-person (EG-OB-11)',
@@ -1051,9 +1051,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the highest-ROI edit in your final 4 minutes?',
             options: [
-              'Leave it at 166 words because examiners tolerate 20 extra words.',
+              'Leave the continuous paragraph untouched at 166 words because Cambridge mark schemes routinely grant a twenty-word buffer beyond the printed 150-word limit.',
+              'Delete the closing two complete sentences outright to fall safely under 145 words, even if those final lines hold Content Points 9 and 10.',
               'Cut 20 words of filler ("in order to" -> "to", remove repeated clauses/examples) so all 10 points sit safely inside <=146 words.',
-              'Delete the last two sentences even if they contain Points 9 and 10.',
             ],
             correctAnswer:
               'Cut 20 words of filler ("in order to" -> "to", remove repeated clauses/examples) so all 10 points sit safely inside <=146 words.',
@@ -1068,9 +1068,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the ideal target word count AND mandatory top element?',
             options: [
-              '150 words with no heading',
               '~85–95 words preceded by a concise 3–7 word Title',
-              '60 words written as numbered bullets',
+              '150 continuous words matching Cambridge Q3(a) rules with no separate heading',
+              'Roughly 60 compressed words organized into cleanly numbered study bullets',
             ],
             correctAnswer: '~85–95 words preceded by a concise 3–7 word Title',
             explanation:
@@ -1084,9 +1084,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which compressed sentence retains all 4 points in fresh own words?',
             options: [
-              'Community repair cafés extend appliance lifespans and shrink landfill volume.',
+              'Community repair cafés extend household appliance lifespans and steadily shrink municipal landfill volume across overcrowded urban districts every season.',
               'Neighborhood mending workshops keep household devices working longer, curb waste dumping, build hands-on fixing abilities, and save families purchasing costs.',
-              'Repair cafés are wonderful places where people meet friends on weekends.',
+              'Local repair cafés are welcoming community spaces where neighbours gather cheerfully on rainy weekends to share refreshments and chat about old electronics.',
             ],
             correctAnswer:
               'Neighborhood mending workshops keep household devices working longer, curb waste dumping, build hands-on fixing abilities, and save families purchasing costs.',
@@ -1135,10 +1135,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What happens to valid content points written at words 155–170 of a Cambridge 1123 Q3(a) summary?',
             options: [
-              'They receive half marks',
+              'They receive partial credit worth half a mark whenever the phrasing stays own-words',
+              'They boost your Writing concision mark even if Reading content marks stay capped',
+              'They still count toward your total score provided you underline the key nouns neatly',
               'Examiners stop crediting past word 150, so those points earn 0 marks',
-              'They boost your Writing band',
-              'They count only if underlined',
             ],
             correctAnswer:
               'Examiners stop crediting past word 150, so those points earn 0 marks',
@@ -1151,10 +1151,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which pair of requirements is mandatory for an A1 FBISE / BISE précis?',
             options: [
-              'Personal opinion + bullet points',
               'Suitable 3–7 word Title + objective third-person compression to ~1/3 length',
-              'Direct quotations + informal greeting',
-              'Long introduction + real-life personal example',
+              'Candid personal opinion paragraph + clearly numbered summary bullet points',
+              'Direct verbatim quotations from Text B + polite introductory greeting line',
+              'Detailed background introduction + one relatable local neighbourhood example',
             ],
             correctAnswer:
               'Suitable 3–7 word Title + objective third-person compression to ~1/3 length',
@@ -1212,9 +1212,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which opening line achieves an immediate Band 5 register for a formal letter to a city transport director arguing for student bus passes?',
           options: [
-            'Respected Sir, most humbly I beg to state that we discussed about bus fares and request you to kindly do the needful.',
+            'Respected Sir, most humbly I beg to state before your good self that we discussed about daily bus fares and kindly request you to do the needful for poor college students immediately.',
+            'Hi Director, honestly both sides have plenty of sensible points about discounted bus passes and every complex transport issue always has two opposite sides like a coin.',
             'Dear Director, rising daily fares are forcing college students off public buses; introducing a subsidized semester pass would protect both attendance and steady off-peak ridership.',
-            'Hi Director, both sides have good points about bus passes and every coin has two sides.',
           ],
           correctAnswer:
             'Dear Director, rising daily fares are forcing college students off public buses; introducing a subsidized semester pass would protect both attendance and steady off-peak ridership.',
@@ -1295,9 +1295,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which fix removes the comma splice cleanly?',
             options: [
+              'The coach extended morning drills, however several exhausted squad players missed breakfast before first-period class.',
               'The coach extended morning drills; as a result, several players missed breakfast before class.',
-              'The coach extended morning drills, however several players missed breakfast.',
-              'The coach extended morning drills, so, several players missed breakfast.',
+              'The coach extended morning drills, so, several rushed senior players missed breakfast before morning class.',
             ],
             correctAnswer:
               'The coach extended morning drills; as a result, several players missed breakfast before class.',
@@ -1312,9 +1312,9 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which register fits a school magazine article best?',
             options: [
-              'Stiff legalistic memo tone with "Hereinafter referred to as pupils"',
+              'Stiff legalistic memorandum phrasing employing archaic contract clauses like "Hereinafter referred to as enrolled secondary pupils"',
+              'Casual mobile-chat shorthand packed with informal abbreviations like "u r", "btw", and "lol" to sound youthful for classmates',
               'Engaging, semi-formal persuasive voice with a punchy headline, direct reader appeal, and evidence-backed counter-arguments',
-              'Text-message slang with abbreviations like "u r" and "lol"',
             ],
             correctAnswer:
               'Engaging, semi-formal persuasive voice with a punchy headline, direct reader appeal, and evidence-backed counter-arguments',
@@ -1395,10 +1395,10 @@ export const OB1_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What makes a Directed Writing response score Band 5 on Reading (R3) rather than Band 3?',
             options: [
-              'Repeating both texts neutrally without choosing a side',
               'Synthesizing ideas from both stimulus texts while actively evaluating and countering flawed claims',
-              'Ignoring the texts and writing personal stories',
-              'Using exclamation marks in every paragraph',
+              'Summarizing both printed stimulus passages neutrally in equal halves without ever favouring a single recommendation',
+              'Leaving the two stimulus passages behind quickly to write vivid autobiographical stories from your own school life',
+              'Inserting emphatic exclamation marks and rhetorical questions at the end of every body paragraph for persuasion',
             ],
             correctAnswer:
               'Synthesizing ideas from both stimulus texts while actively evaluating and countering flawed claims',

@@ -92,6 +92,7 @@ export function OlevelPaper1ReadingSummaryStudio({
       | undefined) ?? null;
   const activeEvaluation =
     evaluation ?? initialMasteryPayload?.paper1Evaluation ?? null;
+  const canRevealModel = Boolean(activeEvaluation !== null || stageCompleted);
   const activeSpokenFeedback =
     spokenRehearsalFeedback ??
     initialMasteryPayload?.spokenRehearsalFeedback ??
@@ -503,18 +504,27 @@ export function OlevelPaper1ReadingSummaryStudio({
             </button>
           </div>
 
+          {!canRevealModel ? (
+            <span className="olevel-model-lock-note">
+              Submit your first graded attempt to unlock the Band 5 A* model
+            </span>
+          ) : null}
+
           <button
             type="button"
             className="btn btn-secondary btn-sm"
+            disabled={!canRevealModel}
             onClick={() => setShowModels((prev) => !prev)}
           >
-            {showModels ? (
+            {showModels && canRevealModel ? (
               <EyeOff size={14} aria-hidden="true" />
             ) : (
               <Eye size={14} aria-hidden="true" />
             )}
             <span>
-              {showModels ? 'Hide A* Model Script' : 'Inspect A* Model Script'}
+              {showModels && canRevealModel
+                ? 'Hide A* Model Script'
+                : 'Inspect A* Model Script'}
             </span>
           </button>
         </div>
@@ -734,7 +744,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                         </div>
                       ) : null}
 
-                      {showModels ? (
+                      {showModels && canRevealModel ? (
                         <div className="olevel-shift-box">
                           <span className="olevel-box-label">
                             A* Reference · {q.code}
@@ -907,7 +917,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                   </div>
                 ) : null}
 
-                {showModels ? (
+                {showModels && canRevealModel ? (
                   <div className="olevel-shift-box">
                     <span className="olevel-box-label">
                       Band 5 A* Model Overview &amp; 3-Step Zoom
@@ -1110,7 +1120,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                   </div>
                 ) : null}
 
-                {showModels ? (
+                {showModels && canRevealModel ? (
                   <div className="olevel-shift-box">
                     <span className="olevel-box-label">
                       A* Model Script (

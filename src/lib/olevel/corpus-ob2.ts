@@ -181,9 +181,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'A 2-mark explicit question says: "From Paragraph 2, give two reasons the convoy paused before the suspension bridge." What guarantees 2/2?',
           options: [
-            'Listing one detail from Paragraph 2 and a helpful background detail from Paragraph 1.',
             'Writing two separate, clearly distinct details located inside Paragraph 2 alone.',
             'Writing one dramatic sentence rephrasing the same mechanical problem twice.',
+            'Listing one detail from Paragraph 2 and a helpful background detail from Paragraph 1.',
           ],
           correctAnswer:
             'Writing two separate, clearly distinct details located inside Paragraph 2 alone.',
@@ -247,9 +247,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which answer earns full 2/2 marks without wasting exam time?',
             options: [
+              'They carried flour, which was needed urgently by families in the upper valley.',
               'They were carrying kerosene drums for clinic heaters and sealed crates of paediatric antibiotics.',
               'The convoy was very brave and carried lots of essential winter help up the valley.',
-              'They carried flour, which was needed urgently by families in the upper valley.',
             ],
             correctAnswer:
               'They were carrying kerosene drums for clinic heaters and sealed crates of paediatric antibiotics.',
@@ -263,9 +263,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Q1(b) [1 mark]: "Using your own words, explain why Tariq refused to let the youngest porter cross first."',
             questionText: 'Which response avoids the Own-Words Lock penalty?',
             options: [
+              'Tariq did not let the youngest porter cross first on the bridge.',
               'He refused because the youngest porter lacked sufficient alpine experience on black ice.',
               'He thought the lad was too inexperienced to handle treacherous frozen planks safely.',
-              'Tariq did not let the youngest porter cross first on the bridge.',
             ],
             correctAnswer:
               'He thought the lad was too inexperienced to handle treacherous frozen planks safely.',
@@ -280,9 +280,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'A student writes: "The brakes were weak and might not stop the lorry properly." What does the examiner award?',
             options: [
-              '2/2 because both clauses describe brake safety.',
               '1/2 because both clauses repeat the single brake point while omitting the damaged tyres.',
               '0/2 because tyres were not mentioned first.',
+              '2/2 because both clauses highlight urgent brake failure and prove clear comprehension of mountain transport hazards.',
             ],
             correctAnswer:
               '1/2 because both clauses repeat the single brake point while omitting the damaged tyres.',
@@ -297,9 +297,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'A student lists one fact from Paragraph 3 and one fact from Paragraph 5. What risk does this create?',
             options: [
-              'If the examiner reads the Paragraph 3 answer first as the sole requested detail, the 1 mark is lost.',
-              'Examiners always award bonus marks for mentioning earlier paragraphs.',
               'Paragraph numbers in Paper 1 questions are optional hints.',
+              'If the examiner reads the Paragraph 3 answer first as the sole requested detail, the 1 mark is lost.',
+              'Examiners routinely award bonus comprehension credit when candidates pull extra supporting details from earlier narrative paragraphs.',
             ],
             correctAnswer:
               'If the examiner reads the Paragraph 3 answer first as the sole requested detail, the 1 mark is lost.',
@@ -578,10 +578,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'A 2-mark question specifies "From Paragraph 4, identify two mechanical defects." What earns 2/2?',
             options: [
+              'Quoting the entire Paragraph 4 verbatim.',
               'Naming two separate defects stated in Paragraph 4 (leaking brake line and split rear tyre).',
               'Explaining the leaking brake line across two long sentences.',
-              'Combining one defect from Paragraph 4 with the frozen bridge from Paragraph 2.',
-              'Quoting the entire Paragraph 4 verbatim.',
+              'Combining one mechanical defect from Paragraph 4 alongside the frozen bridge obstacle introduced earlier in Paragraph 2.',
             ],
             correctAnswer:
               'Naming two separate defects stated in Paragraph 4 (leaking brake line and split rear tyre).',
@@ -594,10 +594,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'On an "Using your own words" 2-mark question, what triggers an automatic mark deduction?',
             options: [
-              'Using clear everyday synonyms instead of ornate vocabulary.',
+              'Writing fewer than 35 words.',
+              'Using clear everyday synonyms instead of ornate academic vocabulary inside tight one-mark explicit responses.',
               'Lifting 4 or more consecutive content words directly from the target paragraph.',
               'Splitting your two points cleanly with "First... Second...".',
-              'Writing fewer than 35 words.',
             ],
             correctAnswer:
               'Lifting 4 or more consecutive content words directly from the target paragraph.',
@@ -714,9 +714,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Passage: "His hands moved with unhurried certainty born of forty winters at the lathe."',
             questionText: 'Which option passes the Own-Words Lock?',
             options: [
-              'His hands worked calmly and confidently thanks to four decades of daily practice.',
               'His hands moved with calm certainty born of forty winters at the lathe.',
               'He was an old carpenter who sat at a wooden machine.',
+              'His hands worked calmly and confidently thanks to four decades of daily practice.',
             ],
             correctAnswer:
               'His hands worked calmly and confidently thanks to four decades of daily practice.',
@@ -731,7 +731,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which paraphrase captures both key ideas accurately?',
             options: [
               'Cheap machine-made imitations poured into the market far below fair artisan prices.',
-              'Factory knockoffs filled the street for less money.',
+              'Mass-produced factory imitations flooded neighbourhood bazaars rapidly at prices far lower than handmade craft.',
               'Shopkeepers preferred selling plastic goods instead of wood.',
             ],
             correctAnswer:
@@ -746,9 +746,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Passage: "She absorbed the scolding without flinching."',
             questionText: 'What is wrong with writing "She absorbed the scolding calmly"?',
             options: [
-              'It repeats "absorbed the scolding" directly instead of rewording both key words.',
-              'It is too short to be grammatical.',
               'It changes the gender of the speaker.',
+              'It repeats "absorbed the scolding" directly instead of rewording both key words.',
+              'It trims away too many surrounding words from Text A to form a complete grammatical Paper 1 sentence.',
             ],
             correctAnswer:
               'It repeats "absorbed the scolding" directly instead of rewording both key words.',
@@ -762,9 +762,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Passage: "A stubborn pride kept him from asking his nephew for a loan."',
             questionText: 'Which rewrite preserves exact meaning in fresh wording?',
             options: [
-              'He refused to borrow money from his relative because his self-respect would not allow it.',
               'He hated his nephew and never talked to him.',
-              'Stubborn pride stopped him asking his nephew for a loan.',
+              'Deep personal stubbornness prevented him from turning to his wealthy younger nephew for any emergency financial loan.',
+              'He refused to borrow money from his relative because his self-respect would not allow it.',
             ],
             correctAnswer:
               'He refused to borrow money from his relative because his self-respect would not allow it.',
@@ -1100,7 +1100,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Examiners check whether both the key vocabulary and surrounding syntax have been genuinely rebuilt.',
               'Restlessness is a spelling mistake in British English.',
-              'Examiners require answers to be written in bullet points only.',
+              'Cambridge Reading mark schemes require candidates to organize every own-words comprehension answer strictly as numbered bullet points.',
               'Own-words questions only apply to Paper 2.',
             ],
             correctAnswer:
@@ -1116,7 +1116,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Keep the metaphor intact inside quotation marks.',
               'Unpack the figurative meaning directly into plain literal English (e.g., "left behind as an outdated relic").',
-              'Explain that the writer used a metaphor to create a vivid picture.',
+              'Explain briefly that the writer employed an imaginative metaphor here to create a vivid picture in the reader’s mind.',
               'Skip the phrase and summarize Paragraph 1 instead.',
             ],
             correctAnswer:
@@ -1163,9 +1163,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Passage: "When Uncle Rafiq praised the younger brother’s promotion, Salman busied himself pouring water that nobody had requested." What does this imply?',
           options: [
-            'Salman worked as a professional waiter.',
-            'Salman felt overshadowed and used a busy task to hide his discomfort and hurt pride.',
             'Nobody at the table was thirsty.',
+            'Salman had previously trained as a formal hospitality waiter and automatically took charge whenever guests required refreshments.',
+            'Salman felt overshadowed and used a busy task to hide his discomfort and hurt pride.',
           ],
           correctAnswer:
             'Salman felt overshadowed and used a busy task to hide his discomfort and hurt pride.',
@@ -1228,9 +1228,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Cue: "Before handing over the brass astrolabe, her father wiped an invisible speck of dust from its rim three times."',
             questionText: 'What does this repeated wiping most clearly imply?',
             options: [
-              'The auction room was extremely dusty.',
               'He felt profound reluctance to part with a treasured object and was delaying the final moment.',
-              'He wanted to raise the selling price by polishing the metal.',
+              'He hoped rubbing the tarnished rim thoroughly would raise the final auction bid among antique collectors standing nearby.',
+              'The auction room was extremely dusty.',
             ],
             correctAnswer:
               'He felt profound reluctance to part with a treasured object and was delaying the final moment.',
@@ -1244,9 +1244,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Cue: "Her brother answered the auctioneer briskly, never once turning his chair toward Nadia."',
             questionText: 'What unspoken tension does his posture reveal?',
             options: [
-              'He is avoiding confrontation because he feels guilty about overriding Nadia’s attachment.',
-              'He had a stiff neck from sitting too long.',
               'He did not know Nadia was attending.',
+              'He is avoiding confrontation because he feels guilty about overriding Nadia’s attachment.',
+              'He suffered from a stiff shoulder after sitting upright on a hard wooden auction bench throughout the entire morning.',
             ],
             correctAnswer:
               'He is avoiding confrontation because he feels guilty about overriding Nadia’s attachment.',
@@ -1260,9 +1260,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Cue: "A 3-mark inference question asks what we learn about the siblings’ relationship."',
             questionText: 'Which response structure prevents 1-mark bundling?',
             options: [
-              'Three separate inferred dynamics (e.g., unspoken resentment, differing priorities, lingering mutual concern).',
-              'One long sentence repeating that they do not get along well.',
+              'One extended compound sentence emphasizing repeatedly that the siblings still disagree strongly and struggle to communicate peacefully.',
               'Copying two lines of dialogue with no explanation.',
+              'Three separate inferred dynamics (e.g., unspoken resentment, differing priorities, lingering mutual concern).',
             ],
             correctAnswer:
               'Three separate inferred dynamics (e.g., unspoken resentment, differing priorities, lingering mutual concern).',
@@ -1278,7 +1278,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'He bid purely to rescue the heirloom out of gratitude and return it to the family.',
               'He changed his mind because the brass was scratched.',
-              'He wanted Nadia to pay him back double.',
+              'He planned to resell the brass samovar back to Nadia later at double the winning auction price once tempers cooled.',
             ],
             correctAnswer:
               'He bid purely to rescue the heirloom out of gratitude and return it to the family.',
@@ -1608,10 +1608,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does copying "he adjusted his cuffs and studied the ceiling fan" earn 0 marks on an inference question?',
             options: [
-              'It only describes the visible physical action without decoding the implied emotion (avoiding guilt/confrontation).',
-              'Ceiling fans are not allowed in Cambridge papers.',
+              'Referencing minor domestic details such as overhead ceiling fans never earns marks inside serious Cambridge Paper 1 answers.',
               'It is written in the past tense.',
               'Inference questions must always quote three metaphors.',
+              'It only describes the visible physical action without decoding the implied emotion (avoiding guilt/confrontation).',
             ],
             correctAnswer:
               'It only describes the visible physical action without decoding the implied emotion (avoiding guilt/confrontation).',
@@ -1626,7 +1626,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Three distinct psychological facets supported by clues (e.g., distress, forced detachment, guilt-driven avoidance).',
               'One broad adjective ("sad") repeated across three lines.',
-              'A moral lecture advising the characters to communicate better.',
+              'A reflective moral commentary advising both estranged siblings to communicate more openly before family heirlooms vanish forever.',
               'A single 60-word sentence quoting dialogue.',
             ],
             correctAnswer:
@@ -1679,9 +1679,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'A writer praises mountain porters’ resilience while calling luxury helicopter trekking "a noisy shortcut that hollows out alpine trails." What best describes the writer’s overall attitude?',
           options: [
-            'Completely enthusiastic about all forms of tourism.',
             'Ambivalent and cautionary — admiring local workers yet sharply sceptical of luxury commercial shortcuts.',
             'Totally indifferent to the mountains.',
+            'Warmly enthusiastic about rapid luxury hotel expansion and confident that resort investors always protect fragile mountain valleys.',
           ],
           correctAnswer:
             'Ambivalent and cautionary — admiring local workers yet sharply sceptical of luxury commercial shortcuts.',
@@ -1744,9 +1744,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Text B line: "Brochures promise untouched solitude, yet July mornings resemble a departure lounge."',
             questionText: 'Which attitude adjective best captures this sentence?',
             options: [
+              'Confused about how brochures are printed.',
               'Sceptical and ironic toward commercial marketing claims.',
               'Overjoyed by the popularity of mountain airports.',
-              'Confused about how brochures are printed.',
             ],
             correctAnswer:
               'Sceptical and ironic toward commercial marketing claims.',
@@ -1760,9 +1760,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Q3(b) asks: "How does the writer view the surge in guided high-altitude expeditions?"',
             questionText: 'What must NEVER appear inside a Q3(b) response?',
             options: [
-              'Your own personal opinion ("In my view, our government should...").',
               'Precise stance adjectives like "ambivalent" or "cautionary".',
               'Short textual references explaining why the writer holds that view.',
+              'Your own personal opinion ("In my view, our government should...").',
             ],
             correctAnswer:
               'Your own personal opinion ("In my view, our government should...").',
@@ -1778,7 +1778,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Quiet admiration for community-led regulation as a workable middle ground.',
               'Hostility toward village elders.',
-              'Belief that meltwater is more valuable than any employment.',
+              'Uncompromising conviction that seasonal glacier meltwater outweighs every source of village tourism income.',
             ],
             correctAnswer:
               'Quiet admiration for community-led regulation as a workable middle ground.',
@@ -1792,9 +1792,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'A student writes only: "The writer is sceptical and critical of adventure agencies."',
             questionText: 'Why does this cap at 1/5 marks?',
             options: [
+              'Question 3(b) requires drafting an extended 300-word persuasive argument defending whether you personally agree with the writer.',
               'It names an attitude label but omits textual cues and the implicit reasons why the writer feels sceptical.',
               'Sceptical is spelled incorrectly.',
-              'Q3(b) requires writing a 300-word essay.',
             ],
             correctAnswer:
               'It names an attitude label but omits textual cues and the implicit reasons why the writer feels sceptical.',
@@ -2066,10 +2066,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which 3 ingredients earn 5/5 on Cambridge 1123 Q3(b) Implicit Attitude?',
             options: [
+              'An itemized list of literary devices (simile, metaphor, alliteration) followed by "makes the reader curious to read on".',
+              'Five lifted sentences copied directly from Text B.',
               'A nuanced attitude adjective + short textual cue + implicit explanation of why the writer holds that stance.',
               'Your personal opinion + a summary of Paragraph 1 + three adjectives.',
-              'A list of literary devices (simile, metaphor, alliteration) + "makes the reader read on".',
-              'Five lifted sentences copied directly from Text B.',
             ],
             correctAnswer:
               'A nuanced attitude adjective + short textual cue + implicit explanation of why the writer holds that stance.',
@@ -2082,10 +2082,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'When a Text B writer acknowledges benefits in Paragraph 1 but critiques flaws in Paragraphs 2–3, which stance label fits best?',
             options: [
-              'Ambivalent / balanced yet cautionary',
               'Completely celebratory',
-              'Uninterested and bored',
+              'Detached, unengaged, and mildly bored',
               'Purely humorous',
+              'Ambivalent / balanced yet cautionary',
             ],
             correctAnswer: 'Ambivalent / balanced yet cautionary',
             explanation:
@@ -2136,7 +2136,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Heading asks: "Current financial barriers to rooftop hydroponics." Paragraph mentions: "Early trials in 2018 struggled with LED costs, though bulk panels have since cut lighting bills by 60%." Should you list LED costs as a current barrier?',
           options: [
-            'Yes, because "LED costs" appears right next to "struggled".',
+            'Yes — because the phrase "LED costs" sits directly beside the word "struggled", which matches the keyword in the question heading.',
             'No — "Early trials in 2018... have since cut" marks LED costs as a resolved past trap, not a current barrier.',
             'Yes, if you put it in quotation marks.',
           ],
@@ -2201,9 +2201,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Note-making heading: "Proven environmental advantages of modular urban farms."',
             questionText: 'Which detail belongs under this heading?',
             options: [
-              'Shortening cold-chain lorry trips lowers spoilage and transport emissions.',
               'Critics warn indoor farms may face grid outages in July.',
               'A startup hopes to test tidal turbines next decade.',
+              'Shortening cold-chain lorry trips lowers spoilage and transport emissions.',
             ],
             correctAnswer:
               'Shortening cold-chain lorry trips lowers spoilage and transport emissions.',
@@ -2219,7 +2219,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Does the Gwadar pilot still dump waste brine untreated?',
             options: [
               'No — "While early prototypes..." signals a contrast; the pilot now redirects brine to evaporation ponds.',
-              'Yes — because "wasted salt concentrate" appears in the same sentence.',
+              'Yes — because the phrase "wasted salt concentrate" appears explicitly inside the opening clause of that desalination paragraph.',
               'The passage does not mention brine.',
             ],
             correctAnswer:
@@ -2235,9 +2235,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does listing "high seed prices" (not mentioned) alongside "slow permit delays" lose half the marks?',
             options: [
-              'Outside real-world knowledge never earns R1 credit if absent from the text.',
-              'Permit delays are too short to count.',
               '0510 forbids mentioning prices.',
+              'Outside real-world knowledge never earns R1 credit if absent from the text.',
+              'Municipal permit delays are too brief in duration to qualify as a major operational obstacle on IGCSE 0510 forms.',
             ],
             correctAnswer:
               'Outside real-world knowledge never earns R1 credit if absent from the text.',
@@ -2252,9 +2252,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What happens if you cram two distinct note points onto a single bullet line and leave the next line blank?',
             options: [
-              'Examiners credit only one point per numbered/bulleted slot unless clearly separated.',
-              'You automatically receive bonus concision marks.',
+              'Combining two related ideas inside a single bullet line automatically earns extra concision credit on the Writing scale.',
               'Blank lines earn half marks.',
+              'Examiners credit only one point per numbered/bulleted slot unless clearly separated.',
             ],
             correctAnswer:
               'Examiners credit only one point per numbered/bulleted slot unless clearly separated.',
@@ -2504,10 +2504,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the fastest way to defeat partial-match distractors in IGCSE 0510 Reading?',
             options: [
-              'Check BOTH the topic keyword and the timeframe/polarity qualifier (past vs. current, proven vs. proposed).',
-              'Pick the first paragraph containing the exact noun from the question.',
-              'Copy the entire sentence without checking surrounding sentences.',
               'Ignore words like "however", "previously", and "except".',
+              'Check BOTH the topic keyword and the timeframe/polarity qualifier (past vs. current, proven vs. proposed).',
+              'Copy immediately from the very first paragraph containing the exact noun phrase printed in the IGCSE question heading.',
+              'Copy the entire sentence without checking surrounding sentences.',
             ],
             correctAnswer:
               'Check BOTH the topic keyword and the timeframe/polarity qualifier (past vs. current, proven vs. proposed).',
@@ -2520,10 +2520,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'On a 2-mark note-making item asking for "current barriers", why does mentioning a resolved 2018 issue score 0?',
             options: [
-              'It violates the present-time condition specified in the heading.',
-              '2018 numbers are not allowed in IGCSE notes.',
               'Hardware issues never count as barriers.',
               'Notes must be written in passive voice only.',
+              'It violates the present-time condition specified in the heading.',
+              '2018 numbers are not allowed in IGCSE notes.',
             ],
             correctAnswer:
               'It violates the present-time condition specified in the heading.',
@@ -2569,9 +2569,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Sentence: "Though the harbour siren fell silent, a fretful murmur persisted along the seawall." Which synonym passes the Part-of-Speech Swap Test for "fretful"?',
           options: [
+            'Very loud cheering',
             'Anxiety (noun)',
             'Restless / uneasy / anxious (adjective)',
-            'Very loud cheering',
           ],
           correctAnswer: 'Restless / uneasy / anxious (adjective)',
           examinerExplanation:
@@ -2649,9 +2649,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Sentence: "He gave a cursory glance at the barometer before returning to his tea, missing the sudden plunge."',
             questionText: 'What does "cursory" mean here?',
             options: [
+              'Painstakingly thorough.',
               'Hasty, brief, and superficial.',
               'Furious and shouting loudly.',
-              'Painstakingly thorough.',
             ],
             correctAnswer: 'Hasty, brief, and superficial.',
             explanation:
@@ -2664,9 +2664,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Sentence: "A lull settled over the creek for ten eerie minutes before the second squall struck."',
             questionText: 'What does "lull" mean in context?',
             options: [
-              'A temporary pause or brief calm.',
               'A deafening thunderclap.',
               'A wooden fishing vessel.',
+              'A temporary pause or brief calm.',
             ],
             correctAnswer: 'A temporary pause or brief calm.',
             explanation:
@@ -2680,7 +2680,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which reply fits the swap test cleanly?',
             options: [
               'Able to recover quickly / tough and flexible under strain.',
-              'Resilience is good for coastal trees.',
+              'Resilience describes why hardy coastal mangrove roots remain helpful during severe monsoon surges.',
               'Very green and leafy.',
             ],
             correctAnswer:
@@ -2905,7 +2905,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Why does explaining "seasoned boatmen" as "flavoured with spices" earn 0 marks?',
             options: [
               'Paper 1 vocabulary items credit only the exact sense used inside the passage context ("experienced").',
-              'Spices are not British English.',
+              'Culinary spice definitions belong exclusively to informal domestic idioms rather than formal British exam registers.',
               'Boatmen cannot cook.',
               'Adjectives cannot be defined in Paper 1.',
             ],
@@ -2920,10 +2920,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How does the Part-of-Speech Swap Test protect your 1-mark vocabulary score?',
             options: [
+              'It replaces reading the passage.',
               'Plugging your replacement back into the sentence ensures your synonym matches the original word’s grammar role and intensity.',
               'It guarantees your answer is over 40 words.',
-              'It lets you reuse the root word safely.',
-              'It replaces reading the passage.',
+              'Testing the replacement word inside the sentence lets you safely keep the original root stem with a different suffix.',
             ],
             correctAnswer:
               'Plugging your replacement back into the sentence ensures your synonym matches the original word’s grammar role and intensity.',
@@ -2976,7 +2976,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'In a 16-mark Section A sprint, you have spent 28 minutes and still have a 4-mark inference item left. What is the strongest tactical move?',
           options: [
             'Write four crisp, clearly separated inferred points anchored to the target paragraph within 4 minutes and move cleanly to Q2.',
-            'Skip Q2 Writer’s Effects completely to spend 20 minutes polishing Q1.',
+            'Spend an extra twenty minutes perfecting every two-mark Q1 phrasing even if that cuts deeply into Q2 Writer’s Effects time.',
             'Copy four sentences straight from the passage.',
           ],
           correctAnswer:
@@ -3040,9 +3040,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'You encounter a 3-mark "Using your own words" question halfway through Q1.',
             questionText: 'What check prevents losing all 3 marks?',
             options: [
+              'Craft a single elevated sentence explaining one key textual idea with advanced multi-syllable vocabulary and formal connectives.',
               'Verify no 4 consecutive content words match the target paragraph and verify 3 distinct ideas are covered.',
               'Put quotation marks around copied passage sentences.',
-              'Write only 1 sentence covering 1 idea in fancy vocabulary.',
             ],
             correctAnswer:
               'Verify no 4 consecutive content words match the target paragraph and verify 3 distinct ideas are covered.',
@@ -3056,9 +3056,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Q1(d) is worth 4 marks across Paragraphs 5 and 6.',
             questionText: 'How many distinct mark-scheme points should you aim to state?',
             options: [
-              'At least 4 clear, non-overlapping points drawn across both named paragraphs.',
-              '2 points elaborated very dramatically.',
+              'Two textual points expanded across long atmospheric paragraphs with rich figurative phrasing.',
               '1 broad theme statement.',
+              'At least 4 clear, non-overlapping points drawn across both named paragraphs.',
             ],
             correctAnswer:
               'At least 4 clear, non-overlapping points drawn across both named paragraphs.',
@@ -3073,7 +3073,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'What is the smartest time-saving tactic?',
             options: [
               'Give concise, accurate textual points directly without spending 5 minutes inventing ornate synonyms.',
-              'Write a full 150-word summary of the story.',
+              'Compose a thorough 150-word continuous narrative recap covering every background twist from Paragraphs 1 through 5.',
               'Skip it and move to Q3.',
             ],
             correctAnswer:
@@ -3088,9 +3088,9 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Target finish time for the full 16-mark Q1 sprint.',
             questionText: 'Why must Q1 finish inside ~30 minutes on Cambridge 1123?',
             options: [
-              'So you preserve ~20 min for Q2 (9m), ~45 min for Q3a Summary (20m), and ~15 min for Q3b (5m).',
-              'Because the invigilator collects Section A after 30 minutes.',
               'Because Q1 counts for only 10% of Paper 1.',
+              'So you preserve ~20 min for Q2 (9m), ~45 min for Q3a Summary (20m), and ~15 min for Q3b (5m).',
+              'Because exam invigilators strictly collect Section A answer booklets once thirty minutes have elapsed before handing out Section B.',
             ],
             correctAnswer:
               'So you preserve ~20 min for Q2 (9m), ~45 min for Q3a Summary (20m), and ~15 min for Q3b (5m).',
@@ -3366,10 +3366,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the ideal total time budget for a full 16-mark Cambridge 1123 Q1 sprint (including reading Text A)?',
             options: [
-              'Approximately 30–32 minutes (~1.7–2 min per mark) so Q2 and Q3 stay protected.',
-              '65 minutes so every answer can be half a page long.',
+              'Approximately 65 minutes so every short comprehension answer can run half a page with full supporting quotations.',
               '10 minutes without reading Paragraphs 4–6.',
               '90 minutes because Section B is optional.',
+              'Approximately 30–32 minutes (~1.7–2 min per mark) so Q2 and Q3 stay protected.',
             ],
             correctAnswer:
               'Approximately 30–32 minutes (~1.7–2 min per mark) so Q2 and Q3 stay protected.',
@@ -3384,7 +3384,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Copying 4+ consecutive content words directly from the paragraph instead of rephrasing.',
               'Writing clear, direct English without archaic idioms.',
-              'Numbering your three distinct ideas inside a short paragraph.',
+              'Separating your three distinct paraphrased inferences cleanly with crisp transition markers inside a tight response.',
               'Checking the target paragraph number before writing.',
             ],
             correctAnswer:

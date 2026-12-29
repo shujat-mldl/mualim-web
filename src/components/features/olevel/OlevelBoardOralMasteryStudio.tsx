@@ -31,6 +31,7 @@ import {
   detectUrduTranslationCalques,
 } from '@/lib/olevel/board-oral-evaluator';
 import { detectConsecutiveContentWordLifts } from '@/lib/olevel/paper1-reading-evaluator';
+import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import {
   playDialogueSequence,
   speakEnglishText,
@@ -147,6 +148,8 @@ export function OlevelBoardOralMasteryStudio({
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [audioError, setAudioError] = useState<string | null>(null);
   const recorderRef = useRef<AudioRecorderController | null>(null);
+
+  const canRevealModel = Boolean(evaluation !== null || stageCompleted);
 
   useEffect(() => {
     const unsub = subscribeLabSignOut(() => {
@@ -537,8 +540,9 @@ export function OlevelBoardOralMasteryStudio({
                 <div
                   style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}
                 >
-                  {q.options.map((opt) => {
-                    const isPicked = chosen === opt;
+                  {permuteOlevelMcqOptions(q.options, `bo-slo:${q.id}`).map(
+                    (opt) => {
+                      const isPicked = chosen === opt;
                     const isRight = opt === q.correctAnswer;
                     const stateClass = graded
                       ? isRight
@@ -631,22 +635,30 @@ export function OlevelBoardOralMasteryStudio({
               Stage 4 · {spec.studioLabel}
             </h2>
           </div>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => setShowStanzaModel((prev) => !prev)}
-          >
-            {showStanzaModel ? (
-              <EyeOff size={14} aria-hidden="true" />
-            ) : (
-              <Eye size={14} aria-hidden="true" />
-            )}
-            <span>
-              {showStanzaModel
-                ? 'Hide Band 5 Stanza Model'
-                : 'Inspect Band 5 Stanza Model'}
-            </span>
-          </button>
+          <div className="olevel-module-eyebrow">
+            {!canRevealModel ? (
+              <span className="olevel-model-lock-note">
+                Submit your first graded attempt to unlock the Band 5 model
+              </span>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={!canRevealModel}
+              onClick={() => setShowStanzaModel((prev) => !prev)}
+            >
+              {showStanzaModel && canRevealModel ? (
+                <EyeOff size={14} aria-hidden="true" />
+              ) : (
+                <Eye size={14} aria-hidden="true" />
+              )}
+              <span>
+                {showStanzaModel && canRevealModel
+                  ? 'Hide Band 5 Stanza Model'
+                  : 'Inspect Band 5 Stanza Model'}
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="olevel-board-split">
@@ -670,7 +682,7 @@ export function OlevelBoardOralMasteryStudio({
               </div>
             </div>
 
-            {showStanzaModel ? (
+            {showStanzaModel && canRevealModel ? (
               <div className="olevel-shift-box">
                 <span className="olevel-box-label">
                   Band 5 Reference &amp; Analytical Paraphrase Model
@@ -802,18 +814,24 @@ export function OlevelBoardOralMasteryStudio({
                 {showClauseHelpers ? 'Hide 5-Clause Guide' : 'Show 5-Clause Guide'}
               </span>
             </button>
+            {!canRevealModel ? (
+              <span className="olevel-model-lock-note">
+                Submit your first translation to unlock the idiomatic model
+              </span>
+            ) : null}
             <button
               type="button"
               className="btn btn-secondary btn-sm"
+              disabled={!canRevealModel}
               onClick={() => setShowTranslationModel((prev) => !prev)}
             >
-              {showTranslationModel ? (
+              {showTranslationModel && canRevealModel ? (
                 <EyeOff size={14} aria-hidden="true" />
               ) : (
                 <Eye size={14} aria-hidden="true" />
               )}
               <span>
-                {showTranslationModel
+                {showTranslationModel && canRevealModel
                   ? 'Hide Idiomatic Model'
                   : 'Inspect Idiomatic Model'}
               </span>
@@ -867,7 +885,7 @@ export function OlevelBoardOralMasteryStudio({
               </div>
             ) : null}
 
-            {showTranslationModel ? (
+            {showTranslationModel && canRevealModel ? (
               <div className="olevel-shift-box">
                 <span className="olevel-box-label">
                   Full-Credit Idiomatic English Reference (15/15)
@@ -1168,7 +1186,10 @@ export function OlevelBoardOralMasteryStudio({
                       gap: '6px',
                     }}
                   >
-                    {(q.options ?? []).map((opt) => {
+                    {permuteOlevelMcqOptions(
+                      q.options ?? [],
+                      `bo-listen:${q.id}`
+                    ).map((opt) => {
                       const isPicked = val === opt;
                       const isRight = opt === q.correctAnswer;
                       const stateClass = graded
@@ -1274,22 +1295,30 @@ export function OlevelBoardOralMasteryStudio({
             Stage 4 · {spec.studioLabel}
           </h2>
         </div>
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={() => setShowOralModel((prev) => !prev)}
-        >
-          {showOralModel ? (
-            <EyeOff size={14} aria-hidden="true" />
-          ) : (
-            <Eye size={14} aria-hidden="true" />
-          )}
-          <span>
-            {showOralModel
-              ? 'Hide Grade 1 (High) Model'
-              : 'Inspect Grade 1 (High) Model'}
-          </span>
-        </button>
+        <div className="olevel-module-eyebrow">
+          {!canRevealModel ? (
+            <span className="olevel-model-lock-note">
+              Submit your first graded viva to unlock the Grade 1 (High) model
+            </span>
+          ) : null}
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            disabled={!canRevealModel}
+            onClick={() => setShowOralModel((prev) => !prev)}
+          >
+            {showOralModel && canRevealModel ? (
+              <EyeOff size={14} aria-hidden="true" />
+            ) : (
+              <Eye size={14} aria-hidden="true" />
+            )}
+            <span>
+              {showOralModel && canRevealModel
+                ? 'Hide Grade 1 (High) Model'
+                : 'Inspect Grade 1 (High) Model'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* 3-Mode Switcher on OB6-L6 (2-Up Co-Op Viva Lab) */}
@@ -1427,7 +1456,7 @@ export function OlevelBoardOralMasteryStudio({
             </div>
           ) : null}
 
-          {showOralModel ? (
+          {showOralModel && canRevealModel ? (
             <div className="olevel-shift-box">
               <div className="olevel-guided-path-row">
                 <span className="olevel-box-label">

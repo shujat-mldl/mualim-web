@@ -2007,3 +2007,82 @@
     white-space: normal;
   }
 }
+
+/* Wave OB-R2 — Sequential Stage Locking, Stage 2 Spot-Check, Stage 3 Faded Frame & Model Reveal Lock */
+.step-btn.step-node-btn.is-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.step-btn.step-node-btn.is-locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.olevel-spotcheck-card,
+.olevel-faded-frame-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.olevel-faded-frame-card {
+  background: #F0FDFA;
+  border-color: #5EEAD4;
+}
+
+.olevel-faded-stem-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1.5px dashed #0F766E;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-model-lock-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.olevel-calibration-bridge-banner {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #ECFDF5;
+  border: 1.5px solid #34D399;
+  color: #065F46;
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .olevel-model-lock-note {
+    white-space: normal;
+  }
+
+  .olevel-calibration-bridge-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

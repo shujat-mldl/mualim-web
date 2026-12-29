@@ -46,6 +46,7 @@ import {
   OLEVEL_TRACK_ORDER,
   OLEVEL_TRACK_PROFILES,
 } from '@/lib/olevel/mark-scheme-math';
+import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import { stopSpeechPlayback } from '@/lib/speech/tts';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
@@ -177,6 +178,7 @@ export function OlevelHubClient({
     useState<OlevelDiagnosticEvaluation | null>(null);
   const [triageDrawerOpen, setTriageDrawerOpen] = useState(false);
   const [triageModalOpen, setTriageModalOpen] = useState(false);
+  const [diagAttemptSeed, setDiagAttemptSeed] = useState(0);
   const [triageStepIdx, setTriageStepIdx] = useState(0);
   const [triageAnswers, setTriageAnswers] = useState<Record<string, string>>({});
   const [triageSecondsLeft, setTriageSecondsLeft] = useState(
@@ -400,6 +402,7 @@ export function OlevelHubClient({
     setLiveTriageEval(null);
     setTriageAnswers({});
     setTriageStepIdx(0);
+    setDiagAttemptSeed((prev) => prev + 1);
     setTriageSecondsLeft(OLEVEL_DIAGNOSTIC_TIME_LIMIT_SEC);
     setTriageModalOpen(true);
   }
@@ -446,6 +449,14 @@ export function OlevelHubClient({
 
   const activeTriageItem =
     OLEVEL_DIAGNOSTIC_ITEMS[triageStepIdx] ?? OLEVEL_DIAGNOSTIC_ITEMS[0]!;
+  const activeTriageOptions = useMemo(
+    () =>
+      permuteOlevelMcqOptions(
+        activeTriageItem.options,
+        `diag:${activeTriageItem.id}:run${diagAttemptSeed}`
+      ),
+    [activeTriageItem, diagAttemptSeed]
+  );
   const triageAnsweredCount = OLEVEL_DIAGNOSTIC_ITEMS.filter((it) =>
     Boolean(triageAnswers[it.id])
   ).length;
@@ -1690,7 +1701,7 @@ export function OlevelHubClient({
                   gap: '8px',
                 }}
               >
-                {activeTriageItem.options.map((opt) => {
+                {activeTriageOptions.map((opt) => {
                   const selected = triageAnswers[activeTriageItem.id] === opt;
                   return (
                     <button

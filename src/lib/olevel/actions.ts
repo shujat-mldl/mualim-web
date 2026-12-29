@@ -406,6 +406,8 @@ export interface SaveOlevelLessonStageResult {
   paper2Evaluation?: OlevelPaper2EvaluationResult;
   boardOralEvaluation?: OlevelBoardOralEvaluationResult;
   spokenRehearsalFeedback?: OlevelSpokenRehearsalFeedback;
+  calibrationOrRedlinePassed?: boolean;
+  requiresTimedStudioForMastery?: boolean;
   anchorHits?: string[];
   missedRecallIds?: string[];
   xpAwarded: number;
@@ -461,6 +463,8 @@ export async function saveOlevelLessonStageAction(
   let paper2Evaluation: OlevelPaper2EvaluationResult | undefined;
   let boardOralEvaluation: OlevelBoardOralEvaluationResult | undefined;
   let spokenRehearsalFeedback: OlevelSpokenRehearsalFeedback | undefined;
+  let calibrationOrRedlinePassed: boolean | undefined;
+  let requiresTimedStudioForMastery: boolean | undefined;
   let masteryPayloadToSave: OlevelLessonMasteryPayload | undefined;
   let anchorHits: string[] | undefined;
   let missedRecallIds: string[] | undefined;
@@ -509,7 +513,16 @@ export async function saveOlevelLessonStageAction(
       paper2Evaluation = evalResult;
       scorePct = evalResult.overallPct;
       estimatedGradeLabel = evalResult.estimatedGradeLabel;
-      stagePassed = evalResult.passed;
+
+      const isTimedStudioAttempt =
+        parsed.data.paper2Submission.activeTab === 'timed_studio';
+      if (!isTimedStudioAttempt) {
+        calibrationOrRedlinePassed = evalResult.passed;
+        requiresTimedStudioForMastery = true;
+        stagePassed = false;
+      } else {
+        stagePassed = evalResult.passed;
+      }
 
       for (const genomeId of evalResult.triggeredGenomeIds) {
         recallRowsToSeed.push({
@@ -637,6 +650,9 @@ export async function saveOlevelLessonStageAction(
     stagePassed = correct === recallItems.length;
   }
 
+  const shouldUpdateMasteryMetrics =
+    stageIndex === 3 && !requiresTimedStudioForMastery;
+
   // Persist into dev_preview or Supabase RLS
   const persistMemoryFallback = async (): Promise<SaveOlevelLessonStageResult> => {
     const store = getDevPreviewOlevelStore();
@@ -652,19 +668,25 @@ export async function saveOlevelLessonStageAction(
     const xpAwarded = eligibleForXp ? OLEVEL_LESSON_XP_BONUS : 0;
     if (eligibleForXp) store.bonusXpEarned += OLEVEL_LESSON_XP_BONUS;
 
+    const existingHasTimedPayload =
+      (existing.masteryPayload?.paper2Submission as
+        | { activeTab?: string }
+        | undefined)?.activeTab === 'timed_studio';
+
     store.progressByLessonId[lessonId] = {
       ...existing,
       completedStages: nextStages,
       coreMicroCheckPassed:
         existing.coreMicroCheckPassed || Boolean(parsed.data.coreMicroCheckPassed),
-      masteryPassed:
-        stageIndex === 3 ? existing.masteryPassed || stagePassed : existing.masteryPassed,
+      masteryPassed: shouldUpdateMasteryMetrics
+        ? existing.masteryPassed || stagePassed
+        : existing.masteryPassed,
       masteryScorePct:
-        stageIndex === 3 && typeof scorePct === 'number'
+        shouldUpdateMasteryMetrics && typeof scorePct === 'number'
           ? scorePct
           : existing.masteryScorePct,
       estimatedGradeLabel:
-        stageIndex === 3 && estimatedGradeLabel
+        shouldUpdateMasteryMetrics && estimatedGradeLabel
           ? estimatedGradeLabel
           : existing.estimatedGradeLabel,
       recallPassed:
@@ -676,7 +698,9 @@ export async function saveOlevelLessonStageAction(
       milestoneAwarded: existing.milestoneAwarded || eligibleForXp,
       updatedAt: nowIso,
       masteryPayload:
-        stageIndex === 3 && masteryPayloadToSave
+        stageIndex === 3 &&
+        masteryPayloadToSave &&
+        (!requiresTimedStudioForMastery || !existingHasTimedPayload)
           ? masteryPayloadToSave
           : (existing.masteryPayload ?? null),
     };
@@ -707,6 +731,8 @@ export async function saveOlevelLessonStageAction(
       paper2Evaluation,
       boardOralEvaluation,
       spokenRehearsalFeedback,
+      calibrationOrRedlinePassed,
+      requiresTimedStudioForMastery,
       anchorHits,
       missedRecallIds,
       xpAwarded,
@@ -769,16 +795,15 @@ export async function saveOlevelLessonStageAction(
     core_micro_check_passed: Boolean(
       existingRow.core_micro_check_passed || parsed.data.coreMicroCheckPassed
     ),
-    mastery_passed:
-      stageIndex === 3
-        ? Boolean(existingRow.mastery_passed || stagePassed)
-        : Boolean(existingRow.mastery_passed),
+    mastery_passed: shouldUpdateMasteryMetrics
+      ? Boolean(existingRow.mastery_passed || stagePassed)
+      : Boolean(existingRow.mastery_passed),
     mastery_score_pct:
-      stageIndex === 3 && typeof scorePct === 'number'
+      shouldUpdateMasteryMetrics && typeof scorePct === 'number'
         ? scorePct
         : (existingRow.mastery_score_pct ?? null),
     estimated_grade_label:
-      stageIndex === 3 && estimatedGradeLabel
+      shouldUpdateMasteryMetrics && estimatedGradeLabel
         ? estimatedGradeLabel
         : (existingRow.estimated_grade_label ?? null),
     recall_passed:
@@ -792,8 +817,15 @@ export async function saveOlevelLessonStageAction(
     updated_at: nowIso,
   };
 
+  const existingRowHasTimedPayload =
+    ((existingRow.mastery_payload as OlevelLessonMasteryPayload | null | undefined)
+      ?.paper2Submission as { activeTab?: string } | undefined)?.activeTab ===
+    'timed_studio';
+
   const nextMasteryPayload =
-    stageIndex === 3 && masteryPayloadToSave
+    stageIndex === 3 &&
+    masteryPayloadToSave &&
+    (!requiresTimedStudioForMastery || !existingRowHasTimedPayload)
       ? masteryPayloadToSave
       : (existingRow.mastery_payload ?? {});
 
@@ -859,6 +891,8 @@ export async function saveOlevelLessonStageAction(
     paper2Evaluation,
     boardOralEvaluation,
     spokenRehearsalFeedback,
+    calibrationOrRedlinePassed,
+    requiresTimedStudioForMastery,
     anchorHits,
     missedRecallIds,
     xpAwarded,

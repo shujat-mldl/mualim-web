@@ -37,6 +37,7 @@ import {
   detectMelodramaCliches,
   OLEVEL_PAPER2_CALIBRATION_SCRIPTS,
 } from '@/lib/olevel/paper2-writing-evaluator';
+import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -112,6 +113,13 @@ export function OlevelPaper2WritingCompositionStudio({
   const [layoutMode, setLayoutMode] = useState<LayoutFocusMode>('split');
   const [activeStimulusIdx, setActiveStimulusIdx] = useState<0 | 1>(0);
   const [showModelScript, setShowModelScript] = useState(false);
+  const [hasSubmittedTimedDraft, setHasSubmittedTimedDraft] = useState<boolean>(
+    () =>
+      Boolean(
+        savedSubmission?.activeTab === 'timed_studio' ||
+          initialMasteryPayload?.paper2Evaluation?.activeTab === 'timed_studio'
+      )
+  );
 
   // Tab 1: Timed Directed / Composition Drafting state
   const [selectedTitleId, setSelectedTitleId] = useState<string>(
@@ -254,6 +262,22 @@ export function OlevelPaper2WritingCompositionStudio({
     [calibrationScriptId]
   );
 
+  const permutedCalibrationRationales = useMemo(
+    () =>
+      permuteOlevelMcqOptions(
+        activeCalibrationScript.rationaleOptions,
+        `${lessonId ?? 'paper2'}:cal:${activeCalibrationScript.id}`
+      ),
+    [activeCalibrationScript, lessonId]
+  );
+
+  const canRevealTimedModel = Boolean(
+    stageCompleted ||
+      hasSubmittedTimedDraft ||
+      (activeEvaluation !== null &&
+        activeEvaluation.activeTab === 'timed_studio')
+  );
+
   const combinedStimulusText = useMemo(
     () =>
       dirSpec ? dirSpec.stimulusTexts.map((s) => s.text).join(' ') : '',
@@ -330,6 +354,7 @@ export function OlevelPaper2WritingCompositionStudio({
 
   function handleSubmitActiveTab() {
     if (activeTab === 'timed_studio') {
+      setHasSubmittedTimedDraft(true);
       onSubmitPaper2({
         activeTab: 'timed_studio',
         selectedTitleId: selectedTitleId || undefined,
@@ -538,18 +563,24 @@ export function OlevelPaper2WritingCompositionStudio({
                   {draftStatusLabel}
                 </span>
               ) : null}
+              {!canRevealTimedModel ? (
+                <span className="olevel-model-lock-note">
+                  Submit your first timed draft to unlock the Band 5 A* model
+                </span>
+              ) : null}
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
+                disabled={!canRevealTimedModel}
                 onClick={() => setShowModelScript((prev) => !prev)}
               >
-                {showModelScript ? (
+                {showModelScript && canRevealTimedModel ? (
                   <EyeOff size={14} aria-hidden="true" />
                 ) : (
                   <Eye size={14} aria-hidden="true" />
                 )}
                 <span>
-                  {showModelScript
+                  {showModelScript && canRevealTimedModel
                     ? 'Hide Band 5 A* Reference'
                     : 'Inspect Band 5 A* Reference'}
                 </span>
@@ -659,7 +690,7 @@ export function OlevelPaper2WritingCompositionStudio({
                       </div>
                     </div>
 
-                    {showModelScript ? (
+                    {showModelScript && canRevealTimedModel ? (
                       <div className="olevel-shift-box">
                         <span className="olevel-box-label">
                           Band 5 A* Directed Writing Reference
@@ -760,7 +791,7 @@ export function OlevelPaper2WritingCompositionStudio({
                       </div>
                     </div>
 
-                    {showModelScript ? (
+                    {showModelScript && canRevealTimedModel ? (
                       <div className="olevel-shift-box">
                         <span className="olevel-box-label">
                           Band 5 A* Model · {compSpec.modelBand5Title}
@@ -1173,6 +1204,21 @@ export function OlevelPaper2WritingCompositionStudio({
                       : 'Excise every remaining defect for >= 21/25'}
                   </span>
                 </div>
+                {activeEvaluation.passed ? (
+                  <div className="olevel-calibration-bridge-banner">
+                    <span>
+                      Warm-Up Drill Passed ✓ — Stage 4 Mastery requires writing
+                      and submitting your original Timed Studio essay.
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => handleTabSwitch('timed_studio')}
+                    >
+                      <span>Switch to Timed Studio →</span>
+                    </button>
+                  </div>
+                ) : null}
                 {activeEvaluation.findings.length > 0 ? (
                   <div className="olevel-checklist-stack">
                     {activeEvaluation.findings.map((f, idx) => (
@@ -1309,7 +1355,7 @@ export function OlevelPaper2WritingCompositionStudio({
                 <span className="olevel-box-label">
                   Primary Principal Examiner Rationale
                 </span>
-                {activeCalibrationScript.rationaleOptions.map((opt) => (
+                {permutedCalibrationRationales.map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -1346,6 +1392,21 @@ export function OlevelPaper2WritingCompositionStudio({
                     <strong>Principal Examiner Note:</strong>{' '}
                     {activeEvaluation.calibrationBreakdown.examinerCommentary}
                   </p>
+                  {activeEvaluation.passed ? (
+                    <div className="olevel-calibration-bridge-banner">
+                      <span>
+                        Warm-Up Drill Passed ✓ — Stage 4 Mastery requires
+                        writing and submitting your original Timed Studio essay.
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => handleTabSwitch('timed_studio')}
+                      >
+                        <span>Switch to Timed Studio →</span>
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -1372,7 +1433,9 @@ export function OlevelPaper2WritingCompositionStudio({
           </span>
         </button>
 
-        {stageCompleted || activeEvaluation?.passed ? (
+        {stageCompleted ||
+        (activeEvaluation?.activeTab === 'timed_studio' &&
+          activeEvaluation?.passed) ? (
           <button
             type="button"
             className="btn btn-secondary btn-sm"

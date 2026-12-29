@@ -210,9 +210,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Text 1 claims a 4-day school week automatically cuts transport fuel by 20% and boosts student rest. What elevates your response from Band 3 summary into Band 5 R3 evaluation?',
           options: [
-            'Copying the 20% fuel claim verbatim and ending with "both sides make fair points."',
             'Conceding fuel savings while exposing how packing 35 lessons into four 9-hour days triggers late-afternoon exhaustion and childcare strain.',
             'Ignoring Text 1 completely and writing only about your favourite hobby.',
+            'Copying the 20% bus-fuel saving claim verbatim from Text 1 and concluding diplomatically that both policy proposals make equally fair points.',
           ],
           correctAnswer:
             'Conceding fuel savings while exposing how packing 35 lessons into four 9-hour days triggers late-afternoon exhaustion and childcare strain.',
@@ -275,9 +275,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Text 1 praises extra rest on a 3-day weekend; Text 2 warns of evening homework backlog.',
             questionText: 'Which opening line signals Band 5 R3 evaluation immediately?',
             options: [
-              'Although a three-day weekend appears restful on paper, lengthening Monday-to-Thursday shifts merely shifts fatigue rather than curing it.',
-              'There are two articles here and both have positive and negative ideas.',
               'I beg to state that four days are fewer than five days.',
+              'Although a three-day weekend appears restful on paper, lengthening Monday-to-Thursday shifts merely shifts fatigue rather than curing it.',
+              'There are two contrasting timetable articles printed above and both writers naturally present several positive advantages alongside negative ideas for schools.',
             ],
             correctAnswer:
               'Although a three-day weekend appears restful on paper, lengthening Monday-to-Thursday shifts merely shifts fatigue rather than curing it.',
@@ -291,9 +291,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Cambridge 1123 Paper 2 Section A word target.',
             questionText: 'What is the ideal target word window for a 25-mark Directed Writing task?',
             options: [
-              '250–350 tightly structured words across 4 clear paragraphs.',
               '90 words in bullet form.',
               '750 words copying half of both stimulus texts.',
+              '250–350 tightly structured words across 4 clear paragraphs.',
             ],
             correctAnswer:
               '250–350 tightly structured words across 4 clear paragraphs.',
@@ -308,7 +308,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Why does ignoring Text 2 cap Reading marks in Band 2–3?',
             options: [
               'Full R3 credit requires weighing and engaging with arguments across BOTH stimulus texts.',
-              'Text 2 is always the correct opinion.',
+              'Text 2 always carries the official hidden Cambridge stance, so agreeing blindly with Text 2 guarantees full reading marks.',
               'Examiners dislike agreeing with Text 1.',
             ],
             correctAnswer:
@@ -323,9 +323,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'A candidate copies a 7-word statistical clause straight from Text 2.',
             questionText: 'How does that affect the Reading score?',
             options: [
-              'Examiners withhold own-words synthesis credit whenever candidates lift multi-word stimulus chains verbatim.',
-              'Verbatim lifting earns extra evidence marks.',
               'Only Paper 1 penalizes lifting.',
+              'Examiners withhold own-words synthesis credit whenever candidates lift multi-word stimulus chains verbatim.',
+              'Copying exact multi-word evidence lines verbatim from Text 1 demonstrates faithful reading accuracy and boosts R3 marks.',
             ],
             correctAnswer:
               'Examiners withhold own-words synthesis credit whenever candidates lift multi-word stimulus chains verbatim.',
@@ -486,10 +486,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does concluding a Directed Writing script with "both sides have valid points" cap Reading marks below Band 5?',
             options: [
+              'Conclusions are not scored on Paper 2.',
               'R3 explicitly demands evaluating, challenging assumptions, and taking an evidence-backed stance rather than fence-sitting.',
               'Examiners ban the word "valid".',
-              'You must agree with Text 2 on every exam.',
-              'Conclusions are not scored on Paper 2.',
+              'Cambridge Section A mark schemes silently expect candidates to endorse the second printed article on every exam sitting.',
             ],
             correctAnswer:
               'R3 explicitly demands evaluating, challenging assumptions, and taking an evidence-backed stance rather than fence-sitting.',
@@ -502,10 +502,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which opening proves modern formal register for a Cambridge letter to a School Board Chair?',
             options: [
-              '"Dear Chair of Governors, I am writing to evaluate..."',
-              '"Respected Sir, most respectfully I beg to state..."',
               '"Hey Chair, just dropping a quick note..."',
               '"To Whom It May Concern, thanking you in anticipation..."',
+              '"Dear Chair of Governors, I am writing to evaluate..."',
+              '"Respected Sir, most respectfully I beg to state..."',
             ],
             correctAnswer:
               '"Dear Chair of Governors, I am writing to evaluate..."',
@@ -557,7 +557,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which opening immediately secures Band 5 W4 audience register for a student assembly speech?',
           options: [
-            'Dear Sir, I beg to state my thoughts regarding annual prize ceremonies.',
+            'Dear Sir, I most humbly beg to state my sincere thoughts regarding whether our school should retain annual prize ceremonies or replace them with neighbourhood engineering projects this spring.',
             'Good morning, fellow students and teachers. Look at the glass trophy cabinet outside this hall—how many of those silver cups actually solved a single problem in our neighbourhood?',
             'Report on School Prize Ceremonies: Introduction.',
           ],
@@ -622,9 +622,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Task: "Deliver a speech to your school assembly."',
             questionText: 'Which feature is an instant genre breach?',
             options: [
-              'Writing "Dear Sir" at the top and "Yours sincerely" at the bottom.',
               'Using a rhetorical question to engage listeners.',
-              'Addressing "fellow students and teachers" directly.',
+              'Addressing "fellow students and teachers" aloud inside your opening paragraph instead of writing a neutral essay introduction.',
+              'Writing "Dear Sir" at the top and "Yours sincerely" at the bottom.',
             ],
             correctAnswer:
               'Writing "Dear Sir" at the top and "Yours sincerely" at the bottom.',
@@ -640,7 +640,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Concede the free-rider risk directly and propose individual logbooks plus recycled-material caps.',
               'Pretend Text 2 never mentioned costs.',
-              'Agree with Text 2 and cancel the speech’s own thesis.',
+              'Concede completely to Text 2’s budget warning and reverse your opening speech recommendation midway through Paragraph 3.',
             ],
             correctAnswer:
               'Concede the free-rider risk directly and propose individual logbooks plus recycled-material caps.',
@@ -654,9 +654,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Rhetorical restraint in Cambridge speeches.',
             questionText: 'Why do five exclamation marks in a row ("Wake up now!!!!!") lower W4 marks?',
             options: [
-              'Examiners reward controlled, mature rhetorical cadence rather than melodramatic shouting.',
-              'Exclamation marks are banned in all English writing.',
               'Speeches must sound sleepy and monotonous.',
+              'Examiners reward controlled, mature rhetorical cadence rather than melodramatic shouting.',
+              'Exclamation marks are completely forbidden anywhere across Cambridge Paper 2 Directed Writing and Composition scripts.',
             ],
             correctAnswer:
               'Examiners reward controlled, mature rhetorical cadence rather than melodramatic shouting.',
@@ -670,9 +670,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Synthesizing stimulus facts aloud.',
             questionText: 'Should a speech say "According to Text 1 paragraph 2..."?',
             options: [
-              'No — weave stimulus points naturally into your speech voice ("Supporters of traditional prize days argue...") without meta-referencing "Text 1".',
-              'Yes — always cite line numbers aloud.',
+              'Yes — citing "According to Text 1 line 14" aloud throughout your assembly speech proves careful textual referencing to markers.',
               'No — ignore all stimulus facts.',
+              'No — weave stimulus points naturally into your speech voice ("Supporters of traditional prize days argue...") without meta-referencing "Text 1".',
             ],
             correctAnswer:
               'No — weave stimulus points naturally into your speech voice ("Supporters of traditional prize days argue...") without meta-referencing "Text 1".',
@@ -849,10 +849,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How should a speaker incorporate evidence from Text 1 and Text 2 inside a live speech?',
             options: [
-              'Weave ideas naturally into spoken phrasing ("Supporters of traditional prize days argue...") without reciting "Text 1 line 4".',
-              'Read both texts aloud word for word.',
-              'Ignore Text 2 completely.',
               'Use bullet points numbered 1 to 10.',
+              'Weave ideas naturally into spoken phrasing ("Supporters of traditional prize days argue...") without reciting "Text 1 line 4".',
+              'Summarize both printed stimulus passages verbatim in order so assembly listeners hear the exact evidence before your closing recommendation.',
+              'Ignore Text 2 completely.',
             ],
             correctAnswer:
               'Weave ideas naturally into spoken phrasing ("Supporters of traditional prize days argue...") without reciting "Text 1 line 4".',
@@ -904,9 +904,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which closing sentence reflects Band 5 modern diplomatic register in a letter to a Municipal Transport Director?',
           options: [
-            'Thanking you in anticipation, kindly do the needful and revert back soon.',
-            'I would welcome the opportunity to share our student commuter survey with your planning team ahead of next month’s corridor trial. Yours faithfully,',
             'You must fix this road right now or else.',
+            'Thanking you in anticipation for your kind cooperation, I humbly request your good office to do the needful regarding morning school buses and revert back soon.',
+            'I would welcome the opportunity to share our student commuter survey with your planning team ahead of next month’s corridor trial. Yours faithfully,',
           ],
           correctAnswer:
             'I would welcome the opportunity to share our student commuter survey with your planning team ahead of next month’s corridor trial. Yours faithfully,',
@@ -985,9 +985,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Candidate writes: "Students cannot cope up with heavy exhaust fumes."',
             questionText: 'What is the clean international English fix?',
             options: [
+              'Retain "cope up with" throughout formal correspondence because extra prepositions lend traditional academic weight.',
               'Remove "up": "cannot cope with" (or "struggle to endure").',
               'Change "with" to "from".',
-              'Keep "cope up with" because it sounds formal.',
             ],
             correctAnswer:
               'Remove "up": "cannot cope with" (or "struggle to endure").',
@@ -1001,9 +1001,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Candidate writes: "We discussed about the new parking ban, it will help buses."',
             questionText: 'Which two defects appear in that single line?',
             options: [
-              'Redundant preposition ("discussed about") AND a comma splice before "it will help".',
-              'Past tense shift only.',
+              'Inconsistent past-to-future tense shift inside the second clause without any punctuation problem.',
               'No errors.',
+              'Redundant preposition ("discussed about") AND a comma splice before "it will help".',
             ],
             correctAnswer:
               'Redundant preposition ("discussed about") AND a comma splice before "it will help".',
@@ -1018,7 +1018,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which diplomatic rebuttal earns top R3 + W4 marks?',
             options: [
               'While protecting neighbourhood traders matters, limiting kerbside restrictions strictly to 7:15–8:15 a.m. avoids peak commercial hours while protecting twelve-year-old pedestrians.',
-              'Shopkeepers are selfish and do not care about children.',
+              'Local roadside shopkeepers are completely selfish about morning parking profits and show zero concern for young primary pedestrians crossing busy bus corridors.',
               'We should ignore traders completely.',
             ],
             correctAnswer:
@@ -1180,10 +1180,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which set of expressions must be purged from Cambridge & IGCSE formal letters?',
             options: [
-              '"Respected Sir", "I beg to state", "cope up with", "kindly do the needful", "thanking you in anticipation".',
-              '"Dear Director", "However", "Consequently", "Yours faithfully".',
+              '"Dear Director", "However", "Consequently", "I recommend", "Yours faithfully" — outdated administrative openings that stiffen formal correspondence.',
               '"While traders raise valid concerns...", "I recommend...".',
               'Semicolons and courteous modal verbs.',
+              '"Respected Sir", "I beg to state", "cope up with", "kindly do the needful", "thanking you in anticipation".',
             ],
             correctAnswer:
               '"Respected Sir", "I beg to state", "cope up with", "kindly do the needful", "thanking you in anticipation".',
@@ -1198,7 +1198,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Students sit (or take) their board examinations.',
               'Students donate their exams.',
-              'Students discuss about their exams.',
+              'Students discuss about their annual board exams.',
               'Students cope up with their exams.',
             ],
             correctAnswer: 'Students sit (or take) their board examinations.',
@@ -1250,9 +1250,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which opening establishes authentic Band 5 Formal Report register for a Principal-commissioned canteen review?',
           options: [
-            'Dear Principal, I beg to state our canteen sells unhealthy chips.',
             'Report on Campus Canteen Nutrition and Single-Use Plastic Reduction\n\nPurpose\nThis report evaluates two competing proposals regarding school canteen menus and bottled drinks ahead of next term.',
             'Hey everyone! Let us talk about canteen snacks today.',
+            'Dear Principal, I most humbly beg to state that our school canteen currently sells unhealthy packaged snacks and disposable plastic bottles every break time, so kindly take urgent action immediately.',
           ],
           correctAnswer:
             'Report on Campus Canteen Nutrition and Single-Use Plastic Reduction\n\nPurpose\nThis report evaluates two competing proposals regarding school canteen menus and bottled drinks ahead of next term.',
@@ -1315,9 +1315,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Genre requirement: "Write a formal report for the Principal."',
             questionText: 'Which layout feature immediately lifts W2 organization marks?',
             options: [
+              'Presenting every canteen finding inside one uninterrupted 300-word continuous block so the Principal reads smoothly without section headings.',
               'A clear report title followed by 3–4 short thematic subheadings (Purpose, Findings, Risks, Recommendations).',
               'Opening with "Dear Sir" and ending with "Lots of love".',
-              'Writing a 300-word single paragraph with no breaks.',
             ],
             correctAnswer:
               'A clear report title followed by 3–4 short thematic subheadings (Purpose, Findings, Risks, Recommendations).',
@@ -1331,9 +1331,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Tone audit inside formal reports.',
             questionText: 'Which phrasing fits objective committee register best?',
             options: [
-              '"Evidence indicates that phased installation minimizes student disruption."',
               '"I totally feel like kids will freak out if water taps break."',
               '"Kindly oblige us by doing the needful immediately."',
+              '"Evidence indicates that phased installation minimizes student disruption."',
             ],
             correctAnswer:
               '"Evidence indicates that phased installation minimizes student disruption."',
@@ -1349,7 +1349,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Conceding operational risks and proposing weekly filter audits proves realistic, thorough evaluation (R3).',
               'It proves the proposal should be cancelled.',
-              'Reports should never mention risks.',
+              'Formal committee reports should exclude operational obstacles completely so the final proposal sounds confident and persuasive.',
             ],
             correctAnswer:
               'Conceding operational risks and proposing weekly filter audits proves realistic, thorough evaluation (R3).',
@@ -1363,9 +1363,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Subheading style discipline.',
             questionText: 'Should report subheadings be full 15-word sentences ending with full stops?',
             options: [
-              'No — keep subheadings crisp 2–5 word noun phrases without full stops (e.g., "Key Findings", "Practical Risks").',
-              'Yes — write two sentences inside every heading.',
               'Only use emojis as headings.',
+              'No — keep subheadings crisp 2–5 word noun phrases without full stops (e.g., "Key Findings", "Practical Risks").',
+              'Yes — expand each report subheading into two explanatory complete sentences so the Principal understands every section before reading the body.',
             ],
             correctAnswer:
               'No — keep subheadings crisp 2–5 word noun phrases without full stops (e.g., "Key Findings", "Practical Risks").',
@@ -1526,10 +1526,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which structural combination guarantees Band 5 W2/W4 marks on a Formal Report?',
             options: [
-              'Report Title + concise thematic subheadings (Purpose, Findings, Risks, Recommendations) + objective committee voice.',
-              'Salutation "Dear Sir" + one unbroken 320-word paragraph + "Yours obediently".',
               'Slangy dialogue + exclamation marks.',
               'Copying Text 1 and Text 2 into two columns.',
+              'Report Title + concise thematic subheadings (Purpose, Findings, Risks, Recommendations) + objective committee voice.',
+              'Formal letter salutation "Dear Sir" + one unbroken 320-word summary paragraph + traditional closing "Yours obediently".',
             ],
             correctAnswer:
               'Report Title + concise thematic subheadings (Purpose, Findings, Risks, Recommendations) + objective committee voice.',
@@ -1542,10 +1542,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How does including a "Practical Risks" section improve your R3 evaluation score?',
             options: [
-              'Conceding operational hurdles (like water-filter maintenance) and proposing phased safeguards shows realistic judgment.',
-              'It makes the report longer with filler.',
+              'Addressing filter-maintenance costs wastes valuable word budget on technical filler that belongs outside a committee report.',
               'It cancels out your recommendation.',
               'Risks are only for narratives.',
+              'Conceding operational hurdles (like water-filter maintenance) and proposing phased safeguards shows realistic judgment.',
             ],
             correctAnswer:
               'Conceding operational hurdles (like water-filter maintenance) and proposing phased safeguards shows realistic judgment.',
@@ -1597,7 +1597,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which headline + opening sentence best captures Band 5 youth magazine journalism?',
           options: [
-            'Essay on Smartphones: Smartphones are a double-edged sword in the modern world today.',
+            'Essay on Digital Detox Weekends: Since time immemorial, modern communication tools have acted like a double-edged sword across global teenage society, bringing remarkable academic convenience alongside worrying distractions every evening.',
             'Forty-Eight Hours Offline: Genuine Reset or Just Another Weekend Trend?\n\nTry counting how many times your thumb reached for a glowing screen before breakfast today—chances are you lost track before eight o’clock.',
             'Dear Editor, I beg to state that weekends have many phones.',
           ],
@@ -1662,9 +1662,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Format check for a student magazine article.',
             questionText: 'What should sit at the very top of your script?',
             options: [
-              'A crisp, engaging headline (4–12 words) that hints at your evaluative angle.',
-              'A full postal address and "Dear Sir".',
+              'A full right-aligned postal return address, formal calendar date, and traditional salutation "Dear Sir".',
               'A numbered list of 8 bullets.',
+              'A crisp, engaging headline (4–12 words) that hints at your evaluative angle.',
             ],
             correctAnswer:
               'A crisp, engaging headline (4–12 words) that hints at your evaluative angle.',
@@ -1680,7 +1680,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'It is a memorized academy cliché unrelated to the specific stimulus debate (EG-OB-06).',
               'Civilisation is spelled with an s.',
-              'Articles must never mention technology.',
+              'School magazine feature articles should avoid everyday digital topics because examiners expect literary or historical essays instead.',
             ],
             correctAnswer:
               'It is a memorized academy cliché unrelated to the specific stimulus debate (EG-OB-06).',
@@ -1694,9 +1694,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Text 1 celebrates "48-hour weekend blackouts"; Text 2 highlights rebound binging on Monday.',
             questionText: 'Which synthesis shows Band 5 R3 insight?',
             options: [
-              'Pointing out that crash detox weekends often trigger Monday rebound scrolling unless paired with daily weekday limits.',
-              'Listing every stat from Text 1 in bullets.',
               'Saying smartphones should be banned worldwide.',
+              'Pointing out that crash detox weekends often trigger Monday rebound scrolling unless paired with daily weekday limits.',
+              'Summarizing every single usage statistic from Text 1 neatly inside an indented bullet list without adding journalistic commentary.',
             ],
             correctAnswer:
               'Pointing out that crash detox weekends often trigger Monday rebound scrolling unless paired with daily weekday limits.',
@@ -1710,9 +1710,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Reader pronouns in youth magazine features.',
             questionText: 'Is addressing readers directly with "you" and "imagine" appropriate in a magazine article?',
             options: [
-              'Yes — lively, respectful direct address distinguishes an authentic magazine feature from a stiff formal report.',
               'No — magazine articles must sound like legal contracts.',
-              'Only if you also use text-message slang like "LOL".',
+              'Only if you pair direct reader questions with casual mobile-chat abbreviations like "LOL" and "BTW" to match teenage speech.',
+              'Yes — lively, respectful direct address distinguishes an authentic magazine feature from a stiff formal report.',
             ],
             correctAnswer:
               'Yes — lively, respectful direct address distinguishes an authentic magazine feature from a stiff formal report.',
@@ -1867,10 +1867,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which opening kills magazine-article register immediately?',
             options: [
+              'A calm evaluative contrast of both sides.',
               '"In the modern era of science and technology, phones are a double-edged sword."',
               'A crisp headline followed by a relatable question addressing the reader ("you").',
               'A short concrete vignette highlighting the debate.',
-              'A calm evaluative contrast of both sides.',
             ],
             correctAnswer:
               '"In the modern era of science and technology, phones are a double-edged sword."',
@@ -1883,10 +1883,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why should a magazine feature avoid raw bulleted lists?',
             options: [
+              'Using bullet points inside magazine features causes invigilators to miscount total words and apply automatic length penalties.',
+              'Examiners dislike short paragraphs.',
               'Articles are judged on engaging continuous prose flow, narrative transitions, and journalistic voice.',
               'Bullets are only allowed in poems.',
-              'Bullets make word counts inaccurate.',
-              'Examiners dislike short paragraphs.',
             ],
             correctAnswer:
               'Articles are judged on engaging continuous prose flow, narrative transitions, and journalistic voice.',
@@ -1938,9 +1938,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'In an IGCSE 0500 Persona Journal, where do most candidates lose 4–5 Reading marks?',
           options: [
-            'By spending 80% of their words on Bullet 1 (physical events) and rushing Bullet 3 (implicit reflections, regrets, or future hopes) in two lines.',
             'By writing in the first person "I".',
-            'By paraphrasing source details in fresh wording.',
+            'By paraphrasing source passage details cleanly into fresh natural phrasing instead of repeating the original narrator’s exact nouns and verbs verbatim.',
+            'By spending 80% of their words on Bullet 1 (physical events) and rushing Bullet 3 (implicit reflections, regrets, or future hopes) in two lines.',
           ],
           correctAnswer:
             'By spending 80% of their words on Bullet 1 (physical events) and rushing Bullet 3 (implicit reflections, regrets, or future hopes) in two lines.',
@@ -2019,9 +2019,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Grounded inference vs. wild invention.',
             questionText: 'Can you invent dramatic new subplots (like a bear attack) not implied in the stimulus?',
             options: [
-              'No — every detail and reflection must stay rooted in explicit or implied clues from the stimulus text.',
-              'Yes — wild twists earn bonus marks.',
               'Only in the final sentence.',
+              'No — every detail and reflection must stay rooted in explicit or implied clues from the stimulus text.',
+              'Yes — inventing dramatic side characters and surprise plot twists beyond the passage earns extra W1 creativity marks on 0500.',
             ],
             correctAnswer:
               'No — every detail and reflection must stay rooted in explicit or implied clues from the stimulus text.',
@@ -2035,9 +2035,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Register of a private scientist’s field journal.',
             questionText: 'Which stylistic touch makes the journal feel genuine?',
             options: [
-              'Thoughtful first-person reflection ("Tonight’s entry", "I still wonder whether...") blending scientific precision with quiet personal conscience.',
               'Signing off "Yours faithfully, Board Secretary".',
-              'Writing "According to Text C paragraph 3...".',
+              'Opening journal paragraphs explicitly with "According to Text C paragraph 3..." so the examiner verifies every factual link clearly.',
+              'Thoughtful first-person reflection ("Tonight’s entry", "I still wonder whether...") blending scientific precision with quiet personal conscience.',
             ],
             correctAnswer:
               'Thoughtful first-person reflection ("Tonight’s entry", "I still wonder whether...") blending scientific precision with quiet personal conscience.',
@@ -2053,7 +2053,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Examiners ignore lifted spans when awarding Band 4–5 Reading and Writing marks.',
               'Examiners reward exact copying.',
-              'It counts as quotation evidence.',
+              'Copying full descriptive phrases straight from Text C earns extra R1 reading marks as embedded textual quotation evidence.',
             ],
             correctAnswer:
               'Examiners ignore lifted spans when awarding Band 4–5 Reading and Writing marks.',
@@ -2215,7 +2215,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'What happens if you write an IGCSE 0500 Persona Journal in third-person ("Dr. Rehan walked...") instead of first-person ("I")?',
             options: [
               'You break the required persona voice, severely capping Writing and Audience marks.',
-              'It earns full marks as long as facts are right.',
+              'Shifting into detached third-person narration still earns full Writing marks whenever every explicit factual bullet from Text C stays accurate.',
               'Third person is preferred for journals.',
               'Only Paper 2 checks persona.',
             ],
@@ -2230,10 +2230,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'How should you balance the three content bullets in an IGCSE 0500 Extended Response?',
             options: [
+              'Write 60 words total.',
               'Give all three bullets roughly equal paragraph depth, especially Bullet 3’s implicit thoughts and future plans.',
               'Focus solely on Bullet 1 and skip Bullet 3.',
-              'Copy five lines from the passage for each bullet.',
-              'Write 60 words total.',
+              'Copy five complete descriptive sentences directly from Text C under each of the three bullets to guarantee balanced coverage.',
             ],
             correctAnswer:
               'Give all three bullets roughly equal paragraph depth, especially Bullet 3’s implicit thoughts and future plans.',
@@ -2286,7 +2286,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'In a 120–160 word IGCSE 0510 email to a friend about a weekend robotics camp, why does opening with "I hope this email finds you in the pink of health and high spirits..." hurt your score?',
           options: [
             'It wastes 25+ words of your tight 160-word budget on a memorized cliché that adds zero content marks.',
-            'Friends cannot receive emails in 0510.',
+            'Informal email prompts to close classmates are never assessed on Cambridge IGCSE 0510 Paper 1 Writing tasks.',
             'Health words are banned.',
           ],
           correctAnswer:
@@ -2350,9 +2350,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Word guidance on IGCSE 0510 Extended Paper 1 Writing.',
             questionText: 'What happens if you write only 85 words or ramble to 290 words?',
             options: [
-              'Under-length scripts miss full bullet development while overly long scripts lose concision and rack up SPaG slips.',
-              '290 words guarantees double marks.',
               'Word count is completely ignored.',
+              'Under-length scripts miss full bullet development while overly long scripts lose concision and rack up SPaG slips.',
+              'Expanding an IGCSE 0510 email cleanly toward 290 words demonstrates superior fluency and routinely unlocks extra language credit.',
             ],
             correctAnswer:
               'Under-length scripts miss full bullet development while overly long scripts lose concision and rack up SPaG slips.',
@@ -2366,9 +2366,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Email to a classmate inviting them to next month’s robotics exchange.',
             questionText: 'Which sign-off matches semi-formal audience register?',
             options: [
-              '"Best wishes, Saad" or "See you soon, Saad".',
               '"Yours faithfully, Sir".',
               '"I beg to remain your obedient servant."',
+              '"Best wishes, Saad" or "See you soon, Saad".',
             ],
             correctAnswer: '"Best wishes, Saad" or "See you soon, Saad".',
             explanation:
@@ -2382,7 +2382,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'What happens if you skip Bullet 2 to stay positive?',
             options: [
               'Content marks drop automatically because every required bullet must be addressed.',
-              'Examiners reward positivity by giving 6/6.',
+              'Examiners still award 6/6 on Content whenever your email maintains an enthusiastic tone across the remaining two prompts.',
               'Bullet 2 is optional.',
             ],
             correctAnswer:
@@ -2397,9 +2397,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Candidate writes: "We discussed about sensors, we could not cope up with the timer."',
             questionText: 'Which fix turns this into spotless 0510 English?',
             options: [
-              '"We discussed sensor calibration; although the countdown felt tight, we managed the deadline cleanly."',
-              'Leave both phrases unchanged.',
               'Remove all punctuation.',
+              '"We discussed sensor calibration; although the countdown felt tight, we managed the deadline cleanly."',
+              'Keep both "discussed about" and "cope up with" unchanged because both idioms are standard in formal South Asian emails.',
             ],
             correctAnswer:
               '"We discussed sensor calibration; although the countdown felt tight, we managed the deadline cleanly."',
@@ -2541,10 +2541,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the official recommended length for IGCSE 0510 Extended Paper 1 Writing tasks?',
             options: [
-              '120–160 tightly crafted words covering every required bullet cleanly.',
-              '450–550 words like an O-Level composition.',
+              '450–550 words of extended narrative detail matching full Cambridge O-Level 1123 Section B compositions.',
               '60 words in bullet form.',
               'Over 300 words with a long greeting.',
+              '120–160 tightly crafted words covering every required bullet cleanly.',
             ],
             correctAnswer:
               '120–160 tightly crafted words covering every required bullet cleanly.',
@@ -2558,7 +2558,7 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Why should you never end an informal friend email with "Yours faithfully"?',
             options: [
               '"Yours faithfully" is strictly formal for unnamed officials and clashes with friend-email register.',
-              'Friends dislike the letter f.',
+              'Closing with "Yours faithfully" is avoided solely because it sounds too terse and needs an extra apology line afterward.',
               'It is too short.',
               'Emails never have closings.',
             ],
@@ -2612,9 +2612,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'An anonymized Directed Writing script summarizes Text 1 and Text 2 accurately in own words, yet uses "Respected Sir", "cope up with", two comma splices, and no counter-evaluation. Where does it land out of 25?',
           options: [
-            'Around 15–16/25 (Grade B / Band 3) — competent comprehension held back by register calques, SPaG slips, and shallow R3 evaluation.',
-            '24/25 A* because both texts were mentioned.',
             '3/25 Fail because it had two comma splices.',
+            'Around 15–16/25 (Grade B / Band 3) — competent comprehension held back by register calques, SPaG slips, and shallow R3 evaluation.',
+            '24/25 (Grade A* / Band 5) automatically because the candidate successfully referenced ideas from both opposing stimulus passages.',
           ],
           correctAnswer:
             'Around 15–16/25 (Grade B / Band 3) — competent comprehension held back by register calques, SPaG slips, and shallow R3 evaluation.',
@@ -2676,7 +2676,11 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Script A (260w): Crisp formal report headings, exposes flawed vendor revenue claim using survey data, 0 lifts, 0 calques, varied punctuation.',
             questionText: 'Which official mark band matches Script A?',
-            options: ['22–24/25 (Grade A* / Band 5)', '11/25 (Grade D)', '15/25 (Grade B)'],
+            options: [
+              '11/25 (Grade D — Severe Calques)',
+              '15/25 (Grade B)',
+              '22–24/25 (Grade A* / Band 5)',
+            ],
             correctAnswer: '22–24/25 (Grade A* / Band 5)',
             explanation:
               'Hits every top-band descriptor across R1–R3 and W1–W5.',
@@ -2687,7 +2691,11 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             stimulusLine:
               'Script B (240w): Speech prompt answered with "Dear Sir" + "Yours obediently" + "both ideas are nice".',
             questionText: 'Which official mark band matches Script B?',
-            options: ['10–12/25 (Grade D / Band 2)', '22/25 (Grade A*)', '19/25 (Grade A)'],
+            options: [
+              '10–12/25 (Grade D / Band 2)',
+              '22/25 (Grade A* — Band 5)',
+              '19/25 (Grade A)',
+            ],
             correctAnswer: '10–12/25 (Grade D / Band 2)',
             explanation:
               'Genre failure + fence-sitting + colonial register cap marks sharply.',
@@ -2699,9 +2707,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'During Redline Surgery, you fix 4 of 5 embedded defects but leave one comma splice untouched.',
             questionText: 'What should you do before final submission?',
             options: [
-              'Scan every transition word ("however", "therefore", "then") and replace bare commas joining full clauses with semicolons or full stops.',
-              'Submit anyway because 4 of 5 is fine.',
               'Delete the whole paragraph.',
+              'Scan every transition word ("however", "therefore", "then") and replace bare commas joining full clauses with semicolons or full stops.',
+              'Submit the draft without editing because resolving four out of five flaws already guarantees Band 5 accuracy across W5.',
             ],
             correctAnswer:
               'Scan every transition word ("however", "therefore", "then") and replace bare commas joining full clauses with semicolons or full stops.',
@@ -2715,9 +2723,9 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Blind Calibration pass tolerance.',
             questionText: 'Within how many marks of the Principal Examiner’s official mark must your score land to pass calibration?',
             options: [
-              'Within +-2 marks AND selecting the exact primary examiner rationale.',
-              'Within +-10 marks.',
+              'Landing anywhere within +-10 marks of the official total regardless of which rationale you choose.',
               'Only the grade letter matters.',
+              'Within +-2 marks AND selecting the exact primary examiner rationale.',
             ],
             correctAnswer:
               'Within +-2 marks AND selecting the exact primary examiner rationale.',
@@ -2879,10 +2887,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why did the 16/25 Grade B formal letter in Blind Calibration miss Band 5 (22+/25)?',
             options: [
+              'Adopting an authoritative formal register automatically prevented the candidate from engaging personally with student readers.',
+              'It mentioned shopkeepers.',
               'Colonial/L1 calques ("Respected Sir", "cope up with"), a comma splice, and shallow R3 counter-evaluation.',
               'It used paragraph breaks.',
-              'It was written in the formal register.',
-              'It mentioned shopkeepers.',
             ],
             correctAnswer:
               'Colonial/L1 calques ("Respected Sir", "cope up with"), a comma splice, and shallow R3 counter-evaluation.',
@@ -2895,10 +2903,10 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the fastest 3-minute proofreading sweep after finishing Paper 2 Section A?',
             options: [
-              'Check Genre Opening/Closing -> Check R3 Counter-Evaluation -> Hunt Comma Splices & Calques.',
               'Count every adjective and double them.',
-              'Add "Thanking you in anticipation" at the bottom.',
+              'Close with "Thanking you in anticipation" and double your total count of long descriptive adjectives before submitting.',
               'Rewrite Paragraph 1 from scratch.',
+              'Check Genre Opening/Closing -> Check R3 Counter-Evaluation -> Hunt Comma Splices & Calques.',
             ],
             correctAnswer:
               'Check Genre Opening/Closing -> Check R3 Counter-Evaluation -> Hunt Comma Splices & Calques.',

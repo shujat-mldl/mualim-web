@@ -169,9 +169,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which quote from a storm passage yields the highest Q2 Writer’s Effects marks?',
           options: [
-            '"the boat was parked beside the concrete pier at 7 p.m."',
             '"clawed at the pilings"',
             '"rain fell from the sky for two hours"',
+            '"the boat was parked beside the concrete pier at 7 p.m."',
           ],
           correctAnswer: '"clawed at the pilings"',
           examinerExplanation:
@@ -233,9 +233,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Extract: "At six o’clock the boatman tied a rope. Beneath the planks, black silt boiled upward in choking plumes."',
             questionText: 'Which micro-quote yields rich R4 connotation analysis?',
             options: [
+              '"tied a rope"',
               '"boiled upward"',
               '"At six o’clock"',
-              '"tied a rope"',
             ],
             correctAnswer: '"boiled upward"',
             explanation:
@@ -248,9 +248,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'A student writes: "The writer uses alliteration in ‘hissing, hollow wind’ which draws the reader in."',
             questionText: 'Why does Cambridge penalize this sentence heavily?',
             options: [
-              'It names a device ("alliteration") and adds a banned generic cliché ("draws the reader in") with zero connotation analysis.',
-              'Alliteration is only tested in Paper 2.',
+              'Sound devices such as consonant alliteration and sibilance are credited exclusively under Paper 2 descriptive composition rather than Paper 1.',
               'The quote is too short.',
+              'It names a device ("alliteration") and adds a banned generic cliché ("draws the reader in") with zero connotation analysis.',
             ],
             correctAnswer:
               'It names a device ("alliteration") and adds a banned generic cliché ("draws the reader in") with zero connotation analysis.',
@@ -265,7 +265,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Why should quotes stay inside 2–5 words rather than 14 words?',
             options: [
               'Short quotes prove you identified the exact loaded word creating the effect instead of guessing broadly.',
-              'Examiners subtract 2 marks per comma.',
+              'Cambridge examiners automatically deduct two language marks whenever an embedded passage quotation contains more than a single internal comma.',
               'Long quotes are illegal in British punctuation.',
             ],
             correctAnswer:
@@ -280,9 +280,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Opening line of a Band 5 Q2 paragraph.',
             questionText: 'What should your very first sentence do before zooming into Quote 1?',
             options: [
+              'Open by defining textbook rhetorical figures clearly so the examiner sees you understand how metaphors operate across literature.',
               'State the overarching atmosphere or impression of the spotlight extract in one crisp sentence.',
               'Retell the biography of the main character.',
-              'Define what a metaphor means in general.',
             ],
             correctAnswer:
               'State the overarching atmosphere or impression of the spotlight extract in one crisp sentence.',
@@ -479,10 +479,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which phrase is strictly banned by Cambridge Principal Examiners in Q2 Writer’s Effects?',
             options: [
+              '"Literally depicting mist dimming the light, ‘strangled’ implies violent suffocation."',
               '"This creates a vivid picture in the reader’s mind and makes the reader want to read on."',
               '"The verb ‘clawed’ connotes predatory aggression, evoking acute dread."',
               '"Overall, Paragraph 4 builds a suffocating, hostile atmosphere."',
-              '"Literally depicting mist dimming the light, ‘strangled’ implies violent suffocation."',
             ],
             correctAnswer:
               '"This creates a vivid picture in the reader’s mind and makes the reader want to read on."',
@@ -495,10 +495,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does quoting a 16-word full sentence hurt your Q2 score?',
             options: [
+              'Copying a sixteen-word sentence violates Paper 1’s strict word-count penalty and triggers an automatic zero-mark ceiling on Q2.',
+              'Full sentences are only allowed in Q3(a).',
               'It hides whether you actually spotted the 2–4 loaded words generating the connotation and effect.',
               'Examiners never read quotation marks.',
-              '16 words exceeds the summary limit.',
-              'Full sentences are only allowed in Q3(a).',
             ],
             correctAnswer:
               'It hides whether you actually spotted the 2–4 loaded words generating the connotation and effect.',
@@ -552,7 +552,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           options: [
             'Nothing — literal meaning alone scores 9/9.',
             'Layer 2 Connotations (delicate fragility, fleeting life) and Layer 3 Reader Effect (breathless anxiety lest it shatter).',
-            'Adding "this is a simile that keeps the reader hooked."',
+            'Adding the concluding remark "this effective simile paints a vivid scene and keeps the reader eagerly hooked until the end."',
           ],
           correctAnswer:
             'Layer 2 Connotations (delicate fragility, fleeting life) and Layer 3 Reader Effect (breathless anxiety lest it shatter).',
@@ -615,9 +615,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Quote: "snarling orange tongue" (describing a furnace flame).',
             questionText: 'Which analysis completes the 3-step zoom cleanly?',
             options: [
-              'Literally showing flames licking from the kiln door, "snarling" carries fierce, territorial animal connotations that heighten dread and danger around the young glassblower.',
               'It is a metaphor showing the fire was orange and hot.',
-              'It creates a good picture in the reader’s mind of a loud fire.',
+              'The writer uses a dramatic personification metaphor showing the kiln fire was orange, roaring loudly, and creating a vivid picture in the reader’s mind.',
+              'Literally showing flames licking from the kiln door, "snarling" carries fierce, territorial animal connotations that heighten dread and danger around the young glassblower.',
             ],
             correctAnswer:
               'Literally showing flames licking from the kiln door, "snarling" carries fierce, territorial animal connotations that heighten dread and danger around the young glassblower.',
@@ -632,7 +632,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'Which connotation noun is sharpest here?',
             options: [
               'Uncanny, fading heartbeat / spectral delicacy that evokes hushed awe.',
-              'Scary Halloween decoration.',
+              'An eerie supernatural ghost story meant strictly to frighten younger readers.',
               'Bright lamp bulb.',
             ],
             correctAnswer:
@@ -647,9 +647,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Candidate writes: "The writer uses sibilance and imagery to make the reader want to read more."',
             questionText: 'Which two Error-Genomes fire immediately?',
             options: [
+              'None — this is Band 5.',
               'EG-OB-03 (feature-spotting without depth) and EG-OB-06 (banned generic cliché).',
               'EG-OB-02 (summary cutoff) and EG-OB-11 (precis title).',
-              'None — this is Band 5.',
             ],
             correctAnswer:
               'EG-OB-03 (feature-spotting without depth) and EG-OB-06 (banned generic cliché).',
@@ -663,9 +663,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Atmosphere shift between Paragraph 2 (intense danger) and Paragraph 4 (delicate calm).',
             questionText: 'How does noting this shift boost your Q2 overview?',
             options: [
-              'Showing deliberate atmospheric contrast proves whole-text appreciation required for 8–9/9.',
               'Overview sentences should only mention Paragraph 1.',
               'Contrasts are not scored on Q2.',
+              'Showing deliberate atmospheric contrast proves whole-text appreciation required for 8–9/9.',
             ],
             correctAnswer:
               'Showing deliberate atmospheric contrast proves whole-text appreciation required for 8–9/9.',
@@ -863,7 +863,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'What separates a Band 5 (9/9) Q2 analysis from a Band 3 (5/9) literal explanation?',
             options: [
               'Chaining exact word connotations directly to specific reader emotions and overall paragraph atmosphere.',
-              'Listing six Greek rhetorical terms without explaining their meaning.',
+              'Identifying six advanced Greek rhetorical terms accurately across the extract even without unpacking specific word connotations.',
               'Writing solely about literal plot events.',
               'Repeating "this is very effective" after every quote.',
             ],
@@ -878,10 +878,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why is "cradled" a stronger analytical focus than "held" in Paragraph 4?',
             options: [
-              '"Cradled" carries tender, protective connotations of holding a precious infant, evoking emotional warmth and relief.',
-              '"Cradled" has more syllables.',
-              '"Held" is ungrammatical.',
               'Only verbs ending in -ed earn Q2 marks.',
+              '"Cradled" carries tender, protective connotations of holding a precious infant, evoking emotional warmth and relief.',
+              '"Cradled" sounds far more formal and poetic in exam prose because it carries additional syllables over ordinary verbs.',
+              '"Held" is ungrammatical.',
             ],
             correctAnswer:
               '"Cradled" carries tender, protective connotations of holding a precious infant, evoking emotional warmth and relief.',
@@ -927,9 +927,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Why does analysing 5 images from Paragraph 2 and only 1 image from Paragraph 4 cap an IGCSE 0500 Q2(d) script below 13/15?',
           options: [
-            'The mark scheme requires balanced coverage of BOTH named paragraphs (3 high-yield images each) plus overviews.',
             'Paragraph 4 is worth double marks.',
-            'IGCSE 0500 bans writing more than 80 words.',
+            'IGCSE 0500 Q2(d) enforces a strict eighty-word upper ceiling across both paragraphs combined, penalizing longer analyses.',
+            'The mark scheme requires balanced coverage of BOTH named paragraphs (3 high-yield images each) plus overviews.',
           ],
           correctAnswer:
             'The mark scheme requires balanced coverage of BOTH named paragraphs (3 high-yield images each) plus overviews.',
@@ -993,7 +993,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'What is the gold-standard quote split?',
             options: [
               '3 high-yield micro-quotes from Paragraph 2 + 3 high-yield micro-quotes from Paragraph 4 (6 total).',
-              '6 quotes from Paragraph 2 alone.',
+              'Selecting six vivid micro-quotes concentrated inside Paragraph 2 while skipping Paragraph 4 because Paragraph 2 has denser imagery.',
               '1 long quote from each paragraph.',
             ],
             correctAnswer:
@@ -1008,9 +1008,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Quote: "bleached skeletons of acacia".',
             questionText: 'What layered connotations earn Band 5 marks here?',
             options: [
-              'Death, aridity, and skeletal fragility — evoking desolate isolation and harsh survival.',
-              'White paint on healthy trees.',
               'A fun biology exhibit.',
+              'Death, aridity, and skeletal fragility — evoking desolate isolation and harsh survival.',
+              'Bright sunlight bouncing harmlessly off smooth pale bark during an ordinary spring botanical walk.',
             ],
             correctAnswer:
               'Death, aridity, and skeletal fragility — evoking desolate isolation and harsh survival.',
@@ -1024,9 +1024,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Quote: "whispered across the brine".',
             questionText: 'How does "whispered" contrast with daytime verbs like "hammered"?',
             options: [
-              'Shifts from violent auditory assault to hushed, intimate stillness, evoking reverent calm.',
-              'Shows the wind was extremely loud.',
+              'Demonstrates literally that coastal winds roared fiercely at high volume throughout the entire storm sequence.',
               'Proves people were gossiping nearby.',
+              'Shifts from violent auditory assault to hushed, intimate stillness, evoking reverent calm.',
             ],
             correctAnswer:
               'Shifts from violent auditory assault to hushed, intimate stillness, evoking reverent calm.',
@@ -1042,7 +1042,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               '200–300 tight analytical words completed cleanly inside 24 minutes.',
               '60 words written in 5 minutes.',
-              '600 words copying half the passage.',
+              'Roughly 600 detailed words quoting full passage sentences across every paragraph to guarantee zero missed nuances.',
             ],
             correctAnswer:
               '200–300 tight analytical words completed cleanly inside 24 minutes.',
@@ -1287,10 +1287,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What is the required structural balance for Band 5 (13–15/15) on IGCSE 0500 Q2(d)?',
             options: [
-              'An overall atmosphere overview + 3 high-yield micro-quotes analysed cleanly for EACH of the two named paragraphs.',
-              '10 short quotes from Paragraph 2 and zero from Paragraph 4.',
+              'Ten brief micro-quotes unpacked enthusiastically from Paragraph 2 alongside a brief one-line mention of Paragraph 4’s opening.',
               'Retelling the plot of Paragraphs 1 to 5.',
               'Listing literary terms with no connotation explanations.',
+              'An overall atmosphere overview + 3 high-yield micro-quotes analysed cleanly for EACH of the two named paragraphs.',
             ],
             correctAnswer:
               'An overall atmosphere overview + 3 high-yield micro-quotes analysed cleanly for EACH of the two named paragraphs.',
@@ -1305,7 +1305,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               '"Velvet hush" blends tactile softness with silence (synaesthesia), giving rich soothing connotations for the reader.',
               '"Velvet hush" is longer.',
-              'Lanterns cannot be mentioned in Q2(d).',
+              'Ordinary household lighting objects like brass lanterns never carry sufficient literary connotation to score marks on Q2(d).',
               'Paragraph 4 only accepts nouns.',
             ],
             correctAnswer:
@@ -1359,7 +1359,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'A Text B passage explains hazards to undersea cables and mentions: "In 2006, an earthquake near Taiwan damaged nine cables, delaying bank transfers." What belongs in your <=150-word summary?',
           options: [
             'The concise general point: underwater earthquakes / seismic activity can sever cables and disrupt data traffic.',
-            'The full 2006 Taiwan earthquake anecdote with all dates and cable counts.',
+            'The complete 2006 Taiwan undersea earthquake case study listing exact calendar dates, affected cities, and damaged cable counts.',
             'Your opinion that satellites should replace all cables.',
           ],
           correctAnswer:
@@ -1423,9 +1423,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Text B: "Repair ship Captain Henrik recalls spending Christmas Eve in 2019 eating tinned soup during a North Atlantic gale."',
             questionText: 'Should Captain Henrik’s Christmas dinner appear in your Q3(a) summary?',
             options: [
-              'Cut completely — keep only the general point that violent ocean storms delay repair vessels.',
-              'Include his name, year, and tinned soup for vivid colour.',
               'Put it in your conclusion paragraph.',
+              'Cut completely — keep only the general point that violent ocean storms delay repair vessels.',
+              'Retain the captain’s full surname, expedition year, and tinned-soup anecdote so the continuous summary sounds vivid and concrete.',
             ],
             correctAnswer:
               'Cut completely — keep only the general point that violent ocean storms delay repair vessels.',
@@ -1439,9 +1439,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Candidate submits a 172-word summary containing Points 9 and 10 at words 158 and 166.',
             questionText: 'How many R5 marks do Points 9 and 10 receive under Cambridge 1123 Q3(a)?',
             options: [
-              'Zero marks — examiners draw a strict cutoff after word 150 and do not credit points beyond it.',
-              'Full marks as long as the prose is grammatical.',
+              'Full R5 content credit as long as your continuous prose stays fluent, accurately punctuated, and completely free of lifting.',
               'Half marks.',
+              'Zero marks — examiners draw a strict cutoff after word 150 and do not credit points beyond it.',
             ],
             correctAnswer:
               'Zero marks — examiners draw a strict cutoff after word 150 and do not credit points beyond it.',
@@ -1457,7 +1457,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Writing marks collapse heavily because Q3(a) strictly requires continuous connected prose, not bullets.',
               'Bullets earn 10/10 for neat layout.',
-              'Bullets are preferred by Cambridge examiners.',
+              'Cleanly indented bullet points are actually preferred by Cambridge Q3(a) markers because they make counting ten points effortless.',
             ],
             correctAnswer:
               'Writing marks collapse heavily because Q3(a) strictly requires continuous connected prose, not bullets.',
@@ -1472,9 +1472,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'If the focus question asks ONLY for "the hazards and operational difficulties of maintaining undersea cables", should you include "98% of global data"?',
             options: [
-              'Exclude it — background importance does not answer the specific focus on hazards and repair difficulties.',
-              'Include it as your opening sentence.',
               'Repeat it twice.',
+              'Exclude it — background importance does not answer the specific focus on hazards and repair difficulties.',
+              'Feature that dramatic background statistic inside your opening sentence so your summary begins with impressive global context.',
             ],
             correctAnswer:
               'Exclude it — background importance does not answer the specific focus on hazards and repair difficulties.',
@@ -1647,10 +1647,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why must specific dates, named individuals, and illustrative statistics be excluded from a Cambridge 1123 Q3(a) summary?',
             options: [
+              'Numerical figures, dates, and proper geographical names are strictly disallowed anywhere inside Cambridge Paper 1 continuous summaries.',
+              'They are only scored in Paper 2.',
               'They earn zero R5 content marks and consume word budget that pushes genuine general points past the 150-word cutoff.',
               'Examiners dislike reading proper nouns.',
-              'Numbers cannot be written in continuous prose.',
-              'They are only scored in Paper 2.',
             ],
             correctAnswer:
               'They earn zero R5 content marks and consume word budget that pushes genuine general points past the 150-word cutoff.',
@@ -1663,10 +1663,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'What happens to a completely valid R5 content point written at word 154 of a 160-word Q3(a) summary?',
             options: [
-              'It scores 0 marks because examiners enforce a strict cutoff after word 150.',
-              'It receives 1 full mark if spelled accurately.',
+              'It still receives one full R5 reading mark provided the vocabulary stays own-words and every noun is spelled accurately.',
               'It earns half a mark.',
               'It counts toward Q3(b).',
+              'It scores 0 marks because examiners enforce a strict cutoff after word 150.',
             ],
             correctAnswer:
               'It scores 0 marks because examiners enforce a strict cutoff after word 150.',
@@ -1783,9 +1783,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Your first draft hits 163 words and already captures all 10 R5 points.',
             questionText: 'What is the highest-scoring way to bring it under 150 words?',
             options: [
-              'Replace wordy connectors ("in addition to this") and fuse two short sentences with participial verbs while preserving all 10 points.',
-              'Delete the final 2 content points so the count drops to 145.',
+              'Cut out the final two valid content points immediately so the total drops safely to 145 words without editing earlier sentences.',
               'Leave it at 163 words and hope the examiner ignores the rule.',
+              'Replace wordy connectors ("in addition to this") and fuse two short sentences with participial verbs while preserving all 10 points.',
             ],
             correctAnswer:
               'Replace wordy connectors ("in addition to this") and fuse two short sentences with participial verbs while preserving all 10 points.',
@@ -1816,9 +1816,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why can a 140-word summary that captures 9/10 points still score only 4/10 on Writing?',
             options: [
+              'Because omitting a concluding personal judgment leaves the summary feeling detached and incomplete under Cambridge W2 criteria.',
               'If it lifts multi-word passage chunks verbatim or reads like disjointed bullet fragments.',
               'Because 140 words is under 150.',
-              'Because it avoided personal opinion.',
             ],
             correctAnswer:
               'If it lifts multi-word passage chunks verbatim or reads like disjointed bullet fragments.',
@@ -1832,9 +1832,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Target word range for Cambridge 1123 Q3(a) continuous summary.',
             questionText: 'Which target window maximizes both R5 density and safety margin?',
             options: [
-              '130–148 words (dense enough for 10 points, safely under the 150w cutoff).',
               '60–70 words.',
-              '155–165 words.',
+              '155–165 words (wide enough to preserve every passage detail comfortably past the soft guideline).',
+              '130–148 words (dense enough for 10 points, safely under the 150w cutoff).',
             ],
             correctAnswer:
               '130–148 words (dense enough for 10 points, safely under the 150w cutoff).',
@@ -2007,10 +2007,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Which syntactic technique best compresses two summary points while earning Band 5 Writing Cohesion (W2–W3)?',
             options: [
+              'Formatting points as 10 numbered bullets.',
               'Linking related points with concise participial or concessive clauses ("Beyond shading lanes, street canopies trap traffic dust").',
               'Starting every single sentence with "Furthermore, another point is that...".',
-              'Writing one 145-word run-on sentence with comma splices.',
-              'Formatting points as 10 numbered bullets.',
+              'Compressing all ten content points into one breathless 145-word run-on sentence joined solely by commas to maximize speed.',
             ],
             correctAnswer:
               'Linking related points with concise participial or concessive clauses ("Beyond shading lanes, street canopies trap traffic dust").',
@@ -2023,10 +2023,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why is a 138-word own-words summary safer than a 150-word draft right on the line?',
             options: [
+              'Cambridge 1123 Q3(a) enforces an unstated 100-word soft cap where examiners stop crediting complex connectives past word 100.',
+              'Short drafts skip Reading marks.',
               'Hyphenated words may be counted differently by markers, so a 5–12 word buffer guarantees zero points are lost past the cutoff.',
               'Examiners deduct marks for writing 149 words.',
-              'Summaries must never exceed 100 words on 1123.',
-              'Short drafts skip Reading marks.',
             ],
             correctAnswer:
               'Hyphenated words may be counted differently by markers, so a 5–12 word buffer guarantees zero points are lost past the cutoff.',
@@ -2078,9 +2078,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           questionText:
             'Which heading earns full FBISE / BISE Précis Title marks for a passage on digital distraction and deep reading?',
           options: [
+            'Reading.',
             'We must stop checking phones because reading deeply is very important for students.',
             'Digital Distraction and Deep Reading',
-            'Reading.',
           ],
           correctAnswer: 'Digital Distraction and Deep Reading',
           examinerExplanation:
@@ -2142,7 +2142,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText: 'What is the ideal FBISE / BISE précis word window?',
             options: [
               '85–95 words (exact 1/3 ±5 words), excluding the short Title.',
-              '150–180 words.',
+              '150–180 words of continuous prose, matching Cambridge O-Level 1123 Q3(a) guidelines.',
               '35 words.',
             ],
             correctAnswer:
@@ -2157,9 +2157,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Title candidate: "Smartphones are ruining reading habits."',
             questionText: 'Why do board examiners prefer "Digital Fragmentation and Deep Reading" instead?',
             options: [
+              'FBISE and BISE précis headings must form a complete twelve-word declarative sentence ending with an exclamation mark or full stop.',
               'A précis title should be a concise 3–8 word noun phrase rather than a finite sentence ending in a full stop.',
               'Smartphones cannot appear in headings.',
-              'Board titles must be exactly 12 words.',
             ],
             correctAnswer:
               'A précis title should be a concise 3–8 word noun phrase rather than a finite sentence ending in a full stop.',
@@ -2173,9 +2173,9 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Opening line of a board précis: "The author says in this paragraph that..."',
             questionText: 'Why should you cut "The author says..." from a précis?',
             options: [
-              'It wastes 6–8 precious words; state the ideas directly in concise third-person prose.',
               'Board examiners ban the word "author".',
-              'Précis must be written in first person.',
+              'Pakistani Board précis scripts must adopt an engaged first-person voice so examiners see direct student reflection on the passage.',
+              'It wastes 6–8 precious words; state the ideas directly in concise third-person prose.',
             ],
             correctAnswer:
               'It wastes 6–8 precious words; state the ideas directly in concise third-person prose.',
@@ -2191,7 +2191,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             options: [
               'Exclude the tangential census completely so all 90 words preserve the core argument.',
               'Make the 1998 census half your précis.',
-              'Invent new Pakistani statistics to balance it.',
+              'Replace the outdated census with modern Pakistani statistical estimates from memory to strengthen the factual relevance of your précis.',
             ],
             correctAnswer:
               'Exclude the tangential census completely so all 90 words preserve the core argument.',
@@ -2370,7 +2370,7 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
               'Which combination satisfies all FBISE / BISE 1/3 Précis mark-scheme rules?',
             options: [
               'A 3–8 word objective noun-phrase Title + single continuous third-person own-words paragraph around 1/3 of core length with zero personal opinions.',
-              'No title + 200-word bullet list + personal advice ("We must read more!").',
+              'Omitting a heading while organizing a 200-word numbered bullet list that closes with motivational civic advice ("We must read more!").',
               'Copying the first and last sentences of the original passage verbatim.',
               'Writing a 12-word full sentence with a full stop as the title.',
             ],
@@ -2385,10 +2385,10 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             questionText:
               'Why does "I think students should silence their phones" lose précis marks even if it agrees with the passage?',
             options: [
+              'Only past tense is allowed in board exams.',
               'First-person opinion ("I think") breaks the mandatory objective third-person précis register (EG-OB-11).',
               'The word "phones" is informal.',
-              'Précis must disagree with the writer.',
-              'Only past tense is allowed in board exams.',
+              'Effective FBISE précis responses must critically challenge the author’s main thesis rather than echoing the original stance neutrally.',
             ],
             correctAnswer:
               'First-person opinion ("I think") breaks the mandatory objective third-person précis register (EG-OB-11).',
