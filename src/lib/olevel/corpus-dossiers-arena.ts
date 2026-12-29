@@ -2056,36 +2056,61 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
   examCodeLabel: 'Cambridge 1123 / 0500 · Paper 1 (50 Marks)',
   paperTitle: 'Paper 1 Reading & <=150w Summary — Form A (Salt Caravan & Cool Roofs)',
   examinerBriefingNote:
-    'Complete Early Half (Q1 Explicit/Implicit + Q2 Writer’s Effects) within 65 minutes so you protect 55 minutes for Text B <=150w continuous summary.',
+    'Full-scale 2-hour Paper 1 sitting: Text A (~900w, Q1 16m + Q2 9m) and Text B (~590w, Q3a <=150w Summary 20m + Q3b Attitude 5m). Protect 50 minutes for Section B.',
   durationMin: 120,
   maxMarks: 50,
   defaultTrack: 'cambridge_1123',
   paper1ComprehensionSpec: {
     mode: 'comprehension_and_attitude',
-    paperLabel: 'Section A · Text A Comprehension & Attitude (Q1 + Q3b)',
-    examConditionLabel: 'Unseen Narrative Extract · Own-Words Lock Active',
+    paperLabel: 'Section A · Text A Comprehension & Q3(b) Perspective (21 Marks)',
+    examConditionLabel: 'Full-Scale Narrative Extract (~900w) · Own-Words Lock Active',
     passageTitle: 'Text A: The Midnight Salt Caravan (Form A)',
     passageIntro:
-      'Tariq accompanies his uncle’s vintage truck convoy crossing the Khewra foothills during an unexpected winter squall.',
+      'Sixteen-year-old Tariq accompanies his uncle Rahim’s vintage Bedford truck convoy crossing the steep Khewra salt-range switchbacks during an unexpected winter squall.',
     paragraphs: [
       {
         id: 'm2a-p1',
         number: 1,
         label: '[¶1]',
-        text: 'Long before midnight, sleet struck the canvas hood of Uncle Rahim’s Bedford truck as the convoy crawled up the steep salt-range switchbacks. Most drivers preferred daylight because loose shale crumbled beneath heavy tyres, yet Rahim insisted on travelling after dark to beat dawn wholesale queues in Rawalpindi. Inside the vibrating cab, Tariq gripped the brass thermos while headlights carved pale tunnels through freezing mist.',
+        text: 'Long before midnight, sharp needles of winter sleet struck the patched canvas hood of Uncle Rahim’s vintage Bedford truck as our three-vehicle salt convoy crawled up the steep Khewra switchbacks. Most commercial hauliers flatly refused to attempt the pass after sundown because damp red shale crumbled unpredictably beneath heavy twin axles, leaving narrow shoulders dangerously soft above the ravine. Yet Rahim insisted on departing at nine o’clock sharp so our sacks of rock salt would reach the Rawalpindi wholesale yard before dawn brokers set daily prices and before morning queues choked the weighing bridge. Behind our cab, burlap sacks stacked twelve high smelled faintly of dry earth and damp jute, groaning softly against cedar side-planks whenever the axle dipped over rain-cut ruts. Inside the shuddering cab, I gripped the brass tea thermos between my knees, watching twin headlamps carve pale tunnels through freezing valley mist while my stomach knotted quietly at every hairpin bend.',
       },
       {
         id: 'm2a-p2',
         number: 2,
         label: '[¶2]',
-        text: 'Near the third culvert, the engine coughed sharply and lost pull. Rahim eased onto the narrow gravel verge without raising his voice, even though three impatient freight vans blared their horns behind them. Instead of cursing the cold, he patted the dented dashboard once, reached calmly for his greased spanner, and stepped out into the gale.',
+        text: 'Near the third stone culvert, where wind funneled off the barren ridge like an unseen tide, the diesel engine coughed sharply twice and lost pull altogether. Without raising his voice or jerking the steering wheel, Rahim let momentum carry the heavy chassis onto a scraped gravel verge barely wider than a prayer mat. Behind us, three impatient intercity freight vans slammed their air brakes and blared ragged brass horns into the dark gorge, their high beams flooding our rear mirror with blinding glare. Instead of shouting back at the cursing drivers, Rahim patted the dented steel dashboard once, switched on the amber hazard lamps, reached calmly beneath his woollen shawl for his greased crescent spanner, and stepped out into the biting gale.',
         isSpotlightExtract: true,
       },
       {
         id: 'm2a-p3',
         number: 3,
         label: '[¶3]',
-        text: 'Watching from the passenger window, Tariq noticed how his uncle’s oil-stained fingers moved with unhurried memory over the fuel line. Although Rahim joked that he was merely too stubborn to pay roadside mechanics, he paused halfway through the repair to shield Tariq’s side window with a folded tarpaulin so wind would not chill his nephew.',
+        text: 'From the lead freight van, a stout driver climbed down in a quilted jacket, waving his flashlight furiously toward our mudguards and accusing Rahim of blocking the entire hill corridor with an antique relic that belonged in a scrapyard. His assistant echoed the complaint, grumbling that delayed vegetable crates would miss the five-o’clock Mandi auction if the ridge stayed jammed for half an hour. Rahim did not interrupt a single word of their tirade; he merely angled our front wheels closer to the culvert bank, signalled cleanly with two gloved fingers to show they had four feet of firm clearance along the inner rock face, and walked straight around to unlatch our steaming bonnet.',
+      },
+      {
+        id: 'm2a-p4',
+        number: 4,
+        label: '[¶4]',
+        text: 'Watching through the misted passenger glass, I saw the wind whip sleet horizontally across his knitted cap while white vapour ghosted upward from the exposed engine block. Rather than fumbling wildly through the cramped metal bay, Rahim pressed two bare knuckles lightly along the brass fuel line, listened for three silent heartbeats to the metallic tick beneath the manifold, and diagnosed a frozen sediment trap almost by touch alone. Every methodical turn of his oil-stained fingers followed decades of unhurried memory—even as the wrench handle glazed over with thin frost. Halfway through bleeding the choked valve, he paused unexpectedly to drape a folded oilcloth tarpaulin over my leaking door frame so freezing gusts would stop slicing across my ankles.',
+        isSpotlightExtract: true,
+      },
+      {
+        id: 'm2a-p5',
+        number: 5,
+        label: '[¶5]',
+        text: 'Shamed by my own earlier urge to stay curled beside the warm heater vents, I pushed the heavy door open and stepped onto the slick shale holding the brass storm lantern at shoulder height. Rahim looked up briefly, his eyes crinkling beneath frost-dusted brows, and murmured that a steady light was worth three extra mechanics when sleet tried to drown a fuel filter. Ice stung my bare fingertips as I shielded the glass chimney with my coat lapel, steadying my stance whenever gusts buffeted the truck’s wooden cargo rails. When he asked me to prime the hand pump inside the cab on his count, my voice came out steadier than I had expected, and the old diesel caught with a deep, reassuring rumble.',
+      },
+      {
+        id: 'm2a-p6',
+        number: 6,
+        label: '[¶6]',
+        text: 'For the remaining two hours down the northern escarpment, the squall thinned into dry high-altitude cold while scattered village lamps blinked awake across the Potohar plain below. Rahim drove with unhurried authority, gearing down gently before every frost-slicked bridge instead of riding the foot brakes, and told quiet stories of the winters my father had shared this very bench seat before moving to the city. Along the Chakwal crossroads, lone chai-stall fires glowed amber beside stacked firewood while sleepy watchmen waved torches in recognition of Rahim’s painted mudguards and familiar brass horn. By the time a reluctant dawn bleached the eastern clouds pale silver above Rawalpindi’s timber yards, our three salt trucks rolled smoothly onto the concrete weighbridge ahead of every daytime freight carrier.',
+      },
+      {
+        id: 'm2a-p7',
+        number: 7,
+        label: '[¶7]',
+        text: 'Inside the steam-filled yard office, the chief clerk slid the carbon-copy weighing docket across the counter and reached for his brass stamp. To my astonishment, Uncle Rahim nodded toward me and told the clerk that his apprentice had earned the right to verify the tonnage and sign the dispatch ledger. My numb fingers hesitated barely a second before forming neat blue figures along the ruled margin, checking each truck’s tare weight twice exactly as he had taught me during summer holidays. Later, leaning against the warm fender while cardamom tea curled from dented tin tumblers, Rahim joked as usual that he was merely too stubborn to pay roadside mechanics. Yet watching him tuck my signed receipt carefully inside his breast pocket, I knew the night had given me far more than a ride over the salt hills.',
       },
     ],
     comprehensionQuestions: [
@@ -2093,65 +2118,368 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
         id: 'm2a-q1a',
         code: 'Q1(a)',
         targetParagraphs: [1],
-        maxMarks: 2,
-        questionType: 'own_words_r1_r2',
-        requiresOwnWords: true,
-        commandBadge: '2 Marks · Own Words',
+        maxMarks: 1,
+        questionType: 'explicit_r1',
+        requiresOwnWords: false,
+        commandBadge: '1 Mark · Explicit Fact (¶1)',
         questionText:
-          'Using your own words, give two facts from [¶1] showing why the night drive was unusual yet purposeful.',
+          'Give one commercial reason from [¶1] why Uncle Rahim departed at nine o’clock at night.',
         pointAnchors: [
           {
-            id: 'shale-danger',
-            label: 'Other drivers avoided darkness due to crumbling hillside gravel/rocks',
+            id: 'a-market-timing',
+            label:
+              'Reach the Rawalpindi wholesale yard before dawn brokers set prices or queues choke the weighbridge',
             keywordGroups: [
-              ['daylight', 'gravel'],
-              ['other', 'drivers', 'rock'],
-              ['rocky', 'slope'],
-              ['slippery', 'slope'],
-              ['loose', 'road'],
-              ['daytime', 'safe'],
-            ],
-          },
-          {
-            id: 'beat-queues',
-            label: 'Rahim drove overnight to arrive ahead of early market congestion',
-            keywordGroups: [
-              ['early', 'market'],
-              ['ahead', 'queue'],
-              ['ahead', 'congestion'],
-              ['avoid', 'morning', 'crowds'],
-              ['beat', 'rush'],
+              ['broker'],
+              ['price'],
+              ['queue'],
+              ['weighing'],
+              ['wholesale'],
+              ['dawn'],
             ],
           },
         ],
         modelAnswer:
-          'First, most hauliers favoured daytime travel because unstable rocky slopes threatened heavy vehicles; second, Rahim drove overnight to reach city buyers ahead of early morning congestion.',
-        examinerNote: 'Separate both distinct points cleanly without lifting 5+ source words.',
+          'He wanted to deliver the rock salt to the Rawalpindi wholesale yard before dawn brokers set daily prices and before morning queues congested the weighbridge.',
+        examinerNote: '1 concise factual mark grounded directly in [¶1].',
+      },
+      {
+        id: 'm2a-q1b',
+        code: 'Q1(b)',
+        targetParagraphs: [1],
+        maxMarks: 2,
+        questionType: 'own_words_r1_r2',
+        requiresOwnWords: true,
+        commandBadge: '2 Marks · Own Words Required (¶1)',
+        questionText:
+          'Using your own words, give two details from [¶1] explaining why other hauliers avoided driving over the pass at night.',
+        pointAnchors: [
+          {
+            id: 'b-unstable-rock',
+            label:
+              'Wet hillside rock/gravel broke away unpredictably beneath loaded vehicles',
+            keywordGroups: [
+              ['rock'],
+              ['gravel'],
+              ['slope'],
+              ['unstable'],
+              ['broke'],
+              ['collaps'],
+              ['crumb'],
+            ],
+          },
+          {
+            id: 'b-soft-edge',
+            label:
+              'Road edges beside the deep drop became dangerously soft and unsafe',
+            keywordGroups: [
+              ['edge'],
+              ['verge'],
+              ['gorge'],
+              ['drop'],
+              ['cliff'],
+              ['soft'],
+              ['unsafe'],
+              ['margin'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'First, wet hillside rock broke away unpredictably beneath loaded trucks; second, the narrow road edges beside the steep drop grew dangerously soft and unsafe in darkness.',
+        examinerNote:
+          'Must paraphrase both "damp red shale crumbled" and "narrow shoulders dangerously soft above the ravine".',
+      },
+      {
+        id: 'm2a-q1c',
+        code: 'Q1(c)',
+        targetParagraphs: [2],
+        maxMarks: 2,
+        questionType: 'explicit_r1',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Explicit Actions (¶2)',
+        questionText:
+          'State two practical safety actions Rahim takes in [¶2] immediately after the engine loses power.',
+        pointAnchors: [
+          {
+            id: 'c-gravel-verge',
+            label: 'Coasts/steers the truck smoothly onto the narrow gravel verge',
+            keywordGroups: [
+              ['verge'],
+              ['gravel'],
+              ['pull', 'over'],
+              ['side'],
+              ['momentum'],
+            ],
+          },
+          {
+            id: 'c-hazard-lamps',
+            label: 'Turns on the amber hazard warning lights',
+            keywordGroups: [
+              ['hazard'],
+              ['amber'],
+              ['warning', 'light'],
+              ['lamp'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'He calmly uses the truck’s remaining momentum to guide it onto the gravel verge and switches on the amber hazard lamps.',
+        examinerNote: 'Two distinct explicit actions from [¶2].',
+      },
+      {
+        id: 'm2a-q1d',
+        code: 'Q1(d)',
+        targetParagraphs: [3],
+        maxMarks: 2,
+        questionType: 'own_words_r1_r2',
+        requiresOwnWords: true,
+        commandBadge: '2 Marks · Own Words Required (¶3)',
+        questionText:
+          'Using your own words, explain (i) why the freight van crew were so angry in [¶3] and (ii) how Rahim handled their hostility.',
+        pointAnchors: [
+          {
+            id: 'd-miss-auction',
+            label:
+              'Feared late produce deliveries would miss the early market sale',
+            keywordGroups: [
+              ['produce'],
+              ['late'],
+              ['miss', 'sale'],
+              ['market'],
+              ['perishable'],
+              ['delay'],
+            ],
+          },
+          {
+            id: 'd-silent-clearance',
+            label:
+              'Remained silent, pulled tighter against the bank, and guided them cleanly past',
+            keywordGroups: [
+              ['silent'],
+              ['quiet'],
+              ['room'],
+              ['pass'],
+              ['space'],
+              ['gesture'],
+              ['guided'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'The crew feared delays would cause their fresh produce to miss the early market sale. Rahim stayed completely silent, tucked his tyres tighter toward the hillside, and gestured cleanly to show they had plenty of room to pass.',
+        examinerNote: 'Rebuild both cause of anger and Rahim’s composed silent response.',
+      },
+      {
+        id: 'm2a-q1e',
+        code: 'Q1(e)',
+        targetParagraphs: [4],
+        maxMarks: 2,
+        questionType: 'implicit_r2',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Implicit Inference (¶4)',
+        questionText:
+          'Give two things implied in [¶4] about Rahim’s technical mastery when inspecting the stalled engine.',
+        pointAnchors: [
+          {
+            id: 'e-instinctive-touch',
+            label:
+              'Knows the truck so intimately he diagnoses the frozen valve purely by touch and sound',
+            keywordGroups: [
+              ['touch'],
+              ['sound'],
+              ['instinct'],
+              ['listen'],
+              ['familiar'],
+              ['intimat'],
+            ],
+          },
+          {
+            id: 'e-decades-calm',
+            label:
+              'Decades of disciplined experience keep his hands methodical even in freezing frost',
+            keywordGroups: [
+              ['experience'],
+              ['decade'],
+              ['methodical'],
+              ['muscle', 'memory'],
+              ['calm'],
+              ['unhurried'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'First, he knows the truck so intimately that he locates the frozen sediment trap purely by touch and careful listening; second, decades of experience keep his movements methodical despite biting frost.',
+        examinerNote: 'Credit two distinct inferences about instinctive mastery and seasoned discipline.',
+      },
+      {
+        id: 'm2a-q1f',
+        code: 'Q1(f)',
+        targetParagraphs: [5],
+        maxMarks: 2,
+        questionType: 'implicit_r2',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Character Shift (¶5)',
+        questionText:
+          'What do Tariq’s actions in [¶5] imply about how his attitude has changed since the start of the breakdown?',
+        pointAnchors: [
+          {
+            id: 'f-overcomes-fear',
+            label:
+              'Overcomes comfort-seeking hesitation / steps into harsh cold voluntarily to share responsibility',
+            keywordGroups: [
+              ['comfort'],
+              ['responsib'],
+              ['brav'],
+              ['duty'],
+              ['help'],
+              ['asham'],
+              ['step'],
+            ],
+          },
+          {
+            id: 'f-gains-confidence',
+            label:
+              'Grows steadier and more self-assured under pressure while priming the pump',
+            keywordGroups: [
+              ['confiden'],
+              ['stead'],
+              ['matur'],
+              ['composure'],
+              ['capable'],
+              ['calm'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'He overcomes his reluctance to leave the warm cab and chooses to share the cold work willingly; furthermore, his steady voice while priming the pump implies newfound confidence and maturity.',
+        examinerNote: 'Track both willingness to endure hardship and emerging confidence.',
+      },
+      {
+        id: 'm2a-q1g',
+        code: 'Q1(g)',
+        targetParagraphs: [6],
+        maxMarks: 2,
+        questionType: 'vocab_context',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Contextual Meaning (¶6)',
+        questionText:
+          'Explain what the writer means in [¶6] by (i) "unhurried authority" and (ii) "a reluctant dawn".',
+        pointAnchors: [
+          {
+            id: 'g-authority',
+            label: 'Calm, assured command of the truck without rushing or panic',
+            keywordGroups: [
+              ['control'],
+              ['command'],
+              ['assured'],
+              ['calm'],
+              ['mastery'],
+              ['patient'],
+            ],
+          },
+          {
+            id: 'g-reluctant-dawn',
+            label: 'Slow, pale, hesitant winter sunrise breaking faintly through grey clouds',
+            keywordGroups: [
+              ['slow'],
+              ['hesitant'],
+              ['faint'],
+              ['pale'],
+              ['gradual'],
+              ['delay'],
+              ['barely'],
+            ],
+          },
+        ],
+        modelAnswer:
+          '"Unhurried authority" means calm, assured command over the heavy vehicle without rushing; "a reluctant dawn" describes a slow, faint winter morning light breaking hesitantly through cold clouds.',
+        examinerNote: '1 mark per contextual explanation.',
+      },
+      {
+        id: 'm2a-q1h',
+        code: 'Q1(h)',
+        targetParagraphs: [1, 4, 5, 7],
+        maxMarks: 3,
+        questionType: 'own_words_r1_r2',
+        requiresOwnWords: true,
+        commandBadge: '3 Marks · Whole-Text 3-Feeling Synthesis (Own Words)',
+        questionText:
+          'Using your own words, explain three distinct feelings Tariq experiences across the whole journey ([¶1]–[¶7]) and what triggers each feeling.',
+        pointAnchors: [
+          {
+            id: 'h-early-nerves',
+            label:
+              'Early anxiety/fear while climbing treacherous mountain bends in freezing mist ([¶1])',
+            keywordGroups: [
+              ['anxious'],
+              ['nervous'],
+              ['fear'],
+              ['tense'],
+              ['uneasy'],
+              ['apprehen'],
+            ],
+          },
+          {
+            id: 'h-mid-shame-gratitude',
+            label:
+              'Mid-trip guilt/admiration or quiet resolve triggered by Rahim shielding him with the tarpaulin ([¶4]–[¶5])',
+            keywordGroups: [
+              ['guilt'],
+              ['shame'],
+              ['admir'],
+              ['grate'],
+              ['determin'],
+              ['resolve'],
+              ['moved'],
+            ],
+          },
+          {
+            id: 'h-end-pride',
+            label:
+              'End-of-trip astonishment and warm pride when trusted to sign the weighing docket ([¶7])',
+            keywordGroups: [
+              ['proud'],
+              ['pride'],
+              ['amaze'],
+              ['astonish'],
+              ['honour'],
+              ['honor'],
+              ['fulfill'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'First, Tariq feels intense nervousness as the heavy lorry climbs icy mountain turns in thick fog. Mid-journey, seeing his uncle shield him from freezing gusts sparks quiet guilt and admiration, prompting him to step outside and help. Finally, he feels stunned pride and fulfilment when Rahim trusts him to check the cargo weight and sign the official office ledger.',
+        examinerNote:
+          'Official 1123 Q1(h) 3-feeling synthesis: 1 mark per distinct stage feeling + accurate own-words trigger.',
       },
       {
         id: 'm2a-q3b',
         code: 'Q3(b)',
-        targetParagraphs: [2, 3],
+        targetParagraphs: [2, 3, 4, 7],
         maxMarks: 5,
         questionType: 'attitude_q3b_5m',
         requiresOwnWords: false,
-        commandBadge: '5 Marks · Implicit Attitude',
+        commandBadge: '5 Marks · Q3(b) In-Role Perspective / Implicit Attitude',
         questionText:
-          'How does the passage reveal Uncle Rahim’s true attitude toward pressure and his nephew despite his joking modesty?',
+          'Imagine you are Tariq replying to a classmate who thinks driving an old truck at night sounds reckless (or write analytically). Explain your attitude toward Uncle Rahim’s leadership and character, supporting your answer with details from the passage.',
         pointAnchors: [
           {
             id: 'calm-poise',
-            label: 'Stays composed and patient under breakdown pressure and impatient horns',
+            label:
+              'Deeply composed and dignified under breakdown pressure and verbal hostility',
             keywordGroups: [
               ['calm'],
               ['composed'],
+              ['dignified'],
               ['patient'],
               ['unruffled'],
             ],
           },
           {
             id: 'protective-care',
-            label: 'Shows quiet protective tenderness by shielding his nephew from cold wind',
+            label:
+              'Quietly protective and affectionate—draping tarpaulin against freezing wind',
             keywordGroups: [
               ['protective'],
               ['tarpaulin'],
@@ -2161,160 +2489,385 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
             ],
           },
           {
-            id: 'humble-skill',
-            label: 'Hides deep mechanical mastery behind self-deprecating humour',
+            id: 'humble-mentor',
+            label:
+              'Humble, empowering mentor who hides mastery behind dry jokes and lets Tariq sign the docket',
             keywordGroups: [
               ['humble'],
               ['modest'],
-              ['jok'],
               ['stubborn'],
-              ['skill'],
+              ['docket'],
+              ['ledger'],
+              ['mentor'],
+              ['trust'],
             ],
           },
         ],
         attitudeLexicon: [
+          'admiring',
+          'respectful',
           'composed',
-          'calm',
           'protective',
-          'affectionate',
           'humble',
-          'resilient',
           'patient',
+          'grateful',
+          'proud',
         ],
         modelAnswer:
-          'Uncle Rahim reveals calm composure and quiet protective affection toward his nephew. Even when trucks blare, he reaches "calmly for his greased spanner" because he refuses to panic under pressure. Although he jokes modestly about being "stubborn", pausing mid-repair to hang a "folded tarpaulin" over Tariq’s window implies deep, unspoken care so bitter wind will not chill the boy.',
-        examinerNote: 'Combine attitude labels + concrete textual clues + implicit motivation.',
+          'Speaking as Tariq, I hold deep admiration and respectful gratitude for Uncle Rahim rather than viewing him as reckless. Even when freight drivers cursed and blared horns, he reached "calmly" for his spanner and cleared the lane without arguing because true leadership stays composed under pressure. Moreover, pausing mid-repair to hang a "folded oilcloth tarpaulin" across my leaking window reveals quiet protective care, while joking about being "stubborn" yet inviting me to sign the weighing docket shows a humble mentor building my confidence.',
+        examinerNote:
+          'Awards full 5/5 for either authentic in-role first-person reply or third-person analysis combining stance adjective + textual clues + implicit why.',
       },
     ],
     spokenDefenseQuestion:
-      'Summarize in 20 seconds why Rahim’s tarpaulin gesture matters more than his joke about mechanics.',
+      'Summarize in 20 seconds why Rahim tucking Tariq’s signed receipt into his pocket matters more than his joke about mechanics.',
   },
   paper1WritersEffectsSpec: {
     mode: 'writers_effects_zoom',
     paperLabel: 'Section A · Q2 Writer’s Language Effects (9 Marks)',
-    examConditionLabel: 'Select 3 High-Yield Phrases · 3-Step Connotation Zoom',
-    passageTitle: 'Text A Spotlight ([¶1–¶2]): The Midnight Salt Caravan',
+    examConditionLabel: '1123 Q2(a)–(e) 5-Part Use of Language · 9 Marks',
+    passageTitle: 'Text A Spotlight ([¶2] & [¶4]): The Midnight Salt Caravan',
     passageIntro:
-      'Explain how the writer uses language in [¶1–¶2] to convey both the harshness of the storm and the truck’s strained endurance.',
+      'Re-read Spotlight Paragraphs [¶2] and [¶4] below and answer Q2(a)–2(e) (or use the 0500 Holistic view).',
     paragraphs: [
-      {
-        id: 'm2a-w1',
-        number: 1,
-        label: '[¶1]',
-        text: 'Sleet struck the canvas hood as the convoy crawled up steep switchbacks while headlights carved pale tunnels through freezing mist.',
-        isSpotlightExtract: true,
-      },
       {
         id: 'm2a-w2',
         number: 2,
         label: '[¶2]',
-        text: 'Near the third culvert, the engine coughed sharply while impatient freight vans blared their horns behind them.',
+        text: 'Near the third stone culvert, where wind funneled off the barren ridge like an unseen tide, the diesel engine coughed sharply twice and lost pull altogether. Without raising his voice or jerking the steering wheel, Rahim let momentum carry the heavy chassis onto a scraped gravel verge barely wider than a prayer mat. Behind us, three impatient intercity freight vans slammed their air brakes and blared ragged brass horns into the dark gorge, their high beams flooding our rear mirror with blinding glare. Instead of shouting back at the cursing drivers, Rahim patted the dented steel dashboard once, switched on the amber hazard lamps, reached calmly beneath his woollen shawl for his greased crescent spanner, and stepped out into the biting gale.',
+        isSpotlightExtract: true,
+      },
+      {
+        id: 'm2a-w4',
+        number: 4,
+        label: '[¶4]',
+        text: 'Watching through the misted passenger glass, I saw the wind whip sleet horizontally across his knitted cap while white vapour ghosted upward from the exposed engine block. Rather than fumbling wildly through the cramped metal bay, Rahim pressed two bare knuckles lightly along the brass fuel line, listened for three silent heartbeats to the metallic tick beneath the manifold, and diagnosed a frozen sediment trap almost by touch alone. Every methodical turn of his oil-stained fingers followed decades of unhurried memory—even as the wrench handle glazed over with thin frost. Halfway through bleeding the choked valve, he paused unexpectedly to drape a folded oilcloth tarpaulin over my leaking door frame so freezing gusts would stop slicing across my ankles.',
         isSpotlightExtract: true,
       },
     ],
     writersEffectsSpec: {
       maxMarks: 9,
-      targetParagraphNumbers: [1, 2],
+      targetParagraphNumbers: [2, 4],
       requiredQuoteCount: 3,
       overviewTargetKeywords: [
         'harsh',
         'strain',
-        'isolation',
         'menace',
+        'hostile',
+        'calm',
+        'vulnerab',
         'endurance',
-        'struggle',
+        'tension',
       ],
       overviewInstruction:
-        'Write a 1–2 sentence overall effect statement capturing the mood of cold strain and fragile endurance.',
+        'Write a 1–2 sentence overall effect statement capturing the contrast between hostile mountain cold and Rahim’s composed endurance.',
       analysisInstruction:
         'Select 3 high-yield phrases and unpack Literal Meaning -> Word Connotation -> Reader Effect.',
       quoteBank: [
         {
-          id: 'm2a-q-crawled',
-          paragraphNumber: 1,
-          quoteText: 'crawled up the steep switchbacks',
-          isHighYield: true,
-          connotationKeywords: ['slow', 'effort', 'insect', 'heavy', 'strain'],
-          effectFamilyLabel: 'Laboured effort',
-        },
-        {
-          id: 'm2a-q-carved',
-          paragraphNumber: 1,
-          quoteText: 'carved pale tunnels through freezing mist',
-          isHighYield: true,
-          connotationKeywords: ['solid', 'dense', 'blade', 'thick', 'isolation'],
-          effectFamilyLabel: 'Dense oppressive fog',
-        },
-        {
           id: 'm2a-q-coughed',
           paragraphNumber: 2,
-          quoteText: 'the engine coughed sharply',
+          quoteText: 'the diesel engine coughed sharply',
           isHighYield: true,
           connotationKeywords: ['human', 'ill', 'fragile', 'wheez', 'vulnerable'],
           effectFamilyLabel: 'Vulnerable machinery',
         },
         {
-          id: 'm2a-q-dist1',
-          paragraphNumber: 1,
-          quoteText: 'Long before midnight',
-          isHighYield: false,
-          distractorReason: 'Plain time marker with no figurative imagery.',
-          connotationKeywords: [],
-          effectFamilyLabel: 'Plain factual detail',
+          id: 'm2a-q-ghosted',
+          paragraphNumber: 4,
+          quoteText: 'white vapour ghosted upward',
+          isHighYield: true,
+          connotationKeywords: ['eerie', 'phantom', 'spirit', 'fading', 'cold', 'haunting'],
+          effectFamilyLabel: 'Eerie dying heat',
         },
         {
-          id: 'm2a-q-dist2',
+          id: 'm2a-q-slicing',
+          paragraphNumber: 4,
+          quoteText: 'freezing gusts would stop slicing',
+          isHighYield: true,
+          connotationKeywords: ['blade', 'knife', 'sharp', 'pain', 'violent', 'cut'],
+          effectFamilyLabel: 'Blade-like winter cruelty',
+        },
+        {
+          id: 'm2a-q-dist1',
           paragraphNumber: 2,
-          quoteText: 'Near the third culvert',
+          quoteText: 'Near the third stone culvert',
           isHighYield: false,
           distractorReason: 'Neutral geographical location rather than charged diction.',
           connotationKeywords: [],
           effectFamilyLabel: 'Plain factual detail',
         },
+        {
+          id: 'm2a-q-dist2',
+          paragraphNumber: 4,
+          quoteText: 'Watching through the misted passenger glass',
+          isHighYield: false,
+          distractorReason: 'Mostly narrative framing rather than intense figurative impact.',
+          connotationKeywords: [],
+          effectFamilyLabel: 'Plain factual detail',
+        },
       ],
       modelOverview:
-        'The writer creates an atmosphere of biting winter strain and fragile mechanical endurance against an unforgiving mountain road.',
+        'The writer creates a tense contrast between the hostile, blade-sharp mountain winter and Rahim’s quiet mechanical endurance.',
       modelZoomAnalysis:
-        '"Crawled" likens the heavy truck to an exhausted insect inching uphill, emphasizing laboured strain against gravity. "Carved pale tunnels" makes the freezing mist feel dense and solid like rock that headlights must slice through, evoking claustrophobic isolation. Finally, "the engine coughed sharply" personifies the truck as an ailing, vulnerable creature struggling for breath, heightening tension that the convoy may stall.',
+        '"The diesel engine coughed sharply" personifies the old truck as an ailing, vulnerable creature struggling for breath, heightening tension that the convoy may remain stranded. "White vapour ghosted upward" evokes an eerie phantom slipping silently out of the metal bay, suggesting fading warmth and ominous isolation. Finally, "freezing gusts would stop slicing" likens the night wind to a razor-sharp blade cutting painfully at exposed skin, making Rahim’s calm tarpaulin gesture feel deeply protective.',
+      cambridge1123Q2SubQuestions: [
+        {
+          id: 'm2a-q2a',
+          code: '2(a)',
+          targetParagraphNumber: 2,
+          maxMarks: 1,
+          kind: 'given_quote_effect',
+          givenQuote: 'the diesel engine coughed sharply',
+          questionText:
+            'What does the verb "coughed" suggest about the vintage truck in Paragraph 2?',
+          pointAnchors: [
+            {
+              id: 'm2a-2a-anchor',
+              label: 'Personifies the truck as an ailing, fragile living creature struggling for breath',
+              keywordGroups: [
+                ['ailing'],
+                ['ill'],
+                ['sick'],
+                ['fragil'],
+                ['struggl'],
+                ['breath'],
+                ['living'],
+                ['vulnerab'],
+              ],
+            },
+          ],
+          modelAnswer:
+            '"Coughed" personifies the truck as an ailing, vulnerable living creature struggling for breath under mountain strain.',
+          examinerNote: '1 mark for capturing mechanical fragility / living-creature strain.',
+        },
+        {
+          id: 'm2a-q2b',
+          code: '2(b)',
+          targetParagraphNumber: 2,
+          maxMarks: 1,
+          kind: 'given_quote_effect',
+          givenQuote: 'barely wider than a prayer mat',
+          questionText:
+            'What impression is created by describing the gravel verge as "barely wider than a prayer mat"?',
+          pointAnchors: [
+            {
+              id: 'm2a-2b-anchor',
+              label: 'Stresses how dangerously cramped and precarious the stopping space is above the gorge',
+              keywordGroups: [
+                ['cramped'],
+                ['narrow'],
+                ['tiny'],
+                ['precarious'],
+                ['danger'],
+                ['tiny'],
+                ['slim'],
+                ['tight'],
+              ],
+            },
+          ],
+          modelAnswer:
+            'It emphasizes how precariously narrow and tiny the safe verge is beside the dark drop, intensifying suspense.',
+          examinerNote: '1 mark for precarious narrowness / high-stakes margin of safety.',
+        },
+        {
+          id: 'm2a-q2c',
+          code: '2(c)',
+          targetParagraphNumber: 2,
+          maxMarks: 2,
+          kind: 'given_quote_effect',
+          givenQuote: 'blared ragged brass horns into the dark gorge, their high beams flooding our rear mirror with blinding glare',
+          questionText:
+            'Give two impressions created by the arriving freight vans in Paragraph 2.',
+          pointAnchors: [
+            {
+              id: 'm2a-2c-a1',
+              label: 'Aggressive, harsh, impatient noise breaking the quiet night',
+              keywordGroups: [
+                ['aggress'],
+                ['harsh'],
+                ['impatien'],
+                ['hostile'],
+                ['loud'],
+                ['intimidat'],
+                ['chaotic'],
+              ],
+            },
+            {
+              id: 'm2a-2c-a2',
+              label: 'Overwhelming, disorienting light drowning Rahim’s mirror and adding pressure',
+              keywordGroups: [
+                ['overwhelm'],
+                ['blinding'],
+                ['drown'],
+                ['pressure'],
+                ['disorient'],
+                ['trap'],
+                ['glare'],
+              ],
+            },
+          ],
+          modelAnswer:
+            'First, "blared ragged brass horns" conveys aggressive, hostile impatience shattering the darkness; second, "flooding ... with blinding glare" suggests overwhelming, disorienting pressure pouring down on the stalled truck.',
+          examinerNote: '1 mark for aggressive auditory hostility + 1 mark for overwhelming visual glare/pressure.',
+        },
+        {
+          id: 'm2a-q2d',
+          code: '2(d)',
+          targetParagraphNumber: 4,
+          maxMarks: 2,
+          kind: 'given_quote_effect',
+          givenQuote: 'white vapour ghosted upward',
+          questionText:
+            'Explain two effects created by the phrase "white vapour ghosted upward" in Paragraph 4.',
+          pointAnchors: [
+            {
+              id: 'm2a-2d-a1',
+              label: 'Creates an eerie, spectral, silent visual movement in the dark cold',
+              keywordGroups: [
+                ['eerie'],
+                ['spectral'],
+                ['phantom'],
+                ['haunting'],
+                ['silent'],
+                ['ghostly'],
+              ],
+            },
+            {
+              id: 'm2a-2d-a2',
+              label: 'Implies warmth and life slipping away from the dead engine, deepening isolation',
+              keywordGroups: [
+                ['life'],
+                ['warmth'],
+                ['fading'],
+                ['dying'],
+                ['isolat'],
+                ['fragil'],
+                ['chill'],
+              ],
+            },
+          ],
+          modelAnswer:
+            'First, "ghosted" creates an eerie, silent spectral drift into the freezing air; second, it implies warmth and vitality slipping away from the stalled engine, deepening cold isolation.',
+          examinerNote: '1 mark for eerie spectral atmosphere + 1 mark for fading life/warmth.',
+        },
+        {
+          id: 'm2a-q2e',
+          code: '2(e)',
+          targetParagraphNumber: 4,
+          maxMarks: 3,
+          kind: 'candidate_raw_phrase_and_effect',
+          questionText:
+            'Re-read Paragraph 4 ([¶4]). Copy ONE short phrase (2–6 words) of your own choice from Paragraph 4 that creates a strong impression of harsh winter hostility or tense focus, and explain its literal meaning and effect.',
+          pointAnchors: [
+            {
+              id: 'm2a-2e-lit',
+              label: 'Explains literal physical action in [¶4] accurately',
+              keywordGroups: [
+                ['wind'],
+                ['sleet'],
+                ['gust'],
+                ['frost'],
+                ['valve'],
+                ['cold'],
+                ['ankle'],
+                ['wrench'],
+              ],
+            },
+            {
+              id: 'm2a-2e-eff',
+              label: 'Unpacks exact violent/blade or suffocating connotations and emotional effect',
+              keywordGroups: [
+                ['blade'],
+                ['knife'],
+                ['sharp'],
+                ['pain'],
+                ['hostile'],
+                ['cruel'],
+                ['whip'],
+                ['violent'],
+                ['suffocat'],
+                ['tension'],
+                ['dread'],
+              ],
+            },
+          ],
+          acceptedRawPhrases: [
+            {
+              phrase: 'slicing across my ankles',
+              connotationKeywords: ['blade', 'knife', 'sharp', 'cut', 'pain', 'violent', 'hostile', 'cruel'],
+            },
+            {
+              phrase: 'wind whip sleet horizontally',
+              connotationKeywords: ['lash', 'punish', 'violent', 'cruel', 'hostile', 'sting', 'relentless'],
+            },
+            {
+              phrase: 'bleeding the choked valve',
+              connotationKeywords: ['suffocat', 'wound', 'medical', 'living', 'strain', 'urgency', 'tension'],
+            },
+            {
+              phrase: 'glazed over with thin frost',
+              connotationKeywords: ['ice', 'frozen', 'numbing', 'brittle', 'harsh', 'danger', 'cold'],
+            },
+          ],
+          modelSelectedPhrase: 'slicing across my ankles',
+          modelAnswer:
+            'Literally describing freezing wind entering through the leaking truck door, "slicing" carries violent, blade-like connotations of a sharp knife cutting skin, making the winter gale feel cruelly hostile and heightening appreciation for Rahim’s protective care.',
+          examinerNote:
+            '1 mark for selecting a valid 2–6 word raw phrase verbatim from [¶4] + 2 marks for literal meaning, precise connotation, and reader effect.',
+        },
+      ],
     },
     spokenDefenseQuestion:
-      'Explain why "carved pale tunnels" makes the mist feel physically solid.',
+      'Explain why "white vapour ghosted upward" feels more unsettling than writing "steam rose up".',
   },
   paper1SummarySpec: {
     mode: 'summary_and_precis_compression',
     paperLabel: 'Section B · Text B Continuous Summary (Q3a <= 150 Words)',
-    examConditionLabel: 'Hard 150-Word Cutoff · Continuous Own-Words Prose',
+    examConditionLabel: 'Full-Scale Text B (~590w -> <=150w) · Hard Cutoff',
     passageTitle: 'Text B: Reflective Cool Roofs Across South Asian Cities (Form A)',
     passageIntro:
-      'Summarize the benefits AND practical implementation challenges of reflective cool-roof coatings in no more than 150 words of continuous prose.',
+      'Summarize the benefits AND practical implementation challenges of reflective cool-roof coatings in no more than 150 words of continuous prose (~4:1 compression).',
     paragraphs: [
       {
         id: 'm2a-s1',
         number: 1,
         label: '[¶1]',
-        text: 'As summer heatwaves intensify across dense Pakistani cities, municipal planners are testing white reflective lime and elastomeric roof coatings. By bouncing solar radiation back into the atmosphere, treated roofs drop indoor ceiling temperatures by up to five degrees Celsius. Consequently, low-income households rely far less on expensive air-coolers and enjoy lower monthly electricity bills, while hospitals report fewer afternoon heat-exhaustion admissions.',
+        text: 'Across dense urban corridors from Karachi to Multan, daytime tarmac temperatures now regularly exceed fifty degrees Celsius during May and June, trapping heat inside uninsulated brick-and-concrete flats long after sunset. In 1962, master builders in older walled quarters routinely brushed slaked limewash over clay terraces before summer arrived, a vernacular habit largely abandoned once dark bitumen waterproofing sheets became fashionable during the 1990s construction boom. Today, municipal climate engineers are reviving that principle using modern white reflective elastomeric coatings. By bouncing intense solar radiation back into the atmosphere before slabs absorb it, treated rooftops lower indoor ceiling temperatures by up to five degrees Celsius. Consequently, low-income families rely far less on costly electric fans and air-coolers, enjoying noticeably smaller monthly power bills, while public clinics and hospitals report fewer afternoon heat-exhaustion admissions during extreme peaks.',
       },
       {
         id: 'm2a-s2',
         number: 2,
         label: '[¶2]',
-        text: 'Beyond indoor relief, neighbourhood-wide adoption eases peak afternoon strain on fragile urban power grids and slows thermal cracking that normally degrades waterproof concrete slabs. Because standard coatings can be brushed on using ordinary rollers, local masonry crews can complete a residential terrace in a single morning without imported heavy machinery.',
+        text: 'Last July, bakery owner Nadeem Qureshi painted the flat roof above his Shahdara flour store after losing two sacks of yeast to stifling afternoon heat; within forty-eight hours his upper storeroom felt noticeably calmer, convincing four neighbouring tailors to split a twenty-litre drum of bright acrylic paint before the next heat advisory began. Beyond individual household comfort, city energy planners emphasize that neighbourhood-wide adoption eases dangerous afternoon strain on fragile urban power grids when residential air-conditioners normally trigger rolling transformer trips across densely packed blocks. Structural civil engineers add a quieter financial dividend: because pale surfaces expand and contract far less sharply between scorching afternoons and cooler nights, coatings slow thermal cracking that normally lets monsoon seepage degrade waterproof concrete slabs and weaken steel reinforcement bars over successive summers.',
       },
       {
         id: 'm2a-s3',
         number: 3,
         label: '[¶3]',
-        text: 'Nonetheless, engineers caution that dust accumulation gradually dulls reflective brightness unless terraces are swept and rinsed seasonally. Cheap counterfeit paints peel rapidly during monsoon downpours, forcing families to repaint sooner than planned. Furthermore, winter indoor warmth can dip slightly in northern districts, and landlords of rented flats sometimes refuse upfront coating costs because tenants reap the utility savings.',
+        text: 'Equally attractive to cash-strapped municipal councils is the speed of deployment compared with multi-year tree-planting corridors or district cooling plants. Delegates attending the 2023 South Asian Urban Resilience Symposium noted that reflective treatments require zero structural alterations to older apartment blocks, allowing ward committees to launch heat-mitigation drives before June temperatures peak. Because standard water-based emulsions can be brushed onto clean terraces using ordinary long-handled rollers and stiff brooms, trained local masonry crews can coat an entire residential rooftop in a single cool morning without importing specialized spraying machinery, erecting heavy scaffolding, or shutting down busy neighbourhood street traffic below.',
+      },
+      {
+        id: 'm2a-s4',
+        number: 4,
+        label: '[¶4]',
+        text: 'Nevertheless, building scientists caution that reflective programmes rarely behave like permanent fit-and-forget fixtures in dusty semi-arid cities. Fine airborne construction grit, diesel soot, and dry windblown dust settle steadily onto flat terraces, dulling solar reflectivity within a single season unless families sweep and rinse coated roofs periodically. Worse still, unregulated hardware markets have flooded neighbourhood bazaars with cheap counterfeit emulsions diluted with chalk filler; these substandard paints blister and peel rapidly during heavy monsoon downpours, forcing disappointed households to scrape and repaint surfaces far sooner than manufacturers promised.',
+      },
+      {
+        id: 'm2a-s5',
+        number: 5,
+        label: '[¶5]',
+        text: 'Climate suitability and housing economics introduce two final obstacles that city officials often overlook when drafting sweeping mandates. In colder northern hill towns and upland districts where winter frost lingers into February, permanently reflective roofs block welcome January sunshine and leave poorly heated interiors slightly chillier in winter, marginally increasing winter gas consumption for modest households. Meanwhile, across crowded inner-city rental blocks from Saddar to Ichhra, landlords frequently refuse to fund upfront coating expenses because monthly utility savings flow exclusively to short-term tenants rather than property owners—a classic split-incentive barrier that persists even when municipalities offer discounted paint vouchers, free labour clinics, and televised summer heat advisories.',
       },
     ],
     summaryPrecisSpec: {
       maxReadingMarks: 10,
       maxWritingMarks: 10,
       hardWordCeiling: 150,
-      recommendedMinWords: 95,
+      recommendedMinWords: 100,
       requiresPrecisTitle: false,
       taskInstruction:
-        'Write a continuous own-words summary (<=150 words) covering the advantages and drawbacks of cool-roof coatings. Zero bullet points or opinions.',
+        'Write a continuous own-words summary (<=150 words) covering the advantages and drawbacks of reflective cool-roof coatings. Filter out historical anecdotes and symposium figures; use zero bullet points or personal opinions.',
       contentPoints: [
         {
           id: 'p1',
@@ -2324,6 +2877,7 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
             ['reflect', 'cool'],
             ['indoor', 'temperature'],
             ['lower', 'heat'],
+            ['cooling', 'indoor'],
           ],
         },
         {
@@ -2334,6 +2888,7 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
             ['bill'],
             ['electric', 'cost'],
             ['power', 'expense'],
+            ['utility'],
           ],
         },
         {
@@ -2345,6 +2900,7 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
             ['heatstroke'],
             ['clinic'],
             ['health'],
+            ['illness'],
           ],
         },
         {
@@ -2370,10 +2926,12 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
         {
           id: 'p6',
           label: 'Quickly applied locally without specialist machinery',
-          paragraphNumber: 2,
+          paragraphNumber: 3,
           keywordGroups: [
-            ['local', 'crews'],
+            ['local', 'worker'],
+            ['local', 'crew'],
             ['simple', 'tool'],
+            ['without', 'equipment'],
             ['without', 'machinery'],
             ['easily', 'applied'],
           ],
@@ -2381,7 +2939,7 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
         {
           id: 'p7',
           label: 'Dust lowers reflectivity without periodic washing',
-          paragraphNumber: 3,
+          paragraphNumber: 4,
           keywordGroups: [
             ['dust'],
             ['wash'],
@@ -2392,18 +2950,19 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
         {
           id: 'p8',
           label: 'Low-grade fake paints peel in monsoon rain',
-          paragraphNumber: 3,
+          paragraphNumber: 4,
           keywordGroups: [
             ['peel'],
             ['counterfeit'],
             ['poor-quality', 'paint'],
-            ['cheap', 'paint'],
+            ['fake', 'paint'],
+            ['substandard'],
           ],
         },
         {
           id: 'p9',
           label: 'Can make colder northern homes chillier in winter',
-          paragraphNumber: 3,
+          paragraphNumber: 5,
           keywordGroups: [
             ['winter'],
             ['cooler', 'cold'],
@@ -2413,11 +2972,12 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
         {
           id: 'p10',
           label: 'Landlords hesitate to pay because tenants capture bill savings',
-          paragraphNumber: 3,
+          paragraphNumber: 5,
           keywordGroups: [
             ['landlord'],
             ['tenant'],
             ['rented'],
+            ['leased'],
           ],
         },
       ],
@@ -2428,12 +2988,18 @@ const OB8_M2_FORM_A: OlevelArenaSimulationPack = {
           triggerKeywords: ['i strongly believe', 'in my opinion'],
           explanation: 'Keep summaries strictly objective and third-person.',
         },
+        {
+          id: 'd2',
+          label: 'Anecdote / minor example (Shahdara bakery)',
+          triggerKeywords: ['nadeem qureshi', 'shahdara', 'yeast'],
+          explanation: 'Prune individual anecdotes and focus strictly on general points.',
+        },
       ],
       modelSummaryText:
-        'Reflective white roof coatings bounce sunlight away, noticeably cooling indoor spaces, cutting household electricity costs, and lowering heat-related hospital visits. Across wider neighbourhoods, adoption eases peak afternoon pressure on urban power grids and prevents heat-driven cracking in concrete slabs. Moreover, local workers can brush these coatings on swiftly without expensive imported equipment. However, several obstacles persist. Settling dust gradually reduces brightness unless roofs receive periodic rinsing, while poor-quality counterfeit paints peel quickly during heavy monsoon storms. In northern regions, coated surfaces may also make interiors slightly chillier in winter. Finally, landlords of leased apartments often resist funding upfront application because tenants rather than owners receive the resulting utility savings.',
+        'Reflective white roof coatings bounce sunlight away, noticeably cooling indoor spaces, cutting household electricity costs, and lowering heat-related hospital visits. Across wider neighbourhoods, adoption eases peak afternoon pressure on city power grids and prevents heat-driven cracking in concrete roofs. Moreover, local workers can brush these coatings on swiftly without expensive imported equipment. However, several obstacles persist. Settling dust gradually reduces brightness unless terraces receive regular rinsing, while poor-quality fake paints peel quickly during heavy monsoon storms. In northern hill regions, pale surfaces may also make interiors slightly chillier during winter. Finally, landlords of leased apartments often resist funding upfront application because tenants rather than owners receive the resulting utility savings.',
     },
     spokenDefenseQuestion:
-      'How did you ensure all 10 advantages and drawbacks stayed inside 150 words?',
+      'Which two anecdotes did you prune from the 590-word passage to keep all 10 points inside 150 words?',
   },
 };
 
@@ -2444,36 +3010,61 @@ const OB8_M2_FORM_B: OlevelArenaSimulationPack = {
   examCodeLabel: 'Cambridge 1123 / 0500 · Paper 1 (50 Marks)',
   paperTitle: 'Paper 1 Reading & <=150w Summary — Form B (Floodgate Ledger & Rainwater Wells)',
   examinerBriefingNote:
-    'Unseen Form B sitting with zero stimulus overlap from Form A. Guard against late-paper summary overflow after finishing Text A.',
+    'Unseen full-scale Form B sitting with zero stimulus overlap from Form A: Text A (~900w, Q1 16m + Q2 9m) and Text B (~590w, Q3a <=150w Summary 20m + Q3b Attitude 5m).',
   durationMin: 120,
   maxMarks: 50,
   defaultTrack: 'cambridge_1123',
   paper1ComprehensionSpec: {
     mode: 'comprehension_and_attitude',
-    paperLabel: 'Section A · Text A Comprehension & Attitude (Q1 + Q3b)',
-    examConditionLabel: 'Unseen Form B Narrative · Own-Words Lock Active',
+    paperLabel: 'Section A · Text A Comprehension & Q3(b) Perspective (21 Marks)',
+    examConditionLabel: 'Full-Scale Form B Narrative (~900w) · Own-Words Lock Active',
     passageTitle: 'Text A: The Floodgate Keeper’s Ledger (Form B)',
     passageIntro:
-      'Sadia visits her grandfather at an aging canal barrage before the August release gates open.',
+      'University civil-engineering student Sadia visits her grandfather Karim at an aging Punjab canal barrage on the evening the August monsoon floodgates must be raised.',
     paragraphs: [
       {
         id: 'm2b-p1',
         number: 1,
         label: '[¶1]',
-        text: 'Long after digital gauges arrived at the barrage, Grandfather Karim still recorded canal depths in pencil inside a cloth-bound ledger. Younger engineers teased him about trusting yellowed paper over wireless tablets, yet Karim remembered two summers when lightning wiped out the signal mast just before river surges reached the embankment.',
+        text: 'Long after gleaming digital telemetry panels arrived at the old canal headworks, Grandfather Karim still recorded hourly water levels in sharp graphite pencil inside a thick cloth-bound ledger. Every morning at six, he walked the length of the stone parapet in polished brown boots, checked the painted depth posts by sight, and logged subtle changes in wind direction and silt colour beside neat columns of figures. Newly appointed engineers from the provincial office often teased him gently over lunch about trusting yellowed ruled paper instead of wireless tablets linked to satellite relays. Secretly, during my first hour inside the control gallery, I shared their mild amusement and wondered if my grandfather was simply resisting modern instruments out of habit. Yet Karim remembered two violent monsoon nights ten years earlier when forked lightning sheared the hilltop signal mast cleanly in half barely twenty minutes before swollen hill-torrent water slammed into the eastern embankment.',
       },
       {
         id: 'm2b-p2',
         number: 2,
         label: '[¶2]',
-        text: 'As dusk darkened the concrete piers, brown water surged furiously against the iron sluices and hissed through every rusted seam. Karim stood squarely on the catwalk, inspecting each winch cable before nodding quietly to the junior operator. Though his knees stiffened in the damp air, he refused the spare stool Sadia carried out for him.',
+        text: 'As dusk darkened the weathered concrete piers, silt-thick brown water surged furiously against the riveted iron sluices and hissed through every rusted seam like a cornered beast testing weak bars. Karim stepped squarely onto the vibrating steel catwalk, shining his heavy brass torch down along each tensioned winch cable while counting the gear teeth aloud before nodding quietly to the nervous junior operator. Damp spray soaked the cuffs of his grey waistcoat and stiffened his arthritic knees against the wind, yet he waved away the folding wooden stool I carried out from the hut, insisting that a keeper who sits loses the tremor of the gates beneath his boots.',
         isSpotlightExtract: true,
       },
       {
         id: 'm2b-p3',
         number: 3,
         label: '[¶3]',
-        text: 'Later inside the control hut, Karim slid the spare brass key toward Sadia and asked her to trace the overnight rise beside his own neat columns. He grumbled that young graduates rushed too quickly, yet his gentle slowing of the ruler whenever she hesitated betrayed fierce pride in passing on his craft.',
+        text: 'Halfway through the seven-o’clock inspection, the glowing telemetry monitor inside the control room flickered amber, froze on an outdated reading from thirty minutes earlier, and dropped abruptly to a blank grey screen. Behind the control desk, two backup batteries clicked angrily as voltage dipped across the rural feeder line, plunging the wall map into uneasy green emergency light. The junior operator stared helplessly at the dead glass, tapping the reset key twice while shouting over the roar of the spillway that upstream stations were no longer responding on radio. Without showing a flicker of vindication or mocking the younger man’s panic, Karim simply pointed toward the painted iron depth staff bolted to Pier Four, called out the true rise to the nearest inch, and ordered Bay Three cranked open two notches immediately.',
+      },
+      {
+        id: 'm2b-p4',
+        number: 4,
+        label: '[¶4]',
+        text: 'Standing beside the trembling handrailing as the giant iron counterweights groaned upward, I felt my earlier scepticism evaporate into breathless awe. Below our boots, trapped brown current tore loose beneath the rising steel lip in a boiling white curtain that shook the masonry walkway like distant thunder. Overhead, rain hammered sideways across the sodium floodlights while dark branches and uprooted reeds spun swiftly through the opened bay instead of piling against the central pier. Karim stood completely still beside the manual gauge wheel, his face glistening with cool spray, reading the river’s shifting voice with calm concentration that made every tablet in the office feel fragile.',
+        isSpotlightExtract: true,
+      },
+      {
+        id: 'm2b-p5',
+        number: 5,
+        label: '[¶5]',
+        text: 'Once the crest eased safely downstream forty tense minutes later and the standby generator restored the office lamps, Karim invited me back inside the cedar-scented control hut to dry off beside a whistling brass kettle. Outside, the furious roar beneath Bay Three softened into a steady metallic rush as excess silt washed safely toward the main river channel instead of pressing against aging earthen spurs. Pulling open his locked tin desk drawer, he slid a worn brass master key across the baize tabletop and asked me to calculate the overnight discharge curve beside his own crisp pencil columns. My handwriting felt clumsy next to his forty years of neat figures, yet whenever I paused uncertainly over a conversion step, he slowed his wooden ruler gently along the column without speaking a single impatient word.',
+      },
+      {
+        id: 'm2b-p6',
+        number: 6,
+        label: '[¶6]',
+        text: 'Outside the rain-streaked window, night watchmen swung hurricane lanterns along the calmed levee wall, signalling that downstream villages remained dry behind intact bunds. Along the gravel drive, farmers who had waited anxiously on bicycles beside the canal bridge began pedalling homeward through puddles lit pale gold by the barrage lamps. Karim remarked with dry humour that university graduates arrived knowing every equation except how mud smells before a dyke leaks, yet his careful double-checking of my margin notes carried unmistakable respect. Comparing the restored digital printout against his handwritten log, I saw that his manual estimates during the blackout had missed the true crest by less than half an inch—an accuracy no rushed formula had prepared me to witness.',
+      },
+      {
+        id: 'm2b-p7',
+        number: 7,
+        label: '[¶7]',
+        text: 'Before I walked back toward the rest-house veranda near midnight, Grandfather closed the cloth ledger, wiped his graphite pencil cleanly with a cotton rag, and left the spare brass key resting neatly on top of my engineering notebook. He grumbled lightly that somebody in the family ought to keep both eyes open when storms struck next August, pretending to fuss over the latch on his thermos so I would not catch the warmth in his gaze. Overhead, the monsoon clouds had finally parted to reveal a narrow ribbon of stars reflected calmly along the lowered canal pool. Stepping into the rain-washed courtyard with the cool metal key tucked inside my palm, I felt a quiet, enduring pride—no longer a visiting student watching from the sidelines, but a trusted keeper of his craft.',
       },
     ],
     comprehensionQuestions: [
@@ -2481,53 +3072,349 @@ const OB8_M2_FORM_B: OlevelArenaSimulationPack = {
         id: 'm2b-q1a',
         code: 'Q1(a)',
         targetParagraphs: [1],
-        maxMarks: 2,
-        questionType: 'own_words_r1_r2',
-        requiresOwnWords: true,
-        commandBadge: '2 Marks · Own Words',
+        maxMarks: 1,
+        questionType: 'explicit_r1',
+        requiresOwnWords: false,
+        commandBadge: '1 Mark · Explicit Fact (¶1)',
         questionText:
-          'Using your own words, give two details from [¶1] explaining Karim’s habit and why he kept it.',
+          'What event ten years earlier proved to Karim that electronic equipment alone could not be trusted ([¶1])?',
         pointAnchors: [
           {
-            id: 'manual-log',
-            label: 'He continued logging river levels manually in a paper notebook despite digital sensors',
+            id: 'b-1a-lightning',
+            label:
+              'Lightning destroyed the signal mast minutes before monsoon floodwater hit the embankment',
             keywordGroups: [
-              ['manual', 'notebook'],
-              ['hand', 'paper'],
-              ['pencil', 'book'],
-              ['written', 'record'],
-            ],
-          },
-          {
-            id: 'storm-outage',
-            label: 'Past storms had disabled electronic transmitters right before floods arrived',
-            keywordGroups: [
-              ['storm', 'signal'],
-              ['storms', 'wireless'],
-              ['lightning', 'electronic'],
-              ['wireless', 'fail'],
-              ['outage', 'flood'],
+              ['lightning'],
+              ['mast'],
+              ['signal'],
+              ['monsoon'],
+              ['embankment'],
             ],
           },
         ],
         modelAnswer:
-          'First, he continued logging water levels by hand in a paper notebook even after electronic monitors were installed; second, he remembered storms knocking out wireless transmitters right before dangerous river rises.',
-        examinerNote: 'Give two fresh own-words points without copying source strings.',
+          'Forked lightning snapped the hilltop signal mast in half twenty minutes before swollen monsoon water struck the embankment.',
+        examinerNote: '1 direct factual mark from [¶1].',
+      },
+      {
+        id: 'm2b-q1b',
+        code: 'Q1(b)',
+        targetParagraphs: [1],
+        maxMarks: 2,
+        questionType: 'own_words_r1_r2',
+        requiresOwnWords: true,
+        commandBadge: '2 Marks · Own Words Required (¶1)',
+        questionText:
+          'Using your own words, give two details from [¶1] describing Karim’s record-keeping habit and how younger staff reacted to it.',
+        pointAnchors: [
+          {
+            id: 'b-1b-manual',
+            label:
+              'He continued logging river depths by hand in a paper book despite digital monitors',
+            keywordGroups: [
+              ['hand'],
+              ['manual'],
+              ['paper', 'book'],
+              ['notebook'],
+              ['written'],
+            ],
+          },
+          {
+            id: 'b-1b-teased',
+            label:
+              'Junior engineers joked lightly about his reliance on paper over wireless computers',
+            keywordGroups: [
+              ['jok'],
+              ['mock'],
+              ['amuse'],
+              ['light-hearted'],
+              ['banter'],
+              ['poked', 'fun'],
+              ['chided'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'First, he still wrote hourly water depths by hand inside a paper notebook despite modern sensors; second, junior engineers joked lightly about his reliance on old paper rather than wireless computers.',
+        examinerNote: 'Rebuild both manual logging and the playful teasing in fresh wording.',
+      },
+      {
+        id: 'm2b-q1c',
+        code: 'Q1(c)',
+        targetParagraphs: [2],
+        maxMarks: 2,
+        questionType: 'explicit_r1',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Explicit Details (¶2)',
+        questionText:
+          'Give two reasons from [¶2] why standing on the catwalk was physically demanding for Karim, and state why he refused the stool.',
+        pointAnchors: [
+          {
+            id: 'b-1c-damp-knees',
+            label: 'Wet spray soaked him and stiffened his arthritic knees in the wind',
+            keywordGroups: [
+              ['arthritic'],
+              ['knee'],
+              ['spray'],
+              ['wind'],
+              ['damp'],
+            ],
+          },
+          {
+            id: 'b-1c-feel-tremor',
+            label: 'Believes standing lets him feel vibrations/tremors of the sluice gates through his boots',
+            keywordGroups: [
+              ['tremor'],
+              ['vibrat'],
+              ['boots'],
+              ['feel', 'gate'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'Cold damp spray stiffened his arthritic knees in the wind, yet he refused the stool because he believed sitting stops a keeper from feeling the vibration of the floodgates through his boots.',
+        examinerNote: '1 mark for physical strain + 1 mark for his stated reason for standing.',
+      },
+      {
+        id: 'm2b-q1d',
+        code: 'Q1(d)',
+        targetParagraphs: [3],
+        maxMarks: 2,
+        questionType: 'own_words_r1_r2',
+        requiresOwnWords: true,
+        commandBadge: '2 Marks · Own Words Required (¶3)',
+        questionText:
+          'Using your own words, explain (i) what happened to the digital display in [¶3] and (ii) how Karim treated the flustered junior operator.',
+        pointAnchors: [
+          {
+            id: 'b-1d-screen-died',
+            label: 'Screen got stuck on stale data before going completely dead/blank',
+            keywordGroups: [
+              ['stuck'],
+              ['stale'],
+              ['outdated'],
+              ['blank'],
+              ['dead'],
+              ['fail'],
+              ['shut', 'off'],
+            ],
+          },
+          {
+            id: 'b-1d-no-boasting',
+            label:
+              'Never boasted or ridiculed the young man’s fear, acting calmly instead',
+            keywordGroups: [
+              ['boast'],
+              ['gloat'],
+              ['ridicul'],
+              ['kind'],
+              ['calm'],
+              ['dignif'],
+              ['smug'],
+              ['shame'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'The electronic display got stuck on stale measurements and then went completely dead. Rather than gloating or ridiculing the young man’s fright, Karim stayed composed and immediately took charge.',
+        examinerNote: 'Paraphrase both screen blackout and Karim’s lack of vindication/mockery.',
+      },
+      {
+        id: 'm2b-q1e',
+        code: 'Q1(e)',
+        targetParagraphs: [5],
+        maxMarks: 2,
+        questionType: 'implicit_r2',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Implicit Inference (¶5)',
+        questionText:
+          'Give two things implied by Karim’s behaviour toward Sadia inside the control hut in [¶5].',
+        pointAnchors: [
+          {
+            id: 'b-1e-patience',
+            label:
+              'Quiet patience and gentle encouragement when she hesitates over calculations',
+            keywordGroups: [
+              ['patient'],
+              ['gentle'],
+              ['encourag'],
+              ['support'],
+              ['kind'],
+            ],
+          },
+          {
+            id: 'b-1e-trust-successor',
+            label:
+              'Treats her as a serious successor by sliding over the master key and sharing his ledger',
+            keywordGroups: [
+              ['trust'],
+              ['successor'],
+              ['pass', 'on'],
+              ['key'],
+              ['mentor'],
+              ['respect'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'Sliding across the brass master key implies he trusts her as a serious successor to his work, while silently slowing his wooden ruler whenever she hesitates implies deep patience and gentle encouragement.',
+        examinerNote: 'Credit both trust/mentorship and silent patience.',
+      },
+      {
+        id: 'm2b-q1f',
+        code: 'Q1(f)',
+        targetParagraphs: [6],
+        maxMarks: 2,
+        questionType: 'implicit_r2',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Implicit Evaluation (¶6)',
+        questionText:
+          'What two lessons does Sadia realize in [¶6] after comparing the restored digital printout with Karim’s pencil log?',
+        pointAnchors: [
+          {
+            id: 'b-1f-precision',
+            label:
+              'Karim’s hands-on manual judgement was remarkably accurate (within half an inch)',
+            keywordGroups: [
+              ['accura'],
+              ['precis'],
+              ['inch'],
+              ['reliab'],
+              ['sharp'],
+            ],
+          },
+          {
+            id: 'b-1f-limits-theory',
+            label:
+              'Classroom equations alone cannot replace practical field instinct during real emergencies',
+            keywordGroups: [
+              ['theory'],
+              ['equation'],
+              ['formula'],
+              ['practical'],
+              ['field'],
+              ['experience'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'First, she sees that Karim’s manual estimates during the outage were astonishingly accurate; second, she realizes textbook formulas alone cannot replace practical field intuition during real crises.',
+        examinerNote: 'Two distinct intellectual insights grounded in [¶6].',
+      },
+      {
+        id: 'm2b-q1g',
+        code: 'Q1(g)',
+        targetParagraphs: [4, 7],
+        maxMarks: 2,
+        questionType: 'vocab_context',
+        requiresOwnWords: false,
+        commandBadge: '2 Marks · Contextual Meaning (¶4 & ¶7)',
+        questionText:
+          'Explain in context what the writer means by (i) "reading the river’s shifting voice" ([¶4]) and (ii) "watching from the sidelines" ([¶7]).',
+        pointAnchors: [
+          {
+            id: 'b-1g-voice',
+            label:
+              'Interpreting subtle changes in the water’s sound and force to judge flood danger',
+            keywordGroups: [
+              ['sound'],
+              ['listen'],
+              ['interpret'],
+              ['force'],
+              ['behaviour'],
+              ['clue'],
+              ['change'],
+            ],
+          },
+          {
+            id: 'b-1g-sidelines',
+            label: 'Being a passive outsider/observer rather than an active participant',
+            keywordGroups: [
+              ['observer'],
+              ['outsider'],
+              ['passive'],
+              ['uninvolved'],
+              ['distance'],
+              ['participa'],
+            ],
+          },
+        ],
+        modelAnswer:
+          '"Reading the river’s shifting voice" means interpreting subtle changes in the rushing water’s sound and force to judge danger; "watching from the sidelines" means remaining a passive outsider instead of an active participant.',
+        examinerNote: '1 mark per accurate contextual paraphrase.',
+      },
+      {
+        id: 'm2b-q1h',
+        code: 'Q1(h)',
+        targetParagraphs: [1, 4, 7],
+        maxMarks: 3,
+        questionType: 'own_words_r1_r2',
+        requiresOwnWords: true,
+        commandBadge: '3 Marks · Whole-Text 3-Feeling Synthesis (Own Words)',
+        questionText:
+          'Using your own words, explain three distinct feelings Sadia experiences at different stages of her visit ([¶1]–[¶7]) and what causes each feeling.',
+        pointAnchors: [
+          {
+            id: 'b-1h-early-amusement',
+            label:
+              'Initial mild scepticism/amusement assuming Karim was merely clinging to outdated paper ([¶1])',
+            keywordGroups: [
+              ['sceptic'],
+              ['skeptic'],
+              ['amuse'],
+              ['doubt'],
+              ['dismiss'],
+              ['old-fashioned'],
+            ],
+          },
+          {
+            id: 'b-1h-mid-awe',
+            label:
+              'Mid-visit breathless awe/admiration watching him handle the blackout and roaring sluice ([¶4])',
+            keywordGroups: [
+              ['awe'],
+              ['admir'],
+              ['wonder'],
+              ['impressed'],
+              ['amaz'],
+              ['respect'],
+            ],
+          },
+          {
+            id: 'b-1h-end-pride',
+            label:
+              'Final deep pride and sense of belonging when gifted the spare key ([¶7])',
+            keywordGroups: [
+              ['proud'],
+              ['pride'],
+              ['belong'],
+              ['trusted'],
+              ['honour'],
+              ['honor'],
+              ['purpose'],
+            ],
+          },
+        ],
+        modelAnswer:
+          'Early on, Sadia feels mild doubt and amusement, assuming her grandfather clings to old notebooks out of habit. Watching him calmly manage the roaring floodgates during the screen failure turns that scepticism into breathless awe and respect. Finally, receiving the spare brass key fills her with enduring pride and a true sense of belonging.',
+        examinerNote:
+          'Official 1123 Q1(h) 3-feeling synthesis: 1 mark per distinct stage feeling + own-words trigger.',
       },
       {
         id: 'm2b-q3b',
         code: 'Q3(b)',
-        targetParagraphs: [2, 3],
+        targetParagraphs: [2, 3, 5, 7],
         maxMarks: 5,
         questionType: 'attitude_q3b_5m',
         requiresOwnWords: false,
-        commandBadge: '5 Marks · Implicit Attitude',
+        commandBadge: '5 Marks · Q3(b) In-Role Perspective / Implicit Attitude',
         questionText:
-          'What does the extract imply about Grandfather Karim’s true attitude toward his duty and toward Sadia?',
+          'Imagine you are Sadia replying to a classmate who insists modern sensors make veteran keepers like Karim unnecessary (or write analytically). Explain your attitude toward Grandfather Karim’s duty and mentorship, supporting your response with passage clues.',
         pointAnchors: [
           {
             id: 'vigilant-duty',
-            label: 'Deeply dutiful and stoic, prioritizing inspection over physical comfort',
+            label:
+              'Deeply dutiful and stoic, refusing physical comfort to feel gate vibrations',
             keywordGroups: [
               ['dutiful'],
               ['stoic'],
@@ -2537,63 +3424,97 @@ const OB8_M2_FORM_B: OlevelArenaSimulationPack = {
             ],
           },
           {
+            id: 'calm-generous',
+            label:
+              'Never smug during the monitor failure—calmly rescues the crisis without mocking junior staff',
+            keywordGroups: [
+              ['calm'],
+              ['blackout'],
+              ['humble'],
+              ['digni'],
+              ['mock'],
+              ['panick'],
+            ],
+          },
+          {
             id: 'pride-mentor',
-            label: 'Secretly proud and encouraging mentor despite gruff teasing',
+            label:
+              'Secretly proud and encouraging mentor despite gruff teasing—leaving the brass key',
             keywordGroups: [
               ['proud'],
               ['pride'],
               ['mentor'],
               ['gentle'],
               ['brass key'],
+              ['ruler'],
             ],
           },
         ],
         attitudeLexicon: [
+          'admiring',
+          'respectful',
           'dutiful',
           'stoic',
           'proud',
           'vigilant',
           'affectionate',
-          'patient',
+          'grateful',
         ],
         modelAnswer:
-          'Karim is deeply dutiful, stoic, and quietly proud of Sadia. He "refused the spare stool" despite aching knees, showing steadfast vigilance on the catwalk because he values river safety over personal comfort. Although he grumbles gruffly about hurried graduates, sliding her the "spare brass key" and gently slowing the ruler implies warm encouragement and deep pride in passing on his craft.',
-        examinerNote: 'Identify implicit pride and stoic vigilance using concrete clues.',
+          'Speaking as Sadia, I feel immense admiration and deep respect for Grandfather Karim’s stoic vigilance and quiet mentorship. He "waved away the folding wooden stool" despite arthritic knees because he puts village safety before comfort, and when the telemetry failed he stepped in calmly without mocking the nervous operator. Although he teases graduates gruffly, gently slowing his wooden ruler and leaving the "spare brass key" on my notebook proves his fierce pride and generous trust in passing on practical wisdom.',
+        examinerNote:
+          'Full 5/5 rewards stance label + textual proof + implicit motivation in either in-role or analytical voice.',
       },
     ],
     spokenDefenseQuestion:
-      'Why does Karim’s slowing of the ruler contradict his grumbling about young graduates?',
+      'Why does Karim fussing with his thermos latch at the end confirm his unspoken affection for Sadia?',
   },
   paper1WritersEffectsSpec: {
     mode: 'writers_effects_zoom',
     paperLabel: 'Section A · Q2 Writer’s Language Effects (9 Marks)',
-    examConditionLabel: 'Select 3 High-Yield Phrases · 3-Step Connotation Zoom',
-    passageTitle: 'Text A Spotlight ([¶2]): The Floodgate Keeper’s Ledger',
+    examConditionLabel: '1123 Q2(a)–(e) 5-Part Use of Language · 9 Marks',
+    passageTitle: 'Text A Spotlight ([¶2] & [¶4]): The Floodgate Keeper’s Ledger',
     passageIntro:
-      'Explain how language in [¶2] conveys the menacing power of the canal floodwater and aging infrastructure.',
+      'Re-read Spotlight Paragraphs [¶2] and [¶4] below and answer Q2(a)–2(e) (or use the 0500 Holistic view).',
     paragraphs: [
       {
         id: 'm2b-w2',
         number: 2,
         label: '[¶2]',
-        text: 'As dusk darkened the concrete piers, brown water surged furiously against the iron sluices and hissed through every rusted seam.',
+        text: 'As dusk darkened the weathered concrete piers, silt-thick brown water surged furiously against the riveted iron sluices and hissed through every rusted seam like a cornered beast testing weak bars. Karim stepped squarely onto the vibrating steel catwalk, shining his heavy brass torch down along each tensioned winch cable while counting the gear teeth aloud before nodding quietly to the nervous junior operator. Damp spray soaked the cuffs of his grey waistcoat and stiffened his arthritic knees against the wind, yet he waved away the folding wooden stool I carried out from the hut, insisting that a keeper who sits loses the tremor of the gates beneath his boots.',
+        isSpotlightExtract: true,
+      },
+      {
+        id: 'm2b-w4',
+        number: 4,
+        label: '[¶4]',
+        text: 'Standing beside the trembling handrailing as the giant iron counterweights groaned upward, I felt my earlier scepticism evaporate into breathless awe. Below our boots, trapped brown current tore loose beneath the rising steel lip in a boiling white curtain that shook the masonry walkway like distant thunder. Overhead, rain hammered sideways across the sodium floodlights while dark branches and uprooted reeds spun swiftly through the opened bay instead of piling against the central pier. Karim stood completely still beside the manual gauge wheel, his face glistening with cool spray, reading the river’s shifting voice with calm concentration that made every tablet in the office feel fragile.',
         isSpotlightExtract: true,
       },
     ],
     writersEffectsSpec: {
       maxMarks: 9,
-      targetParagraphNumbers: [2],
+      targetParagraphNumbers: [2, 4],
       requiredQuoteCount: 3,
-      overviewTargetKeywords: ['menace', 'pressure', 'aging', 'power', 'danger', 'tension'],
+      overviewTargetKeywords: [
+        'menace',
+        'pressure',
+        'power',
+        'danger',
+        'tension',
+        'awe',
+        'violent',
+        'calm',
+      ],
       overviewInstruction:
-        'Summarize the overall atmosphere of mounting pressure and threatening flood force in 1–2 sentences.',
+        'Summarize the overall atmosphere of violent hydraulic force contrasted with awe and steady calm in 1–2 sentences.',
       analysisInstruction:
         'Pick 3 high-yield phrases and analyze Meaning -> Connotation -> Reader Effect.',
       quoteBank: [
         {
           id: 'm2b-q-surged',
           paragraphNumber: 2,
-          quoteText: 'surged furiously against the iron sluices',
+          quoteText: 'surged furiously against the riveted iron sluices',
           isHighYield: true,
           connotationKeywords: ['violent', 'angry', 'force', 'attack', 'unstoppable'],
           effectFamilyLabel: 'Violent hydraulic force',
@@ -2607,72 +3528,297 @@ const OB8_M2_FORM_B: OlevelArenaSimulationPack = {
           effectFamilyLabel: 'Predatory leak pressure',
         },
         {
-          id: 'm2b-q-darkened',
-          paragraphNumber: 2,
-          quoteText: 'dusk darkened the concrete piers',
+          id: 'm2b-q-boiling',
+          paragraphNumber: 4,
+          quoteText: 'a boiling white curtain',
           isHighYield: true,
-          connotationKeywords: ['shadow', 'foreboding', 'vision', 'ominous', 'night'],
-          effectFamilyLabel: 'Gathering foreboding',
+          connotationKeywords: ['volcan', 'turbulen', 'blinding', 'envelop', 'violent', 'power'],
+          effectFamilyLabel: 'Overwhelming roaring cascade',
         },
         {
           id: 'm2b-q-d1',
           paragraphNumber: 2,
-          quoteText: 'on the catwalk',
+          quoteText: 'the folding wooden stool',
           isHighYield: false,
-          distractorReason: 'Plain location noun without emotive force.',
+          distractorReason: 'Plain physical object without intense figurative imagery.',
+          connotationKeywords: [],
+          effectFamilyLabel: 'Plain factual detail',
+        },
+        {
+          id: 'm2b-q-d2',
+          paragraphNumber: 4,
+          quoteText: 'beside the manual gauge wheel',
+          isHighYield: false,
+          distractorReason: 'Neutral location description rather than charged diction.',
           connotationKeywords: [],
           effectFamilyLabel: 'Plain factual detail',
         },
       ],
       modelOverview:
-        'The writer creates foreboding tension by portraying the floodwater as a hostile, relentless force testing aging steel barriers as night closes in.',
+        'The writer creates foreboding tension and breathless awe by portraying the floodwater as a furious living predator testing aging iron barriers.',
       modelZoomAnalysis:
-        '"Surged furiously" personifies the river with violent anger, suggesting an aggressive attack pounding against the gates. "Hissed through every rusted seam" evokes a menacing serpent forcing its way through decaying metal, heightening fear of structural failure. Meanwhile, "dusk darkened" drains visibility from the concrete piers, deepening ominous foreboding as darkness falls.',
+        '"Surged furiously" personifies the river with violent anger, suggesting an aggressive attack pounding against the gates. "Hissed through every rusted seam" evokes a menacing serpent forcing its way through decaying metal, heightening fear of structural failure. Finally, "a boiling white curtain" conveys scalding turbulence and blinding spray erupting beneath the gate, immersing the reader in thunderous awe.',
+      cambridge1123Q2SubQuestions: [
+        {
+          id: 'm2b-q2a',
+          code: '2(a)',
+          targetParagraphNumber: 2,
+          maxMarks: 1,
+          kind: 'given_quote_effect',
+          givenQuote: 'surged furiously',
+          questionText:
+            'What does the phrase "surged furiously" suggest about the river water in Paragraph 2?',
+          pointAnchors: [
+            {
+              id: 'm2b-2a-anchor',
+              label: 'Personifies the floodwater with violent, uncontrollable rage attacking the barrage',
+              keywordGroups: [
+                ['anger'],
+                ['angry'],
+                ['rage'],
+                ['violen'],
+                ['attack'],
+                ['aggress'],
+                ['hostile'],
+                ['unstoppable'],
+              ],
+            },
+          ],
+          modelAnswer:
+            '"Surged furiously" personifies the rising river with violent, hostile rage as though deliberately attacking the iron gates.',
+          examinerNote: '1 mark for capturing angry personification / violent force.',
+        },
+        {
+          id: 'm2b-q2b',
+          code: '2(b)',
+          targetParagraphNumber: 2,
+          maxMarks: 1,
+          kind: 'given_quote_effect',
+          givenQuote: 'like a cornered beast testing weak bars',
+          questionText:
+            'Why does the writer compare the trapped water to "a cornered beast testing weak bars"?',
+          pointAnchors: [
+            {
+              id: 'm2b-2b-anchor',
+              label: 'Suggests desperate, savage danger probing aging metal for a breaking point',
+              keywordGroups: [
+                ['desperat'],
+                ['savage'],
+                ['predator'],
+                ['escape'],
+                ['break'],
+                ['danger'],
+                ['menac'],
+                ['fragil'],
+              ],
+            },
+          ],
+          modelAnswer:
+            'It suggests savage, desperate menace probing the aging iron sluices for any weak point to burst free.',
+          examinerNote: '1 mark for savage/predatory threat against vulnerable aging barriers.',
+        },
+        {
+          id: 'm2b-q2c',
+          code: '2(c)',
+          targetParagraphNumber: 4,
+          maxMarks: 2,
+          kind: 'given_quote_effect',
+          givenQuote: 'giant iron counterweights groaned upward',
+          questionText:
+            'Give two impressions created by the phrase "giant iron counterweights groaned upward" in Paragraph 4.',
+          pointAnchors: [
+            {
+              id: 'm2b-2c-a1',
+              label: 'Conveys immense physical weight and monumental industrial scale',
+              keywordGroups: [
+                ['heavy'],
+                ['weight'],
+                ['massive'],
+                ['immense'],
+                ['scale'],
+                ['colossal'],
+              ],
+            },
+            {
+              id: 'm2b-2c-a2',
+              label: 'Personifies the aging machinery straining painfully under fierce pressure',
+              keywordGroups: [
+                ['pain'],
+                ['strain'],
+                ['effort'],
+                ['aging'],
+                ['struggl'],
+                ['suffer'],
+                ['tension'],
+              ],
+            },
+          ],
+          modelAnswer:
+            'First, it emphasizes immense mechanical weight and scale; second, "groaned" personifies the aging iron straining painfully under relentless flood pressure.',
+          examinerNote: '1 mark for immense weight/scale + 1 mark for painful strain/effort.',
+        },
+        {
+          id: 'm2b-q2d',
+          code: '2(d)',
+          targetParagraphNumber: 4,
+          maxMarks: 2,
+          kind: 'given_quote_effect',
+          givenQuote: 'rain hammered sideways across the sodium floodlights',
+          questionText:
+            'Explain two impressions created by "rain hammered sideways" in Paragraph 4.',
+          pointAnchors: [
+            {
+              id: 'm2b-2d-a1',
+              label: 'Relentless, forceful pounding impact like heavy blows',
+              keywordGroups: [
+                ['force'],
+                ['pound'],
+                ['blow'],
+                ['relentless'],
+                ['violen'],
+                ['beat'],
+                ['strike'],
+              ],
+            },
+            {
+              id: 'm2b-2d-a2',
+              label: 'Fierce gale winds driving rain horizontally, leaving zero shelter',
+              keywordGroups: [
+                ['gale'],
+                ['wind'],
+                ['horizontal'],
+                ['exposed'],
+                ['shelter'],
+                ['harsh'],
+                ['hostile'],
+              ],
+            },
+          ],
+          modelAnswer:
+            'First, "hammered" conveys relentless, forceful pounding like heavy tool blows; second, "sideways" shows fierce gale winds driving rain horizontally so nobody on the catwalk has shelter.',
+          examinerNote: '1 mark for forceful pounding impact + 1 mark for fierce horizontal exposure.',
+        },
+        {
+          id: 'm2b-q2e',
+          code: '2(e)',
+          targetParagraphNumber: 4,
+          maxMarks: 3,
+          kind: 'candidate_raw_phrase_and_effect',
+          questionText:
+            'Re-read Paragraph 4 ([¶4]). Copy ONE short phrase (2–6 words) of your own choice from Paragraph 4 that creates a strong impression of overwhelming river power or suspense, and explain its literal meaning and effect.',
+          pointAnchors: [
+            {
+              id: 'm2b-2e-lit',
+              label: 'Explains literal physical scene beneath or around the opened gate accurately',
+              keywordGroups: [
+                ['water'],
+                ['current'],
+                ['spray'],
+                ['walkway'],
+                ['gate'],
+                ['foam'],
+                ['rail'],
+              ],
+            },
+            {
+              id: 'm2b-2e-eff',
+              label: 'Unpacks exact connotation and emotional impact (awe, turbulence, dread)',
+              keywordGroups: [
+                ['turbulen'],
+                ['scald'],
+                ['volcan'],
+                ['awe'],
+                ['dread'],
+                ['power'],
+                ['violen'],
+                ['trembl'],
+                ['fear'],
+                ['tension'],
+              ],
+            },
+          ],
+          acceptedRawPhrases: [
+            {
+              phrase: 'boiling white curtain',
+              connotationKeywords: ['turbulen', 'scald', 'volcan', 'blinding', 'envelop', 'power', 'awe', 'violent'],
+            },
+            {
+              phrase: 'tore loose beneath',
+              connotationKeywords: ['violent', 'unleashed', 'beast', 'rip', 'unstoppable', 'power', 'dread'],
+            },
+            {
+              phrase: 'trembling handrailing',
+              connotationKeywords: ['fear', 'fragil', 'nervous', 'vulnerab', 'tension', 'shiver', 'dread'],
+            },
+            {
+              phrase: 'shook the masonry walkway',
+              connotationKeywords: ['earthquake', 'power', 'immense', 'thunder', 'fragil', 'awe', 'tension'],
+            },
+          ],
+          modelSelectedPhrase: 'boiling white curtain',
+          modelAnswer:
+            'Literally describing foam-churned floodwater rushing under the lifted gate, "boiling" carries violent, scalding connotations of unstoppable volcanic turbulence while "curtain" suggests blinding spray swallowing sight, leaving the reader in breathless awe.',
+          examinerNote:
+            '1 mark for valid 2–6 word verbatim phrase from [¶4] + 2 marks for literal meaning, precise connotation, and reader effect.',
+        },
+      ],
     },
     spokenDefenseQuestion:
-      'What predatory connotation makes "hissed" stronger than "leaked"?',
+      'What predatory connotation makes "hissed" far stronger than "leaked"?',
   },
   paper1SummarySpec: {
     mode: 'summary_and_precis_compression',
     paperLabel: 'Section B · Text B Continuous Summary (Q3a <= 150 Words)',
-    examConditionLabel: 'Hard 150-Word Cutoff · Continuous Own-Words Prose',
+    examConditionLabel: 'Full-Scale Text B (~590w -> <=150w) · Hard Cutoff',
     passageTitle: 'Text B: Community Rainwater Recharge Wells (Form B)',
     passageIntro:
-      'Summarize the benefits and operational hurdles of urban rainwater recharge wells in <=150 words of continuous prose.',
+      'Summarize the benefits AND operational hurdles of urban rainwater recharge wells in <=150 words of continuous prose (~4:1 compression).',
     paragraphs: [
       {
         id: 'm2b-s1',
         number: 1,
         label: '[¶1]',
-        text: 'Faced with falling underground water tables and sudden monsoon street flooding, civic groups are installing shallow rainwater recharge wells beneath neighbourhood parks. By channelling rooftop runoff through gravel filters into aquifers, wells simultaneously clear flooded lanes faster and replenish depleted groundwater reserves. Local mosques and schools that capture clean monsoon flow also cut summer water-tanker expenses significantly.',
+        text: 'Across rapidly expanding metropolitan suburbs of Lahore, Rawalpindi, and Quetta, decades of unrestricted tube-well pumping and concrete paving have pushed underground aquifers downward by nearly a metre every year, forcing municipal water boards to drill ever deeper boreholes at rising electricity costs. Ironically, the same impermeable concrete roads and tiled driveways that prevent rainfall from soaking naturally into earth also trap sudden July cloudbursts in waist-deep street pools that halt school buses and flood ground-floor shops. To tackle both crises at once, civic engineering groups are installing shallow rainwater recharge wells beneath neighbourhood parks and school courtyards. By channelling rooftop runoff through graded gravel-and-sand filters directly into permeable soil strata, these wells simultaneously clear flooded lanes much faster and replenish depleted groundwater reserves beneath the locality.',
       },
       {
         id: 'm2b-s2',
         number: 2,
         label: '[¶2]',
-        text: 'Because recharge shafts sit underground beneath existing lawns, they preserve precious open play spaces and cost far less than constructing concrete storm-drain tunnels. Volunteer youth committees can map rooftop downspouts rapidly, fostering strong neighbourhood ownership of local water conservation.',
+        text: 'Last August, retired schoolmaster Tariq Mahmood helped residents of Gulberg Block C connect twelve mosque and school downspouts to a twin-chamber pit beside their cricket net; during a single ninety-millimetre night storm, the courtyard emptied in twenty minutes instead of staying submerged until noon. Neighbouring shopkeepers who used to stack sandbags outside shoe cupboards each July reported dry thresholds for the first time in a decade. Beyond relieving storm congestion, local mosques, clinics, and schools that capture and store clean monsoon flow in paired underground sumps cut their expensive summer water-tanker bills significantly during dry May and June months, freeing modest community budgets for classroom fans, water coolers, and library repairs.',
       },
       {
         id: 'm2b-s3',
         number: 3,
         label: '[¶3]',
-        text: 'Yet hydrologists warn that untreated oily street runoff can contaminate clean aquifers if first-flush silt traps are omitted. Sand and pebble filter beds clog with plastic litter unless cleared before every rainy season. In addition, clay-heavy soil pockets absorb water slowly, and dense older quarters often lack public courtyard space for digging.',
+        text: 'Urban planners also highlight two strong spatial and financial advantages over conventional grey infrastructure when pitching recharge schemes to provincial finance committees. Because recharge shafts and settling chambers sit entirely underground beneath existing grass lawns, children’s swings, and evening walking tracks, they preserve scarce open play spaces that dense suburbs cannot afford to sacrifice. Financially, municipal audits show that installing a network of fifty decentralised neighbourhood wells across residential wards costs a fraction of excavating massive concrete storm-drain tunnels beneath busy arterial avenues where traffic diversions paralyse commerce for years. Equally encouraging, volunteer youth committees and high-school geography clubs can map rooftop gutters, inspect strainers, and monitor water gauges rapidly, fostering genuine neighbourhood ownership of local water conservation.',
+      },
+      {
+        id: 'm2b-s4',
+        number: 4,
+        label: '[¶4]',
+        text: 'Despite impressive pilot charts presented at the 2024 National Water Forum, hydrologists caution that poorly supervised recharge pits can create serious underground hazards if neighbourhoods rush construction without testing local drainage lines. If street-level gutters carrying motor oil, workshop grease, or raw sewage feed directly into a shaft without properly sized first-flush silt traps, untreated oily street runoff can contaminate clean drinking aquifers for decades. Maintenance neglect poses an equally routine threat across busy residential blocks: fine sand and pebble filter beds clog quickly with shredded plastic wrappers, fallen leaves, and silt unless residents open the inspection covers and clear debris before every rainy season arrives.',
+      },
+      {
+        id: 'm2b-s5',
+        number: 5,
+        label: '[¶5]',
+        text: 'Geological variation and historic urban density impose two final practical limits on citywide expansion that optimistic brochures rarely emphasize. Hydrological boring maps reveal that clay-heavy soil pockets across older floodplain districts absorb percolating water sluggishly, causing poorly sited shafts to overflow back onto pavements during prolonged cloudbursts unless deeper bore pipes are funded by municipal water authorities. Meanwhile, inside tightly packed historic walled quarters where narrow brick lanes leave barely two metres between opposite doorways, communities often lack open public courtyard space for digging settling chambers and recharge pits safely away from aging house foundations, utility lines, and buried fibre cables.',
       },
     ],
     summaryPrecisSpec: {
       maxReadingMarks: 10,
       maxWritingMarks: 10,
       hardWordCeiling: 150,
-      recommendedMinWords: 90,
+      recommendedMinWords: 95,
       requiresPrecisTitle: false,
       taskInstruction:
-        'Summarize advantages and drawbacks of rainwater recharge wells in <=150 words of continuous own-words prose.',
+        'Summarize advantages and drawbacks of community rainwater recharge wells in <=150 words of continuous own-words prose. Omit anecdotes and conference details; zero bullets or personal opinions.',
       contentPoints: [
         {
           id: 'b1',
           label: 'Drains flooded monsoon lanes faster',
           paragraphNumber: 1,
-          keywordGroups: [['flood'], ['street', 'drain'], ['monsoon', 'runoff']],
+          keywordGroups: [['flood'], ['street', 'drain'], ['monsoon', 'runoff'], ['rain-soaked']],
         },
         {
           id: 'b2',
@@ -2683,50 +3829,50 @@ const OB8_M2_FORM_B: OlevelArenaSimulationPack = {
         {
           id: 'b3',
           label: 'Cuts summer water-tanker costs for schools/mosques',
-          paragraphNumber: 1,
+          paragraphNumber: 2,
           keywordGroups: [['tanker'], ['water', 'cost'], ['expense']],
         },
         {
           id: 'b4',
           label: 'Sits underground preserving open park space',
-          paragraphNumber: 2,
-          keywordGroups: [['park'], ['open', 'space'], ['underground']],
+          paragraphNumber: 3,
+          keywordGroups: [['park'], ['open', 'space'], ['underground'], ['lawn']],
         },
         {
           id: 'b5',
           label: 'Cheaper than concrete storm tunnels',
-          paragraphNumber: 2,
-          keywordGroups: [['cheaper'], ['cost', 'less'], ['tunnel']],
+          paragraphNumber: 3,
+          keywordGroups: [['cheaper'], ['cost', 'less'], ['tunnel'], ['fraction']],
         },
         {
           id: 'b6',
           label: 'Builds local youth and community ownership',
-          paragraphNumber: 2,
-          keywordGroups: [['community'], ['volunteer'], ['ownership']],
+          paragraphNumber: 3,
+          keywordGroups: [['community'], ['volunteer'], ['ownership'], ['youth']],
         },
         {
           id: 'b7',
           label: 'Unfiltered oily runoff risks polluting aquifers',
-          paragraphNumber: 3,
+          paragraphNumber: 4,
           keywordGroups: [['contaminat'], ['pollut'], ['oily']],
         },
         {
           id: 'b8',
           label: 'Plastic litter clogs gravel filters without pre-rain cleaning',
-          paragraphNumber: 3,
-          keywordGroups: [['clog'], ['litter'], ['filter']],
+          paragraphNumber: 4,
+          keywordGroups: [['clog'], ['litter'], ['filter'], ['plastic']],
         },
         {
           id: 'b9',
           label: 'Clay-rich soil slows absorption',
-          paragraphNumber: 3,
+          paragraphNumber: 5,
           keywordGroups: [['clay'], ['absorb', 'slow']],
         },
         {
           id: 'b10',
           label: 'Crowded historic quarters lack digging space',
-          paragraphNumber: 3,
-          keywordGroups: [['lack', 'space'], ['dense', 'quarter'], ['courtyard']],
+          paragraphNumber: 5,
+          keywordGroups: [['lack', 'space'], ['dense', 'quarter'], ['courtyard'], ['historic']],
         },
       ],
       distractorTraps: [
@@ -2736,9 +3882,15 @@ const OB8_M2_FORM_B: OlevelArenaSimulationPack = {
           triggerKeywords: ['i think', 'in my opinion'],
           explanation: 'Keep summaries strictly objective.',
         },
+        {
+          id: 'bd2',
+          label: 'Anecdote / forum mention (Gulberg Block C)',
+          triggerKeywords: ['tariq mahmood', 'gulberg block c', 'cricket net'],
+          explanation: 'Exclude personal anecdotes and focus on general points.',
+        },
       ],
       modelSummaryText:
-        'Neighbourhood recharge shafts drain rain-soaked lanes swiftly while refilling shrinking underground water tables. Mosques and campuses harvesting storm flow also trim summer tanker costs markedly. Placed beneath existing parks, these buried pits safeguard public lawns, cost far less than concrete storm tunnels, and inspire local youth involvement in conservation. Still, several hazards exist. Unfiltered oily road runoff can contaminate aquifers without silt traps, and discarded plastic blocks pebble filter layers unless cleared annually before storms. Moreover, dense clay earth absorbs rainfall slowly, while tightly packed historic quarters often lack open courtyard ground for excavation.',
+        'Neighbourhood recharge shafts drain rain-soaked lanes swiftly while refilling shrinking underground water tables. Mosques and campuses harvesting storm flow also trim summer tanker expenses markedly. Placed beneath existing parks, these buried pits safeguard public lawns, cost far less than concrete storm tunnels, and inspire local youth involvement in conservation. Still, several hazards exist. Unfiltered oily road runoff can contaminate aquifers without silt traps, and discarded plastic blocks pebble filter layers unless cleared annually before storms. Moreover, dense clay earth absorbs rainfall slowly, while tightly packed historic quarters often lack open courtyard ground for excavation.',
     },
     spokenDefenseQuestion:
       'Which two operational risks would you highlight first to a municipal engineer?',
@@ -2752,7 +3904,7 @@ const OB8_M3_FORM_A: OlevelArenaSimulationPack = {
   examCodeLabel: 'Cambridge 1123 / 0500 · Paper 2 (50 Marks)',
   paperTitle: 'Paper 2 Directed Writing & Composition — Form A (Phone Lockboxes & Dawn Market)',
   examinerBriefingNote:
-    'Spend 60 minutes on Section A Directed Speech (250–350w) and 60 minutes on Section B Descriptive/Narrative Composition (350–450w), holding 5 minutes for W5 comma-splice & tense proofreading.',
+    'Spend 60 minutes on Section A Directed Speech (250–350w across ~430w dual stimuli) and 60 minutes on Section B Composition (choose 1 of 4 titles: 2 Descriptive, 2 Narrative; 350–450w).',
   durationMin: 120,
   maxMarks: 50,
   defaultTrack: 'cambridge_1123',
@@ -2760,36 +3912,38 @@ const OB8_M3_FORM_A: OlevelArenaSimulationPack = {
     mode: 'directed_writing',
     defaultTab: 'timed_studio',
     paperLabel: 'Section A · Compulsory Directed Speech (25 Marks)',
-    examConditionLabel: '250–350 Words · Evaluate Both Stimulus Texts',
+    examConditionLabel: '250–350 Words · Evaluate Both Stimulus Texts (~430w)',
     directedSpec: {
       genre: 'speech',
       audienceLabel: 'Secondary School Assembly & Parents',
       registerLabel: 'Engaging, Persuasive Spoken Assembly Register',
       maxReadingMarks: 10,
       maxWritingMarks: 15,
-      minWords: 160,
-      maxWords: 380,
+      minWords: 250,
+      maxWords: 360,
       formatChecklist: [
         'Open by addressing students/teachers/parents directly (zero "Dear Sir")',
         'Weigh and counter claims from BOTH texts decisively',
         'Use modern persuasive register with zero colonial clichés',
       ],
       taskInstruction:
-        'Write a speech to your school assembly arguing whether morning magnetic phone lockboxes should replace informal classroom phone rules. Evaluate both stimulus opinions directly.',
+        'Write a speech (250–350 words) to your school assembly arguing whether morning magnetic phone lockboxes should replace informal classroom phone rules. Evaluate both stimulus opinions directly.',
       stimulusTexts: [
         {
           id: 'm3a-t1',
           label: 'Text 1 · Principal’s Pilot Briefing',
           authorVoice: 'School Administration',
-          text: 'Schools piloting magnetic morning phone pouches reported a thirty-five percent drop in classroom interruptions and livelier lunchtime conversations. Teachers no longer waste ten minutes per period policing screens hidden beneath desks.',
-          hiddenFlawHint: 'Does not address pouch purchase costs or emergency commute needs.',
+          text: 'Across twelve secondary campuses that piloted sealed magnetic phone pouches at morning registration last year, department heads recorded a thirty-five percent drop in classroom interruptions and measurably stronger mock-exam stamina among Year 10 and Year 11 cohorts. Teachers reported recovering almost ten instructional minutes per period that were previously lost to policing glowing screens hidden inside pencil cases or underneath exam desks. Equally striking, dining-hall supervisors observed livelier face-to-face lunchtime conversations and a marked decline in covert playground filming that had fuelled online bullying disputes during the previous winter term. School counsellors added that Year 9 and Year 10 learners slept better on weeknights once daytime notification habits cooled down, while headteachers noted fewer parent complaints about lunchtime cyberbullying incidents. Administrators argue that removing the physical temptation of constant notifications frees adolescents from the silent anxiety of monitoring group chats every five minutes during demanding revision weeks. While critics complain about the initial vendor fee of twenty-two hundred rupees per pouch, pilot schools insist that cleaner behaviour records, calmer corridors, and higher lesson participation easily justify the outlay—and note that magnetic unlocking stations installed beside every exit gate allow pupils to reopen their devices inside thirty seconds once the final afternoon bell rings, keeping dismissal queues swift and orderly across busy campuses.',
+          hiddenFlawHint:
+            'Overlooks lost/damaged pouch replacement costs, exit-gate bottlenecks at dismissal, and genuine mid-day commute emergencies.',
         },
         {
           id: 'm3a-t2',
           label: 'Text 2 · Student Council Op-Ed',
           authorVoice: 'Year 11 Representative',
-          text: 'Locking devices away treats sixteen-year-olds like toddlers and leaves bus commuters anxious if family pickup times change. Instead of pricey pouches, schools should simply teach digital self-control.',
-          hiddenFlawHint: 'Ignores how addictive alert algorithms undermine willpower alone.',
+          text: 'Sealing sixteen-year-olds’ smartphones inside rigid fabric pouches at the front gate treats responsible examination candidates like untrustworthy toddlers rather than young adults preparing for university independence. Over sixty percent of our senior cohort commute across congested city roads by shared van or public coach; when sudden afternoon rainstorms, roadblocks, or family emergencies shift pickup schedules, parents depend on direct messages rather than a perpetually engaged school switchboard. Furthermore, charging families over two thousand rupees for branded pouches—and imposing hefty fines if a clasp breaks—places an unfair hidden tax on households already stretched by textbooks and board registration fees. Several teachers also rely on personal devices for quick bilingual dictionary checks, QR worksheet scans, and recorded oral homework when campus computer labs are fully booked. Parent surveys circulated last spring confirmed that most families favour transparent rules over blanket confiscation, noting that students still need guided practice managing devices responsibly before entering college lecture halls. Rather than funding an expensive corporate lock-and-key system that merely teaches students to hide spare handsets in their lockers, the school should focus on clear classroom etiquette, honest digital self-control workshops, and firm consequences only for individuals who repeatedly misuse screens during teaching time.',
+          hiddenFlawHint:
+            'Underestimates how engineered notification algorithms defeat individual willpower alone and ignores how quiet peer pressure undermines voluntary rules.',
         },
       ],
       synthesisAnchors: [
@@ -2801,43 +3955,49 @@ const OB8_M3_FORM_A: OlevelArenaSimulationPack = {
             ['interrupt'],
             ['distract'],
             ['teaching', 'time'],
+            ['instructional'],
           ],
         },
         {
           id: 'a2',
-          label: 'Healthier face-to-face lunchtime social connection',
+          label: 'Healthier face-to-face lunchtime social connection & reduced filming/bullying',
           sourceTextId: 'm3a-t1',
           keywordGroups: [
             ['lunch'],
             ['conversation'],
             ['face-to-face'],
+            ['bullying'],
+            ['filming'],
           ],
         },
         {
           id: 'a3',
-          label: 'Commuter parent emergency contact concern',
+          label: 'Commuter parent emergency contact & pouch cost burden on families',
           sourceTextId: 'm3a-t2',
           keywordGroups: [
             ['commut'],
             ['emergency'],
             ['pickup'],
             ['parent'],
+            ['cost'],
+            ['fee'],
           ],
         },
         {
           id: 'a4',
-          label: 'Critique of willpower-only self-control vs. practical lockbox safeguard',
+          label: 'Critique of willpower-only self-control vs. practical classroom lockbox safeguard',
           sourceTextId: 'm3a-t2',
           keywordGroups: [
             ['self-control'],
             ['willpower'],
             ['pouch'],
             ['lockbox'],
+            ['algorithm'],
           ],
         },
       ],
       modelBand5Script:
-        'Good morning fellow students, teachers, and parents. Every week, we lose precious revision minutes to vibrating screens hidden inside pencil cases — yet the answer is neither distrust nor wishful thinking. Supporters of morning magnetic pouches rightly point out that pilot schools cut classroom interruptions dramatically, freeing teachers from policing devices and reviving genuine lunchtime conversations across our courtyard. However, our Student Council raises a fair practical concern: commuters rely on rapid family pickup updates, and heavy-handed rules can make older teenagers feel patronized. Still, claiming that pure willpower alone defeats apps engineered to hijack attention ignores daily reality. Rather than expensive individual pouches or unenforceable honour codes, let us place simple classroom lockboxes beside each teacher’s desk during lessons while keeping the school office emergency line open for parent transport changes. That balanced step protects deep focus during periods without leaving any commuter stranded at the gate. Thank you for listening.',
+        'Good morning fellow students, teachers, and parents. Every week, we lose precious revision minutes to vibrating screens tucked inside pencil cases—yet fixing classroom distraction requires neither costly distrust nor naive wishful thinking.\n\nSupporters of sealed morning pouches make an undeniable point: pilot campuses saw sharply fewer lesson disruptions, recovered wasted teaching minutes, and revived genuine lunchtime conversation while curbing covert playground filming. Anyone who has watched a lively science discussion stall while a teacher confiscates a phone knows voluntary honour codes have struggled.\n\nHowever, our Student Council raises practical flaws that administrators gloss over. Requiring parents to purchase pricey magnetic sleeves—plus hefty replacement penalties—adds an unnecessary financial burden when textbooks already stretch household budgets. More urgently, most senior pupils commute across unpredictable city traffic; locking devices away from 7:45 a.m. leaves families anxious whenever sudden rainstorms alter afternoon pickup plans and jams the school switchboard. Nor do rigid gate bans help classes that genuinely need quick audio tools when computer labs are full.\n\nStill, claiming that pure willpower alone can outsmart apps engineered to hijack teenage attention ignores daily experience. Instead of purchasing pricey individual pouches or relying on unenforceable pledges, let us adopt simple wooden classroom lockboxes beside each teacher’s desk: students place muted phones inside at the start of every period, reclaim them during supervised transitions or approved lab tasks, and rely on a dedicated office SMS desk for urgent transport changes. This balanced approach safeguards deep exam focus without treating seniors like toddlers or stranding commuters at the gate. Thank you for listening.',
     },
     redlineChallenge: {
       id: 'm3a-rl',
@@ -2882,8 +4042,8 @@ const OB8_M3_FORM_A: OlevelArenaSimulationPack = {
   paper2CompositionSpec: {
     mode: 'composition_and_essay',
     defaultTab: 'timed_studio',
-    paperLabel: 'Section B · Composition (25 Marks · Descriptive or Narrative)',
-    examConditionLabel: '350–450 Words · Sensory Control & Punctuation Variety',
+    paperLabel: 'Section B · Composition (25 Marks · 2 Descriptive + 2 Narrative Choices)',
+    examConditionLabel: '350–450 Words · Authentic 4-Title Cambridge 1123 Section B',
     compositionSpec: {
       primaryGenre: 'descriptive',
       maxContentMarks: 10,
@@ -2891,7 +4051,7 @@ const OB8_M3_FORM_A: OlevelArenaSimulationPack = {
       minWords: 170,
       maxWords: 480,
       taskInstruction:
-        'Choose ONE title below and compose a disciplined Band 5 Descriptive or Narrative piece (target 350–450 words) with zero melodramatic clichés or comma splices.',
+        'Choose ONE of the 4 Cambridge 1123 titles below (2 Descriptive, 2 Narrative) and compose a disciplined Band 5 piece (target 350–450 words) with zero melodramatic clichés or comma splices.',
       titleOptions: [
         {
           id: 'm3a-c1',
@@ -2901,34 +4061,46 @@ const OB8_M3_FORM_A: OlevelArenaSimulationPack = {
         },
         {
           id: 'm3a-c2',
+          genre: 'descriptive',
+          label: 'Descriptive (Option 2)',
+          titleText: 'Describe an iron river bridge as evening mist settles over commuters below.',
+        },
+        {
+          id: 'm3a-c3',
           genre: 'narrative',
-          label: 'Narrative (Option 2)',
+          label: 'Narrative (Option 3)',
           titleText: 'Write a story centred on a misaddressed parcel left at your doorstep.',
+        },
+        {
+          id: 'm3a-c4',
+          genre: 'narrative',
+          label: 'Narrative (Option 4)',
+          titleText: 'Write a story about a moment when a quiet promise between two siblings was finally tested.',
         },
       ],
       plannerBoxes: [
         {
           id: 'z1',
-          zoneLabel: 'Zone 1 · Establishing Frame',
-          guidance: 'Wide lighting & temperature',
+          zoneLabel: 'Zone 1 · Establishing Frame / Opening Beat',
+          guidance: 'Wide lighting & temperature (or in medias res tension)',
           placeholder: 'Cool pre-dawn blue light above tarpaulin stalls...',
         },
         {
           id: 'z2',
-          zoneLabel: 'Zone 2 · Sound & Scent Layer',
-          guidance: 'Background drone + close sensory cue',
+          zoneLabel: 'Zone 2 · Sound & Motion Layer / Complication',
+          guidance: 'Background drone + close sensory or character cue',
           placeholder: 'Clatter of crates, damp marigold stems...',
         },
         {
           id: 'z3',
-          zoneLabel: 'Zone 3 · Tactile Close-Up',
-          guidance: 'Hands, tools, textures',
+          zoneLabel: 'Zone 3 · Tactile Close-Up / Turning Point',
+          guidance: 'Hands, tools, textures, or pivotal decision',
           placeholder: 'Cold dew on twine, braided jasmine garlands...',
         },
         {
           id: 'z4',
-          zoneLabel: 'Zone 4 · Shifting Light / Resolution',
-          guidance: 'Calm atmospheric shift',
+          zoneLabel: 'Zone 4 · Shifting Light / Quiet Earned Resolution',
+          guidance: 'Calm atmospheric shift or restrained closing gesture',
           placeholder: 'Pale gold touching damp cobblestones...',
         },
       ],
@@ -2990,7 +4162,7 @@ const OB8_M3_FORM_B: OlevelArenaSimulationPack = {
   examCodeLabel: 'Cambridge 1123 / 0500 · Paper 2 (50 Marks)',
   paperTitle: 'Paper 2 Directed Writing & Composition — Form B (Shuttle Lanes & Storm Harbour)',
   examinerBriefingNote:
-    'Zero-overlap Form B Paper 2 sitting testing Formal Letter register (Section A) and Narrative/Descriptive restraint (Section B).',
+    'Zero-overlap full-scale Form B Paper 2 sitting: Formal Letter (Section A, ~430w dual stimuli, 250–350w) and 4-Title Composition (2 Descriptive + 2 Narrative, 350–450w).',
   durationMin: 120,
   maxMarks: 50,
   defaultTrack: 'cambridge_1123',
@@ -2998,66 +4170,68 @@ const OB8_M3_FORM_B: OlevelArenaSimulationPack = {
     mode: 'directed_writing',
     defaultTab: 'timed_studio',
     paperLabel: 'Section A · Compulsory Formal Letter (25 Marks)',
-    examConditionLabel: '250–350 Words · Modern Formal Register (Zero Colonial Clichés)',
+    examConditionLabel: '250–350 Words · Modern Formal Register (~430w Stimuli)',
     directedSpec: {
       genre: 'formal_letter',
       audienceLabel: 'District Transport Director',
       registerLabel: 'Measured Modern Formal Letter',
       maxReadingMarks: 10,
       maxWritingMarks: 15,
-      minWords: 160,
-      maxWords: 380,
+      minWords: 250,
+      maxWords: 360,
       formatChecklist: [
         'Modern salutation ("Dear Director") & sign-off ("Yours sincerely / Yours faithfully")',
         'Weigh both texts critically and propose a realistic phased shuttle plan',
         'Zero "Respected Sir", "I beg to state", or "cope up with"',
       ],
       taskInstruction:
-        'Write a formal letter to the District Transport Director evaluating whether car-free school drop-off zones and shared electric shuttles should be mandated along College Road.',
+        'Write a formal letter (250–350 words) to the District Transport Director evaluating whether car-free school drop-off zones and shared electric shuttles should be mandated along College Road.',
       stimulusTexts: [
         {
           id: 'm3b-t1',
           label: 'Text 1 · Civic Health Coalition Note',
           authorVoice: 'Public Health Group',
-          text: 'Private SUV queues outside schools triple roadside nitrogen emissions at 7:45 a.m. Dedicated school shuttles and 300-metre walking zones protect young lungs and eliminate chaotic double-parking.',
-          hiddenFlawHint: 'Assumes footpaths are shaded and safe in summer heat.',
+          text: 'Air-quality monitors installed along College Road throughout the winter term confirm that idling private SUV queues triple roadside nitrogen-dioxide concentrations between 7:30 and 8:10 a.m., precisely when primary and secondary pupils enter school gates. Paediatric respiratory clinics in the adjoining ward have logged a twenty-eight percent surge in seasonal inhaler prescriptions among students attending street-facing classrooms. Alongside toxic fumes, chaotic double-parking blocks emergency ambulance access and forces twelve-year-olds carrying heavy backpacks to weave blindly between reversing bumpers. School principals further note that morning horns outside boundary walls disrupt first-period assemblies, rattle open laboratory windows, and delay late-arriving science teachers trapped in kerbside bottlenecks. Our coalition therefore urges the District Transport Authority to enforce an immediate 300-metre car-free exclusion perimeter outside all four College Road campuses and replace individual drop-offs with shared electric neighbourhood shuttles staffed by trained drivers. Similar clean-air school zones in two pilot districts eliminated gate gridlock inside three weeks, encouraged brisk ten-minute morning walks that improved first-period alertness, and saved commuters an average of eighteen litres of fuel per household every month. Protecting children’s developing lungs cannot wait indefinitely for universal motorist convenience; bold regulation is the only language congested city arteries respond to when voluntary appeals fail.',
+          hiddenFlawHint:
+            'Assumes footpaths are intact, shaded, and safe in forty-degree heat and ignores how an immediate ban hits lower-income multi-stop families.',
         },
         {
           id: 'm3b-t2',
           label: 'Text 2 · Commuter Parents Petition',
           authorVoice: 'Working Parents Association',
-          text: 'Many families juggle two workplace drop-offs and cannot afford private shuttle fees or walk young children along broken, unshaded footpaths during June heatwaves.',
-          hiddenFlawHint: 'Does not consider municipal shuttle subsidies or footpath repair.',
+          text: 'While every parent along College Road wants cleaner air and calmer mornings, imposing a sudden car-free perimeter next month ignores the daily reality of working households. Thousands of dual-earner families juggle two separate school drop-offs before racing to hospital shifts, banks, or factories across town; forcing parents to park three hundred metres away and escort seven-year-olds on foot adds twenty-five unpredictable minutes to an already strained timetable. Even more troubling is the physical state of College Road’s sidewalks: broken paving slabs, open drainage grates, unshaded stretches under forty-degree June glare, and speeding delivery motorbikes cutting across kerbs make pedestrian approaches genuinely hazardous for younger children. Elderly grandparents who handle afternoon pickups similarly worry that standing outdoors without shaded benches, police crossings, or drinking fountains during humid monsoon months poses genuine health hazards for families travelling from outer suburbs. Meanwhile, private electric-shuttle operators quoted fees exceeding nine thousand rupees per child each month—an impossible expense for families with two or three school-going children—and offered no guaranteed female attendants or GPS arrival alerts. Until the municipality repairs walkways, plants proper shade canopies, and funds affordable, audited public shuttles, punishing private drivers with immediate gate fines will merely push traffic jams into cramped residential side streets.',
+          hiddenFlawHint:
+            'Overlooks phased municipal shuttle subsidies, staggered 20-minute gate windows, and how continuing unchecked SUV idling harms their own children’s health.',
         },
       ],
       synthesisAnchors: [
         {
           id: 'b1',
-          label: 'Roadside air pollution & double-parking hazard',
+          label: 'Roadside air pollution, asthma inhalers & double-parking hazard',
           sourceTextId: 'm3b-t1',
-          keywordGroups: [['emission'], ['pollution'], ['double-parking'], ['lungs']],
+          keywordGroups: [['emission'], ['pollution'], ['double-parking'], ['lungs'], ['inhaler'], ['asthma']],
         },
         {
           id: 'b2',
-          label: 'Working parents’ multi-stop schedule & fee burden',
+          label: 'Working parents’ multi-stop schedule & steep shuttle fee burden',
           sourceTextId: 'm3b-t2',
-          keywordGroups: [['parent'], ['fee'], ['afford'], ['schedule']],
+          keywordGroups: [['parent'], ['fee'], ['afford'], ['schedule'], ['nine thousand']],
         },
         {
           id: 'b3',
-          label: 'Broken/unshaded footpaths in heatwaves',
+          label: 'Broken/unshaded footpaths & speeding motorbikes in heatwaves',
           sourceTextId: 'm3b-t2',
-          keywordGroups: [['footpath'], ['heat'], ['shade']],
+          keywordGroups: [['footpath'], ['sidewalk'], ['heat'], ['shade'], ['drainage']],
         },
         {
           id: 'b4',
-          label: 'Phased shuttle subsidy + footpath upgrade recommendation',
+          label: 'Phased subsidized shuttle pilot + footpath upgrade before gate ban',
           sourceTextId: 'm3b-t1',
-          keywordGroups: [['shuttle'], ['subsid'], ['phased'], ['pilot']],
+          keywordGroups: [['shuttle'], ['subsid'], ['phased'], ['pilot'], ['repair']],
         },
       ],
       modelBand5Script:
-        'Dear Director,\n\nI am writing on behalf of College Road residents and students to recommend a phased school-shuttle pilot rather than an immediate car ban outside campus gates. Health advocates rightly highlight that idling private vehicles spike morning emissions and create hazardous double-parking right where children cross. However, working parents raise two legitimate objections that an abrupt restriction would worsen: monthly shuttle fees strain tight budgets, and sending younger pupils along exposed, cracked walkways in midsummer heat is unsafe. Therefore, I urge the Transport Authority to repair and shade nearby pedestrian approaches first while launching subsidized neighbourhood shuttles on a voluntary six-month trial. Once reliable routes earn family confidence, curbing private gate parking during peak twenty-minute windows will become both fair and enforceable. Thank you for considering this balanced proposal.\n\nYours faithfully,\nZainab Malik',
+        'Dear Director,\n\nI am writing on behalf of College Road residents and senior students to recommend a phased clean-air corridor rather than an abrupt overnight car ban outside our four school gates.\n\nPublic health advocates present sobering evidence that cannot be dismissed lightly: idling private sedans spike morning nitrogen pollution beside classroom windows, push up respiratory inhaler use, and trap young pedestrians between reversing bumpers during chaotic double-parking. Leaving current congestion untouched clearly endangers the very children parents strive to protect.\n\nNevertheless, enforcing a 300-metre exclusion perimeter before preparing safe alternatives would backfire severely. Working families juggling multiple morning stops already face tight schedules, and steep commercial shuttle subscriptions remain far out of reach for multi-child households already paying heavy school fees. Equally pressing, College Road’s fractured sidewalks—scarred by open drainage grates, zero summer shade, and motorbikes mounting the kerb—cannot safely absorb hundreds of seven-year-olds walking in forty-degree heat. Issuing immediate fines today would merely divert gridlock into narrow neighbourhood alleys without delivering safer crossings.\n\nI therefore urge your department to sequence reforms logically over two terms. During Term 1, prioritize repairing pedestrian flagstones, installing overhead shade canopies and bollards against kerb-riding motorbikes, and launching subsidized municipal shuttles staffed with vetted attendants and live tracking. Once dependable, affordable transport earns family trust, restricting private kerb access during peak twenty-minute arrival windows in Term 2 will become both humane and readily enforceable. I would welcome the chance to share our student commuter audit with your engineering team.\n\nYours faithfully,\nZainab Malik',
     },
     redlineChallenge: {
       id: 'm3b-rl',
@@ -3102,8 +4276,8 @@ const OB8_M3_FORM_B: OlevelArenaSimulationPack = {
   paper2CompositionSpec: {
     mode: 'composition_and_essay',
     defaultTab: 'timed_studio',
-    paperLabel: 'Section B · Composition (25 Marks · Narrative or Descriptive)',
-    examConditionLabel: '350–450 Words · Consistent Past Tense & Restrained Ending',
+    paperLabel: 'Section B · Composition (25 Marks · 2 Narrative + 2 Descriptive Choices)',
+    examConditionLabel: '350–450 Words · Authentic 4-Title Cambridge 1123 Section B',
     compositionSpec: {
       primaryGenre: 'narrative',
       maxContentMarks: 10,
@@ -3111,7 +4285,7 @@ const OB8_M3_FORM_B: OlevelArenaSimulationPack = {
       minWords: 170,
       maxWords: 480,
       taskInstruction:
-        'Choose ONE Form B composition title and craft a tight Band 5 piece with consistent tense, sensory specificity, and zero melodrama.',
+        'Choose ONE of the 4 Form B titles below (2 Narrative, 2 Descriptive) and craft a tight Band 5 piece (target 350–450 words) with consistent tense, sensory specificity, and zero melodrama.',
       titleOptions: [
         {
           id: 'm3b-c1',
@@ -3121,34 +4295,46 @@ const OB8_M3_FORM_B: OlevelArenaSimulationPack = {
         },
         {
           id: 'm3b-c2',
+          genre: 'narrative',
+          label: 'Narrative (Option 2)',
+          titleText: 'Write a story about an unexpected gesture of kindness from a stranger during a delayed night journey.',
+        },
+        {
+          id: 'm3b-c3',
           genre: 'descriptive',
-          label: 'Descriptive (Option 2)',
+          label: 'Descriptive (Option 3)',
           titleText: 'Describe a quiet harbour pier just after fishing boats unload at dusk.',
+        },
+        {
+          id: 'm3b-c4',
+          genre: 'descriptive',
+          label: 'Descriptive (Option 4)',
+          titleText: 'Describe a family courtyard during the first twenty minutes of a monsoon power cut.',
         },
       ],
       plannerBoxes: [
         {
           id: 'nz1',
-          zoneLabel: 'Beat 1 · In Medias Res Opening',
-          guidance: 'Immediate tension, zero morning routine',
+          zoneLabel: 'Beat 1 · In Medias Res Opening / Wide Frame',
+          guidance: 'Immediate tension or wide atmospheric setting',
           placeholder: 'Standing outside the shuttered carpentry room holding the brass key...',
         },
         {
           id: 'nz2',
-          zoneLabel: 'Beat 2 · Complication',
-          guidance: 'Unspoken tension & physical cue',
+          zoneLabel: 'Beat 2 · Complication / Mid-Ground Layer',
+          guidance: 'Unspoken tension & physical or auditory cue',
           placeholder: 'Uncle notices the repaired hinge before speaking...',
         },
         {
           id: 'nz3',
-          zoneLabel: 'Beat 3 · Turning Point',
-          guidance: 'Calm dialogue beat',
+          zoneLabel: 'Beat 3 · Turning Point / Tactile Close-Up',
+          guidance: 'Calm dialogue beat or detailed close-up texture',
           placeholder: 'Brief honest admission without melodrama...',
         },
         {
           id: 'nz4',
-          zoneLabel: 'Beat 4 · Restrained Resolution',
-          guidance: 'Small physical gesture sealing trust',
+          zoneLabel: 'Beat 4 · Restrained Resolution / Shifting Light',
+          guidance: 'Small physical gesture sealing trust or dusk shift',
           placeholder: 'Sets key back beside tea glass...',
         },
       ],
@@ -3563,7 +4749,7 @@ const OB8_M4_FORM_B: OlevelArenaSimulationPack = {
         },
       ],
       modelBand5Script:
-        'Subject: Mangrove Kayak Survey Confirmation — Sixteen Students\n\nDear Mr. Kamran,\n\nThank you for hosting our geography group at Ibrahim Hyderi Jetty this Sunday. Our school coach will arrive promptly at 8:00 a.m. with sixteen Year 10 students, all equipped with sun hats and closed-toe water shoes. Could you please confirm that sixteen fitted life-jackets will be ready beside the launch ramp? We also reviewed the port tide bulletin; while we hope to complete the creek kayak transect before midday, however, if afternoon currents strengthen early, we are happy to pivot smoothly to sapling counts along the dry wooden boardwalk. Please let me know if we should bring clipboards.\n\nBest regards,\nOmar Farooq',
+        'Subject: Mangrove Kayak Survey Confirmation — Sixteen Students\n\nDear Mr. Kamran,\n\nThank you for hosting our geography group at Ibrahim Hyderi Jetty this Sunday. Our school coach will arrive promptly at 8:00 a.m. with sixteen Year 10 students, all equipped with sun hats and closed-toe water shoes. Could you please confirm that sixteen fitted life-jackets will be ready beside the launch ramp? We also reviewed the port tide bulletin; although we hope to complete the creek kayak transect before midday, if afternoon currents strengthen early, we are happy to pivot smoothly to sapling counts along the dry wooden boardwalk. Please let me know if we should bring clipboards.\n\nBest regards,\nOmar Farooq',
     },
     redlineChallenge: {
       id: 'm4b-rl',

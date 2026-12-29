@@ -28,6 +28,14 @@ import {
   loadOlevelDraftSnapshot,
   saveOlevelDraftSnapshot,
 } from '@/lib/olevel/draft-autosave';
+import {
+  clearSavedWordsPerLine,
+  computeWordsPerLineFromThreeLineSample,
+  DEFAULT_HANDWRITTEN_WORDS_PER_LINE,
+  estimateHandwrittenLineBudget,
+  loadSavedWordsPerLine,
+  saveWordsPerLine,
+} from '@/lib/olevel/handwriting-calibrator';
 import { resolveOlevelTrackSummaryPolicy } from '@/lib/olevel/mark-scheme-math';
 import {
   detectConsecutiveContentWordLifts,
@@ -159,13 +167,19 @@ export function OlevelPaper1ReadingSummaryStudio({
     () => savedSubmission?.zoomAnalysisText ?? ''
   );
 
-  // Mode C state: Continuous Summary / FBISE 1/3 Précis
+  // Mode C state: Continuous Summary / FBISE 1/3 Précis + Handwritten Line Density
   const [precisTitle, setPrecisTitle] = useState(
     () => savedSubmission?.precisTitle ?? ''
   );
   const [summaryText, setSummaryText] = useState(
     () => savedSubmission?.summaryText ?? ''
   );
+  const [wordsPerLine, setWordsPerLine] = useState<number>(
+    DEFAULT_HANDWRITTEN_WORDS_PER_LINE
+  );
+  const [calibratorOpen, setCalibratorOpen] = useState<boolean>(false);
+  const [threeLineSampleInput, setThreeLineSampleInput] =
+    useState<string>('27');
 
   // Optional Whisper Spoken Defense (30s Spoken Reasoning Rehearsal)
   const [spokenDefenseDraft, setSpokenDefenseDraft] = useState(
@@ -185,11 +199,25 @@ export function OlevelPaper1ReadingSummaryStudio({
       setIsRecording(false);
       stopSpeechPlayback();
       clearAllOlevelDraftSnapshots();
+      clearSavedWordsPerLine();
     });
     return () => {
       unsubOut();
       recorderRef.current?.cancel();
       stopSpeechPlayback();
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const savedWpl = loadSavedWordsPerLine();
+      setWordsPerLine(savedWpl);
+      setThreeLineSampleInput(String(Math.round(savedWpl * 3)));
+    });
+    return () => {
+      cancelled = true;
     };
   }, []);
 
@@ -344,6 +372,21 @@ export function OlevelPaper1ReadingSummaryStudio({
     if (spec.mode !== 'summary_and_precis_compression' || !sumSpec) return null;
     return splitTextAtWordCeiling(summaryText, effectiveSummaryCeiling);
   }, [spec.mode, sumSpec, summaryText, effectiveSummaryCeiling]);
+
+  const liveHandwritingBudget = useMemo(() => {
+    if (spec.mode !== 'summary_and_precis_compression' || !sumSpec) return null;
+    return estimateHandwrittenLineBudget({
+      currentWordCount: liveSummarySplit?.totalWordCount ?? 0,
+      targetCeilingWords: effectiveSummaryCeiling,
+      wordsPerLine,
+    });
+  }, [
+    spec.mode,
+    sumSpec,
+    liveSummarySplit?.totalWordCount,
+    effectiveSummaryCeiling,
+    wordsPerLine,
+  ]);
 
   const liveSummaryLifts = useMemo(() => {
     if (spec.mode !== 'summary_and_precis_compression' || !summaryText.trim()) {
@@ -1354,6 +1397,109 @@ export function OlevelPaper1ReadingSummaryStudio({
                       {effectiveSummaryCeiling} max words
                     </span>
                   </div>
+
+                  {liveHandwritingBudget ? (
+                    <div className="olevel-handwriting-strip">
+                      <div className="olevel-handwriting-strip-row">
+                        <span
+                          className={`olevel-handwriting-badge mono${
+                            liveHandwritingBudget.isOverLineBudget
+                              ? ' is-over'
+                              : ''
+                          }`}
+                        >
+                          {liveHandwritingBudget.summaryBadgeLabel}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          aria-expanded={calibratorOpen}
+                          onClick={() => setCalibratorOpen((prev) => !prev)}
+                        >
+                          <span>
+                            {calibratorOpen
+                              ? 'Hide Calibrator'
+                              : 'Calibrate My Handwriting'}
+                          </span>
+                        </button>
+                      </div>
+
+                      {calibratorOpen ? (
+                        <div className="olevel-handwriting-calibrator-pop">
+                          <div className="olevel-handwriting-calibrator-grid">
+                            <div className="olevel-sim-field">
+                              <label htmlFor="p1-three-line-sample">
+                                Words across 3 handwritten lines (15–45)
+                              </label>
+                              <div className="olevel-handwriting-inline-row">
+                                <input
+                                  id="p1-three-line-sample"
+                                  type="number"
+                                  min={15}
+                                  max={45}
+                                  className="olevel-sim-input mono"
+                                  value={threeLineSampleInput}
+                                  onChange={(e) =>
+                                    setThreeLineSampleInput(e.target.value)
+                                  }
+                                />
+                                <button
+                                  type="button"
+                                  className="btn btn-outline-teal btn-sm"
+                                  onClick={() => {
+                                    const sampleNum = Number.parseFloat(
+                                      threeLineSampleInput
+                                    );
+                                    const calibrated = saveWordsPerLine(
+                                      computeWordsPerLineFromThreeLineSample(
+                                        sampleNum
+                                      )
+                                    );
+                                    setWordsPerLine(calibrated);
+                                    setThreeLineSampleInput(
+                                      String(Math.round(calibrated * 3))
+                                    );
+                                    showToast(
+                                      `Handwriting density calibrated to ${calibrated} words/line.`,
+                                      'success'
+                                    );
+                                  }}
+                                >
+                                  <span>Apply Sample</span>
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="olevel-sim-field">
+                              <label htmlFor="p1-wpl-slider">
+                                Words per A4 line ({wordsPerLine} w/line)
+                              </label>
+                              <input
+                                id="p1-wpl-slider"
+                                type="range"
+                                min={6}
+                                max={14}
+                                step={0.5}
+                                value={wordsPerLine}
+                                onChange={(e) => {
+                                  const nextWpl = saveWordsPerLine(
+                                    Number.parseFloat(e.target.value)
+                                  );
+                                  setWordsPerLine(nextWpl);
+                                  setThreeLineSampleInput(
+                                    String(Math.round(nextWpl * 3))
+                                  );
+                                }}
+                              />
+                            </div>
+                          </div>
+                          <p className="olevel-handwriting-tip">
+                            {liveHandwritingBudget.examTipLabel}
+                          </p>
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
 
                   <textarea
                     id="olevel-summary-editor"

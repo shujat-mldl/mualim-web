@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -12,9 +12,11 @@ import {
   EyeOff,
   Headphones,
   Loader2,
+  Lock,
   Mic,
   Pause,
   Play,
+  Printer,
   RotateCcw,
   Send,
   ShieldCheck,
@@ -48,6 +50,14 @@ import {
   createInitialOlevelOralState,
   detectUrduTranslationCalques,
 } from '@/lib/olevel/board-oral-evaluator';
+import {
+  clearSavedWordsPerLine,
+  computeWordsPerLineFromThreeLineSample,
+  DEFAULT_HANDWRITTEN_WORDS_PER_LINE,
+  estimateHandwrittenLineBudget,
+  loadSavedWordsPerLine,
+  saveWordsPerLine,
+} from '@/lib/olevel/handwriting-calibrator';
 import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
 import {
   playDialogueSequence,
@@ -84,6 +94,9 @@ interface OlevelMockDraftSnapshot {
   p1SelectedQuotes?: string[];
   p1OverviewText?: string;
   p1ZoomText?: string;
+  p1EffectsVariant?: 'cambridge_1123_5part' | 'igcse_0500_holistic';
+  p1Q2SubAnswers?: Record<string, string>;
+  p1Q2eRawPhrase?: string;
   p1SummaryText?: string;
   p2DirectedText?: string;
   p2SelectedTitleId?: string;
@@ -124,7 +137,6 @@ export function OlevelMockSimulatorClient({
   bundle,
   initialFormId,
 }: OlevelMockSimulatorClientProps) {
-  void studentFirstName;
   const { showToast } = useToast();
   const [isSubmitting, startSubmitTransition] = useTransition();
 
@@ -132,13 +144,34 @@ export function OlevelMockSimulatorClient({
   const pack = bundle.simulationForms?.[formId] ?? bundle.simulationForms?.form_a;
   const totalSec = (pack?.durationMin ?? bundle.slot.durationMin) * 60;
 
-  // Countdown clock state
+  // Countdown clock & Strict Exam Sitting state (F-03)
+  const [strictExamMode, setStrictExamMode] = useState<boolean>(true);
   const [secondsLeft, setSecondsLeft] = useState<number>(totalSec);
   const [clockRunning, setClockRunning] = useState<boolean>(true);
   const [activeSectionIdx, setActiveSectionIdx] = useState<number>(0);
+  const hasAutoSubmittedRef = useRef<boolean>(false);
 
-  // OB8-M2 Paper 1 state
+  // Handwritten Words-Per-Line Density Calibrator state
+  const [wordsPerLine, setWordsPerLine] = useState<number>(
+    DEFAULT_HANDWRITTEN_WORDS_PER_LINE
+  );
+  const [calibratorOpen, setCalibratorOpen] = useState<boolean>(false);
+  const [threeLineSampleInput, setThreeLineSampleInput] =
+    useState<string>('27');
+
+  // OB8-M2 Paper 1 state (supports both 1123 5-part Q2a-e and 0500 holistic)
   const [p1SubAnswers, setP1SubAnswers] = useState<Record<string, string>>({});
+  const [p1EffectsVariant, setP1EffectsVariant] = useState<
+    'cambridge_1123_5part' | 'igcse_0500_holistic'
+  >(() =>
+    bundle.selectedTrack === 'igcse_0500'
+      ? 'igcse_0500_holistic'
+      : 'cambridge_1123_5part'
+  );
+  const [p1Q2SubAnswers, setP1Q2SubAnswers] = useState<Record<string, string>>(
+    {}
+  );
+  const [p1Q2eRawPhrase, setP1Q2eRawPhrase] = useState('');
   const [p1SelectedQuotes, setP1SelectedQuotes] = useState<string[]>([]);
   const [p1OverviewText, setP1OverviewText] = useState('');
   const [p1ZoomText, setP1ZoomText] = useState('');
@@ -230,6 +263,7 @@ export function OlevelMockSimulatorClient({
       setIsRecording(false);
       stopSpeechPlayback();
       clearAllOlevelDraftSnapshots();
+      clearSavedWordsPerLine();
     });
     return () => {
       unsub();
@@ -237,6 +271,19 @@ export function OlevelMockSimulatorClient({
       dialogueCtrlRef.current = null;
       recorderRef.current?.cancel();
       stopSpeechPlayback();
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const savedWpl = loadSavedWordsPerLine();
+      setWordsPerLine(savedWpl);
+      setThreeLineSampleInput(String(Math.round(savedWpl * 3)));
+    });
+    return () => {
+      cancelled = true;
     };
   }, []);
 
@@ -256,6 +303,16 @@ export function OlevelMockSimulatorClient({
           setP1OverviewText(p.p1OverviewText);
         }
         if (typeof p.p1ZoomText === 'string') setP1ZoomText(p.p1ZoomText);
+        if (
+          p.p1EffectsVariant === 'cambridge_1123_5part' ||
+          p.p1EffectsVariant === 'igcse_0500_holistic'
+        ) {
+          setP1EffectsVariant(p.p1EffectsVariant);
+        }
+        if (p.p1Q2SubAnswers) setP1Q2SubAnswers(p.p1Q2SubAnswers);
+        if (typeof p.p1Q2eRawPhrase === 'string') {
+          setP1Q2eRawPhrase(p.p1Q2eRawPhrase);
+        }
         if (typeof p.p1SummaryText === 'string') {
           setP1SummaryText(p.p1SummaryText);
         }
@@ -314,6 +371,8 @@ export function OlevelMockSimulatorClient({
       p1SelectedQuotes.length > 0 ||
       p1OverviewText.trim().length > 0 ||
       p1ZoomText.trim().length > 0 ||
+      Object.values(p1Q2SubAnswers).some((v) => v.trim().length > 0) ||
+      p1Q2eRawPhrase.trim().length > 0 ||
       p1SummaryText.trim().length > 0 ||
       p2DirectedText.trim().length > 0 ||
       p2SelectedTitleId.trim().length > 0 ||
@@ -338,6 +397,9 @@ export function OlevelMockSimulatorClient({
         p1SelectedQuotes,
         p1OverviewText,
         p1ZoomText,
+        p1EffectsVariant,
+        p1Q2SubAnswers,
+        p1Q2eRawPhrase,
         p1SummaryText,
         p2DirectedText,
         p2SelectedTitleId,
@@ -365,6 +427,9 @@ export function OlevelMockSimulatorClient({
     p1SelectedQuotes,
     p1OverviewText,
     p1ZoomText,
+    p1EffectsVariant,
+    p1Q2SubAnswers,
+    p1Q2eRawPhrase,
     p1SummaryText,
     p2DirectedText,
     p2SelectedTitleId,
@@ -429,12 +494,16 @@ export function OlevelMockSimulatorClient({
     setFormId(nextForm);
     setActiveSectionIdx(0);
     setScorecard(null);
+    hasAutoSubmittedRef.current = false;
     setP1SubAnswers({});
+    setP1Q2SubAnswers({});
+    setP1Q2eRawPhrase('');
     setP1SelectedQuotes([]);
     setP1OverviewText('');
     setP1ZoomText('');
     setP1SummaryText('');
     setP2DirectedText('');
+    setP2SelectedTitleId('');
     setP2CompositionText('');
     setEslSummaryText('');
     setEslEmailText('');
@@ -643,69 +712,230 @@ export function OlevelMockSimulatorClient({
     ]);
   };
 
-  const handleSubmitExam = () => {
-    if (!pack) return;
-    const elapsedSec = Math.max(10, totalSec - secondsLeft);
-    const oralTurns = oralMessages
-      .filter((m) => m.role === 'candidate')
-      .map((m) => ({ text: m.text, durationSec: m.durationSec }));
-
-    startSubmitTransition(async () => {
-      const res = await submitOlevelArenaMockAction({
-        slotId: bundle.slot.id as
-          | 'ob8-m2'
-          | 'ob8-m3'
-          | 'ob8-m4'
-          | 'ob8-m5'
-          | 'ob8-m6',
-        formId,
-        examTrack: pack.defaultTrack,
-        targetGrade: bundle.targetGrade,
-        durationSec: elapsedSec,
-        p1SubAnswers,
-        p1SelectedQuoteIds: p1SelectedQuotes,
-        p1OverviewText,
-        p1ZoomText,
-        p1SummaryText,
-        p2DirectedText,
-        p2CompositionText,
-        eslSummaryText,
-        eslEmailText,
-        eslListeningAnswers,
-        fbiseSloAnswers,
-        fbiseStanzaRefText,
-        fbiseStanzaParaText,
-        fbisePrecisTitle,
-        fbisePrecisText,
-        fbiseReportText,
-        fbiseTranslationText,
-        oralTranscriptTurns: oralTurns,
-        peerChecklistCompletedIds: peerChecklistIds,
-      });
-
-      if (!res.ok) {
-        showToast(res.error ?? 'Could not grade mock exam.', 'warn');
-        return;
-      }
-
-      setClockRunning(false);
-      setScorecard(res);
-      removeOlevelDraftSnapshot(mockDraftKey);
-      setMockDraftStatus(null);
-      if (res.attempt) {
-        setRecentAttempts((prev) => [res.attempt!, ...prev].slice(0, 10));
-      }
-      showToast(
-        `Mock Sitting Graded: ${res.attempt?.predictedGrade} (${res.attempt?.achievedMarks}/${res.attempt?.maxMarks})`,
-        res.attempt?.passedTarget ? 'success' : 'warn'
+  const submitExamNow = useCallback(
+    (opts?: { autoSubmittedOnExpiry?: boolean }) => {
+      if (!pack) return;
+      const isAutoExpiry = Boolean(opts?.autoSubmittedOnExpiry);
+      const elapsedSec = isAutoExpiry
+        ? totalSec
+        : Math.max(10, totalSec - secondsLeft);
+      const oralTurns = oralMessages
+        .filter((m) => m.role === 'candidate')
+        .map((m) => ({ text: m.text, durationSec: m.durationSec }));
+      const resolvedP2TitleId =
+        p2SelectedTitleId ||
+        pack.paper2CompositionSpec?.compositionSpec?.titleOptions[0]?.id;
+      const has1123Q2SubItems = Boolean(
+        (pack.paper1WritersEffectsSpec?.writersEffectsSpec
+          ?.cambridge1123Q2SubQuestions?.length ?? 0) > 0
       );
+
+      startSubmitTransition(async () => {
+        const res = await submitOlevelArenaMockAction({
+          slotId: bundle.slot.id as
+            | 'ob8-m2'
+            | 'ob8-m3'
+            | 'ob8-m4'
+            | 'ob8-m5'
+            | 'ob8-m6',
+          formId,
+          examTrack: pack.defaultTrack,
+          targetGrade: bundle.targetGrade,
+          durationSec: elapsedSec,
+          p1SubAnswers,
+          p1SelectedQuoteIds: p1SelectedQuotes,
+          p1OverviewText,
+          p1ZoomText,
+          p1WritersEffectsVariant: has1123Q2SubItems
+            ? p1EffectsVariant
+            : undefined,
+          p1Q2SubAnswers: has1123Q2SubItems ? p1Q2SubAnswers : undefined,
+          p1Q2eSelectedRawPhrase: has1123Q2SubItems
+            ? p1Q2eRawPhrase.trim()
+            : undefined,
+          p1SummaryText,
+          p2DirectedText,
+          p2SelectedTitleId: resolvedP2TitleId,
+          p2CompositionText,
+          eslSummaryText,
+          eslEmailText,
+          eslListeningAnswers,
+          fbiseSloAnswers,
+          fbiseStanzaRefText,
+          fbiseStanzaParaText,
+          fbisePrecisTitle,
+          fbisePrecisText,
+          fbiseReportText,
+          fbiseTranslationText,
+          oralTranscriptTurns: oralTurns,
+          peerChecklistCompletedIds: peerChecklistIds,
+          autoSubmittedOnExpiry: isAutoExpiry,
+          strictExamMode,
+        });
+
+        if (!res.ok) {
+          showToast(res.error ?? 'Could not grade mock exam.', 'warn');
+          return;
+        }
+
+        setClockRunning(false);
+        setScorecard(res);
+        removeOlevelDraftSnapshot(mockDraftKey);
+        setMockDraftStatus(null);
+        if (res.attempt) {
+          setRecentAttempts((prev) => [res.attempt!, ...prev].slice(0, 10));
+        }
+        showToast(
+          isAutoExpiry
+            ? `Time Expired (00:00) — Sitting Auto-Submitted: ${res.attempt?.predictedGrade} (${res.attempt?.achievedMarks}/${res.attempt?.maxMarks})`
+            : `Mock Sitting Graded: ${res.attempt?.predictedGrade} (${res.attempt?.achievedMarks}/${res.attempt?.maxMarks})`,
+          res.attempt?.passedTarget ? 'success' : 'warn'
+        );
+      });
+    },
+    [
+      pack,
+      totalSec,
+      secondsLeft,
+      oralMessages,
+      p2SelectedTitleId,
+      bundle.slot.id,
+      bundle.targetGrade,
+      formId,
+      p1SubAnswers,
+      p1SelectedQuotes,
+      p1OverviewText,
+      p1ZoomText,
+      p1EffectsVariant,
+      p1Q2SubAnswers,
+      p1Q2eRawPhrase,
+      p1SummaryText,
+      p2DirectedText,
+      p2CompositionText,
+      eslSummaryText,
+      eslEmailText,
+      eslListeningAnswers,
+      fbiseSloAnswers,
+      fbiseStanzaRefText,
+      fbiseStanzaParaText,
+      fbisePrecisTitle,
+      fbisePrecisText,
+      fbiseReportText,
+      fbiseTranslationText,
+      peerChecklistIds,
+      strictExamMode,
+      mockDraftKey,
+      showToast,
+    ]
+  );
+
+  const handleSubmitExam = () => submitExamNow({ autoSubmittedOnExpiry: false });
+
+  // Strict Exam Sitting auto-lock & auto-submit exactly once when timer hits 00:00
+  useEffect(() => {
+    if (
+      !strictExamMode ||
+      !clockRunning ||
+      secondsLeft > 0 ||
+      scorecard?.ok ||
+      isSubmitting ||
+      hasAutoSubmittedRef.current
+    ) {
+      return;
+    }
+    hasAutoSubmittedRef.current = true;
+    queueMicrotask(() => {
+      submitExamNow({ autoSubmittedOnExpiry: true });
     });
+  }, [
+    strictExamMode,
+    clockRunning,
+    secondsLeft,
+    scorecard?.ok,
+    isSubmitting,
+    submitExamNow,
+  ]);
+
+  const handleMockQ2ePassageSelection = (paraNumber: number) => {
+    const q2eItem =
+      pack?.paper1WritersEffectsSpec?.writersEffectsSpec?.cambridge1123Q2SubQuestions?.find(
+        (sq) => sq.kind === 'candidate_raw_phrase_and_effect'
+      );
+    if (
+      !q2eItem ||
+      p1EffectsVariant !== 'cambridge_1123_5part' ||
+      q2eItem.targetParagraphNumber !== paraNumber
+    ) {
+      return;
+    }
+    const raw = window.getSelection()?.toString().trim() ?? '';
+    const cleaned = raw
+      .replace(/^["“'‘.,;:!?]+|["”'’.,;:!?]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const wc = countWords(cleaned);
+    if (wc >= 2 && wc <= 7) {
+      setP1Q2eRawPhrase(cleaned);
+      showToast(`Copied “${cleaned}” into Q2(e) phrase box.`, 'success');
+    }
   };
+
+  const elapsedSecNow = Math.max(0, totalSec - secondsLeft);
+  const canSwitchToAssisted = elapsedSecNow < 60 && !scorecard?.ok;
+  const isLockedByExpiry =
+    strictExamMode && secondsLeft === 0 && !scorecard?.ok;
+
+  const p1SummaryBudget = useMemo(
+    () =>
+      estimateHandwrittenLineBudget({
+        currentWordCount: countWords(p1SummaryText),
+        targetCeilingWords: 150,
+        wordsPerLine,
+      }),
+    [p1SummaryText, wordsPerLine]
+  );
+  const p2DirectedBudget = useMemo(
+    () =>
+      estimateHandwrittenLineBudget({
+        currentWordCount: countWords(p2DirectedText),
+        targetCeilingWords: 350,
+        wordsPerLine,
+      }),
+    [p2DirectedText, wordsPerLine]
+  );
+  const p2CompBudget = useMemo(
+    () =>
+      estimateHandwrittenLineBudget({
+        currentWordCount: countWords(p2CompositionText),
+        targetCeilingWords: 450,
+        wordsPerLine,
+      }),
+    [p2CompositionText, wordsPerLine]
+  );
+  const eslSummaryBudget = useMemo(
+    () =>
+      estimateHandwrittenLineBudget({
+        currentWordCount: countWords(eslSummaryText),
+        targetCeilingWords: 120,
+        wordsPerLine,
+      }),
+    [eslSummaryText, wordsPerLine]
+  );
 
   if (!pack) return null;
 
+  const hasMock1123Q2 = Boolean(
+    (pack.paper1WritersEffectsSpec?.writersEffectsSpec
+      ?.cambridge1123Q2SubQuestions?.length ?? 0) > 0
+  );
+  const summaryPencilTargetLine = Math.max(
+    1,
+    Math.floor(150 / Math.max(5, wordsPerLine))
+  );
+  const printableLineNumbers = Array.from({ length: 28 }, (_, i) => i + 1);
+
   return (
-    <div className="olevel-lesson-shell">
+    <div className="olevel-lesson-shell olevel-has-print-booklet">
       {/* Unified Daylight Exam Header + Live Clock + Form A / Form B Switcher */}
       <header className="olevel-vault-header" data-tour="olevel-sim-header">
         <div className="lesson-stage-top-links">
@@ -728,7 +958,7 @@ export function OlevelMockSimulatorClient({
         </div>
 
         <div className="olevel-vault-header-main">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div className="olevel-mock-identity-row">
             <SpeakUpCoachAvatar size={48} />
             <div>
               <div className="olevel-module-eyebrow">
@@ -742,12 +972,8 @@ export function OlevelMockSimulatorClient({
                   </span>
                 ) : null}
               </div>
-              <h1 className="lesson-stage-heading" style={{ marginTop: '4px' }}>
-                {pack.paperTitle}
-              </h1>
-              <p className="olevel-card-summary" style={{ marginTop: '4px' }}>
-                {pack.examinerBriefingNote}
-              </p>
+              <h1 className="lesson-stage-heading">{pack.paperTitle}</h1>
+              <p className="olevel-card-summary">{pack.examinerBriefingNote}</p>
             </div>
           </div>
 
@@ -759,22 +985,51 @@ export function OlevelMockSimulatorClient({
               {formatExamClock(secondsLeft)}
             </div>
             <div className="olevel-module-eyebrow">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => setClockRunning((prev) => !prev)}
-              >
-                {clockRunning ? (
-                  <Pause size={12} aria-hidden="true" />
-                ) : (
-                  <Play size={12} aria-hidden="true" />
-                )}
-                <span>{clockRunning ? 'Pause' : 'Resume'}</span>
-              </button>
+              {strictExamMode ? (
+                <>
+                  <span className="olevel-strict-timer-badge">
+                    <Lock size={12} aria-hidden="true" />
+                    <span>Strict Sitting Active</span>
+                  </span>
+                  {canSwitchToAssisted ? (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => setStrictExamMode(false)}
+                    >
+                      <span>Assisted Practice (Pausable)</span>
+                    </button>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setClockRunning((prev) => !prev)}
+                  >
+                    {clockRunning ? (
+                      <Pause size={12} aria-hidden="true" />
+                    ) : (
+                      <Play size={12} aria-hidden="true" />
+                    )}
+                    <span>{clockRunning ? 'Pause' : 'Resume'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setStrictExamMode(true)}
+                  >
+                    <Lock size={12} aria-hidden="true" />
+                    <span>Strict Sitting</span>
+                  </button>
+                </>
+              )}
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => {
+                  hasAutoSubmittedRef.current = false;
                   setSecondsLeft(totalSec);
                   setClockRunning(true);
                   removeOlevelDraftSnapshot(mockDraftKey);
@@ -784,8 +1039,120 @@ export function OlevelMockSimulatorClient({
                 <RotateCcw size={12} aria-hidden="true" />
                 <span>Reset</span>
               </button>
+              <button
+                type="button"
+                className="btn btn-outline-teal btn-sm"
+                onClick={() => window.print()}
+              >
+                <Printer size={13} aria-hidden="true" />
+                <span>Print A4 Lined Booklet</span>
+              </button>
             </div>
           </div>
+        </div>
+
+        {!scorecard?.ok && secondsLeft <= 300 && secondsLeft > 60 ? (
+          <div className="olevel-timer-warning-strip" role="status">
+            <AlertTriangle size={14} aria-hidden="true" />
+            <span>
+              5-Minute Exam Warning — Proofread finite verbs, comma splices, and
+              word counts.
+            </span>
+          </div>
+        ) : !scorecard?.ok && secondsLeft <= 60 && secondsLeft > 0 ? (
+          <div className="olevel-timer-warning-strip is-critical" role="alert">
+            <AlertTriangle size={14} aria-hidden="true" />
+            <span>
+              Final 60 Seconds — Exam auto-submits automatically at 00:00.
+            </span>
+          </div>
+        ) : null}
+
+        <div className="olevel-handwriting-strip">
+          <div className="olevel-handwriting-strip-row">
+            <span className="olevel-handwriting-badge mono">
+              A4 Booklet Calibrator: {wordsPerLine} words/line · 150w Summary ≈{' '}
+              {(150 / wordsPerLine).toFixed(1)} lines
+            </span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              aria-expanded={calibratorOpen}
+              onClick={() => setCalibratorOpen((prev) => !prev)}
+            >
+              <span>
+                {calibratorOpen
+                  ? 'Hide Calibrator'
+                  : 'Calibrate My Handwriting'}
+              </span>
+            </button>
+          </div>
+          {calibratorOpen ? (
+            <div className="olevel-handwriting-calibrator-pop">
+              <div className="olevel-handwriting-calibrator-grid">
+                <div className="olevel-sim-field">
+                  <label htmlFor="mock-three-line-sample">
+                    Words counted across 3 handwritten lines (15–45)
+                  </label>
+                  <div className="olevel-handwriting-inline-row">
+                    <input
+                      id="mock-three-line-sample"
+                      type="number"
+                      min={15}
+                      max={45}
+                      className="olevel-sim-input mono"
+                      value={threeLineSampleInput}
+                      onChange={(e) => setThreeLineSampleInput(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-outline-teal btn-sm"
+                      onClick={() => {
+                        const calibrated = saveWordsPerLine(
+                          computeWordsPerLineFromThreeLineSample(
+                            Number.parseFloat(threeLineSampleInput)
+                          )
+                        );
+                        setWordsPerLine(calibrated);
+                        setThreeLineSampleInput(
+                          String(Math.round(calibrated * 3))
+                        );
+                        showToast(
+                          `Handwriting density saved (${calibrated} words/line).`,
+                          'success'
+                        );
+                      }}
+                    >
+                      <span>Apply Sample</span>
+                    </button>
+                  </div>
+                </div>
+                <div className="olevel-sim-field">
+                  <label htmlFor="mock-wpl-slider">
+                    Handwritten density ({wordsPerLine} words/line)
+                  </label>
+                  <input
+                    id="mock-wpl-slider"
+                    type="range"
+                    min={6}
+                    max={14}
+                    step={0.5}
+                    value={wordsPerLine}
+                    onChange={(e) => {
+                      const nextWpl = saveWordsPerLine(
+                        Number.parseFloat(e.target.value)
+                      );
+                      setWordsPerLine(nextWpl);
+                      setThreeLineSampleInput(String(Math.round(nextWpl * 3)));
+                    }}
+                  />
+                </div>
+              </div>
+              <p className="olevel-handwriting-tip">
+                {p1SummaryBudget.examTipLabel}
+              </p>
+            </div>
+          ) : null}
         </div>
 
         <div className="olevel-guided-path-row">
@@ -917,81 +1284,189 @@ export function OlevelMockSimulatorClient({
         activeSectionIdx === 1 &&
         pack.paper1WritersEffectsSpec?.writersEffectsSpec ? (
           <div className="olevel-board-split">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div className="olevel-mock-col-stack">
               <h2 className="olevel-stage-heading">
                 {pack.paper1WritersEffectsSpec.paperLabel}
               </h2>
+              {hasMock1123Q2 ? (
+                <div
+                  className="olevel-format-switcher"
+                  role="group"
+                  aria-label="Mock Question 2 format"
+                >
+                  <button
+                    type="button"
+                    className={`olevel-format-switcher-btn${
+                      p1EffectsVariant === 'cambridge_1123_5part'
+                        ? ' is-active'
+                        : ''
+                    }`}
+                    aria-pressed={p1EffectsVariant === 'cambridge_1123_5part'}
+                    onClick={() => setP1EffectsVariant('cambridge_1123_5part')}
+                  >
+                    1123 Q2(a)–(e) Short Answers · 9m
+                  </button>
+                  <button
+                    type="button"
+                    className={`olevel-format-switcher-btn${
+                      p1EffectsVariant === 'igcse_0500_holistic'
+                        ? ' is-active'
+                        : ''
+                    }`}
+                    aria-pressed={p1EffectsVariant === 'igcse_0500_holistic'}
+                    onClick={() => setP1EffectsVariant('igcse_0500_holistic')}
+                  >
+                    IGCSE 0500 Holistic Q2(d)
+                  </button>
+                </div>
+              ) : null}
+
               {pack.paper1WritersEffectsSpec.paragraphs.map((p) => (
                 <div key={p.id} className="olevel-stimulus-card">
                   <span className="olevel-policy-chip mono">{p.label}</span>
                   <p
-                    className="olevel-card-summary"
-                    style={{ color: '#0F172A', marginTop: '6px' }}
+                    className="olevel-passage-text"
+                    onMouseUp={() => handleMockQ2ePassageSelection(p.number)}
                   >
                     {p.text}
                   </p>
                 </div>
               ))}
-              <div className="olevel-stimulus-card">
-                <span className="olevel-box-label">
-                  Select 3 High-Yield Phrases ({p1SelectedQuotes.length}/3)
-                </span>
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '8px',
-                    marginTop: '8px',
-                  }}
-                >
-                  {pack.paper1WritersEffectsSpec.writersEffectsSpec.quoteBank.map(
-                    (q) => {
-                      const picked = p1SelectedQuotes.includes(q.id);
-                      return (
-                        <button
-                          key={q.id}
-                          type="button"
-                          className={`olevel-option-btn${picked ? ' is-selected' : ''}`}
-                          style={{ width: 'auto' }}
-                          onClick={() =>
-                            setP1SelectedQuotes((prev) =>
-                              prev.includes(q.id)
-                                ? prev.filter((id) => id !== q.id)
-                                : [...prev, q.id].slice(-3)
-                            )
+
+              {(!hasMock1123Q2 ||
+                p1EffectsVariant === 'igcse_0500_holistic') ? (
+                <div className="olevel-stimulus-card">
+                  <span className="olevel-box-label">
+                    Select 3 High-Yield Phrases ({p1SelectedQuotes.length}/3)
+                  </span>
+                  <div className="olevel-quote-chip-grid">
+                    {pack.paper1WritersEffectsSpec.writersEffectsSpec.quoteBank.map(
+                      (q) => {
+                        const picked = p1SelectedQuotes.includes(q.id);
+                        return (
+                          <button
+                            key={q.id}
+                            type="button"
+                            disabled={isLockedByExpiry}
+                            className={`olevel-quote-chip${picked ? ' is-selected' : ''}`}
+                            onClick={() =>
+                              setP1SelectedQuotes((prev) =>
+                                prev.includes(q.id)
+                                  ? prev.filter((id) => id !== q.id)
+                                  : [...prev, q.id].slice(-3)
+                              )
+                            }
+                          >
+                            “{q.quoteText}”
+                          </button>
+                        );
+                      }
+                    )}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="olevel-board-workbench-pane">
+              {hasMock1123Q2 &&
+              p1EffectsVariant === 'cambridge_1123_5part' &&
+              pack.paper1WritersEffectsSpec.writersEffectsSpec
+                .cambridge1123Q2SubQuestions ? (
+                <div className="olevel-mock-col-stack">
+                  <div className="olevel-shift-box">
+                    <span className="olevel-box-label">
+                      Cambridge 1123 Paper 1 Q2(a)–(e) · 1+1+2+2+3 = 9 Marks
+                    </span>
+                    <p className="olevel-examiner-coaching-note">
+                      Answer 2(a)–2(d) concisely, then copy your own 2–6 word
+                      phrase directly from Paragraph [¶4] for 2(e) — zero
+                      pre-picked quote chips!
+                    </p>
+                  </div>
+                  {pack.paper1WritersEffectsSpec.writersEffectsSpec.cambridge1123Q2SubQuestions.map(
+                    (sub) => (
+                      <div key={sub.id} className="olevel-q2-subq-card">
+                        <div className="olevel-module-eyebrow">
+                          <span className="olevel-code-pill mono">
+                            Q{sub.code}
+                          </span>
+                          <span className="olevel-policy-chip is-gold mono">
+                            {sub.maxMarks} mark{sub.maxMarks === 1 ? '' : 's'}
+                          </span>
+                        </div>
+                        {sub.givenQuote ? (
+                          <div className="olevel-q2-given-quote">
+                            Target wording: “{sub.givenQuote}”
+                          </div>
+                        ) : null}
+                        <div className="olevel-card-title">
+                          {sub.questionText}
+                        </div>
+                        {sub.kind === 'candidate_raw_phrase_and_effect' ? (
+                          <>
+                            <label
+                              htmlFor={`mock-q2e-phrase-${sub.id}`}
+                              className="olevel-box-label"
+                            >
+                              Copied Phrase from Spotlight Paragraph (2–6 words)
+                            </label>
+                            <input
+                              id={`mock-q2e-phrase-${sub.id}`}
+                              type="text"
+                              disabled={isLockedByExpiry}
+                              className="olevel-sim-input"
+                              placeholder={`Copy a 2–6 word phrase verbatim from [¶${sub.targetParagraphNumber}] (or highlight it on the left)...`}
+                              value={p1Q2eRawPhrase}
+                              onChange={(e) =>
+                                setP1Q2eRawPhrase(e.target.value)
+                              }
+                            />
+                          </>
+                        ) : null}
+                        <textarea
+                          className="olevel-subq-textarea"
+                          rows={sub.maxMarks >= 3 ? 4 : 3}
+                          disabled={isLockedByExpiry}
+                          aria-label={`Mock Q${sub.code}`}
+                          placeholder="Explain exact connotation and emotional impression (zero generic clichés)..."
+                          value={p1Q2SubAnswers[sub.id] ?? ''}
+                          onChange={(e) =>
+                            setP1Q2SubAnswers((prev) => ({
+                              ...prev,
+                              [sub.id]: e.target.value,
+                            }))
                           }
-                        >
-                          “{q.quoteText}”
-                        </button>
-                      );
-                    }
+                        />
+                      </div>
+                    )
                   )}
                 </div>
-              </div>
-            </div>
-            <div className="olevel-board-workbench-pane">
-              <label htmlFor="m2-overview" className="olevel-box-label">
-                Overall Atmospheric Overview (1–2 sentences)
-              </label>
-              <textarea
-                id="m2-overview"
-                className="olevel-script-textarea"
-                style={{ minHeight: '85px' }}
-                placeholder="State the overall mood before zooming into each phrase..."
-                value={p1OverviewText}
-                onChange={(e) => setP1OverviewText(e.target.value)}
-              />
-              <label htmlFor="m2-zoom" className="olevel-box-label">
-                3-Step Connotation &amp; Effect Analysis
-              </label>
-              <textarea
-                id="m2-zoom"
-                className="olevel-script-textarea"
-                style={{ minHeight: '165px' }}
-                placeholder="Analyze Literal Meaning -> Word Connotation -> Emotional Effect for all 3 chosen quotes..."
-                value={p1ZoomText}
-                onChange={(e) => setP1ZoomText(e.target.value)}
-              />
+              ) : (
+                <>
+                  <label htmlFor="m2-overview" className="olevel-box-label">
+                    Overall Atmospheric Overview (1–2 sentences)
+                  </label>
+                  <textarea
+                    id="m2-overview"
+                    disabled={isLockedByExpiry}
+                    className="olevel-script-textarea"
+                    placeholder="State the overall mood before zooming into each phrase..."
+                    value={p1OverviewText}
+                    onChange={(e) => setP1OverviewText(e.target.value)}
+                  />
+                  <label htmlFor="m2-zoom" className="olevel-box-label">
+                    3-Step Connotation &amp; Effect Analysis
+                  </label>
+                  <textarea
+                    id="m2-zoom"
+                    disabled={isLockedByExpiry}
+                    className="olevel-script-textarea"
+                    placeholder="Analyze Literal Meaning -> Word Connotation -> Emotional Effect for all 3 chosen quotes..."
+                    value={p1ZoomText}
+                    onChange={(e) => setP1ZoomText(e.target.value)}
+                  />
+                </>
+              )}
             </div>
           </div>
         ) : null}
@@ -1029,8 +1504,18 @@ export function OlevelMockSimulatorClient({
                   {countWords(p1SummaryText)} / 150 max words
                 </span>
               </div>
+              <div className="olevel-handwriting-strip-inline">
+                <span
+                  className={`olevel-handwriting-badge mono${
+                    p1SummaryBudget.isOverLineBudget ? ' is-over' : ''
+                  }`}
+                >
+                  {p1SummaryBudget.summaryBadgeLabel}
+                </span>
+              </div>
               <textarea
                 id="m2-summary"
+                disabled={isLockedByExpiry}
                 className="olevel-script-textarea"
                 style={{ minHeight: '220px' }}
                 placeholder="Write continuous own-words prose (<=150 words). Zero bullet points or personal opinions..."
@@ -1081,8 +1566,18 @@ export function OlevelMockSimulatorClient({
                   {countWords(p2DirectedText)} words
                 </span>
               </div>
+              <div className="olevel-handwriting-strip-inline">
+                <span
+                  className={`olevel-handwriting-badge mono${
+                    p2DirectedBudget.isOverLineBudget ? ' is-over' : ''
+                  }`}
+                >
+                  {p2DirectedBudget.summaryBadgeLabel}
+                </span>
+              </div>
               <textarea
                 id="m3-directed"
+                disabled={isLockedByExpiry}
                 className="olevel-script-textarea"
                 style={{ minHeight: '240px' }}
                 placeholder="Evaluate both texts decisively in your assigned persona with modern formal register..."
@@ -1132,8 +1627,18 @@ export function OlevelMockSimulatorClient({
                   {countWords(p2CompositionText)} words
                 </span>
               </div>
+              <div className="olevel-handwriting-strip-inline">
+                <span
+                  className={`olevel-handwriting-badge mono${
+                    p2CompBudget.isOverLineBudget ? ' is-over' : ''
+                  }`}
+                >
+                  {p2CompBudget.summaryBadgeLabel}
+                </span>
+              </div>
               <textarea
                 id="m3-comp"
+                disabled={isLockedByExpiry}
                 className="olevel-script-textarea"
                 style={{ minHeight: '240px' }}
                 placeholder="Draft your Band 5 Descriptive or Narrative script with sensory control and zero comma splices..."
@@ -1174,8 +1679,18 @@ export function OlevelMockSimulatorClient({
                   {countWords(eslSummaryText)} / 120 max words
                 </span>
               </div>
+              <div className="olevel-handwriting-strip-inline">
+                <span
+                  className={`olevel-handwriting-badge mono${
+                    eslSummaryBudget.isOverLineBudget ? ' is-over' : ''
+                  }`}
+                >
+                  {eslSummaryBudget.summaryBadgeLabel}
+                </span>
+              </div>
               <textarea
                 id="m4-sum"
+                disabled={isLockedByExpiry}
                 className="olevel-script-textarea"
                 style={{ minHeight: '200px' }}
                 placeholder="Summarize all points cleanly within 120 words..."
@@ -1803,6 +2318,9 @@ export function OlevelMockSimulatorClient({
                   {scorecard.attempt.passedTarget
                     ? 'Target Grade Cleared ✓'
                     : 'Review Error-Genomes Below'}
+                  {scorecard.autoSubmittedOnExpiry
+                    ? ' · Auto-Submitted at 00:00'
+                    : ''}
                 </span>
               </div>
               {scorecard.roiAdvice ? (
@@ -1926,6 +2444,118 @@ export function OlevelMockSimulatorClient({
             </div>
           </div>
         ) : null}
+      </section>
+
+      {/* Printable Pure-White Cambridge A4 Lined Answer Booklet (Hidden on Screen, Visible in @media print) */}
+      <section
+        className="olevel-print-booklet"
+        aria-label="Printable A4 Lined Exam Booklet"
+      >
+        <div className="olevel-print-booklet-header">
+          <div className="olevel-print-booklet-title">{pack.paperTitle}</div>
+          <div className="olevel-print-booklet-meta mono">
+            <span>Candidate: {studentFirstName || '________________________'}</span>
+            <span>Paper: {pack.examCodeLabel}</span>
+            <span>Form: {pack.formLabel}</span>
+            <span>Time Allowed: {pack.durationMin} Minutes</span>
+            <span>Handwriting Calibration: {wordsPerLine} words/line</span>
+          </div>
+        </div>
+
+        {pack.paper1ComprehensionSpec ? (
+          <div className="olevel-print-booklet-section">
+            <div className="olevel-print-booklet-heading">
+              {pack.paper1ComprehensionSpec.passageTitle}
+            </div>
+            {pack.paper1ComprehensionSpec.paragraphs.map((p) => (
+              <p key={`print-${p.id}`} className="olevel-print-booklet-para">
+                <strong>{p.label}</strong> {p.text}
+              </p>
+            ))}
+            <div className="olevel-print-booklet-heading">
+              Section A Questions (21 Marks)
+            </div>
+            {(pack.paper1ComprehensionSpec.comprehensionQuestions ?? []).map(
+              (q) => (
+                <p key={`print-q-${q.id}`} className="olevel-print-booklet-q">
+                  <strong>
+                    {q.code} [{q.maxMarks}]:
+                  </strong>{' '}
+                  {q.questionText}
+                </p>
+              )
+            )}
+          </div>
+        ) : null}
+
+        {pack.paper1SummarySpec ? (
+          <div className="olevel-print-booklet-section">
+            <div className="olevel-print-booklet-heading">
+              {pack.paper1SummarySpec.passageTitle}
+            </div>
+            {pack.paper1SummarySpec.paragraphs.map((p) => (
+              <p key={`print-s-${p.id}`} className="olevel-print-booklet-para">
+                <strong>{p.label}</strong> {p.text}
+              </p>
+            ))}
+          </div>
+        ) : null}
+
+        {pack.paper2DirectedSpec?.directedSpec ? (
+          <div className="olevel-print-booklet-section">
+            <div className="olevel-print-booklet-heading">
+              Section A · Directed Writing (25 Marks)
+            </div>
+            <p className="olevel-print-booklet-q">
+              {pack.paper2DirectedSpec.directedSpec.taskInstruction}
+            </p>
+            {pack.paper2DirectedSpec.directedSpec.stimulusTexts.map((st) => (
+              <p key={`print-d-${st.id}`} className="olevel-print-booklet-para">
+                <strong>{st.label}:</strong> {st.text}
+              </p>
+            ))}
+          </div>
+        ) : null}
+
+        {pack.paper2CompositionSpec?.compositionSpec ? (
+          <div className="olevel-print-booklet-section">
+            <div className="olevel-print-booklet-heading">
+              Section B · Composition Titles (Choose ONE · 25 Marks)
+            </div>
+            {pack.paper2CompositionSpec.compositionSpec.titleOptions.map(
+              (opt) => (
+                <p
+                  key={`print-c-${opt.id}`}
+                  className="olevel-print-booklet-q"
+                >
+                  <strong>{opt.label}:</strong> {opt.titleText}
+                </p>
+              )
+            )}
+          </div>
+        ) : null}
+
+        <div className="olevel-print-booklet-lines">
+          <div className="olevel-print-booklet-heading">
+            8mm Ruled A4 Answer Sheet (150-Word Summary Pencil Tick at Line{' '}
+            {summaryPencilTargetLine} @ {wordsPerLine}w/line)
+          </div>
+          {printableLineNumbers.map((lineNo) => (
+            <div
+              key={lineNo}
+              className={`olevel-print-ruled-line${
+                lineNo === summaryPencilTargetLine ? ' is-summary-tick' : ''
+              }`}
+            >
+              <span className="olevel-print-line-num mono">{lineNo}</span>
+              {lineNo === summaryPencilTargetLine ? (
+                <span className="olevel-print-tick-label mono">
+                  ← 150w Summary Pencil Target (~Line {summaryPencilTargetLine})
+                </span>
+              ) : null}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

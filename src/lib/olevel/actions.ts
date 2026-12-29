@@ -1111,10 +1111,19 @@ const submitOlevelArenaMockSchema = z.object({
   p1SelectedQuoteIds: z.array(z.string().max(60)).max(10).optional(),
   p1OverviewText: z.string().max(1000).optional(),
   p1ZoomText: z.string().max(3500).optional(),
+  p1WritersEffectsVariant: z
+    .enum(['cambridge_1123_5part', 'igcse_0500_holistic'])
+    .optional(),
+  p1Q2SubAnswers: z.record(z.string(), z.string().max(1200)).optional(),
+  p1Q2eSelectedRawPhrase: z.string().max(240).optional(),
   p1SummaryText: z.string().max(3000).optional(),
   // OB8-M3 (Paper 2)
   p2DirectedText: z.string().max(4500).optional(),
+  p2SelectedTitleId: z.string().max(60).optional(),
   p2CompositionText: z.string().max(5000).optional(),
+  // Strict exam sitting telemetry
+  autoSubmittedOnExpiry: z.boolean().optional(),
+  strictExamMode: z.boolean().optional(),
   // OB8-M4 (IGCSE 0510)
   eslSummaryText: z.string().max(2500).optional(),
   eslEmailText: z.string().max(3000).optional(),
@@ -1157,6 +1166,8 @@ export interface SubmitOlevelArenaMockResult {
   staminaTelemetry?: OlevelCognitiveStaminaTelemetry;
   queuedGenomeTags?: OlevelErrorGenomeId[];
   roiAdvice?: string;
+  autoSubmittedOnExpiry?: boolean;
+  strictExamMode?: boolean;
 }
 
 export async function submitOlevelArenaMockAction(
@@ -1222,26 +1233,41 @@ export async function submitOlevelArenaMockAction(
       evaluatePaper1HybridWithFallback(pack.paper1ComprehensionSpec!, {
         mode: 'comprehension_and_attitude',
         subAnswers: parsed.data.p1SubAnswers ?? {},
+        activeExamTrack: examTrack,
       }),
       evaluatePaper1HybridWithFallback(pack.paper1WritersEffectsSpec!, {
         mode: 'writers_effects_zoom',
+        writersEffectsVariant: parsed.data.p1WritersEffectsVariant,
+        q2SubAnswers: parsed.data.p1Q2SubAnswers,
+        q2eSelectedRawPhrase: parsed.data.p1Q2eSelectedRawPhrase,
         selectedQuoteIds: parsed.data.p1SelectedQuoteIds ?? [],
         overviewText: parsed.data.p1OverviewText ?? '',
         zoomAnalysisText: parsed.data.p1ZoomText ?? '',
+        activeExamTrack: examTrack,
       }),
       evaluatePaper1HybridWithFallback(pack.paper1SummarySpec!, {
         mode: 'summary_and_precis_compression',
         summaryText: parsed.data.p1SummaryText ?? '',
+        activeExamTrack: examTrack,
       }),
     ]);
 
-    const compScaled = Math.round((compEval.overallPct / 100) * 21);
-    const fxScaled = Math.round((fxEval.overallPct / 100) * 9);
-    const sumScaled = Math.round((sumEval.overallPct / 100) * 20);
+    const compMarks =
+      compEval.maxMarks === 21
+        ? compEval.marksAwarded
+        : Math.round((compEval.overallPct / 100) * 21);
+    const fxMarks =
+      fxEval.maxMarks === 9
+        ? fxEval.marksAwarded
+        : Math.round((fxEval.overallPct / 100) * 9);
+    const sumMarks =
+      sumEval.maxMarks === 20
+        ? sumEval.marksAwarded
+        : Math.round((sumEval.overallPct / 100) * 20);
     recordSection(
-      'Section A · Q1/Q3(b) Comprehension & Attitude',
+      'Section A · Q1(a–h) & Q3(b) Comprehension / Perspective',
       'early',
-      compScaled,
+      compMarks,
       21,
       compEval.overallPct,
       compEval.triggeredGenomeIds,
@@ -1252,9 +1278,9 @@ export async function submitOlevelArenaMockAction(
           : []
     );
     recordSection(
-      'Section A · Q2 Writer’s Effects Zoom',
+      'Section A · Q2(a–e) Writer’s Language Effects',
       'early',
-      fxScaled,
+      fxMarks,
       9,
       fxEval.overallPct,
       fxEval.triggeredGenomeIds,
@@ -1267,7 +1293,7 @@ export async function submitOlevelArenaMockAction(
     recordSection(
       'Section B · Q3(a) <=150w Continuous Summary',
       'late',
-      sumScaled,
+      sumMarks,
       20,
       sumEval.overallPct,
       sumEval.triggeredGenomeIds,
@@ -1278,7 +1304,7 @@ export async function submitOlevelArenaMockAction(
           : []
     );
 
-    achievedMarks = compScaled + fxScaled + sumScaled;
+    achievedMarks = compMarks + fxMarks + sumMarks;
     maxMarks = 50;
     const sim = evaluateOlevelGradeSimulator({
       track: 'cambridge_1123',
@@ -1296,6 +1322,7 @@ export async function submitOlevelArenaMockAction(
       }),
       evaluatePaper2HybridWithFallback(pack.paper2CompositionSpec!, {
         activeTab: 'timed_studio',
+        selectedTitleId: parsed.data.p2SelectedTitleId,
         draftText: parsed.data.p2CompositionText ?? '',
       }),
     ]);
@@ -1537,6 +1564,8 @@ export async function submitOlevelArenaMockAction(
   const staminaTelemetry = computeOlevelStaminaTelemetry(earlyPcts, latePcts);
   const queuedGenomeTags = Array.from(triggeredGenomes);
   const nowIso = new Date().toISOString();
+  const autoSubmittedOnExpiry = Boolean(parsed.data.autoSubmittedOnExpiry);
+  const strictExamMode = parsed.data.strictExamMode ?? true;
 
   const attemptSummary: OlevelMockAttemptSummary = {
     id: `mock-${slotId}-${Date.now()}`,
@@ -1553,6 +1582,8 @@ export async function submitOlevelArenaMockAction(
     durationSec,
     createdAt: nowIso,
     staminaTelemetry,
+    autoSubmittedOnExpiry,
+    strictExamMode,
   };
 
   const persistMemory = () => {
@@ -1587,6 +1618,8 @@ export async function submitOlevelArenaMockAction(
         formId,
         sections,
         staminaTelemetry,
+        autoSubmittedOnExpiry,
+        strictExamMode,
       },
       achieved_marks: achievedMarks,
       max_marks: maxMarks,
@@ -1626,5 +1659,7 @@ export async function submitOlevelArenaMockAction(
     staminaTelemetry,
     queuedGenomeTags,
     roiAdvice,
+    autoSubmittedOnExpiry,
+    strictExamMode,
   };
 }

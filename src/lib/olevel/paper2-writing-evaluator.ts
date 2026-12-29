@@ -1381,9 +1381,9 @@ function evaluateComposition(
     };
   }
 
-  const selectedOption = compSpec.titleOptions.find(
-    (t) => t.id === selectedTitleId
-  );
+  const selectedOption = selectedTitleId
+    ? compSpec.titleOptions.find((t) => t.id === selectedTitleId)
+    : undefined;
   const genre: OlevelPaper2CompositionGenre =
     selectedOption?.genre ?? compSpec.primaryGenre;
 
@@ -1401,13 +1401,17 @@ function evaluateComposition(
   const findings: OlevelScriptSignalFinding[] = [];
   const criticalBlockers: string[] = [];
 
-  // 0. Prompt-domain coherence & gibberish guard (strictly prompt titles, brief & model title — never full model prose!)
+  // 0. Prompt-domain coherence & gibberish guard:
+  // Prioritize the selected title option cleanly when specified (so choosing Option 2/3/4
+  // Narrative or Descriptive titles evaluates against that option's domain without false drift!).
+  const isPrimaryTitleSelected =
+    !selectedOption || selectedOption.id === compSpec.titleOptions[0]?.id;
   const compRefTexts: string[] = [
     ...(selectedOption
-      ? [selectedOption.titleText]
+      ? [selectedOption.titleText, selectedOption.label]
       : compSpec.titleOptions.map((t) => t.titleText)),
     compSpec.taskInstruction,
-    compSpec.modelBand5Title,
+    ...(isPrimaryTitleSelected ? [compSpec.modelBand5Title] : []),
   ];
   const coherence = assessPromptCoherenceAndGibberish(trimmed, compRefTexts);
   const offTopicOrGibberishDetected = coherence.isOffTopicOrGibberish;

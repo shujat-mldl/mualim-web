@@ -1161,6 +1161,8 @@ export interface OlevelMockAttemptSummary {
   durationSec: number;
   createdAt: string;
   staminaTelemetry?: OlevelCognitiveStaminaTelemetry;
+  autoSubmittedOnExpiry?: boolean;
+  strictExamMode?: boolean;
 }
 
 export interface OlevelArenaSimulationPack {

@@ -2226,3 +2226,224 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Wave OB-R4 — Strict Exam Sitting Timer, Handwritten Line Calibrator & Printable A4 Booklet */
+.olevel-mock-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.olevel-mock-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.olevel-strict-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #072E27;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.olevel-timer-warning-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.olevel-timer-warning-strip.is-critical {
+  background: #FEF2F2;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+
+.olevel-handwriting-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+}
+
+.olevel-handwriting-strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.olevel-handwriting-strip-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.olevel-handwriting-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  color: #072E27;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.olevel-handwriting-badge.is-over {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+.olevel-handwriting-calibrator-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+}
+
+.olevel-handwriting-calibrator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.olevel-handwriting-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.olevel-handwriting-tip {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.olevel-print-booklet {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .olevel-handwriting-calibrator-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .olevel-has-print-booklet > .olevel-vault-header,
+  .olevel-has-print-booklet > .olevel-stage-panel,
+  .olevel-timer-warning-strip,
+  .olevel-handwriting-strip {
+    display: none !important;
+  }
+
+  .olevel-print-booklet {
+    display: block !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    padding: 0;
+  }
+
+  .olevel-print-booklet-header {
+    border: 2px solid #0F172A;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background: #FFFFFF;
+  }
+
+  .olevel-print-booklet-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 8px;
+  }
+
+  .olevel-print-booklet-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font-size: 12px;
+    color: #0F172A;
+  }
+
+  .olevel-print-booklet-section {
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+
+  .olevel-print-booklet-heading {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    border-bottom: 1.5px solid #0F172A;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+
+  .olevel-print-booklet-para,
+  .olevel-print-booklet-q {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #0F172A;
+    margin: 0 0 8px;
+  }
+
+  .olevel-print-booklet-lines {
+    page-break-before: always;
+    margin-top: 12px;
+  }
+
+  .olevel-print-ruled-line {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 8mm;
+    border-bottom: 1px solid #94A3B8;
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .olevel-print-ruled-line.is-summary-tick {
+    border-bottom: 2px dashed #0F172A;
+  }
+
+  .olevel-print-line-num {
+    font-size: 12px;
+    color: #475569;
+    padding-right: 8px;
+  }
+
+  .olevel-print-tick-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+}
