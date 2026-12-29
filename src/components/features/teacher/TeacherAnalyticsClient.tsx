@@ -576,6 +576,35 @@ export function TeacherAnalyticsClient({
               )}
             </div>
           ) : null}
+
+          {(data.crossVerticalCohortSummary.olevelGenomeBreakdown?.length ??
+            0) > 0 ? (
+            <div className="cross-vertical-bottlenecks-row">
+              <span className="cross-vertical-dossier-kpi-label">
+                O-Level 1123 &amp; Board Error-Genome Cohort Breakdown:
+              </span>
+              {data.crossVerticalCohortSummary.olevelGenomeBreakdown!.map(
+                (item) => (
+                  <span
+                    key={item.genomeId}
+                    className="badge badge-teal"
+                  >
+                    <span className="mono">{item.genomeId}</span>
+                    <span>
+                      · {item.title} ({item.affectedStudentsCount}{' '}
+                      {item.affectedStudentsCount === 1
+                        ? 'learner'
+                        : 'learners'}
+                      , {item.activeCount} active)
+                    </span>
+                    <span className="mono">
+                      · {item.recommendedDossierId.toUpperCase()}
+                    </span>
+                  </span>
+                )
+              )}
+            </div>
+          ) : null}
         </section>
       ) : null}
 

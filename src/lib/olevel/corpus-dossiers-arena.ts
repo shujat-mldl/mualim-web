@@ -2,7 +2,6 @@ import type {
   OlevelArenaSimulationPack,
   OlevelDossierActiveForgeSpec,
   OlevelDossierAudioPair,
-  OlevelDossierForgeEvaluation,
   OlevelErrorGenomeId,
   OlevelGenreDossierItem,
   OlevelMockArenaSlot,
@@ -10,87 +9,14 @@ import type {
   OlevelRecallBaselineDrill,
 } from '../../types/olevel.ts';
 
+export { evaluateOlevelDossierForgeAttempt } from './dossier-evaluator.ts';
+
 /**
  * Complete OB7 (12 Authored Dossiers x 12 Audio Pairs = 144 Weak-vs-A* Pairs +
  * 3-Option Tactical Quiz + Active Sentence/Paragraph Forge) and OB8 (12 Canonical
  * EG-OB Baseline Recall Drills + Zero-Overlap Form A & Form B Timed Exam Packs
  * across ob8-m2..ob8-m6).
  */
-
-function normalizeForMatch(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[‘’`]/g, "'")
-    .replace(/[^a-z0-9'\s-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-export function evaluateOlevelDossierForgeAttempt(
-  spec: OlevelDossierActiveForgeSpec,
-  draft: string
-): OlevelDossierForgeEvaluation {
-  const trimmed = draft.trim();
-  const rawLower = trimmed.toLowerCase();
-  const norm = normalizeForMatch(trimmed);
-  const words = trimmed.split(/\s+/).filter(Boolean).length;
-
-  const matchedConcepts: string[] = [];
-  const missingConcepts: string[] = [];
-  for (const concept of spec.requiredConcepts) {
-    const hasPunct = /[;,:]/.test(concept);
-    const clean = normalizeForMatch(concept);
-    const stem = clean.length >= 6 ? clean.slice(0, 5) : clean;
-    const hit = hasPunct
-      ? rawLower.includes(concept.toLowerCase())
-      : norm.includes(clean) || (stem.length >= 4 && norm.includes(stem));
-    if (hit) {
-      matchedConcepts.push(concept);
-    } else {
-      missingConcepts.push(concept);
-    }
-  }
-
-  const forbiddenTrapHits: string[] = [];
-  for (const trap of spec.forbiddenTraps) {
-    const hasPunct = /[;,:]/.test(trap);
-    const cleanTrap = normalizeForMatch(trap);
-    const hit = hasPunct
-      ? rawLower.includes(trap.toLowerCase())
-      : Boolean(cleanTrap && norm.includes(cleanTrap));
-    if (hit) {
-      forbiddenTrapHits.push(trap);
-    }
-  }
-
-  const coverageRatio =
-    spec.requiredConcepts.length > 0
-      ? matchedConcepts.length / spec.requiredConcepts.length
-      : 1;
-  const passed =
-    words >= 10 &&
-    coverageRatio >= 0.65 &&
-    forbiddenTrapHits.length === 0;
-
-  let feedback: string;
-  if (forbiddenTrapHits.length > 0) {
-    feedback = `Remove flagged low-band habit (${forbiddenTrapHits.join(', ')}) before locking your A* rewrite.`;
-  } else if (words < 10) {
-    feedback = 'Write a full upgraded sentence (at least 10 words) capturing the examiner rule.';
-  } else if (!passed) {
-    feedback = `Strong start — include the missing A* concept(s): ${missingConcepts.join(', ')}.`;
-  } else {
-    feedback = `Clean Band 5 / A* upgrade! All target concepts landed with zero flagged traps.`;
-  }
-
-  return {
-    passed,
-    matchedConcepts,
-    missingConcepts,
-    forbiddenTrapHits,
-    feedback,
-  };
-}
 
 interface RawPairTuple {
   weak: string;
@@ -122,6 +48,7 @@ function buildAuthoredDossier(params: {
   categoryLabel: string;
   summary: string;
   keyExaminerRule: string;
+  urduConceptGloss: string;
   pairs: readonly RawPairTuple[];
   quickQuizCheck: {
     question: string;
@@ -139,6 +66,7 @@ function buildAuthoredDossier(params: {
     categoryLabel: params.categoryLabel,
     summary: params.summary,
     keyExaminerRule: params.keyExaminerRule,
+    urduConceptGloss: params.urduConceptGloss,
     previewPairs: fullPairs.slice(0, 2).map((p) => ({
       weakLine: p.weakLine,
       aStarUpgrade: p.aStarUpgrade,
@@ -165,6 +93,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Exact examiner expectations for "Give two reasons", "Using your own words", and "Explain how the writer uses language".',
     keyExaminerRule:
       'Match answer shape to command verb: never explain techniques on an explicit R1 item, and never bundle two synonyms for a 2-mark question.',
+    urduConceptGloss:
+      'سوال کے کمانڈ ورڈ کے مطابق جواب کی ساخت رکھیں: سادہ معلوماتی سوال میں ادبی اصطلاحات مت لکھیں اور دو نمبر کے لیے دو الگ وجوہات اپنے الفاظ میں دیں۔',
     pairs: [
       {
         weak: 'The writer shows us that he was extremely reluctant to leave.',
@@ -298,6 +228,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Precision analytical verbs for unpacking gothic, storm, and tension extracts without "vivid picture" filler.',
     keyExaminerRule:
       'Pair a literal definition with a sharp connotation noun ("predatory urgency", "claustrophobic dread") on every chosen phrase.',
+    urduConceptGloss:
+      'سسپنس اور خوف کی عبارت میں عام جملے نہ لکھیں؛ منتخب لفظ کے حقیقی معنی کے ساتھ اس کا گہرا تاثر اور قاری پر پڑنے والا ذہنی دباؤ واضح کریں۔',
     pairs: [
       {
         weak: '"Loomed" creates a vivid picture in the reader’s mind.',
@@ -432,6 +364,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Analytical vocabulary for nature, nostalgia, and sympathetic character moments.',
     keyExaminerRule:
       'Name the exact emotional shift ("bittersweet reverence", "delicate vulnerability") rather than vague praise like "nice" or "peaceful".',
+    urduConceptGloss:
+      'فطرت، یاد ماضی یا ہمدردی کے مناظر کی تشریح میں مبہم تعریفی الفاظ کے بجائے مخصوص جذباتی کیفیت، نزاکت اور احترام کے باریک پہلو بیان کریں۔',
     pairs: [
       {
         weak: '"Flickered" is a good verb showing small light.',
@@ -566,6 +500,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Tight linking structures that pack 2–3 Text B points into one crisp own-words sentence under hard word ceilings.',
     keyExaminerRule:
       'Prefer 1–2 word subordinating pivots ("Beyond", "Meanwhile", "Consequently") over wordy filler, and keep strictly zero opinions or bullets.',
+    urduConceptGloss:
+      'خلاصہ اور تلخیص میں لمبے فضول الفاظ کے بجائے مختصر ربطی الفاظ سے دو تین نکات ایک جملے میں سموئیں اور ذاتی رائے یا بلٹس سے مکمل گریز کریں۔',
     pairs: [
       {
         weak: 'In addition to the point mentioned above, it is also true that trees cool streets.',
@@ -693,6 +629,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Balanced yet firm concessive syntax for challenging weak stimulus claims in speeches, letters, reports, and articles.',
     keyExaminerRule:
       'Concede the opposing text’s surface appeal, then expose its overlooked practical flaw with audience-appropriate authority.',
+    urduConceptGloss:
+      'ڈائریکٹڈ رائٹنگ میں پہلے مخالف تحریر کے ظاہری فائدے کو متوازن انداز میں تسلیم کریں اور پھر مخاطب کے شایانِ شان لہجے میں اس کی عملی خامی واضح کریں۔',
     pairs: [
       {
         weak: 'Article B is completely wrong and stupid.',
@@ -827,6 +765,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Eliminate "Respected Sir, I beg to state", "cope up with", "give an exam", and "kindly do the needful".',
     keyExaminerRule:
       'Sound polite through clear reasoning and courteous modal verbs — never archaic subservience or literal Urdu-to-English prepositions.',
+    urduConceptGloss:
+      'رسمی خط اور ای میل میں پرانے عاجزانہ جملے اور اردو کے لفظی ترجمے چھوڑ دیں؛ شائستگی واضح استدلال اور جدید مہذب انگریزی اسلوب سے پیدا کریں۔',
     pairs: [
       {
         weak: 'Respected Sir, I beg to state that I cannot cope up with exam stress.',
@@ -953,6 +893,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Precise light and weather phrasing for A* Descriptive compositions without purple prose or plot drift.',
     keyExaminerRule:
       'Anchor abstract atmosphere in one concrete surface (wet tarmac, chalk dust, brass hinges) and hold a 4-zone spatial camera.',
+    urduConceptGloss:
+      'منظر کشی میں محض موسم یا روشنی کا نام نہ لیں؛ ماحول کو کسی ٹھوس چیز جیسے گیلی سڑک یا چاک کی گرد سے جوڑ کر چار زاویوں میں تصویر کھینچیں۔',
     pairs: [
       {
         weak: 'The sun was very bright and hot in the blue sky.',
@@ -1087,6 +1029,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Auditory and tactile craft for bazaars, railway platforms, libraries, and monsoon evenings.',
     keyExaminerRule:
       'Contrast foreground micro-sounds against a distant background hum to build immediate 3D spatial presence.',
+    urduConceptGloss:
+      'بازار، اسٹیشن یا بارش کے ماحول کو جاندار بنانے کے لیے قریب کی باریک آوازوں اور لمس کو دور کے مدھم شور کے ساتھ متوازن انداز میں پیش کریں۔',
     pairs: [
       {
         weak: 'There were many loud noises everywhere in the market.',
@@ -1221,6 +1165,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Show character conflict through physical gesture, crisp dialogue beats, and understated endings (zero "woke up" clichés).',
     keyExaminerRule:
       'Focus on one high-stakes turning point and let a small physical gesture carry the emotional weight of your final sentence.',
+    urduConceptGloss:
+      'کہانی میں غیر ضروری موڑ اور مبالغہ آمیز جذبات کے بجائے ایک فیصلہ کن لمحے پر توجہ دیں اور اختتام کسی خاموش مگر معنی خیز جسمانی اشارے سے کریں۔',
     pairs: [
       {
         weak: 'I was shocked like a bolt from the blue and cried rivers of tears.',
@@ -1355,6 +1301,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Replace comma splices with deliberate Band 5 punctuation variety across Paper 2 and FBISE SLO writing.',
     keyExaminerRule:
       'Use a semicolon between closely linked full sentences; never allow a bare comma to join two independent clauses.',
+    urduConceptGloss:
+      'اعلیٰ معیار کی تحریر میں دو قریبی مکمل جملوں کو سیمی کولن، کولن یا ڈیش سے مہارت کے ساتھ جوڑیں اور کاما اسپلائس کی غلطی سے مکمل بچیں۔',
     pairs: [
       {
         weak: 'The siren faded, nobody moved from the doorway.',
@@ -1485,6 +1433,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'High-frequency Urdu board translation traps (present/past perfect continuous, conditional clauses, habitual past, and prepositions).',
     keyExaminerRule:
       'Translate idiomatic meaning and English time-aspect ("used to", "had been ... since") rather than word-for-word Urdu syntax.',
+    urduConceptGloss:
+      'اردو سے انگریزی ترجمے میں لفظی ترتیب کی نقل نہ کریں؛ زمانے کی درست کیفیت، شرطیہ جملوں اور فطری انگریزی محاورے کے مطابق مفہوم ادا کریں۔',
     pairs: [
       {
         weak: 'It is raining since morning and we discussed about returning back.',
@@ -1607,6 +1557,8 @@ export const OB7_AUTHORED_GENRE_DOSSIERS: readonly OlevelGenreDossierItem[] = [
       'Natural spoken signposts for Grade 1 High examiner interviews without robotic memorized speeches.',
     keyExaminerRule:
       'Speak in 3 beats: Clear Opening Stance -> Grounded Local Example -> Balanced Concession & Counter-Point.',
+    urduConceptGloss:
+      'زبانی امتحان میں رٹی ہوئی تقریر کے بجائے تین فطری مراحل میں بات آگے بڑھائیں: واضح مؤقف، ٹھوس مقامی مثال اور دوسرے پہلو کا متوازن اعتراف۔',
     pairs: [
       {
         weak: 'Yes, sports are good for health. That is all.',

@@ -425,6 +425,20 @@ export function resolveOlevelRecallMetadata(
   explanation: string;
   canonicalGenomeTag: OlevelErrorGenomeId;
 } {
+  if (lessonId.startsWith('ob7-d') || itemKey === 'dossier-forge') {
+    const canonical = normalizeOlevelErrorGenomeId(rawGenomeTag);
+    const byGenome =
+      OLEVEL_RECALL_BASELINE_DRILLS.find((b) => b.errorGenomeId === canonical) ??
+      OLEVEL_RECALL_BASELINE_DRILLS[0]!;
+    return {
+      promptText: byGenome.scenarioPrompt,
+      options: byGenome.options,
+      correctAnswer: byGenome.correctAnswer,
+      explanation: byGenome.explanation,
+      canonicalGenomeTag: canonical,
+    };
+  }
+
   const authored = OLEVEL_AUTHORED_LESSONS_BY_ID[lessonId];
   if (authored) {
     const matched = authored.content.genomeRecall.items.find(
@@ -704,6 +718,84 @@ export async function getOlevelSimulationBundleBySlotId(
   };
 }
 
+export async function getCompletedOlevelDossierIds(): Promise<string[]> {
+  const authed = await getAuthedSupabaseForOlevel();
+  if (!authed) {
+    const ids = new Set<string>();
+    for (const rec of Object.values(getDevPreviewOlevelStore().recallItemsByKey)) {
+      if (
+        rec.itemKey === 'dossier-forge' &&
+        rec.mastered &&
+        rec.lessonId.startsWith('ob7-d')
+      ) {
+        ids.add(rec.lessonId);
+      }
+    }
+    return Array.from(ids).sort();
+  }
+
+  try {
+    const res = await authed.client
+      .from('olevel_recall_items')
+      .select('lesson_id, item_key, mastered')
+      .eq('user_id', authed.userId);
+    if (res.error) {
+      if (isMissingOlevelTableError(res.error)) {
+        const ids = new Set<string>();
+        for (const rec of Object.values(
+          getDevPreviewOlevelStore().recallItemsByKey
+        )) {
+          if (
+            rec.itemKey === 'dossier-forge' &&
+            rec.mastered &&
+            rec.lessonId.startsWith('ob7-d')
+          ) {
+            ids.add(rec.lessonId);
+          }
+        }
+        return Array.from(ids).sort();
+      }
+      return [];
+    }
+    const rows = Array.isArray(res.data)
+      ? (res.data as Array<{
+          lesson_id?: unknown;
+          item_key?: unknown;
+          mastered?: unknown;
+        }>)
+      : [];
+    const ids = new Set<string>();
+    for (const row of rows) {
+      const lessonId = String(row.lesson_id ?? '');
+      if (
+        row.item_key === 'dossier-forge' &&
+        Boolean(row.mastered) &&
+        lessonId.startsWith('ob7-d')
+      ) {
+        ids.add(lessonId);
+      }
+    }
+    return Array.from(ids).sort();
+  } catch {
+    return [];
+  }
+}
+
+export async function loadOlevelDossierPageState(dossierId: string): Promise<{
+  initialUrduSupport: boolean;
+  initialForgeMastered: boolean;
+}> {
+  const { loadStudentShellProfile } = await import('../dashboard/loader');
+  const [student, completedIds] = await Promise.all([
+    loadStudentShellProfile(),
+    getCompletedOlevelDossierIds(),
+  ]);
+  return {
+    initialUrduSupport: student.urduSupport,
+    initialForgeMastered: completedIds.includes(dossierId),
+  };
+}
+
 export async function loadOlevelHubViewModel(options?: {
   trackParam?: string | string[];
   gradeParam?: string | string[];
@@ -715,12 +807,14 @@ export async function loadOlevelHubViewModel(options?: {
     progressByLessonId,
     dueRecallCount,
     recentMockAttempts,
+    completedDossierIds,
   ] = await Promise.all([
     loadStudentShellProfile(),
     getStudentOlevelPreferences(),
     getStudentOlevelProgressMap(),
     getStudentOlevelDueRecallCount(),
     getStudentOlevelRecentMockAttempts(12),
+    getCompletedOlevelDossierIds(),
   ]);
 
   const selectedTrack = resolveActiveOlevelTrack(
@@ -735,7 +829,10 @@ export async function loadOlevelHubViewModel(options?: {
   return {
     studentFirstName: student.firstName,
     initialUrduSupport: student.urduSupport,
-    catalog: getOlevelHubCatalogData(),
+    catalog: {
+      ...getOlevelHubCatalogData(),
+      completedDossierIds,
+    },
     preferences: {
       ...preferences,
       selectedTrack,
@@ -744,6 +841,7 @@ export async function loadOlevelHubViewModel(options?: {
     progressByLessonId,
     dueRecallCount,
     recentMockAttempts,
+    completedDossierIds,
   };
 }
 

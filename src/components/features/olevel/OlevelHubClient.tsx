@@ -29,10 +29,13 @@ import { Modal } from '@/components/ui/Modal';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
+  dispatchUrduSupportUpdate,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
+import {
   submitOlevelDiagnosticTriageAction,
   updateOlevelPreferencesAction,
 } from '@/lib/olevel/actions';
-import { filterOlevelCatalogForTrack } from '@/lib/olevel/blueprint';
 import {
   buildOlevelPrescriptionFromSavedAos,
   getTrackFilteredOlevelDiagnosticItems,
@@ -41,6 +44,7 @@ import {
 import {
   computeOlevelLessonCompletionPct,
   evaluateOlevelGradeSimulator,
+  filterOlevelCatalogForTrack,
   OLEVEL_ERROR_GENOME_FAMILIES,
   OLEVEL_FIVE_STAGES,
   OLEVEL_TARGET_GRADE_OPTIONS,
@@ -48,6 +52,7 @@ import {
   OLEVEL_TRACK_PROFILES,
 } from '@/lib/olevel/mark-scheme-math';
 import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
+import { updateUrduSupportAction } from '@/lib/progress/actions';
 import { stopSpeechPlayback } from '@/lib/speech/tts';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
@@ -71,6 +76,7 @@ interface OlevelHubClientProps {
   progressByLessonId: Record<string, OlevelLessonProgressRecord>;
   dueRecallCount: number;
   recentMockAttempts?: OlevelMockAttemptSummary[];
+  completedDossierIds?: string[];
 }
 
 type OlevelHubViewMode = 'roadmap' | 'structured';
@@ -142,15 +148,16 @@ export function OlevelHubClient({
   progressByLessonId,
   dueRecallCount,
   recentMockAttempts = [],
+  completedDossierIds,
 }: OlevelHubClientProps) {
   void studentFirstName;
-  void initialUrduSupport;
 
   const router = useRouter();
   const { showToast } = useToast();
   const [isSavingPref, startPrefTransition] = useTransition();
   const [isSubmittingTriage, startTriageTransition] = useTransition();
 
+  const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [selectedTrack, setSelectedTrack] = useState<OlevelExamTrackId>(
     initialPreferences.selectedTrack
   );
@@ -195,6 +202,11 @@ export function OlevelHubClient({
     return map;
   }, [recentMockAttempts]);
 
+  const completedDossierSet = useMemo(
+    () => new Set(completedDossierIds ?? catalog.completedDossierIds ?? []),
+    [completedDossierIds, catalog.completedDossierIds]
+  );
+
   useEffect(() => {
     const syncView = () => {
       const params = new URLSearchParams(window.location.search);
@@ -203,13 +215,24 @@ export function OlevelHubClient({
       );
     };
     const rafId = window.requestAnimationFrame(syncView);
+    const unsubUrdu = subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
     window.addEventListener('popstate', syncView);
     return () => {
       window.cancelAnimationFrame(rafId);
+      unsubUrdu();
       window.removeEventListener('popstate', syncView);
       stopSpeechPlayback();
     };
   }, []);
+
+  function handleToggleUrduSupport() {
+    const next = !urduSupport;
+    setUrduSupport(next);
+    dispatchUrduSupportUpdate(next);
+    void updateUrduSupportAction({ enabled: next });
+  }
 
   useEffect(() => {
     if (!triageModalOpen || liveTriageEval !== null || triageSecondsLeft <= 0) {
@@ -684,6 +707,15 @@ export function OlevelHubClient({
 
             <button
               type="button"
+              className={`olevel-urdu-toggle-btn${urduSupport ? ' is-on' : ''}`}
+              aria-pressed={urduSupport}
+              onClick={handleToggleUrduSupport}
+            >
+              <span>Urdu Glosses: {urduSupport ? 'ON' : 'OFF'}</span>
+            </button>
+
+            <button
+              type="button"
               data-tour="olevel-grade-verifier"
               className="btn btn-outline-teal btn-sm"
               aria-expanded={verifierOpen}
@@ -1127,6 +1159,12 @@ export function OlevelHubClient({
                   </div>
 
                   <div className="olevel-module-header-right">
+                    {mod.dossiers ? (
+                      <span className="olevel-forge-mastered-pill mono">
+                        {completedDossierSet.size}/{mod.dossiers.length} Forges
+                        Mastered
+                      </span>
+                    ) : null}
                     <span className="badge badge-neutral mono stage-completed-pill">
                       {modMasteredCount}/{itemCount}{' '}
                       {mod.lessons
@@ -1496,6 +1534,11 @@ export function OlevelHubClient({
                                     <span className="olevel-policy-chip is-gold">
                                       {dossier.categoryLabel}
                                     </span>
+                                    {completedDossierSet.has(dossier.id) ? (
+                                      <span className="olevel-forge-mastered-pill">
+                                        Forge Mastered ✓
+                                      </span>
+                                    ) : null}
                                   </div>
                                   <div className="olevel-card-title">
                                     {dossier.title}

@@ -6,14 +6,22 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   PenTool,
   Sparkles,
   Volume2,
 } from 'lucide-react';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
-import { evaluateOlevelDossierForgeAttempt } from '@/lib/olevel/corpus-dossiers-arena';
+import { UrduGloss } from '@/components/ui/UrduGloss';
+import {
+  dispatchUrduSupportUpdate,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
+import { submitOlevelDossierForgeAction } from '@/lib/olevel/actions';
+import { evaluateOlevelDossierForgeAttempt } from '@/lib/olevel/dossier-evaluator';
 import { OLEVEL_ERROR_GENOME_FAMILIES } from '@/lib/olevel/mark-scheme-math';
 import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
+import { updateUrduSupportAction } from '@/lib/progress/actions';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type {
   OlevelDossierForgeEvaluation,
@@ -31,6 +39,8 @@ interface OlevelDossierPageClientProps {
   totalDossiers: number;
   prevDossier: DossierNavRef | null;
   nextDossier: DossierNavRef | null;
+  initialUrduSupport?: boolean;
+  initialForgeMastered?: boolean;
 }
 
 const HABIT_LABEL_BY_ID: Record<OlevelErrorGenomeId, string> =
@@ -46,10 +56,16 @@ export function OlevelDossierPageClient({
   totalDossiers,
   prevDossier,
   nextDossier,
+  initialUrduSupport = false,
+  initialForgeMastered = false,
 }: OlevelDossierPageClientProps) {
   const [activeTab, setActiveTab] = useState<'pairs' | 'forge' | 'quiz'>(
     'pairs'
   );
+  const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
+  const [forgeMastered, setForgeMastered] = useState(initialForgeMastered);
+  const [forgeSaving, setForgeSaving] = useState(false);
+  const [forgeVaultNotice, setForgeVaultNotice] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [forgeDraft, setForgeDraft] = useState('');
   const [forgeEval, setForgeEval] =
@@ -58,10 +74,51 @@ export function OlevelDossierPageClient({
   const [quizPick, setQuizPick] = useState('');
 
   useEffect(() => {
+    const unsubUrdu = subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
     return () => {
+      unsubUrdu();
       stopSpeechPlayback();
     };
   }, []);
+
+  function handleToggleUrduSupport() {
+    const next = !urduSupport;
+    setUrduSupport(next);
+    dispatchUrduSupportUpdate(next);
+    void updateUrduSupportAction({ enabled: next });
+  }
+
+  async function handleAuditForge() {
+    if (!dossier.activeForge || forgeDraft.trim().length < 10) return;
+    const localEval = evaluateOlevelDossierForgeAttempt(
+      dossier.activeForge,
+      forgeDraft
+    );
+    setForgeEval(localEval);
+    setForgeVaultNotice(null);
+    setForgeSaving(true);
+    try {
+      const res = await submitOlevelDossierForgeAction({
+        dossierId: dossier.id,
+        forgeDraft,
+      });
+      if (res.evaluation) {
+        setForgeEval(res.evaluation);
+      }
+      if (res.ok && res.forgeMastered) {
+        setForgeMastered(true);
+        setForgeVaultNotice(null);
+      } else if (res.ok && res.queuedToRecallVault) {
+        setForgeVaultNotice(
+          'Added to your 1d Error-Genome Recall Vault for spaced practice'
+        );
+      }
+    } finally {
+      setForgeSaving(false);
+    }
+  }
 
   const allPairs = useMemo(() => dossier.fullPairs ?? [], [dossier]);
   const permutedQuizOptions = useMemo(
@@ -95,10 +152,20 @@ export function OlevelDossierPageClient({
             <span>Back to O-Level &amp; Board Studio</span>
           </Link>
         </div>
-        <span className="badge badge-gold mono">
-          Dossier {dossier.orderIndex} of {totalDossiers} · {allPairs.length}{' '}
-          Audio Pairs
-        </span>
+        <div className="olevel-module-eyebrow">
+          <button
+            type="button"
+            className={`olevel-urdu-toggle-btn${urduSupport ? ' is-on' : ''}`}
+            aria-pressed={urduSupport}
+            onClick={handleToggleUrduSupport}
+          >
+            <span>Urdu Glosses: {urduSupport ? 'ON' : 'OFF'}</span>
+          </button>
+          <span className="badge badge-gold mono">
+            Dossier {dossier.orderIndex} of {totalDossiers} · {allPairs.length}{' '}
+            Audio Pairs
+          </span>
+        </div>
       </div>
 
       <header className="olevel-dossier-page-hero">
@@ -109,6 +176,12 @@ export function OlevelDossierPageClient({
               <span className="olevel-policy-chip is-gold">
                 {dossier.categoryLabel}
               </span>
+              {forgeMastered ? (
+                <span className="olevel-forge-mastered-pill">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  <span>Forge Mastered ✓</span>
+                </span>
+              ) : null}
             </div>
             <h1 className="lesson-stage-heading">{dossier.title}</h1>
             <p className="olevel-card-summary" style={{ color: '#334155' }}>
@@ -123,6 +196,10 @@ export function OlevelDossierPageClient({
             {dossier.keyExaminerRule}
           </p>
         </div>
+
+        {urduSupport && dossier.urduConceptGloss ? (
+          <UrduGloss text={dossier.urduConceptGloss} />
+        ) : null}
 
         <div className="olevel-dossier-tabs" role="tablist">
           <button
@@ -250,7 +327,15 @@ export function OlevelDossierPageClient({
 
         {activeTab === 'forge' && dossier.activeForge ? (
           <div className="olevel-forge-box">
-            <h2 className="olevel-stage-heading">Active Sentence Forge</h2>
+            <div className="olevel-guided-path-row">
+              <h2 className="olevel-stage-heading">Active Sentence Forge</h2>
+              {forgeMastered ? (
+                <span className="olevel-forge-mastered-pill">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  <span>Forge Mastered ✓</span>
+                </span>
+              ) : null}
+            </div>
             <p className="olevel-card-summary" style={{ color: '#0F172A' }}>
               {dossier.activeForge.scenarioContext}
             </p>
@@ -305,6 +390,11 @@ export function OlevelDossierPageClient({
                 >
                   {forgeEval.feedback}
                 </p>
+                {forgeVaultNotice ? (
+                  <p className="olevel-examiner-coaching-note">
+                    {forgeVaultNotice}
+                  </p>
+                ) : null}
               </div>
             ) : null}
 
@@ -355,17 +445,10 @@ export function OlevelDossierPageClient({
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                disabled={forgeDraft.trim().length < 10}
-                onClick={() =>
-                  setForgeEval(
-                    evaluateOlevelDossierForgeAttempt(
-                      dossier.activeForge!,
-                      forgeDraft
-                    )
-                  )
-                }
+                disabled={forgeDraft.trim().length < 10 || forgeSaving}
+                onClick={() => void handleAuditForge()}
               >
-                <span>Audit My Rewrite</span>
+                <span>{forgeSaving ? 'Saving Audit...' : 'Audit My Rewrite'}</span>
               </button>
             </div>
           </div>

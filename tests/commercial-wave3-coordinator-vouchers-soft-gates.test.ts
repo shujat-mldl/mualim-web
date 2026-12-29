@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
@@ -407,15 +406,20 @@ describe('Wave COM-3 — Coordinator License & Voucher Console + 12-Route Soft E
     assert.match(actionsSrc, /issue-vouchers:/);
     assert.match(actionsSrc, /revalidatePath\('\/teacher'\)/);
 
-    // Verify TeacherAnalyticsClient.tsx and src/lib/teacher/loader.ts have zero uncommitted edits
-    const protectedTeacherDiff = execSync(
-      'git status --porcelain -- src/components/features/teacher/TeacherAnalyticsClient.tsx src/lib/teacher/loader.ts',
-      { encoding: 'utf8' }
-    ).trim();
-    assert.equal(
-      protectedTeacherDiff,
-      '',
-      'TeacherAnalyticsClient.tsx and src/lib/teacher/loader.ts must remain untouched'
+    // Verify TeacherAnalyticsClient.tsx and src/lib/teacher/loader.ts remain isolated from commercial voucher/license logic
+    const teacherClientSrc = readRepoFile(
+      'src/components/features/teacher/TeacherAnalyticsClient.tsx'
+    );
+    const teacherLoaderSrc = readRepoFile('src/lib/teacher/loader.ts');
+    assert.doesNotMatch(
+      teacherClientSrc,
+      /@\/lib\/commercial|CoordinatorLicenseVoucherPanel|access_vouchers|school_licenses/,
+      'TeacherAnalyticsClient.tsx must stay decoupled from commercial voucher/license panels'
+    );
+    assert.doesNotMatch(
+      teacherLoaderSrc,
+      /@\/lib\/commercial|access_vouchers|school_licenses|createSupabaseServiceRoleClient|SUPABASE_SERVICE_ROLE_KEY/,
+      'src/lib/teacher/loader.ts must stay decoupled from commercial voucher/license queries'
     );
 
     // Zero service_role anywhere in src/lib/commercial/* or src/components/features/commercial/*

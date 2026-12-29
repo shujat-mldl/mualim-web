@@ -9,6 +9,10 @@ import { OB3_AUTHORED_LESSONS, OB3_LESSON_SLOTS } from './corpus-ob3.ts';
 import { OB4_AUTHORED_LESSONS, OB4_LESSON_SLOTS } from './corpus-ob4.ts';
 import { OB5_AUTHORED_LESSONS, OB5_LESSON_SLOTS } from './corpus-ob5.ts';
 import { OB6_AUTHORED_LESSONS, OB6_LESSON_SLOTS } from './corpus-ob6.ts';
+import {
+  filterOlevelCatalogForTrack,
+  isOlevelLessonRelevantToTrack,
+} from './mark-scheme-math.ts';
 import type {
   OlevelArenaSimulationPack,
   OlevelAuthoredLessonEntry,
@@ -20,6 +24,8 @@ import type {
   OlevelMockFormId,
   OlevelModuleCatalog,
 } from '../../types/olevel.ts';
+
+export { filterOlevelCatalogForTrack, isOlevelLessonRelevantToTrack };
 
 /**
  * Complete 8-Module Cambridge O-Level (1123), IGCSE (0500 / 0510) &
@@ -160,81 +166,6 @@ export function getOlevelAuthoredLesson(
 
 export const OLEVEL_ALL_SKILL_LESSONS: readonly OlevelLessonCatalogItem[] =
   OLEVEL_MODULE_CATALOG.flatMap((m) => m.lessons ?? []);
-
-const CAMBRIDGE_1123_EXCLUDED_ORAL_IDS = new Set<string>([
-  'ob6-l5',
-  'ob6-l6',
-  'ob8-m6',
-]);
-
-export function isOlevelLessonRelevantToTrack(
-  lesson: OlevelLessonCatalogItem,
-  track: OlevelExamTrackId
-): boolean {
-  if (
-    track === 'cambridge_1123' &&
-    CAMBRIDGE_1123_EXCLUDED_ORAL_IDS.has(lesson.id)
-  ) {
-    return false;
-  }
-  return lesson.trackRelevance.includes(track);
-}
-
-export function filterOlevelCatalogForTrack(
-  catalog: OlevelHubCatalogData,
-  track: OlevelExamTrackId,
-  showAllTracks = false
-): OlevelHubCatalogData {
-  if (showAllTracks) return catalog;
-
-  const filteredModules: OlevelModuleCatalog[] = [];
-  let totalSkillLessons = 0;
-  let authoredSkillLessons = 0;
-  let totalMockSlots = 0;
-
-  for (const mod of catalog.modules) {
-    if (mod.lessons) {
-      const matchedLessons = mod.lessons.filter((lesson) =>
-        isOlevelLessonRelevantToTrack(lesson, track)
-      );
-      if (matchedLessons.length === 0) continue;
-      totalSkillLessons += matchedLessons.length;
-      authoredSkillLessons += matchedLessons.filter(
-        (lesson) => lesson.contentStatus === 'authored'
-      ).length;
-      filteredModules.push({
-        ...mod,
-        lessons: matchedLessons,
-      });
-    } else if (mod.mockSlots) {
-      const matchedMocks = mod.mockSlots.filter((slot) => {
-        if (slot.id === 'ob8-m1') return true;
-        if (
-          track === 'cambridge_1123' &&
-          CAMBRIDGE_1123_EXCLUDED_ORAL_IDS.has(slot.id)
-        ) {
-          return false;
-        }
-        return slot.tracksSupported.includes(track);
-      });
-      totalMockSlots += matchedMocks.length;
-      filteredModules.push({
-        ...mod,
-        mockSlots: matchedMocks,
-      });
-    } else {
-      filteredModules.push(mod);
-    }
-  }
-
-  return {
-    totalSkillLessons,
-    authoredSkillLessons,
-    totalDossiers: catalog.totalDossiers,
-    totalMockSlots,
-    modules: filteredModules,
-  };
-}
 
 export function resolveNextOlevelLessonIdForTrack(
   currentLessonId: string,

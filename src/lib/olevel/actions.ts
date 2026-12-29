@@ -4,6 +4,7 @@ import { z } from 'zod';
 import {
   findOlevelMockSlot,
   getOlevelSimulationPack,
+  OB7_GENRE_DOSSIERS,
   OLEVEL_AUTHORED_LESSONS_BY_ID,
 } from './blueprint.ts';
 import {
@@ -11,6 +12,10 @@ import {
   getTrackFilteredOlevelDiagnosticItems,
   OLEVEL_DIAGNOSTIC_ITEMS,
 } from './diagnostic-triage.ts';
+import {
+  evaluateOlevelDossierForgeAttempt,
+  evaluateOlevelGenerativeRecallRewrite,
+} from './dossier-evaluator.ts';
 import {
   analyzeOlevelScriptSignals,
   evaluateOlevelGradeSimulator,
@@ -41,6 +46,7 @@ import type {
   OlevelBoardOralEvaluationResult,
   OlevelCognitiveStaminaTelemetry,
   OlevelDiagnosticEvaluation,
+  OlevelDossierForgeEvaluation,
   OlevelErrorGenomeId,
   OlevelLessonMasteryPayload,
   OlevelMockAttemptSummary,
@@ -935,7 +941,7 @@ export async function saveOlevelLessonStageAction(
 }
 
 /* ============================================================================
- * 4. Review Spaced Error-Genome Recall Item (1d -> 3d -> 7d -> 14d + Spoken Gate)
+ * 4. Review Spaced Error-Genome Recall Item (1d -> 3d -> 7d -> 14d + Gates)
  * ========================================================================== */
 
 const reviewOlevelRecallSchema = z.object({
@@ -945,6 +951,8 @@ const reviewOlevelRecallSchema = z.object({
   selectedAnswer: z.string().min(1).max(600),
   currentIntervalIndex: z.number().int().min(0).max(3),
   spokenRepairTranscript: z.string().max(1500).optional(),
+  generativeRewriteText: z.string().max(1500).optional(),
+  requireGenerativeRewrite: z.boolean().optional(),
 });
 
 export interface ReviewOlevelRecallResult {
@@ -957,6 +965,7 @@ export interface ReviewOlevelRecallResult {
   nextIntervalDays: OlevelRecallIntervalDays;
   nextDueAt: string;
   mastered: boolean;
+  generativeEvaluation?: OlevelDossierForgeEvaluation;
 }
 
 export async function reviewOlevelRecallItemAction(
@@ -999,9 +1008,45 @@ export async function reviewOlevelRecallItemAction(
     selectedAnswer,
     currentIntervalIndex,
     spokenRepairTranscript,
+    generativeRewriteText,
+    requireGenerativeRewrite,
   } = parsed.data;
   const meta = resolveOlevelRecallMetadata(lessonId, itemKey, errorGenomeTag);
   const wasCorrect = selectedAnswer.trim() === meta.correctAnswer.trim();
+
+  // Rungs 2–3 (3d / 7d) 45-Second Generative Micro-Rewrite Gate (Wave OB-R5)
+  let generativeEvaluation: OlevelDossierForgeEvaluation | undefined;
+  const shouldEnforceGenerativeGate =
+    wasCorrect &&
+    (currentIntervalIndex === 1 || currentIntervalIndex === 2) &&
+    (requireGenerativeRewrite === true ||
+      (generativeRewriteText !== undefined &&
+        generativeRewriteText.trim().length > 0));
+
+  if (shouldEnforceGenerativeGate) {
+    const trimmedRewrite = (generativeRewriteText ?? '').trim();
+    const rewriteEval = evaluateOlevelGenerativeRecallRewrite(
+      meta.canonicalGenomeTag,
+      trimmedRewrite
+    );
+    generativeEvaluation = rewriteEval;
+    if (!trimmedRewrite || !rewriteEval.passed) {
+      return {
+        ok: false,
+        error:
+          rewriteEval.feedback ||
+          'Complete the 45-second generative sentence upgrade before advancing past the 3d/7d recall rung.',
+        wasCorrect: false,
+        correctAnswer: meta.correctAnswer,
+        explanation: meta.explanation,
+        nextIntervalIndex: currentIntervalIndex as 1 | 2,
+        nextIntervalDays: currentIntervalIndex === 1 ? 3 : 7,
+        nextDueAt: new Date().toISOString(),
+        mastered: false,
+        generativeEvaluation: rewriteEval,
+      };
+    }
+  }
 
   // Mandatory 14-Day Spoken Repair Graduation Gate (Wave DEPTH-4 parity)
   if (wasCorrect && currentIntervalIndex === 3) {
@@ -1093,6 +1138,230 @@ export async function reviewOlevelRecallItemAction(
     nextIntervalDays: nextState.nextIntervalDays,
     nextDueAt: nextState.nextDueAt,
     mastered: nextState.mastered,
+    ...(generativeEvaluation ? { generativeEvaluation } : {}),
+  };
+}
+
+/* ============================================================================
+ * 4B. Zero-Migration OB7 Dossier Active Sentence Forge Persistence
+ * ========================================================================== */
+
+const submitOlevelDossierForgeSchema = z.object({
+  dossierId: z.string().regex(/^ob7-d(?:[1-9]|1[0-2])$/),
+  forgeDraft: z.string().min(3).max(1200),
+});
+
+export interface SubmitOlevelDossierForgeResult {
+  ok: boolean;
+  error?: string;
+  evaluation?: OlevelDossierForgeEvaluation;
+  forgeMastered: boolean;
+  queuedToRecallVault: boolean;
+}
+
+export async function submitOlevelDossierForgeAction(
+  input: z.input<typeof submitOlevelDossierForgeSchema>
+): Promise<SubmitOlevelDossierForgeResult> {
+  const parsed = submitOlevelDossierForgeSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: 'Enter a valid rewrite draft for this OB7 Dossier Forge.',
+      forgeMastered: false,
+      queuedToRecallVault: false,
+    };
+  }
+
+  const dossier = OB7_GENRE_DOSSIERS.find((d) => d.id === parsed.data.dossierId);
+  if (!dossier || !dossier.activeForge) {
+    return {
+      ok: false,
+      error: 'Dossier Active Sentence Forge not found.',
+      forgeMastered: false,
+      queuedToRecallVault: false,
+    };
+  }
+
+  const evaluation = evaluateOlevelDossierForgeAttempt(
+    dossier.activeForge,
+    parsed.data.forgeDraft
+  );
+  const primaryGenomeId: OlevelErrorGenomeId =
+    dossier.fullPairs?.[0]?.errorGenomeId ?? 'EG-OB-01';
+
+  const auth = await getAuthenticatedOlevelClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to save your Dossier Forge progress.',
+      evaluation,
+      forgeMastered: false,
+      queuedToRecallVault: false,
+    };
+  }
+
+  const nowIso = new Date().toISOString();
+  const plus14DaysIso = new Date(
+    Date.now() + 14 * 24 * 60 * 60 * 1000
+  ).toISOString();
+  const storageKey = `${dossier.id}::dossier-forge`;
+
+  const persistMemory = (): SubmitOlevelDossierForgeResult => {
+    const store = getDevPreviewOlevelStore();
+    const existing = store.recallItemsByKey[storageKey];
+    if (evaluation.passed) {
+      store.recallItemsByKey[storageKey] = {
+        lessonId: dossier.id,
+        itemKey: 'dossier-forge',
+        errorGenomeTag: primaryGenomeId,
+        intervalIndex: 3,
+        intervalDays: 14,
+        nextDueAt: plus14DaysIso,
+        lastReviewedAt: nowIso,
+        mastered: true,
+      };
+      return {
+        ok: true,
+        evaluation,
+        forgeMastered: true,
+        queuedToRecallVault: false,
+      };
+    }
+
+    if (existing?.mastered) {
+      return {
+        ok: true,
+        evaluation,
+        forgeMastered: true,
+        queuedToRecallVault: false,
+      };
+    }
+
+    store.recallItemsByKey[storageKey] = {
+      lessonId: dossier.id,
+      itemKey: 'dossier-forge',
+      errorGenomeTag: primaryGenomeId,
+      intervalIndex: 0,
+      intervalDays: 1,
+      nextDueAt: nowIso,
+      lastReviewedAt: nowIso,
+      mastered: false,
+    };
+    return {
+      ok: true,
+      evaluation,
+      forgeMastered: false,
+      queuedToRecallVault: true,
+    };
+  };
+
+  if (auth.mode === 'dev_preview') {
+    const result = persistMemory();
+    await safeRevalidatePath('/olevel');
+    await safeRevalidatePath(`/olevel/dossiers/${dossier.id}`);
+    await safeRevalidatePath('/olevel/simulations/ob8-m1');
+    return result;
+  }
+
+  if (evaluation.passed) {
+    const upsertRes = await auth.client.from('olevel_recall_items').upsert(
+      {
+        user_id: auth.userId,
+        lesson_id: dossier.id,
+        item_key: 'dossier-forge',
+        error_genome_tag: primaryGenomeId,
+        interval_index: 3,
+        interval_days: 14,
+        next_due_at: plus14DaysIso,
+        last_reviewed_at: nowIso,
+        mastered: true,
+      },
+      { onConflict: 'user_id,lesson_id,item_key' }
+    );
+    if (upsertRes.error && isMissingOlevelTableError(upsertRes.error)) {
+      const result = persistMemory();
+      await safeRevalidatePath('/olevel');
+      await safeRevalidatePath(`/olevel/dossiers/${dossier.id}`);
+      return result;
+    }
+    await safeRevalidatePath('/olevel');
+    await safeRevalidatePath(`/olevel/dossiers/${dossier.id}`);
+    await safeRevalidatePath('/olevel/simulations/ob8-m1');
+    return {
+      ok: true,
+      evaluation,
+      forgeMastered: true,
+      queuedToRecallVault: false,
+    };
+  }
+
+  // Failed attempt: preserve existing mastered flag if already earned; otherwise seed 1d recall item
+  const existingRowsRes = await auth.client
+    .from('olevel_recall_items')
+    .select('lesson_id, item_key, mastered')
+    .eq('user_id', auth.userId);
+
+  if (existingRowsRes.error && isMissingOlevelTableError(existingRowsRes.error)) {
+    const result = persistMemory();
+    await safeRevalidatePath('/olevel');
+    await safeRevalidatePath(`/olevel/dossiers/${dossier.id}`);
+    return result;
+  }
+
+  const alreadyMastered =
+    Array.isArray(existingRowsRes.data) &&
+    (
+      existingRowsRes.data as Array<{
+        lesson_id?: unknown;
+        item_key?: unknown;
+        mastered?: unknown;
+      }>
+    ).some(
+      (r) =>
+        r.lesson_id === dossier.id &&
+        r.item_key === 'dossier-forge' &&
+        Boolean(r.mastered)
+    );
+
+  if (alreadyMastered) {
+    return {
+      ok: true,
+      evaluation,
+      forgeMastered: true,
+      queuedToRecallVault: false,
+    };
+  }
+
+  const seedRes = await auth.client.from('olevel_recall_items').upsert(
+    {
+      user_id: auth.userId,
+      lesson_id: dossier.id,
+      item_key: 'dossier-forge',
+      error_genome_tag: primaryGenomeId,
+      interval_index: 0,
+      interval_days: 1,
+      next_due_at: nowIso,
+      last_reviewed_at: nowIso,
+      mastered: false,
+    },
+    { onConflict: 'user_id,lesson_id,item_key' }
+  );
+
+  if (seedRes.error && isMissingOlevelTableError(seedRes.error)) {
+    const result = persistMemory();
+    await safeRevalidatePath('/olevel');
+    await safeRevalidatePath(`/olevel/dossiers/${dossier.id}`);
+    return result;
+  }
+
+  await safeRevalidatePath('/olevel');
+  await safeRevalidatePath(`/olevel/dossiers/${dossier.id}`);
+  await safeRevalidatePath('/olevel/simulations/ob8-m1');
+  return {
+    ok: true,
+    evaluation,
+    forgeMastered: false,
+    queuedToRecallVault: true,
   };
 }
 

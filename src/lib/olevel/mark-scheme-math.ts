@@ -6,6 +6,9 @@ import type {
   OlevelExamTrackId,
   OlevelGradeSimulatorInput,
   OlevelGradeSimulatorResult,
+  OlevelHubCatalogData,
+  OlevelLessonCatalogItem,
+  OlevelModuleCatalog,
   OlevelScriptSignalAnalysis,
   OlevelScriptSignalFinding,
   OlevelSpokenRehearsalFeedback,
@@ -484,6 +487,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Isolate the core meaning unit first, then rebuild with fresh verb + noun syntax instead of synonym-swapping single words.',
     primaryLessonId: 'ob1-l2',
+    primaryDossierId: 'ob7-d1',
+    urduFixHint:
+      'پیراگراف کے الفاظ جوں کے توں نقل نہ کریں؛ پہلے مرکزی مفہوم سمجھیں اور پھر نئے فعل اور جملے کی ساخت کے ساتھ اپنے الفاظ میں بیان کریں۔',
   },
   {
     id: 'EG-OB-02',
@@ -495,6 +501,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Examiners draw a hard line at 150 words and cap bullet-list Writing bands. Draft 10 distinct points in 130–145 words of linked prose.',
     primaryLessonId: 'ob1-l4',
+    primaryDossierId: 'ob7-d4',
+    urduFixHint:
+      'خلاصہ ہمیشہ مسلسل نثر میں اور مقررہ الفاظ کی حد کے اندر لکھیں؛ بلٹ پوائنٹس یا حد سے زائد الفاظ پر ممتحن نمبر کاٹ لیتا ہے۔',
   },
   {
     id: 'EG-OB-03',
@@ -506,6 +515,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Follow the 3-Step Zoom for every chosen phrase: Literal Meaning -> Precise Connotation of the key word -> Exact Emotional/Atmospheric Effect.',
     primaryLessonId: 'ob1-l3',
+    primaryDossierId: 'ob7-d2',
+    urduFixHint:
+      'صرف استعارہ یا تشبیہ کا نام لینا کافی نہیں؛ منتخب لفظ کے لغوی معنی، اس کے گہرے تاثر اور قاری پر پڑنے والے جذباتی اثر کی وضاحت کریں۔',
   },
   {
     id: 'EG-OB-04',
@@ -517,6 +529,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Freeze time inside 4 spatial/sensory camera zones (wide establishing shot -> auditory/olfactory focus -> tactile close-up -> shifting light) with zero melodramatic plot.',
     primaryLessonId: 'ob1-l1',
+    primaryDossierId: 'ob7-d7',
+    urduFixHint:
+      'منظر کشی کے مضمون میں کہانی یا حادثہ نہ گھڑیں؛ وقت کو روک کر روشنی، آواز، خوشبو اور ماحول کی باریک تفصیلات چار زاویوں سے بیان کریں۔',
   },
   {
     id: 'EG-OB-05',
@@ -528,6 +543,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Lock Purpose, Audience, and Form in sentence 1; actively weigh and counter weak claims from the opposing text rather than repeating them.',
     primaryLessonId: 'ob1-l5',
+    primaryDossierId: 'ob7-d5',
+    urduFixHint:
+      'ڈائریکٹڈ رائٹنگ میں غیر جانبدار خلاصہ نہ لکھیں؛ پہلے جملے میں مخاطب اور لہجہ متعین کریں اور مخالف تحریر کی کمزوریوں کا مدلل جائزہ لیں۔',
   },
   {
     id: 'EG-OB-06',
@@ -539,6 +557,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Choose exact, understated sensory verbs and grounded character resolutions over pre-memorized idioms.',
     primaryLessonId: 'ob1-l3',
+    primaryDossierId: 'ob7-d9',
+    urduFixHint:
+      'رٹے رٹائے محاورے اور مبالغہ آمیز انجام لکھنے سے گریز کریں؛ کردار کے جذبات کو سادہ، فطری حرکتوں اور مؤثر افعال کے ذریعے ظاہر کریں۔',
   },
   {
     id: 'EG-OB-07',
@@ -550,6 +571,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Separate independent clauses with a full stop, semicolon, or subordinating conjunction (although, whereas, because).',
     primaryLessonId: 'ob1-l5',
+    primaryDossierId: 'ob7-d10',
+    urduFixHint:
+      'دو مکمل جملوں کو صرف کاما سے مت جوڑیں؛ ان کے درمیان فل اسٹاپ، سیمی کولن یا مناسب ربطی لفظ استعمال کر کے درست جملہ سازی دکھائیں۔',
   },
   {
     id: 'EG-OB-08',
@@ -561,6 +585,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Replace archaic petition templates and Urdu calques with crisp modern register ("Dear Principal", "manage/cope with", "discussed", "sit/take an exam").',
     primaryLessonId: 'ob1-l5',
+    primaryDossierId: 'ob7-d6',
+    urduFixHint:
+      'پرانے درخواستی جملوں اور اردو کے لفظی ترجمے سے بچیں؛ شائستہ مگر جدید انگریزی اسلوب اور درست حروفِ جار استعمال کریں۔',
   },
   {
     id: 'EG-OB-09',
@@ -572,6 +599,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Enforce the 1-Mark = 1-Distinct-Point audit: check that Point 2 introduces a genuinely new fact or inference from the passage.',
     primaryLessonId: 'ob1-l2',
+    primaryDossierId: 'ob7-d3',
+    urduFixHint:
+      'دو نمبر کے سوال میں ایک ہی بات کو دوبارہ مختلف الفاظ میں نہ دہرائیں؛ ہر نمبر کے لیے عبارت سے ایک الگ اور واضح نکتہ پیش کریں۔',
   },
   {
     id: 'EG-OB-10',
@@ -583,6 +613,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Lock one anchor narrative or translation tense per paragraph and proofread every finite verb in the final 3 minutes.',
     primaryLessonId: 'ob1-l1',
+    primaryDossierId: 'ob7-d11',
+    urduFixHint:
+      'پورے پیراگراف میں ایک ہی زمانہ برقرار رکھیں؛ ماضی کے واقعے کے دوران اچانک فعل حال میں جانے سے گرامر کے نمبر ضائع ہو جاتے ہیں۔',
   },
   {
     id: 'EG-OB-11',
@@ -594,6 +627,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Keep summaries 100% third-person, objective, and example-free; always begin an FBISE/BISE précis with a crisp 3–7 word Title.',
     primaryLessonId: 'ob1-l4',
+    primaryDossierId: 'ob7-d4',
+    urduFixHint:
+      'تلخیص میں اپنی ذاتی رائے شامل نہ کریں اور ہمیشہ غائب کے صیغے میں لکھیں؛ بورڈ کی تلخیص کے شروع میں مختصر اور موزوں عنوان لازمی دیں۔',
   },
   {
     id: 'EG-OB-12',
@@ -605,6 +641,9 @@ export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = 
     examinerFixRule:
       'Expand every oral response with Stance -> Grounded Example -> Contrasting Viewpoint in 3–5 natural spoken clauses.',
     primaryLessonId: 'ob1-l1',
+    primaryDossierId: 'ob7-d12',
+    urduFixHint:
+      'زبانی امتحان میں صرف ایک مختصر جملے پر جواب ختم نہ کریں؛ واضح مؤقف، عملی مثال اور متوازن دوسرا پہلو فطری انداز میں بیان کریں۔',
   },
 ];
 
@@ -1501,5 +1540,83 @@ export function buildOlevelStage3FadedScaffold(
     options,
     correctAnswer,
     coachingNote: pair.examinerAnnotation,
+  };
+}
+
+const CAMBRIDGE_1123_EXCLUDED_ORAL_IDS = new Set<string>([
+  'ob6-l5',
+  'ob6-l6',
+  'ob8-m6',
+]);
+
+export function isOlevelLessonRelevantToTrack(
+  lesson: OlevelLessonCatalogItem,
+  track: OlevelExamTrackId
+): boolean {
+  if (
+    track === 'cambridge_1123' &&
+    CAMBRIDGE_1123_EXCLUDED_ORAL_IDS.has(lesson.id)
+  ) {
+    return false;
+  }
+  return lesson.trackRelevance.includes(track);
+}
+
+export function filterOlevelCatalogForTrack(
+  catalog: OlevelHubCatalogData,
+  track: OlevelExamTrackId,
+  showAllTracks = false
+): OlevelHubCatalogData {
+  if (showAllTracks) return catalog;
+
+  const filteredModules: OlevelModuleCatalog[] = [];
+  let totalSkillLessons = 0;
+  let authoredSkillLessons = 0;
+  let totalMockSlots = 0;
+
+  for (const mod of catalog.modules) {
+    if (mod.lessons) {
+      const matchedLessons = mod.lessons.filter((lesson) =>
+        isOlevelLessonRelevantToTrack(lesson, track)
+      );
+      if (matchedLessons.length === 0) continue;
+      totalSkillLessons += matchedLessons.length;
+      authoredSkillLessons += matchedLessons.filter(
+        (lesson) => lesson.contentStatus === 'authored'
+      ).length;
+      filteredModules.push({
+        ...mod,
+        lessons: matchedLessons,
+      });
+    } else if (mod.mockSlots) {
+      const matchedMocks = mod.mockSlots.filter((slot) => {
+        if (slot.id === 'ob8-m1') return true;
+        if (
+          track === 'cambridge_1123' &&
+          CAMBRIDGE_1123_EXCLUDED_ORAL_IDS.has(slot.id)
+        ) {
+          return false;
+        }
+        return slot.tracksSupported.includes(track);
+      });
+      totalMockSlots += matchedMocks.length;
+      filteredModules.push({
+        ...mod,
+        mockSlots: matchedMocks,
+      });
+    } else {
+      filteredModules.push(mod);
+    }
+  }
+
+  return {
+    totalSkillLessons,
+    authoredSkillLessons,
+    totalDossiers: catalog.totalDossiers,
+    totalMockSlots,
+    modules: filteredModules,
+    ...(catalog.completedDossierIds
+      ? { completedDossierIds: catalog.completedDossierIds }
+      : {}),
   };
 }

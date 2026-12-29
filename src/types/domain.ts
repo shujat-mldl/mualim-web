@@ -434,6 +434,14 @@ export interface TeacherCrossVerticalBottleneck {
   count: number;
 }
 
+export interface TeacherOlevelGenomeBreakdownItem {
+  genomeId: string;
+  title: string;
+  activeCount: number;
+  affectedStudentsCount: number;
+  recommendedDossierId: string;
+}
+
 export interface TeacherCrossVerticalCohortSummary {
   ieltsActiveStudents: number;
   ieltsAvgBand: number | null;
@@ -444,6 +452,7 @@ export interface TeacherCrossVerticalCohortSummary {
   olevelActiveStudents: number;
   olevelAStarOrTargetReadyCount: number;
   topErrorGenomeBottlenecks: TeacherCrossVerticalBottleneck[];
+  olevelGenomeBreakdown?: TeacherOlevelGenomeBreakdownItem[];
 }
 
 export interface TeacherFocusAreaInsight {

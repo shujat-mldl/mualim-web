@@ -124,6 +124,8 @@ export interface OlevelErrorGenomeFamily {
   pakistaniHabitSummary: string;
   examinerFixRule: string;
   primaryLessonId: string;
+  primaryDossierId: string;
+  urduFixHint: string;
 }
 
 export interface OlevelGradeSimulatorInput {
@@ -1079,6 +1081,15 @@ export interface OlevelDossierForgeEvaluation {
   feedback: string;
 }
 
+export interface OlevelGenerativeRepairChallenge {
+  errorGenomeId: OlevelErrorGenomeId;
+  dossierId: string;
+  title: string;
+  scenarioPrompt: string;
+  flawedDraftLine: string;
+  forgeSpec: OlevelDossierActiveForgeSpec;
+}
+
 export interface OlevelGenreDossierItem {
   id: string;
   orderIndex: number;
@@ -1086,6 +1097,7 @@ export interface OlevelGenreDossierItem {
   categoryLabel: string;
   summary: string;
   keyExaminerRule: string;
+  urduConceptGloss?: string;
   previewPairs: readonly {
     weakLine: string;
     aStarUpgrade: string;
@@ -1240,6 +1252,7 @@ export interface OlevelHubCatalogData {
   totalDossiers: number;
   totalMockSlots: number;
   modules: readonly OlevelModuleCatalog[];
+  completedDossierIds?: string[];
 }
 
 export interface OlevelStudentPreferences {
@@ -1290,6 +1303,7 @@ export interface OlevelHubViewModel {
   progressByLessonId: Record<string, OlevelLessonProgressRecord>;
   dueRecallCount: number;
   recentMockAttempts: OlevelMockAttemptSummary[];
+  completedDossierIds?: string[];
 }
 
 export interface OlevelLessonViewModel {

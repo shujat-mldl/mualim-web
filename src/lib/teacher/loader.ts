@@ -451,18 +451,21 @@ function buildDevPreviewTeacherViewModel(now: Date = new Date()): TeacherDashboa
       user_id: 'stu-01',
       predicted_grade: 'A*',
       passed_target: true,
+      queued_genome_tags: ['EG-OB-03'],
       created_at: isoDaysAgo(now, 2),
     },
     {
       user_id: 'stu-02',
       predicted_grade: 'A1 (90%+)',
       passed_target: true,
+      queued_genome_tags: ['EG-OB-02', 'EG-OB-08'],
       created_at: isoDaysAgo(now, 3),
     },
     {
       user_id: 'stu-04',
       predicted_grade: 'B',
       passed_target: false,
+      queued_genome_tags: ['EG-OB-02', 'EG-OB-07'],
       created_at: isoDaysAgo(now, 4),
     },
   ];
@@ -643,9 +646,23 @@ export const loadTeacherDashboardViewModel = cache(
       supabase
         .from('olevel_lesson_progress')
         .select('user_id, completed_stages'),
-      supabase
-        .from('olevel_mock_attempts')
-        .select('user_id, predicted_grade, passed_target, created_at'),
+      (async () => {
+        const primary = await supabase
+          .from('olevel_mock_attempts')
+          .select(
+            'user_id, predicted_grade, passed_target, queued_genome_tags, created_at'
+          );
+
+        if (
+          primary.error &&
+          isMissingColumnError(primary.error, 'queued_genome_tags')
+        ) {
+          return supabase
+            .from('olevel_mock_attempts')
+            .select('user_id, predicted_grade, passed_target, created_at');
+        }
+        return primary;
+      })(),
       supabase
         .from('olevel_recall_items')
         .select('user_id, error_genome_tag, mastered, next_due_at'),

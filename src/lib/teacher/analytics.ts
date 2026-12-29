@@ -1,4 +1,6 @@
 import { normalizeCompletedSteps } from '../curriculum/progress-logic.ts';
+import { OLEVEL_ERROR_GENOME_BY_ID } from '../olevel/mark-scheme-math.ts';
+import { normalizeOlevelErrorGenomeId } from '../olevel/recall-scheduler.ts';
 import { getTodayDatePkt } from '../progress/streak.ts';
 import {
   getInitials,
@@ -10,6 +12,7 @@ import {
   type TeacherCrossVerticalCohortSummary,
   type TeacherDashboardViewModel,
   type TeacherFocusAreaInsight,
+  type TeacherOlevelGenomeBreakdownItem,
   type TeacherStageCount,
 } from '../../types/domain.ts';
 
@@ -103,6 +106,7 @@ export interface TeacherOlevelMockAttemptRowInput {
   user_id: string;
   predicted_grade?: string | null;
   passed_target?: boolean | null;
+  queued_genome_tags?: readonly string[] | null;
   created_at?: string | null;
 }
 
@@ -545,6 +549,76 @@ export function aggregateTeacherCohortAnalytics(
   recordRecallRows(input.careerRecallItems, 'Career');
   recordRecallRows(input.olevelRecallItems, 'O-Level');
 
+  // Privacy-safe O-Level Error-Genome cohort breakdown (recall items + mock queued tags)
+  const olevelGenomeBuckets = new Map<
+    string,
+    {
+      genomeId: string;
+      title: string;
+      activeCount: number;
+      affectedStudentIds: Set<string>;
+      recommendedDossierId: string;
+    }
+  >();
+
+  const recordOlevelGenomeOccurrence = (userId: string, rawTag: string) => {
+    const clean = rawTag.trim();
+    if (!clean) return;
+    const canonicalId = normalizeOlevelErrorGenomeId(clean);
+    const meta = OLEVEL_ERROR_GENOME_BY_ID[canonicalId];
+    const existing = olevelGenomeBuckets.get(canonicalId);
+    if (existing) {
+      existing.activeCount += 1;
+      existing.affectedStudentIds.add(userId);
+    } else {
+      olevelGenomeBuckets.set(canonicalId, {
+        genomeId: canonicalId,
+        title: meta?.title ?? canonicalId,
+        activeCount: 1,
+        affectedStudentIds: new Set([userId]),
+        recommendedDossierId: meta?.primaryDossierId ?? 'ob7-d1',
+      });
+    }
+  };
+
+  for (const row of input.olevelRecallItems ?? []) {
+    if (!studentIdSet.has(row.user_id)) continue;
+    if (row.mastered) continue;
+    recordOlevelGenomeOccurrence(row.user_id, row.error_genome_tag);
+  }
+
+  for (const attempt of input.olevelMockAttempts ?? []) {
+    if (!studentIdSet.has(attempt.user_id)) continue;
+    const seenInAttempt = new Set<string>();
+    for (const rawTag of attempt.queued_genome_tags ?? []) {
+      const clean = String(rawTag ?? '').trim();
+      if (!clean) continue;
+      const canonical = normalizeOlevelErrorGenomeId(clean);
+      if (seenInAttempt.has(canonical)) continue;
+      seenInAttempt.add(canonical);
+      recordOlevelGenomeOccurrence(attempt.user_id, canonical);
+    }
+  }
+
+  const olevelGenomeBreakdown: TeacherOlevelGenomeBreakdownItem[] = Array.from(
+    olevelGenomeBuckets.values()
+  )
+    .filter((b) => b.activeCount > 0)
+    .map((b) => ({
+      genomeId: b.genomeId,
+      title: b.title,
+      activeCount: b.activeCount,
+      affectedStudentsCount: b.affectedStudentIds.size,
+      recommendedDossierId: b.recommendedDossierId,
+    }))
+    .sort(
+      (a, b) =>
+        b.activeCount - a.activeCount ||
+        b.affectedStudentsCount - a.affectedStudentsCount ||
+        a.genomeId.localeCompare(b.genomeId)
+    )
+    .slice(0, 6);
+
   const students: TeacherCohortStudentRow[] = studentProfiles.map((profile) => {
     const fullName = profile.full_name.trim() || 'Student Learner';
     const cohortLabel = profile.cohort_label.trim() || 'Cohort A';
@@ -772,6 +846,7 @@ export function aggregateTeacherCohortAnalytics(
     olevelActiveStudents,
     olevelAStarOrTargetReadyCount,
     topErrorGenomeBottlenecks,
+    olevelGenomeBreakdown,
   };
 
   return {

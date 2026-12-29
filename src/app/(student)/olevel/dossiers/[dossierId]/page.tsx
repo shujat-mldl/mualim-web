@@ -3,6 +3,7 @@ import { VerticalSoftUpgradeGate } from '@/components/features/commercial/Vertic
 import { OlevelDossierPageClient } from '@/components/features/olevel/OlevelDossierPageClient';
 import { loadStudentEntitlementPassport } from '@/lib/commercial/queries';
 import { OB7_GENRE_DOSSIERS } from '@/lib/olevel/blueprint';
+import { loadOlevelDossierPageState } from '@/lib/olevel/queries';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,9 +14,10 @@ interface OlevelDossierPageProps {
 export default async function OlevelDossierPage({
   params,
 }: OlevelDossierPageProps) {
-  const [{ dossierId }, entitlementPassport] = await Promise.all([
+  const [{ dossierId }, entitlementPassport, dossierState] = await Promise.all([
     params,
     loadStudentEntitlementPassport(),
+    params.then(({ dossierId: id }) => loadOlevelDossierPageState(id)),
   ]);
   const idx = OB7_GENRE_DOSSIERS.findIndex((d) => d.id === dossierId);
 
@@ -45,6 +47,8 @@ export default async function OlevelDossierPage({
         nextDossier={
           nextDossier ? { id: nextDossier.id, title: nextDossier.title } : null
         }
+        initialUrduSupport={dossierState.initialUrduSupport}
+        initialForgeMastered={dossierState.initialForgeMastered}
       />
     </VerticalSoftUpgradeGate>
   );

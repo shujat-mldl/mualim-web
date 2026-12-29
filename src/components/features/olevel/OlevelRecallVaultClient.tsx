@@ -17,11 +17,16 @@ import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { reviewOlevelRecallItemAction } from '@/lib/olevel/actions';
 import {
+  buildOlevelGenerativeRecallChallenge,
+  evaluateOlevelGenerativeRecallRewrite,
+} from '@/lib/olevel/dossier-evaluator';
+import {
   permuteOlevelRecallOptions,
   summarizeOlevelRecallVaultMetrics,
 } from '@/lib/olevel/recall-scheduler';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
+  OlevelDossierForgeEvaluation,
   OlevelErrorGenomeFamily,
   OlevelErrorGenomeId,
   OlevelRecallQueueItem,
@@ -73,6 +78,12 @@ export function OlevelRecallVaultClient({
   >({});
   const [verifiedRepairByKey, setVerifiedRepairByKey] = useState<
     Record<string, string>
+  >({});
+  const [generativeDraftByKey, setGenerativeDraftByKey] = useState<
+    Record<string, string>
+  >({});
+  const [generativeEvalByKey, setGenerativeEvalByKey] = useState<
+    Record<string, OlevelDossierForgeEvaluation | null>
   >({});
 
   const metrics = useMemo(
@@ -133,6 +144,28 @@ export function OlevelRecallVaultClient({
     const chosen = selectedAnswers[params.key];
     if (!chosen) return;
     const spokenRepairTranscript = verifiedRepairByKey[params.key];
+    const requiresGenerativeGate =
+      params.currentIntervalIndex === 1 || params.currentIntervalIndex === 2;
+    const generativeDraft = (generativeDraftByKey[params.key] ?? '').trim();
+
+    if (requiresGenerativeGate) {
+      const localRewriteEval = evaluateOlevelGenerativeRecallRewrite(
+        params.errorGenomeTag,
+        generativeDraft
+      );
+      setGenerativeEvalByKey((prev) => ({
+        ...prev,
+        [params.key]: localRewriteEval,
+      }));
+      if (!generativeDraft || !localRewriteEval.passed) {
+        showToast(
+          localRewriteEval.feedback ||
+            'Complete the 45-second generative sentence upgrade before advancing past the 3d/7d recall rung.',
+          'warn'
+        );
+        return;
+      }
+    }
 
     if (params.currentIntervalIndex === 3 && !spokenRepairTranscript) {
       showToast(
@@ -151,9 +184,21 @@ export function OlevelRecallVaultClient({
         selectedAnswer: chosen,
         currentIntervalIndex: params.currentIntervalIndex,
         ...(spokenRepairTranscript ? { spokenRepairTranscript } : {}),
+        ...(requiresGenerativeGate
+          ? {
+              generativeRewriteText: generativeDraft,
+              requireGenerativeRewrite: true,
+            }
+          : {}),
       });
 
       if (!res.ok) {
+        if (res.generativeEvaluation) {
+          setGenerativeEvalByKey((prev) => ({
+            ...prev,
+            [params.key]: res.generativeEvaluation ?? null,
+          }));
+        }
         showToast(res.error ?? 'Could not save recall review.', 'warn');
         return;
       }
@@ -419,9 +464,17 @@ export function OlevelRecallVaultClient({
                 const chosen = selectedAnswers[key];
                 const feedback = feedbackByKey[key];
                 const isFinal14dGate = item.intervalIndex === 3;
+                const isGenerativeRung =
+                  item.intervalIndex === 1 || item.intervalIndex === 2;
+                const generativeChallenge = isGenerativeRung
+                  ? buildOlevelGenerativeRecallChallenge(item.errorGenomeTag)
+                  : null;
+                const generativeDraft = generativeDraftByKey[key] ?? '';
+                const generativeEval = generativeEvalByKey[key] ?? null;
                 const repairExpanded =
                   isFinal14dGate || Boolean(repairOpenByKey[key]);
                 const repairVerified = Boolean(verifiedRepairByKey[key]);
+                const targetDossierId = fam?.primaryDossierId ?? 'ob7-d1';
 
                 return (
                   <article key={key} className="olevel-stimulus-card">
@@ -441,12 +494,22 @@ export function OlevelRecallVaultClient({
                           </span>
                         ) : null}
                       </div>
-                      <Link
-                        href={`/olevel/lessons/${item.lessonId}?track=${bundle.selectedTrack}`}
-                        className="olevel-priority-path-chip"
-                      >
-                        <span>Review Source Lesson →</span>
-                      </Link>
+                      <div className="olevel-module-eyebrow">
+                        <Link
+                          href={`/olevel/dossiers/${targetDossierId}`}
+                          className="olevel-priority-path-chip"
+                        >
+                          <span>Open Dossier →</span>
+                        </Link>
+                        {!item.lessonId.startsWith('ob7-d') ? (
+                          <Link
+                            href={`/olevel/lessons/${item.lessonId}?track=${bundle.selectedTrack}`}
+                            className="olevel-priority-path-chip"
+                          >
+                            <span>Review Source Lesson →</span>
+                          </Link>
+                        ) : null}
+                      </div>
                     </div>
 
                     {fam ? (
@@ -492,6 +555,88 @@ export function OlevelRecallVaultClient({
                         );
                       })}
                     </div>
+
+                    {isGenerativeRung && generativeChallenge ? (
+                      <div className="olevel-generative-recall-box">
+                        <div className="olevel-guided-path-row">
+                          <span className="olevel-box-label">
+                            45-Second Generative Sentence Upgrade (Required for{' '}
+                            {item.intervalDays}d Gate)
+                          </span>
+                          {generativeEval?.passed ? (
+                            <span className="olevel-forge-mastered-pill">
+                              Rewrite Ready ✓
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className="olevel-trap-box">
+                          <span className="olevel-box-label">
+                            Flawed Habit Line
+                          </span>
+                          <p className="olevel-examiner-coaching-note">
+                            {generativeChallenge.flawedDraftLine}
+                          </p>
+                        </div>
+                        <p className="olevel-card-summary">
+                          <strong>Tip:</strong>{' '}
+                          {generativeChallenge.forgeSpec.coachingTip}
+                        </p>
+                        <textarea
+                          className="olevel-script-textarea olevel-inline-repair-textarea"
+                          aria-label={`45-second generative sentence upgrade for ${item.errorGenomeTag}`}
+                          placeholder="Produce your own clean Band 5 sentence upgrade..."
+                          value={generativeDraft}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setGenerativeDraftByKey((prev) => ({
+                              ...prev,
+                              [key]: val,
+                            }));
+                            if (generativeEval) {
+                              setGenerativeEvalByKey((prev) => ({
+                                ...prev,
+                                [key]: null,
+                              }));
+                            }
+                          }}
+                        />
+                        {generativeEval ? (
+                          <div
+                            className={`olevel-verdict-banner${generativeEval.passed ? '' : ' is-gap'}`}
+                            role="status"
+                          >
+                            <div className="olevel-verdict-head">
+                              <span>
+                                {generativeEval.passed
+                                  ? 'Generative Upgrade Verified ✓'
+                                  : 'Refine Your Generative Upgrade'}
+                              </span>
+                            </div>
+                            <p className="olevel-examiner-coaching-note">
+                              {generativeEval.feedback}
+                            </p>
+                          </div>
+                        ) : null}
+                        <div>
+                          <button
+                            type="button"
+                            className="btn btn-outline-teal btn-sm"
+                            disabled={generativeDraft.trim().length < 10}
+                            onClick={() =>
+                              setGenerativeEvalByKey((prev) => ({
+                                ...prev,
+                                [key]: evaluateOlevelGenerativeRecallRewrite(
+                                  item.errorGenomeTag,
+                                  generativeDraft
+                                ),
+                              }))
+                            }
+                          >
+                            <span>Check Rewrite</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : null}
 
                     {!isFinal14dGate ? (
                       <div>
@@ -616,12 +761,20 @@ export function OlevelRecallVaultClient({
                         {drill.domainLabel}
                       </span>
                     </div>
-                    <Link
-                      href={`/olevel/lessons/${drill.lessonId}?track=${bundle.selectedTrack}`}
-                      className="olevel-priority-path-chip"
-                    >
-                      <span>Drill {drill.lessonId.toUpperCase()} →</span>
-                    </Link>
+                    <div className="olevel-module-eyebrow">
+                      <Link
+                        href={`/olevel/dossiers/${drillFamily?.primaryDossierId ?? 'ob7-d1'}`}
+                        className="olevel-priority-path-chip"
+                      >
+                        <span>Open Dossier →</span>
+                      </Link>
+                      <Link
+                        href={`/olevel/lessons/${drill.lessonId}?track=${bundle.selectedTrack}`}
+                        className="olevel-priority-path-chip"
+                      >
+                        <span>Drill {drill.lessonId.toUpperCase()} →</span>
+                      </Link>
+                    </div>
                   </div>
 
                   <p className="olevel-card-summary" style={{ color: '#0F172A' }}>

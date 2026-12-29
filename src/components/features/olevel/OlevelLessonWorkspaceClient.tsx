@@ -35,6 +35,7 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
+  dispatchUrduSupportUpdate,
   subscribeLabSignOut,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
@@ -42,6 +43,10 @@ import {
   saveOlevelLessonStageAction,
   type SaveOlevelLessonStageResult,
 } from '@/lib/olevel/actions';
+import {
+  buildOlevelGenerativeRecallChallenge,
+  evaluateOlevelGenerativeRecallRewrite,
+} from '@/lib/olevel/dossier-evaluator';
 import {
   buildOlevelLessonDraftKey,
   clearAllOlevelDraftSnapshots,
@@ -57,10 +62,12 @@ import {
   computeOlevelUnlockedMaxStage,
   isOlevelStageAccessible,
   normalizeOlevelCompletedStages,
+  OLEVEL_ERROR_GENOME_BY_ID,
   OLEVEL_FIVE_STAGES,
   OLEVEL_TRACK_PROFILES,
 } from '@/lib/olevel/mark-scheme-math';
 import { permuteOlevelMcqOptions } from '@/lib/olevel/recall-scheduler';
+import { updateUrduSupportAction } from '@/lib/progress/actions';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   resolveApiClientError,
@@ -71,6 +78,8 @@ import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   OlevelAuthoredLessonEntry,
   OlevelBoardOralSubmissionPayload,
+  OlevelDossierForgeEvaluation,
+  OlevelErrorGenomeId,
   OlevelExamTrackId,
   OlevelLessonCatalogItem,
   OlevelLessonProgressRecord,
@@ -218,6 +227,17 @@ export function OlevelLessonWorkspaceClient({
   const [audioError, setAudioError] = useState<string | null>(null);
   const recorderRef = useRef<AudioRecorderController | null>(null);
 
+  // Stage 4 inline sentence-repair micro-loop state
+  const [openInlineRepairByGenome, setOpenInlineRepairByGenome] = useState<
+    Record<string, boolean>
+  >({});
+  const [inlineRepairDraftByGenome, setInlineRepairDraftByGenome] = useState<
+    Record<string, string>
+  >({});
+  const [inlineRepairEvalByGenome, setInlineRepairEvalByGenome] = useState<
+    Record<string, OlevelDossierForgeEvaluation | null>
+  >({});
+
   // Stage 5 90s recall
   const [recallStarted, setRecallStarted] = useState(false);
   const [recallSecondsLeft, setRecallSecondsLeft] = useState(
@@ -316,6 +336,38 @@ export function OlevelLessonWorkspaceClient({
       hardWordCeiling: st.hardWordCeiling,
     });
   }, [authoredLesson, scriptDraft]);
+
+  const stage4TriggeredGenomes = useMemo<OlevelErrorGenomeId[]>(() => {
+    const unique = new Set<OlevelErrorGenomeId>();
+    const sources: Array<readonly OlevelErrorGenomeId[] | undefined> = [
+      studioResult?.paper1Evaluation?.triggeredGenomeIds,
+      studioResult?.paper2Evaluation?.triggeredGenomeIds,
+      studioResult?.boardOralEvaluation?.triggeredGenomeIds,
+      studioResult?.signalAnalysis?.triggeredGenomeIds,
+      initialProgress.masteryPayload?.paper1Evaluation?.triggeredGenomeIds,
+      initialProgress.masteryPayload?.paper2Evaluation?.triggeredGenomeIds,
+      initialProgress.masteryPayload?.boardOralEvaluation?.triggeredGenomeIds,
+      liveScriptSignals?.triggeredGenomeIds,
+    ];
+    for (const list of sources) {
+      if (!list) continue;
+      for (const id of list) {
+        if (id in OLEVEL_ERROR_GENOME_BY_ID) {
+          unique.add(id);
+        }
+        if (unique.size >= 4) break;
+      }
+      if (unique.size >= 4) break;
+    }
+    return Array.from(unique);
+  }, [studioResult, initialProgress.masteryPayload, liveScriptSignals]);
+
+  function handleToggleUrduSupport() {
+    const next = !urduSupport;
+    setUrduSupport(next);
+    dispatchUrduSupportUpdate(next);
+    void updateUrduSupportAction({ enabled: next });
+  }
 
   function goToStage(nextIdx: number, overrideCompletedStages?: number[]) {
     stopSpeechPlayback();
@@ -752,6 +804,14 @@ export function OlevelLessonWorkspaceClient({
           </div>
 
           <div className="lesson-stage-right-pills">
+            <button
+              type="button"
+              className={`olevel-urdu-toggle-btn${urduSupport ? ' is-on' : ''}`}
+              aria-pressed={urduSupport}
+              onClick={handleToggleUrduSupport}
+            >
+              <span>Urdu Glosses: {urduSupport ? 'ON' : 'OFF'}</span>
+            </button>
             <span
               className="badge"
               style={{
@@ -1044,6 +1104,16 @@ export function OlevelLessonWorkspaceClient({
             </div>
           ))}
 
+          {urduSupport ? (
+            <UrduGloss
+              text={
+                OLEVEL_ERROR_GENOME_BY_ID[
+                  genomeRecall.items[0]?.errorGenomeId ?? 'EG-OB-01'
+                ].urduFixHint
+              }
+            />
+          ) : null}
+
           {stage2SpotCheck ? (
             <div className="olevel-spotcheck-card">
               <div className="olevel-module-eyebrow">
@@ -1233,50 +1303,51 @@ export function OlevelLessonWorkspaceClient({
 
       {/* STAGE 4 — OB6 BOARD/ORAL STUDIO, PAPER 2 STUDIO, PAPER 1 STUDIO, OR TIMED SCRIPT STUDIO */}
       {activeStage === 3 ? (
-        boardOralStudio ? (
-          <OlevelBoardOralMasteryStudio
-            spec={boardOralStudio}
-            isSubmitting={isPending}
-            evaluation={studioResult?.boardOralEvaluation ?? null}
-            stageCompleted={completedStages.includes(3)}
-            onSubmitBoardOral={handleSubmitBoardOralStudio}
-            onProceedToStage5={() => goToStage(4)}
-          />
-        ) : paper2Studio ? (
-          <OlevelPaper2WritingCompositionStudio
-            lessonId={slot.id}
-            activeTrack={initialTrack}
-            spec={paper2Studio}
-            isSubmitting={isPending}
-            evaluation={studioResult?.paper2Evaluation ?? null}
-            initialMasteryPayload={initialProgress.masteryPayload ?? null}
-            spokenRehearsalFeedback={
-              studioResult?.spokenRehearsalFeedback ??
-              initialProgress.masteryPayload?.spokenRehearsalFeedback ??
-              null
-            }
-            stageCompleted={completedStages.includes(3)}
-            onSubmitPaper2={handleSubmitPaper2Studio}
-            onProceedToStage5={() => goToStage(4)}
-          />
-        ) : paper1Studio ? (
-          <OlevelPaper1ReadingSummaryStudio
-            lessonId={slot.id}
-            activeTrack={initialTrack}
-            spec={paper1Studio}
-            isSubmitting={isPending}
-            evaluation={studioResult?.paper1Evaluation ?? null}
-            initialMasteryPayload={initialProgress.masteryPayload ?? null}
-            spokenRehearsalFeedback={
-              studioResult?.spokenRehearsalFeedback ??
-              initialProgress.masteryPayload?.spokenRehearsalFeedback ??
-              null
-            }
-            stageCompleted={completedStages.includes(3)}
-            onSubmitPaper1={handleSubmitPaper1Studio}
-            onProceedToStage5={() => goToStage(4)}
-          />
-        ) : (
+        <>
+          {boardOralStudio ? (
+            <OlevelBoardOralMasteryStudio
+              spec={boardOralStudio}
+              isSubmitting={isPending}
+              evaluation={studioResult?.boardOralEvaluation ?? null}
+              stageCompleted={completedStages.includes(3)}
+              onSubmitBoardOral={handleSubmitBoardOralStudio}
+              onProceedToStage5={() => goToStage(4)}
+            />
+          ) : paper2Studio ? (
+            <OlevelPaper2WritingCompositionStudio
+              lessonId={slot.id}
+              activeTrack={initialTrack}
+              spec={paper2Studio}
+              isSubmitting={isPending}
+              evaluation={studioResult?.paper2Evaluation ?? null}
+              initialMasteryPayload={initialProgress.masteryPayload ?? null}
+              spokenRehearsalFeedback={
+                studioResult?.spokenRehearsalFeedback ??
+                initialProgress.masteryPayload?.spokenRehearsalFeedback ??
+                null
+              }
+              stageCompleted={completedStages.includes(3)}
+              onSubmitPaper2={handleSubmitPaper2Studio}
+              onProceedToStage5={() => goToStage(4)}
+            />
+          ) : paper1Studio ? (
+            <OlevelPaper1ReadingSummaryStudio
+              lessonId={slot.id}
+              activeTrack={initialTrack}
+              spec={paper1Studio}
+              isSubmitting={isPending}
+              evaluation={studioResult?.paper1Evaluation ?? null}
+              initialMasteryPayload={initialProgress.masteryPayload ?? null}
+              spokenRehearsalFeedback={
+                studioResult?.spokenRehearsalFeedback ??
+                initialProgress.masteryPayload?.spokenRehearsalFeedback ??
+                null
+              }
+              stageCompleted={completedStages.includes(3)}
+              onSubmitPaper1={handleSubmitPaper1Studio}
+              onProceedToStage5={() => goToStage(4)}
+            />
+          ) : (
         <section className="olevel-stage-panel">
           <div className="olevel-guided-path-row">
             <div>
@@ -1536,7 +1607,170 @@ export function OlevelLessonWorkspaceClient({
             </div>
           </div>
         </section>
-        )
+          )}
+
+          {stage4TriggeredGenomes.length > 0 ? (
+            <section
+              className="olevel-remediation-panel"
+              aria-label="Targeted Error-Genome Remediation and Inline Repair"
+            >
+              <div className="olevel-guided-path-row">
+                <div>
+                  <span className="olevel-policy-chip is-gold">
+                    Targeted Error-Genome Remediation
+                  </span>
+                  <h2 className="olevel-stage-heading">
+                    Repair Flagged Mark-Loss Habits Before Moving On
+                  </h2>
+                </div>
+                <span className="olevel-policy-chip mono">
+                  {stage4TriggeredGenomes.length} Flagged Habit
+                  {stage4TriggeredGenomes.length === 1 ? '' : 's'}
+                </span>
+              </div>
+
+              {stage4TriggeredGenomes.map((genomeId) => {
+                const family = OLEVEL_ERROR_GENOME_BY_ID[genomeId];
+                const challenge = buildOlevelGenerativeRecallChallenge(genomeId);
+                const repairOpen = Boolean(openInlineRepairByGenome[genomeId]);
+                const inlineDraft = inlineRepairDraftByGenome[genomeId] ?? '';
+                const inlineEval = inlineRepairEvalByGenome[genomeId] ?? null;
+
+                return (
+                  <article key={genomeId} className="olevel-remediation-item">
+                    <div className="olevel-guided-path-row">
+                      <div className="olevel-module-eyebrow">
+                        <span className="olevel-policy-chip is-gold mono">
+                          {family.id}
+                        </span>
+                        <span className="olevel-card-title">
+                          {family.title}
+                        </span>
+                      </div>
+                      <Link
+                        href={`/olevel/dossiers/${family.primaryDossierId}`}
+                        className="btn btn-outline-teal btn-sm"
+                      >
+                        <span>
+                          Open Targeted Dossier (
+                          {family.primaryDossierId.toUpperCase()}) →
+                        </span>
+                      </Link>
+                    </div>
+
+                    <p className="olevel-examiner-coaching-note">
+                      <strong>Examiner Fix Rule:</strong>{' '}
+                      {family.examinerFixRule}
+                    </p>
+
+                    {urduSupport ? (
+                      <UrduGloss text={family.urduFixHint} />
+                    ) : null}
+
+                    <div className="olevel-module-eyebrow">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() =>
+                          setOpenInlineRepairByGenome((prev) => ({
+                            ...prev,
+                            [genomeId]: !prev[genomeId],
+                          }))
+                        }
+                      >
+                        <span>
+                          {repairOpen
+                            ? 'Hide Inline Micro-Repair'
+                            : 'Repair Flagged Habit Inline'}
+                        </span>
+                      </button>
+                      {inlineEval?.passed ? (
+                        <span className="olevel-forge-mastered-pill">
+                          Error-Genome Repaired ✓
+                        </span>
+                      ) : null}
+                    </div>
+
+                    {repairOpen ? (
+                      <div className="olevel-inline-repair-card">
+                        <div className="olevel-trap-box">
+                          <span className="olevel-box-label">
+                            Flawed Band C/D Sentence to Repair
+                          </span>
+                          <p className="olevel-examiner-coaching-note">
+                            {challenge.flawedDraftLine}
+                          </p>
+                        </div>
+                        <p className="olevel-card-summary">
+                          <strong>Tip:</strong> {challenge.forgeSpec.coachingTip}
+                        </p>
+                        <textarea
+                          className="olevel-script-textarea olevel-inline-repair-textarea"
+                          aria-label={`Inline 1-sentence repair for ${family.id}`}
+                          placeholder="Rewrite this sentence cleanly using the examiner fix rule..."
+                          value={inlineDraft}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setInlineRepairDraftByGenome((prev) => ({
+                              ...prev,
+                              [genomeId]: val,
+                            }));
+                            if (inlineEval) {
+                              setInlineRepairEvalByGenome((prev) => ({
+                                ...prev,
+                                [genomeId]: null,
+                              }));
+                            }
+                          }}
+                        />
+                        {inlineEval ? (
+                          <div
+                            className={`olevel-verdict-banner${inlineEval.passed ? '' : ' is-gap'}`}
+                            role="status"
+                          >
+                            <div className="olevel-verdict-head">
+                              <span>
+                                {inlineEval.passed
+                                  ? 'Error-Genome Repaired ✓'
+                                  : 'Refine Your 1-Sentence Repair'}
+                              </span>
+                            </div>
+                            <p className="olevel-examiner-coaching-note">
+                              {inlineEval.feedback}
+                            </p>
+                          </div>
+                        ) : null}
+                        <div className="olevel-card-footer">
+                          <span className="olevel-card-summary">
+                            Verify your clean 1-sentence upgrade before retrying
+                            Stage 4.
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            disabled={inlineDraft.trim().length < 10}
+                            onClick={() =>
+                              setInlineRepairEvalByGenome((prev) => ({
+                                ...prev,
+                                [genomeId]:
+                                  evaluateOlevelGenerativeRecallRewrite(
+                                    genomeId,
+                                    inlineDraft
+                                  ),
+                              }))
+                            }
+                          >
+                            <span>Verify 1-Sentence Repair</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </section>
+          ) : null}
+        </>
       ) : null}
 
       {/* STAGE 5 — 90s GENOME RECALL */}
