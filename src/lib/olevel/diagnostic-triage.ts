@@ -1,3 +1,7 @@
+import {
+  isOlevelLessonRelevantToTrack,
+  OLEVEL_ALL_SKILL_LESSONS,
+} from './blueprint.ts';
 import type {
   OlevelAssessmentObjective,
   OlevelDiagnosticEvaluation,
@@ -58,7 +62,7 @@ export const OLEVEL_DIAGNOSTIC_ITEMS: readonly OlevelDiagnosticItem[] = [
     correctAnswer:
       'They draw a hard cutoff at 150 words, so Points 9–11 beyond word 150 earn 0 marks.',
     examinerNote:
-      'Exceeding 150 words forfeits every content point beyond the cutoff and caps the Writing concision band.',
+      'Cambridge 1123 marks Q3(a) via Table R (R5 excess-material band cap) and Table W (W2 concision), protected by Mualim’s 150-word cutoff discipline.',
   },
   {
     id: 'ob-diag-03',
@@ -381,17 +385,61 @@ export function buildOlevelPrescriptionFromSavedAos(
   return out;
 }
 
+export function getTrackFilteredOlevelDiagnosticItems(
+  track: OlevelExamTrackId
+): readonly OlevelDiagnosticItem[] {
+  const slotById = new Map(OLEVEL_ALL_SKILL_LESSONS.map((slot) => [slot.id, slot]));
+
+  return OLEVEL_DIAGNOSTIC_ITEMS.filter((item) => {
+    const slot = slotById.get(item.recommendedLessonId);
+    if (!slot || !isOlevelLessonRelevantToTrack(slot, track)) {
+      return false;
+    }
+    if (
+      track === 'cambridge_1123' &&
+      (item.aoTag === 'BOARD_slo_precis_translation' ||
+        item.aoTag === 'SL_oral_endorsement')
+    ) {
+      return false;
+    }
+    if (
+      track === 'igcse_0500' &&
+      item.aoTag === 'BOARD_slo_precis_translation'
+    ) {
+      return false;
+    }
+    if (
+      track === 'igcse_0510' &&
+      (item.aoTag === 'BOARD_slo_precis_translation' ||
+        item.aoTag === 'R4_writers_effects')
+    ) {
+      return false;
+    }
+    if (
+      track === 'pak_fbise_bise' &&
+      (item.aoTag === 'SL_oral_endorsement' ||
+        item.aoTag === 'R4_writers_effects')
+    ) {
+      return false;
+    }
+    return true;
+  });
+}
+
 export function evaluateOlevelDiagnosticTriage(
   answers: Record<string, string>,
-  track: OlevelExamTrackId
+  track: OlevelExamTrackId,
+  activeItems: readonly OlevelDiagnosticItem[] = OLEVEL_DIAGNOSTIC_ITEMS
 ): OlevelDiagnosticEvaluation {
+  const itemsToScore =
+    activeItems.length > 0 ? activeItems : OLEVEL_DIAGNOSTIC_ITEMS;
   let correctCount = 0;
   const domainBreakdown: Record<string, { correct: number; total: number }> = {};
   const missedAos: OlevelAssessmentObjective[] = [];
   const missedGenomeIds: OlevelErrorGenomeId[] = [];
   const prescribedLessonIds: string[] = [];
 
-  for (const item of OLEVEL_DIAGNOSTIC_ITEMS) {
+  for (const item of itemsToScore) {
     const bucket = domainBreakdown[item.domainLabel] ?? { correct: 0, total: 0 };
     bucket.total += 1;
     const chosen = (answers[item.id] ?? '').trim();
@@ -406,7 +454,7 @@ export function evaluateOlevelDiagnosticTriage(
     domainBreakdown[item.domainLabel] = bucket;
   }
 
-  const totalCount = OLEVEL_DIAGNOSTIC_ITEMS.length;
+  const totalCount = itemsToScore.length;
   const accuracyPct = Math.round((correctCount / Math.max(1, totalCount)) * 100);
 
   const estimatedBaselineGrade =

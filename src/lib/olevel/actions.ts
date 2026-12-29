@@ -8,6 +8,7 @@ import {
 } from './blueprint.ts';
 import {
   evaluateOlevelDiagnosticTriage,
+  getTrackFilteredOlevelDiagnosticItems,
   OLEVEL_DIAGNOSTIC_ITEMS,
 } from './diagnostic-triage.ts';
 import {
@@ -241,13 +242,23 @@ export async function submitOlevelDiagnosticTriageAction(
     return { ok: false, error: 'Please sign in to save your diagnostic plan.' };
   }
 
+  const trackItems = getTrackFilteredOlevelDiagnosticItems(parsed.data.track);
+  const trackItemIdSet = new Set(trackItems.map((it) => it.id));
+  const submittedIds = Object.keys(parsed.data.answers);
+  const activeItems =
+    submittedIds.length > 0 &&
+    submittedIds.every((id) => trackItemIdSet.has(id))
+      ? trackItems
+      : OLEVEL_DIAGNOSTIC_ITEMS;
+
   const evaluation = evaluateOlevelDiagnosticTriage(
     parsed.data.answers,
-    parsed.data.track
+    parsed.data.track,
+    activeItems
   );
   const nowIso = new Date().toISOString();
 
-  const missedItems = OLEVEL_DIAGNOSTIC_ITEMS.filter(
+  const missedItems = activeItems.filter(
     (item) => (parsed.data.answers[item.id] ?? '').trim() !== item.correctAnswer
   );
 
@@ -338,6 +349,12 @@ const paper1SubmissionSchema = z.object({
   selectedQuoteIds: z.array(z.string().max(60)).max(12).optional(),
   overviewText: z.string().max(1000).optional(),
   zoomAnalysisText: z.string().max(4000).optional(),
+  writersEffectsVariant: z
+    .enum(['cambridge_1123_5part', 'igcse_0500_holistic'])
+    .optional(),
+  q2SubAnswers: z.record(z.string(), z.string().max(1500)).optional(),
+  q2eSelectedRawPhrase: z.string().max(240).optional(),
+  activeExamTrack: OLEVEL_TRACK_ENUM.optional(),
   precisTitle: z.string().max(160).optional(),
   summaryText: z.string().max(3000).optional(),
   spokenDefenseText: z.string().max(2000).optional(),
@@ -345,6 +362,9 @@ const paper1SubmissionSchema = z.object({
 
 const paper2SubmissionSchema = z.object({
   activeTab: z.enum(['timed_studio', 'redline_surgery', 'blind_calibration']),
+  directedFormatVariant: z
+    .enum(['primary', 'alternate_email_1123'])
+    .optional(),
   selectedTitleId: z.string().max(60).optional(),
   plannerNotes: z.record(z.string(), z.string().max(600)).optional(),
   draftText: z.string().max(5000).optional(),
@@ -506,8 +526,17 @@ export async function saveOlevelLessonStageAction(
         });
       }
     } else if (authored.content.paper2Studio && parsed.data.paper2Submission) {
+      const effectivePaper2Spec: OlevelPaper2StudioSpec =
+        parsed.data.paper2Submission.directedFormatVariant ===
+          'alternate_email_1123' &&
+        authored.content.paper2Studio.alternateDirectedSpec
+          ? {
+              ...authored.content.paper2Studio,
+              directedSpec: authored.content.paper2Studio.alternateDirectedSpec,
+            }
+          : authored.content.paper2Studio;
       const evalResult = await evaluatePaper2HybridWithFallback(
-        authored.content.paper2Studio,
+        effectivePaper2Spec,
         parsed.data.paper2Submission
       );
       paper2Evaluation = evalResult;
@@ -531,9 +560,14 @@ export async function saveOlevelLessonStageAction(
         });
       }
     } else if (authored.content.paper1Studio && parsed.data.paper1Submission) {
+      const effectivePaper1Submission: OlevelPaper1SubmissionPayload = {
+        ...parsed.data.paper1Submission,
+        activeExamTrack:
+          parsed.data.paper1Submission.activeExamTrack ?? parsed.data.examTrack,
+      };
       const evalResult = await evaluatePaper1HybridWithFallback(
         authored.content.paper1Studio,
-        parsed.data.paper1Submission
+        effectivePaper1Submission
       );
       paper1Evaluation = evalResult;
       scorePct = evalResult.overallPct;

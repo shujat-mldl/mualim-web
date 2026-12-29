@@ -28,6 +28,7 @@ import {
   loadOlevelDraftSnapshot,
   saveOlevelDraftSnapshot,
 } from '@/lib/olevel/draft-autosave';
+import { resolveOlevelTrackSummaryPolicy } from '@/lib/olevel/mark-scheme-math';
 import {
   detectConsecutiveContentWordLifts,
   detectOverQuotedPassageSpans,
@@ -42,6 +43,7 @@ import {
   TRANSCRIBE_UPLOAD_TIMEOUT_MS,
 } from '@/lib/ui/api-client-error';
 import type {
+  OlevelExamTrackId,
   OlevelLessonMasteryPayload,
   OlevelPaper1EvaluationResult,
   OlevelPaper1StudioSpec,
@@ -56,6 +58,9 @@ interface OlevelPaper1DraftSnapshot {
   selectedQuoteIds?: string[];
   overviewText?: string;
   zoomAnalysisText?: string;
+  writersEffectsVariant?: 'cambridge_1123_5part' | 'igcse_0500_holistic';
+  q2SubAnswers?: Record<string, string>;
+  q2eSelectedRawPhrase?: string;
   precisTitle?: string;
   summaryText?: string;
   spokenDefenseDraft?: string;
@@ -63,6 +68,7 @@ interface OlevelPaper1DraftSnapshot {
 
 interface OlevelPaper1ReadingSummaryStudioProps {
   lessonId?: string;
+  activeTrack?: OlevelExamTrackId;
   spec: OlevelPaper1StudioSpec;
   isSubmitting: boolean;
   evaluation: OlevelPaper1EvaluationResult | null;
@@ -75,6 +81,7 @@ interface OlevelPaper1ReadingSummaryStudioProps {
 
 export function OlevelPaper1ReadingSummaryStudio({
   lessonId,
+  activeTrack,
   spec,
   isSubmitting,
   evaluation,
@@ -120,7 +127,28 @@ export function OlevelPaper1ReadingSummaryStudio({
     () => savedSubmission?.subAnswers ?? {}
   );
 
-  // Mode B state: Writer's Effects quote chips + overview + 3-step zoom
+  // Mode B state: Writer's Effects (both authentic 1123 5-part Q2a–e & 0500 holistic)
+  const hasCambridge1123Q2 = Boolean(
+    spec.mode === 'writers_effects_zoom' &&
+      (spec.writersEffectsSpec?.cambridge1123Q2SubQuestions?.length ?? 0) > 0
+  );
+  const [writersEffectsVariant, setWritersEffectsVariant] = useState<
+    'cambridge_1123_5part' | 'igcse_0500_holistic'
+  >(() => {
+    if (savedSubmission?.writersEffectsVariant) {
+      return savedSubmission.writersEffectsVariant;
+    }
+    if (hasCambridge1123Q2 && activeTrack !== 'igcse_0500') {
+      return 'cambridge_1123_5part';
+    }
+    return 'igcse_0500_holistic';
+  });
+  const [q2SubAnswers, setQ2SubAnswers] = useState<Record<string, string>>(
+    () => savedSubmission?.q2SubAnswers ?? {}
+  );
+  const [q2eSelectedRawPhrase, setQ2eSelectedRawPhrase] = useState<string>(
+    () => savedSubmission?.q2eSelectedRawPhrase ?? ''
+  );
   const [selectedQuoteIds, setSelectedQuoteIds] = useState<string[]>(
     () => savedSubmission?.selectedQuoteIds ?? []
   );
@@ -191,6 +219,21 @@ export function OlevelPaper1ReadingSummaryStudio({
         ) {
           setZoomAnalysisText(p.zoomAnalysisText);
         }
+        if (
+          p.writersEffectsVariant === 'cambridge_1123_5part' ||
+          p.writersEffectsVariant === 'igcse_0500_holistic'
+        ) {
+          setWritersEffectsVariant(p.writersEffectsVariant);
+        }
+        if (p.q2SubAnswers && Object.keys(p.q2SubAnswers).length > 0) {
+          setQ2SubAnswers(p.q2SubAnswers);
+        }
+        if (
+          typeof p.q2eSelectedRawPhrase === 'string' &&
+          p.q2eSelectedRawPhrase.length > 0
+        ) {
+          setQ2eSelectedRawPhrase(p.q2eSelectedRawPhrase);
+        }
         if (typeof p.precisTitle === 'string' && p.precisTitle.length > 0) {
           setPrecisTitle(p.precisTitle);
         }
@@ -219,6 +262,8 @@ export function OlevelPaper1ReadingSummaryStudio({
       selectedQuoteIds.length > 0 ||
       overviewText.trim().length > 0 ||
       zoomAnalysisText.trim().length > 0 ||
+      Object.values(q2SubAnswers).some((v) => v.trim().length > 0) ||
+      q2eSelectedRawPhrase.trim().length > 0 ||
       precisTitle.trim().length > 0 ||
       summaryText.trim().length > 0 ||
       spokenDefenseDraft.trim().length > 0;
@@ -229,6 +274,9 @@ export function OlevelPaper1ReadingSummaryStudio({
         selectedQuoteIds,
         overviewText,
         zoomAnalysisText,
+        writersEffectsVariant,
+        q2SubAnswers,
+        q2eSelectedRawPhrase,
         precisTitle,
         summaryText,
         spokenDefenseDraft,
@@ -242,6 +290,9 @@ export function OlevelPaper1ReadingSummaryStudio({
     selectedQuoteIds,
     overviewText,
     zoomAnalysisText,
+    writersEffectsVariant,
+    q2SubAnswers,
+    q2eSelectedRawPhrase,
     precisTitle,
     summaryText,
     spokenDefenseDraft,
@@ -274,12 +325,25 @@ export function OlevelPaper1ReadingSummaryStudio({
     [spec.mode, zoomAnalysisText, fullPassageText]
   );
 
-  // Mode C live 150w / 95w cutoff visualizer & linters
+  // Mode C live track-dynamic cutoff visualizer & linters
   const sumSpec = spec.summaryPrecisSpec;
+  const summaryPolicy = useMemo(() => {
+    if (spec.mode !== 'summary_and_precis_compression' || !sumSpec) return null;
+    return resolveOlevelTrackSummaryPolicy(
+      activeTrack,
+      sumSpec.hardWordCeiling,
+      sumSpec.requiresPrecisTitle
+    );
+  }, [spec.mode, sumSpec, activeTrack]);
+  const effectiveSummaryCeiling =
+    summaryPolicy?.effectiveCeiling ?? sumSpec?.hardWordCeiling ?? 150;
+  const effectiveRequiresTitle =
+    summaryPolicy?.requiresTitle ?? sumSpec?.requiresPrecisTitle ?? false;
+
   const liveSummarySplit = useMemo(() => {
     if (spec.mode !== 'summary_and_precis_compression' || !sumSpec) return null;
-    return splitTextAtWordCeiling(summaryText, sumSpec.hardWordCeiling);
-  }, [spec.mode, sumSpec, summaryText]);
+    return splitTextAtWordCeiling(summaryText, effectiveSummaryCeiling);
+  }, [spec.mode, sumSpec, summaryText, effectiveSummaryCeiling]);
 
   const liveSummaryLifts = useMemo(() => {
     if (spec.mode !== 'summary_and_precis_compression' || !summaryText.trim()) {
@@ -298,13 +362,13 @@ export function OlevelPaper1ReadingSummaryStudio({
   const livePrecisTitleCheck = useMemo(() => {
     if (
       spec.mode !== 'summary_and_precis_compression' ||
-      !sumSpec?.requiresPrecisTitle ||
+      !effectiveRequiresTitle ||
       !precisTitle.trim()
     ) {
       return null;
     }
     return validatePrecisTitle(precisTitle);
-  }, [spec.mode, sumSpec, precisTitle]);
+  }, [spec.mode, effectiveRequiresTitle, precisTitle]);
 
   function toggleQuoteSelection(quoteId: string) {
     const maxAllowed = (spec.writersEffectsSpec?.requiredQuoteCount ?? 3) + 1;
@@ -331,21 +395,55 @@ export function OlevelPaper1ReadingSummaryStudio({
     }
   }
 
+  function handlePassageSelectionForQ2e(paraNumber: number) {
+    if (!hasCambridge1123Q2 || writersEffectsVariant !== 'cambridge_1123_5part') {
+      return;
+    }
+    const q2eItem = spec.writersEffectsSpec?.cambridge1123Q2SubQuestions?.find(
+      (item) => item.kind === 'candidate_raw_phrase_and_effect'
+    );
+    if (!q2eItem || q2eItem.targetParagraphNumber !== paraNumber) return;
+    const rawSelection = window.getSelection()?.toString().trim() ?? '';
+    const cleaned = rawSelection
+      .replace(/^["“'‘.,;:!?]+|["”'’.,;:!?]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const wc = cleaned.split(/\s+/).filter(Boolean).length;
+    if (wc >= 2 && wc <= 7) {
+      setQ2eSelectedRawPhrase(cleaned);
+      showToast(`Copied “${cleaned}” into 2(e) phrase box.`, 'success');
+    }
+  }
+
   function handleSubmit() {
     if (spec.mode === 'comprehension_and_attitude') {
       onSubmitPaper1({
         mode: 'comprehension_and_attitude',
         subAnswers,
+        activeExamTrack: activeTrack,
         spokenDefenseText: spokenDefenseDraft.trim() || undefined,
       });
       return;
     }
     if (spec.mode === 'writers_effects_zoom') {
+      if (hasCambridge1123Q2 && writersEffectsVariant === 'cambridge_1123_5part') {
+        onSubmitPaper1({
+          mode: 'writers_effects_zoom',
+          writersEffectsVariant: 'cambridge_1123_5part',
+          q2SubAnswers,
+          q2eSelectedRawPhrase: q2eSelectedRawPhrase.trim(),
+          activeExamTrack: activeTrack,
+          spokenDefenseText: spokenDefenseDraft.trim() || undefined,
+        });
+        return;
+      }
       onSubmitPaper1({
         mode: 'writers_effects_zoom',
+        writersEffectsVariant: 'igcse_0500_holistic',
         selectedQuoteIds,
         overviewText,
         zoomAnalysisText,
+        activeExamTrack: activeTrack,
         spokenDefenseText: spokenDefenseDraft.trim() || undefined,
       });
       return;
@@ -354,6 +452,7 @@ export function OlevelPaper1ReadingSummaryStudio({
       mode: 'summary_and_precis_compression',
       precisTitle: precisTitle.trim() || undefined,
       summaryText,
+      activeExamTrack: activeTrack,
       spokenDefenseText: spokenDefenseDraft.trim() || undefined,
     });
   }
@@ -366,12 +465,31 @@ export function OlevelPaper1ReadingSummaryStudio({
       return answeredCount >= 1;
     }
     if (spec.mode === 'writers_effects_zoom') {
+      if (
+        hasCambridge1123Q2 &&
+        writersEffectsVariant === 'cambridge_1123_5part'
+      ) {
+        const answered = Object.values(q2SubAnswers).filter(
+          (v) => v.trim().length >= 4
+        ).length;
+        return answered >= 1 || q2eSelectedRawPhrase.trim().length >= 4;
+      }
       return (
         selectedQuoteIds.length >= 1 && zoomAnalysisText.trim().length >= 30
       );
     }
     return summaryText.trim().length >= 30;
-  }, [spec.mode, subAnswers, selectedQuoteIds, zoomAnalysisText, summaryText]);
+  }, [
+    spec.mode,
+    subAnswers,
+    hasCambridge1123Q2,
+    writersEffectsVariant,
+    q2SubAnswers,
+    q2eSelectedRawPhrase,
+    selectedQuoteIds,
+    zoomAnalysisText,
+    summaryText,
+  ]);
 
   async function handleToggleDefenseRecording() {
     stopSpeechPlayback();
@@ -617,7 +735,14 @@ export function OlevelPaper1ReadingSummaryStudio({
                         </span>
                       ) : null}
                     </div>
-                    <p className="olevel-passage-text">{para.text}</p>
+                    <p
+                      className="olevel-passage-text"
+                      onMouseUp={() =>
+                        handlePassageSelectionForQ2e(para.number)
+                      }
+                    >
+                      {para.text}
+                    </p>
                   </article>
                 );
               })}
@@ -767,10 +892,222 @@ export function OlevelPaper1ReadingSummaryStudio({
             ) : null}
 
             {/* ===============================================================
-             * MODE B: Q2 / Q2(d) WRITER'S EFFECTS 3-STEP CONNOTATION ZOOM
+             * MODE B: Q2 (1123 5-PART 2a–2e OR 0500 Q2d HOLISTIC SYNTHESIS)
              * ============================================================= */}
             {spec.mode === 'writers_effects_zoom' && spec.writersEffectsSpec ? (
               <div className="olevel-paper1-mode-stack">
+                {hasCambridge1123Q2 ? (
+                  <div
+                    className="olevel-format-switcher"
+                    role="group"
+                    aria-label="Question 2 paper format"
+                  >
+                    <button
+                      type="button"
+                      className={`olevel-format-switcher-btn${
+                        writersEffectsVariant === 'cambridge_1123_5part'
+                          ? ' is-active'
+                          : ''
+                      }`}
+                      aria-pressed={
+                        writersEffectsVariant === 'cambridge_1123_5part'
+                      }
+                      onClick={() =>
+                        setWritersEffectsVariant('cambridge_1123_5part')
+                      }
+                    >
+                      1123 Q2(a)–(e) Short Answers · 9m
+                    </button>
+                    <button
+                      type="button"
+                      className={`olevel-format-switcher-btn${
+                        writersEffectsVariant === 'igcse_0500_holistic'
+                          ? ' is-active'
+                          : ''
+                      }`}
+                      aria-pressed={
+                        writersEffectsVariant === 'igcse_0500_holistic'
+                      }
+                      onClick={() =>
+                        setWritersEffectsVariant('igcse_0500_holistic')
+                      }
+                    >
+                      0500 Q2(d) Holistic Synthesis
+                    </button>
+                  </div>
+                ) : null}
+
+                {hasCambridge1123Q2 &&
+                writersEffectsVariant === 'cambridge_1123_5part' &&
+                spec.writersEffectsSpec.cambridge1123Q2SubQuestions ? (
+                  <>
+                    <div className="olevel-shift-box">
+                      <span className="olevel-box-label">
+                        Cambridge 1123 Paper 1 Q2(a)–(e) · Authentic 5-Part Use
+                        of Language (1 + 1 + 2 + 2 + 3 = 9 Marks)
+                      </span>
+                      <p className="olevel-examiner-coaching-note">
+                        Answer 2(a)–2(d) concisely on the quoted targets, then
+                        select and copy your own 2–6 word raw phrase directly
+                        from the Spotlight Paragraph for 2(e) — zero pre-picked
+                        quote chips!
+                      </p>
+                    </div>
+
+                    {spec.writersEffectsSpec.cambridge1123Q2SubQuestions.map(
+                      (sub) => {
+                        const ansVal = q2SubAnswers[sub.id] ?? '';
+                        const subCliches =
+                          detectWritersEffectBannedCliches(ansVal);
+                        const itemRes =
+                          activeEvaluation?.writersEffectsBreakdown?.q2SubQuestionBreakdown?.find(
+                            (r) => r.id === sub.id
+                          );
+
+                        return (
+                          <div key={sub.id} className="olevel-q2-subq-card">
+                            <div className="olevel-guided-path-row">
+                              <div className="olevel-module-eyebrow">
+                                <span className="olevel-code-pill mono">
+                                  Q{sub.code}
+                                </span>
+                                <span className="olevel-policy-chip is-gold mono">
+                                  {sub.maxMarks} mark
+                                  {sub.maxMarks === 1 ? '' : 's'}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                className="olevel-para-chip"
+                                onClick={() =>
+                                  handleFocusParagraphs([
+                                    sub.targetParagraphNumber,
+                                  ])
+                                }
+                              >
+                                Focus ¶{sub.targetParagraphNumber}
+                              </button>
+                            </div>
+
+                            {sub.givenQuote ? (
+                              <div className="olevel-q2-given-quote">
+                                Target wording: “{sub.givenQuote}”
+                              </div>
+                            ) : null}
+
+                            <div className="olevel-card-title">
+                              {sub.questionText}
+                            </div>
+
+                            {sub.kind === 'candidate_raw_phrase_and_effect' ? (
+                              <>
+                                <label
+                                  htmlFor={`olevel-q2e-phrase-${sub.id}`}
+                                  className="olevel-box-label"
+                                >
+                                  Copied Phrase from Spotlight Paragraph (2–6
+                                  words)
+                                </label>
+                                <input
+                                  id={`olevel-q2e-phrase-${sub.id}`}
+                                  type="text"
+                                  className="olevel-sim-input"
+                                  placeholder={`Copy a 2–6 word phrase verbatim from [¶${sub.targetParagraphNumber}] (or highlight it in the passage on the left)...`}
+                                  value={q2eSelectedRawPhrase}
+                                  onChange={(e) =>
+                                    setQ2eSelectedRawPhrase(e.target.value)
+                                  }
+                                />
+                                <span className="olevel-q2-phrase-hint">
+                                  Tip: Drag-select any 2–6 word phrase directly
+                                  inside [¶{sub.targetParagraphNumber}] on the
+                                  left to populate this box automatically.
+                                </span>
+
+                                <label
+                                  htmlFor={`olevel-q2-ans-${sub.id}`}
+                                  className="olevel-box-label"
+                                >
+                                  Impression &amp; Connotation Explanation (2
+                                  Marks)
+                                </label>
+                              </>
+                            ) : null}
+
+                            <textarea
+                              id={`olevel-q2-ans-${sub.id}`}
+                              aria-label={`Q${sub.code} explanation`}
+                              className="olevel-subq-textarea"
+                              rows={sub.maxMarks >= 3 ? 4 : 3}
+                              placeholder={
+                                sub.kind === 'candidate_raw_phrase_and_effect'
+                                  ? 'Unpack literal meaning in context -> exact word connotations -> specific reader impression...'
+                                  : sub.maxMarks === 2
+                                    ? 'Give two distinct, specific impressions or connotations (avoid generic clichés)...'
+                                    : 'State the exact connotation or impression created by the word...'
+                              }
+                              value={ansVal}
+                              onChange={(e) =>
+                                setQ2SubAnswers((prev) => ({
+                                  ...prev,
+                                  [sub.id]: e.target.value,
+                                }))
+                              }
+                            />
+
+                            {subCliches.length > 0 ? (
+                              <div className="olevel-finding-card">
+                                <strong>Banned Cliché Warning:</strong> Remove “
+                                {subCliches[0]}” and name the exact emotional or
+                                sensory impression instead.
+                              </div>
+                            ) : null}
+
+                            {itemRes ? (
+                              <div
+                                className={`olevel-subq-result${
+                                  itemRes.marksAwarded >= itemRes.maxMarks
+                                    ? ' is-full'
+                                    : itemRes.bannedClicheFlagged ||
+                                        itemRes.techniqueOnlyFlagged ||
+                                        itemRes.selectedPhraseValid === false
+                                      ? ' is-blocked'
+                                      : ''
+                                }`}
+                              >
+                                <div className="olevel-guided-path-row">
+                                  <strong className="mono">
+                                    Q{itemRes.code}: {itemRes.marksAwarded}/
+                                    {itemRes.maxMarks} marks
+                                  </strong>
+                                  <span>{itemRes.feedback}</span>
+                                </div>
+                              </div>
+                            ) : null}
+
+                            {showModels && canRevealModel ? (
+                              <div className="olevel-shift-box">
+                                <span className="olevel-box-label">
+                                  A* Reference · Q{sub.code}
+                                </span>
+                                {sub.modelSelectedPhrase ? (
+                                  <p className="olevel-examiner-coaching-note">
+                                    <strong>Selected Phrase:</strong> “
+                                    {sub.modelSelectedPhrase}”
+                                  </p>
+                                ) : null}
+                                <p className="olevel-examiner-coaching-note">
+                                  {sub.modelAnswer}
+                                </p>
+                              </div>
+                            ) : null}
+                          </div>
+                        );
+                      }
+                    )}
+                  </>
+                ) : (
+                  <>
                 <div className="olevel-stimulus-card">
                   <div className="olevel-guided-path-row">
                     <span className="olevel-box-label">
@@ -936,6 +1273,8 @@ export function OlevelPaper1ReadingSummaryStudio({
                     </p>
                   </div>
                 ) : null}
+                  </>
+                )}
               </div>
             ) : null}
 
@@ -945,15 +1284,27 @@ export function OlevelPaper1ReadingSummaryStudio({
             {spec.mode === 'summary_and_precis_compression' && sumSpec ? (
               <div className="olevel-paper1-mode-stack">
                 <div className="olevel-shift-box">
-                  <span className="olevel-box-label">
-                    Exam Summary / Précis Task Instruction
-                  </span>
+                  <div className="olevel-guided-path-row">
+                    <span className="olevel-box-label">
+                      Exam Summary / Précis Task Instruction
+                    </span>
+                    {summaryPolicy ? (
+                      <span className="olevel-policy-chip is-gold mono">
+                        {summaryPolicy.badgeLabel}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="olevel-card-summary" style={{ color: '#064E3B' }}>
                     {sumSpec.taskInstruction}
                   </p>
+                  {summaryPolicy ? (
+                    <p className="olevel-card-summary">
+                      {summaryPolicy.concisionGuidance}
+                    </p>
+                  ) : null}
                 </div>
 
-                {sumSpec.requiresPrecisTitle ? (
+                {effectiveRequiresTitle ? (
                   <div className="olevel-subq-card">
                     <label
                       htmlFor="olevel-precis-title"
@@ -1000,14 +1351,14 @@ export function OlevelPaper1ReadingSummaryStudio({
                       }`}
                     >
                       {liveSummarySplit?.totalWordCount ?? 0} /{' '}
-                      {sumSpec.hardWordCeiling} max words
+                      {effectiveSummaryCeiling} max words
                     </span>
                   </div>
 
                   <textarea
                     id="olevel-summary-editor"
                     className="olevel-script-textarea"
-                    placeholder={`Draft ONE cohesive own-words paragraph inside ${sumSpec.recommendedMinWords}–${sumSpec.hardWordCeiling} words (no bullets, no anecdotes, no opinions)...`}
+                    placeholder={`Draft ONE cohesive own-words paragraph inside ${Math.min(sumSpec.recommendedMinWords, effectiveSummaryCeiling - 15)}–${effectiveSummaryCeiling} words (no bullets, no anecdotes, no opinions)...`}
                     value={summaryText}
                     onChange={(e) => setSummaryText(e.target.value)}
                   />
@@ -1023,13 +1374,13 @@ export function OlevelPaper1ReadingSummaryStudio({
                     >
                       <div className="olevel-guided-path-row">
                         <span className="olevel-box-label">
-                          Live {sumSpec.hardWordCeiling}-Word Examiner Cutoff
+                          Live {effectiveSummaryCeiling}-Word Examiner Cutoff
                           Visualizer
                         </span>
                         <span className="mono" style={{ fontSize: '12px', fontWeight: 800 }}>
                           {liveSummarySplit.wordsOverCeiling > 0
                             ? `EXCEEDED BY +${liveSummarySplit.wordsOverCeiling}w (STRUCK OUT BY EXAMINER)`
-                            : `${sumSpec.hardWordCeiling - liveSummarySplit.totalWordCount}w buffer remaining`}
+                            : `${effectiveSummaryCeiling - liveSummarySplit.totalWordCount}w buffer remaining`}
                         </span>
                       </div>
                       <p className="olevel-cutoff-prose">
@@ -1040,7 +1391,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                           <>
                             <span className="olevel-cutoff-divider mono">
                               {' '}
-                              | {sumSpec.hardWordCeiling}w CUTOFF LINE |{' '}
+                              | {effectiveSummaryCeiling}w CUTOFF LINE |{' '}
                             </span>
                             <span className="olevel-cutoff-struck">
                               {liveSummarySplit.cutoffOverflowText}
@@ -1111,7 +1462,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                             {pt.status === 'captured_before_cutoff'
                               ? 'Credited'
                               : pt.status === 'lost_after_cutoff'
-                                ? `0m · Past ${sumSpec.hardWordCeiling}w Cutoff`
+                                ? `0m · Past ${effectiveSummaryCeiling}w Cutoff`
                                 : 'Missed'}
                           </span>
                         </div>

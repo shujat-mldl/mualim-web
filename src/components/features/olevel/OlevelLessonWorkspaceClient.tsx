@@ -414,7 +414,10 @@ export function OlevelLessonWorkspaceClient({
         moduleId: slot.moduleId,
         stageIndex: 3,
         examTrack: initialTrack,
-        paper1Submission: payload,
+        paper1Submission: {
+          ...payload,
+          activeExamTrack: payload.activeExamTrack ?? initialTrack,
+        },
       });
       if (!res.ok) {
         showToast(res.error ?? 'Could not grade Paper 1 submission.', 'warn');
@@ -1242,6 +1245,7 @@ export function OlevelLessonWorkspaceClient({
         ) : paper2Studio ? (
           <OlevelPaper2WritingCompositionStudio
             lessonId={slot.id}
+            activeTrack={initialTrack}
             spec={paper2Studio}
             isSubmitting={isPending}
             evaluation={studioResult?.paper2Evaluation ?? null}
@@ -1258,6 +1262,7 @@ export function OlevelLessonWorkspaceClient({
         ) : paper1Studio ? (
           <OlevelPaper1ReadingSummaryStudio
             lessonId={slot.id}
+            activeTrack={initialTrack}
             spec={paper1Studio}
             isSubmitting={isPending}
             evaluation={studioResult?.paper1Evaluation ?? null}

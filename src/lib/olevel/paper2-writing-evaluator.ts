@@ -1024,6 +1024,41 @@ function checkDirectedGenreConvention(
         };
   }
 
+  if (genre === 'directed_email_1123') {
+    const hasChatSlang =
+      /\b(?:hey\s+guys|lol|btw|omg|gonna|wanna|u\s+guys)\b/i.test(trimmed);
+    if (hasChatSlang) {
+      return {
+        passed: false,
+        feedback:
+          'Policy email register breach: remove informal chat slang ("hey guys / lol / btw") and maintain calm formal authority.',
+      };
+    }
+    const hasEmailHeader = /(?:^|\n)\s*(?:to|subject)\s*:\s*\S+/im.test(
+      trimmed
+    );
+    const hasFormalGreeting =
+      /(?:^|\n)\s*dear\s+(?:chair|director|principal|committee|council|sir|madam|mr|ms|mrs|dr|[A-Z][a-z]+)/im.test(
+        trimmed
+      );
+    const hasProfessionalSignoff =
+      /\b(?:kind\s+regards|warm\s+regards|yours\s+(?:sincerely|faithfully)|regards,|sincerely,)\b/i.test(
+        trimmed
+      );
+    if ((hasEmailHeader || hasFormalGreeting) && hasProfessionalSignoff) {
+      return {
+        passed: true,
+        feedback:
+          'Modern Cambridge 1123 policy email headers, salutation, and professional sign-off verified.',
+      };
+    }
+    return {
+      passed: false,
+      feedback:
+        'Cambridge 1123 formal policy emails require a To:/Subject: header (or formal "Dear ..." greeting) paired with a professional sign-off ("Kind regards / Yours sincerely").',
+    };
+  }
+
   // igcse_0510_email
   const hasEmailOpen = /^\s*(?:subject:|dear\s+|hi\s+|hello\s+)/im.test(trimmed);
   const hasClosing =
@@ -1052,9 +1087,14 @@ function gradeLabelFromPct(pct: number): string {
 
 function evaluateDirectedWriting(
   spec: OlevelPaper2StudioSpec,
-  draftText: string
+  draftText: string,
+  directedFormatVariant?: 'primary' | 'alternate_email_1123'
 ): OlevelPaper2EvaluationResult {
-  const dirSpec = spec.directedSpec;
+  const dirSpec =
+    directedFormatVariant === 'alternate_email_1123' &&
+    spec.alternateDirectedSpec
+      ? spec.alternateDirectedSpec
+      : spec.directedSpec;
   if (!dirSpec) {
     return {
       activeTab: 'timed_studio',
@@ -1856,8 +1896,12 @@ export function evaluateOlevelPaper2Submission(
   if (submission.activeTab === 'blind_calibration') {
     return evaluateBlindCalibration(submission);
   }
-  if (spec.directedSpec) {
-    return evaluateDirectedWriting(spec, submission.draftText ?? '');
+  if (spec.directedSpec || spec.alternateDirectedSpec) {
+    return evaluateDirectedWriting(
+      spec,
+      submission.draftText ?? '',
+      submission.directedFormatVariant
+    );
   }
   return evaluateComposition(
     spec,

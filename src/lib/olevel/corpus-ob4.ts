@@ -1103,6 +1103,113 @@ export const OB4_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
           modelBand5Script:
             'Dear Director,\n\nI am writing on behalf of local student commuters to evaluate the proposed morning school-bus corridor and kerbside parking restriction along Canal Road. While safeguarding neighbourhood shopkeepers is essential, pedestrian safety must take clear precedence; fortunately, a tightly scheduled one-hour corridor resolves both concerns without harming commercial trade.\n\nLocal merchants reasonably point out that early deliveries of bread and medical supplies require reliable kerb access, and they fear abrupt bans could push parked cars into cramped residential lanes. However, their suggestion that two extra traffic wardens alone can untangle gate gridlock overlooks physical reality: no warden can safely guide twelve-year-olds past double-parked sedans blocking every footpath. Equally telling, most retail storefronts experience peak customer traffic well after nine o’clock rather than during the brief school arrival window.\n\nRecent safety records make inaction indefensible. Frequent near-collisions force pupils into fast outer traffic, while vans idling in twenty-minute queues pump concentrated diesel fumes straight toward open classrooms—triggering respiratory distress among asthmatic learners. Pilot evidence confirms that dedicating a bus lane strictly between 7:15 and 8:15 a.m. halves bottlenecks while leaving traders full kerb access before 7:00 a.m. and throughout the rest of the business day.\n\nTo prevent spillover into nearby residential alleys, I respectfully urge your department to pair this sixty-minute corridor with clearly marked parent drop-off bays two hundred metres from campus gates and clear digital timing signs. Implemented thoughtfully, this policy will protect young commuters and preserve vibrant neighbourhood commerce alike.\n\nYours faithfully,\nHassan Raza',
         },
+        alternateDirectedLabel: '1123 Policy Email (250–350w · 25m)',
+        alternateDirectedSpec: {
+          genre: 'directed_email_1123',
+          audienceLabel: 'Chair of the District School Sustainability Committee',
+          registerLabel: 'Cambridge 1123 Formal Policy Email (Modern Diplomatic)',
+          maxReadingMarks: 10,
+          maxWritingMarks: 15,
+          minWords: 250,
+          maxWords: 350,
+          formatChecklist: [
+            'Clear email header lines ("To:" and "Subject:") plus modern formal salutation ("Dear Chair / Dear Ms. Qureshi,")',
+            'Concise professional sign-off ("Kind regards," / "Yours sincerely,") with zero chat slang ("hey guys / lol / btw")',
+            'Zero colonial petition calques ("Respected Sir", "I beg to state", "cope up with", "do the needful", "revert back")',
+            'Synthesize and counter-evaluate Text 1 (digital textbook savings) against Text 2 (screen fatigue & power-cut resilience)',
+          ],
+          taskInstruction:
+            'Write a formal policy email (250–350 words, 25 marks) to the Chair of the District School Sustainability Committee evaluating whether secondary campuses should replace all printed textbooks with shared classroom tablets next term.',
+          stimulusTexts: [
+            {
+              id: 'e1',
+              label: 'Text 1 · EdTech Procurement Briefing',
+              authorVoice: 'District Digital Operations Lead',
+              text: 'Replacing paper textbook bundles with district-owned classroom tablets would eliminate recurring printing costs and lighten overloaded backpacks that cause teenage shoulder strain. Digital editions update syllabus diagrams overnight without waiting for publisher reprints, and interactive search tools help students locate past-paper definitions rapidly during revision periods. Procurement modelling estimates that a three-year tablet lease pays for itself by Year 3 once paper, binding, and warehouse transport fees disappear from annual school budgets, positioning public campuses as modern paperless institutions.',
+              hiddenFlawHint:
+                'Assumes zero battery degradation, screen crack replacements, or summer load-shedding charging gaps across high-use shared devices.',
+            },
+            {
+              id: 'e2',
+              label: 'Text 2 · Classroom Reading & Infrastructure Review',
+              authorVoice: 'Senior English Department Coordinator',
+              text: 'Pilot classrooms that withdrew paper texts entirely reported sharper eye fatigue during two-hour comprehension papers and weaker recall of extended passages compared with students annotating printed margins by hand. Furthermore, frequent afternoon voltage dips left shared charging trolleys half-empty before Period 5, stalling entire classes whenever Wi-Fi or local servers dropped offline. Teachers also noted that replacement glass repairs consumed forty percent of the spare IT budget inside eight months. Rather than an all-or-nothing switch, educators advocate a hybrid bookshelf: keeping durable printed readers for core exam papers while reserving shared tablets for science simulations and audio labs.',
+              hiddenFlawHint:
+                'Needs a fair textbook-lending deposit or locker scheme so students are not forced back into carrying twelve heavy books daily.',
+            },
+          ],
+          synthesisAnchors: [
+            {
+              id: 'ea-cost-backpacks',
+              label: 'Acknowledges backpack weight relief, instant syllabus updates, and printing savings (Text 1)',
+              sourceTextId: 'e1',
+              keywordGroups: [
+                ['backpack'],
+                ['printing'],
+                ['diagram'],
+                ['update'],
+                ['budget'],
+                ['paperless'],
+              ],
+            },
+            {
+              id: 'ea-hidden-repairs',
+              label: 'Challenges procurement savings by exposing cracked-screen repair bills and battery wear (R3)',
+              sourceTextId: 'e1',
+              keywordGroups: [
+                ['repair'],
+                ['screen'],
+                ['cracked'],
+                ['maintenance'],
+                ['overlook'],
+                ['underestimat'],
+                ['battery'],
+              ],
+            },
+            {
+              id: 'ea-fatigue-annotation',
+              label: 'Evaluates eye fatigue and weaker comprehension recall vs. margin annotation on paper (Text 2)',
+              sourceTextId: 'e2',
+              keywordGroups: [
+                ['fatigue'],
+                ['eye'],
+                ['annotat'],
+                ['margin'],
+                ['recall'],
+                ['comprehension'],
+              ],
+            },
+            {
+              id: 'ea-power-outages',
+              label: 'Highlights afternoon voltage dips, uncharged trolleys, and offline lesson stalls (Text 2)',
+              sourceTextId: 'e2',
+              keywordGroups: [
+                ['voltage'],
+                ['outage'],
+                ['charging'],
+                ['trolley'],
+                ['power'],
+                ['offline'],
+                ['stalled'],
+              ],
+            },
+            {
+              id: 'ea-hybrid-locker',
+              label: 'Recommends a pragmatic hybrid model paired with classroom lockers / lending sets',
+              sourceTextId: 'e2',
+              keywordGroups: [
+                ['hybrid'],
+                ['blend'],
+                ['locker'],
+                ['core'],
+                ['simulation'],
+                ['phased'],
+              ],
+            },
+          ],
+          modelBand5Script:
+            'To: Chair, District School Sustainability Committee\nSubject: Evaluation of Proposed Full Replacement of Printed Textbooks with Classroom Tablets\n\nDear Chair,\n\nI am writing on behalf of our senior student council to evaluate the committee’s proposal to phase out printed textbooks across secondary campuses next term. While digital tools offer genuine academic advantages, eliminating paper books entirely would undermine exam literacy and strain school infrastructure; a targeted hybrid model offers a far more resilient solution.\n\nProponents rightly observe that lightweight devices ease teenage shoulder strain and allow teachers to revise syllabus diagrams immediately without publisher delays. However, the procurement forecast that leased hardware pays for itself inside three years overlooks harsh operational costs already visible in pilot schools: cracked-screen repairs absorbed forty percent of spare IT funds within eight months, wiping out anticipated savings on binding and printing.\n\nClassroom learning evidence raises equally serious reservations. During timed comprehension exercises, learners reading exclusively on screens experienced noticeable eye fatigue and weaker retention than peers annotating printed margins by hand. Worse still, afternoon voltage dips repeatedly left shared charging trolleys underpowered before final lessons, halting instruction whenever campus connectivity failed—a disruption no printed anthology ever suffers.\n\nRather than retreating to overloaded schoolbags, I recommend retaining durable printed texts for core reading and examination subjects while dedicating smaller tablet trolleys to science simulations and listening labs. Pairing printed sets with shared classroom lockers solves backpack weight directly without exposing daily lessons to power cuts or mounting repair bills. I would welcome the chance to present our student survey findings at next week’s committee review.\n\nKind regards,\nZainab Farooq\nSenior Student Council Representative',
+        },
         redlineChallenge: {
           id: 'redline-ob4-l3',
           title: 'Purge Colonial Clichés & L1 Calques From a Band 3 Letter',

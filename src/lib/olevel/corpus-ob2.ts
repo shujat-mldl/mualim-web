@@ -1857,9 +1857,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             maxMarks: 5,
             questionType: 'attitude_q3b_5m',
             requiresOwnWords: false,
-            commandBadge: '5 marks · Q3(b) Implicit Attitude (¶1–¶2)',
+            commandBadge:
+              '5 marks · Q3(b) Implicit Attitude / In-Role Perspective (¶1–¶2)',
             questionText:
-              'What is the writer’s attitude toward modern "express" commercial trekking packages in Paragraphs 1 and 2? Support your answer with textual cues and explain why she holds this view.',
+              'What is the writer’s attitude toward modern "express" commercial trekking packages in Paragraphs 1 and 2? (Cambridge 1123 Q3(b) style: answer either analytically or in role as the journalist replying to a reader question, supporting your stance with textual cues and explaining why.)',
             attitudeLexicon: [
               'sceptical',
               'skeptical',
@@ -1915,7 +1916,7 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             modelAnswer:
               'The writer holds a conflicted yet deeply sceptical attitude toward express trekking packages. Although she fairly acknowledges that guiding fees fund local roofs and schoolbooks, her ironic comparison of the trailhead to an "airport departure lounge" and mention of helicoptered coffee reveal sharp disapproval: she believes rushed luxury itineraries expose brochure hype and erode the patience and humility climbers need to respect fragile alpine terrain.',
             examinerNote:
-              '5/5 requires explicit stance adjective + textual cue + balanced acknowledgement + implicit reasons why.',
+              '5/5 requires explicit stance adjective + textual cue + balanced acknowledgement + implicit reasons why (both analytical third-person and authentic first-person in-role persona responses earn full credit).',
           },
           {
             id: 'ob2-l4-q2',
@@ -1978,9 +1979,10 @@ export const OB2_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             maxMarks: 5,
             questionType: 'attitude_q3b_5m',
             requiresOwnWords: false,
-            commandBadge: '5 marks · Q3(b) Shift in Attitude (¶5–¶6)',
+            commandBadge:
+              '5 marks · Q3(b) Shift in Attitude / In-Role Reply (¶5–¶6)',
             questionText:
-              'How does the writer’s attitude shift in Paragraphs 5 and 6 toward community-managed trekking? Support your response with textual evidence.',
+              'How does the writer’s attitude shift in Paragraphs 5 and 6 toward community-managed trekking? (Answer analytically or in role as the journalist addressing a mountain council panel, supporting your view with textual evidence.)',
             attitudeLexicon: [
               'admiring',
               'hopeful',

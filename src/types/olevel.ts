@@ -97,6 +97,7 @@ export interface OlevelGradeThresholdBand {
   gradeLabel: string;
   minWeightedMarks: number;
   targetGradeIds: readonly OlevelTargetGradeId[];
+  historicalOfficialRangeLabel?: string;
 }
 
 export interface OlevelTrackProfile {
@@ -105,6 +106,7 @@ export interface OlevelTrackProfile {
   fullName: string;
   syllabusCode: string;
   syllabusWindow: string;
+  thresholdPolicyNote: string;
   totalWeightedMarks: number;
   summaryWordLimitLabel: string;
   dictionaryPolicy: string;
@@ -351,6 +353,37 @@ export interface OlevelWritersEffectQuoteOption {
   effectFamilyLabel: string;
 }
 
+export interface OlevelCambridge1123Q2SubItem {
+  id: string;
+  code: '2(a)' | '2(b)' | '2(c)' | '2(d)' | '2(e)';
+  targetParagraphNumber: number;
+  maxMarks: 1 | 2 | 3;
+  kind: 'given_quote_effect' | 'candidate_raw_phrase_and_effect';
+  givenQuote?: string;
+  questionText: string;
+  pointAnchors: readonly OlevelPaper1PointAnchor[];
+  acceptedRawPhrases?: readonly {
+    phrase: string;
+    connotationKeywords: readonly string[];
+  }[];
+  modelSelectedPhrase?: string;
+  modelAnswer: string;
+  examinerNote: string;
+}
+
+export interface OlevelCambridge1123Q2ItemResult {
+  id: string;
+  code: string;
+  marksAwarded: number;
+  maxMarks: number;
+  selectedPhraseValid?: boolean;
+  selectedPhraseMatched?: string;
+  matchedLabels: string[];
+  bannedClicheFlagged: boolean;
+  techniqueOnlyFlagged: boolean;
+  feedback: string;
+}
+
 export interface OlevelWritersEffectsSpec {
   maxMarks: number;
   targetParagraphNumbers: readonly number[];
@@ -361,6 +394,7 @@ export interface OlevelWritersEffectsSpec {
   quoteBank: readonly OlevelWritersEffectQuoteOption[];
   modelOverview: string;
   modelZoomAnalysis: string;
+  cambridge1123Q2SubQuestions?: readonly OlevelCambridge1123Q2SubItem[];
 }
 
 export interface OlevelSummaryContentPoint {
@@ -410,6 +444,10 @@ export interface OlevelPaper1SubmissionPayload {
   selectedQuoteIds?: string[];
   overviewText?: string;
   zoomAnalysisText?: string;
+  writersEffectsVariant?: 'cambridge_1123_5part' | 'igcse_0500_holistic';
+  q2SubAnswers?: Record<string, string>;
+  q2eSelectedRawPhrase?: string;
+  activeExamTrack?: OlevelExamTrackId;
   precisTitle?: string;
   summaryText?: string;
   spokenDefenseText?: string;
@@ -449,6 +487,8 @@ export interface OlevelPaper1WritersEffectsResult {
   bannedClicheMatches: string[];
   overQuotedSpans: string[];
   techniqueOnlyFlagged: boolean;
+  variantEvaluated?: 'cambridge_1123_5part' | 'igcse_0500_holistic';
+  q2SubQuestionBreakdown?: OlevelCambridge1123Q2ItemResult[];
 }
 
 export interface OlevelPaper1SummaryPointResult {
@@ -533,7 +573,8 @@ export type OlevelPaper2DirectedGenre =
   | 'formal_report'
   | 'magazine_article'
   | 'persona_journal'
-  | 'igcse_0510_email';
+  | 'igcse_0510_email'
+  | 'directed_email_1123';
 
 export type OlevelPaper2CompositionGenre =
   | 'descriptive'
@@ -653,6 +694,8 @@ export interface OlevelPaper2StudioSpec {
   paperLabel: string;
   examConditionLabel: string;
   directedSpec?: OlevelPaper2DirectedSpec;
+  alternateDirectedSpec?: OlevelPaper2DirectedSpec;
+  alternateDirectedLabel?: string;
   compositionSpec?: OlevelPaper2CompositionSpec;
   redlineChallenge: OlevelPaper2RedlineChallenge;
   recommendedCalibrationIds: readonly string[];
@@ -661,6 +704,7 @@ export interface OlevelPaper2StudioSpec {
 
 export interface OlevelPaper2SubmissionPayload {
   activeTab: OlevelPaper2TabKey;
+  directedFormatVariant?: 'primary' | 'alternate_email_1123';
   selectedTitleId?: string;
   plannerNotes?: Record<string, string>;
   draftText?: string;

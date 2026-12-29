@@ -4,6 +4,7 @@ import {
   getOlevelHubCatalogData,
   getOlevelSimulationForms,
   OLEVEL_AUTHORED_LESSONS_BY_ID,
+  resolveNextOlevelLessonIdForTrack,
 } from './blueprint.ts';
 import { OLEVEL_RECALL_BASELINE_DRILLS } from './corpus-dossiers-arena.ts';
 import { OLEVEL_DIAGNOSTIC_ITEMS } from './diagnostic-triage.ts';
@@ -779,7 +780,7 @@ export async function loadOlevelLessonViewModel(
     moduleTitle: lookup.module.title,
     slot: lookup.slot,
     authoredLesson: lookup.authoredLesson,
-    nextLessonId: lookup.nextLessonId,
+    nextLessonId: resolveNextOlevelLessonIdForTrack(lessonId, selectedTrack),
     initialProgress,
   };
 }

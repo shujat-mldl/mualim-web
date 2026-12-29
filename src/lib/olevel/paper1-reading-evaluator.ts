@@ -1,4 +1,6 @@
+import { resolveOlevelTrackSummaryPolicy } from './mark-scheme-math.ts';
 import type {
+  OlevelCambridge1123Q2ItemResult,
   OlevelPaper1EvaluationResult,
   OlevelPaper1PointAnchor,
   OlevelPaper1StudioSpec,
@@ -8,6 +10,7 @@ import type {
   OlevelPaper1SummaryResult,
   OlevelPaper1WritersEffectsResult,
   OlevelScriptSignalFinding,
+  OlevelWritersEffectsSpec,
 } from '../../types/olevel.ts';
 
 /**
@@ -315,9 +318,10 @@ export function splitTextAtWordCeiling(
 }
 
 export function detectWritersEffectBannedCliches(text: string): string[] {
+  const cleanText = text.replace(/[‘’`]/g, "'");
   const hits: string[] = [];
   for (const item of BANNED_WRITERS_EFFECT_CLICHES) {
-    if (item.re.test(text)) {
+    if (item.re.test(cleanText)) {
       hits.push(item.label);
     }
   }
@@ -466,10 +470,15 @@ function evaluateModeAComprehension(
         (q.attitudeLexicon ?? []).some((term) =>
           tokenMatchesNormalized(normalizeForMatching(answer), term)
         ) || GENERAL_ATTITUDE_LEXICON_RE.test(answer);
-      const hasTextualCue =
-        /["“'][^"”']{3,}["”']|\b(?:paragraph|¶|describes|refers\s+to|calls|phrase|wording|mentions|contrasts)\b/i.test(
+      const isInRolePersona =
+        /\b(?:speaking\s+as|as\s+(?:the|a|an)\s+[a-z\s-]{2,32},|from\s+my\s+(?:perspective|viewpoint)|as\s+someone\s+who)\b/i.test(
           answer
         );
+      const hasTextualCue =
+        /["“'][^"”']{3,}["”']|\b(?:paragraph|¶|describes?|refers?\s+to|calls?|phrase|wording|mentions?|contrasts?|departure\s+lounge|brochure|helicopter|express\s+package|deposit|quota|partner|witnessed|watched)\b/i.test(
+          answer
+        ) ||
+        (isInRolePersona && matchedAnchors.length >= 2);
       const hasImplicitWhy =
         IMPLICIT_WHY_CONNECTOR_RE.test(answer) && matchedAnchors.length >= 1;
 
@@ -602,6 +611,294 @@ function evaluateModeAComprehension(
   };
 }
 
+function evaluateModeBCambridge1123FivePart(
+  spec: OlevelPaper1StudioSpec,
+  weSpec: OlevelWritersEffectsSpec,
+  submission: OlevelPaper1SubmissionPayload
+): OlevelPaper1EvaluationResult {
+  const subQuestions = weSpec.cambridge1123Q2SubQuestions ?? [];
+  const q2Answers = submission.q2SubAnswers ?? {};
+  const rawQ2ePhrase = (submission.q2eSelectedRawPhrase ?? '')
+    .trim()
+    .replace(/^["“'‘]+|["”'’]+$/g, '')
+    .trim();
+
+  const findings: OlevelScriptSignalFinding[] = [];
+  const criticalBlockers: string[] = [];
+  const bannedClicheMatches: string[] = [];
+  const overQuotedSpans: string[] = [];
+  const breakdown: OlevelCambridge1123Q2ItemResult[] = [];
+  const distractorQuotes = weSpec.quoteBank
+    .filter((q) => !q.isHighYield)
+    .map((q) => normalizeForMatching(q.quoteText));
+
+  let totalMarks = 0;
+  let totalMax = 0;
+  let anyTechniqueOnly = false;
+  let validHighYieldSelections = 0;
+
+  for (const sub of subQuestions) {
+    totalMax += sub.maxMarks;
+    const rawAnswer = (q2Answers[sub.id] ?? '').trim();
+    const answerWc = tokenizeWords(rawAnswer).length;
+    const itemCliches = detectWritersEffectBannedCliches(rawAnswer);
+    const bannedClicheFlagged = itemCliches.length > 0;
+    if (bannedClicheFlagged) {
+      for (const c of itemCliches) {
+        if (!bannedClicheMatches.includes(c)) bannedClicheMatches.push(c);
+      }
+      criticalBlockers.push(
+        `${sub.code}: Banned generic examiner cliché detected (“${itemCliches[0]}”).`
+      );
+      findings.push({
+        genomeId: 'EG-OB-06',
+        severity: 'high',
+        label: `${sub.code} Principal-Examiner Banned Cliché`,
+        detail:
+          'Remove empty generic praise (“creates a vivid picture in the reader’s mind”) and explain the exact connotation and impression.',
+        matchedSnippet: itemCliches[0],
+      });
+    }
+
+    const matchedAnchors = sub.pointAnchors.filter((anchor) =>
+      matchesKeywordGroups(rawAnswer, anchor.keywordGroups)
+    );
+    const matchedLabels = matchedAnchors.map((a) => a.label);
+
+    const hasTechniqueTerm = TECHNIQUE_TERMS_RE.test(rawAnswer);
+    const hasConnotationOrEffect =
+      CONNOTATION_ANALYTICAL_RE.test(rawAnswer) ||
+      READER_EFFECT_RE.test(rawAnswer);
+
+    if (sub.kind === 'given_quote_effect') {
+      const techniqueOnlyFlagged =
+        answerWc >= 5 &&
+        hasTechniqueTerm &&
+        matchedAnchors.length === 0 &&
+        (!hasConnotationOrEffect || bannedClicheFlagged);
+
+      if (techniqueOnlyFlagged) {
+        anyTechniqueOnly = true;
+        criticalBlockers.push(
+          `${sub.code}: Feature-spotting without connotation or reader-impression explanation.`
+        );
+        findings.push({
+          genomeId: 'EG-OB-03',
+          severity: 'high',
+          label: `${sub.code} Feature-Spotting Without Effect`,
+          detail:
+            'Naming a language technique earns 0 marks unless you unpack its exact connotation and impression.',
+        });
+      }
+
+      let itemMarks = Math.min(sub.maxMarks, matchedAnchors.length);
+      if (
+        itemMarks === 0 &&
+        answerWc >= 8 &&
+        !techniqueOnlyFlagged &&
+        !bannedClicheFlagged &&
+        CONNOTATION_ANALYTICAL_RE.test(rawAnswer) &&
+        READER_EFFECT_RE.test(rawAnswer)
+      ) {
+        itemMarks = 1;
+      }
+      if (bannedClicheFlagged) {
+        itemMarks = Math.max(0, itemMarks - 1);
+      }
+      if (techniqueOnlyFlagged) {
+        itemMarks = 0;
+      }
+
+      totalMarks += itemMarks;
+      breakdown.push({
+        id: sub.id,
+        code: sub.code,
+        marksAwarded: itemMarks,
+        maxMarks: sub.maxMarks,
+        matchedLabels,
+        bannedClicheFlagged,
+        techniqueOnlyFlagged,
+        feedback:
+          itemMarks >= sub.maxMarks
+            ? `Full ${itemMarks}/${sub.maxMarks} mark${sub.maxMarks === 1 ? '' : 's'} credited.`
+            : !rawAnswer
+              ? 'No answer entered yet.'
+              : `Credited ${itemMarks}/${sub.maxMarks}. ${sub.examinerNote}`,
+      });
+    } else {
+      // 2(e) — Candidate-selected raw phrase from target Spotlight Paragraph (1m) + 2m explanation
+      const targetPara = spec.paragraphs.find(
+        (p) => p.number === sub.targetParagraphNumber
+      );
+      const normPara = normalizeForMatching(targetPara?.text ?? '');
+      const normPhrase = normalizeForMatching(rawQ2ePhrase);
+      const phraseWords = tokenizeWords(rawQ2ePhrase);
+      const phraseWc = phraseWords.length;
+
+      const isOverDump = phraseWc > 10;
+      const isInTargetPara =
+        normPhrase.length >= 4 && normPara.includes(normPhrase);
+      const isDistractor =
+        normPhrase.length > 0 &&
+        distractorQuotes.some(
+          (d) =>
+            d === normPhrase ||
+            (d.length >= 8 && (normPhrase.includes(d) || d.includes(normPhrase)))
+        );
+
+      const acceptedMatch = (sub.acceptedRawPhrases ?? []).find((entry) => {
+        const normEntry = normalizeForMatching(entry.phrase);
+        return (
+          normPhrase === normEntry ||
+          (normPhrase.length >= 8 &&
+            (normPhrase.includes(normEntry) || normEntry.includes(normPhrase)))
+        );
+      });
+
+      let selectedPhraseValid = false;
+      let phraseBlockerMsg = '';
+      if (!rawQ2ePhrase) {
+        phraseBlockerMsg = `2(e): Copy a 2–6 word phrase directly from Paragraph [¶${sub.targetParagraphNumber}] before explaining its effect.`;
+      } else if (isOverDump) {
+        overQuotedSpans.push(rawQ2ePhrase.slice(0, 72));
+        phraseBlockerMsg = `2(e): Over-quoted sentence dump (${phraseWc} words) — trim your chosen phrase to 2–6 loaded words.`;
+      } else if (!isInTargetPara) {
+        phraseBlockerMsg = `2(e): Selected phrase (“${rawQ2ePhrase}”) does not appear verbatim inside Spotlight Paragraph [¶${sub.targetParagraphNumber}].`;
+      } else if (isDistractor) {
+        phraseBlockerMsg = `2(e): “${rawQ2ePhrase}” is a flat literal detail — choose a rich sensory or figurative phrase from [¶${sub.targetParagraphNumber}].`;
+      } else if (acceptedMatch || (phraseWc >= 2 && phraseWc <= 7)) {
+        selectedPhraseValid = true;
+        validHighYieldSelections += 1;
+      } else {
+        phraseBlockerMsg = `2(e): Keep your copied phrase tightly inside 2–7 words (currently ${phraseWc} words).`;
+      }
+
+      if (!selectedPhraseValid && phraseBlockerMsg) {
+        criticalBlockers.push(phraseBlockerMsg);
+        findings.push({
+          genomeId: 'EG-OB-03',
+          severity: 'high',
+          label: '2(e) Invalid Raw-Extract Phrase Selection',
+          detail: phraseBlockerMsg,
+          matchedSnippet: rawQ2ePhrase || undefined,
+        });
+      }
+
+      const normAnswer = normalizeForMatching(rawAnswer);
+      const acceptedConnotationHit = Boolean(
+        acceptedMatch?.connotationKeywords.some((kw) =>
+          tokenMatchesNormalized(normAnswer, kw)
+        )
+      );
+      const hasLiteralMeaning =
+        matchedAnchors.length >= 1 ||
+        /\b(?:literally|means|depicts|shows|describes)\b/i.test(rawAnswer);
+      const hasConnotationDepth =
+        acceptedConnotationHit ||
+        (CONNOTATION_ANALYTICAL_RE.test(rawAnswer) &&
+          READER_EFFECT_RE.test(rawAnswer));
+
+      const techniqueOnlyFlagged =
+        answerWc >= 5 &&
+        ((hasTechniqueTerm && !hasConnotationDepth) ||
+          (hasTechniqueTerm && bannedClicheFlagged));
+
+      if (techniqueOnlyFlagged) {
+        anyTechniqueOnly = true;
+        criticalBlockers.push(
+          '2(e): Bare technique-spotting without connotation and reader-effect explanation.'
+        );
+        findings.push({
+          genomeId: 'EG-OB-03',
+          severity: 'high',
+          label: '2(e) Feature-Spotting Without Connotation & Effect',
+          detail:
+            'Unpack literal meaning -> exact word connotations -> specific reader emotion rather than naming a device.',
+        });
+      }
+
+      let itemMarks = 0;
+      if (selectedPhraseValid) {
+        itemMarks += 1; // 1m for valid verbatim raw phrase from Spotlight Paragraph
+        if (hasLiteralMeaning && !techniqueOnlyFlagged) {
+          itemMarks += 1;
+        }
+        if (
+          hasConnotationDepth &&
+          (matchedAnchors.length >= 2 ||
+            acceptedConnotationHit ||
+            READER_EFFECT_RE.test(rawAnswer)) &&
+          !bannedClicheFlagged &&
+          !techniqueOnlyFlagged
+        ) {
+          itemMarks += 1;
+        }
+      }
+
+      if (bannedClicheFlagged) {
+        itemMarks = Math.min(itemMarks, selectedPhraseValid ? 1 : 0);
+      }
+      if (techniqueOnlyFlagged) {
+        itemMarks = Math.min(itemMarks, selectedPhraseValid ? 1 : 0);
+      }
+      itemMarks = Math.max(0, Math.min(sub.maxMarks, itemMarks));
+
+      totalMarks += itemMarks;
+      breakdown.push({
+        id: sub.id,
+        code: sub.code,
+        marksAwarded: itemMarks,
+        maxMarks: sub.maxMarks,
+        selectedPhraseValid,
+        selectedPhraseMatched: selectedPhraseValid
+          ? (acceptedMatch?.phrase ?? rawQ2ePhrase)
+          : undefined,
+        matchedLabels,
+        bannedClicheFlagged,
+        techniqueOnlyFlagged,
+        feedback: !selectedPhraseValid
+          ? phraseBlockerMsg
+          : itemMarks >= sub.maxMarks
+            ? `Full 3/3 marks: valid raw phrase (“${rawQ2ePhrase}”) + sharp literal & connotation impact.`
+            : `Credited ${itemMarks}/3. Valid phrase selected; deepen literal meaning -> connotation -> reader emotion.`,
+      });
+    }
+  }
+
+  const maxMarks = Math.max(1, totalMax);
+  const overallPct = Math.round((totalMarks / maxMarks) * 100);
+  const triggeredGenomeIds = Array.from(
+    new Set(findings.map((f) => f.genomeId))
+  );
+
+  const writersEffectsBreakdown: OlevelPaper1WritersEffectsResult = {
+    marksAwarded: totalMarks,
+    maxMarks,
+    highYieldSelectedCount: validHighYieldSelections,
+    distractorSelectedQuotes: [],
+    overviewCredited: true,
+    quoteZoomBreakdown: [],
+    bannedClicheMatches,
+    overQuotedSpans,
+    techniqueOnlyFlagged: anyTechniqueOnly,
+    variantEvaluated: 'cambridge_1123_5part',
+    q2SubQuestionBreakdown: breakdown,
+  };
+
+  return {
+    mode: 'writers_effects_zoom',
+    marksAwarded: totalMarks,
+    maxMarks,
+    overallPct,
+    estimatedGradeLabel: gradeLabelFromPct(overallPct),
+    passed: overallPct >= 75 && criticalBlockers.length === 0,
+    criticalBlockers,
+    triggeredGenomeIds,
+    findings,
+    writersEffectsBreakdown,
+  };
+}
+
 function evaluateModeBWritersEffects(
   spec: OlevelPaper1StudioSpec,
   submission: OlevelPaper1SubmissionPayload
@@ -619,6 +916,13 @@ function evaluateModeBWritersEffects(
       triggeredGenomeIds: ['EG-OB-03'],
       findings: [],
     };
+  }
+
+  if (
+    submission.writersEffectsVariant === 'cambridge_1123_5part' &&
+    (weSpec.cambridge1123Q2SubQuestions?.length ?? 0) > 0
+  ) {
+    return evaluateModeBCambridge1123FivePart(spec, weSpec, submission);
   }
 
   const fullPassage = spec.paragraphs.map((p) => p.text).join(' ');
@@ -783,6 +1087,7 @@ function evaluateModeBWritersEffects(
     bannedClicheMatches,
     overQuotedSpans,
     techniqueOnlyFlagged,
+    variantEvaluated: 'igcse_0500_holistic',
   };
 
   return {
@@ -821,6 +1126,18 @@ function evaluateModeCSummaryPrecis(
     };
   }
 
+  const trackSummaryPolicy = submission.activeExamTrack
+    ? resolveOlevelTrackSummaryPolicy(
+        submission.activeExamTrack,
+        sumSpec.hardWordCeiling,
+        sumSpec.requiresPrecisTitle
+      )
+    : null;
+  const effectiveCeiling =
+    trackSummaryPolicy?.effectiveCeiling ?? sumSpec.hardWordCeiling;
+  const effectiveRequiresTitle =
+    trackSummaryPolicy?.requiresTitle ?? sumSpec.requiresPrecisTitle;
+
   const fullPassageText = spec.paragraphs.map((p) => p.text).join(' ');
   const rawSummary = (submission.summaryText ?? '').trim();
   const explicitTitle = (submission.precisTitle ?? '').trim();
@@ -828,7 +1145,7 @@ function evaluateModeCSummaryPrecis(
   // If candidate wrote "Title: ..." inside summaryText on precis task, extract cleanly
   let resolvedTitle = explicitTitle;
   let bodyForScoring = rawSummary;
-  if (sumSpec.requiresPrecisTitle && !resolvedTitle) {
+  if (effectiveRequiresTitle && !resolvedTitle) {
     const titleLineMatch = rawSummary.match(/^title\s*:\s*([^\n]+)\n+([\s\S]+)$/i);
     if (titleLineMatch) {
       resolvedTitle = (titleLineMatch[1] ?? '').trim();
@@ -836,11 +1153,11 @@ function evaluateModeCSummaryPrecis(
     }
   }
 
-  const split = splitTextAtWordCeiling(bodyForScoring, sumSpec.hardWordCeiling);
+  const split = splitTextAtWordCeiling(bodyForScoring, effectiveCeiling);
   const findings: OlevelScriptSignalFinding[] = [];
   const criticalBlockers: string[] = [];
 
-  // Score content points strictly BEFORE hardWordCeiling! Points only after cutoff score 0.
+  // Score content points strictly BEFORE effectiveCeiling! Points only after cutoff score 0.
   const pointBreakdown: OlevelPaper1SummaryPointResult[] = [];
   let pointsCapturedBeforeCutoff = 0;
   let pointsLostAfterCutoff = 0;
@@ -888,16 +1205,16 @@ function evaluateModeCSummaryPrecis(
   if (split.wordsOverCeiling > 0) {
     const lostMsg =
       pointsLostAfterCutoff > 0
-        ? ` — ${pointsLostAfterCutoff} content point${pointsLostAfterCutoff === 1 ? '' : 's'} lost past ${sumSpec.hardWordCeiling}w Examiner Cutoff Line!`
+        ? ` — ${pointsLostAfterCutoff} content point${pointsLostAfterCutoff === 1 ? '' : 's'} lost past ${effectiveCeiling}w Examiner Cutoff Line!`
         : '.';
     criticalBlockers.push(
-      `Summary exceeded ${sumSpec.hardWordCeiling}-word hard ceiling by +${split.wordsOverCeiling} words${lostMsg}`
+      `Summary exceeded ${effectiveCeiling}-word hard ceiling by +${split.wordsOverCeiling} words${lostMsg}`
     );
     findings.push({
       genomeId: 'EG-OB-02',
       severity: 'high',
-      label: `Lost Past ${sumSpec.hardWordCeiling}w Examiner Cutoff Line (+${split.wordsOverCeiling}w)`,
-      detail: `Cambridge and Board examiners draw a hard cutoff after word ${sumSpec.hardWordCeiling}. Any R5 content points placed after the line score 0 marks.`,
+      label: `Lost Past ${effectiveCeiling}w Examiner Cutoff Line (+${split.wordsOverCeiling}w)`,
+      detail: `Excess material past ${effectiveCeiling} words triggers Cambridge Table R (R5 excess-material cap) & Table W (W2 concision) penalties; Mualim enforces a strict ${effectiveCeiling}-word cutoff so points after word ${effectiveCeiling} score 0 marks.`,
       matchedSnippet: split.cutoffOverflowText.slice(0, 72),
     });
   }
@@ -976,7 +1293,7 @@ function evaluateModeCSummaryPrecis(
   // FBISE / BISE 1/3 Précis Title validation
   let precisTitleValid: boolean | null = null;
   let precisTitleFeedback: string | undefined;
-  if (sumSpec.requiresPrecisTitle) {
+  if (effectiveRequiresTitle) {
     const titleAudit = validatePrecisTitle(resolvedTitle);
     precisTitleValid = titleAudit.valid;
     precisTitleFeedback = titleAudit.feedback;
@@ -1016,7 +1333,7 @@ function evaluateModeCSummaryPrecis(
   if (liftedSpans.length > 0) writingMarks -= Math.min(4, liftedSpans.length * 2);
   if (distractorTrapHits.length > 0) writingMarks -= Math.min(2, distractorTrapHits.length);
   if (hasOpinionInjection) writingMarks -= 2;
-  if (sumSpec.requiresPrecisTitle && precisTitleValid === false) writingMarks -= 2;
+  if (effectiveRequiresTitle && precisTitleValid === false) writingMarks -= 2;
 
   const writingConcisionMarks = Math.max(
     0,
@@ -1038,7 +1355,7 @@ function evaluateModeCSummaryPrecis(
     totalMarks,
     maxTotalMarks,
     totalWordCount: split.totalWordCount,
-    hardWordCeiling: sumSpec.hardWordCeiling,
+    hardWordCeiling: effectiveCeiling,
     wordsOverCeiling: split.wordsOverCeiling,
     scoredSegmentText: split.scoredSegmentText,
     cutoffOverflowText: split.cutoffOverflowText,

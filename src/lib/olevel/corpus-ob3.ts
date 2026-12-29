@@ -71,7 +71,7 @@ export const OB3_LESSON_SLOTS: readonly OlevelLessonCatalogItem[] = [
     estimatedTotalMin: 35,
     targetAos: ['R4_writers_effects'],
     errorGenomeFocus: ['EG-OB-03'],
-    trackRelevance: ['igcse_0500', 'cambridge_1123'],
+    trackRelevance: ['igcse_0500'],
     coreUnitBridges: [BRIDGE_CLAIM],
     contentStatus: 'authored',
   },
@@ -123,7 +123,7 @@ export const OB3_LESSON_SLOTS: readonly OlevelLessonCatalogItem[] = [
     estimatedTotalMin: 30,
     targetAos: ['BOARD_slo_precis_translation', 'R5_summary_selection'],
     errorGenomeFocus: ['EG-OB-02', 'EG-OB-11'],
-    trackRelevance: ['pak_fbise_bise', 'cambridge_1123'],
+    trackRelevance: ['pak_fbise_bise'],
     coreUnitBridges: [BRIDGE_SUMMARY],
     contentStatus: 'authored',
   },
@@ -447,6 +447,257 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'Across Paragraphs 2 and 4, the writer builds an ominous, predatory atmosphere in which the monsoon surge overwhelms fragile human defences.',
           modelZoomAnalysis:
             'First, "bruised, copper clouds" literally describes dark storm skies, yet "bruised" connotes physical injury and looming violence, evoking heavy foreboding in the reader before rain even falls. Second, saying the tide "clawed hungrily" depicts waves scraping the wooden supports, while the predatory animal connotations liken the estuary to a ravenous beast tearing at the jetty, creating acute dread. Finally, "strangled the lantern glow" shows thick sea-mist extinguishing dock light, yet "strangled" carries suffocating aggression that strips away visibility and leaves the reader feeling claustrophobic and anxious for the crew.',
+          cambridge1123Q2SubQuestions: [
+            {
+              id: 'ob3-l1-q2a',
+              code: '2(a)',
+              targetParagraphNumber: 2,
+              maxMarks: 1,
+              kind: 'given_quote_effect',
+              givenQuote: 'bruised, copper clouds',
+              questionText:
+                'What does the word "bruised" in "bruised, copper clouds" suggest about the approaching storm?',
+              pointAnchors: [
+                {
+                  id: 'p-injury-violence',
+                  label:
+                    'Connotes physical injury / swollen darkness / ominous looming violence',
+                  keywordGroups: [
+                    ['injur'],
+                    ['trauma'],
+                    ['violen'],
+                    ['ominous'],
+                    ['foreboding'],
+                    ['menac'],
+                    ['damage'],
+                    ['threat'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                '"Bruised" connotes physical injury and looming violence, making the swollen clouds feel ominous and threatening before the storm even breaks.',
+              examinerNote:
+                '1 mark for unpacking the exact association of physical damage or ominous storm threat.',
+            },
+            {
+              id: 'ob3-l1-q2b',
+              code: '2(b)',
+              targetParagraphNumber: 2,
+              maxMarks: 1,
+              kind: 'given_quote_effect',
+              givenQuote: 'bloated brown tide',
+              questionText:
+                'Why does the writer describe the rising tide as "bloated" rather than simply "high"?',
+              pointAnchors: [
+                {
+                  id: 'p-swollen-unnatural',
+                  label:
+                    'Suggests unnaturally swollen, grotesque, dangerously overfilled water ready to burst',
+                  keywordGroups: [
+                    ['swollen'],
+                    ['unnatural'],
+                    ['grotesque'],
+                    ['overfill'],
+                    ['burst'],
+                    ['excess'],
+                    ['distend'],
+                    ['unhealthy'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                '"Bloated" makes the water feel unnaturally swollen, grotesque, and dangerously overfilled as though ready to burst across the harbour wall.',
+              examinerNote:
+                '1 mark for capturing unnatural swelling or unhealthy, bursting excess.',
+            },
+            {
+              id: 'ob3-l1-q2c',
+              code: '2(c)',
+              targetParagraphNumber: 2,
+              maxMarks: 2,
+              kind: 'given_quote_effect',
+              givenQuote: 'dry, unsettling rattle',
+              questionText:
+                'Give two impressions created by the phrase "dry, unsettling rattle" as the swell pulls river shingle backward.',
+              pointAnchors: [
+                {
+                  id: 'p-harsh-sound',
+                  label:
+                    'Harsh, hollow, skeletal scraping sound of stones grinding back',
+                  keywordGroups: [
+                    ['harsh'],
+                    ['skeletal'],
+                    ['scrap'],
+                    ['grind'],
+                    ['hollow'],
+                    ['sharp', 'sound'],
+                    ['clatter'],
+                    ['bone'],
+                  ],
+                },
+                {
+                  id: 'p-eerie-warning',
+                  label:
+                    'Eerie unease / nervous dread warning of the incoming surge',
+                  keywordGroups: [
+                    ['uneas'],
+                    ['eerie'],
+                    ['dread'],
+                    ['warning'],
+                    ['nervous'],
+                    ['anxious'],
+                    ['foreboding'],
+                    ['tension'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                'First, it evokes a harsh, skeletal scraping sound as stones grind backward; second, it creates eerie unease and nervous dread warning that a violent surge is building.',
+              examinerNote:
+                '1 mark for auditory texture + 1 mark for psychological tension/warning.',
+            },
+            {
+              id: 'ob3-l1-q2d',
+              code: '2(d)',
+              targetParagraphNumber: 4,
+              maxMarks: 2,
+              kind: 'given_quote_effect',
+              givenQuote: 'lifting heavy timber hulls like weightless matchboxes',
+              questionText:
+                'Explain two effects created by comparing the timber hulls to "weightless matchboxes" in Paragraph 4.',
+              pointAnchors: [
+                {
+                  id: 'p-surge-power',
+                  label:
+                    'Shows the immense, effortless power of the storm surge',
+                  keywordGroups: [
+                    ['immense'],
+                    ['overwhelm'],
+                    ['power'],
+                    ['effortless'],
+                    ['force'],
+                    ['mighty'],
+                    ['violent'],
+                  ],
+                },
+                {
+                  id: 'p-fragile-boats',
+                  label:
+                    'Emphasises how flimsy, fragile, and easily crushed the boats become',
+                  keywordGroups: [
+                    ['fragil'],
+                    ['flimsy'],
+                    ['crush'],
+                    ['helpless'],
+                    ['vulnerab'],
+                    ['tiny'],
+                    ['insignificant'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                'First, it stresses the overwhelming power of the storm surge tossing heavy boats effortlessly; second, it exposes how flimsy, fragile, and easily crushed the wooden hulls become.',
+              examinerNote:
+                '1 mark for nature’s overpowering force + 1 mark for human/vessel fragility.',
+            },
+            {
+              id: 'ob3-l1-q2e',
+              code: '2(e)',
+              targetParagraphNumber: 4,
+              maxMarks: 3,
+              kind: 'candidate_raw_phrase_and_effect',
+              questionText:
+                'Re-read Paragraph 4 ([¶4]). Copy ONE short phrase (2–6 words) of your own choice from Paragraph 4 that creates a strong impression of danger or suffocating tension, and explain its literal meaning and effect on the reader.',
+              pointAnchors: [
+                {
+                  id: 'p-literal-context',
+                  label: 'Explains literal physical action in Paragraph 4 accurately',
+                  keywordGroups: [
+                    ['mist', 'light'],
+                    ['fog', 'lamp'],
+                    ['extinguish'],
+                    ['dim'],
+                    ['water', 'churn'],
+                    ['chain', 'strain'],
+                    ['mist', 'block'],
+                    ['dark'],
+                  ],
+                },
+                {
+                  id: 'p-connotation-effect',
+                  label: 'Unpacks precise connotation and emotional reader effect',
+                  keywordGroups: [
+                    ['suffocat'],
+                    ['claustrophob'],
+                    ['hostile'],
+                    ['anxious'],
+                    ['dread'],
+                    ['turbulen'],
+                    ['agony'],
+                    ['trapp'],
+                    ['tension'],
+                  ],
+                },
+              ],
+              acceptedRawPhrases: [
+                {
+                  phrase: 'strangled the lantern glow',
+                  connotationKeywords: [
+                    'suffocat',
+                    'chok',
+                    'hostile',
+                    'darkness',
+                    'safety',
+                    'claustrophob',
+                    'violent',
+                    'anxious',
+                  ],
+                },
+                {
+                  phrase: 'boiled upward',
+                  connotationKeywords: [
+                    'volcan',
+                    'turbulen',
+                    'scald',
+                    'furious',
+                    'pressure',
+                    'violent',
+                    'danger',
+                    'uncontrollable',
+                  ],
+                },
+                {
+                  phrase: 'like a closing curtain',
+                  connotationKeywords: [
+                    'trap',
+                    'enclos',
+                    'final',
+                    'cut off',
+                    'claustrophob',
+                    'darkness',
+                    'doom',
+                  ],
+                },
+                {
+                  phrase: 'anchor chains groan',
+                  connotationKeywords: [
+                    'pain',
+                    'strain',
+                    'agony',
+                    'snap',
+                    'break',
+                    'tension',
+                    'suffering',
+                  ],
+                },
+              ],
+              modelSelectedPhrase: 'strangled the lantern glow',
+              modelAnswer:
+                'Literally showing dense sea-mist extinguishing the dock lamp, "strangled" carries violent, suffocating connotations that make the storm feel deliberately hostile, stripping away safety and leaving the reader claustrophobic and anxious.',
+              examinerNote:
+                '1 mark for selecting a valid 2–6 word high-yield phrase verbatim from [¶4] + 2 marks for literal meaning, precise connotation, and reader emotion.',
+            },
+          ],
         },
         spokenDefenseQuestion:
           'In 25 seconds, explain aloud why "clawed hungrily" earns far more marks than quoting "checked his laminated roster".',
@@ -830,6 +1081,262 @@ export const OB3_AUTHORED_LESSONS: readonly OlevelAuthoredLessonEntry[] = [
             'The writer shifts from fierce, monstrous danger in Paragraph 2 to hushed fragility and tender protective relief in Paragraph 4.',
           modelZoomAnalysis:
             'First, "roaring throat" literally refers to the blazing kiln opening, yet its monstrous anatomical connotations liken the furnace to a ferocious beast poised to devour careless hands, intensifying suspense around Adeel’s vulnerability. Second, "breath-thin bubble" depicts the paper-fine molten sphere, while linking glass to human breath connotes fleeting, precarious fragility that could shatter in a heartbeat, holding the reader in anxious awe. Finally, "cradled the cooling goblet" shows Adeel carrying the vessel gently, yet "cradled" evokes tender maternal protection of a newborn, replacing dread with solemn reverence and warm relief.',
+          cambridge1123Q2SubQuestions: [
+            {
+              id: 'ob3-l2-q2a',
+              code: '2(a)',
+              targetParagraphNumber: 2,
+              maxMarks: 1,
+              kind: 'given_quote_effect',
+              givenQuote: 'exhaled a blistering wave',
+              questionText:
+                'What does the verb "exhaled" in "exhaled a blistering wave" suggest about the furnace?',
+              pointAnchors: [
+                {
+                  id: 'p-living-breath',
+                  label:
+                    'Personifies the furnace as a living, breathing creature blasting scorching heat',
+                  keywordGroups: [
+                    ['living'],
+                    ['breath'],
+                    ['creature'],
+                    ['monster'],
+                    ['beast'],
+                    ['alive'],
+                    ['blast'],
+                    ['scorching'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                '"Exhaled" personifies the furnace as a living, breathing monster blasting scorching heat straight toward Adeel.',
+              examinerNote:
+                '1 mark for identifying the living-breath personification and scorching blast.',
+            },
+            {
+              id: 'ob3-l2-q2b',
+              code: '2(b)',
+              targetParagraphNumber: 2,
+              maxMarks: 1,
+              kind: 'given_quote_effect',
+              givenQuote: 'glowing honey-thick core',
+              questionText:
+                'What impression is created by describing the molten glass as "honey-thick"?',
+              pointAnchors: [
+                {
+                  id: 'p-viscous-rich',
+                  label:
+                    'Conveys slow, heavy, viscous golden richness requiring controlled skill',
+                  keywordGroups: [
+                    ['viscous'],
+                    ['heavy'],
+                    ['slow'],
+                    ['sticky'],
+                    ['golden'],
+                    ['rich'],
+                    ['dense'],
+                    ['syrup'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                '"Honey-thick" conveys a slow, heavy, viscous golden richness that glows attractively yet requires steady skill to control.',
+              examinerNote:
+                '1 mark for tactile viscosity/heaviness or rich golden warmth.',
+            },
+            {
+              id: 'ob3-l2-q2c',
+              code: '2(c)',
+              targetParagraphNumber: 2,
+              maxMarks: 2,
+              kind: 'given_quote_effect',
+              givenQuote: 'snarling orange tongue licked past the firebrick rim',
+              questionText:
+                'Give two impressions created by the phrase "snarling orange tongue licked past the firebrick rim".',
+              pointAnchors: [
+                {
+                  id: 'p-ferocious-beast',
+                  label:
+                    'Portrays the fire as a ferocious, aggressive predator threatening to burn Adeel',
+                  keywordGroups: [
+                    ['ferocious'],
+                    ['predator'],
+                    ['beast'],
+                    ['aggressive'],
+                    ['animal'],
+                    ['fierce'],
+                    ['menac'],
+                    ['savage'],
+                  ],
+                },
+                {
+                  id: 'p-eager-unpredictable',
+                  label:
+                    'Suggests restless, eager, unpredictable escaping flames creating suspense',
+                  keywordGroups: [
+                    ['eager'],
+                    ['unpredictable'],
+                    ['restless'],
+                    ['escap'],
+                    ['suspense'],
+                    ['danger'],
+                    ['devour'],
+                    ['reach'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                'First, it portrays the furnace fire as a ferocious, predatory beast threatening Adeel; second, "licked" conveys restless, eager movement that makes the escaping flames feel dangerously unpredictable.',
+              examinerNote:
+                '1 mark for predatory ferocity + 1 mark for eager/unpredictable menace.',
+            },
+            {
+              id: 'ob3-l2-q2d',
+              code: '2(d)',
+              targetParagraphNumber: 4,
+              maxMarks: 2,
+              kind: 'given_quote_effect',
+              givenQuote: 'like a delicate soap film balanced precariously above fire',
+              questionText:
+                'Explain two impressions created by comparing the molten sphere to "a delicate soap film balanced precariously above fire".',
+              pointAnchors: [
+                {
+                  id: 'p-extreme-fragility',
+                  label:
+                    'Emphasises extreme fragility that could burst or shatter at the slightest slip',
+                  keywordGroups: [
+                    ['fragil'],
+                    ['shatter'],
+                    ['burst'],
+                    ['pop'],
+                    ['paper-thin'],
+                    ['fleeting'],
+                    ['delicat'],
+                    ['unstable'],
+                  ],
+                },
+                {
+                  id: 'p-contrast-suspense',
+                  label:
+                    'Contrasts fragile beauty against destructive fire, creating breathless suspense',
+                  keywordGroups: [
+                    ['contrast'],
+                    ['suspense'],
+                    ['breathless'],
+                    ['tension'],
+                    ['danger'],
+                    ['anxious'],
+                    ['risk'],
+                    ['awe'],
+                  ],
+                },
+              ],
+              modelAnswer:
+                'First, it stresses extreme fragility—one slight mistake could shatter the globe like a soap bubble; second, contrasting fleeting delicacy against destructive fire creates breathless suspense.',
+              examinerNote:
+                '1 mark for extreme fragility + 1 mark for high-stakes contrast/suspense.',
+            },
+            {
+              id: 'ob3-l2-q2e',
+              code: '2(e)',
+              targetParagraphNumber: 4,
+              maxMarks: 3,
+              kind: 'candidate_raw_phrase_and_effect',
+              questionText:
+                'Re-read Paragraph 4 ([¶4]). Copy ONE short phrase (2–6 words) of your own choice from Paragraph 4 that creates a strong impression of fragility, awe, or tender relief, and explain its literal meaning and effect on the reader.',
+              pointAnchors: [
+                {
+                  id: 'p-literal-action',
+                  label: 'Explains literal physical scene in Paragraph 4 cleanly',
+                  keywordGroups: [
+                    ['vessel'],
+                    ['glass'],
+                    ['goblet'],
+                    ['sphere'],
+                    ['bubble'],
+                    ['fork'],
+                    ['glow'],
+                    ['silent'],
+                    ['still'],
+                  ],
+                },
+                {
+                  id: 'p-connotation-emotion',
+                  label: 'Unpacks precise connotation and emotional reader effect',
+                  keywordGroups: [
+                    ['maternal'],
+                    ['tender'],
+                    ['infant'],
+                    ['protective'],
+                    ['relief'],
+                    ['reveren'],
+                    ['fragil'],
+                    ['precarious'],
+                    ['awe'],
+                    ['heartbeat'],
+                    ['suspense'],
+                  ],
+                },
+              ],
+              acceptedRawPhrases: [
+                {
+                  phrase: 'cradled the cooling goblet',
+                  connotationKeywords: [
+                    'maternal',
+                    'infant',
+                    'child',
+                    'tender',
+                    'protective',
+                    'reveren',
+                    'precious',
+                    'relief',
+                  ],
+                },
+                {
+                  phrase: 'breath-thin bubble',
+                  connotationKeywords: [
+                    'delicat',
+                    'fragil',
+                    'fleeting',
+                    'human',
+                    'life',
+                    'shatter',
+                    'precarious',
+                    'suspense',
+                  ],
+                },
+                {
+                  phrase: 'ghostly amber pulse',
+                  connotationKeywords: [
+                    'heartbeat',
+                    'living',
+                    'eerie',
+                    'haunting',
+                    'reveren',
+                    'awe',
+                    'fragil',
+                  ],
+                },
+                {
+                  phrase: 'in complete stillness',
+                  connotationKeywords: [
+                    'hush',
+                    'tension',
+                    'suspense',
+                    'concentration',
+                    'breathless',
+                    'reveren',
+                    'awe',
+                  ],
+                },
+              ],
+              modelSelectedPhrase: 'cradled the cooling goblet',
+              modelAnswer:
+                'Literally showing Adeel supporting the finished glass vessel inside padded forks, "cradled" carries tender, protective connotations of holding an infant, replacing furnace dread with solemn reverence and deep relief.',
+              examinerNote:
+                '1 mark for selecting a valid 2–6 word phrase verbatim from [¶4] + 2 marks for literal meaning, precise connotation, and emotional effect.',
+            },
+          ],
         },
         spokenDefenseQuestion:
           'In 25 seconds, explain aloud how the connotation of "cradled" resolves the fear created earlier by "roaring throat".',

@@ -162,7 +162,7 @@ export const OB5_LESSON_SLOTS: readonly OlevelLessonCatalogItem[] = [
     orderIndex: 7,
     title: 'FBISE / BISE 250–300 Word Discursive & Analytical Essays',
     summary:
-      'Craft tightly thesis-driven Matric/FSc essays with real Pakistani civic evidence and zero cramming.',
+      'Board-exclusive Matric/FSc discursive essay workshop: craft tightly thesis-driven arguments with real Pakistani civic evidence and zero cramming.',
     deliveryWave: 3,
     estimatedTotalMin: 32,
     targetAos: ['W2_organize_structure', 'BOARD_slo_precis_translation'],

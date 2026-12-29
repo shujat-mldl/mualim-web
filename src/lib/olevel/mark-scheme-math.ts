@@ -81,7 +81,9 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
     shortLabel: 'Cambridge O-Level 1123',
     fullName: 'Cambridge O-Level English Language (1123)',
     syllabusCode: '1123',
-    syllabusWindow: '2024–2028 Official',
+    syllabusWindow: '2024–2028 Syllabus · Safe Target Buffer',
+    thresholdPolicyNote:
+      'Mualim Safe Target Buffers (e.g. 84/100 for A*) keep you comfortably above official Cambridge 1123 series variance (June 2024 – June 2025 official A* range: 71–82/100).',
     totalWeightedMarks: 100,
     summaryWordLimitLabel: 'Q3(a) <= 150 words continuous prose',
     dictionaryPolicy: 'No Dictionary',
@@ -115,12 +117,42 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
       },
     ],
     gradeThresholds: [
-      { gradeLabel: 'A*', minWeightedMarks: 84, targetGradeIds: ['A_star', 'A1_board_90'] },
-      { gradeLabel: 'A', minWeightedMarks: 76, targetGradeIds: ['A'] },
-      { gradeLabel: 'B', minWeightedMarks: 66, targetGradeIds: ['B'] },
-      { gradeLabel: 'C', minWeightedMarks: 56, targetGradeIds: [] },
-      { gradeLabel: 'D', minWeightedMarks: 46, targetGradeIds: [] },
-      { gradeLabel: 'E', minWeightedMarks: 36, targetGradeIds: [] },
+      {
+        gradeLabel: 'A*',
+        minWeightedMarks: 84,
+        targetGradeIds: ['A_star', 'A1_board_90'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 71–82',
+      },
+      {
+        gradeLabel: 'A',
+        minWeightedMarks: 76,
+        targetGradeIds: ['A'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 63–73',
+      },
+      {
+        gradeLabel: 'B',
+        minWeightedMarks: 66,
+        targetGradeIds: ['B'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 55–64',
+      },
+      {
+        gradeLabel: 'C',
+        minWeightedMarks: 56,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 47–56',
+      },
+      {
+        gradeLabel: 'D',
+        minWeightedMarks: 46,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 38–46',
+      },
+      {
+        gradeLabel: 'E',
+        minWeightedMarks: 36,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 29–37',
+      },
     ],
   },
   igcse_0500: {
@@ -128,7 +160,9 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
     shortLabel: 'IGCSE First Language 0500',
     fullName: 'Cambridge IGCSE First Language English (0500)',
     syllabusCode: '0500',
-    syllabusWindow: '2024–2029 Official',
+    syllabusWindow: '2024–2029 Syllabus · Safe Target Buffer',
+    thresholdPolicyNote:
+      'Mualim Safe Target Buffers (e.g. 132/160 for A*) keep you comfortably above official Cambridge IGCSE 0500 series variance (2024–2025 official A* range: 118–126/160).',
     totalWeightedMarks: 160,
     summaryWordLimitLabel: 'Summary <= 120 words continuous prose',
     dictionaryPolicy: 'No Dictionary',
@@ -162,12 +196,42 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
       },
     ],
     gradeThresholds: [
-      { gradeLabel: 'A*', minWeightedMarks: 132, targetGradeIds: ['A_star', 'A1_board_90'] },
-      { gradeLabel: 'A', minWeightedMarks: 118, targetGradeIds: ['A'] },
-      { gradeLabel: 'B', minWeightedMarks: 102, targetGradeIds: ['B'] },
-      { gradeLabel: 'C', minWeightedMarks: 86, targetGradeIds: [] },
-      { gradeLabel: 'D', minWeightedMarks: 70, targetGradeIds: [] },
-      { gradeLabel: 'E', minWeightedMarks: 54, targetGradeIds: [] },
+      {
+        gradeLabel: 'A*',
+        minWeightedMarks: 132,
+        targetGradeIds: ['A_star', 'A1_board_90'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 118–126',
+      },
+      {
+        gradeLabel: 'A',
+        minWeightedMarks: 118,
+        targetGradeIds: ['A'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 105–113',
+      },
+      {
+        gradeLabel: 'B',
+        minWeightedMarks: 102,
+        targetGradeIds: ['B'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 90–99',
+      },
+      {
+        gradeLabel: 'C',
+        minWeightedMarks: 86,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 76–84',
+      },
+      {
+        gradeLabel: 'D',
+        minWeightedMarks: 70,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 61–69',
+      },
+      {
+        gradeLabel: 'E',
+        minWeightedMarks: 54,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 47–55',
+      },
     ],
     speakingEndorsementNote:
       'Optional Component 4 Speaking & Listening Test (40 marks) is separately endorsed (Grade 1 High to Grade 5) with 0% weight in the written A*–G grade.',
@@ -177,7 +241,9 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
     shortLabel: 'IGCSE ESL 0510',
     fullName: 'Cambridge IGCSE English as a Second Language (0510)',
     syllabusCode: '0510',
-    syllabusWindow: '2024–2027 Official',
+    syllabusWindow: '2024–2027 Syllabus · Safe Target Buffer',
+    thresholdPolicyNote:
+      'Mualim Safe Target Buffers (e.g. 142/150 for A*) provide a reliable cushion above official Cambridge IGCSE 0510 weighted boundaries (2024–2025 official A* range: 132–139/150).',
     totalWeightedMarks: 150,
     summaryWordLimitLabel: '100–120 words focused summary',
     dictionaryPolicy: 'No Dictionary',
@@ -210,12 +276,42 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
       },
     ],
     gradeThresholds: [
-      { gradeLabel: 'A*', minWeightedMarks: 142, targetGradeIds: ['A_star', 'A1_board_90'] },
-      { gradeLabel: 'A', minWeightedMarks: 135, targetGradeIds: ['A'] },
-      { gradeLabel: 'B', minWeightedMarks: 122, targetGradeIds: ['B'] },
-      { gradeLabel: 'C', minWeightedMarks: 111, targetGradeIds: [] },
-      { gradeLabel: 'D', minWeightedMarks: 94, targetGradeIds: [] },
-      { gradeLabel: 'E', minWeightedMarks: 78, targetGradeIds: [] },
+      {
+        gradeLabel: 'A*',
+        minWeightedMarks: 142,
+        targetGradeIds: ['A_star', 'A1_board_90'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 132–139',
+      },
+      {
+        gradeLabel: 'A',
+        minWeightedMarks: 135,
+        targetGradeIds: ['A'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 121–129',
+      },
+      {
+        gradeLabel: 'B',
+        minWeightedMarks: 122,
+        targetGradeIds: ['B'],
+        historicalOfficialRangeLabel: 'Official 2024–25: 109–118',
+      },
+      {
+        gradeLabel: 'C',
+        minWeightedMarks: 111,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 96–106',
+      },
+      {
+        gradeLabel: 'D',
+        minWeightedMarks: 94,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 80–90',
+      },
+      {
+        gradeLabel: 'E',
+        minWeightedMarks: 78,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Official 2024–25: 66–75',
+      },
     ],
     speakingEndorsementNote:
       'Paper 3 Speaking (/40) is reported separately as Grade 1 (High) to Grade 5 with 0 weight in the 150-mark overall grade.',
@@ -225,7 +321,9 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
     shortLabel: 'FBISE & BISE Board',
     fullName: 'Pakistani Board English (FBISE SLO & Provincial BISE)',
     syllabusCode: 'FBISE-SLO',
-    syllabusWindow: '2024–2026 SLO Model',
+    syllabusWindow: '2024–2026 SLO Model · Statutory Board Bands',
+    thresholdPolicyNote:
+      'Pakistani Federal & Provincial Boards award fixed statutory percentage bands (A1: >= 90/100 statutory board band, A: 80–89, B: 70–79, C: 60–69).',
     totalWeightedMarks: 100,
     summaryWordLimitLabel: 'Précis strictly 1/3 length + Suitable Title',
     dictionaryPolicy: 'Closed-Book Board Paper (3h)',
@@ -268,15 +366,112 @@ export const OLEVEL_TRACK_PROFILES: Record<OlevelExamTrackId, OlevelTrackProfile
       },
     ],
     gradeThresholds: [
-      { gradeLabel: 'A1 (90%+)', minWeightedMarks: 90, targetGradeIds: ['A1_board_90', 'A_star'] },
-      { gradeLabel: 'A (80%+)', minWeightedMarks: 80, targetGradeIds: ['A'] },
-      { gradeLabel: 'B (70%+)', minWeightedMarks: 70, targetGradeIds: ['B'] },
-      { gradeLabel: 'C (60%+)', minWeightedMarks: 60, targetGradeIds: [] },
-      { gradeLabel: 'D (50%+)', minWeightedMarks: 50, targetGradeIds: [] },
-      { gradeLabel: 'E (40%+)', minWeightedMarks: 40, targetGradeIds: [] },
+      {
+        gradeLabel: 'A1 (90%+)',
+        minWeightedMarks: 90,
+        targetGradeIds: ['A1_board_90', 'A_star'],
+        historicalOfficialRangeLabel: 'Statutory Board Band: >= 90/100',
+      },
+      {
+        gradeLabel: 'A (80%+)',
+        minWeightedMarks: 80,
+        targetGradeIds: ['A'],
+        historicalOfficialRangeLabel: 'Statutory Board Band: 80–89/100',
+      },
+      {
+        gradeLabel: 'B (70%+)',
+        minWeightedMarks: 70,
+        targetGradeIds: ['B'],
+        historicalOfficialRangeLabel: 'Statutory Board Band: 70–79/100',
+      },
+      {
+        gradeLabel: 'C (60%+)',
+        minWeightedMarks: 60,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Statutory Board Band: 60–69/100',
+      },
+      {
+        gradeLabel: 'D (50%+)',
+        minWeightedMarks: 50,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Statutory Board Band: 50–59/100',
+      },
+      {
+        gradeLabel: 'E (40%+)',
+        minWeightedMarks: 40,
+        targetGradeIds: [],
+        historicalOfficialRangeLabel: 'Statutory Board Band: 40–49/100',
+      },
     ],
   },
 };
+
+export interface OlevelTrackSummaryPolicy {
+  effectiveCeiling: number;
+  requiresTitle: boolean;
+  badgeLabel: string;
+  concisionGuidance: string;
+}
+
+/**
+ * Dynamically resolves the active summary/précis ceiling and title rule for the
+ * student's selected exam track without altering dedicated single-board lessons
+ * (e.g. FBISE 1/3 précis tasks that already mandate a title).
+ */
+export function resolveOlevelTrackSummaryPolicy(
+  track: OlevelExamTrackId | undefined,
+  specDefaultCeiling: number,
+  specRequiresTitle: boolean
+): OlevelTrackSummaryPolicy {
+  if (specRequiresTitle) {
+    return {
+      effectiveCeiling: specDefaultCeiling,
+      requiresTitle: true,
+      badgeLabel: `<= ${specDefaultCeiling}w · 1/3 Précis + Mandatory Title`,
+      concisionGuidance:
+        'FBISE/BISE Board précis requires strict ~1/3 compression in objective third person plus a suitable 3–8 word centered Title.',
+    };
+  }
+
+  if (track === 'igcse_0500') {
+    return {
+      effectiveCeiling: 120,
+      requiresTitle: false,
+      badgeLabel: '<= 120 Words · IGCSE 0500 Q1(f)',
+      concisionGuidance:
+        'IGCSE 0500 Q1(f) expects continuous own-words synthesis strictly within 120 words.',
+    };
+  }
+
+  if (track === 'igcse_0510') {
+    return {
+      effectiveCeiling: 120,
+      requiresTitle: false,
+      badgeLabel: '100–120 Words · IGCSE 0510 Summary',
+      concisionGuidance:
+        'IGCSE 0510 Exercise 4 rewards focused 100–120 word continuous prose.',
+    };
+  }
+
+  if (track === 'pak_fbise_bise') {
+    const ceiling = Math.min(specDefaultCeiling, 110);
+    return {
+      effectiveCeiling: ceiling,
+      requiresTitle: true,
+      badgeLabel: '1/3 Précis + Mandatory Title · FBISE SLO',
+      concisionGuidance:
+        'FBISE/BISE Board précis requires exact ~1/3 compression in third person plus a suitable centered Title.',
+    };
+  }
+
+  return {
+    effectiveCeiling: 150,
+    requiresTitle: false,
+    badgeLabel: '<= 150 Words · 1123 Table R/W',
+    concisionGuidance:
+      'Cambridge 1123 marks Q3(a) via Table R (15m R5 selection, where excess/irrelevant material caps Level 3–4) and Table W (5m W2/W3 concision). Mualim enforces a strict 150-word discipline line to protect Band 5 concision.',
+  };
+}
 
 export const OLEVEL_ERROR_GENOME_FAMILIES: readonly OlevelErrorGenomeFamily[] = [
   {

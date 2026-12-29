@@ -32,9 +32,10 @@ import {
   submitOlevelDiagnosticTriageAction,
   updateOlevelPreferencesAction,
 } from '@/lib/olevel/actions';
+import { filterOlevelCatalogForTrack } from '@/lib/olevel/blueprint';
 import {
   buildOlevelPrescriptionFromSavedAos,
-  OLEVEL_DIAGNOSTIC_ITEMS,
+  getTrackFilteredOlevelDiagnosticItems,
   OLEVEL_DIAGNOSTIC_TIME_LIMIT_SEC,
 } from '@/lib/olevel/diagnostic-triage';
 import {
@@ -159,6 +160,7 @@ export function OlevelHubClient({
   const [viewMode, setViewMode] = useState<OlevelHubViewMode>('roadmap');
   const [stageGroupFilter, setStageGroupFilter] =
     useState<OlevelStageGroupFilter>('all');
+  const [showAllTracks, setShowAllTracks] = useState(false);
 
   // Co-located Grade & Threshold Verifier state (default-collapsed)
   const [verifierOpen, setVerifierOpen] = useState(false);
@@ -221,9 +223,14 @@ export function OlevelHubClient({
 
   const trackProfile = OLEVEL_TRACK_PROFILES[selectedTrack];
 
+  const effectiveCatalog = useMemo(
+    () => filterOlevelCatalogForTrack(catalog, selectedTrack, showAllTracks),
+    [catalog, selectedTrack, showAllTracks]
+  );
+
   const allSkillLessons = useMemo(
-    () => catalog.modules.flatMap((m) => m.lessons ?? []),
-    [catalog.modules]
+    () => effectiveCatalog.modules.flatMap((m) => m.lessons ?? []),
+    [effectiveCatalog.modules]
   );
 
   const masteredLessonsCount = useMemo(
@@ -245,7 +252,7 @@ export function OlevelHubClient({
   }, [allSkillLessons, progressByLessonId]);
 
   const firstIncompleteModuleId = useMemo<OlevelModuleId>(() => {
-    for (const mod of catalog.modules) {
+    for (const mod of effectiveCatalog.modules) {
       if (!mod.lessons || mod.lessons.length === 0) continue;
       const hasIncomplete = mod.lessons.some(
         (l) => (progressByLessonId[l.id]?.completedStages.length ?? 0) < 5
@@ -253,7 +260,7 @@ export function OlevelHubClient({
       if (hasIncomplete) return mod.id;
     }
     return 'ob1';
-  }, [catalog.modules, progressByLessonId]);
+  }, [effectiveCatalog.modules, progressByLessonId]);
 
   const [openModules, setOpenModules] = useState<
     Record<OlevelModuleId, boolean>
@@ -292,8 +299,8 @@ export function OlevelHubClient({
   }, [allSkillLessons, progressByLessonId]);
 
   const nextLessonModuleNumber = nextLesson
-    ? (catalog.modules.find((m) => m.id === nextLesson.moduleId)?.stageNumber ??
-      1)
+    ? (effectiveCatalog.modules.find((m) => m.id === nextLesson.moduleId)
+        ?.stageNumber ?? 1)
     : 1;
   const nextLessonTitle =
     nextLesson?.title ?? 'Cambridge & Board Syllabus Architecture';
@@ -323,13 +330,13 @@ export function OlevelHubClient({
   );
 
   const visibleModules = useMemo(() => {
-    if (stageGroupFilter === 'all') return catalog.modules;
+    if (stageGroupFilter === 'all') return effectiveCatalog.modules;
     const grp = OLEVEL_STAGE_GROUP_FILTERS.find(
       (g) => g.id === stageGroupFilter
     );
-    if (!grp) return catalog.modules;
-    return catalog.modules.filter((m) => grp.moduleIds.includes(m.id));
-  }, [catalog.modules, stageGroupFilter]);
+    if (!grp) return effectiveCatalog.modules;
+    return effectiveCatalog.modules.filter((m) => grp.moduleIds.includes(m.id));
+  }, [effectiveCatalog.modules, stageGroupFilter]);
 
   const allVisibleOpen = useMemo(
     () => visibleModules.every((m) => openModules[m.id]),
@@ -356,6 +363,7 @@ export function OlevelHubClient({
   function handleSelectTrack(nextTrack: OlevelExamTrackId) {
     setSelectedTrack(nextTrack);
     setComponentScores(buildDefaultComponentScores(nextTrack));
+    setTriageStepIdx(0);
     syncUrl(nextTrack, targetGrade, viewMode);
     startPrefTransition(async () => {
       const res = await updateOlevelPreferencesAction({
@@ -447,8 +455,16 @@ export function OlevelHubClient({
   const cardRingR = 18;
   const cardRingCirc = 2 * Math.PI * cardRingR;
 
+  const activeDiagnosticItems = useMemo(
+    () => getTrackFilteredOlevelDiagnosticItems(selectedTrack),
+    [selectedTrack]
+  );
+  const clampedTriageIdx = Math.min(
+    triageStepIdx,
+    Math.max(0, activeDiagnosticItems.length - 1)
+  );
   const activeTriageItem =
-    OLEVEL_DIAGNOSTIC_ITEMS[triageStepIdx] ?? OLEVEL_DIAGNOSTIC_ITEMS[0]!;
+    activeDiagnosticItems[clampedTriageIdx] ?? activeDiagnosticItems[0]!;
   const activeTriageOptions = useMemo(
     () =>
       permuteOlevelMcqOptions(
@@ -457,7 +473,7 @@ export function OlevelHubClient({
       ),
     [activeTriageItem, diagAttemptSeed]
   );
-  const triageAnsweredCount = OLEVEL_DIAGNOSTIC_ITEMS.filter((it) =>
+  const triageAnsweredCount = activeDiagnosticItems.filter((it) =>
     Boolean(triageAnswers[it.id])
   ).length;
 
@@ -470,7 +486,7 @@ export function OlevelHubClient({
             <SpeakUpCoachAvatar size={48} variant="natural" />
             <div style={{ minWidth: 0, flex: 1 }}>
               <h1 className="olevel-hero-title">
-                O-Level, IGCSE &amp; Board English Studio
+                O-Level, IGCSE &amp; Board English Language Studio
               </h1>
               <div className="world-map-focus-row">
                 <span className="world-map-focus-label">
@@ -527,8 +543,8 @@ export function OlevelHubClient({
                 </svg>
 
                 <div className="world-map-overall-stat mono">
-                  {masteredLessonsCount}/{catalog.totalSkillLessons} Mastered (
-                  {overallPct}%)
+                  {masteredLessonsCount}/{effectiveCatalog.totalSkillLessons}{' '}
+                  Mastered ({overallPct}%)
                 </div>
               </div>
 
@@ -697,6 +713,16 @@ export function OlevelHubClient({
               {badge}
             </span>
           ))}
+          <button
+            type="button"
+            className={`olevel-track-filter-btn${showAllTracks ? ' is-all' : ''}`}
+            aria-pressed={showAllTracks}
+            onClick={() => setShowAllTracks((prev) => !prev)}
+          >
+            {showAllTracks
+              ? `Showing All 4 Tracks (${catalog.totalSkillLessons})`
+              : `Filtered: ${trackProfile.shortLabel} (${effectiveCatalog.totalSkillLessons} Lessons) · Show All ${catalog.totalSkillLessons}`}
+          </button>
         </div>
 
         {/* Default-Collapsed Live Weighted Mark & Grade Threshold Simulator */}
@@ -720,6 +746,28 @@ export function OlevelHubClient({
                 Total: {gradeVerdict.achievedWeightedMarks}/
                 {gradeVerdict.maxWeightedMarks} ({gradeVerdict.overallPct}%)
               </span>
+            </div>
+
+            <p className="olevel-threshold-policy-note">
+              {trackProfile.thresholdPolicyNote}
+            </p>
+
+            <div className="olevel-threshold-range-grid">
+              {trackProfile.gradeThresholds.map((band) => (
+                <div
+                  key={band.gradeLabel}
+                  className="olevel-threshold-range-pill"
+                >
+                  <span className="olevel-threshold-grade-head mono">
+                    {band.gradeLabel} · Safe Target {band.minWeightedMarks}+
+                  </span>
+                  {band.historicalOfficialRangeLabel ? (
+                    <span className="olevel-threshold-range-sub">
+                      {band.historicalOfficialRangeLabel}
+                    </span>
+                  ) : null}
+                </div>
+              ))}
             </div>
 
             <div className="olevel-sim-inputs-grid">
@@ -1645,7 +1693,7 @@ export function OlevelHubClient({
               {formatClock(triageSecondsLeft)} left
             </span>
             <span className="olevel-policy-chip mono">
-              Item {triageStepIdx + 1} of {OLEVEL_DIAGNOSTIC_ITEMS.length} ·{' '}
+              Item {clampedTriageIdx + 1} of {activeDiagnosticItems.length} ·{' '}
               {triageAnsweredCount} answered
             </span>
           </div>
@@ -1731,13 +1779,13 @@ export function OlevelHubClient({
                   <span>← Previous</span>
                 </button>
 
-                {triageStepIdx < OLEVEL_DIAGNOSTIC_ITEMS.length - 1 ? (
+                {clampedTriageIdx < activeDiagnosticItems.length - 1 ? (
                   <button
                     type="button"
                     className="btn btn-primary btn-sm"
                     onClick={() =>
                       setTriageStepIdx((i) =>
-                        Math.min(OLEVEL_DIAGNOSTIC_ITEMS.length - 1, i + 1)
+                        Math.min(activeDiagnosticItems.length - 1, i + 1)
                       )
                     }
                   >

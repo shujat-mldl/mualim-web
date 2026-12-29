@@ -45,6 +45,7 @@ import {
   TRANSCRIBE_UPLOAD_TIMEOUT_MS,
 } from '@/lib/ui/api-client-error';
 import type {
+  OlevelExamTrackId,
   OlevelLessonMasteryPayload,
   OlevelPaper2EvaluationResult,
   OlevelPaper2StudioSpec,
@@ -56,6 +57,7 @@ import type {
 type LayoutFocusMode = 'split' | 'stimulus' | 'editor';
 
 interface OlevelPaper2DraftSnapshot {
+  directedFormatVariant?: 'primary' | 'alternate_email_1123';
   selectedTitleId?: string;
   plannerNotes?: Record<string, string>;
   draftText?: string;
@@ -65,6 +67,7 @@ interface OlevelPaper2DraftSnapshot {
 
 interface OlevelPaper2WritingCompositionStudioProps {
   lessonId?: string;
+  activeTrack?: OlevelExamTrackId;
   spec: OlevelPaper2StudioSpec;
   isSubmitting: boolean;
   evaluation: OlevelPaper2EvaluationResult | null;
@@ -77,6 +80,7 @@ interface OlevelPaper2WritingCompositionStudioProps {
 
 export function OlevelPaper2WritingCompositionStudio({
   lessonId,
+  activeTrack,
   spec,
   isSubmitting,
   evaluation,
@@ -122,6 +126,18 @@ export function OlevelPaper2WritingCompositionStudio({
   );
 
   // Tab 1: Timed Directed / Composition Drafting state
+  const hasAlternateEmail = Boolean(spec.alternateDirectedSpec);
+  const [directedFormatVariant, setDirectedFormatVariant] = useState<
+    'primary' | 'alternate_email_1123'
+  >(() => {
+    if (savedSubmission?.directedFormatVariant) {
+      return savedSubmission.directedFormatVariant;
+    }
+    if (hasAlternateEmail && activeTrack === 'cambridge_1123') {
+      return 'alternate_email_1123';
+    }
+    return 'primary';
+  });
   const [selectedTitleId, setSelectedTitleId] = useState<string>(
     () =>
       savedSubmission?.selectedTitleId ??
@@ -189,6 +205,12 @@ export function OlevelPaper2WritingCompositionStudio({
       const snap = loadOlevelDraftSnapshot<OlevelPaper2DraftSnapshot>(draftKey);
       if (snap?.payload) {
         const p = snap.payload;
+        if (
+          p.directedFormatVariant === 'primary' ||
+          p.directedFormatVariant === 'alternate_email_1123'
+        ) {
+          setDirectedFormatVariant(p.directedFormatVariant);
+        }
         if (typeof p.selectedTitleId === 'string' && p.selectedTitleId.length > 0) {
           setSelectedTitleId(p.selectedTitleId);
         }
@@ -231,6 +253,7 @@ export function OlevelPaper2WritingCompositionStudio({
     if (!hasContent) return;
     const timer = window.setTimeout(() => {
       const ok = saveOlevelDraftSnapshot<OlevelPaper2DraftSnapshot>(draftKey, {
+        directedFormatVariant,
         selectedTitleId,
         plannerNotes,
         draftText,
@@ -242,6 +265,7 @@ export function OlevelPaper2WritingCompositionStudio({
     return () => window.clearTimeout(timer);
   }, [
     draftKey,
+    directedFormatVariant,
     selectedTitleId,
     plannerNotes,
     draftText,
@@ -250,7 +274,11 @@ export function OlevelPaper2WritingCompositionStudio({
     spec.redlineChallenge.flawedBand3Script,
   ]);
 
-  const dirSpec = spec.directedSpec;
+  const dirSpec =
+    directedFormatVariant === 'alternate_email_1123' &&
+    spec.alternateDirectedSpec
+      ? spec.alternateDirectedSpec
+      : spec.directedSpec;
   const compSpec = spec.compositionSpec;
   const redline = spec.redlineChallenge;
 
@@ -357,6 +385,9 @@ export function OlevelPaper2WritingCompositionStudio({
       setHasSubmittedTimedDraft(true);
       onSubmitPaper2({
         activeTab: 'timed_studio',
+        directedFormatVariant: hasAlternateEmail
+          ? directedFormatVariant
+          : undefined,
         selectedTitleId: selectedTitleId || undefined,
         plannerNotes,
         draftText,
@@ -594,6 +625,48 @@ export function OlevelPaper2WritingCompositionStudio({
               <div className="olevel-paper2-left-pane">
                 {dirSpec ? (
                   <>
+                    {hasAlternateEmail ? (
+                      <div
+                        className="olevel-format-switcher"
+                        role="group"
+                        aria-label="Directed writing format"
+                      >
+                        <button
+                          type="button"
+                          className={`olevel-format-switcher-btn${
+                            directedFormatVariant === 'primary'
+                              ? ' is-active'
+                              : ''
+                          }`}
+                          aria-pressed={directedFormatVariant === 'primary'}
+                          onClick={() => {
+                            setDirectedFormatVariant('primary');
+                            setActiveStimulusIdx(0);
+                          }}
+                        >
+                          Formal Letter · 25m
+                        </button>
+                        <button
+                          type="button"
+                          className={`olevel-format-switcher-btn${
+                            directedFormatVariant === 'alternate_email_1123'
+                              ? ' is-active'
+                              : ''
+                          }`}
+                          aria-pressed={
+                            directedFormatVariant === 'alternate_email_1123'
+                          }
+                          onClick={() => {
+                            setDirectedFormatVariant('alternate_email_1123');
+                            setActiveStimulusIdx(0);
+                          }}
+                        >
+                          {spec.alternateDirectedLabel ??
+                            '1123 Policy Email · 25m'}
+                        </button>
+                      </div>
+                    ) : null}
+
                     <div className="olevel-shift-box">
                       <span className="olevel-box-label">
                         Directed Task · Audience: {dirSpec.audienceLabel}

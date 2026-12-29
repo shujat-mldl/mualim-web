@@ -12,6 +12,7 @@ import { OB6_AUTHORED_LESSONS, OB6_LESSON_SLOTS } from './corpus-ob6.ts';
 import type {
   OlevelArenaSimulationPack,
   OlevelAuthoredLessonEntry,
+  OlevelExamTrackId,
   OlevelGenreDossierItem,
   OlevelHubCatalogData,
   OlevelLessonCatalogItem,
@@ -159,6 +160,98 @@ export function getOlevelAuthoredLesson(
 
 export const OLEVEL_ALL_SKILL_LESSONS: readonly OlevelLessonCatalogItem[] =
   OLEVEL_MODULE_CATALOG.flatMap((m) => m.lessons ?? []);
+
+const CAMBRIDGE_1123_EXCLUDED_ORAL_IDS = new Set<string>([
+  'ob6-l5',
+  'ob6-l6',
+  'ob8-m6',
+]);
+
+export function isOlevelLessonRelevantToTrack(
+  lesson: OlevelLessonCatalogItem,
+  track: OlevelExamTrackId
+): boolean {
+  if (
+    track === 'cambridge_1123' &&
+    CAMBRIDGE_1123_EXCLUDED_ORAL_IDS.has(lesson.id)
+  ) {
+    return false;
+  }
+  return lesson.trackRelevance.includes(track);
+}
+
+export function filterOlevelCatalogForTrack(
+  catalog: OlevelHubCatalogData,
+  track: OlevelExamTrackId,
+  showAllTracks = false
+): OlevelHubCatalogData {
+  if (showAllTracks) return catalog;
+
+  const filteredModules: OlevelModuleCatalog[] = [];
+  let totalSkillLessons = 0;
+  let authoredSkillLessons = 0;
+  let totalMockSlots = 0;
+
+  for (const mod of catalog.modules) {
+    if (mod.lessons) {
+      const matchedLessons = mod.lessons.filter((lesson) =>
+        isOlevelLessonRelevantToTrack(lesson, track)
+      );
+      if (matchedLessons.length === 0) continue;
+      totalSkillLessons += matchedLessons.length;
+      authoredSkillLessons += matchedLessons.filter(
+        (lesson) => lesson.contentStatus === 'authored'
+      ).length;
+      filteredModules.push({
+        ...mod,
+        lessons: matchedLessons,
+      });
+    } else if (mod.mockSlots) {
+      const matchedMocks = mod.mockSlots.filter((slot) => {
+        if (slot.id === 'ob8-m1') return true;
+        if (
+          track === 'cambridge_1123' &&
+          CAMBRIDGE_1123_EXCLUDED_ORAL_IDS.has(slot.id)
+        ) {
+          return false;
+        }
+        return slot.tracksSupported.includes(track);
+      });
+      totalMockSlots += matchedMocks.length;
+      filteredModules.push({
+        ...mod,
+        mockSlots: matchedMocks,
+      });
+    } else {
+      filteredModules.push(mod);
+    }
+  }
+
+  return {
+    totalSkillLessons,
+    authoredSkillLessons,
+    totalDossiers: catalog.totalDossiers,
+    totalMockSlots,
+    modules: filteredModules,
+  };
+}
+
+export function resolveNextOlevelLessonIdForTrack(
+  currentLessonId: string,
+  track: OlevelExamTrackId
+): string | null {
+  const currentIdx = OLEVEL_ALL_SKILL_LESSONS.findIndex(
+    (lesson) => lesson.id === currentLessonId
+  );
+  if (currentIdx < 0) return null;
+  for (let i = currentIdx + 1; i < OLEVEL_ALL_SKILL_LESSONS.length; i += 1) {
+    const candidate = OLEVEL_ALL_SKILL_LESSONS[i]!;
+    if (isOlevelLessonRelevantToTrack(candidate, track)) {
+      return candidate.id;
+    }
+  }
+  return null;
+}
 
 export function getOlevelHubCatalogData(): OlevelHubCatalogData {
   const totalSkillLessons = OLEVEL_ALL_SKILL_LESSONS.length;

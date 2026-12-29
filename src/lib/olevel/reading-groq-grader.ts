@@ -176,7 +176,12 @@ function hasAnyCandidateReadingInput(
     );
   }
   if (submission.mode === 'writers_effects_zoom') {
+    const hasFivePartInput =
+      Object.values(submission.q2SubAnswers ?? {}).some(
+        (v) => v.trim().length >= 4
+      ) || (submission.q2eSelectedRawPhrase ?? '').trim().length >= 3;
     return (
+      hasFivePartInput ||
       (submission.overviewText ?? '').trim().length >= 8 ||
       (submission.zoomAnalysisText ?? '').trim().length >= 16
     );
@@ -216,6 +221,8 @@ export async function gradeOlevelPaper1SubmissionWithGroq(
   const userPrompt = JSON.stringify({
     mode: spec.mode,
     paperLabel: spec.paperLabel,
+    activeExamTrack: submission.activeExamTrack,
+    writersEffectsVariant: submission.writersEffectsVariant,
     maxMarks: deterministicEval.maxMarks,
     passageExcerpt: spec.paragraphs
       .map((p) => `[P${p.number}] ${p.text}`)
@@ -231,18 +238,37 @@ export async function gradeOlevelPaper1SubmissionWithGroq(
             anchors: q.pointAnchors.map((a) => a.label),
           }))
         : spec.mode === 'writers_effects_zoom'
-          ? {
-              maxMarks: spec.writersEffectsSpec?.maxMarks,
-              overviewKeywords: spec.writersEffectsSpec?.overviewTargetKeywords,
-              quotes: spec.writersEffectsSpec?.quoteBank.map((q) => ({
-                id: q.id,
-                quoteText: q.quoteText,
-                isHighYield: q.isHighYield,
-                effectFamilyLabel: q.effectFamilyLabel,
-              })),
-            }
+          ? submission.writersEffectsVariant === 'cambridge_1123_5part' &&
+            spec.writersEffectsSpec?.cambridge1123Q2SubQuestions?.length
+            ? {
+                variant: 'cambridge_1123_5part',
+                maxMarks: deterministicEval.maxMarks,
+                subQuestions:
+                  spec.writersEffectsSpec.cambridge1123Q2SubQuestions.map(
+                    (sq) => ({
+                      code: sq.code,
+                      maxMarks: sq.maxMarks,
+                      kind: sq.kind,
+                      givenQuote: sq.givenQuote,
+                      questionText: sq.questionText,
+                      anchors: sq.pointAnchors.map((a) => a.label),
+                    })
+                  ),
+              }
+            : {
+                maxMarks: spec.writersEffectsSpec?.maxMarks,
+                overviewKeywords: spec.writersEffectsSpec?.overviewTargetKeywords,
+                quotes: spec.writersEffectsSpec?.quoteBank.map((q) => ({
+                  id: q.id,
+                  quoteText: q.quoteText,
+                  isHighYield: q.isHighYield,
+                  effectFamilyLabel: q.effectFamilyLabel,
+                })),
+              }
           : {
-              hardWordCeiling: spec.summaryPrecisSpec?.hardWordCeiling,
+              hardWordCeiling:
+                deterministicEval.summaryBreakdown?.hardWordCeiling ??
+                spec.summaryPrecisSpec?.hardWordCeiling,
               maxReadingMarks: spec.summaryPrecisSpec?.maxReadingMarks,
               maxWritingMarks: spec.summaryPrecisSpec?.maxWritingMarks,
               contentPoints: spec.summaryPrecisSpec?.contentPoints.map(
@@ -254,6 +280,8 @@ export async function gradeOlevelPaper1SubmissionWithGroq(
       selectedQuoteIds: submission.selectedQuoteIds,
       overviewText: submission.overviewText?.slice(0, 800),
       zoomAnalysisText: submission.zoomAnalysisText?.slice(0, 3200),
+      q2SubAnswers: submission.q2SubAnswers,
+      q2eSelectedRawPhrase: submission.q2eSelectedRawPhrase?.slice(0, 160),
       precisTitle: submission.precisTitle?.slice(0, 140),
       // Strictly send only the pre-cutoff scored segment for summary grading!
       summaryScoredSegment:

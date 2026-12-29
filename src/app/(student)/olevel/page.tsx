@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import { OlevelHubClient } from '@/components/features/olevel/OlevelHubClient';
 import { loadOlevelHubViewModel } from '@/lib/olevel/queries';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'O-Level, IGCSE & Board English Language — SpeakUp by Mualim',
+};
 
 interface OlevelHubSearchParams {
   track?: string | string[];
