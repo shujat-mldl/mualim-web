@@ -1,4 +1,3 @@
-import { loadStudentShellProfile } from '../dashboard/loader.ts';
 import {
   findOlevelLessonSlot,
   findOlevelMockSlot,
@@ -24,6 +23,7 @@ import type {
   OlevelExamSeriesId,
   OlevelExamTrackId,
   OlevelHubViewModel,
+  OlevelLessonMasteryPayload,
   OlevelLessonProgressRecord,
   OlevelLessonViewModel,
   OlevelMockAttemptSummary,
@@ -147,6 +147,7 @@ export function buildEmptyOlevelLessonProgress(
     recallScorePct: null,
     milestoneAwarded: false,
     updatedAt: null,
+    masteryPayload: null,
   };
 }
 
@@ -183,6 +184,18 @@ export function isMissingOlevelTableError(err: unknown): boolean {
     msg.includes('schema cache') ||
     msg.includes('could not find the table') ||
     msg.includes('could not find the function')
+  );
+}
+
+export function isMissingOlevelColumnError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { code?: string; message?: string };
+  const code = String(e.code ?? '');
+  const msg = String(e.message ?? '').toLowerCase();
+  return (
+    code === '42703' ||
+    code === 'PGRST204' ||
+    (msg.includes('column') && msg.includes('mastery_payload'))
   );
 }
 
@@ -266,6 +279,15 @@ function parsePrefRow(raw: unknown): OlevelStudentPreferences {
   };
 }
 
+function parseMasteryPayload(
+  raw: unknown
+): OlevelLessonMasteryPayload | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const record = raw as Record<string, unknown>;
+  if (Object.keys(record).length === 0) return null;
+  return record as unknown as OlevelLessonMasteryPayload;
+}
+
 function parseProgressRow(raw: Record<string, unknown>): OlevelLessonProgressRecord {
   const lessonId = String(raw.lesson_id ?? '');
   const moduleId = (String(raw.module_id ?? 'ob1') || 'ob1') as OlevelSkillModuleId;
@@ -292,6 +314,7 @@ function parseProgressRow(raw: Record<string, unknown>): OlevelLessonProgressRec
       typeof raw.recall_score_pct === 'number' ? raw.recall_score_pct : null,
     milestoneAwarded: Boolean(raw.milestone_awarded),
     updatedAt: typeof raw.updated_at === 'string' ? raw.updated_at : null,
+    masteryPayload: parseMasteryPayload(raw.mastery_payload),
   };
 }
 
@@ -328,12 +351,20 @@ export async function getStudentOlevelProgressMap(): Promise<
     return { ...getDevPreviewOlevelStore().progressByLessonId };
   }
   try {
-    const res = await authed.client
+    let res = await authed.client
       .from('olevel_lesson_progress')
       .select(
-        'lesson_id, module_id, exam_track, completed_stages, core_micro_check_passed, mastery_passed, mastery_score_pct, estimated_grade_label, recall_passed, recall_score_pct, milestone_awarded, updated_at'
+        'lesson_id, module_id, exam_track, completed_stages, core_micro_check_passed, mastery_passed, mastery_score_pct, estimated_grade_label, recall_passed, recall_score_pct, milestone_awarded, updated_at, mastery_payload'
       )
       .eq('user_id', authed.userId);
+    if (res.error && isMissingOlevelColumnError(res.error)) {
+      res = await authed.client
+        .from('olevel_lesson_progress')
+        .select(
+          'lesson_id, module_id, exam_track, completed_stages, core_micro_check_passed, mastery_passed, mastery_score_pct, estimated_grade_label, recall_passed, recall_score_pct, milestone_awarded, updated_at'
+        )
+        .eq('user_id', authed.userId);
+    }
     if (res.error) {
       if (isMissingOlevelTableError(res.error)) {
         return { ...getDevPreviewOlevelStore().progressByLessonId };
@@ -676,6 +707,7 @@ export async function loadOlevelHubViewModel(options?: {
   trackParam?: string | string[];
   gradeParam?: string | string[];
 }): Promise<OlevelHubViewModel> {
+  const { loadStudentShellProfile } = await import('../dashboard/loader');
   const [
     student,
     preferences,
@@ -721,6 +753,7 @@ export async function loadOlevelLessonViewModel(
   const lookup = findOlevelLessonSlot(lessonId);
   if (!lookup) return null;
 
+  const { loadStudentShellProfile } = await import('../dashboard/loader');
   const [student, preferences, progressMap] = await Promise.all([
     loadStudentShellProfile(),
     getStudentOlevelPreferences(),

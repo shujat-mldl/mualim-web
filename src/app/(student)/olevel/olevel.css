@@ -1870,3 +1870,140 @@
   padding-top: 12px;
   border-top: 1.5px solid #E2E8F0;
 }
+
+/* Wave OB-R1 — Auto-Save Status Pill, Spoken Rehearsal Feedback & Examiner Redlines */
+.olevel-autosave-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  border: 1px solid #6EE7B7;
+  color: #065F46;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.olevel-spoken-rehearsal-feedback {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #A7F3D0;
+  background: #F0FDF4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.olevel-spoken-rehearsal-feedback.is-developing {
+  border-color: #FDE68A;
+  background: #FFFBEB;
+}
+
+.olevel-spoken-rehearsal-feedback.is-needs_reasoning {
+  border-color: #FDBA74;
+  background: #FFF7ED;
+}
+
+.olevel-spoken-rehearsal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.olevel-spoken-rehearsal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #065F46;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.olevel-spoken-rehearsal-feedback.is-developing .olevel-spoken-rehearsal-badge {
+  background: #B45309;
+}
+
+.olevel-spoken-rehearsal-feedback.is-needs_reasoning .olevel-spoken-rehearsal-badge {
+  background: #C2410C;
+}
+
+.olevel-spoken-rehearsal-note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #0F172A;
+}
+
+.olevel-examiner-coaching-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.olevel-examiner-coaching-note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #0F172A;
+}
+
+.olevel-redline-suggestions {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.olevel-redline-suggestion-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.olevel-redline-original {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #991B1B;
+  text-decoration: line-through;
+}
+
+.olevel-redline-upgrade {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #065F46;
+}
+
+.olevel-redline-reason {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+@media (max-width: 640px) {
+  .olevel-autosave-pill {
+    white-space: normal;
+  }
+}

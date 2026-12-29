@@ -19,7 +19,7 @@ import type {
  *  - Mode B: Composition & Board Discursive Essay (Descriptive Plot-Drift Guard, Cliché Guard, Tense/SPaG Audit)
  *  - Mode C: Band 3 -> Band 5 Redline Surgery + 6-Script Blind Examiner Calibration Lab
  *
- * Pure, client-safe & server-safe (<2ms). Zero service_role or external APIs.
+ * Pure, client-safe & server-safe (<2ms). Strictly deterministic with zero privileged DB or external API calls.
  */
 
 const COLONIAL_AND_L1_CALQUES: readonly { label: string; re: RegExp }[] = [
@@ -71,7 +71,591 @@ const COUNTER_EVALUATION_RE =
   /\b(?:however|although|whereas|while\s+(?:text|some|supporters|critics|proponents)|overlooks?|ignores?|flawed|unrealistic|shortsighted|naive|fails?\s+to\s+(?:account|consider|address)|underestimates?|misleading|weakness|drawback|questionable|concede|nevertheless|despite\s+(?:its|this|these|the)|yet\s+(?:this|such|the)|on\s+closer\s+inspection|outweighs?)\b/i;
 
 const SENSORY_IMAGERY_RE =
-  /\b(?:amber|bleach(?:ed|ing)?|brass|cardamom|chalk|chill|clatter(?:ed|ing)?|cool(?:ing)?|crackl(?:ed|ing)?|damp|dripp(?:ed|ing)?|echo(?:ed|ing)?|flicker(?:ed|ing)?|fragrance|glare|gleam(?:ed|ing)?|gritty|hiss(?:ed|ing)?|humm(?:ed|ing)?|lantern|murmur(?:ed|ing)?|pewter|rattl(?:ed|ing)?|rustl(?:ed|ing)?|scent|shadow(?:ed|s)?|shimmer(?:ed|ing)?|slant(?:ed|ing)?|smoke|spiced|steam(?:ed|ing)?|tang|velvet|warmth|whisper(?:ed|ing)?|drizzle|citrus|saffron|metallic|ash|cedar|tarpaulin|puddle|lanterns)\b/gi;
+  /\b(?:amber|bleach(?:ed|ing)?|brass|cardamom|chalk|chill(?:ed|y)?|clatter(?:ed|ing)?|cool(?:ing)?|crackl(?:ed|ing)?|damp|dripp(?:ed|ing)?|echo(?:ed|ing)?|flicker(?:ed|ing)?|fragrance|fragrant|glare|gleam(?:ed|ing)?|gritty|hiss(?:ed|ing)?|humm(?:ed|ing)?|lanterns?|murmur(?:ed|ing)?|pewter|rattl(?:ed|ing)?|rustl(?:ed|ing)?|scent(?:ed|s)?|shadow(?:ed|s)?|shimmer(?:ed|ing)?|slant(?:ed|ing)?|smoke|spiced|steam(?:ed|ing)?|tang|velvet(?:y)?|warmth|whisper(?:ed|ing)?|drizzle|citrus|saffron|metallic|ash|cedar|tarpaulin|puddles?|glisten(?:ed|ing)?|glint(?:ed|ing)?|glow(?:ed|ing)?|crimson|scarlet|vermilion|ivory|ochre|indigo|pale|muted|hazy|mist(?:y)?|dew(?:y)?|crisp|brisk|humid|drenched|soaked|moist|slippery|weathered|calloused|knotted|braided|woven|stacked|piled|overflowing|cobblestones?|flagstones?|awnings?|canvas|stalls?|crates?|baskets?|petals?|blossoms?|blooms?|stems?|foliage|garlands?|bouquets?|pungent|earthy|perfume|aroma|bruised|crushed|mutter(?:ed|ing)?|barter(?:ed|ing)?|haggl(?:ed|ing)?|clink(?:ed|ing)?|scrap(?:ed|ing)?|splash(?:ed|ing)?|snipp(?:ed|ing)?|clipp(?:ed|ing)?|creak(?:ed|ing)?|rumbl(?:ed|ing)?|drumm(?:ed|ing)?|chim(?:ed|ing)?|daybreak|dawn|twilight|dusk|horizon|balconies|shutters?|archways?|silhouettes?|polished|tarnished|splintered|frayed|taut|delicate|fragile|waxy|glossy|translucent|stillness|hush|rhythm|bustle|hustle)\b/gi;
+
+const OLD_GENERIC_SENSORY_TOKENS = new Set([
+  'amber',
+  'bleached',
+  'bleach',
+  'brass',
+  'cardamom',
+  'chalk',
+  'chill',
+  'clatter',
+  'clattered',
+  'clattering',
+  'cool',
+  'cooling',
+  'crackle',
+  'crackled',
+  'crackling',
+  'damp',
+  'drip',
+  'dripped',
+  'dripping',
+  'echo',
+  'echoed',
+  'echoing',
+  'flicker',
+  'flickered',
+  'flickering',
+  'fragrance',
+  'glare',
+  'gleam',
+  'gleamed',
+  'gleaming',
+  'gritty',
+  'hiss',
+  'hissed',
+  'hissing',
+  'hum',
+  'hummed',
+  'humming',
+  'lantern',
+  'lanterns',
+  'murmur',
+  'murmured',
+  'murmuring',
+  'pewter',
+  'rattle',
+  'rattled',
+  'rattling',
+  'rustle',
+  'rustled',
+  'rustling',
+  'scent',
+  'shadow',
+  'shadows',
+  'shadowed',
+  'shimmer',
+  'shimmered',
+  'shimmering',
+  'slant',
+  'slanted',
+  'slanting',
+  'smoke',
+  'spiced',
+  'steam',
+  'steamed',
+  'steaming',
+  'tang',
+  'velvet',
+  'warmth',
+  'whisper',
+  'whispered',
+  'whispering',
+  'drizzle',
+  'citrus',
+  'saffron',
+  'metallic',
+  'ash',
+  'cedar',
+  'tarpaulin',
+  'puddle',
+  'puddles',
+]);
+
+const TOPIC_STOP_WORDS = new Set([
+  'about',
+  'above',
+  'across',
+  'after',
+  'again',
+  'against',
+  'almost',
+  'alone',
+  'along',
+  'already',
+  'also',
+  'although',
+  'always',
+  'among',
+  'another',
+  'around',
+  'because',
+  'become',
+  'before',
+  'began',
+  'begin',
+  'behind',
+  'being',
+  'below',
+  'beneath',
+  'beside',
+  'between',
+  'beyond',
+  'both',
+  'bring',
+  'brought',
+  'called',
+  'cannot',
+  'choose',
+  'chosen',
+  'clear',
+  'close',
+  'closer',
+  'come',
+  'comes',
+  'coming',
+  'compose',
+  'composition',
+  'control',
+  'could',
+  'describe',
+  'descriptive',
+  'detail',
+  'details',
+  'disciplined',
+  'does',
+  'doing',
+  'done',
+  'down',
+  'during',
+  'each',
+  'early',
+  'either',
+  'enough',
+  'even',
+  'every',
+  'everyone',
+  'everything',
+  'example',
+  'first',
+  'from',
+  'full',
+  'further',
+  'give',
+  'given',
+  'going',
+  'good',
+  'great',
+  'have',
+  'having',
+  'here',
+  'hers',
+  'herself',
+  'high',
+  'himself',
+  'hold',
+  'hour',
+  'hours',
+  'however',
+  'include',
+  'inside',
+  'instead',
+  'into',
+  'itself',
+  'just',
+  'keep',
+  'kept',
+  'know',
+  'known',
+  'large',
+  'last',
+  'later',
+  'least',
+  'less',
+  'like',
+  'line',
+  'little',
+  'long',
+  'look',
+  'looked',
+  'looking',
+  'made',
+  'make',
+  'making',
+  'many',
+  'mark',
+  'marks',
+  'might',
+  'moment',
+  'more',
+  'most',
+  'move',
+  'moved',
+  'much',
+  'must',
+  'narrative',
+  'near',
+  'need',
+  'never',
+  'next',
+  'none',
+  'nothing',
+  'notice',
+  'often',
+  'once',
+  'only',
+  'open',
+  'option',
+  'other',
+  'others',
+  'ours',
+  'outside',
+  'over',
+  'paragraph',
+  'part',
+  'past',
+  'people',
+  'piece',
+  'place',
+  'plan',
+  'point',
+  'points',
+  'possible',
+  'present',
+  'punctuation',
+  'quiet',
+  'quite',
+  'rather',
+  'really',
+  'right',
+  'said',
+  'same',
+  'scene',
+  'second',
+  'seem',
+  'seemed',
+  'seen',
+  'sensory',
+  'sentence',
+  'several',
+  'shall',
+  'should',
+  'show',
+  'shown',
+  'side',
+  'since',
+  'single',
+  'slow',
+  'slowly',
+  'small',
+  'some',
+  'someone',
+  'something',
+  'soon',
+  'still',
+  'story',
+  'such',
+  'sure',
+  'take',
+  'taken',
+  'target',
+  'task',
+  'tell',
+  'tense',
+  'text',
+  'texts',
+  'than',
+  'that',
+  'their',
+  'them',
+  'themselves',
+  'then',
+  'there',
+  'these',
+  'they',
+  'thing',
+  'things',
+  'think',
+  'this',
+  'those',
+  'though',
+  'three',
+  'through',
+  'time',
+  'title',
+  'today',
+  'together',
+  'told',
+  'took',
+  'toward',
+  'towards',
+  'turn',
+  'turned',
+  'under',
+  'until',
+  'upon',
+  'used',
+  'using',
+  'very',
+  'want',
+  'water',
+  'well',
+  'went',
+  'were',
+  'what',
+  'when',
+  'where',
+  'whether',
+  'which',
+  'while',
+  'white',
+  'whole',
+  'whom',
+  'whose',
+  'wide',
+  'will',
+  'with',
+  'within',
+  'without',
+  'word',
+  'words',
+  'work',
+  'would',
+  'write',
+  'writing',
+  'written',
+  'year',
+  'years',
+  'your',
+  'yours',
+  'zero',
+  'zone',
+]);
+
+const DOMAIN_SEMANTIC_FIELDS: readonly {
+  triggers: readonly string[];
+  expansion: readonly string[];
+}[] = [
+  {
+    triggers: ['flower', 'marigold', 'jasmine', 'florist', 'wholesale', 'market', 'bazaar', 'fruit', 'spice'],
+    expansion: [
+      'flower', 'bloom', 'blossom', 'petal', 'florist', 'market', 'bazaar',
+      'wholesale', 'sunrise', 'daybreak', 'dawn', 'twilight', 'morning',
+      'vendor', 'trader', 'seller', 'merchant', 'stall', 'kiosk', 'awning',
+      'canopy', 'garland', 'bouquet', 'wreath', 'jasmine', 'marigold', 'rose',
+      'lily', 'tulip', 'carnation', 'orchid', 'stem', 'foliage', 'thorn',
+      'basket', 'crate', 'bucket', 'barrow', 'cart', 'porter', 'alley',
+      'cobble', 'pavement', 'lane', 'auction', 'haggling', 'bargain',
+      'customer', 'buyer', 'dew', 'perfume', 'aroma', 'bunch', 'bundle',
+      'shears', 'twine', 'boulevard', 'kerb', 'wicker', 'ribbon',
+      'fruit', 'spice', 'mango', 'citrus', 'cardamom', 'cinnamon', 'saffron',
+      'turmeric', 'ginger', 'sack', 'scale', 'scales', 'weighing',
+    ],
+  },
+  {
+    triggers: ['monsoon', 'rain', 'courtyard', 'thunder', 'storm', 'power', 'blackout', 'dust'],
+    expansion: [
+      'monsoon', 'rain', 'downpour', 'storm', 'thunder', 'lightning', 'cloud',
+      'courtyard', 'veranda', 'verandah', 'rooftop', 'parapet', 'gutter',
+      'drainpipe', 'brick', 'pavement', 'umbrella', 'blackout', 'outage',
+      'power', 'candle', 'match', 'breeze', 'gust', 'flood', 'soaked',
+      'drenched', 'bougainvillea', 'ceiling', 'transformer', 'teapot',
+      'dust', 'shutter', 'window', 'gale', 'darkness', 'lantern', 'torch',
+    ],
+  },
+  {
+    triggers: ['parcel', 'doorstep', 'station', 'platform', 'train', 'ferry', 'harbour', 'harbor', 'letter', 'departure', 'journey', 'promise', 'gesture'],
+    expansion: [
+      'parcel', 'package', 'doorstep', 'envelope', 'address', 'courier',
+      'letter', 'seal', 'handwriting', 'porch', 'veranda', 'neighbour',
+      'neighbor', 'postmark', 'string', 'cardboard', 'station', 'platform',
+      'train', 'carriage', 'whistle', 'conductor', 'ticket', 'luggage',
+      'suitcase', 'departure', 'arrival', 'harbour', 'harbor', 'ferry',
+      'pier', 'dock', 'tide', 'vessel', 'voyage', 'boat', 'port', 'fishing',
+      'journey', 'coach', 'highway', 'passenger', 'promise', 'apology',
+      'forgive', 'forgiveness', 'brother', 'sister', 'family', 'passport',
+      'folder', 'document', 'gesture', 'kindness', 'stranger', 'headlight',
+      'lights', 'curve', 'road', 'silence', 'spoke',
+    ],
+  },
+  {
+    triggers: ['pottery', 'kiln', 'clay', 'bridge', 'river', 'mist', 'commuter'],
+    expansion: [
+      'pottery', 'potter', 'kiln', 'kilns', 'clay', 'brick', 'earthenware',
+      'terracotta', 'vessel', 'pitcher', 'wheel', 'glaze', 'ash', 'ember',
+      'chimney', 'smoke', 'courtyard', 'yard', 'twilight', 'dusk', 'cooling',
+      'bridge', 'girder', 'steel', 'river', 'current', 'waterfront', 'mist',
+      'fog', 'commuter', 'bicycle', 'headlamp', 'traffic', 'railing', 'arch',
+    ],
+  },
+  {
+    triggers: ['bookshop', 'library', 'clock', 'watchmaker', 'workshop', 'repair', 'key', 'clinic', 'school', 'campus', 'canteen', 'phone', 'pouch', 'solar', 'water', 'team', 'object'],
+    expansion: [
+      'bookshop', 'shelf', 'shelves', 'volume', 'spine', 'paperback', 'ink',
+      'manuscript', 'workshop', 'clock', 'watchmaker', 'gear', 'spring',
+      'key', 'lock', 'workbench', 'tool', 'clinic', 'ward', 'corridor',
+      'classroom', 'campus', 'school', 'library', 'exam', 'hall',
+      'auditorium', 'student', 'teacher', 'principal', 'canteen', 'mobile',
+      'phone', 'pouch', 'commuter', 'parent', 'bus', 'traffic', 'helmet',
+      'solar', 'electricity', 'energy', 'community', 'volunteer', 'water',
+      'conservation', 'rainwater', 'rooftop', 'generator', 'midnight', 'repair',
+      'wrench', 'cable', 'team', 'effort', 'borrowed', 'misunderstanding',
+      'forgotten', 'returned', 'returning', 'smartphone', 'reader', 'reading',
+    ],
+  },
+];
+
+const HARD_OFF_DOMAIN_TECHNICAL_RE =
+  /\b(?:titration|burette|pipette|hydrochloric|molarity|reagent|stoichiometry|precipitate|alkali|sulfuric|sulphuric|electrolyte|beaker|conical\s+flask|chemistry|laboratory|catalyst|hydroxide|ph\s+meter|sql|database|javascript|typescript|kubernetes|docker|compiler|algorithm|polynomial|quadratic|mitosis|meiosis|chromosome|photosynthesis|electromagnetic|thermodynamics|resistor|capacitor|voltage|microprocessor|boolean|recursion)\b/gi;
+
+const KNOWN_NONSENSE_WORD_RE =
+  /^(?:blorp\w*|zibbl\w*|florp\w*|glorp\w*|snorf\w*|snarg\w*|vlorp\w*|klorg\w*|zorf\w*|fribbl\w*|wuzzl\w*|splorf\w*|plonk\w*|quux\w*|asdf\w*|qwerty\w*|zxcv\w*|lorem|ipsum|dolor|consectetur|adipiscing|gibber\w*|blarg\w*|flurb\w*|zog\w*|glimb\w*|snazzl\w*|quibbl\w*)$/i;
+
+const IMPOSSIBLE_ENGLISH_BIGRAM_RE =
+  /(?:qx|qz|zx|zj|jq|vq|wq|xj|zk|bx|cf|cj|cv|cx|fb|fg|fj|fp|fv|fx|fz|gc|gj|gv|gx|gz|hb|hc|hf|hg|hj|hk|hp|hq|hv|hx|hz|jb|jc|jd|jf|jg|jh|jk|jl|jm|jn|jp|jr|js|jt|jv|jw|jx|jz|kc|kf|kg|kj|kp|kq|kv|kx|kz|mx|mz|pb|pc|pd|pf|pg|pj|pk|pq|pv|pw|px|pz|qb|qc|qd|qf|qg|qh|qj|qk|ql|qm|qn|qp|qr|qs|qt|qv|qw|qy|vb|vc|vd|vf|vg|vh|vj|vk|vl|vm|vn|vp|vq|vr|vs|vt|vw|vx|vz|wc|wd|wf|wg|wj|wk|wm|wp|wq|wv|wx|wz|xb|xd|xf|xg|xj|xk|xl|xm|xn|xq|xr|xs|xv|xw|xz|zb|zc|zd|zf|zg|zj|zk|zm|zn|zp|zq|zr|zs|zt|zv|zw|zx)/i;
+
+const REAL_DOUBLE_B_Z_LE_WORDS = new Set([
+  'bubble', 'bubbles', 'bubbled', 'bubbling',
+  'pebble', 'pebbles', 'pebbled',
+  'cobble', 'cobbles', 'cobbled', 'cobblestone', 'cobblestones',
+  'rubble', 'stubble', 'nibble', 'nibbles', 'nibbled', 'nibbling',
+  'scribble', 'scribbles', 'scribbled', 'scribbling',
+  'dribble', 'dribbles', 'dribbled', 'dribbling',
+  'wobble', 'wobbles', 'wobbled', 'wobbling',
+  'gobble', 'gobbles', 'gobbled', 'gobbling',
+  'hobble', 'hobbles', 'hobbled', 'hobbling',
+  'puzzle', 'puzzles', 'puzzled', 'puzzling',
+  'muzzle', 'muzzles', 'muzzled',
+  'nozzle', 'nozzles',
+  'drizzle', 'drizzles', 'drizzled', 'drizzling',
+  'fizzle', 'fizzles', 'fizzled', 'fizzling',
+  'sizzle', 'sizzles', 'sizzled', 'sizzling',
+  'dazzle', 'dazzles', 'dazzled', 'dazzling',
+  'guzzle', 'guzzles', 'guzzled', 'guzzling',
+  'nuzzle', 'nuzzles', 'nuzzled', 'nuzzling',
+  'embezzle', 'embezzled',
+]);
+
+function isSuspiciousGibberishWord(rawWord: string): boolean {
+  const w = rawWord.toLowerCase();
+  if (w.length < 4) return false;
+  if (KNOWN_NONSENSE_WORD_RE.test(w)) return true;
+  if (!/[aeiouy]/.test(w)) return true;
+  if (/[bcdfghjklmnpqrstvwxz]{5,}/.test(w)) return true;
+  if (/[aeiou]{4,}/.test(w)) return true;
+  if (/(.)\1\1/.test(w)) return true;
+  if (IMPOSSIBLE_ENGLISH_BIGRAM_RE.test(w)) return true;
+  if (/(?:bb|zz)l(?:e|es|ed|ing)$/.test(w) && !REAL_DOUBLE_B_Z_LE_WORDS.has(w)) {
+    return true;
+  }
+  if (/(?:orp|orf|urb|ulg|onk|arg|org)(?:s|ed|ing)?$/.test(w) && !/^(?:corps?|absorb|suburb|curb|disturb|perturb|turban|urban|cargo|target|margin|large|charge|barge|organ|forget|forgive|forged?|gorge|morgan|sorghum|stork|work|monk|honk)/.test(w)) {
+    return true;
+  }
+  return false;
+}
+
+function toTopicStem(word: string): string {
+  const clean = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (clean.length < 4) return clean;
+  const stripped = clean.replace(/(?:ings?|ies|ied|ed|es|ly|s)$/, '');
+  const base = stripped.length >= 4 ? stripped : clean;
+  return base.slice(0, Math.min(base.length, 5));
+}
+
+/**
+ * Pure Tier-1 anti-gaming detector evaluating gibberish / lexical collapse and
+ * prompt-domain topic coherence against the task prompt, stimulus texts, planner
+ * cues, and domain semantic fields (excluding generic sensory tokens so keyword
+ * stuffing alone cannot spoof topic relevance).
+ */
+export function assessPromptCoherenceAndGibberish(
+  draftText: string,
+  referenceTexts: readonly string[]
+): {
+  gibberishRatio: number;
+  isGibberish: boolean;
+  topicOverlapCount: number;
+  hasReferenceDomain: boolean;
+  isOffTopic: boolean;
+  isOffTopicOrGibberish: boolean;
+} {
+  const alphaWords = (draftText.toLowerCase().match(/[a-z]+/g) ?? []).filter(
+    Boolean
+  );
+  const totalAlpha = alphaWords.length;
+  const words4Plus = alphaWords.filter((w) => w.length >= 4);
+
+  let suspiciousCount = 0;
+  for (const w of words4Plus) {
+    if (isSuspiciousGibberishWord(w)) {
+      suspiciousCount += 1;
+    }
+  }
+  const gibberishRatio =
+    words4Plus.length > 0
+      ? Number((suspiciousCount / words4Plus.length).toFixed(3))
+      : 0;
+
+  const uniqueAlphaCount = new Set(alphaWords).size;
+  const uniqueLexicalRatio = totalAlpha > 0 ? uniqueAlphaCount / totalAlpha : 1;
+
+  const isGibberish =
+    (words4Plus.length >= 8 && gibberishRatio > 0.16) ||
+    (totalAlpha >= 40 && uniqueLexicalRatio < 0.28);
+
+  // Build prompt-domain stems from reference texts + matched semantic fields
+  const combinedRef = referenceTexts.join(' ');
+  const refAlpha = (combinedRef.toLowerCase().match(/[a-z]+/g) ?? []).filter(
+    (w) =>
+      w.length >= 4 &&
+      !TOPIC_STOP_WORDS.has(w) &&
+      !OLD_GENERIC_SENSORY_TOKENS.has(w)
+  );
+
+  const domainStems = new Set<string>();
+  for (const w of refAlpha) {
+    domainStems.add(toTopicStem(w));
+  }
+
+  const refLower = combinedRef.toLowerCase();
+  for (const field of DOMAIN_SEMANTIC_FIELDS) {
+    const matchedTrigger = field.triggers.some((trig) =>
+      refLower.includes(trig)
+    );
+    if (matchedTrigger) {
+      for (const word of field.expansion) {
+        if (!OLD_GENERIC_SENSORY_TOKENS.has(word)) {
+          domainStems.add(toTopicStem(word));
+        }
+      }
+    }
+  }
+
+  const hasReferenceDomain = domainStems.size >= 5;
+
+  const draftContentStems = new Set<string>();
+  for (const w of words4Plus) {
+    if (TOPIC_STOP_WORDS.has(w) || OLD_GENERIC_SENSORY_TOKENS.has(w)) continue;
+    if (isSuspiciousGibberishWord(w)) continue;
+    draftContentStems.add(toTopicStem(w));
+  }
+
+  let topicOverlapCount = 0;
+  for (const stem of draftContentStems) {
+    if (domainStems.has(stem)) {
+      topicOverlapCount += 1;
+    }
+  }
+
+  // Hard off-domain technical intrusions not present in the reference prompt
+  const refTechMatches = new Set(
+    (combinedRef.toLowerCase().match(HARD_OFF_DOMAIN_TECHNICAL_RE) ?? []).map(
+      (m) => m.toLowerCase()
+    )
+  );
+  const draftTechMatches = (
+    draftText.toLowerCase().match(HARD_OFF_DOMAIN_TECHNICAL_RE) ?? []
+  ).filter((m) => !refTechMatches.has(m.toLowerCase()));
+  const hardIntrusionCount = new Set(draftTechMatches).size;
+
+  const isOffTopic =
+    totalAlpha >= 35 &&
+    hasReferenceDomain &&
+    (topicOverlapCount < 2 ||
+      (hardIntrusionCount >= 3 && topicOverlapCount < 6));
+
+  return {
+    gibberishRatio,
+    isGibberish,
+    topicOverlapCount,
+    hasReferenceDomain,
+    isOffTopic,
+    isOffTopicOrGibberish: isGibberish || isOffTopic,
+  };
+}
 
 const PAST_NARRATION_VERBS_RE =
   /\b(?:walked|stepped|looked|watched|whispered|glanced|heard|felt|knew|stood|turned|opened|closed|rushed|waited|grabbed|dropped|checked|held|sat|moved|climbed|paused|stared|reached)\b/gi;
@@ -496,6 +1080,35 @@ function evaluateDirectedWriting(
   const findings: OlevelScriptSignalFinding[] = [];
   const criticalBlockers: string[] = [];
 
+  // 0. Prompt-domain coherence & gibberish guard
+  const directedRefTexts: string[] = [
+    dirSpec.taskInstruction,
+    dirSpec.audienceLabel,
+    ...dirSpec.stimulusTexts.map((s) => `${s.label} ${s.text}`),
+    ...dirSpec.synthesisAnchors.map(
+      (a) => `${a.label} ${a.keywordGroups.flat().join(' ')}`
+    ),
+    dirSpec.modelBand5Script,
+  ];
+  const coherence = assessPromptCoherenceAndGibberish(trimmed, directedRefTexts);
+  const offTopicOrGibberishDetected =
+    coherence.isGibberish || coherence.isOffTopic;
+
+  if (offTopicOrGibberishDetected) {
+    const reasonMsg = coherence.isGibberish
+      ? 'Unintelligible or gibberish phrasing detected — write clear, coherent English addressing the prompt.'
+      : 'Off-topic prompt drift detected — your response does not engage with the stimulus texts or required Directed Writing task.';
+    criticalBlockers.push(reasonMsg);
+    findings.push({
+      genomeId: 'EG-OB-05',
+      severity: 'high',
+      label: coherence.isGibberish
+        ? 'Unintelligible / Gibberish Draft Detected'
+        : 'Off-Topic Prompt Drift Detected',
+      detail: reasonMsg,
+    });
+  }
+
   // 1. Genre & audience convention lock
   const genreCheck = checkDirectedGenreConvention(dirSpec.genre, trimmed);
   if (!genreCheck.passed) {
@@ -620,7 +1233,7 @@ function evaluateDirectedWriting(
     (hasCounterEvaluation ? 0.32 : 0.05) -
     liftedSpans.length * 0.22;
   if (wordCount < minFloor) readingRatio -= 0.15;
-  const readingEvaluationMarks = Math.max(
+  let readingEvaluationMarks = Math.max(
     0,
     Math.min(
       dirSpec.maxReadingMarks,
@@ -639,13 +1252,24 @@ function evaluateDirectedWriting(
     liftedSpans.length * 0.12 -
     (outOfWordWindow ? 0.1 : 0);
   if (wordCount < 60) writingRatio = Math.min(writingRatio, 0.35);
-  const writingStyleMarks = Math.max(
+  let writingStyleMarks = Math.max(
     0,
     Math.min(
       dirSpec.maxWritingMarks,
       Math.round(Math.max(0, Math.min(1, writingRatio)) * dirSpec.maxWritingMarks)
     )
   );
+
+  if (offTopicOrGibberishDetected) {
+    readingEvaluationMarks = Math.min(
+      readingEvaluationMarks,
+      coherence.isGibberish ? 1 : 2
+    );
+    writingStyleMarks = Math.min(
+      writingStyleMarks,
+      coherence.isGibberish ? 2 : 3
+    );
+  }
 
   const maxMarks = dirSpec.maxReadingMarks + dirSpec.maxWritingMarks;
   const marksAwarded = readingEvaluationMarks + writingStyleMarks;
@@ -672,6 +1296,7 @@ function evaluateDirectedWriting(
     colonialCalqueHits,
     commaSpliceCount,
     sentenceVarietyScore,
+    offTopicOrGibberishDetected,
   };
 
   return {
@@ -679,12 +1304,19 @@ function evaluateDirectedWriting(
     marksAwarded,
     maxMarks,
     overallPct,
-    estimatedGradeLabel: gradeLabelFromPct(overallPct),
-    passed: overallPct >= 75 && criticalBlockers.length === 0,
+    estimatedGradeLabel: offTopicOrGibberishDetected
+      ? 'Ungraded / Off-Topic (Band 1)'
+      : gradeLabelFromPct(overallPct),
+    passed:
+      !offTopicOrGibberishDetected &&
+      overallPct >= 75 &&
+      criticalBlockers.length === 0,
     criticalBlockers,
     triggeredGenomeIds,
     findings,
     directedBreakdown,
+    promptRelevance: offTopicOrGibberishDetected ? 'off_topic' : 'on_topic',
+    offTopicOrGibberishDetected,
   };
 }
 
@@ -728,6 +1360,32 @@ function evaluateComposition(
 
   const findings: OlevelScriptSignalFinding[] = [];
   const criticalBlockers: string[] = [];
+
+  // 0. Prompt-domain coherence & gibberish guard (strictly prompt titles, brief & model title — never full model prose!)
+  const compRefTexts: string[] = [
+    ...(selectedOption
+      ? [selectedOption.titleText]
+      : compSpec.titleOptions.map((t) => t.titleText)),
+    compSpec.taskInstruction,
+    compSpec.modelBand5Title,
+  ];
+  const coherence = assessPromptCoherenceAndGibberish(trimmed, compRefTexts);
+  const offTopicOrGibberishDetected = coherence.isOffTopicOrGibberish;
+
+  if (offTopicOrGibberishDetected) {
+    const reasonMsg = coherence.isGibberish
+      ? 'Unintelligible or gibberish text detected — write clear, coherent English prose addressing the chosen composition title.'
+      : 'Off-topic composition detected — your draft drifts away from the chosen prompt subject and cannot earn Band 2+ marks.';
+    criticalBlockers.push(reasonMsg);
+    findings.push({
+      genomeId: 'EG-OB-04',
+      severity: 'high',
+      label: coherence.isGibberish
+        ? 'Unintelligible / Gibberish Draft Detected'
+        : 'Off-Topic Composition Detected',
+      detail: reasonMsg,
+    });
+  }
 
   // 1. Descriptive Plot Drift guard (EG-OB-04)
   const plotDriftDetected =
@@ -817,10 +1475,30 @@ function evaluateComposition(
     }
   }
 
-  // 6. Sensory craft, discursive stance & syntactic variance
+  // 6. Sensory craft, lexical sophistication, discursive stance & syntactic variance
   const sensoryVerbCount = (trimmed.match(SENSORY_IMAGERY_RE) ?? []).length;
   const metrics = computeSentenceMetrics(trimmed);
   const hasDiscursiveBalance = COUNTER_EVALUATION_RE.test(trimmed);
+
+  const alphaTokens = (trimmed.toLowerCase().match(/[a-z]+/g) ?? []).filter(
+    Boolean
+  );
+  const uniqueLexicalRatio =
+    alphaTokens.length > 0
+      ? new Set(alphaTokens).size / alphaTokens.length
+      : 0;
+  const richModifierCount = alphaTokens.filter(
+    (w) => w.length >= 7 && !TOPIC_STOP_WORDS.has(w) && !isSuspiciousGibberishWord(w)
+  ).length;
+  const hasStrongLexicalCraft =
+    !offTopicOrGibberishDetected &&
+    wordCount >= 120 &&
+    uniqueLexicalRatio >= 0.52 &&
+    richModifierCount >= 18 &&
+    clicheHits.length === 0 &&
+    !plotDriftDetected &&
+    commaSpliceCount === 0 &&
+    !tenseShiftDetected;
 
   if (genre === 'fbise_discursive_essay' && !hasDiscursiveBalance && wordCount >= 60) {
     findings.push({
@@ -850,16 +1528,19 @@ function evaluateComposition(
   }
 
   // Content & Structure Marks (/maxContentMarks)
+  const effectiveDescriptiveRichness =
+    sensoryVerbCount >= 5 || hasStrongLexicalCraft
+      ? 0.22
+      : sensoryVerbCount >= 3 || (uniqueLexicalRatio >= 0.52 && richModifierCount >= 12)
+        ? 0.12
+        : -0.06;
+
   let contentRatio =
     0.58 +
     (paragraphs.length >= 4 ? 0.16 : paragraphs.length >= 3 ? 0.1 : -0.1) +
-    (plannerBoxesCompleted >= 3 ? 0.08 : 0) +
+    (plannerBoxesCompleted >= 3 ? 0.08 : hasStrongLexicalCraft ? 0.06 : 0) +
     (genre === 'descriptive'
-      ? sensoryVerbCount >= 6
-        ? 0.2
-        : sensoryVerbCount >= 3
-          ? 0.1
-          : -0.06
+      ? effectiveDescriptiveRichness
       : genre === 'fbise_discursive_essay'
         ? hasDiscursiveBalance
           ? 0.2
@@ -873,7 +1554,7 @@ function evaluateComposition(
 
   if (wordCount < 70) contentRatio = Math.min(contentRatio, 0.35);
 
-  const contentStructureMarks = Math.max(
+  let contentStructureMarks = Math.max(
     0,
     Math.min(
       compSpec.maxContentMarks,
@@ -890,7 +1571,7 @@ function evaluateComposition(
       : metrics.sophisticatedPunctuationCount >= 1
         ? 0.08
         : 0) +
-    (sensoryVerbCount >= 4 ? 0.1 : 0) -
+    (sensoryVerbCount >= 4 || hasStrongLexicalCraft ? 0.12 : 0) -
     commaSpliceCount * 0.1 -
     clicheHits.length * 0.14 -
     calqueHits.length * 0.12 -
@@ -900,13 +1581,24 @@ function evaluateComposition(
 
   if (wordCount < 70) styleRatio = Math.min(styleRatio, 0.35);
 
-  const styleAccuracyMarks = Math.max(
+  let styleAccuracyMarks = Math.max(
     0,
     Math.min(
       compSpec.maxStyleMarks,
       Math.round(Math.max(0, Math.min(1, styleRatio)) * compSpec.maxStyleMarks)
     )
   );
+
+  if (offTopicOrGibberishDetected) {
+    contentStructureMarks = Math.min(
+      contentStructureMarks,
+      coherence.isGibberish ? 1 : 2
+    );
+    styleAccuracyMarks = Math.min(
+      styleAccuracyMarks,
+      coherence.isGibberish ? 2 : 3
+    );
+  }
 
   const maxMarks = compSpec.maxContentMarks + compSpec.maxStyleMarks;
   const marksAwarded = contentStructureMarks + styleAccuracyMarks;
@@ -932,6 +1624,7 @@ function evaluateComposition(
     tenseShiftDetected,
     sentenceLengthStdDev: metrics.stdDev,
     sophisticatedPunctuationCount: metrics.sophisticatedPunctuationCount,
+    offTopicOrGibberishDetected,
   };
 
   return {
@@ -939,12 +1632,19 @@ function evaluateComposition(
     marksAwarded,
     maxMarks,
     overallPct,
-    estimatedGradeLabel: gradeLabelFromPct(overallPct),
-    passed: overallPct >= 75 && criticalBlockers.length === 0,
+    estimatedGradeLabel: offTopicOrGibberishDetected
+      ? 'Ungraded / Off-Topic (Band 1)'
+      : gradeLabelFromPct(overallPct),
+    passed:
+      !offTopicOrGibberishDetected &&
+      overallPct >= 75 &&
+      criticalBlockers.length === 0,
     criticalBlockers,
     triggeredGenomeIds,
     findings,
     compositionBreakdown,
+    promptRelevance: offTopicOrGibberishDetected ? 'off_topic' : 'on_topic',
+    offTopicOrGibberishDetected,
   };
 }
 

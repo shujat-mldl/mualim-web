@@ -43,6 +43,13 @@ import {
   type SaveOlevelLessonStageResult,
 } from '@/lib/olevel/actions';
 import {
+  buildOlevelLessonDraftKey,
+  clearAllOlevelDraftSnapshots,
+  loadOlevelDraftSnapshot,
+  removeOlevelDraftSnapshot,
+  saveOlevelDraftSnapshot,
+} from '@/lib/olevel/draft-autosave';
+import {
   analyzeOlevelScriptSignals,
   computeOlevelLessonCompletionPct,
   normalizeOlevelCompletedStages,
@@ -115,12 +122,55 @@ export function OlevelLessonWorkspaceClient({
   // Stage 3 command-word triage
   const [triagePicks, setTriagePicks] = useState<Record<string, string>>({});
 
-  // Stage 4 timed script & optional spoken defense
-  const [scriptDraft, setScriptDraft] = useState('');
-  const [spokenDefenseDraft, setSpokenDefenseDraft] = useState('');
+  // Stage 4 timed script & optional spoken defense (hydrated from masteryPayload)
+  const savedMasteryPayload = initialProgress.masteryPayload ?? null;
+  const isLegacyTimedStudio = Boolean(
+    authoredLesson &&
+      !authoredLesson.content.boardOralStudio &&
+      !authoredLesson.content.paper2Studio &&
+      !authoredLesson.content.paper1Studio
+  );
+  const lessonDraftKey = useMemo(
+    () => buildOlevelLessonDraftKey(slot.id),
+    [slot.id]
+  );
+  const [scriptDraft, setScriptDraft] = useState(
+    () => savedMasteryPayload?.scriptText ?? ''
+  );
+  const [spokenDefenseDraft, setSpokenDefenseDraft] = useState(
+    () => savedMasteryPayload?.spokenDefenseText ?? ''
+  );
+  const [draftStatusLabel, setDraftStatusLabel] = useState<string | null>(null);
+  const hasHydratedDraftRef = useRef(false);
   const [showModelScript, setShowModelScript] = useState(false);
   const [studioResult, setStudioResult] =
-    useState<SaveOlevelLessonStageResult | null>(null);
+    useState<SaveOlevelLessonStageResult | null>(() => {
+      if (!savedMasteryPayload) return null;
+      const hasEval = Boolean(
+        savedMasteryPayload.signalAnalysis ||
+          savedMasteryPayload.paper1Evaluation ||
+          savedMasteryPayload.paper2Evaluation ||
+          savedMasteryPayload.boardOralEvaluation ||
+          savedMasteryPayload.spokenRehearsalFeedback
+      );
+      if (!hasEval) return null;
+      return {
+        ok: true,
+        completedStages: normalizeOlevelCompletedStages(
+          initialProgress.completedStages
+        ),
+        stagePassed: initialProgress.masteryPassed,
+        scorePct: initialProgress.masteryScorePct ?? undefined,
+        estimatedGradeLabel: initialProgress.estimatedGradeLabel ?? undefined,
+        signalAnalysis: savedMasteryPayload.signalAnalysis,
+        paper1Evaluation: savedMasteryPayload.paper1Evaluation,
+        paper2Evaluation: savedMasteryPayload.paper2Evaluation,
+        boardOralEvaluation: savedMasteryPayload.boardOralEvaluation,
+        spokenRehearsalFeedback: savedMasteryPayload.spokenRehearsalFeedback,
+        anchorHits: savedMasteryPayload.anchorHits,
+        xpAwarded: 0,
+      };
+    });
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [audioError, setAudioError] = useState<string | null>(null);
@@ -143,6 +193,7 @@ export function OlevelLessonWorkspaceClient({
       recorderRef.current?.cancel();
       setIsRecording(false);
       stopSpeechPlayback();
+      clearAllOlevelDraftSnapshots();
     });
     return () => {
       unsubUrdu();
@@ -151,6 +202,52 @@ export function OlevelLessonWorkspaceClient({
       stopSpeechPlayback();
     };
   }, []);
+
+  useEffect(() => {
+    if (!isLegacyTimedStudio) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const snap = loadOlevelDraftSnapshot<{
+        scriptDraft?: string;
+        spokenDefenseDraft?: string;
+      }>(lessonDraftKey);
+      if (snap?.payload) {
+        if (
+          typeof snap.payload.scriptDraft === 'string' &&
+          snap.payload.scriptDraft.trim().length > 0
+        ) {
+          setScriptDraft(snap.payload.scriptDraft);
+        }
+        if (
+          typeof snap.payload.spokenDefenseDraft === 'string' &&
+          snap.payload.spokenDefenseDraft.trim().length > 0
+        ) {
+          setSpokenDefenseDraft(snap.payload.spokenDefenseDraft);
+        }
+        setDraftStatusLabel('Saved draft restored');
+      }
+      hasHydratedDraftRef.current = true;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isLegacyTimedStudio, lessonDraftKey]);
+
+  useEffect(() => {
+    if (!isLegacyTimedStudio || !hasHydratedDraftRef.current) return;
+    if (!scriptDraft.trim() && !spokenDefenseDraft.trim()) return;
+    const timer = window.setTimeout(() => {
+      const ok = saveOlevelDraftSnapshot(lessonDraftKey, {
+        scriptDraft,
+        spokenDefenseDraft,
+      });
+      if (ok) {
+        setDraftStatusLabel('Auto-saved locally');
+      }
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [isLegacyTimedStudio, lessonDraftKey, scriptDraft, spokenDefenseDraft]);
 
   useEffect(() => {
     if (!recallStarted || recallResult) return;
@@ -238,6 +335,8 @@ export function OlevelLessonWorkspaceClient({
       }
       setStudioResult(res);
       setCompletedStages(res.completedStages);
+      removeOlevelDraftSnapshot(lessonDraftKey);
+      setDraftStatusLabel(null);
       showToast(
         res.stagePassed
           ? `Stage 4 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
@@ -262,6 +361,7 @@ export function OlevelLessonWorkspaceClient({
       }
       setStudioResult(res);
       setCompletedStages(res.completedStages);
+      removeOlevelDraftSnapshot(lessonDraftKey);
       showToast(
         res.stagePassed
           ? `Paper 1 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
@@ -286,6 +386,7 @@ export function OlevelLessonWorkspaceClient({
       }
       setStudioResult(res);
       setCompletedStages(res.completedStages);
+      removeOlevelDraftSnapshot(lessonDraftKey);
       showToast(
         res.stagePassed
           ? `Paper 2 Mastery Passed (${res.scorePct}% · ${res.estimatedGradeLabel})!`
@@ -942,18 +1043,32 @@ export function OlevelLessonWorkspaceClient({
           />
         ) : paper2Studio ? (
           <OlevelPaper2WritingCompositionStudio
+            lessonId={slot.id}
             spec={paper2Studio}
             isSubmitting={isPending}
             evaluation={studioResult?.paper2Evaluation ?? null}
+            initialMasteryPayload={initialProgress.masteryPayload ?? null}
+            spokenRehearsalFeedback={
+              studioResult?.spokenRehearsalFeedback ??
+              initialProgress.masteryPayload?.spokenRehearsalFeedback ??
+              null
+            }
             stageCompleted={completedStages.includes(3)}
             onSubmitPaper2={handleSubmitPaper2Studio}
             onProceedToStage5={() => goToStage(4)}
           />
         ) : paper1Studio ? (
           <OlevelPaper1ReadingSummaryStudio
+            lessonId={slot.id}
             spec={paper1Studio}
             isSubmitting={isPending}
             evaluation={studioResult?.paper1Evaluation ?? null}
+            initialMasteryPayload={initialProgress.masteryPayload ?? null}
+            spokenRehearsalFeedback={
+              studioResult?.spokenRehearsalFeedback ??
+              initialProgress.masteryPayload?.spokenRehearsalFeedback ??
+              null
+            }
             stageCompleted={completedStages.includes(3)}
             onSubmitPaper1={handleSubmitPaper1Studio}
             onProceedToStage5={() => goToStage(4)}
@@ -1027,18 +1142,25 @@ export function OlevelLessonWorkspaceClient({
                 >
                   Timed Exam Script Editor
                 </label>
-                <span
-                  className={`olevel-word-gauge mono${
-                    liveScriptSignals && liveScriptSignals.overWordLimitBy > 0
-                      ? ' is-over-limit'
-                      : ''
-                  }`}
-                >
-                  {liveScriptSignals?.wordCount ?? 0} words
-                  {timedScriptStudio.hardWordCeiling
-                    ? ` / ${timedScriptStudio.hardWordCeiling} max`
-                    : ` (target ${timedScriptStudio.targetMinWords}–${timedScriptStudio.targetMaxWords})`}
-                </span>
+                <div className="olevel-module-eyebrow">
+                  {draftStatusLabel ? (
+                    <span className="olevel-autosave-pill" role="status">
+                      {draftStatusLabel}
+                    </span>
+                  ) : null}
+                  <span
+                    className={`olevel-word-gauge mono${
+                      liveScriptSignals && liveScriptSignals.overWordLimitBy > 0
+                        ? ' is-over-limit'
+                        : ''
+                    }`}
+                  >
+                    {liveScriptSignals?.wordCount ?? 0} words
+                    {timedScriptStudio.hardWordCeiling
+                      ? ` / ${timedScriptStudio.hardWordCeiling} max`
+                      : ` (target ${timedScriptStudio.targetMinWords}–${timedScriptStudio.targetMaxWords})`}
+                  </span>
+                </div>
               </div>
 
               <textarea
@@ -1081,7 +1203,8 @@ export function OlevelLessonWorkspaceClient({
                 <div className="olevel-stimulus-card">
                   <div className="olevel-guided-path-row">
                     <span className="olevel-box-label">
-                      Optional Spoken Defense / Oral Endorsement Drill
+                      Optional 30s Spoken Reasoning Rehearsal · Sharpens
+                      analytical clarity (not tested on written 1123 papers)
                     </span>
                     <button
                       type="button"
@@ -1101,7 +1224,7 @@ export function OlevelLessonWorkspaceClient({
                           ? 'Transcribing...'
                           : isRecording
                             ? 'Stop Recording'
-                            : 'Record Oral Defense'}
+                            : 'Record Reasoning Rehearsal'}
                       </span>
                     </button>
                   </div>
@@ -1117,10 +1240,39 @@ export function OlevelLessonWorkspaceClient({
                     type="text"
                     aria-label="Spoken defense transcript or Quiet-Lab typed note"
                     className="olevel-sim-input"
-                    placeholder="Optional oral defense transcript (or Quiet-Lab typed reply)..."
+                    placeholder="Optional spoken reasoning transcript (or Quiet-Lab typed reply)..."
                     value={spokenDefenseDraft}
                     onChange={(e) => setSpokenDefenseDraft(e.target.value)}
                   />
+                  {studioResult?.spokenRehearsalFeedback?.evaluated ? (
+                    <div
+                      className={`olevel-spoken-rehearsal-feedback is-${studioResult.spokenRehearsalFeedback.reasoningStrength}`}
+                      role="status"
+                    >
+                      <div className="olevel-spoken-rehearsal-head">
+                        <span className="olevel-spoken-rehearsal-badge">
+                          {studioResult.spokenRehearsalFeedback
+                            .reasoningStrength === 'strong'
+                            ? 'Strong Spoken Reasoning'
+                            : studioResult.spokenRehearsalFeedback
+                                  .reasoningStrength === 'developing'
+                              ? 'Developing Spoken Reasoning'
+                              : 'Add Causal Reasoning'}
+                        </span>
+                        <span className="olevel-policy-chip mono">
+                          {studioResult.spokenRehearsalFeedback.wordCount}w ·{' '}
+                          {
+                            studioResult.spokenRehearsalFeedback.matchedAnchors
+                              .length
+                          }{' '}
+                          anchors
+                        </span>
+                      </div>
+                      <p className="olevel-spoken-rehearsal-note">
+                        {studioResult.spokenRehearsalFeedback.coachingNote}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 

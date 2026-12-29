@@ -36,6 +36,13 @@ import {
   type SubmitOlevelArenaMockResult,
 } from '@/lib/olevel/actions';
 import {
+  buildOlevelMockDraftKey,
+  clearAllOlevelDraftSnapshots,
+  loadOlevelDraftSnapshot,
+  removeOlevelDraftSnapshot,
+  saveOlevelDraftSnapshot,
+} from '@/lib/olevel/draft-autosave';
+import {
   advanceOlevelOralExaminerState,
   buildDeterministicOlevelOralFollowUp,
   createInitialOlevelOralState,
@@ -69,6 +76,29 @@ interface OralMessage {
   role: 'examiner' | 'candidate';
   text: string;
   durationSec?: number;
+}
+
+interface OlevelMockDraftSnapshot {
+  p1SubAnswers?: Record<string, string>;
+  p1SelectedQuotes?: string[];
+  p1OverviewText?: string;
+  p1ZoomText?: string;
+  p1SummaryText?: string;
+  p2DirectedText?: string;
+  p2SelectedTitleId?: string;
+  p2CompositionText?: string;
+  eslSummaryText?: string;
+  eslEmailText?: string;
+  eslListeningAnswers?: Record<string, string>;
+  fbiseSloAnswers?: Record<string, string>;
+  fbiseStanzaRefText?: string;
+  fbiseStanzaParaText?: string;
+  fbisePrecisTitle?: string;
+  fbisePrecisText?: string;
+  fbiseReportText?: string;
+  fbiseTranslationText?: string;
+  oralDraft?: string;
+  peerChecklistIds?: string[];
 }
 
 function countWords(text: string): number {
@@ -174,6 +204,12 @@ export function OlevelMockSimulatorClient({
   const [recentAttempts, setRecentAttempts] = useState<
     OlevelMockAttemptSummary[]
   >(bundle.recentAttempts);
+  const mockDraftKey = useMemo(
+    () => buildOlevelMockDraftKey(bundle.slot.id, formId),
+    [bundle.slot.id, formId]
+  );
+  const hasHydratedMockDraftRef = useRef(false);
+  const [mockDraftStatus, setMockDraftStatus] = useState<string | null>(null);
 
   useEffect(() => {
     if (!clockRunning || scorecard?.ok) return;
@@ -192,6 +228,7 @@ export function OlevelMockSimulatorClient({
       recorderRef.current?.cancel();
       setIsRecording(false);
       stopSpeechPlayback();
+      clearAllOlevelDraftSnapshots();
     });
     return () => {
       unsub();
@@ -201,6 +238,149 @@ export function OlevelMockSimulatorClient({
       stopSpeechPlayback();
     };
   }, []);
+
+  useEffect(() => {
+    hasHydratedMockDraftRef.current = false;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const snap = loadOlevelDraftSnapshot<OlevelMockDraftSnapshot>(mockDraftKey);
+      if (snap?.payload) {
+        const p = snap.payload;
+        if (p.p1SubAnswers) setP1SubAnswers(p.p1SubAnswers);
+        if (Array.isArray(p.p1SelectedQuotes)) {
+          setP1SelectedQuotes(p.p1SelectedQuotes);
+        }
+        if (typeof p.p1OverviewText === 'string') {
+          setP1OverviewText(p.p1OverviewText);
+        }
+        if (typeof p.p1ZoomText === 'string') setP1ZoomText(p.p1ZoomText);
+        if (typeof p.p1SummaryText === 'string') {
+          setP1SummaryText(p.p1SummaryText);
+        }
+        if (typeof p.p2DirectedText === 'string') {
+          setP2DirectedText(p.p2DirectedText);
+        }
+        if (typeof p.p2SelectedTitleId === 'string') {
+          setP2SelectedTitleId(p.p2SelectedTitleId);
+        }
+        if (typeof p.p2CompositionText === 'string') {
+          setP2CompositionText(p.p2CompositionText);
+        }
+        if (typeof p.eslSummaryText === 'string') {
+          setEslSummaryText(p.eslSummaryText);
+        }
+        if (typeof p.eslEmailText === 'string') setEslEmailText(p.eslEmailText);
+        if (p.eslListeningAnswers) setEslListeningAnswers(p.eslListeningAnswers);
+        if (p.fbiseSloAnswers) setFbiseSloAnswers(p.fbiseSloAnswers);
+        if (typeof p.fbiseStanzaRefText === 'string') {
+          setFbiseStanzaRefText(p.fbiseStanzaRefText);
+        }
+        if (typeof p.fbiseStanzaParaText === 'string') {
+          setFbiseStanzaParaText(p.fbiseStanzaParaText);
+        }
+        if (typeof p.fbisePrecisTitle === 'string') {
+          setFbisePrecisTitle(p.fbisePrecisTitle);
+        }
+        if (typeof p.fbisePrecisText === 'string') {
+          setFbisePrecisText(p.fbisePrecisText);
+        }
+        if (typeof p.fbiseReportText === 'string') {
+          setFbiseReportText(p.fbiseReportText);
+        }
+        if (typeof p.fbiseTranslationText === 'string') {
+          setFbiseTranslationText(p.fbiseTranslationText);
+        }
+        if (typeof p.oralDraft === 'string') setOralDraft(p.oralDraft);
+        if (Array.isArray(p.peerChecklistIds)) {
+          setPeerChecklistIds(p.peerChecklistIds);
+        }
+        setMockDraftStatus('Saved draft restored');
+      } else {
+        setMockDraftStatus(null);
+      }
+      hasHydratedMockDraftRef.current = true;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [mockDraftKey]);
+
+  useEffect(() => {
+    if (!hasHydratedMockDraftRef.current || scorecard?.ok) return;
+    const hasAnyInput =
+      Object.values(p1SubAnswers).some((v) => v.trim().length > 0) ||
+      p1SelectedQuotes.length > 0 ||
+      p1OverviewText.trim().length > 0 ||
+      p1ZoomText.trim().length > 0 ||
+      p1SummaryText.trim().length > 0 ||
+      p2DirectedText.trim().length > 0 ||
+      p2SelectedTitleId.trim().length > 0 ||
+      p2CompositionText.trim().length > 0 ||
+      eslSummaryText.trim().length > 0 ||
+      eslEmailText.trim().length > 0 ||
+      Object.values(eslListeningAnswers).some((v) => v.trim().length > 0) ||
+      Object.values(fbiseSloAnswers).some((v) => v.trim().length > 0) ||
+      fbiseStanzaRefText.trim().length > 0 ||
+      fbiseStanzaParaText.trim().length > 0 ||
+      fbisePrecisTitle.trim().length > 0 ||
+      fbisePrecisText.trim().length > 0 ||
+      fbiseReportText.trim().length > 0 ||
+      fbiseTranslationText.trim().length > 0 ||
+      oralDraft.trim().length > 0 ||
+      peerChecklistIds.length > 0;
+    if (!hasAnyInput) return;
+
+    const timer = window.setTimeout(() => {
+      const ok = saveOlevelDraftSnapshot<OlevelMockDraftSnapshot>(mockDraftKey, {
+        p1SubAnswers,
+        p1SelectedQuotes,
+        p1OverviewText,
+        p1ZoomText,
+        p1SummaryText,
+        p2DirectedText,
+        p2SelectedTitleId,
+        p2CompositionText,
+        eslSummaryText,
+        eslEmailText,
+        eslListeningAnswers,
+        fbiseSloAnswers,
+        fbiseStanzaRefText,
+        fbiseStanzaParaText,
+        fbisePrecisTitle,
+        fbisePrecisText,
+        fbiseReportText,
+        fbiseTranslationText,
+        oralDraft,
+        peerChecklistIds,
+      });
+      if (ok) setMockDraftStatus('Mock draft auto-saved');
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [
+    mockDraftKey,
+    scorecard?.ok,
+    p1SubAnswers,
+    p1SelectedQuotes,
+    p1OverviewText,
+    p1ZoomText,
+    p1SummaryText,
+    p2DirectedText,
+    p2SelectedTitleId,
+    p2CompositionText,
+    eslSummaryText,
+    eslEmailText,
+    eslListeningAnswers,
+    fbiseSloAnswers,
+    fbiseStanzaRefText,
+    fbiseStanzaParaText,
+    fbisePrecisTitle,
+    fbisePrecisText,
+    fbiseReportText,
+    fbiseTranslationText,
+    oralDraft,
+    peerChecklistIds,
+  ]);
 
   const sectionTabs = useMemo(() => {
     if (bundle.slot.id === 'ob8-m2') {
@@ -509,6 +689,8 @@ export function OlevelMockSimulatorClient({
 
       setClockRunning(false);
       setScorecard(res);
+      removeOlevelDraftSnapshot(mockDraftKey);
+      setMockDraftStatus(null);
       if (res.attempt) {
         setRecentAttempts((prev) => [res.attempt!, ...prev].slice(0, 10));
       }
@@ -553,6 +735,11 @@ export function OlevelMockSimulatorClient({
                   {pack.examCodeLabel}
                 </span>
                 <span className="olevel-policy-chip">{pack.formLabel}</span>
+                {mockDraftStatus ? (
+                  <span className="olevel-autosave-pill" role="status">
+                    {mockDraftStatus}
+                  </span>
+                ) : null}
               </div>
               <h1 className="lesson-stage-heading" style={{ marginTop: '4px' }}>
                 {pack.paperTitle}
@@ -589,6 +776,8 @@ export function OlevelMockSimulatorClient({
                 onClick={() => {
                   setSecondsLeft(totalSec);
                   setClockRunning(true);
+                  removeOlevelDraftSnapshot(mockDraftKey);
+                  setMockDraftStatus(null);
                 }}
               >
                 <RotateCcw size={12} aria-hidden="true" />

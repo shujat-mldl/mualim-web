@@ -6,6 +6,7 @@ import type {
   OlevelGradeSimulatorResult,
   OlevelScriptSignalAnalysis,
   OlevelScriptSignalFinding,
+  OlevelSpokenRehearsalFeedback,
   OlevelTargetGradeId,
   OlevelTaskKind,
   OlevelTrackProfile,
@@ -441,10 +442,10 @@ export function roundCambridgeWeightedMark(rawWeighted: number): number {
 
 export function mapSpeakingEndorsementGrade(rawOutOf40: number): string {
   const clamped = Math.max(0, Math.min(40, Math.round(rawOutOf40)));
-  if (clamped >= 33) return 'Grade 1 (High)';
-  if (clamped >= 26) return 'Grade 2';
-  if (clamped >= 19) return 'Grade 3';
-  if (clamped >= 12) return 'Grade 4';
+  if (clamped >= 34) return 'Grade 1 (High)';
+  if (clamped >= 28) return 'Grade 2';
+  if (clamped >= 22) return 'Grade 3';
+  if (clamped >= 15) return 'Grade 4';
   return 'Grade 5';
 }
 
@@ -735,7 +736,7 @@ export function analyzeOlevelScriptSignals(
     ) ?? []
   ).length;
   const tenseShiftDetected =
-    (taskKind === 'narrative_composition' || taskKind === 'directed_writing') &&
+    taskKind === 'narrative_composition' &&
     pastVerbCount >= 2 &&
     presentVerbCount >= 2;
 
@@ -934,5 +935,105 @@ export function analyzeOlevelScriptSignals(
     findings,
     estimatedBandPct,
     estimatedGradeLabel,
+  };
+}
+
+const SPOKEN_REHEARSAL_CAUSAL_RE =
+  /\b(?:because|therefore|since|implies|suggests|signals|demonstrates|consequently|however|although|whereas|by\s+contrasting|in\s+order\s+to|which\s+shows)\b/i;
+
+/**
+ * Pure metacognitive evaluator for the optional 30-second Spoken Reasoning
+ * Rehearsal widget across Paper 1, Paper 2, and OB1 lessons (clarifies text
+ * inference or essay angle before written drafting — not tested on written 1123 papers).
+ */
+export function evaluateOlevelSpokenReasoningRehearsal(input: {
+  transcript: string;
+  targetAnchors?: readonly string[];
+  taskContextLabel?: string;
+}): OlevelSpokenRehearsalFeedback {
+  const trimmed = (input.transcript ?? '').trim();
+  const words = tokenizeWords(trimmed);
+  const wordCount = words.length;
+
+  if (wordCount < 6) {
+    return {
+      evaluated: false,
+      wordCount,
+      reasoningStrength: 'needs_reasoning',
+      matchedAnchors: [],
+      hasCausalReasoning: false,
+      coachingNote:
+        'Record or type 2–3 spoken sentences explaining your text inference or essay angle before drafting.',
+    };
+  }
+
+  const lower = trimmed.toLowerCase();
+  const hasCausalReasoning = SPOKEN_REHEARSAL_CAUSAL_RE.test(trimmed);
+
+  const matchedAnchors: string[] = [];
+  for (const anchor of input.targetAnchors ?? []) {
+    const cleanAnchor = anchor.trim().toLowerCase();
+    if (!cleanAnchor) continue;
+    if (lower.includes(cleanAnchor)) {
+      matchedAnchors.push(anchor);
+      continue;
+    }
+    const anchorContentTokens = tokenizeWords(cleanAnchor).filter(
+      (t) => t.length >= 4 && !STOP_WORDS.has(t)
+    );
+    if (anchorContentTokens.length > 0) {
+      const hitCount = anchorContentTokens.filter((tok) => {
+        const stem = tok.slice(0, Math.min(tok.length, 5));
+        return words.some((w) => w.startsWith(stem));
+      }).length;
+      if (hitCount >= Math.ceil(anchorContentTokens.length * 0.5)) {
+        matchedAnchors.push(anchor);
+      }
+    }
+  }
+
+  let calqueCount = 0;
+  for (const item of PAKISTANI_BOARD_CALQUE_PATTERNS) {
+    if (item.re.test(trimmed)) {
+      calqueCount += 1;
+    }
+  }
+
+  const reasoningStrength: OlevelSpokenRehearsalFeedback['reasoningStrength'] =
+    wordCount >= 18 && hasCausalReasoning && calqueCount === 0
+      ? 'strong'
+      : wordCount >= 10
+        ? 'developing'
+        : 'needs_reasoning';
+
+  const contextSuffix = input.taskContextLabel
+    ? ` for ${input.taskContextLabel}`
+    : '';
+
+  let coachingNote: string;
+  if (reasoningStrength === 'strong') {
+    coachingNote =
+      matchedAnchors.length > 0
+        ? `Strong analytical rehearsal${contextSuffix}: your spoken explanation links cause and effect cleanly while anchoring ${matchedAnchors.length} key rubric idea${matchedAnchors.length === 1 ? '' : 's'}. Carry that exact causal precision directly into your written paragraphs.`
+        : `Strong analytical rehearsal${contextSuffix}: you used clear causal reasoning without archaic calques. Anchor one concrete stimulus cue or sensory detail as you transition to writing.`;
+  } else if (reasoningStrength === 'developing') {
+    const repairTip =
+      calqueCount > 0
+        ? 'Replace archaic or literal L1 phrasing with crisp modern formal wording.'
+        : !hasCausalReasoning
+          ? 'Add an explicit analytical link ("because", "which shows", "although") to justify why your angle works.'
+          : 'Expand your spoken plan to 20+ words so your second analytical point is locked in before writing.';
+    coachingNote = `Developing rehearsal (${wordCount} words)${contextSuffix}: your opening direction is clear. ${repairTip}`;
+  } else {
+    coachingNote = `Brief rehearsal (${wordCount} words) — articulate both your main stance and the specific textual evidence or contrast behind it. Aim for 2–3 connected sentences using causal pivots like "because" or "however".`;
+  }
+
+  return {
+    evaluated: true,
+    wordCount,
+    reasoningStrength,
+    matchedAnchors,
+    hasCausalReasoning,
+    coachingNote,
   };
 }

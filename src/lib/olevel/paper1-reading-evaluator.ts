@@ -16,7 +16,7 @@ import type {
  *  - Mode B: Q2 / Q2(d) Writer's Language Effects 3-Step Connotation Zoom
  *  - Mode C: Q3(a) <=150w / <=120w Continuous Summary Cutoff & FBISE/BISE 1/3 Précis + Title
  *
- * Pure, client-safe & server-safe (<2ms). Never uses service_role or external APIs.
+ * Pure, client-safe & server-safe (<2ms). Strictly deterministic with zero privileged DB or external API calls.
  */
 
 const STOP_WORDS = new Set([
@@ -175,14 +175,49 @@ function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const MORPHOLOGICAL_SUFFIX_RE =
+  /(?:izations?|isations?|ments?|ness|ities|ity|tions?|sions?|ingly|edly|able|ible|ful|less|ous|ive|ing|ied|ies|ed|es|ly|er|est|s)$/;
+
+function toMorphologicalRoot(word: string): string {
+  const clean = word.replace(/[^a-z]/g, '');
+  if (clean.length < 5) return clean;
+  const stripped = clean.replace(MORPHOLOGICAL_SUFFIX_RE, '');
+  if (stripped.length >= 4) {
+    return stripped.slice(0, Math.min(stripped.length, 6));
+  }
+  return clean.slice(0, Math.min(clean.length, 6));
+}
+
 function tokenMatchesNormalized(normText: string, token: string): boolean {
   const clean = normalizeForMatching(token);
   if (!clean) return false;
-  if (clean.includes(' ') || clean.length >= 4) {
+  if (clean.includes(' ')) {
     return normText.includes(clean);
   }
-  const re = new RegExp(`\\b${escapeRegExp(clean)}\\b`, 'i');
-  return re.test(normText);
+  if (clean.length >= 4 && normText.includes(clean)) {
+    return true;
+  }
+  if (clean.length < 4) {
+    const re = new RegExp(`\\b${escapeRegExp(clean)}\\b`, 'i');
+    return re.test(normText);
+  }
+  // Safe morphological stem equivalence for valid inflections (e.g., sceptical/sceptically, exhausted/exhaustion)
+  if (clean.length >= 5 && /^[a-z]+$/.test(clean)) {
+    const targetRoot = toMorphologicalRoot(clean);
+    if (targetRoot.length >= 4) {
+      const candidateTokens = normText.split(/\s+/);
+      for (const cand of candidateTokens) {
+        if (cand.length < 4 || !/^[a-z]+$/.test(cand)) continue;
+        if (
+          toMorphologicalRoot(cand) === targetRoot ||
+          (cand.startsWith(targetRoot) && cand.length <= targetRoot.length + 5)
+        ) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
 }
 
 function matchesKeywordGroups(

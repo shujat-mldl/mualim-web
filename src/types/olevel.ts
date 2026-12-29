@@ -481,6 +481,28 @@ export interface OlevelPaper1SummaryResult {
   precisTitleFeedback?: string;
 }
 
+export type OlevelEvaluatedBy = 'groq_llm' | 'deterministic_fallback';
+
+export type OlevelPromptRelevance =
+  | 'on_topic'
+  | 'partially_relevant'
+  | 'off_topic';
+
+export interface OlevelSentenceRedline {
+  originalSpan: string;
+  upgradedSpan: string;
+  reason: string;
+}
+
+export interface OlevelSpokenRehearsalFeedback {
+  evaluated: boolean;
+  wordCount: number;
+  reasoningStrength: 'strong' | 'developing' | 'needs_reasoning';
+  matchedAnchors: string[];
+  hasCausalReasoning: boolean;
+  coachingNote: string;
+}
+
 export interface OlevelPaper1EvaluationResult {
   mode: OlevelPaper1WorkbenchMode;
   marksAwarded: number;
@@ -494,6 +516,10 @@ export interface OlevelPaper1EvaluationResult {
   comprehensionBreakdown?: OlevelPaper1SubQuestionResult[];
   writersEffectsBreakdown?: OlevelPaper1WritersEffectsResult;
   summaryBreakdown?: OlevelPaper1SummaryResult;
+  evaluatedBy?: OlevelEvaluatedBy;
+  examinerCoachingNote?: string;
+  sentenceRedlines?: OlevelSentenceRedline[];
+  promptRelevance?: OlevelPromptRelevance;
 }
 
 export type OlevelPaper2WorkbenchMode =
@@ -664,6 +690,7 @@ export interface OlevelPaper2DirectedBreakdown {
   colonialCalqueHits: string[];
   commaSpliceCount: number;
   sentenceVarietyScore: number;
+  offTopicOrGibberishDetected?: boolean;
 }
 
 export interface OlevelPaper2CompositionBreakdown {
@@ -683,6 +710,7 @@ export interface OlevelPaper2CompositionBreakdown {
   tenseShiftDetected: boolean;
   sentenceLengthStdDev: number;
   sophisticatedPunctuationCount: number;
+  offTopicOrGibberishDetected?: boolean;
 }
 
 export interface OlevelPaper2RedlineBreakdown {
@@ -724,6 +752,11 @@ export interface OlevelPaper2EvaluationResult {
   compositionBreakdown?: OlevelPaper2CompositionBreakdown;
   redlineBreakdown?: OlevelPaper2RedlineBreakdown;
   calibrationBreakdown?: OlevelPaper2CalibrationBreakdown;
+  evaluatedBy?: OlevelEvaluatedBy;
+  examinerCoachingNote?: string;
+  sentenceRedlines?: OlevelSentenceRedline[];
+  promptRelevance?: OlevelPromptRelevance;
+  offTopicOrGibberishDetected?: boolean;
 }
 
 export type OlevelBoardOralMode =
@@ -1171,6 +1204,22 @@ export interface OlevelStudentPreferences {
   weakestAos: OlevelAssessmentObjective[];
 }
 
+export interface OlevelLessonMasteryPayload {
+  savedAt: string;
+  evaluatedBy?: OlevelEvaluatedBy;
+  scriptText?: string;
+  spokenDefenseText?: string;
+  spokenRehearsalFeedback?: OlevelSpokenRehearsalFeedback;
+  paper1Submission?: Record<string, unknown>;
+  paper2Submission?: Record<string, unknown>;
+  boardOralSubmission?: Record<string, unknown>;
+  signalAnalysis?: OlevelScriptSignalAnalysis;
+  paper1Evaluation?: OlevelPaper1EvaluationResult;
+  paper2Evaluation?: OlevelPaper2EvaluationResult;
+  boardOralEvaluation?: OlevelBoardOralEvaluationResult;
+  anchorHits?: string[];
+}
+
 export interface OlevelLessonProgressRecord {
   lessonId: string;
   moduleId: OlevelSkillModuleId;
@@ -1184,6 +1233,7 @@ export interface OlevelLessonProgressRecord {
   recallScorePct: number | null;
   milestoneAwarded: boolean;
   updatedAt: string | null;
+  masteryPayload?: OlevelLessonMasteryPayload | null;
 }
 
 export interface OlevelHubViewModel {

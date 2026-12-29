@@ -23,6 +23,12 @@ import {
 } from '@/lib/audio/recorder';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import {
+  buildOlevelLessonDraftKey,
+  clearAllOlevelDraftSnapshots,
+  loadOlevelDraftSnapshot,
+  saveOlevelDraftSnapshot,
+} from '@/lib/olevel/draft-autosave';
+import {
   detectConsecutiveContentWordLifts,
   detectOverQuotedPassageSpans,
   detectWritersEffectBannedCliches,
@@ -36,31 +42,67 @@ import {
   TRANSCRIBE_UPLOAD_TIMEOUT_MS,
 } from '@/lib/ui/api-client-error';
 import type {
+  OlevelLessonMasteryPayload,
   OlevelPaper1EvaluationResult,
   OlevelPaper1StudioSpec,
   OlevelPaper1SubmissionPayload,
+  OlevelSpokenRehearsalFeedback,
 } from '@/types/olevel';
 
 type LayoutFocusMode = 'split' | 'passage' | 'workbench';
 
+interface OlevelPaper1DraftSnapshot {
+  subAnswers?: Record<string, string>;
+  selectedQuoteIds?: string[];
+  overviewText?: string;
+  zoomAnalysisText?: string;
+  precisTitle?: string;
+  summaryText?: string;
+  spokenDefenseDraft?: string;
+}
+
 interface OlevelPaper1ReadingSummaryStudioProps {
+  lessonId?: string;
   spec: OlevelPaper1StudioSpec;
   isSubmitting: boolean;
   evaluation: OlevelPaper1EvaluationResult | null;
+  initialMasteryPayload?: OlevelLessonMasteryPayload | null;
+  spokenRehearsalFeedback?: OlevelSpokenRehearsalFeedback | null;
   stageCompleted: boolean;
   onSubmitPaper1: (payload: OlevelPaper1SubmissionPayload) => void;
   onProceedToStage5: () => void;
 }
 
 export function OlevelPaper1ReadingSummaryStudio({
+  lessonId,
   spec,
   isSubmitting,
   evaluation,
+  initialMasteryPayload = null,
+  spokenRehearsalFeedback = null,
   stageCompleted,
   onSubmitPaper1,
   onProceedToStage5,
 }: OlevelPaper1ReadingSummaryStudioProps) {
   const { showToast } = useToast();
+
+  const savedSubmission =
+    (initialMasteryPayload?.paper1Submission as
+      | Partial<OlevelPaper1SubmissionPayload>
+      | undefined) ?? null;
+  const activeEvaluation =
+    evaluation ?? initialMasteryPayload?.paper1Evaluation ?? null;
+  const activeSpokenFeedback =
+    spokenRehearsalFeedback ??
+    initialMasteryPayload?.spokenRehearsalFeedback ??
+    null;
+
+  const draftKey = useMemo(
+    () => (lessonId ? buildOlevelLessonDraftKey(lessonId) : null),
+    [lessonId]
+  );
+  const hasHydratedDraftRef = useRef(false);
+  const [draftStatusLabel, setDraftStatusLabel] = useState<string | null>(null);
 
   // Compact-laptop layout focus switcher (Passage | Split | Workbench)
   const [layoutMode, setLayoutMode] = useState<LayoutFocusMode>('split');
@@ -73,19 +115,36 @@ export function OlevelPaper1ReadingSummaryStudio({
   const [showModels, setShowModels] = useState(false);
 
   // Mode A state: sub-question answers
-  const [subAnswers, setSubAnswers] = useState<Record<string, string>>({});
+  const [subAnswers, setSubAnswers] = useState<Record<string, string>>(
+    () => savedSubmission?.subAnswers ?? {}
+  );
 
   // Mode B state: Writer's Effects quote chips + overview + 3-step zoom
-  const [selectedQuoteIds, setSelectedQuoteIds] = useState<string[]>([]);
-  const [overviewText, setOverviewText] = useState('');
-  const [zoomAnalysisText, setZoomAnalysisText] = useState('');
+  const [selectedQuoteIds, setSelectedQuoteIds] = useState<string[]>(
+    () => savedSubmission?.selectedQuoteIds ?? []
+  );
+  const [overviewText, setOverviewText] = useState(
+    () => savedSubmission?.overviewText ?? ''
+  );
+  const [zoomAnalysisText, setZoomAnalysisText] = useState(
+    () => savedSubmission?.zoomAnalysisText ?? ''
+  );
 
   // Mode C state: Continuous Summary / FBISE 1/3 Précis
-  const [precisTitle, setPrecisTitle] = useState('');
-  const [summaryText, setSummaryText] = useState('');
+  const [precisTitle, setPrecisTitle] = useState(
+    () => savedSubmission?.precisTitle ?? ''
+  );
+  const [summaryText, setSummaryText] = useState(
+    () => savedSubmission?.summaryText ?? ''
+  );
 
-  // Optional Whisper Spoken Defense (30s Examiner Viva / Quiet-Lab note)
-  const [spokenDefenseDraft, setSpokenDefenseDraft] = useState('');
+  // Optional Whisper Spoken Defense (30s Spoken Reasoning Rehearsal)
+  const [spokenDefenseDraft, setSpokenDefenseDraft] = useState(
+    () =>
+      savedSubmission?.spokenDefenseText ??
+      initialMasteryPayload?.spokenDefenseText ??
+      ''
+  );
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [audioError, setAudioError] = useState<string | null>(null);
@@ -96,6 +155,7 @@ export function OlevelPaper1ReadingSummaryStudio({
       recorderRef.current?.cancel();
       setIsRecording(false);
       stopSpeechPlayback();
+      clearAllOlevelDraftSnapshots();
     });
     return () => {
       unsubOut();
@@ -103,6 +163,88 @@ export function OlevelPaper1ReadingSummaryStudio({
       stopSpeechPlayback();
     };
   }, []);
+
+  useEffect(() => {
+    if (!draftKey) {
+      hasHydratedDraftRef.current = true;
+      return;
+    }
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const snap = loadOlevelDraftSnapshot<OlevelPaper1DraftSnapshot>(draftKey);
+      if (snap?.payload) {
+        const p = snap.payload;
+        if (p.subAnswers && Object.keys(p.subAnswers).length > 0) {
+          setSubAnswers(p.subAnswers);
+        }
+        if (Array.isArray(p.selectedQuoteIds) && p.selectedQuoteIds.length > 0) {
+          setSelectedQuoteIds(p.selectedQuoteIds);
+        }
+        if (typeof p.overviewText === 'string' && p.overviewText.length > 0) {
+          setOverviewText(p.overviewText);
+        }
+        if (
+          typeof p.zoomAnalysisText === 'string' &&
+          p.zoomAnalysisText.length > 0
+        ) {
+          setZoomAnalysisText(p.zoomAnalysisText);
+        }
+        if (typeof p.precisTitle === 'string' && p.precisTitle.length > 0) {
+          setPrecisTitle(p.precisTitle);
+        }
+        if (typeof p.summaryText === 'string' && p.summaryText.length > 0) {
+          setSummaryText(p.summaryText);
+        }
+        if (
+          typeof p.spokenDefenseDraft === 'string' &&
+          p.spokenDefenseDraft.length > 0
+        ) {
+          setSpokenDefenseDraft(p.spokenDefenseDraft);
+        }
+        setDraftStatusLabel('Saved draft restored');
+      }
+      hasHydratedDraftRef.current = true;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [draftKey]);
+
+  useEffect(() => {
+    if (!draftKey || !hasHydratedDraftRef.current) return;
+    const hasContent =
+      Object.values(subAnswers).some((v) => v.trim().length > 0) ||
+      selectedQuoteIds.length > 0 ||
+      overviewText.trim().length > 0 ||
+      zoomAnalysisText.trim().length > 0 ||
+      precisTitle.trim().length > 0 ||
+      summaryText.trim().length > 0 ||
+      spokenDefenseDraft.trim().length > 0;
+    if (!hasContent) return;
+    const timer = window.setTimeout(() => {
+      const ok = saveOlevelDraftSnapshot<OlevelPaper1DraftSnapshot>(draftKey, {
+        subAnswers,
+        selectedQuoteIds,
+        overviewText,
+        zoomAnalysisText,
+        precisTitle,
+        summaryText,
+        spokenDefenseDraft,
+      });
+      if (ok) setDraftStatusLabel('Auto-saved locally');
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [
+    draftKey,
+    subAnswers,
+    selectedQuoteIds,
+    overviewText,
+    zoomAnalysisText,
+    precisTitle,
+    summaryText,
+    spokenDefenseDraft,
+  ]);
 
   const fullPassageText = useMemo(
     () => spec.paragraphs.map((p) => p.text).join(' '),
@@ -325,6 +467,11 @@ export function OlevelPaper1ReadingSummaryStudio({
         </div>
 
         <div className="olevel-paper1-toolbar-actions">
+          {draftStatusLabel ? (
+            <span className="olevel-autosave-pill" role="status">
+              {draftStatusLabel}
+            </span>
+          ) : null}
           <div
             className="olevel-layout-switcher"
             role="group"
@@ -490,7 +637,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                     q.requiresOwnWords && val.trim().length >= 16
                       ? detectConsecutiveContentWordLifts(val, targetText, 4)
                       : [];
-                  const qRes = evaluation?.comprehensionBreakdown?.find(
+                  const qRes = activeEvaluation?.comprehensionBreakdown?.find(
                     (r) => r.id === q.id
                   );
 
@@ -629,7 +776,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                     {spec.writersEffectsSpec.quoteBank.map((opt) => {
                       const isSelected = selectedQuoteIds.includes(opt.id);
                       const showVerdict = Boolean(
-                        evaluation?.writersEffectsBreakdown && isSelected
+                        activeEvaluation?.writersEffectsBreakdown && isSelected
                       );
                       return (
                         <button
@@ -710,38 +857,38 @@ export function OlevelPaper1ReadingSummaryStudio({
                   ) : null}
                 </div>
 
-                {evaluation?.writersEffectsBreakdown ? (
+                {activeEvaluation?.writersEffectsBreakdown ? (
                   <div className="olevel-stimulus-card">
                     <div className="olevel-guided-path-row">
                       <span className="olevel-box-label">
                         Q2 Examiner Rubric Breakdown
                       </span>
                       <span className="olevel-policy-chip is-gold mono">
-                        {evaluation.writersEffectsBreakdown.marksAwarded} /{' '}
-                        {evaluation.writersEffectsBreakdown.maxMarks} Marks
+                        {activeEvaluation.writersEffectsBreakdown.marksAwarded} /{' '}
+                        {activeEvaluation.writersEffectsBreakdown.maxMarks} Marks
                       </span>
                     </div>
                     <div className="olevel-module-eyebrow">
                       <span
-                        className={`olevel-policy-chip${evaluation.writersEffectsBreakdown.overviewCredited ? '' : ' is-alert'}`}
+                        className={`olevel-policy-chip${activeEvaluation.writersEffectsBreakdown.overviewCredited ? '' : ' is-alert'}`}
                       >
-                        {evaluation.writersEffectsBreakdown.overviewCredited
+                        {activeEvaluation.writersEffectsBreakdown.overviewCredited
                           ? '✓ Overview Credited'
                           : '✗ Strengthen Atmosphere Overview'}
                       </span>
                       <span
-                        className={`olevel-policy-chip${evaluation.writersEffectsBreakdown.distractorSelectedQuotes.length === 0 ? '' : ' is-alert'}`}
+                        className={`olevel-policy-chip${activeEvaluation.writersEffectsBreakdown.distractorSelectedQuotes.length === 0 ? '' : ' is-alert'}`}
                       >
                         High-Yield Quotes:{' '}
                         {
-                          evaluation.writersEffectsBreakdown
+                          activeEvaluation.writersEffectsBreakdown
                             .highYieldSelectedCount
                         }
                         /{spec.writersEffectsSpec.requiredQuoteCount}
                       </span>
                     </div>
                     <div className="olevel-checklist-stack">
-                      {evaluation.writersEffectsBreakdown.quoteZoomBreakdown.map(
+                      {activeEvaluation.writersEffectsBreakdown.quoteZoomBreakdown.map(
                         (item) => (
                           <div
                             key={item.quoteId}
@@ -912,23 +1059,23 @@ export function OlevelPaper1ReadingSummaryStudio({
                 </div>
 
                 {/* Post-Grade 10-Point Content Checklist */}
-                {evaluation?.summaryBreakdown ? (
+                {activeEvaluation?.summaryBreakdown ? (
                   <div className="olevel-stimulus-card">
                     <div className="olevel-guided-path-row">
                       <span className="olevel-box-label">
                         10-Point Content Checklist &amp; Concision Split
                       </span>
                       <span className="olevel-policy-chip is-gold mono">
-                        R5 {evaluation.summaryBreakdown.readingContentMarks}/
-                        {evaluation.summaryBreakdown.maxReadingMarks} + W2–W3{' '}
-                        {evaluation.summaryBreakdown.writingConcisionMarks}/
-                        {evaluation.summaryBreakdown.maxWritingMarks} ={' '}
-                        {evaluation.summaryBreakdown.totalMarks}/
-                        {evaluation.summaryBreakdown.maxTotalMarks}
+                        R5 {activeEvaluation.summaryBreakdown.readingContentMarks}/
+                        {activeEvaluation.summaryBreakdown.maxReadingMarks} + W2–W3{' '}
+                        {activeEvaluation.summaryBreakdown.writingConcisionMarks}/
+                        {activeEvaluation.summaryBreakdown.maxWritingMarks} ={' '}
+                        {activeEvaluation.summaryBreakdown.totalMarks}/
+                        {activeEvaluation.summaryBreakdown.maxTotalMarks}
                       </span>
                     </div>
                     <div className="olevel-checklist-stack">
-                      {evaluation.summaryBreakdown.pointBreakdown.map((pt) => (
+                      {activeEvaluation.summaryBreakdown.pointBreakdown.map((pt) => (
                         <div
                           key={pt.id}
                           className={`olevel-checklist-row${
@@ -989,11 +1136,12 @@ export function OlevelPaper1ReadingSummaryStudio({
               </div>
             ) : null}
 
-            {/* Optional Whisper Spoken Defense / 30s Examiner Viva */}
+            {/* Optional Whisper Spoken Reasoning Rehearsal */}
             <div className="olevel-stimulus-card">
               <div className="olevel-guided-path-row">
                 <span className="olevel-box-label">
-                  Optional 30s Examiner Viva (Spoken Defense / Quiet-Lab Note)
+                  Optional 30s Spoken Reasoning Rehearsal · Not tested on
+                  written 1123 papers
                 </span>
                 <button
                   type="button"
@@ -1012,8 +1160,8 @@ export function OlevelPaper1ReadingSummaryStudio({
                     {isTranscribing
                       ? 'Transcribing...'
                       : isRecording
-                        ? 'Stop Viva'
-                        : 'Record 30s Examiner Viva'}
+                        ? 'Stop Rehearsal'
+                        : 'Record 30s Spoken Rehearsal'}
                   </span>
                 </button>
               </div>
@@ -1029,31 +1177,65 @@ export function OlevelPaper1ReadingSummaryStudio({
                 type="text"
                 aria-label="Optional spoken defense note"
                 className="olevel-sim-input"
-                placeholder="Optional spoken viva transcript (or Quiet-Lab typed note)..."
+                placeholder="Optional spoken reasoning transcript (or Quiet-Lab typed note)..."
                 value={spokenDefenseDraft}
                 onChange={(e) => setSpokenDefenseDraft(e.target.value)}
               />
+              {activeSpokenFeedback?.evaluated ? (
+                <div
+                  className={`olevel-spoken-rehearsal-feedback is-${activeSpokenFeedback.reasoningStrength}`}
+                  role="status"
+                >
+                  <div className="olevel-spoken-rehearsal-head">
+                    <span className="olevel-spoken-rehearsal-badge">
+                      {activeSpokenFeedback.reasoningStrength === 'strong'
+                        ? 'Strong Spoken Reasoning'
+                        : activeSpokenFeedback.reasoningStrength ===
+                            'developing'
+                          ? 'Developing Spoken Reasoning'
+                          : 'Add Causal Reasoning'}
+                    </span>
+                    <span className="olevel-policy-chip mono">
+                      {activeSpokenFeedback.wordCount}w ·{' '}
+                      {activeSpokenFeedback.matchedAnchors.length} anchors
+                    </span>
+                  </div>
+                  <p className="olevel-spoken-rehearsal-note">
+                    {activeSpokenFeedback.coachingNote}
+                  </p>
+                </div>
+              ) : null}
             </div>
 
             {/* Post-Grade Findings & Verdict Banner */}
-            {evaluation ? (
+            {activeEvaluation ? (
               <div
-                className={`olevel-verdict-banner${evaluation.passed ? '' : ' is-gap'}`}
+                className={`olevel-verdict-banner${activeEvaluation.passed ? '' : ' is-gap'}`}
                 role="status"
               >
                 <div className="olevel-verdict-head">
                   <span>
-                    Paper 1 Grade: {evaluation.marksAwarded}/
-                    {evaluation.maxMarks} ({evaluation.overallPct}% ·{' '}
-                    {evaluation.estimatedGradeLabel})
+                    Paper 1 Grade: {activeEvaluation.marksAwarded}/
+                    {activeEvaluation.maxMarks} ({activeEvaluation.overallPct}% ·{' '}
+                    {activeEvaluation.estimatedGradeLabel})
                   </span>
                   <span>
-                    {evaluation.passed
+                    {activeEvaluation.passed
                       ? 'Stage 4 Mastery Passed ✓'
                       : 'Aim for >= 75% & zero critical blockers'}
                   </span>
                 </div>
-                {evaluation.findings.length > 0 ? (
+                {activeEvaluation.examinerCoachingNote ? (
+                  <div className="olevel-examiner-coaching-box">
+                    <span className="olevel-box-label">
+                      Senior Examiner Coaching Note
+                    </span>
+                    <p className="olevel-examiner-coaching-note">
+                      {activeEvaluation.examinerCoachingNote}
+                    </p>
+                  </div>
+                ) : null}
+                {activeEvaluation.findings.length > 0 ? (
                   <div
                     style={{
                       display: 'flex',
@@ -1062,7 +1244,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                       marginTop: '4px',
                     }}
                   >
-                    {evaluation.findings.map((finding, idx) => (
+                    {activeEvaluation.findings.map((finding, idx) => (
                       <div
                         key={`${finding.genomeId}-${idx}`}
                         className={`olevel-finding-card${finding.severity === 'medium' ? ' is-medium' : ''}`}
@@ -1097,7 +1279,7 @@ export function OlevelPaper1ReadingSummaryStudio({
                 </span>
               </button>
 
-              {stageCompleted || evaluation?.passed ? (
+              {stageCompleted || activeEvaluation?.passed ? (
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"

@@ -1,54 +1,103 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import {
   findOlevelMockSlot,
   getOlevelSimulationPack,
   OLEVEL_AUTHORED_LESSONS_BY_ID,
-} from '@/lib/olevel/blueprint';
+} from './blueprint.ts';
 import {
   evaluateOlevelDiagnosticTriage,
   OLEVEL_DIAGNOSTIC_ITEMS,
-} from '@/lib/olevel/diagnostic-triage';
+} from './diagnostic-triage.ts';
 import {
   analyzeOlevelScriptSignals,
   evaluateOlevelGradeSimulator,
+  evaluateOlevelSpokenReasoningRehearsal,
   mapSpeakingEndorsementGrade,
   normalizeOlevelCompletedStages,
-} from '@/lib/olevel/mark-scheme-math';
-import { evaluateOlevelBoardOralSubmission } from '@/lib/olevel/board-oral-evaluator';
-import { evaluateOlevelPaper1Submission } from '@/lib/olevel/paper1-reading-evaluator';
-import { evaluateOlevelPaper2Submission } from '@/lib/olevel/paper2-writing-evaluator';
+} from './mark-scheme-math.ts';
+import { evaluateOlevelBoardOralSubmission } from './board-oral-evaluator.ts';
+import { evaluateOlevelPaper1Submission } from './paper1-reading-evaluator.ts';
+import { evaluateOlevelPaper2Submission } from './paper2-writing-evaluator.ts';
+import { gradeOlevelPaper1SubmissionWithGroq } from './reading-groq-grader.ts';
+import { gradeOlevelPaper2SubmissionWithGroq } from './writing-groq-grader.ts';
 import {
   buildEmptyOlevelLessonProgress,
   getDevPreviewOlevelStore,
+  isMissingOlevelColumnError,
   isMissingOlevelTableError,
   resolveOlevelRecallMetadata,
   type OlevelTableClientLike,
-} from '@/lib/olevel/queries';
+} from './queries.ts';
 import {
   computeNextOlevelRecallState,
   computeOlevelStaminaTelemetry,
   normalizeOlevelErrorGenomeId,
-} from '@/lib/olevel/recall-scheduler';
-import { evaluateSpokenRecallRepair } from '@/lib/speaking/spoken-recall-repair';
-import {
-  createSupabaseServerClient,
-  isSupabaseServerConfigured,
-} from '@/lib/supabase/server';
+} from './recall-scheduler.ts';
+import { evaluateSpokenRecallRepair } from '../speaking/spoken-recall-repair.ts';
 import type {
   OlevelBoardOralEvaluationResult,
   OlevelCognitiveStaminaTelemetry,
   OlevelDiagnosticEvaluation,
   OlevelErrorGenomeId,
+  OlevelLessonMasteryPayload,
   OlevelMockAttemptSummary,
   OlevelPaper1EvaluationResult,
+  OlevelPaper1StudioSpec,
+  OlevelPaper1SubmissionPayload,
   OlevelPaper2EvaluationResult,
+  OlevelPaper2StudioSpec,
+  OlevelPaper2SubmissionPayload,
   OlevelRecallIntervalDays,
   OlevelScriptSignalAnalysis,
   OlevelSkillModuleId,
-} from '@/types/olevel';
+  OlevelSpokenRehearsalFeedback,
+} from '../../types/olevel.ts';
+
+async function safeRevalidatePath(targetPath: string): Promise<void> {
+  try {
+    const { revalidatePath } = await import('next/cache');
+    revalidatePath(targetPath);
+  } catch {
+    // Safe no-op when executed inside isolated node:test harness.
+  }
+}
+
+function isSupabaseServerConfiguredEnv(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
+async function evaluatePaper1HybridWithFallback(
+  spec: OlevelPaper1StudioSpec,
+  submission: OlevelPaper1SubmissionPayload
+): Promise<OlevelPaper1EvaluationResult> {
+  try {
+    return await gradeOlevelPaper1SubmissionWithGroq(spec, submission);
+  } catch {
+    return {
+      ...evaluateOlevelPaper1Submission(spec, submission),
+      evaluatedBy: 'deterministic_fallback',
+    };
+  }
+}
+
+async function evaluatePaper2HybridWithFallback(
+  spec: OlevelPaper2StudioSpec,
+  submission: OlevelPaper2SubmissionPayload
+): Promise<OlevelPaper2EvaluationResult> {
+  try {
+    return await gradeOlevelPaper2SubmissionWithGroq(spec, submission);
+  } catch {
+    return {
+      ...evaluateOlevelPaper2Submission(spec, submission),
+      evaluatedBy: 'deterministic_fallback',
+    };
+  }
+}
 
 const OLEVEL_LESSON_XP_BONUS = 45;
 
@@ -66,13 +115,14 @@ const OLEVEL_SERIES_ENUM = z.enum(['may_june', 'oct_nov', 'annual_board']);
 const OLEVEL_MODULE_ENUM = z.enum(['ob1', 'ob2', 'ob3', 'ob4', 'ob5', 'ob6']);
 
 async function getAuthenticatedOlevelClient() {
-  if (!isSupabaseServerConfigured()) {
+  if (!isSupabaseServerConfiguredEnv()) {
     if (process.env.NODE_ENV === 'production') {
       throw new Error('Authentication service is not configured.');
     }
     return { mode: 'dev_preview' as const };
   }
 
+  const { createSupabaseServerClient } = await import('../supabase/server');
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -129,7 +179,7 @@ export async function updateOlevelPreferencesAction(
       targetGrade: parsed.data.targetGrade,
       examSeries: series,
     };
-    revalidatePath('/olevel');
+    await safeRevalidatePath('/olevel');
     return { ok: true };
   }
 
@@ -158,7 +208,7 @@ export async function updateOlevelPreferencesAction(
     };
   }
 
-  revalidatePath('/olevel');
+  await safeRevalidatePath('/olevel');
   return { ok: true };
 }
 
@@ -222,7 +272,7 @@ export async function submitOlevelDiagnosticTriageAction(
         mastered: false,
       };
     }
-    revalidatePath('/olevel');
+    await safeRevalidatePath('/olevel');
     return {
       ok: true,
       evaluation,
@@ -266,7 +316,7 @@ export async function submitOlevelDiagnosticTriageAction(
       .upsert(recallRows, { onConflict: 'user_id,lesson_id,item_key' });
   }
 
-  revalidatePath('/olevel');
+  await safeRevalidatePath('/olevel');
   return {
     ok: true,
     evaluation,
@@ -355,6 +405,7 @@ export interface SaveOlevelLessonStageResult {
   paper1Evaluation?: OlevelPaper1EvaluationResult;
   paper2Evaluation?: OlevelPaper2EvaluationResult;
   boardOralEvaluation?: OlevelBoardOralEvaluationResult;
+  spokenRehearsalFeedback?: OlevelSpokenRehearsalFeedback;
   anchorHits?: string[];
   missedRecallIds?: string[];
   xpAwarded: number;
@@ -409,6 +460,8 @@ export async function saveOlevelLessonStageAction(
   let paper1Evaluation: OlevelPaper1EvaluationResult | undefined;
   let paper2Evaluation: OlevelPaper2EvaluationResult | undefined;
   let boardOralEvaluation: OlevelBoardOralEvaluationResult | undefined;
+  let spokenRehearsalFeedback: OlevelSpokenRehearsalFeedback | undefined;
+  let masteryPayloadToSave: OlevelLessonMasteryPayload | undefined;
   let anchorHits: string[] | undefined;
   let missedRecallIds: string[] | undefined;
   const recallRowsToSeed: Array<{
@@ -417,6 +470,21 @@ export async function saveOlevelLessonStageAction(
   }> = [];
 
   if (stageIndex === 3) {
+    const rawSpokenText = (
+      parsed.data.spokenDefenseText ??
+      parsed.data.paper1Submission?.spokenDefenseText ??
+      parsed.data.paper2Submission?.spokenPitchText ??
+      ''
+    ).trim();
+
+    if (rawSpokenText.length > 0) {
+      spokenRehearsalFeedback = evaluateOlevelSpokenReasoningRehearsal({
+        transcript: rawSpokenText,
+        targetAnchors: authored.content.timedScriptStudio.requiredContentAnchors,
+        taskContextLabel: authored.slot.title,
+      });
+    }
+
     if (authored.content.boardOralStudio && parsed.data.boardOralSubmission) {
       const evalResult = evaluateOlevelBoardOralSubmission(
         authored.content.boardOralStudio,
@@ -434,7 +502,7 @@ export async function saveOlevelLessonStageAction(
         });
       }
     } else if (authored.content.paper2Studio && parsed.data.paper2Submission) {
-      const evalResult = evaluateOlevelPaper2Submission(
+      const evalResult = await evaluatePaper2HybridWithFallback(
         authored.content.paper2Studio,
         parsed.data.paper2Submission
       );
@@ -450,7 +518,7 @@ export async function saveOlevelLessonStageAction(
         });
       }
     } else if (authored.content.paper1Studio && parsed.data.paper1Submission) {
-      const evalResult = evaluateOlevelPaper1Submission(
+      const evalResult = await evaluatePaper1HybridWithFallback(
         authored.content.paper1Studio,
         parsed.data.paper1Submission
       );
@@ -523,6 +591,31 @@ export async function saveOlevelLessonStageAction(
         });
       }
     }
+
+    masteryPayloadToSave = {
+      savedAt: nowIso,
+      evaluatedBy:
+        paper1Evaluation?.evaluatedBy ??
+        paper2Evaluation?.evaluatedBy ??
+        'deterministic_fallback',
+      scriptText: parsed.data.scriptText?.trim() || undefined,
+      spokenDefenseText: rawSpokenText || undefined,
+      spokenRehearsalFeedback,
+      paper1Submission: parsed.data.paper1Submission
+        ? (parsed.data.paper1Submission as Record<string, unknown>)
+        : undefined,
+      paper2Submission: parsed.data.paper2Submission
+        ? (parsed.data.paper2Submission as Record<string, unknown>)
+        : undefined,
+      boardOralSubmission: parsed.data.boardOralSubmission
+        ? (parsed.data.boardOralSubmission as Record<string, unknown>)
+        : undefined,
+      signalAnalysis,
+      paper1Evaluation,
+      paper2Evaluation,
+      boardOralEvaluation,
+      anchorHits,
+    };
   } else if (stageIndex === 4) {
     const recallItems = authored.content.genomeRecall.items;
     const answers = parsed.data.recallAnswers ?? {};
@@ -545,7 +638,7 @@ export async function saveOlevelLessonStageAction(
   }
 
   // Persist into dev_preview or Supabase RLS
-  const persistMemoryFallback = (): SaveOlevelLessonStageResult => {
+  const persistMemoryFallback = async (): Promise<SaveOlevelLessonStageResult> => {
     const store = getDevPreviewOlevelStore();
     const existing =
       store.progressByLessonId[lessonId] ??
@@ -582,6 +675,10 @@ export async function saveOlevelLessonStageAction(
           : existing.recallScorePct,
       milestoneAwarded: existing.milestoneAwarded || eligibleForXp,
       updatedAt: nowIso,
+      masteryPayload:
+        stageIndex === 3 && masteryPayloadToSave
+          ? masteryPayloadToSave
+          : (existing.masteryPayload ?? null),
     };
 
     for (const seed of recallRowsToSeed) {
@@ -597,8 +694,8 @@ export async function saveOlevelLessonStageAction(
       };
     }
 
-    revalidatePath('/olevel');
-    revalidatePath(`/olevel/lessons/${lessonId}`);
+    await safeRevalidatePath('/olevel');
+    await safeRevalidatePath(`/olevel/lessons/${lessonId}`);
     return {
       ok: true,
       completedStages: nextStages,
@@ -609,6 +706,7 @@ export async function saveOlevelLessonStageAction(
       paper1Evaluation,
       paper2Evaluation,
       boardOralEvaluation,
+      spokenRehearsalFeedback,
       anchorHits,
       missedRecallIds,
       xpAwarded,
@@ -619,14 +717,25 @@ export async function saveOlevelLessonStageAction(
     return persistMemoryFallback();
   }
 
-  const existingRes = await auth.client
+  let existingRes = await auth.client
     .from('olevel_lesson_progress')
     .select(
-      'completed_stages, core_micro_check_passed, mastery_passed, mastery_score_pct, estimated_grade_label, recall_passed, recall_score_pct, milestone_awarded'
+      'completed_stages, core_micro_check_passed, mastery_passed, mastery_score_pct, estimated_grade_label, recall_passed, recall_score_pct, milestone_awarded, mastery_payload'
     )
     .eq('user_id', auth.userId)
     .eq('lesson_id', lessonId)
     .maybeSingle();
+
+  if (existingRes.error && isMissingOlevelColumnError(existingRes.error)) {
+    existingRes = await auth.client
+      .from('olevel_lesson_progress')
+      .select(
+        'completed_stages, core_micro_check_passed, mastery_passed, mastery_score_pct, estimated_grade_label, recall_passed, recall_score_pct, milestone_awarded'
+      )
+      .eq('user_id', auth.userId)
+      .eq('lesson_id', lessonId)
+      .maybeSingle();
+  }
 
   if (existingRes.error && isMissingOlevelTableError(existingRes.error)) {
     return persistMemoryFallback();
@@ -641,6 +750,7 @@ export async function saveOlevelLessonStageAction(
     recall_passed?: boolean;
     recall_score_pct?: number | null;
     milestone_awarded?: boolean;
+    mastery_payload?: OlevelLessonMasteryPayload | Record<string, unknown> | null;
   };
 
   const prevStages = normalizeOlevelCompletedStages(
@@ -650,40 +760,56 @@ export async function saveOlevelLessonStageAction(
     ? normalizeOlevelCompletedStages([...prevStages, stageIndex])
     : prevStages;
 
-  await auth.client.from('olevel_lesson_progress').upsert(
+  const baseUpsertPayload = {
+    user_id: auth.userId,
+    lesson_id: lessonId,
+    module_id: moduleId,
+    exam_track: parsed.data.examTrack ?? 'shared',
+    completed_stages: nextStages,
+    core_micro_check_passed: Boolean(
+      existingRow.core_micro_check_passed || parsed.data.coreMicroCheckPassed
+    ),
+    mastery_passed:
+      stageIndex === 3
+        ? Boolean(existingRow.mastery_passed || stagePassed)
+        : Boolean(existingRow.mastery_passed),
+    mastery_score_pct:
+      stageIndex === 3 && typeof scorePct === 'number'
+        ? scorePct
+        : (existingRow.mastery_score_pct ?? null),
+    estimated_grade_label:
+      stageIndex === 3 && estimatedGradeLabel
+        ? estimatedGradeLabel
+        : (existingRow.estimated_grade_label ?? null),
+    recall_passed:
+      stageIndex === 4
+        ? Boolean(existingRow.recall_passed || stagePassed)
+        : Boolean(existingRow.recall_passed),
+    recall_score_pct:
+      stageIndex === 4 && typeof scorePct === 'number'
+        ? scorePct
+        : (existingRow.recall_score_pct ?? null),
+    updated_at: nowIso,
+  };
+
+  const nextMasteryPayload =
+    stageIndex === 3 && masteryPayloadToSave
+      ? masteryPayloadToSave
+      : (existingRow.mastery_payload ?? {});
+
+  const upsertRes = await auth.client.from('olevel_lesson_progress').upsert(
     {
-      user_id: auth.userId,
-      lesson_id: lessonId,
-      module_id: moduleId,
-      exam_track: parsed.data.examTrack ?? 'shared',
-      completed_stages: nextStages,
-      core_micro_check_passed: Boolean(
-        existingRow.core_micro_check_passed || parsed.data.coreMicroCheckPassed
-      ),
-      mastery_passed:
-        stageIndex === 3
-          ? Boolean(existingRow.mastery_passed || stagePassed)
-          : Boolean(existingRow.mastery_passed),
-      mastery_score_pct:
-        stageIndex === 3 && typeof scorePct === 'number'
-          ? scorePct
-          : (existingRow.mastery_score_pct ?? null),
-      estimated_grade_label:
-        stageIndex === 3 && estimatedGradeLabel
-          ? estimatedGradeLabel
-          : (existingRow.estimated_grade_label ?? null),
-      recall_passed:
-        stageIndex === 4
-          ? Boolean(existingRow.recall_passed || stagePassed)
-          : Boolean(existingRow.recall_passed),
-      recall_score_pct:
-        stageIndex === 4 && typeof scorePct === 'number'
-          ? scorePct
-          : (existingRow.recall_score_pct ?? null),
-      updated_at: nowIso,
+      ...baseUpsertPayload,
+      mastery_payload: nextMasteryPayload,
     },
     { onConflict: 'user_id,lesson_id' }
   );
+
+  if (upsertRes.error && isMissingOlevelColumnError(upsertRes.error)) {
+    await auth.client
+      .from('olevel_lesson_progress')
+      .upsert(baseUpsertPayload, { onConflict: 'user_id,lesson_id' });
+  }
 
   if (recallRowsToSeed.length > 0) {
     await auth.client.from('olevel_recall_items').upsert(
@@ -720,8 +846,8 @@ export async function saveOlevelLessonStageAction(
     }
   }
 
-  revalidatePath('/olevel');
-  revalidatePath(`/olevel/lessons/${lessonId}`);
+  await safeRevalidatePath('/olevel');
+  await safeRevalidatePath(`/olevel/lessons/${lessonId}`);
   return {
     ok: true,
     completedStages: nextStages,
@@ -732,6 +858,7 @@ export async function saveOlevelLessonStageAction(
     paper1Evaluation,
     paper2Evaluation,
     boardOralEvaluation,
+    spokenRehearsalFeedback,
     anchorHits,
     missedRecallIds,
     xpAwarded,
@@ -887,8 +1014,8 @@ export async function reviewOlevelRecallItemAction(
     }
   }
 
-  revalidatePath('/olevel');
-  revalidatePath('/olevel/simulations/ob8-m1');
+  await safeRevalidatePath('/olevel');
+  await safeRevalidatePath('/olevel/simulations/ob8-m1');
   return {
     ok: true,
     wasCorrect,
@@ -1023,26 +1150,22 @@ export async function submitOlevelArenaMockAction(
   let roiAdvice = '';
 
   if (slotId === 'ob8-m2') {
-    const compEval = evaluateOlevelPaper1Submission(
-      pack.paper1ComprehensionSpec!,
-      {
+    const [compEval, fxEval, sumEval] = await Promise.all([
+      evaluatePaper1HybridWithFallback(pack.paper1ComprehensionSpec!, {
         mode: 'comprehension_and_attitude',
         subAnswers: parsed.data.p1SubAnswers ?? {},
-      }
-    );
-    const fxEval = evaluateOlevelPaper1Submission(
-      pack.paper1WritersEffectsSpec!,
-      {
+      }),
+      evaluatePaper1HybridWithFallback(pack.paper1WritersEffectsSpec!, {
         mode: 'writers_effects_zoom',
         selectedQuoteIds: parsed.data.p1SelectedQuoteIds ?? [],
         overviewText: parsed.data.p1OverviewText ?? '',
         zoomAnalysisText: parsed.data.p1ZoomText ?? '',
-      }
-    );
-    const sumEval = evaluateOlevelPaper1Submission(pack.paper1SummarySpec!, {
-      mode: 'summary_and_precis_compression',
-      summaryText: parsed.data.p1SummaryText ?? '',
-    });
+      }),
+      evaluatePaper1HybridWithFallback(pack.paper1SummarySpec!, {
+        mode: 'summary_and_precis_compression',
+        summaryText: parsed.data.p1SummaryText ?? '',
+      }),
+    ]);
 
     const compScaled = Math.round((compEval.overallPct / 100) * 21);
     const fxScaled = Math.round((fxEval.overallPct / 100) * 9);
@@ -1054,7 +1177,11 @@ export async function submitOlevelArenaMockAction(
       21,
       compEval.overallPct,
       compEval.triggeredGenomeIds,
-      compEval.criticalBlockers
+      compEval.criticalBlockers.length > 0
+        ? compEval.criticalBlockers
+        : compEval.examinerCoachingNote
+          ? [compEval.examinerCoachingNote]
+          : []
     );
     recordSection(
       'Section A · Q2 Writer’s Effects Zoom',
@@ -1063,7 +1190,11 @@ export async function submitOlevelArenaMockAction(
       9,
       fxEval.overallPct,
       fxEval.triggeredGenomeIds,
-      fxEval.criticalBlockers
+      fxEval.criticalBlockers.length > 0
+        ? fxEval.criticalBlockers
+        : fxEval.examinerCoachingNote
+          ? [fxEval.examinerCoachingNote]
+          : []
     );
     recordSection(
       'Section B · Q3(a) <=150w Continuous Summary',
@@ -1072,7 +1203,11 @@ export async function submitOlevelArenaMockAction(
       20,
       sumEval.overallPct,
       sumEval.triggeredGenomeIds,
-      sumEval.criticalBlockers
+      sumEval.criticalBlockers.length > 0
+        ? sumEval.criticalBlockers
+        : sumEval.examinerCoachingNote
+          ? [sumEval.examinerCoachingNote]
+          : []
     );
 
     achievedMarks = compScaled + fxScaled + sumScaled;
@@ -1086,17 +1221,16 @@ export async function submitOlevelArenaMockAction(
     passedTarget = sim.meetsTarget;
     roiAdvice = sim.roiAdvice;
   } else if (slotId === 'ob8-m3') {
-    const dirEval = evaluateOlevelPaper2Submission(pack.paper2DirectedSpec!, {
-      activeTab: 'timed_studio',
-      draftText: parsed.data.p2DirectedText ?? '',
-    });
-    const compEval = evaluateOlevelPaper2Submission(
-      pack.paper2CompositionSpec!,
-      {
+    const [dirEval, compEval] = await Promise.all([
+      evaluatePaper2HybridWithFallback(pack.paper2DirectedSpec!, {
+        activeTab: 'timed_studio',
+        draftText: parsed.data.p2DirectedText ?? '',
+      }),
+      evaluatePaper2HybridWithFallback(pack.paper2CompositionSpec!, {
         activeTab: 'timed_studio',
         draftText: parsed.data.p2CompositionText ?? '',
-      }
-    );
+      }),
+    ]);
     recordSection(
       'Section A · Directed Writing (Opposing Texts)',
       'early',
@@ -1104,7 +1238,11 @@ export async function submitOlevelArenaMockAction(
       dirEval.maxMarks,
       dirEval.overallPct,
       dirEval.triggeredGenomeIds,
-      dirEval.criticalBlockers
+      dirEval.criticalBlockers.length > 0
+        ? dirEval.criticalBlockers
+        : dirEval.examinerCoachingNote
+          ? [dirEval.examinerCoachingNote]
+          : []
     );
     recordSection(
       'Section B · Descriptive / Narrative Composition',
@@ -1113,7 +1251,11 @@ export async function submitOlevelArenaMockAction(
       compEval.maxMarks,
       compEval.overallPct,
       compEval.triggeredGenomeIds,
-      compEval.criticalBlockers
+      compEval.criticalBlockers.length > 0
+        ? compEval.criticalBlockers
+        : compEval.examinerCoachingNote
+          ? [compEval.examinerCoachingNote]
+          : []
     );
 
     achievedMarks = dirEval.marksAwarded + compEval.marksAwarded;
@@ -1127,14 +1269,16 @@ export async function submitOlevelArenaMockAction(
     passedTarget = sim.meetsTarget;
     roiAdvice = sim.roiAdvice;
   } else if (slotId === 'ob8-m4') {
-    const sumEval = evaluateOlevelPaper1Submission(pack.eslSummarySpec!, {
-      mode: 'summary_and_precis_compression',
-      summaryText: parsed.data.eslSummaryText ?? '',
-    });
-    const emailEval = evaluateOlevelPaper2Submission(pack.eslEmailSpec!, {
-      activeTab: 'timed_studio',
-      draftText: parsed.data.eslEmailText ?? '',
-    });
+    const [sumEval, emailEval] = await Promise.all([
+      evaluatePaper1HybridWithFallback(pack.eslSummarySpec!, {
+        mode: 'summary_and_precis_compression',
+        summaryText: parsed.data.eslSummaryText ?? '',
+      }),
+      evaluatePaper2HybridWithFallback(pack.eslEmailSpec!, {
+        activeTab: 'timed_studio',
+        draftText: parsed.data.eslEmailText ?? '',
+      }),
+    ]);
     const listenEval = evaluateOlevelBoardOralSubmission(
       pack.eslListeningSpec!,
       {
@@ -1198,15 +1342,17 @@ export async function submitOlevelArenaMockAction(
       referenceContextText: parsed.data.fbiseStanzaRefText ?? '',
       paraphraseAnalysisText: parsed.data.fbiseStanzaParaText ?? '',
     });
-    const precisEval = evaluateOlevelPaper1Submission(pack.fbisePrecisSpec!, {
-      mode: 'summary_and_precis_compression',
-      precisTitle: parsed.data.fbisePrecisTitle ?? '',
-      summaryText: parsed.data.fbisePrecisText ?? '',
-    });
-    const reportEval = evaluateOlevelPaper2Submission(pack.fbiseReportSpec!, {
-      activeTab: 'timed_studio',
-      draftText: parsed.data.fbiseReportText ?? '',
-    });
+    const [precisEval, reportEval] = await Promise.all([
+      evaluatePaper1HybridWithFallback(pack.fbisePrecisSpec!, {
+        mode: 'summary_and_precis_compression',
+        precisTitle: parsed.data.fbisePrecisTitle ?? '',
+        summaryText: parsed.data.fbisePrecisText ?? '',
+      }),
+      evaluatePaper2HybridWithFallback(pack.fbiseReportSpec!, {
+        activeTab: 'timed_studio',
+        draftText: parsed.data.fbiseReportText ?? '',
+      }),
+    ]);
     const transEval = evaluateOlevelBoardOralSubmission(
       pack.fbiseTranslationSpec!,
       {
@@ -1314,10 +1460,10 @@ export async function submitOlevelArenaMockAction(
     achievedMarks = oralEval.marksAwarded;
     maxMarks = 40;
     predictedGrade = mapSpeakingEndorsementGrade(achievedMarks);
-    passedTarget = achievedMarks >= 33;
+    passedTarget = achievedMarks >= 34;
     roiAdvice = passedTarget
       ? 'Achieved Cambridge Grade 1 (High) oral endorsement standard across Claim -> Example -> Concession.'
-      : 'Expand probing replies to 35–65 natural words and explicitly concede a stakeholder limitation to cross 33/40 (Grade 1 High).';
+      : 'Expand probing replies to 35–65 natural words and explicitly concede a stakeholder limitation to cross 34/40 (Grade 1 High).';
   }
 
   const staminaTelemetry = computeOlevelStaminaTelemetry(earlyPcts, latePcts);
@@ -1402,9 +1548,9 @@ export async function submitOlevelArenaMockAction(
     }
   }
 
-  revalidatePath('/olevel');
-  revalidatePath(`/olevel/simulations/${slotId}`);
-  revalidatePath('/olevel/simulations/ob8-m1');
+  await safeRevalidatePath('/olevel');
+  await safeRevalidatePath(`/olevel/simulations/${slotId}`);
+  await safeRevalidatePath('/olevel/simulations/ob8-m1');
   return {
     ok: true,
     attempt: attemptSummary,

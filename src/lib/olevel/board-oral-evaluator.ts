@@ -2,6 +2,7 @@ import {
   computeWhisperAcousticTelemetry,
   type WhisperSegment,
 } from '../speaking/helpers.ts';
+import { mapSpeakingEndorsementGrade } from './mark-scheme-math.ts';
 import { detectConsecutiveContentWordLifts } from './paper1-reading-evaluator.ts';
 import type {
   OlevelBoardOralEvaluationResult,
@@ -184,12 +185,7 @@ function gradeLabelFromPct(pct: number): string {
 }
 
 export function mapOralMarksToEndorsementGrade(marksOutOf40: number): string {
-  const clamped = Math.max(0, Math.min(40, Math.round(marksOutOf40)));
-  if (clamped >= 34) return 'Grade 1 (High)';
-  if (clamped >= 28) return 'Grade 2';
-  if (clamped >= 22) return 'Grade 3';
-  if (clamped >= 15) return 'Grade 4';
-  return 'Grade 5';
+  return mapSpeakingEndorsementGrade(marksOutOf40);
 }
 
 /* ============================================================================
